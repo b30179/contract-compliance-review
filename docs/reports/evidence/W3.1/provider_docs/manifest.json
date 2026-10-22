@@ -1,0 +1,68 @@
+{
+  "captured_at_utc": "2026-10-22T05:14:44.844225+00:00",
+  "sources": [
+    {
+      "url": "https://api-docs.deepseek.com/",
+      "http_status": 200,
+      "saved_file": "first_call.html",
+      "bytes": 49316,
+      "sha256": "50490e85b6a47700cef1c847cfb505afb136a0d45ce48f519255960c7f63b9f3"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "http_status": 200,
+      "saved_file": "pricing_cny.html",
+      "bytes": 26182,
+      "sha256": "556097caba8adfeeed6455714bffd731c7f60db520fcee06a922eba5840663a3"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/api/create-chat-completion/",
+      "http_status": 200,
+      "saved_file": "chat_completion.html",
+      "bytes": 144485,
+      "sha256": "5f89e4bafbec8808896d7890ad23ca4caaa8a19ff226d881efae63a61a12d169"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/guides/json_mode/",
+      "http_status": 200,
+      "saved_file": "json_mode.html",
+      "bytes": 33286,
+      "sha256": "994044aeaa03eed19a93623931e1cce8a9dc22396063d1832ad21a412554385d"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/guides/thinking_mode/",
+      "http_status": 200,
+      "saved_file": "thinking_mode.html",
+      "bytes": 115902,
+      "sha256": "7d9762238e92a7391173ba1726778e46ec11c7bc599e3e395265488f196618b7"
+    },
+    {
+      "url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "http_status": 200,
+      "saved_file": "privacy_scope.html",
+      "bytes": 48935,
+      "sha256": "339984e36a795843ee2b5b917797072ec249f3c0e9ff7cbbfe754c01caa4f069"
+    }
+  ],
+  "verified_facts": {
+    "endpoint": "POST https://api.deepseek.com/chat/completions",
+    "model_argument": "deepseek-flash",
+    "documented_version_is_not_response_model": "DeepSeek-V4.1-Flash-1017",
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "json_prompt_requires_example": true,
+    "peak_cny_per_million": {
+      "input_cache_miss": 2,
+      "input_cache_hit": 0.04,
+      "output": 8
+    },
+    "reservation_policy": "Peak all-cache-miss upper hold; not a supplier invoice.",
+    "prompt_tokens_includes_hit_and_miss": true,
+    "unknown_usage_remains_null": true,
+    "privacy_limit": "Consumer policy excludes developers' downstream end-user data rules; API processing location and retention are not established by domain name."
+  }
+}

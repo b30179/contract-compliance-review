@@ -1,0 +1,303 @@
+COMMAND: Get-ChildItem -LiteralPath 'data/raw/chinese_contracts/beijing-market-contracts' -Recurse -File | Select-Object Length,FullName | Format-Table -AutoSize | Out-String -Width 240
+EXIT_CODE: 0
+
+Length FullName                                                                                                           
+------ --------                                                                                                           
+178200 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\manifest.json                        
+885915 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\normalized_contracts.jsonl           
+  2154 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\README.md                            
+  7981 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\_missing.md                          
+131547 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-jjjht.html          
+132300 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-jzgcl-1.html        
+133898 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-jzgcl.html          
+130614 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-nznyl-1.html        
+133626 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-nznyl.html          
+133148 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-scjyl-1.html        
+131806 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-scjyl-2.html        
+133977 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-scjyl.html          
+130046 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog-spaql.html          
+152325 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\catalog.html                
+144323 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\license-current.html        
+   355 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\robots-status.json          
+   151 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\evidence\robots.txt                  
+ 11560 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\logs\accepted.jsonl                  
+ 34345 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\logs\rejected.jsonl                  
+ 78707 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\logs\requests.jsonl                  
+ 67072 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129399501063388.doc 
+ 18597 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129401345965439.docx
+ 23552 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129404876658246.doc 
+ 31744 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129405398658224.doc 
+ 49152 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129406001894845.doc 
+ 42496 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129406410152393.doc 
+ 47104 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129406823722880.doc 
+ 41472 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129407506291934.doc 
+212480 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129419552033654.doc 
+268288 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129420130952358.doc 
+ 45568 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129523396126511.doc 
+ 51200 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129523897452711.doc 
+ 51200 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129524331647039.doc 
+ 31744 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129524891471259.doc 
+ 64512 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129525499921782.doc 
+ 54272 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129525936035711.doc 
+ 52224 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129526957539200.doc 
+ 33280 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129528820369663.doc 
+ 43008 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129529279607765.doc 
+ 40448 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129529831773956.doc 
+ 48128 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129530282987870.doc 
+ 45568 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129530822982663.doc 
+ 39936 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129531262620692.doc 
+ 49664 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129531821819388.doc 
+ 41472 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129532307755008.doc 
+ 38912 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129532750370876.doc 
+ 63488 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129533748757752.doc 
+ 62464 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129534415440013.doc 
+ 57344 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129535962947255.doc 
+ 44032 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129540386319549.doc 
+150528 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129541905737884.doc 
+ 60928 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129542503341169.doc 
+ 30720 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129554035073846.doc 
+ 49152 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129555217323923.doc 
+ 41472 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129555713028460.doc 
+ 43008 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129557485938876.doc 
+115712 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129560007641842.doc 
+ 42496 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020191129560519541385.doc 
+ 76288 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308571365106078.doc 
+ 19841 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308576216211123.docx
+ 27648 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308576771348758.doc 
+ 22722 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308577185159754.docx
+ 30812 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308577508411469.docx
+ 70656 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308578414530388.doc 
+ 63488 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308578795713304.doc 
+ 52736 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308579083076800.doc 
+ 62464 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220308580815035812.doc 
+ 30496 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020220614595668046678.docx
+ 38236 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020221017541265260286.docx
+ 61440 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020221026347824655525.doc 
+ 65536 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250306407699573526.doc 
+ 74240 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250312649282046060.doc 
+ 37888 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250312650794141346.doc 
+ 29412 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250312652678144537.docx
+ 25600 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250312656262876882.doc 
+109367 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250319561825817031.doc 
+ 39720 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020250630358628950037.docx
+378368 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\originals\P020260212682760722755.doc 
+145947 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_722273.html          
+148507 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_722332.html          
+184790 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_722937.html          
+162978 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_723170.html          
+142405 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_723793.html          
+149834 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_723899.html          
+182211 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724040.html          
+174690 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724119.html          
+163284 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724196.html          
+177200 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724330.html          
+172263 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724622.html          
+152809 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724683.html          
+175175 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724788.html          
+149427 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724870.html          
+160001 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_724964.html          
+147883 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725267.html          
+335963 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725420.html          
+172677 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725496.html          
+221154 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725501.html          
+171012 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725504.html          
+336055 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725548.html          
+180085 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725624.html          
+166017 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725682.html          
+211270 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725737.html          
+163091 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_725871.html          
+256623 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_726045.html          
+244882 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_726190.html          
+179418 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_726516.html          
+176337 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_739805.html          
+160590 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_740055.html          
+159500 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_740226.html          
+146117 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_740462.html          
+230942 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_740703.html          
+185703 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_740798.html          
+163064 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_740950.html          
+171684 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_741178.html          
+171289 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_741789.html          
+173954 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_741858.html          
+165961 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742076.html          
+183848 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742153.html          
+197687 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742155.html          
+162399 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742156.html          
+162393 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742161.html          
+193761 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742167.html          
+157734 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742170.html          
+142553 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742192.html          
+163233 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742511.html          
+190435 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742674.html          
+182519 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742764.html          
+174186 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742766.html          
+141169 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_742768.html          
+161847 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_743083.html          
+170940 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_743338.html          
+189497 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_743707.html          
+140227 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_743983.html          
+212658 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_744224.html          
+176403 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_744236.html          
+141945 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_744242.html          
+142477 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_744468.html          
+142334 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_744752.html          
+141847 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_746926.html          
+144421 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747083.html          
+142027 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747179.html          
+140264 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747285.html          
+140317 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747291.html          
+138076 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747292.html          
+223594 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747294.html          
+203596 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_747448.html          
+193673 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_748046.html          
+178788 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_748485.html          
+150358 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_748674.html          
+164468 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_748853.html          
+223743 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_749076.html          
+178391 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_749089.html          
+162898 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_749098.html          
+212001 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20191129_749162.html          
+208476 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20201022_2118486.html         
+225950 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20201022_2118490.html         
+243554 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20201022_2118496.html         
+226949 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20201023_2118986.html         
+315553 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20210120_2228006.html         
+233552 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20210120_2228013.html         
+239729 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20220308_2625072.html         
+237622 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20220308_2625283.html         
+277331 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20220614_2739954.html         
+261174 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20221017_2837494.html         
+134311 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20231016_3279493.html         
+134227 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20231024_3285981.html         
+134131 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20231024_3285982.html         
+134342 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20231120_3305171.html         
+134380 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20231120_3305176.html         
+134366 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20240523_3692318.html         
+134683 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20241213_3965259.html         
+134685 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20241213_3965267.html         
+134302 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20250312_4033175.html         
+300065 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20250319_4038679.html         
+229479 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20250630_4134099.html         
+134441 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20251218_4349641.html         
+134534 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\pages\t20260626_4731972.html         
+  9836 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_722937.json        
+  7471 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_723170.json        
+  5765 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_723793.json        
+  7091 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_723899.json        
+  6617 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_724040.json        
+  5448 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_724119.json        
+ 12363 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_724196.json        
+  6059 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_724330.json        
+ 10341 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_724870.json        
+ 10439 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_725267.json        
+162637 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_725420.json        
+ 18016 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_725501.json        
+ 28786 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_725737.json        
+ 41359 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_726045.json        
+ 42762 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_726190.json        
+  7344 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_739805.json        
+  7446 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_740055.json        
+  7614 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_740226.json        
+  6141 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_740462.json        
+ 11715 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_740703.json        
+  7610 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_740798.json        
+ 13445 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_741178.json        
+  6329 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_741789.json        
+  7353 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_741858.json        
+  6346 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742076.json        
+  8957 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742153.json        
+  8989 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742155.json        
+  6330 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742156.json        
+  6267 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742161.json        
+  8687 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742167.json        
+  6359 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742170.json        
+  6473 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742511.json        
+  8743 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742674.json        
+  7577 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742764.json        
+ 21170 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_742766.json        
+  9845 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_743083.json        
+ 11275 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_743707.json        
+ 27691 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_744224.json        
+ 21840 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_744236.json        
+  5579 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_747291.json        
+  8314 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_747294.json        
+  7498 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_747448.json        
+  5461 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_748485.json        
+  7988 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_748853.json        
+  8391 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_749076.json        
+ 15810 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_749089.json        
+ 10107 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_749098.json        
+ 21239 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20191129_749162.json        
+ 12753 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20201022_2118486.json       
+ 15927 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20201022_2118490.json       
+ 15150 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20201022_2118496.json       
+ 18596 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20210120_2228006.json       
+ 11429 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20210120_2228013.json       
+ 13241 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20220308_2625072.json       
+ 29517 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20220308_2625283.json       
+ 21782 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20220614_2739954.json       
+ 19681 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20221017_2837494.json       
+ 33904 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20250319_4038679.json       
+ 23745 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\records\t20250630_4134099.json       
+  6541 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_722937.txt           
+  4055 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_723170.txt           
+  2570 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_723793.txt           
+  3861 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_723899.txt           
+  3338 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_724040.txt           
+  2242 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_724119.txt           
+  8935 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_724196.txt           
+  2834 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_724330.txt           
+  7019 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_724870.txt           
+  7109 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_725267.txt           
+158102 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_725420.txt           
+ 14430 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_725501.txt           
+ 25022 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_725737.txt           
+ 37356 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_726045.txt           
+ 38913 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_726190.txt           
+  4064 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_739805.txt           
+  4150 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_740055.txt           
+  4308 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_740226.txt           
+  2964 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_740462.txt           
+  8271 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_740703.txt           
+  4293 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_740798.txt           
+ 10149 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_741178.txt           
+  3146 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_741789.txt           
+  4051 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_741858.txt           
+  3170 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742076.txt           
+  5624 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742153.txt           
+  5607 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742155.txt           
+  3162 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742156.txt           
+  3046 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742161.txt           
+  5346 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742167.txt           
+  3116 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742170.txt           
+  3203 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742511.txt           
+  5441 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742674.txt           
+  4166 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742764.txt           
+ 17761 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_742766.txt           
+  6390 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_743083.txt           
+  7952 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_743707.txt           
+ 23904 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_744224.txt           
+ 18360 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_744236.txt           
+  2421 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_747291.txt           
+  4940 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_747294.txt           
+  4177 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_747448.txt           
+  2284 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_748485.txt           
+  4646 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_748853.txt           
+  5650 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_749076.txt           
+ 12431 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_749089.txt           
+  6608 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_749098.txt           
+ 17762 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20191129_749162.txt           
+  9151 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20201022_2118486.txt          
+ 12247 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20201022_2118490.txt          
+ 11331 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20201022_2118496.txt          
+ 14824 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20210120_2228006.txt          
+  7850 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20210120_2228013.txt          
+  9697 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20220308_2625072.txt          
+ 25835 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20220308_2625283.txt          
+ 18003 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20220614_2739954.txt          
+ 15964 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20221017_2837494.txt          
+ 29814 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20250319_4038679.txt          
+ 20076 D:\ZM\基于多Agent协作的合同合规审查系统\data\raw\chinese_contracts\beijing-market-contracts\texts\t20250630_4134099.txt          
+
+
+

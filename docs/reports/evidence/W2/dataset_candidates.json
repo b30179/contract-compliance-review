@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-10-21",
+  "recorded_at": "2026-10-21T11:53:32+08:00",
+  "auditor": "runtime_audit",
+  "scope": "W2 P0 Chinese full commercial contract source discovery and license verification; no acquisition or preprocessing",
+  "requirements": {
+    "minimum_chinese_full_contracts": 50,
+    "required_categories": [
+      "采购",
+      "销售",
+      "劳务",
+      "租赁",
+      "其他"
+    ],
+    "templates_allowed_if_labeled": true,
+    "synthetic_clause_judgment_excluded": true
+  },
+  "execution": {
+    "raw_written": false,
+    "source_or_tests_modified": false,
+    "bulk_download_performed": false,
+    "external_accounts_or_private_credentials_used": false,
+    "samples_read_in_memory": true,
+    "github_api": "One unauthenticated rate-limit 403 encountered; API requests stopped.",
+    "keyed_interface": "An official Taiwan dataset download link contained an API key; follow-up on that interface stopped. Key and keyed URL are deliberately not retained.",
+    "independent_beijing_review": "Current official website declaration and contract catalogue read via public web pages."
+  },
+  "scjgj_independent_review": {
+    "declaration_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+    "declaration_displayed_date": "2020-03-24",
+    "reviewed_date": "2026-10-21",
+    "footer_link_discovery": "Homepage footer.js contains the site's own 法律声明 link; did not assume www.beijing.gov.cn terms extend to this subdomain.",
+    "footer_script_url": "https://scjgj.beijing.gov.cn/images/footer.js",
+    "catalogue_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/",
+    "publisher": "北京市市场监督管理局",
+    "verified_sections": [
+      "二（二）著作权",
+      "二（三）转载",
+      "四、网站使用规定"
+    ],
+    "license_name": "北京市市场监督管理局法律声明：该局著作权内容的资料性公共免费信息用途善意合理署名转载/引用条件",
+    "license_id": null,
+    "copyright_default": "网站文本等内容默认著作权人为该局，已明示他人著作权的除外。",
+    "affirmative_permission": "该局著作权内容一般允许新闻性或资料性公共免费信息目的的善意合理转载、引用。",
+    "attribution": "来源：北京市市场监督管理局网站",
+    "conditions": [
+      "保持内容原意，不曲解修改",
+      "保留已标明的第三方版权/来源",
+      "遵守后续停止转载要求并协助删除/断链",
+      "商业用途需书面许可",
+      "不得建立网站全部或局部镜像",
+      "外链第三方站点不因本声明自动获许可"
+    ],
+    "assessment": "对本项目非商业毕业研究，逐份确认官方原创/联合制定来源、正文与附件无反向限制，保留声明和出处、原件不改写且不部署复制网站的镜像时，存在该站独立的正向转载/引用依据。无需借用首都之窗声明；不是CC0/MIT或商业再分发授权。",
+    "catalogue_categories_observed": [
+      "农资农业类",
+      "生产经营类",
+      "建筑工程类",
+      "食品安全类",
+      "京津冀合同",
+      "生活消费类（非本次主任务）"
+    ],
+    "catalogue_examples": [
+      {
+        "title": "北京市建设工程墙体材料采购合同",
+        "category": "采购",
+        "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202606/t20260626_4731972.html",
+        "page_source": "北京市市场监督管理局",
+        "date": "2026-06-26",
+        "full_body_checked": false,
+        "body_location": "附件；本审计只确认详情和附件入口，不将介绍段算完整合同"
+      },
+      {
+        "title": "北京市网络直播带货平台服务合同（示范文本）",
+        "category": "劳务（商业服务）",
+        "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202506/t20250630_4134099.html",
+        "page_source": "北京市市场监督管理局",
+        "date": "2025-06-30",
+        "body_observed": "BF--2025--2739；平台经营者与直播间运营者的B2B服务，正文含主体、服务期限、服务费、权利义务；非面向消费生活的个人培训等"
+      },
+      {
+        "title": "北京市商业办公房屋租赁合同",
+        "category": "租赁",
+        "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202206/t20220614_2739954.html",
+        "page_source": "北京市市场监督管理局",
+        "co_drafters": [
+          "北京市住房和城乡建设委员会",
+          "北京市市场监督管理局"
+        ],
+        "date": "2022-06-14",
+        "body_observed": "BF-2022-0611；明确商业/办公用途，包含租金押金、履行维护、违约/解除、争议、双方签章及附件"
+      }
+    ],
+    "category_and_count_boundary": "静态目录确实包含采购、买卖、商业服务、租赁、保管/委托等五类方向；不得将目录数量直接当合格全文数。逐份下载完整性、分类、去重由政府采集代理负责。",
+    "decision": "additional_preferred_official_primary_candidate_with_own_affirmative_terms"
+  },
+  "beijing_independent_review": {
+    "declaration_url": "https://www.beijing.gov.cn/shouye/zdxx/202512/t20251226_4365275.html",
+    "declaration_displayed_timestamp": "2026-10-15 11:12",
+    "declaration_source": "首都之窗",
+    "catalogue_url": "https://www.beijing.gov.cn/fwcj/htsfwb/index.html",
+    "catalogue_displayed_total": 158,
+    "co_builder": "北京市市场监督管理局",
+    "verified_sections": [
+      "一（二）网站内容和软件",
+      "二、网站使用约定"
+    ],
+    "license_name": "首都之窗网站声明：资料性公共免费信息用途的合理善意署名转载/引用条件",
+    "license_id": null,
+    "permission_scope": "非商业、资料性、公共免费信息用途；保留署名及具体第三方来源，保持原意。",
+    "explicit_attribution_options": [
+      "来源：北京市人民政府网站",
+      "首都之窗"
+    ],
+    "third_party_condition": "转载的第三方信息需保留本站所标具体来源；本节没有要求这类使用另行申请授权的文字。",
+    "prohibited_or_not_granted": [
+      "商业/营利用途（声明另要求事前书面同意）",
+      "镜像站点",
+      "曲解、篡改原意",
+      "误导为官网提供的第三方服务",
+      "未经许可使用官网标识等受保护元素"
+    ],
+    "noncommercial_graduation_project_assessment": "在逐份保留官方详情URL、原标来源、声明URL及抓取日期，不改变原始下载件，不做整站镜像、不商业分发的条件下，可据该声明开展本项目的资料性使用。此为文本范围判断，不是CC0/MIT授权，也不是对各合同当日法律有效性的确认。",
+    "count_boundary": "158是官网栏目显示总数，含生活消费类、指南、版本等；不是已核验合格的商务合同数，不能直接宣称P0完成。",
+    "five_category_boundary": "目录存在企业经营、商品销售、场地/设备租赁、运输、建筑等范围。搜索索引已提供销售、租赁、委托/保管、运输的静态详情线索；采购及商务劳务类别和>=50份独立全文仍由政府采集代理逐份核验。",
+    "government_agent_evidence_read_only_paths": [
+      "data/raw/chinese_contracts/beijing-official-contracts/evidence/license-current.html",
+      "data/raw/chinese_contracts/beijing-official-contracts/evidence/catalog.html",
+      "data/raw/chinese_contracts/beijing-official-contracts/evidence/categories.json"
+    ],
+    "evidence_paths_note": "仅只读查看政府代理已经保存的证据；本代理未写该raw目录。",
+    "decision": "preferred_primary_candidate_conditional_on_item_validation"
+  },
+  "candidates": [
+    {
+      "id": "hjfl888-legal-docs-cn",
+      "url": "https://github.com/hjfl888/legal-docs-cn",
+      "jurisdiction": "中国大陆",
+      "license": "MIT",
+      "license_url": "https://github.com/hjfl888/legal-docs-cn/blob/master/LICENSE",
+      "license_scope_evidence": "仓库是中文法律文书模板库，README明确模板库可使用、修改、商用；根MIT许可覆盖软件及附随文档，未见对模板的另行排除。按通常仓库许可范围可作为带版权声明的模板补充来源。",
+      "decision": "eligible_supplement_template",
+      "repository_file_count_observed": 66,
+      "candidate_contract_count": 7,
+      "count_scope": "仅商事目录11文件中7个具名合同候选；未把通知、律师函、意见书、速查表计入。未全数全文核验，不能把60+法律文书宣传数量记成合同数量。",
+      "formats": [
+        "Markdown"
+      ],
+      "categories_evidenced": [
+        "销售",
+        "劳务（服务）",
+        "其他"
+      ],
+      "categories_not_found": [
+        "采购",
+        "租赁"
+      ],
+      "raw_acquired_by_this_audit": 0,
+      "samples": [
+        {
+          "title": "买卖合同",
+          "category": "销售",
+          "url": "https://raw.githubusercontent.com/hjfl888/legal-docs-cn/master/chapters/templates/contract-commercial/sales-contract.md",
+          "unicode_chars": 1725,
+          "complete_body_checked": true,
+          "evidence": "主体、标的/质量、交付验收、付款、违约、争议、生效和双方签章部分"
+        },
+        {
+          "title": "法律咨询服务合同",
+          "category": "劳务（服务，非劳动雇佣）",
+          "url": "https://raw.githubusercontent.com/hjfl888/legal-docs-cn/master/chapters/templates/contract-commercial/legal-consulting-service-contract.md",
+          "unicode_chars": 2067,
+          "complete_body_checked": true,
+          "evidence": "主体、服务范围/期限/费用、职责、保密、解除、争议及签章"
+        }
+      ],
+      "record_kind": "template",
+      "limit": "版权声明需随材料保留；正文现行性及其余合同完整性仍需逐份验证。"
+    },
+    {
+      "id": "likenttt-contract-templates",
+      "url": "https://github.com/Likenttt/contract-templates",
+      "jurisdiction": "中国大陆",
+      "license": "MIT",
+      "license_url": "https://github.com/Likenttt/contract-templates/blob/main/LICENSE",
+      "license_scope_evidence": "仓库仅README、MIT许可证和委托持股协议.doc，没有代码；按通常根许可对仓库文档材料的覆盖范围处理，未见第三方权利保留声明，不要求每个文件重复附许可证。",
+      "decision": "eligible_supplement_template",
+      "repository_file_count_observed": 3,
+      "candidate_contract_count": 1,
+      "formats": [
+        "legacy Word .doc"
+      ],
+      "categories_evidenced": [
+        "其他"
+      ],
+      "categories_not_found": [
+        "采购",
+        "销售",
+        "劳务",
+        "租赁"
+      ],
+      "raw_acquired_by_this_audit": 0,
+      "samples": [
+        {
+          "title": "委托持股协议",
+          "category": "其他",
+          "url": "https://github.com/Likenttt/contract-templates/blob/main/%E5%A7%94%E6%89%98%E6%8C%81%E8%82%A1%E5%8D%8F%E8%AE%AE.doc",
+          "download_bytes": 18432,
+          "header": "OLE compound document",
+          "complete_body_checked": true,
+          "evidence": "内存中读到委托内容/权限、双方权利义务、费用、保密、仲裁、其他及签章；未将文档属性混入干净合同文本。"
+        }
+      ],
+      "record_kind": "template",
+      "limit": "仅一份，不补齐其他类别；后续应规范解析旧Word格式，未提供已签署事实。"
+    },
+    {
+      "id": "jatt9520-legal-contract-drafter",
+      "url": "https://github.com/Jatt9520/legal-contract-drafter",
+      "jurisdiction": "中国大陆",
+      "license": "MIT",
+      "license_url": "https://github.com/Jatt9520/legal-contract-drafter/blob/master/LICENSE",
+      "license_scope_evidence": "根MIT许可证包含附随文档，contract_templates属于提交到同仓库的静态项目材料，未发现针对该目录的第三方保留或排除。依本轮统一的通常仓库许可解释，不因缺每文件独立许可证而拒绝。",
+      "decision": "supplement_candidate_static_templates_only",
+      "candidate_contract_count": 15,
+      "excluded_generic_skeleton_count": 1,
+      "count_scope": "15个具名HTML/Jinja模板；_generic.html是通用空壳，不另计合同。",
+      "formats": [
+        "HTML/Jinja2"
+      ],
+      "categories_evidenced": [
+        "销售",
+        "租赁",
+        "劳务（服务）",
+        "其他"
+      ],
+      "categories_not_found": [
+        "明确采购模板"
+      ],
+      "raw_acquired_by_this_audit": 0,
+      "samples": [
+        {
+          "title": "买卖合同",
+          "category": "销售",
+          "url": "https://raw.githubusercontent.com/Jatt9520/legal-contract-drafter/master/contract_templates/sale.html",
+          "unicode_chars": 4093,
+          "complete_body_checked": true,
+          "evidence": "9条主条款、可选补充条款及双方签章"
+        },
+        {
+          "title": "租赁合同",
+          "category": "租赁",
+          "url": "https://raw.githubusercontent.com/Jatt9520/legal-contract-drafter/master/contract_templates/rental.html",
+          "unicode_chars": 3986,
+          "complete_body_checked": true,
+          "evidence": "10条主条款、可选补充条款及双方签章"
+        }
+      ],
+      "record_kind": "template",
+      "provenance_limit": "README区分静态模板模式与AI生成模式；静态模板起草过程未说明，应用有AI模式本身不证明模板由LLM生成。绝不调用该AI模式、不随机填空扩增或把生成输出当真实签署合同。",
+      "taxonomy_limit": "labor.html是劳动雇佣合同，不因文件名含labor自动算商务劳务；服务型合同按统一业务分类标准再核验。",
+      "reassessment_note": "初步回报曾对模板许可过度保守；按主任务明确的通常仓库许可范围复核后更正为静态模板补充候选，未因此认定AI输出合格。"
+    },
+    {
+      "id": "taiwan-moenv-public-contracts",
+      "url": "https://data.gov.tw/dataset/35381",
+      "jurisdiction": "台湾（与大陆主任务异法域）",
+      "license": "政府資料開放授權條款-第1版（OGDL-Taiwan-1.0）",
+      "license_url": "https://data.gov.tw/license",
+      "license_scope_evidence": "官方数据集授权字段明确标注数据授权；目录资源是合同下载元数据，许可并非仅应用代码许可。",
+      "decision": "excluded_main_jurisdiction_and_keyed_interface_stopped",
+      "candidate_contract_count": null,
+      "formats": [
+        "CSV/JSON/XML目录元数据；链接指向的合同文件未继续核验"
+      ],
+      "categories_evidenced": [
+        "采购",
+        "劳务（服务）"
+      ],
+      "raw_acquired_by_this_audit": 0,
+      "record_kind": "template_catalogue",
+      "limit": "目录描述不能冒充已读全文数量；接口链接带API key，按要求停止跟进并不记录该URL或值。"
+    },
+    {
+      "id": "ncku-off-campus-housing",
+      "url": "https://data.ncku.edu.tw/dataset/4d4f571d026a9cba28bf3d257e6a5dd7",
+      "jurisdiction": "台湾（与大陆主任务异法域）",
+      "license": "政府資料開放授權條款-第1版（OGDL-Taiwan-1.0）",
+      "license_url": "https://data.gov.tw/license",
+      "license_scope_evidence": "大学官方开放数据目录直接标明授权，对其数据资源适用。",
+      "decision": "excluded_main_jurisdiction",
+      "resource_count": 3,
+      "candidate_contract_count": 1,
+      "formats": [
+        "PDF"
+      ],
+      "categories_evidenced": [
+        "租赁"
+      ],
+      "raw_acquired_by_this_audit": 0,
+      "samples": [
+        {
+          "title": "內政部房屋租賃契約範本",
+          "category": "租赁",
+          "url": "https://data.ncku.edu.tw/storage/f/2018-01-15T02%3A11%3A24.062Z/106-3.pdf",
+          "pages": 10,
+          "complete_body_checked": true,
+          "evidence": "22条正文、当事人签章、现况附件及签约提示；2016年修订的空白范本"
+        }
+      ],
+      "excluded_other_resources": [
+        "106-1.pdf为应记载及不得记载事项规范",
+        "106-2.ods为房源查询数据"
+      ],
+      "record_kind": "template",
+      "limit": "三项资源不等于三份合同；仅隔离对照，不补大陆主任务数，旧版本不能当现行审查依据。"
+    }
+  ],
+  "excluded_or_unselected": [
+    {
+      "id": "zhifa-bench",
+      "url": "https://huggingface.co/datasets/baibaidelaobai/ZhiFa-Bench",
+      "declared_license": "CC-BY-NC-4.0",
+      "observed_count": 120,
+      "decision": "excluded_explicit_llm_synthetic",
+      "reason": "README明确合同由LLM生成并随机填充当事人、注入风险条款；全文形式不改变合成来源事实。"
+    },
+    {
+      "id": "tw-contract-review-chat",
+      "url": "https://huggingface.co/datasets/lianghsun/tw-contract-review-chat/blob/main/README.md",
+      "declared_license": "CC-BY-NC-SA-4.0",
+      "observed_count": 528,
+      "decision": "excluded_generated_qa_and_not_full_contracts",
+      "reason": "条目是模型生成合同问答，不是完整合同；不能将QA行数当合同数。"
+    },
+    {
+      "id": "finddatatechnology-law-bench",
+      "url": "https://github.com/FindDataTechnology/law-bench",
+      "declared_license": "MIT",
+      "decision": "excluded_synthetic_clause_assembly",
+      "reason": "种子条款和槽位/LLM生成路线，不能把条款拼装产物算非合成完整合同。"
+    },
+    {
+      "id": "existing-ccl-drr",
+      "url": null,
+      "decision": "excluded_as_primary_full_contract_dataset",
+      "reason": "现有主项目已说明CCL为上游生成条款，既非完整原合同，也不能拼接冒充原件。",
+      "source_url_note": "本项仅引用本项目已确认的CCL条款性质，原始上游URL未在本审计重新核验，不填猜测链接。"
+    },
+    {
+      "id": "cail-judgments",
+      "url": "https://github.com/thunlp/CAIL",
+      "decision": "excluded_judgments",
+      "reason": "裁判/司法任务资料不是完整商务合同。"
+    },
+    {
+      "id": "data-infra-contract-filler",
+      "url": "https://github.com/ttttccxxui/DataInfra-Agentic-Contract-Filler-Skill",
+      "decision": "not_selected_pending_original_government_terms",
+      "reason": "4个官方数据合同DOCX为第三方原件，README的MIT不能单独证明上游原文许可；应回到国家数据局原始发布页，不以该代码仓库MIT代替上游条件。"
+    },
+    {
+      "id": "urban-housing-lease-typst",
+      "url": "https://github.com/xialugui/community-urban-housing-lease-contract",
+      "decision": "not_selected_pending_original_terms_and_one_template_only",
+      "reason": "一份基于官方范本的Typst模板，需保留上游来源/条件；不足主任务数量，不以代码MIT抹除第三方来源。"
+    },
+    {
+      "id": "help-pros-template",
+      "url": "https://github.com/help-pros/template",
+      "decision": "not_selected_no_license_observed",
+      "reason": "检查时未发现根LICENSE，公开可读不等于允许再分发。"
+    },
+    {
+      "id": "aiddata-china-contracts",
+      "url": "https://china-contracts.aiddata.org/",
+      "decision": "not_selected_language_categories_and_terms_unverified",
+      "reason": "中国海外贷款合同方向并不等于中文五类商务合同；未确认中文覆盖与再分发条件，不计数。"
+    }
+  ],
+  "aggregate_conclusion": {
+    "github_hf_sources_do_not_establish_target": true,
+    "no_qualified_total_claimed": true,
+    "no_five_category_completion_claimed": true,
+    "preferred_next_step": "优先首都之窗官方商务模板；由政府采集代理逐份全文、类别、许可条件、去重及完整性核验后再判断P0达标。GitHub文档型MIT模板库可少量补充，不能用宣传数量、空壳、生成文本或异法域样本凑数。",
+    "extraction_and_review_boundary": "模板空白保留；没有已签署事实；不填造主体、金额、日期；模板正文引用旧法不代表其当日有效。"
+  }
+}

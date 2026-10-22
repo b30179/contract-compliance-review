@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>协作审查｜合同合规审查系统</title><link rel="stylesheet" href="../components/styles.css" /></head>
+<body>
+  <div class="app-shell" data-od-id="collaboration-shell"><aside class="sidebar" aria-label="主导航" data-od-id="primary-navigation"><div class="brand"><div class="brand-mark" aria-hidden="true">CC</div><div><span class="brand-title">合同合规审查</span><span class="brand-subtitle">离线资料工作台</span></div></div><nav><p class="nav-label">工作台</p><ul class="nav-list"><li><a class="nav-link" data-nav-file="01-dashboard.html" href="01-dashboard.html"><span class="nav-index">01</span><span>首页／仪表板</span></a></li><li><a class="nav-link" data-nav-file="02-upload.html" href="02-upload.html"><span class="nav-index">02</span><span>合同上传与审阅</span></a></li><li><a class="nav-link" data-nav-file="03-review.html" href="03-review.html"><span class="nav-index">03</span><span>实时审查</span></a></li><li><a class="nav-link" data-nav-file="04-collaboration.html" href="04-collaboration.html"><span class="nav-index">04</span><span>协作审查</span></a></li><li><a class="nav-link" data-nav-file="05-report.html" href="05-report.html"><span class="nav-index">05</span><span>合规报告</span></a></li><li><a class="nav-link" data-nav-file="06-version-diff.html" href="06-version-diff.html"><span class="nav-index">06</span><span>版本对比</span></a></li><li><a class="nav-link" data-nav-file="07-analytics.html" href="07-analytics.html"><span class="nav-index">07</span><span>数据可视化</span></a></li><li><a class="nav-link" data-nav-file="08-auth-library.html" href="08-auth-library.html"><span class="nav-index">08</span><span>资料库</span></a></li><li><a class="nav-link" data-nav-file="09-obligation.html" href="09-obligation.html"><span class="nav-index">09</span><span>履约提醒</span></a></li></ul></nav><p class="sidebar-foot">本页只呈现当前骨架返回结构，不绘制 Trace 或调用时序。</p></aside>
+    <main class="main"><header class="topbar" data-od-id="collaboration-topbar"><span class="breadcrumb">工作台 / Multi-Agent 协作审查</span><div class="topbar-meta"><span class="status-pill status-stub">offline_stub</span><span class="caption">无运行时间与进度字段</span></div></header><div class="page"><header class="page-head" data-od-id="collaboration-heading"><div><p class="eyebrow">结果边界</p><h1>Multi-Agent 协作审查</h1><p class="page-lead">三个 Specialist 独立展示真实 `stub` 状态和输入输出边界；不将事件文本渲染为黑盒 Trace。</p></div></header>
+      <section class="panel" data-od-id="collaboration-input-summary"><div class="panel-head"><div><h2>当前骨架输入摘要</h2><p class="panel-subtitle">静态页使用真实来源合同摘录；完整 AgentState 的 `contract_id/text/type/source` 仍待后续回调绑定。</p></div><span class="tag">离线骨架模式</span></div><div class="grid-3"><div><p class="metric-label">合同标识</p><p class="numeric">cuad:f71b4149a185d0167321979c</p></div><div><p class="metric-label">来源</p><p>CUAD / train</p></div><div><p class="metric-label">输入文本</p><p>合同原文摘录（0–2500，可能截取）</p></div></div></section>
+      <section class="specialist-grid" aria-label="Specialist 结果状态" data-od-id="specialist-results"><article class="specialist-card" data-od-id="extractor-status"><div class="row-between"><h2>条款抽取 Specialist</h2><span class="status-pill status-stub">stub／待实现</span></div><p>待 W2 实现条款抽取；本次未抽取条款。</p><div><h3>实际输出</h3><pre class="json-box">{
+  "status": "stub",
+  "clauses": [],
+  "message": "待 W2 实现条款抽取；本次未抽取条款。"
+}</pre></div><p class="caption">空数组表示本次未抽取条款，不表示合同不存在条款。</p></article><article class="specialist-card" data-od-id="compliance-status"><div class="row-between"><h2>合规校验 Specialist</h2><span class="status-pill status-stub">stub／待实现</span></div><p>待 W2 实现合规校验；本次未评估风险或检索法条。</p><div><h3>实际输出</h3><pre class="json-box">{
+  "status": "stub",
+  "findings": [],
+  "risk_score": null,
+  "law_ref": []
+}</pre></div><p class="caption">风险分值未知，未检索法条；无 token、耗时或进度字段。</p></article><article class="specialist-card" data-od-id="reporter-status"><div class="row-between"><h2>报告生成 Specialist</h2><span class="status-pill status-stub">stub／待实现</span></div><p>待 W2 实现报告生成；本次未生成合规报告。</p><div><h3>实际输出</h3><pre class="json-box">{
+  "status": "stub",
+  "markdown": null,
+  "message": "待 W2 实现报告生成；本次未生成合规报告。"
+}</pre></div><p class="caption">未来报告必须在汇聚完成后读取完整结果。</p></article></section>
+      <section class="panel" data-od-id="collaboration-events"><div class="panel-head"><div><h2>已有 events 文本</h2><p class="panel-subtitle">仅逐行展示真实数组内容；没有时间戳、调用顺序、持续时间或完成率。</p></div></div><ul class="event-list"><li>supervisor</li><li>clause_extractor</li><li>compliance_checker</li><li>report_generator</li></ul></section>
+    </div></main>
+  </div>
+  <script src="../components/data.js"></script><script src="../components/app.js"></script>
+</body>
+</html>

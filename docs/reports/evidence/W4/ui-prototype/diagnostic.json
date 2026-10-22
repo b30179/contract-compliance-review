@@ -1,0 +1,1522 @@
+{
+  "url": "http://127.0.0.1:17861/collaboration/",
+  "body": "CC\n合同合规审查\n合同审查工作台\n\n工作台\n\n01\n首页／仪表板\n02\n合同上传与审阅\n03\n实时审查\n04\n协作审查\n05\n合规报告\n06\n版本对比\n07\n数据可视化\n08\n资料库\n09\n履约提醒\n\n规则信号与模型建议独立保留，所有结果均需人工复核。\n\n工作台 / Multi-Agent 协作审查\n真实结果\n\n结果边界\n\nMulti-Agent 协作审查\n\n三个 Specialist 独立展示本次实际状态与返回值；模型建议单独呈现。\n\n本次审查输入摘要\n\n读取真实已保存审查；未重新请求模型。\n\n实际结果\n\n合同标识\n\nbeijing-market-contracts-t20221017_2837494\n\n来源\n\nbeijing-market-contracts\n\n文件\n\nt20221017_2837494.txt\n\n审查标识：b4e4e772-a739-4168-bffc-5c80c01086ac；来源 result.json SHA256：0aad50b095f42e2e3046ae776709509190f96b2bd064b324a88a9d2741a1fff8\n\n条款抽取 Specialist\n\n状态：success\n实际抽取： 13 段\n\n已按结构规则抽取 13 段；类别为关键词归类，未读取已有条款标注。当前为规则实现，未接 LLM。\n\n实际返回 JSON\n▼\n合规校验 Specialist\n\n状态：success\n实际校验： 13 段\n风险指数： 未判定\n\n检查 13 条抽取条款；高 0 / 中 0 / 低 0 / 未判定 13。当前为规则实现，未接LLM；未检出不等于无风险，候选法条不等于已确认适用。\n\n实际返回 JSON\n▼\n报告生成 Specialist\n\n状态：success\n报告： 已有报告正文，仍需人工复核\n\n规则审查报告已生成。\n\n实际返回 JSON\n▼\n实际运行事件\n\n按返回数组原顺序展示，不虚构时间轴或并行执行。\n\nsupervisor\nclause_extractor\ncompliance_checker\naggregate\nreport_generator\nfinalize\n图后 LLM 独立结果\n\n图后 LLM 实际状态：success\n\nLLM 辅助建议，待人工确认。\n实际模型：deepseek-flash · 调用尝试：1 次 · 成功：1 次\nToken：输入 9423 / 输出 337 / 总计 9760。\n\n覆盖范围：{'total_clauses': 13, 'provided_clauses': 13, 'provided_clause_indices': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'omitted_clause_indices': [], 'truncated_clause_indices': [], 'total_clause_characters': 5828, 'provided_clause_characters': 5828, 'max_clauses': None, 'max_characters_per_clause': None, 'max_candidate_characters': 300, 'meaning': '完整正文及全部完整条款均提供；候选最多每条3项、每项300字符。输入覆盖不等于风险识别召回率或逐条质量通过。', 'full_document_provided': True, 'document_characters': 5840, 'document_sha256': '3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548'}\n\n供应商缓存计数（已包含在输入token，不重复相加）：{'prompt_cache_hit_tokens': 128, 'prompt_cache_miss_tokens': 9295}\n\n实际分项用时：{'rule_seconds': 3.375, 'llm_seconds': 4.0, 'other_seconds': 0.031, 'total_seconds': 7.406, 'under_30_seconds': True, 'llm_budget_seconds': 24.0, 'meaning': '规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。'}\n\n以上为原始已保存结果的真实模型和用量，规则节点未分摊模型 token。",
+  "console": [],
+  "geometry": {
+    "ancestors": [
+      {
+        "tag": "DIV",
+        "cls": "row  svelte-7xavid unequal-height",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid"
+      },
+      {
+        "tag": "DIV",
+        "cls": "column  svelte-siq5d6",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "MAIN",
+        "cls": "contain svelte-zxu34v",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "DIV",
+        "cls": "wrap svelte-zxu34v",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "DIV",
+        "cls": "main fillable svelte-99kmwu app fill_width",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "DIV",
+        "cls": "gradio-container gradio-container-6-19-0 svelte-99kmwu fill_width",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "GRADIO-APP",
+        "cls": "",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "BODY",
+        "cls": "",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      },
+      {
+        "tag": "HTML",
+        "cls": "",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "padding": "0px",
+        "margin": "0px",
+        "display": "flex"
+      }
+    ],
+    "links": [
+      {
+        "color": "rgb(255, 255, 255)",
+        "children": [
+          {
+            "tag": "SPAN",
+            "color": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "SPAN",
+            "color": "rgb(30, 41, 59)"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "x": 256,
+        "y": 527.578125,
+        "width": 373.328125,
+        "margin": "0px"
+      },
+      {
+        "x": 645.328125,
+        "y": 527.578125,
+        "width": 373.328125,
+        "margin": "0px"
+      },
+      {
+        "x": 1034.65625,
+        "y": 527.578125,
+        "width": 373.34375,
+        "margin": "0px"
+      }
+    ]
+  },
+  "config": {
+    "version": "6.19.0",
+    "api_prefix": "/gradio_api",
+    "mode": "blocks",
+    "app_id": 15862950870348044000,
+    "dev_mode": false,
+    "vibe_mode": false,
+    "analytics_enabled": false,
+    "components": [
+      {
+        "id": 1,
+        "type": "row",
+        "props": {
+          "variant": "default",
+          "visible": true,
+          "elem_id": "od-shell",
+          "elem_classes": [],
+          "equal_height": false,
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "row",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "b190aa31d93dc49e50346ec3e1b2193f2f597629b199999068f9633dc7b390a4",
+        "key": null
+      },
+      {
+        "id": 2,
+        "type": "html",
+        "props": {
+          "_retryable": false,
+          "_undoable": false,
+          "likeable": false,
+          "streamable": false,
+          "value": "<aside class=\"sidebar\" aria-label=\"主导航\"><div class=\"brand\"><div class=\"brand-mark\" aria-hidden=\"true\">CC</div><div><span class=\"brand-title\">合同合规审查</span><span class=\"brand-subtitle\">合同审查工作台</span></div></div><nav><p class=\"nav-label\">工作台</p><ul class=\"nav-list\"><li><a class=\"nav-link\" href=\"/\"><span class=\"nav-index\">01</span><span>首页／仪表板</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">02</span><span>合同上传与审阅</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">03</span><span>实时审查</span></a></li><li><a class=\"nav-link\" href=\"/collaboration/\" aria-current=\"page\"><span class=\"nav-index\">04</span><span>协作审查</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">05</span><span>合规报告</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">06</span><span>版本对比</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">07</span><span>数据可视化</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">08</span><span>资料库</span></a></li><li><a class=\"nav-link\" href=\"#\" aria-disabled=\"true\" title=\"本原型尚未挂载此页面\"><span class=\"nav-index\">09</span><span>履约提醒</span></a></li></ul></nav><p class=\"sidebar-foot\">规则信号与模型建议独立保留，所有结果均需人工复核。</p></aside>",
+          "html_template": "${value}",
+          "css_template": "",
+          "js_on_load": "element.addEventListener('click', function() { trigger('click') });",
+          "apply_default_css": true,
+          "show_label": false,
+          "visible": true,
+          "elem_classes": [
+            "od-sidebar-container"
+          ],
+          "preserved_by_key": [
+            "value"
+          ],
+          "container": false,
+          "padding": false,
+          "autoscroll": false,
+          "buttons": [],
+          "props": {},
+          "name": "html",
+          "_selectable": false,
+          "component_class_name": "HTML",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "a91c24e9052a0893c2843e615ea1766cfbad235847c8279826dba8832fdeec7a",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "<p>Hello</p>"
+      },
+      {
+        "id": 3,
+        "type": "column",
+        "props": {
+          "scale": 1,
+          "min_width": 0,
+          "variant": "default",
+          "visible": true,
+          "elem_id": "od-main",
+          "elem_classes": [],
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "column",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "7ada1f8624e8475e3dc14fa4d052ffe56b43ffd767f9115656fd62615c7aa679",
+        "key": null
+      },
+      {
+        "id": 4,
+        "type": "html",
+        "props": {
+          "_retryable": false,
+          "_undoable": false,
+          "likeable": false,
+          "streamable": false,
+          "value": "<header class=\"topbar\"><span class=\"breadcrumb\">工作台 / Multi-Agent 协作审查</span><div class=\"topbar-meta\"><span class=\"status-pill status-ready\">真实结果</span></div></header>",
+          "html_template": "${value}",
+          "css_template": "",
+          "js_on_load": "element.addEventListener('click', function() { trigger('click') });",
+          "apply_default_css": true,
+          "show_label": false,
+          "visible": true,
+          "elem_classes": [
+            "od-topbar"
+          ],
+          "preserved_by_key": [
+            "value"
+          ],
+          "container": false,
+          "padding": false,
+          "autoscroll": false,
+          "buttons": [],
+          "props": {},
+          "name": "html",
+          "_selectable": false,
+          "component_class_name": "HTML",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "a91c24e9052a0893c2843e615ea1766cfbad235847c8279826dba8832fdeec7a",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "<p>Hello</p>"
+      },
+      {
+        "id": 5,
+        "type": "column",
+        "props": {
+          "scale": 1,
+          "min_width": 320,
+          "variant": "default",
+          "visible": true,
+          "elem_id": "od-page",
+          "elem_classes": [],
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "column",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "7ada1f8624e8475e3dc14fa4d052ffe56b43ffd767f9115656fd62615c7aa679",
+        "key": null
+      },
+      {
+        "id": 6,
+        "type": "html",
+        "props": {
+          "_retryable": false,
+          "_undoable": false,
+          "likeable": false,
+          "streamable": false,
+          "value": "<header class=\"page-head\"><div><p class=\"eyebrow\">结果边界</p><h1>Multi-Agent 协作审查</h1><p class=\"page-lead\">三个 Specialist 独立展示本次实际状态与返回值；模型建议单独呈现。</p></div></header>",
+          "html_template": "${value}",
+          "css_template": "",
+          "js_on_load": "element.addEventListener('click', function() { trigger('click') });",
+          "apply_default_css": true,
+          "show_label": false,
+          "visible": true,
+          "elem_classes": [
+            "od-heading"
+          ],
+          "preserved_by_key": [
+            "value"
+          ],
+          "container": false,
+          "padding": false,
+          "autoscroll": false,
+          "buttons": [],
+          "props": {},
+          "name": "html",
+          "_selectable": false,
+          "component_class_name": "HTML",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "a91c24e9052a0893c2843e615ea1766cfbad235847c8279826dba8832fdeec7a",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "<p>Hello</p>"
+      },
+      {
+        "id": 7,
+        "type": "html",
+        "props": {
+          "_retryable": false,
+          "_undoable": false,
+          "likeable": false,
+          "streamable": false,
+          "html_template": "${value}",
+          "css_template": "",
+          "js_on_load": "element.addEventListener('click', function() { trigger('click') });",
+          "apply_default_css": true,
+          "show_label": false,
+          "visible": true,
+          "elem_id": "prototype-input",
+          "elem_classes": [
+            "od-html"
+          ],
+          "preserved_by_key": [
+            "value"
+          ],
+          "container": false,
+          "padding": false,
+          "autoscroll": false,
+          "buttons": [],
+          "props": {},
+          "name": "html",
+          "_selectable": false,
+          "component_class_name": "HTML",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "a91c24e9052a0893c2843e615ea1766cfbad235847c8279826dba8832fdeec7a",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "<p>Hello</p>"
+      },
+      {
+        "id": 8,
+        "type": "row",
+        "props": {
+          "variant": "default",
+          "visible": true,
+          "elem_classes": [
+            "specialist-grid"
+          ],
+          "equal_height": false,
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "row",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "b190aa31d93dc49e50346ec3e1b2193f2f597629b199999068f9633dc7b390a4",
+        "key": null
+      },
+      {
+        "id": 9,
+        "type": "column",
+        "props": {
+          "scale": 1,
+          "min_width": 0,
+          "variant": "default",
+          "visible": true,
+          "elem_id": "prototype-extractor",
+          "elem_classes": [
+            "specialist-card"
+          ],
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "column",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "7ada1f8624e8475e3dc14fa4d052ffe56b43ffd767f9115656fd62615c7aa679",
+        "key": null
+      },
+      {
+        "id": 10,
+        "type": "markdown",
+        "props": {
+          "value": "## 条款抽取 Specialist",
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 11,
+        "type": "markdown",
+        "props": {
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_id": "prototype-extractor-status",
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 12,
+        "type": "accordion",
+        "props": {
+          "label": "实际返回 JSON",
+          "open": false,
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [],
+          "name": "accordion",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "d40ced4ad631813f82a5f45d682ab12df7f99e9369ab00272ac8385f272de16e",
+        "key": null
+      },
+      {
+        "id": 13,
+        "type": "json",
+        "props": {
+          "value": {},
+          "show_label": true,
+          "container": true,
+          "min_width": 160,
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "open": false,
+          "show_indices": false,
+          "max_height": 500,
+          "buttons": [
+            "copy"
+          ],
+          "name": "json",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "5720be5abd5ba5e0d766dd0c4ee62ca7efd13daa16b738cc78ea8fe818315979",
+        "key": null,
+        "api_info": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "api_info_as_input": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "api_info_as_output": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "example_inputs": {
+          "foo": "bar"
+        }
+      },
+      {
+        "id": 14,
+        "type": "column",
+        "props": {
+          "scale": 1,
+          "min_width": 0,
+          "variant": "default",
+          "visible": true,
+          "elem_id": "prototype-compliance",
+          "elem_classes": [
+            "specialist-card"
+          ],
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "column",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "7ada1f8624e8475e3dc14fa4d052ffe56b43ffd767f9115656fd62615c7aa679",
+        "key": null
+      },
+      {
+        "id": 15,
+        "type": "markdown",
+        "props": {
+          "value": "## 合规校验 Specialist",
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 16,
+        "type": "markdown",
+        "props": {
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_id": "prototype-compliance-status",
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 17,
+        "type": "accordion",
+        "props": {
+          "label": "实际返回 JSON",
+          "open": false,
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [],
+          "name": "accordion",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "d40ced4ad631813f82a5f45d682ab12df7f99e9369ab00272ac8385f272de16e",
+        "key": null
+      },
+      {
+        "id": 18,
+        "type": "json",
+        "props": {
+          "value": {},
+          "show_label": true,
+          "container": true,
+          "min_width": 160,
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "open": false,
+          "show_indices": false,
+          "max_height": 500,
+          "buttons": [
+            "copy"
+          ],
+          "name": "json",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "5720be5abd5ba5e0d766dd0c4ee62ca7efd13daa16b738cc78ea8fe818315979",
+        "key": null,
+        "api_info": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "api_info_as_input": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "api_info_as_output": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "example_inputs": {
+          "foo": "bar"
+        }
+      },
+      {
+        "id": 19,
+        "type": "column",
+        "props": {
+          "scale": 1,
+          "min_width": 0,
+          "variant": "default",
+          "visible": true,
+          "elem_id": "prototype-reporter",
+          "elem_classes": [
+            "specialist-card"
+          ],
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "column",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "7ada1f8624e8475e3dc14fa4d052ffe56b43ffd767f9115656fd62615c7aa679",
+        "key": null
+      },
+      {
+        "id": 20,
+        "type": "markdown",
+        "props": {
+          "value": "## 报告生成 Specialist",
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 21,
+        "type": "markdown",
+        "props": {
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_id": "prototype-reporter-status",
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 22,
+        "type": "accordion",
+        "props": {
+          "label": "实际返回 JSON",
+          "open": false,
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [],
+          "name": "accordion",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "d40ced4ad631813f82a5f45d682ab12df7f99e9369ab00272ac8385f272de16e",
+        "key": null
+      },
+      {
+        "id": 23,
+        "type": "json",
+        "props": {
+          "value": {},
+          "show_label": true,
+          "container": true,
+          "min_width": 160,
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "open": false,
+          "show_indices": false,
+          "max_height": 500,
+          "buttons": [
+            "copy"
+          ],
+          "name": "json",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "5720be5abd5ba5e0d766dd0c4ee62ca7efd13daa16b738cc78ea8fe818315979",
+        "key": null,
+        "api_info": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "api_info_as_input": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "api_info_as_output": {
+          "type": {},
+          "description": "any valid json"
+        },
+        "example_inputs": {
+          "foo": "bar"
+        }
+      },
+      {
+        "id": 24,
+        "type": "html",
+        "props": {
+          "_retryable": false,
+          "_undoable": false,
+          "likeable": false,
+          "streamable": false,
+          "html_template": "${value}",
+          "css_template": "",
+          "js_on_load": "element.addEventListener('click', function() { trigger('click') });",
+          "apply_default_css": true,
+          "show_label": false,
+          "visible": true,
+          "elem_id": "prototype-events",
+          "elem_classes": [
+            "od-html"
+          ],
+          "preserved_by_key": [
+            "value"
+          ],
+          "container": false,
+          "padding": false,
+          "autoscroll": false,
+          "buttons": [],
+          "props": {},
+          "name": "html",
+          "_selectable": false,
+          "component_class_name": "HTML",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "a91c24e9052a0893c2843e615ea1766cfbad235847c8279826dba8832fdeec7a",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "<p>Hello</p>"
+      },
+      {
+        "id": 25,
+        "type": "column",
+        "props": {
+          "scale": 1,
+          "min_width": 320,
+          "variant": "default",
+          "visible": true,
+          "elem_classes": [
+            "panel"
+          ],
+          "show_progress": false,
+          "preserved_by_key": [],
+          "name": "column",
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": true,
+        "component_class_id": "7ada1f8624e8475e3dc14fa4d052ffe56b43ffd767f9115656fd62615c7aa679",
+        "key": null
+      },
+      {
+        "id": 26,
+        "type": "markdown",
+        "props": {
+          "value": "## 图后 LLM 独立结果",
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 27,
+        "type": "markdown",
+        "props": {
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_id": "prototype-llm",
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      },
+      {
+        "id": 28,
+        "type": "markdown",
+        "props": {
+          "value": "以上为原始已保存结果的真实模型和用量，规则节点未分摊模型 token。",
+          "show_label": false,
+          "rtl": false,
+          "latex_delimiters": [
+            {
+              "left": "$$",
+              "right": "$$",
+              "display": true
+            }
+          ],
+          "visible": true,
+          "elem_classes": [],
+          "preserved_by_key": [
+            "value"
+          ],
+          "sanitize_html": true,
+          "line_breaks": false,
+          "header_links": false,
+          "container": false,
+          "padding": false,
+          "name": "markdown",
+          "_selectable": false,
+          "i18n": null,
+          "i18n_store": {
+            "subscribe": null
+          }
+        },
+        "skip_api": false,
+        "component_class_id": "e65e0d7bb3fb609672d2c2fba4976b7d78e90b8d7e0ba30afcd038d3a4b33de3",
+        "key": null,
+        "api_info": {
+          "type": "string"
+        },
+        "api_info_as_input": {
+          "type": "string"
+        },
+        "api_info_as_output": {
+          "type": "string"
+        },
+        "example_inputs": "# Hello!"
+      }
+    ],
+    "css": ":root {\n  --brand-blue: #1E3A8A;\n  --brand-blue-strong: #172D6B;\n  --brand-blue-soft: #E9EEF9;\n  --brand-green: #0F766E;\n  --brand-green-soft: #E5F3F1;\n  --risk-high: #B91C1C;\n  --risk-high-soft: #FBEAEA;\n  --risk-medium: #C2410C;\n  --risk-medium-soft: #FFF0E8;\n  --risk-low: #0F766E;\n  --risk-low-soft: #E5F3F1;\n  --ink: #0F172A;\n  --body: #475569;\n  --muted: #475569;\n  --background: #F8FAFC;\n  --surface: #FFFFFF;\n  --surface-subtle: #F1F5F9;\n  --line: #CBD5E1;\n  --line-strong: #64748B;\n  --disabled-surface: #E2E8F0;\n  --disabled-text: #475569;\n  --font-body: Inter, \"Source Han Sans SC\", \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;\n  --font-display: Inter, \"Source Han Sans SC\", \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", sans-serif;\n  --font-mono: \"Roboto Mono\", Consolas, \"SFMono-Regular\", monospace;\n  --space-1: 4px;\n  --space-2: 8px;\n  --space-3: 12px;\n  --space-4: 16px;\n  --space-5: 24px;\n  --space-6: 32px;\n  --radius-badge: 4px;\n  --radius-button: 8px;\n  --radius-card: 12px;\n  --shadow-card: 0 2px 8px rgba(15,23,42,.04);\n  --shadow-focus: 0 0 0 3px rgba(30,58,138,.28);\n  --transition-fast: 180ms ease;\n}\n\n* { box-sizing: border-box; }\nhtml { background: var(--background); }\nbody {\n  min-width: 1180px;\n  margin: 0;\n  color: var(--body);\n  background: var(--background);\n  font-family: var(--font-body);\n  font-size: 16px;\n  line-height: 1.65;\n  -webkit-font-smoothing: antialiased;\n  text-rendering: optimizeLegibility;\n}\nbutton, input, select, textarea { font: inherit; }\nbutton, a, select, summary { -webkit-tap-highlight-color: transparent; }\na { color: var(--brand-blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }\na:hover { color: var(--brand-blue-strong); }\n:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }\n.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }\n.numeric, code, pre { font-family: var(--font-mono); }\n\n.app-shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; }\n.sidebar {\n  position: sticky;\n  top: 0;\n  z-index: 5;\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n  max-height: 100vh;\n  padding: var(--space-5) var(--space-3);\n  overflow-y: auto;\n  color: var(--surface);\n  background: var(--brand-blue);\n}\n.brand { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-2) var(--space-5); border-bottom: 1px solid color-mix(in srgb, var(--surface) 24%, transparent); }\n.brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid color-mix(in srgb, var(--surface) 44%, transparent); border-radius: var(--radius-button); color: var(--surface); font-family: var(--font-display); font-weight: 700; letter-spacing: .02em; }\n.brand-title { display: block; color: var(--surface); font-size: 16px; font-weight: 700; line-height: 1.35; }\n.brand-subtitle { display: block; color: color-mix(in srgb, var(--surface) 72%, transparent); font-size: 14px; line-height: 1.4; }\n.nav-list { display: grid; gap: var(--space-1); padding: var(--space-4) 0; list-style: none; }\n.nav-label { margin: var(--space-2) var(--space-2) var(--space-1); color: color-mix(in srgb, var(--surface) 68%, transparent); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }\n.nav-link { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; min-height: 42px; gap: var(--space-2); padding: 0 var(--space-2); border-left: 3px solid transparent; color: color-mix(in srgb, var(--surface) 90%, transparent); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast); }\n.nav-link:hover { color: var(--surface); background: color-mix(in srgb, var(--surface) 12%, transparent); }\n.nav-link[aria-current=\"page\"] { border-left-color: var(--surface); color: var(--surface); background: color-mix(in srgb, var(--surface) 16%, transparent); font-weight: 700; }\n.nav-index { color: var(--surface); font-family: var(--font-mono); font-size: 14px; }\n.sidebar-foot { margin-top: auto; padding: var(--space-4) var(--space-2) 0; border-top: 1px solid color-mix(in srgb, var(--surface) 24%, transparent); color: color-mix(in srgb, var(--surface) 76%, transparent); font-size: 14px; line-height: 1.55; }\n.sidebar :focus-visible { outline-color: var(--surface); }\n\n.main { min-width: 0; }\n.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: var(--space-4); padding: 0 var(--space-6); border-bottom: 1px solid var(--line); background: var(--surface); }\n.breadcrumb { color: var(--muted); font-size: 14px; }\n.topbar-meta { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }\n.page { width: min(100%, 1440px); margin: 0 auto; padding: var(--space-6); }\n.page > section + section { margin-top: var(--space-5); }\n.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }\n.eyebrow { margin: 0 0 var(--space-1); color: var(--brand-blue); font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }\nh1, h2, h3, p { margin: 0; overflow-wrap: anywhere; }\nh1 { color: var(--ink); font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }\nh2 { color: var(--ink); font-size: 18px; font-weight: 700; line-height: 1.45; }\nh3 { color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.5; }\n.page-lead { max-width: 72ch; margin-top: var(--space-2); color: var(--body); font-size: 16px; }\n.caption, .helper, .source-note { color: var(--muted); font-size: 14px; line-height: 1.55; }\n.source-note { overflow-wrap: anywhere; padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-button); background: var(--surface-subtle); }\n.source-note strong { color: var(--ink); }\n\n.stack { display: grid; gap: var(--space-4); }\n.stack-tight { display: grid; gap: var(--space-2); }\n.row { display: flex; align-items: center; gap: var(--space-3); }\n.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }\n.cluster { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }\n.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }\n.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }\n.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }\n.split-7-5 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr); gap: var(--space-5); }\n.split-3-2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: var(--space-5); }\n.panel { min-width: 0; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }\n.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }\n.panel-title { color: var(--ink); font-size: 18px; font-weight: 700; }\n.panel-subtitle { margin-top: var(--space-1); color: var(--muted); font-size: 14px; }\n.panel-flat { box-shadow: none; }\n.panel-muted { background: var(--surface-subtle); }\n\n.metric-card { min-height: 154px; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }\n.metric-card[data-kind=\"business\"] { background: var(--surface-subtle); }\n.metric-label { color: var(--muted); font-size: 14px; font-weight: 600; }\n.metric-value { display: block; margin: var(--space-2) 0; color: var(--ink); font-family: var(--font-mono); font-size: 30px; font-weight: 700; line-height: 1.15; white-space: nowrap; }\n.metric-card[data-kind=\"business\"] .metric-value { color: var(--body); }\n.metric-desc { color: var(--body); font-size: 14px; line-height: 1.55; }\n.metric-unit { color: var(--muted); font-size: 14px; }\n\n.status-pill, .badge, .tag { display: inline-flex; align-items: center; min-height: 26px; gap: 6px; padding: 3px 8px; border: 1px solid var(--line); border-radius: var(--radius-badge); color: var(--body); background: var(--surface); font-size: 14px; font-weight: 700; line-height: 1.35; }\n.status-pill::before { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); content: \"\"; }\n.status-stub { border-color: var(--line-strong); color: var(--body); background: var(--surface-subtle); }\n.status-stub::before { background: var(--body); }\n.status-ready { border-color: var(--brand-green); color: var(--brand-green); background: var(--brand-green-soft); }\n.status-ready::before { background: var(--brand-green); }\n.risk-high { border-color: var(--risk-high); color: var(--risk-high); background: var(--risk-high-soft); }\n.risk-medium { border-color: var(--risk-medium); color: var(--risk-medium); background: var(--risk-medium-soft); }\n.risk-low { border-color: var(--risk-low); color: var(--risk-low); background: var(--risk-low-soft); }\n.tag { color: var(--brand-blue); background: var(--brand-blue-soft); border-color: color-mix(in srgb, var(--brand-blue) 34%, var(--line)); }\n\n.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; gap: var(--space-2); padding: 0 var(--space-4); border: 1px solid transparent; border-radius: var(--radius-button); color: var(--ink); background: var(--surface); font-size: 14px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast); }\n.btn-primary { border-color: var(--brand-blue); color: var(--surface); background: var(--brand-blue); }\n.btn-primary:hover { color: var(--surface); background: var(--brand-blue-strong); transform: translateY(-1px); }\n.btn-secondary { border-color: var(--line-strong); color: var(--brand-blue); background: var(--surface); }\n.btn-secondary:hover { border-color: var(--brand-blue); color: var(--brand-blue-strong); background: var(--brand-blue-soft); }\n.btn-quiet { border-color: transparent; color: var(--brand-blue); background: transparent; }\n.btn-quiet:hover { color: var(--brand-blue-strong); background: var(--brand-blue-soft); }\n.btn[disabled], .btn.is-disabled { border-color: var(--line); color: var(--disabled-text); background: var(--disabled-surface); box-shadow: none; cursor: not-allowed; transform: none; }\n.button-note { display: block; max-width: 32ch; margin-top: var(--space-2); color: var(--muted); font-size: 14px; line-height: 1.5; }\n\n.form-grid { display: grid; gap: var(--space-4); }\n.field { display: grid; gap: var(--space-2); }\n.field label { color: var(--ink); font-size: 14px; font-weight: 700; }\n.field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-button); color: var(--ink); background: var(--surface); }\n.field textarea { min-height: 110px; resize: vertical; }\n.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brand-blue); outline: none; box-shadow: var(--shadow-focus); }\n.field input:disabled, .field select:disabled, .field textarea:disabled { color: var(--disabled-text); background: var(--disabled-surface); cursor: not-allowed; }\n.dropzone { display: grid; min-height: 210px; place-items: center; padding: var(--space-5); border: 2px dashed var(--line-strong); border-radius: var(--radius-card); color: var(--body); background: var(--surface-subtle); text-align: center; }\n.dropzone svg { width: 34px; height: 34px; margin-bottom: var(--space-3); color: var(--brand-blue); }\n\n.data-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }\n.data-table { width: 100%; border-collapse: collapse; table-layout: fixed; }\n.data-table th, .data-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); color: var(--body); font-size: 14px; line-height: 1.5; text-align: left; vertical-align: top; overflow-wrap: anywhere; }\n.data-table th { color: var(--ink); background: var(--surface-subtle); font-weight: 700; }\n.data-table tr:last-child td { border-bottom: 0; }\n.data-table tbody tr { transition: background-color var(--transition-fast); }\n.data-table tbody tr:hover { background: var(--brand-blue-soft); }\n.data-table button { min-height: 32px; padding: 0 var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-badge); color: var(--brand-blue); background: var(--surface); cursor: pointer; }\n.data-table button:hover { border-color: var(--brand-blue); background: var(--brand-blue-soft); }\n.table-title { color: var(--ink); font-weight: 700; }\n.table-id { color: var(--muted); font-family: var(--font-mono); font-size: 14px; }\nspan.table-title, span.table-id { display: block; }\nspan.table-id { margin-top: var(--space-1); }\n\n.document-scroll { min-height: 500px; max-height: 590px; padding: var(--space-5); overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-card); color: var(--ink); background: var(--surface); font-family: var(--font-mono); font-size: 14px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }\n.document-scroll mark { padding: 0 2px; border-radius: 2px; color: var(--ink); background: var(--brand-blue-soft); }\n.document-scroll .annotation { display: inline; padding: 0 2px; border-bottom: 2px solid var(--brand-blue); color: var(--ink); background: var(--brand-blue-soft); }\n.legend { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-3) 0; color: var(--body); font-size: 14px; }\n.legend-item { display: inline-flex; align-items: center; gap: var(--space-2); }\n.legend-mark { width: 18px; height: 12px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--brand-blue-soft); }\n.legend-add { background: var(--brand-green-soft); border-color: var(--brand-green); }\n.legend-remove { border-color: var(--risk-high); background: var(--risk-high-soft); text-decoration: line-through; }\n.legend-change { background: var(--risk-medium-soft); border-color: var(--risk-medium); }\n\n.tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--line); }\n.tab { min-height: 42px; padding: 0 var(--space-3); border: 0; border-bottom: 3px solid transparent; color: var(--body); background: transparent; font-size: 14px; font-weight: 700; cursor: pointer; }\n.tab:hover { color: var(--brand-blue-strong); background: var(--brand-blue-soft); }\n.tab[aria-selected=\"true\"] { border-bottom-color: var(--brand-blue); color: var(--brand-blue); }\n.tab-panel { padding-top: var(--space-4); }\n.tab-panel[hidden] { display: none; }\n\n.empty-state { display: grid; min-height: 260px; place-items: center; padding: var(--space-6); border: 1px dashed var(--line-strong); border-radius: var(--radius-card); background: var(--surface-subtle); text-align: center; }\n.empty-state-inner { max-width: 48ch; }\n.empty-icon { display: grid; width: 48px; height: 48px; margin: 0 auto var(--space-3); place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--brand-blue); background: var(--surface); }\n.empty-state h2 { margin-bottom: var(--space-2); }\n.empty-state p { color: var(--body); font-size: 15px; }\n.empty-state .helper { margin-top: var(--space-3); }\n\n.specialist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }\n.specialist-card { display: grid; align-content: start; min-height: 290px; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-card); }\n.json-box { max-height: 150px; margin: 0; padding: var(--space-3); overflow: auto; border: 1px solid var(--line); border-radius: var(--radius-button); color: var(--body); background: var(--surface-subtle); font-family: var(--font-mono); font-size: 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }\n.event-list { display: grid; gap: var(--space-2); padding: 0; list-style: none; }\n.event-list li { padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-button); color: var(--body); background: var(--surface-subtle); font-family: var(--font-mono); font-size: 14px; }\n\n.role-card { padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }\n.role-card p { margin-top: var(--space-2); color: var(--body); font-size: 14px; }\n.law-list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }\n.law-list li { padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-button); color: var(--body); background: var(--surface-subtle); font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }\ndetails { border: 1px solid var(--line); border-radius: var(--radius-button); background: var(--surface); }\nsummary { padding: var(--space-3) var(--space-4); color: var(--ink); font-size: 14px; font-weight: 700; cursor: pointer; }\ndetails > div { padding: 0 var(--space-4) var(--space-4); }\n\n.chart-card { min-height: 330px; }\n.chart { display: grid; gap: 12px; margin-top: var(--space-4); }\n.bar-row { display: grid; grid-template-columns: minmax(78px, 1.1fr) minmax(130px, 4fr) minmax(54px, .8fr); align-items: center; gap: var(--space-3); }\n.bar-label { color: var(--body); font-size: 14px; overflow-wrap: anywhere; }\n.bar-track { height: 16px; overflow: hidden; border-radius: var(--radius-badge); background: var(--surface-subtle); }\n.bar { width: calc(var(--v) / var(--max) * 100%); min-width: 2px; height: 100%; border-radius: var(--radius-badge); background: var(--brand-blue); }\n.bar.secondary { background: var(--brand-green); }\n.bar.medium { background: var(--brand-blue); }\n.bar.high { background: var(--brand-green); }\n.bar-value { color: var(--ink); font-family: var(--font-mono); font-size: 14px; text-align: right; white-space: nowrap; }\n.chart-note { margin-top: var(--space-3); color: var(--muted); font-size: 14px; }\n\n.comparison-slot { display: grid; min-height: 380px; place-items: center; padding: var(--space-5); border: 2px dashed var(--line-strong); border-radius: var(--radius-card); background: var(--surface-subtle); text-align: center; }\n.comparison-slot h2 { margin-top: var(--space-3); }\n.filter-row { display: grid; grid-template-columns: minmax(240px, 1fr) 200px auto; align-items: end; gap: var(--space-3); }\n.notice { padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-button); color: var(--body); background: var(--surface-subtle); font-size: 14px; }\n.notice strong { color: var(--ink); }\n.divider { height: 1px; margin: var(--space-4) 0; background: var(--line); }\n\n@media (max-width: 1360px) {\n  body { min-width: 1100px; }\n  .page { padding: var(--space-5); }\n  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n  .split-7-5, .split-3-2 { grid-template-columns: minmax(0, 1fr); }\n}\n@media (max-width: 1180px) {\n  .app-shell { grid-template-columns: 200px minmax(0, 1fr); }\n  .sidebar { padding-inline: var(--space-2); }\n  .page { padding: var(--space-4); }\n  .grid-3, .specialist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n  .topbar { padding-inline: var(--space-4); }\n}\n\n.gradio-container { max-width: none !important; padding: 0 !important; margin: 0 !important; background: var(--background); }\n.gradio-container .main { padding: 0 !important; }\n#od-shell { display: grid !important; grid-template-columns: 224px minmax(0,1fr) !important; gap: 0 !important; width: 100%; align-items: start; }\n#od-shell > .od-sidebar-container { position: sticky; top: 0; width: 224px; min-width: 224px; padding: 0 !important; margin: 0 !important; border: 0 !important; background: var(--brand-blue); }\n#od-shell > #od-main { min-width: 0 !important; width: 100%; padding: 0 !important; gap: 0 !important; }\n#od-main > .od-topbar { padding: 0 !important; border: 0 !important; }\n#od-page { gap: 24px !important; width: 100%; max-width: 1440px; padding: 32px !important; }\n#od-page > .od-heading { padding: 0 !important; border: 0 !important; }\n#od-page .page-head { margin-bottom: 0; }\n#od-page .panel, #od-page .specialist-card { padding: 24px !important; gap: 12px !important; }\n#od-page .specialist-grid { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important; align-items: stretch; }\n#od-page .specialist-grid > .specialist-card { min-width: 0 !important; width: 100%; }\n#od-page .specialist-card .prose, #od-page .panel .prose { font-size: 14px; }\n#od-page .specialist-card h2 { font-size: 18px; }\n#od-page .specialist-card .block { min-width: 0; }\n#od-page .json-box { font-size: 14px; }\n#od-page .event-list { margin: 0; }\n#od-page .od-html { padding: 0 !important; border: 0 !important; background: transparent !important; }\n#od-page .od-html .panel { margin: 0; }\n.od-sidebar-container .sidebar { width: 224px; }\n.od-sidebar-container .sidebar a { color: white; }\n.od-sidebar-container .sidebar a[aria-disabled=true] { cursor: default; }\nfooter { display: none !important; }\n@media (max-width: 1360px) { #od-page { padding: 24px !important; } }\n",
+    "connect_heartbeat": false,
+    "js": "",
+    "head": "",
+    "title": "协作审查｜合同合规审查系统",
+    "space_id": null,
+    "enable_queue": true,
+    "show_error": false,
+    "footer_links": [],
+    "is_colab": false,
+    "max_file_size": null,
+    "stylesheets": [],
+    "theme": "base",
+    "protocol": "sse_v3",
+    "body_css": {
+      "body_background_fill": "white",
+      "body_text_color": "#1e293b",
+      "body_background_fill_dark": "#0a0f1e",
+      "body_text_color_dark": "#f1f5f9"
+    },
+    "fill_height": false,
+    "fill_width": true,
+    "theme_hash": "de9b9415ffc1774c51005afb8f60840d6b3d6eeb7dca679225772396baedbf76",
+    "pwa": false,
+    "pages": [
+      [
+        "",
+        "Home",
+        true
+      ]
+    ],
+    "page": {
+      "": {
+        "layout": {
+          "id": 0,
+          "children": [
+            {
+              "id": 1,
+              "children": [
+                {
+                  "id": 2,
+                  "children": []
+                },
+                {
+                  "id": 3,
+                  "children": [
+                    {
+                      "id": 4,
+                      "children": []
+                    },
+                    {
+                      "id": 5,
+                      "children": [
+                        {
+                          "id": 6,
+                          "children": []
+                        },
+                        {
+                          "id": 7,
+                          "children": []
+                        },
+                        {
+                          "id": 8,
+                          "children": [
+                            {
+                              "id": 9,
+                              "children": [
+                                {
+                                  "id": 10
+                                },
+                                {
+                                  "id": 11
+                                },
+                                {
+                                  "id": 12,
+                                  "children": [
+                                    {
+                                      "id": 13
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": 14,
+                              "children": [
+                                {
+                                  "id": 15
+                                },
+                                {
+                                  "id": 16
+                                },
+                                {
+                                  "id": 17,
+                                  "children": [
+                                    {
+                                      "id": 18
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "id": 19,
+                              "children": [
+                                {
+                                  "id": 20
+                                },
+                                {
+                                  "id": 21
+                                },
+                                {
+                                  "id": 22,
+                                  "children": [
+                                    {
+                                      "id": 23
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": 24,
+                          "children": []
+                        },
+                        {
+                          "id": 25,
+                          "children": [
+                            {
+                              "id": 26
+                            },
+                            {
+                              "id": 27
+                            },
+                            {
+                              "id": 28
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "components": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "dependencies": [
+          0
+        ]
+      }
+    },
+    "mcp_server": false,
+    "i18n_translations": null,
+    "dependencies": [
+      {
+        "id": 0,
+        "targets": [
+          [
+            0,
+            "load"
+          ]
+        ],
+        "inputs": [],
+        "outputs": [
+          7,
+          11,
+          16,
+          21,
+          13,
+          18,
+          23,
+          24,
+          27
+        ],
+        "backend_fn": true,
+        "js": null,
+        "queue": true,
+        "api_name": "false",
+        "api_description": null,
+        "scroll_to_output": false,
+        "show_progress": "hidden",
+        "show_progress_on": null,
+        "batch": false,
+        "max_batch_size": 4,
+        "cancels": [],
+        "types": {
+          "generator": false,
+          "cancel": false
+        },
+        "collects_event_data": false,
+        "trigger_after": null,
+        "trigger_only_on_success": false,
+        "trigger_only_on_failure": false,
+        "trigger_mode": "once",
+        "api_visibility": "private",
+        "rendered_in": null,
+        "render_id": null,
+        "connection": "sse",
+        "time_limit": null,
+        "stream_every": 0.5,
+        "event_specific_args": null,
+        "component_prop_inputs": [],
+        "js_implementation": null
+      }
+    ],
+    "layout": {
+      "id": 0,
+      "children": [
+        {
+          "id": 1,
+          "children": [
+            {
+              "id": 2,
+              "children": []
+            },
+            {
+              "id": 3,
+              "children": [
+                {
+                  "id": 4,
+                  "children": []
+                },
+                {
+                  "id": 5,
+                  "children": [
+                    {
+                      "id": 6,
+                      "children": []
+                    },
+                    {
+                      "id": 7,
+                      "children": []
+                    },
+                    {
+                      "id": 8,
+                      "children": [
+                        {
+                          "id": 9,
+                          "children": [
+                            {
+                              "id": 10
+                            },
+                            {
+                              "id": 11
+                            },
+                            {
+                              "id": 12,
+                              "children": [
+                                {
+                                  "id": 13
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": 14,
+                          "children": [
+                            {
+                              "id": 15
+                            },
+                            {
+                              "id": 16
+                            },
+                            {
+                              "id": 17,
+                              "children": [
+                                {
+                                  "id": 18
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": 19,
+                          "children": [
+                            {
+                              "id": 20
+                            },
+                            {
+                              "id": 21
+                            },
+                            {
+                              "id": 22,
+                              "children": [
+                                {
+                                  "id": 23
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": 24,
+                      "children": []
+                    },
+                    {
+                      "id": 25,
+                      "children": [
+                        {
+                          "id": 26
+                        },
+                        {
+                          "id": 27
+                        },
+                        {
+                          "id": 28
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "username": null,
+    "deep_link_state": "none",
+    "current_page": "",
+    "root": "http://127.0.0.1:17861/collaboration"
+  }
+}

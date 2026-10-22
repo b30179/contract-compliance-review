@@ -1,0 +1,67 @@
+{
+  "name": "contract-compliance-desktop",
+  "version": "1.0.0",
+  "description": "合同合规审查系统的离线桌面原型设计令牌。",
+  "color": {
+    "primary": "#1E3A8A",
+    "secondary": "#0F766E",
+    "riskHigh": "#B91C1C",
+    "riskMedium": "#C2410C",
+    "riskLow": "#0F766E",
+    "text": "#475569",
+    "heading": "#0F172A",
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "border": "#CBD5E1",
+    "muted": "#475569",
+    "focus": "#1E3A8A",
+    "disabledSurface": "#E2E8F0",
+    "disabledText": "#475569",
+    "borderStrong": "#64748B"
+  },
+  "fontFamily": {
+    "chinese": "Source Han Sans SC, PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif",
+    "english": "Inter, Source Han Sans SC, PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif",
+    "numeric": "Roboto Mono, Consolas, SFMono-Regular, monospace",
+    "body": "Inter, Source Han Sans SC, PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif"
+  },
+  "fontSize": {
+    "caption": "14px",
+    "body": "16px",
+    "section": "18px",
+    "pageTitle": "28px",
+    "display": "36px"
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "12px",
+    "lg": "16px",
+    "xl": "24px",
+    "2xl": "32px"
+  },
+  "radius": {
+    "badge": "4px",
+    "button": "8px",
+    "card": "12px"
+  },
+  "border": {
+    "default": "1px solid #CBD5E1",
+    "strong": "1px solid #64748B"
+  },
+  "shadow": {
+    "card": "0 2px 8px rgba(15,23,42,.04)",
+    "focus": "0 0 0 3px rgba(30,58,138,.28)"
+  },
+  "layout": {
+    "sidebar": "224px",
+    "contentPadding": "32px",
+    "maxWidth": "1440px",
+    "minDesktop": "1280px"
+  },
+  "accessibility": {
+    "bodyContrast": "WCAG AA 4.5:1 minimum",
+    "controlMinHeight": "40px",
+    "focus": "visible outline and box-shadow"
+  }
+}

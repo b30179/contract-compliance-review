@@ -1,0 +1,108 @@
+"""Render completed rule results as evidence-labelled Markdown, without an LLM."""
+from __future__ import annotations
+
+from collections import Counter
+from html import escape
+from typing import Any
+
+from .state import AgentState, ReportUpdate
+
+
+def _plain(value: Any) -> str:
+    return escape(str(value), quote=False).replace("|", "\\|").replace("\r", "")
+
+
+def _excerpt(value: str, limit: int = 400) -> str:
+    result = value[:limit]
+    if len(value) > limit:
+        result += "\n（仅显示片段；完整原文可按偏移回溯。）"
+    return "\n".join("> " + _plain(line) for line in result.splitlines())
+
+
+def failure_markdown(state: AgentState) -> str:
+    """A minimal independent fallback if the report node itself raises."""
+    lines = ["# 合同规则审查故障报告", "", "当前为规则实现，未接 LLM。", "",
+             "审查未完成，不能据此作出合同合规结论。", "",
+             "合同标识：" + _plain(state.get("contract_id", "未提供")), "", "故障："]
+    for item in state.get("errors", []):
+        lines.append("- " + _plain(item.get("stage", "unknown")) + " / "
+                     + _plain(item.get("error_type", "Error")) + "："
+                     + _plain(item.get("message", "未提供")))
+    return "\n".join(lines) + "\n"
+
+
+def report_generator(state: AgentState) -> ReportUpdate:
+    if state.get("mode", "offline_stub") == "offline_stub":
+        return {"report_result": {"status": "stub", "markdown": None,
+                "message": "离线骨架模式：本次未生成合规报告。"}, "events": ["report_generator"]}
+    compliance = state.get("compliance_result", {})
+    extraction = state.get("extraction_result", {})
+    findings = compliance.get("findings", [])
+    incomplete = bool(state.get("errors")) or compliance.get("status") not in {"success", "empty"}
+    distribution = Counter(item.get("risk_level", "未判定") for item in findings)
+    signal_count = sum(item.get("risk_level") in {"高", "中", "低"} for item in findings)
+    source = state.get("source", {})
+    lines = ["# 合同规则审查报告", "", "当前为规则实现，未接 LLM。", "",
+             "- 合同：" + _plain(state.get("title", state.get("contract_id", "未提供"))),
+             "- 标识：" + _plain(state.get("contract_id", "未提供")),
+             "- 类型：" + _plain(state.get("type", "其他")),
+             "- 审查日期：" + _plain(state.get("review_date", "未提供")),
+             "- 文档性质：" + ("公开示范模板，非已签署交易合同" if state.get("document_status") == "public_template" else "未提供签署状态"),
+             "- 来源：" + _plain(source.get("upstream_url", source.get("path", "未提供"))),
+             "", "## 汇总", "",
+             f"抽取条款：{len(extraction.get('clauses', []))}；完成校验条款：{len(findings)}。", "",
+             "| 风险信号等级 | 条款数 |", "| --- | ---: |"]
+    lines.extend(f"| {label} | {distribution[label]} |" for label in ("高", "中", "低", "未判定"))
+    score = compliance.get("risk_score")
+    lines.extend(["", "规则风险指数：" + ("未判定（null）" if score is None else f"{score}/100") + "。",
+                  "指数是命中规则固定优先级权重的最大值；不是违法概率，也不是 CCL 的 0–4 上游评分。", ""])
+    if incomplete:
+        lines.append("审查未完成，部分阶段失败或被跳过；不能据此作出合规结论。")
+    elif not findings:
+        lines.append("未抽取到可校验条款，无法形成风险判断；这不表示合同无风险。")
+    elif not signal_count:
+        lines.append("本次规则未检出风险信号，不代表合同没有风险或审查通过，仍需人工审查。")
+    else:
+        lines.append(f"本次在 {signal_count} 条条款中检出待复核信号；应结合交易背景、完整原件和法律适用范围人工核对。")
+    rag = compliance.get("rag", {})
+    lines.extend(["", "## 检索边界", "",
+                  "候选法条仅表示词法相似，均为 candidate_only，未经适用性确认；相似度不是法律效力或风险概率。",
+                  "法规状态和日期来自本地来源快照；筛选结果不等于已联网核验审查日全部现行法律。",
+                  "检索配置：" + _plain(rag), "",
+                  "抽取 confidence 为结构/关键词规则启发值，未经概率校准；未判定不能当作低风险。"])
+    for warning in state.get("input_warnings", []):
+        lines.append("输入边界：" + _plain(warning))
+    if state.get("errors"):
+        lines.extend(["", "## 阶段故障", ""])
+        for item in state["errors"]:
+            lines.append("- " + _plain(item.get("stage")) + " / " + _plain(item.get("error_type"))
+                         + "：" + _plain(item.get("message")))
+    lines.extend(["", "## 条款级结果", ""])
+    for ordinal, finding in enumerate(findings, 1):
+        candidates = finding.get("candidates", [])
+        lines.extend([f"### {ordinal}. {_plain(finding.get('clause_type', '其他'))}", "",
+                      "原文偏移：[" + _plain(finding.get("start_offset", "未知")) + ", "
+                      + _plain(finding.get("end_offset", "未知")) + ")，按 Python Unicode 字符计数。", "",
+                      _excerpt(finding.get("text", "")), "",
+                      "风险等级：" + _plain(finding.get("risk_level", "未判定")) + "（规则信号）。", "",
+                      "审查意见：" + _plain(finding.get("opinion", "未提供规则意见，需人工复核。")), ""])
+        for rule in finding.get("matched_rules", []):
+            lines.append("- 命中规则：" + _plain(rule.get("rule_id", rule.get("id", "未知")))
+                         + "；原文证据：" + _plain(rule.get("matched_text", rule.get("evidence", "未提供"))))
+        if not candidates:
+            lines.append("依据法条：无匹配法条；未凑入无关条文。")
+        else:
+            lines.extend(["依据法条：以下均为检索候选，需核对适用性。", ""])
+            for candidate in candidates:
+                title = candidate.get("law_title", candidate.get("law_name", "未提供名称"))
+                article = candidate.get("article_number", candidate.get("article_no", "未提供条号"))
+                lines.append("- " + _plain(title) + " / " + _plain(article)
+                             + "；相似度：" + _plain(candidate.get("similarity", "未提供")) + "；candidate_only。")
+                lines.append(_excerpt(candidate.get("text", candidate.get("article_text", "")), 250))
+                lines.append("  来源：" + _plain(candidate.get("source", {})))
+        lines.append("")
+    lines.extend(["## 运行记录", "", "阶段：" + " → ".join(_plain(x) for x in state.get("events", [])), "",
+                  "耗时明细（秒，perf_counter）：" + _plain(state.get("timings", [])), ""])
+    return {"report_result": {"status": "error" if incomplete else "success",
+            "markdown": "\n".join(lines), "message": "报告含明确故障信息。" if incomplete else "规则审查报告已生成。"},
+            "events": ["report_generator"]}

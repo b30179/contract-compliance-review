@@ -1,0 +1,64 @@
+{
+  "captured_at_utc": "2026-10-22T11:12:10.663619+00:00",
+  "state": "no-key",
+  "source_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+  "source_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+  "review_id": "0794adcf-0b27-4d26-92b9-8620430287ca",
+  "click_to_report_seconds": 4.989672,
+  "browser_under_30_seconds": true,
+  "service_seconds": 3.578,
+  "timing_breakdown": {
+    "rule_seconds": 3.39,
+    "llm_seconds": 0.0,
+    "other_seconds": 0.188,
+    "total_seconds": 3.578,
+    "under_30_seconds": true,
+    "llm_budget_seconds": 24.0,
+    "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+  },
+  "llm_result": {
+    "status": "skipped",
+    "configured_model": "deepseek-flash",
+    "configured_provider": "deepseek",
+    "configured_protocol": "openai",
+    "model": null,
+    "mode_label": "真实离线规则版",
+    "fallback_reason": "未配置新命名的专用LLM key；自动降级真实规则。",
+    "attempted_calls": 0,
+    "successful_calls": 0,
+    "provider_response_calls": 0,
+    "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+    "usage": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    "suggestions": [],
+    "coverage": {},
+    "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。"
+  },
+  "rule_status": "success",
+  "specialist_statuses": {
+    "extraction_result": "success",
+    "compliance_result": "success",
+    "report_result": "success"
+  },
+  "actual_events": [
+    "supervisor",
+    "clause_extractor",
+    "compliance_checker",
+    "aggregate",
+    "report_generator",
+    "finalize"
+  ],
+  "report_download_sha256": "b16209450611c94b63570606dbc67321b4e8d852a32a93593d0419916fa6dd17",
+  "page_errors": [],
+  "browser_external_requests": [],
+  "browser_failed_requests": [
+    {
+      "url": "http://127.0.0.1:17860/gradio_api/queue/data?session_hash=89fljepx1o5",
+      "failure": "net::ERR_ABORTED"
+    }
+  ],
+  "browser_network_scope": "browser local-only; authorized backend provider request is recorded in llm_result and ledger, not browser network"
+}

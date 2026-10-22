@@ -1,0 +1,32 @@
+{
+  "changed_implementation_files": [
+    "src/api/app.py",
+    "src/services/llm.py",
+    "src/services/review.py",
+    "src/ui/app.py",
+    "tests/test_w3_llm.py",
+    "tests/test_w3_ui.py"
+  ],
+  "new_python_files": [
+    "tests/test_w31.py",
+    "scripts/authorized_w31.py",
+    "scripts/capture_w31_provider_docs.py",
+    "scripts/verify_w31_browser.py",
+    "scripts/write_w31_report.py"
+  ],
+  "final_health": {
+    "status": "ready",
+    "message": "当日法规索引已就绪，可以上传合同。",
+    "as_of": "2026-10-22",
+    "indexed_count": 23039,
+    "fingerprint": "2cb00315fd5d5761b4af8a4c4f41086e69d8bb0d9a592d8166130cd80bad1c88",
+    "preparation_seconds": 4.080549,
+    "mode": "auto",
+    "mode_label": "自动模式；LLM 未授权或不可用时使用真实离线规则"
+  },
+  "new_dependencies_installed": false,
+  "w4_started": false,
+  "real_model_requests": 4,
+  "actual_bill_cny": null,
+  "completion_claim": "W3.1 narrow supplement passed; official 7-function project not complete"
+}

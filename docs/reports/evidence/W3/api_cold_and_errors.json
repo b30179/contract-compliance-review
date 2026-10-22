@@ -1,0 +1,98 @@
+{
+  "captured_at_utc": "2026-10-21T16:03:03.372519+00:00",
+  "cases": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "json": {
+        "status": "preparing",
+        "message": "正在校验或创建当日法规索引；首次可能需要数分钟。",
+        "as_of": "2026-10-22",
+        "mode": "auto",
+        "mode_label": "自动模式；LLM 未授权或不可用时使用真实离线规则"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/review",
+      "filename": "unsupported.csv",
+      "bytes": 6,
+      "status": 415,
+      "elapsed_seconds": 2.836816,
+      "json": {
+        "detail": {
+          "code": "unsupported_format",
+          "message": "仅支持 UTF-8 TXT、DOCX 和有文字层的 PDF。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/review",
+      "filename": "empty.txt",
+      "bytes": 0,
+      "status": 422,
+      "elapsed_seconds": 0.045791,
+      "json": {
+        "detail": {
+          "code": "empty_file",
+          "message": "上传文件为空，请选择包含合同正文的文件。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/review",
+      "filename": "blank.txt",
+      "bytes": 5,
+      "status": 422,
+      "elapsed_seconds": 0.014685,
+      "json": {
+        "detail": {
+          "code": "empty_text",
+          "message": "文件没有可审查的合同正文。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/review",
+      "filename": "large.txt",
+      "bytes": 5242881,
+      "status": 413,
+      "elapsed_seconds": 26.880648,
+      "json": {
+        "detail": {
+          "code": "file_too_large",
+          "message": "文件超过 5 MiB 上限。"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/review",
+      "filename": "t20221017_2837494.txt",
+      "bytes": 15964,
+      "status": 503,
+      "elapsed_seconds": 0.010982,
+      "json": {
+        "detail": {
+          "code": "index_not_ready",
+          "message": "正在校验或创建当日法规索引；首次可能需要数分钟。"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/review/not-a-uuid",
+      "status": 404,
+      "json": {
+        "detail": {
+          "code": "review_not_found",
+          "message": "未找到该审查结果。"
+        }
+      }
+    }
+  ]
+}

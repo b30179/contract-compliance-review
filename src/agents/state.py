@@ -1,0 +1,89 @@
+"""Shared graph state; specialists own results and append diagnostic reducers."""
+
+from __future__ import annotations
+
+import operator
+from typing import Annotated, Any, Literal, TypedDict
+
+
+ContractType = Literal["采购", "销售", "劳务", "租赁", "其他"]
+StageStatus = Literal["stub", "success", "empty", "skipped", "error"]
+
+
+class ExtractionResult(TypedDict, total=False):
+    status: StageStatus
+    clauses: list[dict[str, Any]]
+    message: str
+    method: str
+
+
+class ComplianceResult(TypedDict, total=False):
+    status: StageStatus
+    findings: list[dict[str, Any]]
+    risk_score: float | None
+    law_ref: list[str | dict[str, Any]]
+    message: str
+    risk_score_scale: dict[str, Any] | str | None
+    risk_distribution: dict[str, int]
+    total_clauses: int
+    rag: dict[str, Any]
+    summary: dict[str, Any]
+
+
+class ReportResult(TypedDict, total=False):
+    status: StageStatus
+    markdown: str | None
+    message: str
+
+
+class ExtractionUpdate(TypedDict, total=False):
+    clauses: list[dict[str, Any]]
+    extraction_result: ExtractionResult
+    events: list[str]
+
+
+class ComplianceUpdate(TypedDict):
+    compliance_result: ComplianceResult
+    events: list[str]
+
+
+class ReportUpdate(TypedDict):
+    report_result: ReportResult
+    events: list[str]
+
+
+class AgentState(TypedDict, total=False):
+    record_id: str
+    record_kind: str
+    contract_id: str
+    title: str
+    text: str
+    type: ContractType
+    original_type: str
+    type_method: str
+    type_reason: str
+    classification_override: dict[str, Any]
+    clauses: list[dict[str, Any]]
+    risk_score: float | None
+    law_ref: list[str | dict[str, Any]]
+    source: dict[str, Any]
+    language: str
+    document_status: str
+    mode: Literal["offline_stub", "rule_based"]
+    review_date: str
+    laws_path: str
+    rag_index_path: str
+    top_k: int
+    input_warnings: list[str]
+    input_path: str
+    input_format: str
+    input_sha256: str
+    input_attribution_method: str
+    risk_score_scale: dict[str, Any] | str | None
+    review_summary: dict[str, Any]
+    extraction_result: ExtractionResult
+    compliance_result: ComplianceResult
+    report_result: ReportResult
+    events: Annotated[list[str], operator.add]
+    errors: Annotated[list[dict[str, Any]], operator.add]
+    timings: Annotated[list[dict[str, Any]], operator.add]

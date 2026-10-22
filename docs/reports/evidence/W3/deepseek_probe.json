@@ -1,0 +1,41 @@
+{
+  "authorization": "User explicitly requested one DeepSeek test with this newly supplied key.",
+  "created_at_utc": "2026-10-22T04:13:21.605394+00:00",
+  "attempted_calls": 1,
+  "configured_model": "deepseek-flash",
+  "model": "deepseek-flash",
+  "status": "success",
+  "successful_calls": 1,
+  "usage": {
+    "prompt_tokens": 657,
+    "completion_tokens": 104,
+    "total_tokens": 761
+  },
+  "scope": "Single public clause connectivity/schema/evidence test, not a complete contract LLM review or UI provider switch.",
+  "source_review_id": "b4ea48c2-101b-44d5-ab71-5310b58d1407",
+  "source_input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+  "provided_clause_indices": [
+    1
+  ],
+  "document_clause_count": 13,
+  "conservative_upper_usd": "0.0017676",
+  "reservation_is_actual_charge": false,
+  "max_output_tokens": 500,
+  "suggestions": [
+    {
+      "clause_index": 1,
+      "suggested_type": "付款",
+      "risk_level": "中",
+      "evidence": "本合同数量为暂估数量，双方按乙方实际供货量对账结算支付货款。",
+      "opinion": "请人工核对：暂估数量与实际供货量如何形成对账结果，对账周期、确认方式及结算付款节点是否有其他条款支撑；如有空白或未勾选项，建议人工确认交易要素后再定稿。",
+      "law_record_ids": []
+    }
+  ],
+  "http_status": 200,
+  "cache_usage": {
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 657
+  },
+  "elapsed_seconds": 7.091949,
+  "finished_at_utc": "2026-10-22T04:13:29.698743+00:00"
+}

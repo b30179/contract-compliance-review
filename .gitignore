@@ -1,0 +1,46 @@
+# 合同合规审查系统 · git 忽略规则
+# 2026-10-22 Yuki 建仓时写入
+# 原则：代码和证据进版本库；数据集、依赖、运行时产物不进（1.6 GB 不能塞 git）
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---------- 虚拟环境 ----------
+.venv/
+venv/
+env/
+
+# ---------- 运行时产物（LLM 请求账本 / 探测记录 / 缓存）----------
+.runtime/
+logs/
+*.log
+
+# ---------- 数据集：总量约 1.47 GB，均可从上游重新获取 ----------
+# indexes/   980.6 MB  ChromaDB 索引，可重建
+# processed/ 375.1 MB  预处理产物，可由 raw 重建
+# raw/       110.0 MB  上游公开数据集（CUAD / CCL-DRR / china-law-mcp / 案例库），只读受保护
+# reviews/    10.0 MB  每次审查都会新增，不适合版本化
+data/indexes/
+data/processed/
+data/raw/
+data/reviews/
+# 但保留 data/README.md（数据说明要进库）
+!data/README.md
+
+# ---------- 设计稿的历史归档与执行日志（非产物）----------
+docs/design/history/
+docs/design/od_logs/
+
+# ---------- 系统垃圾 ----------
+Thumbs.db
+.DS_Store
+desktop.ini
+*.tmp
+*.bak
+~$*

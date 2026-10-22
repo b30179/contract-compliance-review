@@ -1,0 +1,137 @@
+# W3.1 本机启动与复现
+
+## 启动与界面
+
+在项目根目录运行：
+
+```bat
+cmd /d /c start.bat
+```
+
+打开 <http://127.0.0.1:17860>，一个 FastAPI 进程挂载三个 Gradio Tab：
+
+1. “上传审查”：选择 TXT、DOCX 或文字型 PDF，选择自动或仅离线规则模式，点击“开始审查”。进度来自实际阶段回调，没有倒计时或伪进度。
+2. “合规报告”：完成后自动切换，显示条款级规则结果、实际信号计数、独立 LLM 建议和用量、完整 Markdown 与真实报告文件下载。
+
+3. “协作审查”：核对本次三个 Specialist 的真实状态、返回值及实际 events，图后 LLM 独立显示。
+
+默认未配置可用且已授权的 LLM 时执行真实离线规则，明确展示模式与降级原因，不调用 W1 stub 冒充审查。
+规则未命中/未判定不表示合同安全；法规结果只为待核对候选，模型意见标记为建议、待人工确认。
+
+本机 Windows 的排除范围 `7774..7873` 包含 7860，故默认使用 17860；没有更改系统排除范围。
+[port_exclusion.txt](reports/evidence/W3/port_exclusion.txt)保存实际输出。
+可在当前启动进程设置 `CONTRACT_REVIEW_PORT`，范围为 1024–65535；端口不可用时不结束占用它的其他进程。
+只绑定 `127.0.0.1`，不开放 Gradio 分享链接。
+
+## 索引准备与输入边界
+
+启动后单任务后台准备当日法规索引，页面刷新“准备中/已就绪/失败”；首次缺失可自建，不要求用户先跑 CLI。
+未就绪时 API 返回 503，界面给出具体原因。日期变化、法规文件或索引变化会重新准备，旧快照不能冒充当日依据。
+只运行单 worker，不同时启动多个进程写同一索引。
+
+2026-10-22 跨日真正冷建记录为 23,039 条、准备耗时 643.395877 秒。
+当时同时运行回归测试，这是实际并发负载下的结果，不是无其他负载的性能基准。冷建期间真实文件 POST 返回 503，实测 0.010982 秒，没有偷偷排入审查。
+冷建时间单列，不包含在每份合同的上传审查耗时中；首次安装到出报告全流程没有 30 秒保证。
+
+输入限制如下：
+
+| 限制 | 上限或处理 |
+| --- | --- |
+| TXT / DOCX / 文字型 PDF 原文件 | 5 MiB |
+| DOCX 解压后合计体积 | 30 MiB |
+| PDF 页数 | 100 页 |
+| 解析文字 | 60,000 字符 |
+| 结构分段预检 | 150 段 |
+| 扫描 PDF 无文字 | 明确要求文字版，不声称已 OCR |
+| PDF 部分页缺文字 | 醒目标注输入完整性边界，不能当作全文已审 |
+
+文件真实格式、空内容、损坏和超限均明确拒绝。忙碌时拒绝并发审查。
+DeepSeek完整模式按入口30秒目标减已用时间和2秒后处理预留取得预算，最多24秒；不足1秒不发送，连接最多5秒且受同一整体预算约束，发送后超时明确降级。旧Qwen/MiniMax保留19秒门禁和8秒上限。端到端仍实测，不承诺任意合同都小于30秒。
+
+索引就绪后的真实浏览器验证：TXT 4.3188 秒、DOCX 6.28669 秒、文字 PDF 25.862491 秒（点击到报告）；
+下载报告 SHA256 与实际落盘文件一致。详见 [browser-final/results.json](reports/evidence/W3/browser-final/results.json)。
+
+## 本地业务接口
+
+| 接口 | 用途 |
+| --- | --- |
+| `GET /api/health` | 实际准备状态、快照日期与模式说明 |
+| `POST /api/review` | multipart 字段 `file`，可选表单 `mode=auto` 或 `rule_based`，返回实际审查 |
+| `GET /api/review/{review_id}` | 查询已知 UUID 的落盘结果，重启后可复查 |
+| `GET /api/review/{review_id}/report` | 下载实际 Markdown 报告 |
+
+错误包括 415 格式不支持、413 超限、422 空文件或解析失败、503 索引未就绪、429 正忙、404 未知结果。
+上传和结果保存到项目 `data/reviews/<UUID>/`，不是个人合同库；没有历史列表、登录或跨用户权限体系。
+
+以下为可选的本机接口核验；界面完成上传不需要碰命令行：
+
+```powershell
+curl.exe -F "file=@data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt" -F "mode=rule_based" http://127.0.0.1:17860/api/review
+```
+
+## 环境准备与限制
+
+项目 `.venv` 使用 Python 3.11.9，继承 `C:\Program Files\Python311` 的现有 Gradio 6.19.0、LangGraph 1.2.16 等包及解释器可见的用户 site 依赖。
+它依赖原 Python 安装，并非干净环境或独立便携包。历史 `pip check` 共享依赖冲突不能当作已全部修复。
+
+W3 只在项目 `.venv` 补齐 Starlette 1.0.1，满足 Gradio 当前最低版本要求；没有全局升级，没有降级 Gradio。
+W3.1 回归实跑 `189 tests / OK`，含原180项，测试内部耗时71.731秒。
+见 [all_tests_w3.1.txt](reports/evidence/W3.1/all_tests_w3.1.txt)。模型成功另有真实响应和浏览器证据，不能用测试夹具替代。
+原有 W2 规则模块、字段与 CLI 保留。
+
+不要额外设置 `PYTHONNOUSERSITE=1`：现有 Gradio 的 Brotli 包需要正常用户 site 搜索路径。
+W1 首次错误保存在 `docs/reports/evidence/start_attempt1.log`，不是当前启动失败。
+
+首次配置或重建依赖时，使用已有 Python 3.11+：
+
+```powershell
+& 'C:\Program Files\Python311\python.exe' -B scripts/bootstrap.py
+```
+
+脚本保留已有 `.venv`，缺失时以 `--system-site-packages --without-pip` 创建，在项目环境安装 `requirements.txt`。
+基础 Python 需已有 pip；缺依赖时需访问官方 PyPI。日志写 `docs/reports/evidence/bootstrap.log`，不安装全局包。
+
+`start.bat` 先激活 conda base，再激活项目 `.venv` 并显式使用项目 Python。
+本机 base Python 为 3.10.9，不能代替项目解释器。脚本通过 PATH 查找 conda，并有 `C:\ProgramData\anaconda3` 回退；
+换机器可设置 `CONDA_BAT` 为实际 `condabin\conda.bat`。
+
+临时文件和 pip/Gradio/Hugging Face 缓存均进入项目 `.runtime`，关闭字节码、Gradio 统计与 LangSmith tracing。
+脚本只修改当前进程环境，不改系统配置。
+
+Gradio 固定 6.19.0，主题与 CSS 放 `mount_gradio_app()` 或 `launch()`，不照搬 4.x 的 `Blocks` 参数。
+三Tab用 File、只读 Dataframe、Markdown 与折叠 JSON；风险分布是实际计数表，未提前实现 W4 图表。
+OCR、大型模型权重、登录、个人合同库、版本与提醒均未实施。
+
+## 可选 LLM 与真实补测
+
+默认 DeepSeek，Qwen 与 MiniMax 显式选择保留，不自动换 provider、协议或重试。只查专用 `CONTRACT_REVIEW_LLM_*` 配置，不读取旧 OPENAI/DASHSCOPE key。
+DeepSeek发送完整正文和全部完整条款，每条最多3个300字符候选上下文；使用非思考JSON模式、temperature=0、max_tokens=1500，最多3条重点建议。未发送片段不能冒充已覆盖；候选覆盖也不是完整法规覆盖。
+结构、条款ID、精确原文证据、候选ID、枚举及数值事实本地校验后才采纳；不覆盖W2规则分数。请求体/输入/提示词哈希、实际model/usage/cache分别保存，缺失null，不以配置模型冒充实际model。
+
+|进程变量|DeepSeek W3.1|保留的MiniMax配置|
+|---|---|---|
+|`CONTRACT_REVIEW_LLM_PROVIDER`|`deepseek`|`minimax`|
+|`CONTRACT_REVIEW_LLM_PROTOCOL`|`openai`|`anthropic`|
+|`CONTRACT_REVIEW_LLM_MODEL`|`deepseek-flash`|`MiniMax-M3.1-Flash`|
+|`CONTRACT_REVIEW_LLM_BASE_URL`|`https://api.deepseek.com`|`https://api.minimaxi.com/anthropic/v1`|
+|`CONTRACT_REVIEW_LLM_AUTHORIZATION_SCOPE`|`W3.1`|历史W3|
+|`CONTRACT_REVIEW_LLM_ENABLED`/`APPROVED`|均为1，需已有实际授权|旧授权已用尽，不能重新尝试|
+|`CONTRACT_REVIEW_LLM_BUDGET_CNY`/`MAX_REQUESTS`|最多2/5|原5/3，不重置|
+|`CONTRACT_REVIEW_LLM_API_KEY`|专用进程key|不得混用DeepSeek key|
+
+`start.bat` 仅设置默认provider，由适配器成套选择其model/protocol/base URL；不注入key或开启收费。已授权的本轮可用 `scripts/authorized_w31.py --authorize-w31-five-requests-two-cny --state live --log <新的项目内W3.1日志>` 经隐藏输入启动。日志必须新文件，不能覆盖既有证据。helper仅在本次进程设变量，不写用户/系统环境。
+
+DeepSeek账本 `.runtime/llm-w3.1-deepseek/` 与旧 `.runtime/llm/` 分离，重启不重置、失败占槽、不自动重试。**本轮已实际占用4/5槽，剩余不以用完为目标。** 1次连接超时后经诊断调整连接预算，之后TXT完整、同文重复、完整文字PDF共3次有效响应；保守预留0.47852元，实际账单未知。不要删除账本以重复验收或越过授权。
+
+真实TXT浏览器8.850088秒、9423/337/9760 token，PDF HTTP全程10.816361秒、19554/251/19805 token；同文复测意见不同。无key真实浏览器4.989672秒，0次请求、实际model/usage为null；实际超时浏览器12.629997秒，规则报告仍成功。三种状态的下载和SHA均留证。
+
+当前服务留在无key规则状态；重新开启模型需在本机当前进程提供专用key及仍有效的剩余授权。不要把key写到命令行或聊天，不把公开模板补测授权当所有未来客户合同的外发授权。页面说明完整正文外发；云API域名不能证明跨境机房或留存政策，具体API数据处理约定尚待核实。
+
+W3历史MiniMax3次HTTP402/1008的结论不变，不执行第四次MiniMax。官方OCR、五场景分类路由、MySQL/双模式库、版本、业务图与提醒均未在W3.1实现。完整差距、冲突和至2027-04-30的建议排期见 [W3.1报告](reports/W3.1_report.md)。
+
+## 证据与停止
+
+[W3.1计划](reports/W3.1_plan.md)、[W3.1报告](reports/W3.1_report.md)、[完整真实响应](reports/evidence/W3.1/full_contract_llm.json)，以及历史[W3 报告](reports/W3_report.md)、
+[三格式浏览器验证](reports/evidence/W3/browser-final/results.json)和[最终模型失败降级](reports/evidence/W3/browser-llm/result.json)分别记录边界与实际结果。
+W1 `docs/reports/evidence/start.log`、`http_check.json` 是历史证据，里面的 7860/stub 入口不代表当前业务入口。
+在启动终端按 `Ctrl+C` 停止当前服务，不结束其他进程。

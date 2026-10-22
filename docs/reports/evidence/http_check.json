@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-10-20T13:26:32.480137+00:00",
+  "command": "cmd /d /c start.bat",
+  "listener_address": "127.0.0.1",
+  "listener_port": 7860,
+  "listener_pid": 30752,
+  "exec_session_id": 76062,
+  "checks": [
+    {
+      "url": "http://localhost:7860",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 8785,
+      "sha256": "dd39be24f856c49036169bf732971d17af74683534f76f8692846e7141f891ba",
+      "contains_w1": true
+    },
+    {
+      "url": "http://127.0.0.1:7860",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 8785,
+      "sha256": "9f421f5b4447d7e5a3736a8f8ffb1fdf5ccdaec029bccf6bb49567d9ef547237",
+      "contains_w1": true
+    }
+  ]
+}

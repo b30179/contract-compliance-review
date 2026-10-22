@@ -1,0 +1,260 @@
+[
+  {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "src.agents.supervisor",
+      "--input",
+      "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "--review-date",
+      "2026-10-21",
+      "--output-dir",
+      "docs\\reports\\evidence\\W2\\e2e"
+    ],
+    "returncode": 0,
+    "process_elapsed_seconds": 11.978885,
+    "input": {
+      "record_id": "beijing-market-contracts-t20221017_2837494",
+      "contract_id": "beijing-market-contracts-t20221017_2837494",
+      "title": "北京市预拌混凝土矿物掺合料采购合同",
+      "type": "采购",
+      "document_status": "public_template",
+      "source_dataset": "beijing-market-contracts",
+      "record_json_path": "data/raw/chinese_contracts/beijing-market-contracts/records/t20221017_2837494.json",
+      "input_text_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_text_absolute_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20221017_2837494.txt",
+      "source_html_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20221017_2837494.html",
+      "source_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/202210/t20221017_2837494.html",
+      "source_html_sha256": "cebe9d60386807b240fbdb08b7aaf8796ec4a3925dc044b4639f4d44aeb819f9",
+      "fulltext_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "text_characters": 5840,
+      "license": "BeijingSAMR-NC-Attribution",
+      "license_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+      "selection_reason": "明确采购预拌混凝土矿物掺合料，正文12条含第四条对账/结算/付款、第七条违约、第十一条争议，含双方法定代表人及签章。模板5840字处于目标区间；引用民法典，适合验证付款条款、偏移和真实法条检索。",
+      "actual_keyword_counts": {
+        "付款": 13,
+        "支付": 21,
+        "违约": 17,
+        "争议": 2,
+        "签字": 8,
+        "盖章": 6
+      }
+    },
+    "output": {
+      "mode": "rule_based",
+      "contract_id": "beijing-market-contracts-t20221017_2837494",
+      "status": "success",
+      "elapsed_seconds": 3.615713,
+      "json_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20221017_2837494-20261021T104132187814Z.json",
+      "markdown_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20221017_2837494-20261021T104132187814Z.md"
+    },
+    "extracted_clauses": 13,
+    "risk_score": null,
+    "risk_distribution": {
+      "高": 0,
+      "中": 0,
+      "低": 0,
+      "未判定": 13
+    },
+    "candidate_count": 39,
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "errors": [],
+    "timings": [
+      {
+        "stage": "clause_extractor",
+        "started_at_utc": "2026-10-21T10:41:28.826305+00:00",
+        "elapsed_seconds": 0.002053
+      },
+      {
+        "stage": "compliance_checker",
+        "started_at_utc": "2026-10-21T10:41:28.828270+00:00",
+        "elapsed_seconds": 3.355011
+      },
+      {
+        "stage": "report_generator",
+        "started_at_utc": "2026-10-21T10:41:32.184813+00:00",
+        "elapsed_seconds": 0.000925
+      }
+    ]
+  },
+  {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "src.agents.supervisor",
+      "--input",
+      "data/raw/chinese_contracts/beijing-market-contracts/texts/t20201022_2118496.txt",
+      "--review-date",
+      "2026-10-21",
+      "--output-dir",
+      "docs\\reports\\evidence\\W2\\e2e"
+    ],
+    "returncode": 0,
+    "process_elapsed_seconds": 9.684947,
+    "input": {
+      "record_id": "beijing-market-contracts-t20201022_2118496",
+      "contract_id": "beijing-market-contracts-t20201022_2118496",
+      "title": "北京市建筑垃圾收集运输、处置服务合同（BF—2020—2724）",
+      "type": "劳务",
+      "document_status": "public_template",
+      "source_dataset": "beijing-market-contracts",
+      "record_json_path": "data/raw/chinese_contracts/beijing-market-contracts/records/t20201022_2118496.json",
+      "input_text_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20201022_2118496.txt",
+      "input_text_absolute_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20201022_2118496.txt",
+      "source_html_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20201022_2118496.html",
+      "source_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202010/t20201022_2118496.html",
+      "source_html_sha256": "01483546b583e3d9892ef6c5bb2b90b7c73f08c136927ad28e2ab58d9f558088",
+      "fulltext_sha256": "8630116ce37fc5067ca24af5f7a7590beab5906b11b0c925af649f4e45f6841d",
+      "text_characters": 4195,
+      "license": "BeijingSAMR-NC-Attribution",
+      "license_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+      "selection_reason": "建筑垃圾产生单位、收运单位、处置单位的三方商务服务，正文含费用支付、违约、争议及三方签章。4195字处于目标区间。部分标题在原网页被span拆成换行，保留原貌，可检验规则切分对真实排版的处理，不手工修补输入。",
+      "actual_keyword_counts": {
+        "付款": 0,
+        "支付": 12,
+        "违约": 5,
+        "争议": 2,
+        "签字": 4,
+        "盖章": 4
+      }
+    },
+    "output": {
+      "mode": "rule_based",
+      "contract_id": "beijing-market-contracts-t20201022_2118496",
+      "status": "success",
+      "elapsed_seconds": 3.317536,
+      "json_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20201022_2118496-20261021T104141689951Z.json",
+      "markdown_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20201022_2118496-20261021T104141689951Z.md"
+    },
+    "extracted_clauses": 14,
+    "risk_score": null,
+    "risk_distribution": {
+      "高": 0,
+      "中": 0,
+      "低": 0,
+      "未判定": 14
+    },
+    "candidate_count": 39,
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "errors": [],
+    "timings": [
+      {
+        "stage": "clause_extractor",
+        "started_at_utc": "2026-10-21T10:41:38.520444+00:00",
+        "elapsed_seconds": 0.002845
+      },
+      {
+        "stage": "compliance_checker",
+        "started_at_utc": "2026-10-21T10:41:38.523443+00:00",
+        "elapsed_seconds": 3.161862
+      },
+      {
+        "stage": "report_generator",
+        "started_at_utc": "2026-10-21T10:41:41.687406+00:00",
+        "elapsed_seconds": 0.000957
+      }
+    ]
+  },
+  {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "src.agents.supervisor",
+      "--input",
+      "data/raw/chinese_contracts/beijing-market-contracts/texts/t20220614_2739954.txt",
+      "--review-date",
+      "2026-10-21",
+      "--output-dir",
+      "docs\\reports\\evidence\\W2\\e2e"
+    ],
+    "returncode": 0,
+    "process_elapsed_seconds": 12.315283,
+    "input": {
+      "record_id": "beijing-market-contracts-t20220614_2739954",
+      "contract_id": "beijing-market-contracts-t20220614_2739954",
+      "title": "北京市商业办公房屋租赁合同",
+      "type": "租赁",
+      "document_status": "public_template",
+      "source_dataset": "beijing-market-contracts",
+      "record_json_path": "data/raw/chinese_contracts/beijing-market-contracts/records/t20220614_2739954.json",
+      "input_text_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20220614_2739954.txt",
+      "input_text_absolute_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20220614_2739954.txt",
+      "source_html_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20220614_2739954.html",
+      "source_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202206/t20220614_2739954.html",
+      "source_html_sha256": "a1e8508bed3b649cb94a8f1234012b97507046aa193771f68b9792b8e1d71794",
+      "fulltext_sha256": "cb024d981da4103d8a67ef3c776347e8caef4b03b3aa5d529adb9155199f7f37",
+      "text_characters": 6652,
+      "license": "BeijingSAMR-NC-Attribution",
+      "license_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+      "selection_reason": "商业办公房屋出租/承租，正文16条含第四条租金押金、第十二条违约、第十四条争议及签署/交验附件。6652字处于目标区间，明确商务用途；完整原始说明和附件保留。",
+      "actual_keyword_counts": {
+        "付款": 1,
+        "支付": 17,
+        "违约": 6,
+        "争议": 2,
+        "签字": 11,
+        "盖章": 11
+      }
+    },
+    "output": {
+      "mode": "rule_based",
+      "contract_id": "beijing-market-contracts-t20220614_2739954",
+      "status": "success",
+      "elapsed_seconds": 3.850281,
+      "json_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20220614_2739954-20261021T104153934471Z.json",
+      "markdown_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20220614_2739954-20261021T104153934471Z.md"
+    },
+    "extracted_clauses": 17,
+    "risk_score": null,
+    "risk_distribution": {
+      "高": 0,
+      "中": 0,
+      "低": 0,
+      "未判定": 17
+    },
+    "candidate_count": 50,
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "errors": [],
+    "timings": [
+      {
+        "stage": "clause_extractor",
+        "started_at_utc": "2026-10-21T10:41:50.252465+00:00",
+        "elapsed_seconds": 0.002513
+      },
+      {
+        "stage": "compliance_checker",
+        "started_at_utc": "2026-10-21T10:41:50.255748+00:00",
+        "elapsed_seconds": 3.669334
+      },
+      {
+        "stage": "report_generator",
+        "started_at_utc": "2026-10-21T10:41:53.927475+00:00",
+        "elapsed_seconds": 0.002075
+      }
+    ]
+  }
+]

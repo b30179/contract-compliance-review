@@ -1,0 +1,28 @@
+{
+  "recorded_at_utc": "2026-10-21T16:00:51.203129+00:00",
+  "evidence_kind": "official_documentation_read_only_not_model_call",
+  "real_model_calls_by_this_agent": 0,
+  "protocol_source": "https://platform.minimax.cn/docs/api-reference/text-openai-api",
+  "pricing_source": "https://platform.minimax.cn/docs/pricing/overview",
+  "configuration": {
+    "provider": "minimax",
+    "model": "MiniMax-M3",
+    "base_url": "https://api.minimax.cn/v1",
+    "thinking": {
+      "type": "disabled"
+    },
+    "reasoning_split": true,
+    "max_completion_tokens": 1500,
+    "service_tier": "standard",
+    "response_format_sent": false,
+    "temperature_sent": false
+  },
+  "verified_cn_standard_pricing": {
+    "currency": "CNY",
+    "input_tokens_tier_max": 512000,
+    "input_per_million": "2.10",
+    "output_per_million": "8.40"
+  },
+  "budget_policy": "UTF-8字节加1024余量作为输入token保守预留上界；最多1500输出；不预扣缓存或包月折扣；预留不是实际账单，实际usage只取供应商响应。",
+  "authorization_note": "文档核实和mock测试不表示收费调用已获授权；代码不自动设置任何审批或key。"
+}

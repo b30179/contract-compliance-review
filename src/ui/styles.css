@@ -1,0 +1,35 @@
+.gradio-container {
+  --body-background-fill: #f8fafc;
+  --body-text-color: #475569;
+  --button-primary-background-fill: #1e3a8a;
+  --button-primary-background-fill-hover: #172f72;
+  --button-primary-text-color: #fff;
+  --border-color-primary: #cbd5e1;
+  background: #f8fafc;
+  font-family: Inter, "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+}
+.workspace { max-width: 1440px; margin: 0 auto; padding: 24px 28px 40px; gap: 18px; }
+.eyebrow { color: #0f766e; font-size: 14px; font-weight: 600; letter-spacing: .08em; }
+.page-heading h1 { color: #0f172a; font-size: 28px; letter-spacing: -.02em; margin-bottom: 8px; }
+.page-heading p { color: #475569; font-size: 16px; }
+.readiness-card, .mode-card, .metadata-card { border: 1px solid #cbd5e1; border-left: 4px solid #0f766e; background: #fff; border-radius: 8px; padding: 16px 20px; }
+.mode-card { border-left-color: #1e3a8a; }
+.metadata-card { border-left-color: #64748b; }
+.panel { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,.04); }
+.panel h2, .panel h3, .report-body h2, .report-body h3 { color: #0f172a; }
+.contract-upload { min-height: 150px; }
+.primary-action { min-height: 44px; border-radius: 8px; background: #1e3a8a !important; color: #fff !important; font-weight: 600; }
+.primary-action:hover { background: #172f72 !important; }
+.status-note { font-size: 14px; color: #475569; }
+.source-text textarea { font-size: 16px !important; line-height: 1.8 !important; }
+.progress-log textarea { font-family: Consolas, "SFMono-Regular", monospace !important; font-size: 14px !important; }
+.summary-card { flex: 2; }
+.report-body { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 24px; line-height: 1.8; overflow-wrap: anywhere; }
+.report-body table { width: 100%; }
+.specialist-card { background: #fff; border: 1px solid #cbd5e1; border-top: 4px solid #1e3a8a; border-radius: 12px; padding: 20px; }
+.specialist-card h3 { color: #1e3a8a; }
+.specialist-card pre, .specialist-card code { font-family: Consolas, "SFMono-Regular", monospace; font-size: 14px; }
+#collaboration-events textarea { font-family: Consolas, "SFMono-Regular", monospace !important; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, [role="tab"]:focus-visible { outline: 3px solid #1e3a8a !important; outline-offset: 3px; }
+[role="tab"][aria-selected="true"] { color: #1e3a8a !important; font-weight: 600; }

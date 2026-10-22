@@ -1,0 +1,25 @@
+test_bad_json_duplicate_keys_and_extra_fields_are_rejected (tests.test_w3_llm.LLMTests.test_bad_json_duplicate_keys_and_extra_fields_are_rejected) ... ok
+test_coverage_and_payload_truncation_are_disclosed (tests.test_w3_llm.LLMTests.test_coverage_and_payload_truncation_are_disclosed) ... ok
+test_empty_suggestions_are_valid_but_not_a_clean_bill (tests.test_w3_llm.LLMTests.test_empty_suggestions_are_valid_but_not_a_clean_bill) ... ok
+test_failed_rule_stages_skip_network (tests.test_w3_llm.LLMTests.test_failed_rule_stages_skip_network) ... ok
+test_http_failure_body_is_never_exposed_and_no_retry (tests.test_w3_llm.LLMTests.test_http_failure_body_is_never_exposed_and_no_retry) ... ok
+test_invalid_budget_or_model_never_looks_up_key (tests.test_w3_llm.LLMTests.test_invalid_budget_or_model_never_looks_up_key) ... ok
+test_invalid_evidence_unknown_clause_and_law_are_rejected (tests.test_w3_llm.LLMTests.test_invalid_evidence_unknown_clause_and_law_are_rejected) ... ok
+test_invented_numbers_dates_titles_and_html_are_rejected (tests.test_w3_llm.LLMTests.test_invented_numbers_dates_titles_and_html_are_rejected) ... ok
+test_missing_enable_or_approval_never_looks_up_key (tests.test_w3_llm.LLMTests.test_missing_enable_or_approval_never_looks_up_key) ... ok
+test_missing_new_key_does_not_reuse_old_provider_key (tests.test_w3_llm.LLMTests.test_missing_new_key_does_not_reuse_old_provider_key) ... ok
+test_missing_usage_stays_unknown_and_is_not_inferred (tests.test_w3_llm.LLMTests.test_missing_usage_stays_unknown_and_is_not_inferred) ... ok
+test_oversized_input_has_zero_requests (tests.test_w3_llm.LLMTests.test_oversized_input_has_zero_requests) ... ok
+test_partial_usage_does_not_sum_missing_total (tests.test_w3_llm.LLMTests.test_partial_usage_does_not_sum_missing_total) ... ok
+test_request_quota_survives_new_instances_and_failures (tests.test_w3_llm.LLMTests.test_request_quota_survives_new_instances_and_failures) ... ok
+test_rule_mode_cli_default_is_offline_and_no_keys_in_output (tests.test_w3_llm.LLMTests.test_rule_mode_cli_default_is_offline_and_no_keys_in_output) ... ok
+test_rule_mode_never_reads_environment_or_network (tests.test_w3_llm.LLMTests.test_rule_mode_never_reads_environment_or_network) ... ok
+test_success_uses_actual_model_and_usage_without_mutating_rules (tests.test_w3_llm.LLMTests.test_success_uses_actual_model_and_usage_without_mutating_rules) ... ok
+test_tiny_budget_fails_before_request (tests.test_w3_llm.LLMTests.test_tiny_budget_fails_before_request) ... ok
+test_total_timeout_cancels_single_request (tests.test_w3_llm.LLMTests.test_total_timeout_cancels_single_request) ... ok
+test_transport_exception_never_exposes_secret_and_no_retry (tests.test_w3_llm.LLMTests.test_transport_exception_never_exposes_secret_and_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.730s
+
+OK

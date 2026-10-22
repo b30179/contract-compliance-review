@@ -1,0 +1,36 @@
+{
+  "dry_run": true,
+  "result": {
+    "status": "skipped",
+    "configured_model": "qwen-plus-2025-12-01",
+    "model": null,
+    "mode_label": "真实离线规则版",
+    "fallback_reason": "已选择规则模式；未读取专用key，也未发送LLM请求。",
+    "attempted_calls": 0,
+    "successful_calls": 0,
+    "provider_response_calls": 0,
+    "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "suggestions": [],
+    "coverage": {},
+    "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。"
+  },
+  "configuration": {
+    "enabled": false,
+    "approved": false,
+    "configured_model": "qwen-plus-2025-12-01",
+    "approval_problem": "未显式启用LLM；当前使用真实离线规则。",
+    "required_environment_names": [
+      "CONTRACT_REVIEW_LLM_ENABLED",
+      "CONTRACT_REVIEW_LLM_APPROVED",
+      "CONTRACT_REVIEW_LLM_BUDGET_CNY",
+      "CONTRACT_REVIEW_LLM_MAX_REQUESTS",
+      "CONTRACT_REVIEW_LLM_API_KEY"
+    ],
+    "note": "上述配置必须由主人独立授权后设置；此命令不设置、不回显key。"
+  }
+}

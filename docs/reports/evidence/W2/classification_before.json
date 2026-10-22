@@ -1,0 +1,13 @@
+{
+  "contract_count": 510,
+  "types": {
+    "其他": 460,
+    "劳务": 44,
+    "销售": 5,
+    "租赁": 1
+  },
+  "datasets": {
+    "CUAD": 510
+  },
+  "parser": "Iterate physical LF-delimited lines; do not str.splitlines() on complete JSONL because source strings contain Unicode paragraph separators."
+}

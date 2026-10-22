@@ -1,0 +1,33 @@
+{
+  "recorded_at_utc": "2026-10-21T16:24:52.022263+00:00",
+  "evidence_kind": "read_only_official_documentation_and_mock_protocol_validation",
+  "real_model_calls_by_this_agent": 0,
+  "protocol_source": "https://platform.minimax.cn/docs/api-reference/text-anthropic-api",
+  "usage_source": "https://platform.minimax.cn/docs/api-reference/text-prompt-caching",
+  "pricing_source": "https://platform.minimax.cn/docs/pricing/overview",
+  "pricing_evidence_note": "本轮较早成功读取人民币定价概览，Flash输入1.00/输出4.00元每百万token；后续读取同页超时，不重复第三次。",
+  "configuration": {
+    "provider": "minimax",
+    "protocol": "anthropic",
+    "model": "MiniMax-M3.1-Flash",
+    "user_supplied_legacy_base_url": "https://api.minimaxi.com/anthropic/v1",
+    "official_cn_base_url": "https://api.minimax.cn/anthropic/v1",
+    "post_path_suffix": "/messages",
+    "authorization_header": "Bearer via dedicated fresh-key variable; no key stored",
+    "anthropic-version": "2023-06-01",
+    "thinking": {
+      "type": "adaptive"
+    },
+    "output_config": {
+      "effort": "low"
+    },
+    "max_tokens": 2500,
+    "max_tokens_includes_thinking": true,
+    "service_tier_sent": false,
+    "overall_timeout_seconds": 8
+  },
+  "response_policy": "要求stop_reason=end_turn；只拼接text块并严格解析JSON；thinking块不保存；不从Markdown或混杂文本提取JSON。",
+  "usage_policy": "仅映射真实input_tokens/output_tokens；total_tokens未返回保持null；缓存实际计数另列provider_usage。Anthropic input_tokens是新增输入，不冒充含缓存的总输入。",
+  "budget_policy": "Flash输入1.00/输出4.00元每百万token作保守预留；UTF-8字节加1024余量上界；无缓存或包月折扣假设；预留不是实际账单。",
+  "quota_policy": "所有模型、提供商和协议共用原有全局3请求预留账本，不清空旧失败记录。"
+}

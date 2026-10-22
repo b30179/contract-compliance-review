@@ -1,0 +1,233 @@
+"""W4 production HTTP boundary: one identity policy for API and Gradio."""
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from fastapi import FastAPI, Request, File, Form, UploadFile
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse, RedirectResponse, FileResponse, Response
+import gradio as gr
+
+from src.runtime import ROOT
+from src.persistence.database import Database, StoreError
+from src.services.review import ReviewService, ReviewError, MAX_FILE_BYTES
+from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
+
+
+def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True):
+    from src.api.app import UploadBodyLimit
+    service = service or ReviewService()
+    database = database or Database.from_environment()
+    facade = WorkspaceFacade(service, database)
+    from src.notify.service import ReminderService
+    scheduler = ReminderService(facade.repository)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        if prepare:
+            service.start_preparation()
+        if database.health().get("status") == "ready":
+            scheduler.start()
+        yield
+        scheduler.stop()
+
+    app = FastAPI(title="合同合规审查工作台", version="W4", lifespan=lifespan,
+                  docs_url=None, redoc_url=None)
+    app.state.review_service = service
+    app.state.workspace = facade
+    app.state.reminders = scheduler
+    app.add_middleware(UploadBodyLimit)
+
+    @app.middleware("http")
+    async def identity_and_boundaries(request: Request, call_next):
+        path = request.url.path
+        # Private exports use authenticated API routes, never Gradio file caches.
+        if "/gradio_api/file=" in path or "/gradio_api/file/" in path:
+            return JSONResponse(status_code=403, content={"detail": {
+                "code": "private_file_endpoint_disabled", "message": "文件请通过当前身份的报告或合同导出接口下载。"}})
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+            origin = request.headers.get("origin")
+            if origin and urlsplit(origin).netloc != request.url.netloc:
+                return JSONResponse(status_code=403, content={"detail": {
+                    "code": "origin_rejected", "message": "写入请求须来自本机同源页面。"}})
+        raw = request.cookies.get(ANON_COOKIE)
+        new_cookie = False
+        try:
+            if not raw:
+                raise ValueError("missing")
+            facade.auth.anonymous_principal(raw)
+        except (StoreError, ValueError):
+            _, raw = facade.auth.new_anonymous()
+            new_cookie = True
+        # This state also handles the first request before its cookie round trip.
+        request.state.workspace_cookies = {**request.cookies, ANON_COOKIE: raw}
+        # Starlette/Gradio will subsequently read this request's actual cookie map.
+        request._cookies = request.state.workspace_cookies
+        response = await call_next(request)
+        if new_cookie:
+            response.set_cookie(ANON_COOKIE, raw, httponly=True, samesite="lax", path="/", max_age=30*86400)
+        response.headers["Referrer-Policy"] = "same-origin"
+        return response
+
+    @app.exception_handler(StoreError)
+    async def store_error(_request, error):
+        return JSONResponse(status_code=error.status_code, content={"detail": {"code": error.code, "message": error.message}})
+
+    @app.exception_handler(ReviewError)
+    async def review_error(_request, error):
+        return JSONResponse(status_code=error.status_code, content={"detail": {"code": error.code, "message": error.message}})
+
+    @app.get("/")
+    def home():
+        return RedirectResponse("/ui/01-dashboard/", status_code=303)
+
+    @app.get("/api/health")
+    def health():
+        return {**service.readiness(), "database": database.health(), "mode": "auto",
+                "mode_label": "模型未授权或不可用时使用真实离线规则", "scheduler": scheduler.status()}
+
+    @app.get("/api/workspace/status")
+    def workspace_status(request: Request):
+        latest = facade.latest_review(request)
+        return {"identity": facade.identity(request), "database": database.health(),
+                "latest_persistence": facade.persistence_metrics.get(latest["review_id"]) if latest else None}
+
+    @app.get("/api/auth/me")
+    def me(request: Request):
+        return facade.identity(request)
+
+    async def credentials(request):
+        try:
+            if "application/json" in request.headers.get("content-type", ""):
+                payload = await request.json()
+            else:
+                payload = dict(await request.form())
+            if not isinstance(payload, dict):
+                raise ValueError()
+            return payload
+        except Exception:
+            raise StoreError(422, "invalid_auth_form", "账号表单格式无效。")
+
+    def auth_response(request, result, payload):
+        json_mode = "application/json" in request.headers.get("accept", "") or "application/json" in request.headers.get("content-type", "")
+        if json_mode:
+            response = JSONResponse({"user": jsonable_encoder(result["user"]), "expires_in": result["expires_in"]})
+        else:
+            target = str(payload.get("next") or "/ui/08-auth-library/")
+            if not target.startswith("/ui/") or target.startswith("//") or "\r" in target or "\n" in target:
+                target = "/ui/08-auth-library/"
+            response = RedirectResponse(target, status_code=303)
+        response.set_cookie(AUTH_COOKIE, result["access_token"], httponly=True, samesite="lax", path="/", max_age=result["expires_in"])
+        return response
+
+    @app.post("/api/auth/register")
+    async def register(request: Request):
+        payload = await credentials(request)
+        result = facade.auth.register(payload.get("login") or payload.get("email") or "", payload.get("password") or "")
+        return auth_response(request, result, payload)
+
+    @app.post("/api/auth/login")
+    async def login(request: Request):
+        payload = await credentials(request)
+        result = facade.auth.login(payload.get("login") or payload.get("email") or "", payload.get("password") or "")
+        return auth_response(request, result, payload)
+
+    @app.post("/api/auth/logout")
+    def logout():
+        response = RedirectResponse("/ui/08-auth-library/", status_code=303)
+        response.delete_cookie(AUTH_COOKIE, path="/")
+        return response
+
+    @app.post("/api/auth/claim")
+    def claim(request: Request):
+        return facade.claim(request)
+
+    @app.post("/api/review")
+    def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form("")):
+        try:
+            data = file.file.read(MAX_FILE_BYTES + 1)
+            if len(data) > MAX_FILE_BYTES:
+                raise StoreError(413, "file_too_large", "文件超过5 MiB上限。")
+            result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None)
+            response = JSONResponse(jsonable_encoder(result))
+            meta = facade.persistence_metrics.get(result["review_id"], {})
+            response.headers["X-Persistence-Status"] = meta.get("status", "unknown")
+            if meta.get("database_seconds") is not None:
+                response.headers["X-Persistence-Seconds"] = str(meta["database_seconds"])
+            return response
+        finally:
+            file.file.close()
+
+    @app.get("/api/review/{review_id}")
+    def get_review(request: Request, review_id: str):
+        return facade.get_review(request, review_id)
+
+    @app.get("/api/review/{review_id}/report")
+    def report(request: Request, review_id: str):
+        facade.get_review(request, review_id)
+        return FileResponse(service.report_path(review_id), media_type="text/markdown; charset=utf-8",
+                            filename="review-" + review_id + ".md")
+
+    @app.get("/api/contracts")
+    def contracts(request: Request, title: str = "", contract_type: str = "", date_from: str = "", date_to: str = ""):
+        return facade.library(request, title, contract_type, date_from, date_to)
+
+    @app.get("/api/contracts/{contract_id}")
+    def get_contract(request: Request, contract_id: str):
+        return facade.repository.get(contract_id, facade.principal(request))
+
+    @app.delete("/api/contracts/{contract_id}")
+    def archive(request: Request, contract_id: str, confirmed: bool = False):
+        return facade.delete_contract(request, contract_id, confirmed)
+
+    @app.get("/api/contracts/{contract_id}/export")
+    def export(request: Request, contract_id: str, confirmed: bool = False):
+        facade.export_link(request, contract_id, confirmed)
+        result = facade.repository.export(contract_id, facade.principal(request))
+        return Response(json.dumps(result, ensure_ascii=False, indent=2), media_type="application/json",
+                        headers={"Content-Disposition": 'attachment; filename="contract-' + contract_id + '.json"'})
+
+    @app.get("/api/analytics")
+    def analytics(request: Request):
+        return facade.analytics(request)
+
+    @app.get("/api/dashboard")
+    def dashboard(request: Request):
+        return facade.overview(request)
+
+    @app.get("/api/obligations")
+    def obligations(request: Request):
+        return facade.obligations(request)
+
+    @app.post("/api/obligations")
+    async def obligation(request: Request):
+        payload = await request.json()
+        return facade.add_obligation(request, payload.get("contract_id", ""), payload.get("description") or payload.get("content", ""),
+                                     payload.get("due_date", ""), payload.get("source_note", ""))
+
+    @app.post("/api/reminders/run")
+    def run_reminders(request: Request):
+        return facade.run_reminders(request)
+
+    @app.post("/api/compare")
+    async def compare(request: Request):
+        payload = await request.json()
+        return facade.compare(request, left_id=payload.get("left_id", ""), right_id=payload.get("right_id", ""))
+
+    if with_ui:
+        from src.ui.workspace import build_workspace_pages
+        from src.ui.layout import SHELL_CSS
+        from src.ui.app import THEME
+        pages = build_workspace_pages(facade)
+        for path, blocks in pages.items():
+            blocks.queue(default_concurrency_limit=1, max_size=4)
+            app = gr.mount_gradio_app(app, blocks, path=path.rstrip("/"), server_name="127.0.0.1",
+                css=SHELL_CSS, theme=THEME, footer_links=[], show_error=False,
+                enable_monitoring=False, max_file_size=MAX_FILE_BYTES,
+                blocked_paths=[str(ROOT / value) for value in ("data", ".venv", "src")])
+    return app

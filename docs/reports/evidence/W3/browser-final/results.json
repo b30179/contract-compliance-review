@@ -1,0 +1,144 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "network_policy": "block all non-local browser requests",
+  "initial_health": {
+    "status": "ready",
+    "message": "当日法规索引已就绪，可以上传合同。",
+    "as_of": "2026-10-21",
+    "indexed_count": 23039,
+    "fingerprint": "a9f5adde212803781d9e4e7b99a28aa655298c7b24d74940a2d6a520c5c03685",
+    "preparation_seconds": 5.368111,
+    "mode": "auto",
+    "mode_label": "自动模式；LLM 未授权或不可用时使用真实离线规则"
+  },
+  "external_browser_requests_blocked": [],
+  "page_errors": [],
+  "uploads": [
+    {
+      "input_path": "data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20221017_2837494.txt",
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "review_id": "5540540c-12cc-40c3-9d9e-3b078b77aaaf",
+      "click_to_report_seconds": 4.3188,
+      "service_seconds": 3.419773,
+      "clauses": 13,
+      "risk_distribution": {
+        "高": 0,
+        "中": 0,
+        "低": 0,
+        "未判定": 13
+      },
+      "rule_score": null,
+      "candidate_filter": {
+        "policy": "business-law-title-allowlist-v1",
+        "kept_candidate_count": 8,
+        "removed_candidate_count": 31,
+        "meaning": "仅保守过滤法律名称主题，不是法律适用性验证；允许无候选。"
+      },
+      "llm_result": {
+        "status": "skipped",
+        "configured_model": "qwen-plus-2025-12-01",
+        "model": null,
+        "mode_label": "真实离线规则版",
+        "fallback_reason": "未显式启用LLM；当前使用真实离线规则。",
+        "attempted_calls": 0,
+        "successful_calls": 0,
+        "provider_response_calls": 0,
+        "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "suggestions": [],
+        "coverage": {},
+        "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。"
+      },
+      "download_sha256": "8869a3f508b0cd2b2fcf4106d9fa9dcbf21752a6b6a9ff123b396182bf066bee",
+      "progress": "上传文件已保存，开始读取合同正文\n合同正文读取完成\n正文分段预检通过\n审查任务已调度\n条款抽取阶段完成\n规则校验与候选法条检索阶段完成\n规则结果汇聚完成\n规则报告生成阶段完成\n规则链路结束\n商务法律主题候选筛选完成\n已使用真实离线规则结果；LLM 未成功启用\n审查结果和报告已生成，正在保存\n审查服务已返回结果。"
+    },
+    {
+      "input_path": "data\\raw\\chinese_contracts\\beijing-market-contracts\\originals\\P020221017541265260286.docx",
+      "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+      "review_id": "bc6efa46-8a8f-44fd-8861-7ceaeca012d0",
+      "click_to_report_seconds": 6.28669,
+      "service_seconds": 5.360902,
+      "clauses": 12,
+      "risk_distribution": {
+        "高": 0,
+        "中": 0,
+        "低": 0,
+        "未判定": 12
+      },
+      "rule_score": null,
+      "candidate_filter": {
+        "policy": "business-law-title-allowlist-v1",
+        "kept_candidate_count": 10,
+        "removed_candidate_count": 26,
+        "meaning": "仅保守过滤法律名称主题，不是法律适用性验证；允许无候选。"
+      },
+      "llm_result": {
+        "status": "skipped",
+        "configured_model": "qwen-plus-2025-12-01",
+        "model": null,
+        "mode_label": "真实离线规则版",
+        "fallback_reason": "未显式启用LLM；当前使用真实离线规则。",
+        "attempted_calls": 0,
+        "successful_calls": 0,
+        "provider_response_calls": 0,
+        "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "suggestions": [],
+        "coverage": {},
+        "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。"
+      },
+      "download_sha256": "50ed0fbcedbea184a680c2aeb72ace8d05b9a9067c9c84342746729ee5455749",
+      "progress": "上传文件已保存，开始读取合同正文\n合同正文读取完成\n正文分段预检通过\n审查任务已调度\n条款抽取阶段完成\n规则校验与候选法条检索阶段完成\n规则结果汇聚完成\n规则报告生成阶段完成\n规则链路结束\n商务法律主题候选筛选完成\n已使用真实离线规则结果；LLM 未成功启用\n审查结果和报告已生成，正在保存\n审查服务已返回结果。"
+    },
+    {
+      "input_path": "data\\raw\\chinese_contracts\\beijing-official-contracts\\originals\\67e646e941ecec12898cad9e.pdf",
+      "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "review_id": "66283216-d550-4998-8243-137e2e5edd51",
+      "click_to_report_seconds": 25.862491,
+      "service_seconds": 24.033223,
+      "clauses": 13,
+      "risk_distribution": {
+        "高": 0,
+        "中": 1,
+        "低": 0,
+        "未判定": 12
+      },
+      "rule_score": 50,
+      "candidate_filter": {
+        "policy": "business-law-title-allowlist-v1",
+        "kept_candidate_count": 7,
+        "removed_candidate_count": 17,
+        "meaning": "仅保守过滤法律名称主题，不是法律适用性验证；允许无候选。"
+      },
+      "llm_result": {
+        "status": "skipped",
+        "configured_model": "qwen-plus-2025-12-01",
+        "model": null,
+        "mode_label": "真实离线规则版",
+        "fallback_reason": "未显式启用LLM；当前使用真实离线规则。",
+        "attempted_calls": 0,
+        "successful_calls": 0,
+        "provider_response_calls": 0,
+        "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "suggestions": [],
+        "coverage": {},
+        "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。"
+      },
+      "download_sha256": "8db768c48423614ac22bc6ea31d89328d885e8fbede8d114a6206e4321383963",
+      "progress": "上传文件已保存，开始读取合同正文\n合同正文读取完成\n正文分段预检通过\n审查任务已调度\n条款抽取阶段完成\n规则校验与候选法条检索阶段完成\n规则结果汇聚完成\n规则报告生成阶段完成\n规则链路结束\n商务法律主题候选筛选完成\n已使用真实离线规则结果；LLM 未成功启用\n审查结果和报告已生成，正在保存\n审查服务已返回结果。"
+    }
+  ]
+}

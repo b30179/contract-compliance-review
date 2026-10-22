@@ -1,0 +1,757 @@
+{
+  "dataset": "beijing-market-contracts",
+  "count": 57,
+  "raw_record_count": 59,
+  "types": {
+    "劳务": 9,
+    "其他": 24,
+    "销售": 7,
+    "采购": 14,
+    "租赁": 3
+  },
+  "normalized_sha256": "417d10e87637368c315dda70c82b353983ea073a1e6e094234743759e71808cb",
+  "manifest_sha256": "a4eda0e17f44e626b76011f1717eeabfe1a00cee04b3379af1504a901d7df98e",
+  "all_source_html_text_and_attachment_hashes_verified": true,
+  "request_count": 171,
+  "request_status_counts": {
+    "404": 1,
+    "200": 168,
+    "error": 2
+  },
+  "minimum_recorded_request_interval_seconds": 2.085162,
+  "request_errors": [
+    {
+      "utc": "2026-10-21T08:53:50.755707+00:00",
+      "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/nznyl/201911/t20191129_740462.html",
+      "method": "GET",
+      "attempt": 1,
+      "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    },
+    {
+      "utc": "2026-10-21T08:55:32.073265+00:00",
+      "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202206/P020220614595668046678.docx",
+      "method": "GET",
+      "attempt": 1,
+      "error": "<urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
+    }
+  ],
+  "exclusions": {
+    "scope": [
+      {
+        "record_id": "beijing-market-contracts-t20191129_723170",
+        "title": "京津冀地区电子产品维修服务合同",
+        "reason": "manual_fulltext_review_explicit_life_consumption_electronics_not_business_scope",
+        "source": {
+          "dataset": "beijing-market-contracts",
+          "path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_723170.html",
+          "record_id": "t20191129_723170",
+          "upstream_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jjjht/201911/t20191129_723170.html",
+          "original_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jjjht/201911/t20191129_723170.html",
+          "license": "BeijingSAMR-NC-Attribution",
+          "license_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+          "downloaded_at_utc": "2026-10-21T08:54:26.969341+00:00",
+          "license_note": "非商业学术研究及资料性公共免费信息用途；保留来源：北京市市场监督管理局网站及原制定机关；不曲解、修改合同原意；不得商业化或建立全部、局部镜像；要求停止转载时应协助删除；不标注为MIT、CC0。",
+          "sha256": "7bd55eda2a0e2961e058bb305e80752d5a97cdbc12183433a8d456be8e8b8e91",
+          "raw_sha256": "7bd55eda2a0e2961e058bb305e80752d5a97cdbc12183433a8d456be8e8b8e91",
+          "extracted_text_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20191129_723170.txt",
+          "text_sha256": "1502435706c85fe0633d0a9588f70fdd75ef04271e9a6ddbb57d026f94bfe6f4",
+          "publisher": "北京市市场监督管理局网站",
+          "attachments": [
+            {
+              "utc": "2026-10-21T08:54:29.074275+00:00",
+              "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jjjht/201911/P020191129401345965439.docx",
+              "final_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jjjht/201911/P020191129401345965439.docx",
+              "method": "GET",
+              "attempt": 1,
+              "status": 200,
+              "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "size_bytes": 18597,
+              "sha256": "a0506213e4e4265f52060d63e2a4078116d717739c259ed6ba90909d84b1b204",
+              "path": "originals/P020191129401345965439.docx",
+              "link_title": "京津冀地区电子产品维修服务合同（2019）"
+            }
+          ]
+        }
+      }
+    ],
+    "duplicates": [
+      {
+        "record_id": "beijing-market-contracts-t20191129_724870",
+        "title": "北京市房屋建筑安全评估合同",
+        "model_number": "BF-2011-0210",
+        "retained_record_id": "beijing-market-contracts-t20191129_725267",
+        "reason": "same_official_model_number",
+        "source": {
+          "dataset": "beijing-market-contracts",
+          "path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_724870.html",
+          "record_id": "t20191129_724870",
+          "upstream_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/201911/t20191129_724870.html",
+          "original_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/201911/t20191129_724870.html",
+          "license": "BeijingSAMR-NC-Attribution",
+          "license_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+          "downloaded_at_utc": "2026-10-21T08:56:21.154228+00:00",
+          "license_note": "非商业学术研究及资料性公共免费信息用途；保留来源：北京市市场监督管理局网站及原制定机关；不曲解、修改合同原意；不得商业化或建立全部、局部镜像；要求停止转载时应协助删除；不标注为MIT、CC0。",
+          "sha256": "337d39c6737e014f566855094f81be0669b4b83515d7e96a9484feed14454eae",
+          "raw_sha256": "337d39c6737e014f566855094f81be0669b4b83515d7e96a9484feed14454eae",
+          "extracted_text_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20191129_724870.txt",
+          "text_sha256": "a66136ce41d2f15ef4743167f2fd88649d4321b07edccbf44a7ee7e2ecdb8781",
+          "publisher": "北京市市场监督管理局网站",
+          "attachments": [
+            {
+              "utc": "2026-10-21T08:58:57.326243+00:00",
+              "url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/201911/P020250312650794141346.doc",
+              "final_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/201911/P020250312650794141346.doc",
+              "method": "GET",
+              "attempt": 1,
+              "status": 200,
+              "content_type": "application/msword",
+              "size_bytes": 37888,
+              "sha256": "93d5c6eea14d40b414fa16c2f20e98d6289983a64e8fcedada2871b0c01cbd01",
+              "path": "originals/P020250312650794141346.doc",
+              "link_title": "北京市房屋建筑安全评估合同"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "file_counts": {
+    "beijing-market-contracts": 4,
+    "evidence": 13,
+    "logs": 3,
+    "originals": 58,
+    "pages": 99,
+    "records": 59,
+    "texts": 59
+  },
+  "records": [
+    {
+      "record_id": "beijing-market-contracts-t20191129_722937",
+      "title": "北京市道路货物运输合同",
+      "type": "劳务",
+      "text_characters": 2316,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_722937.html",
+      "source_sha256": "11d566f92d141ac39226a7b4a1027fa43f30a1775a2d9eaf2b6bad16f54f6aeb",
+      "text_sha256": "7b82532ca9ba7a16f4473a0f2dbfc64efc1cf8e804120a9a199186c7d106c77e",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_723793",
+      "title": "北京市猪肉入市场厂挂钩合同",
+      "type": "其他",
+      "text_characters": 898,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_723793.html",
+      "source_sha256": "a270fd67cfd5b9e6150f4338e4a368c4baecdb2f82a32e5af922edcd770f15a3",
+      "text_sha256": "f3699d26912ac69680aad4d891bb58c55d29a48fdc58f609378cb80e3864ed74",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_723899",
+      "title": "北京市豆制品入市场厂挂钩合同",
+      "type": "其他",
+      "text_characters": 1390,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_723899.html",
+      "source_sha256": "178978b184268b7128e8d86b3f5656f76a08b91571c4930d11f0e974f5132c0e",
+      "text_sha256": "c6a8636527bcf78b0e4f8ec3f90d508b7ec39bd7e10a3c6f0f7ae72ce0111e90",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_724040",
+      "title": "北京市茶叶买卖合同",
+      "type": "销售",
+      "text_characters": 1257,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_724040.html",
+      "source_sha256": "4f10e2abb23f39b032c4ff3237ebcc7d64ad91e6f406e94f3c6e92dbc431408b",
+      "text_sha256": "d8b57218791f791f56aa1374a0019e16c494674c385174da27be3b95338fabf3",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_724196",
+      "title": "北京市餐厨废弃油脂收集运输服务合同",
+      "type": "劳务",
+      "text_characters": 3287,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_724196.html",
+      "source_sha256": "cc17a893004b449ed9948d5b9c5c8c58c9c286d228a946dd4d5e0206f3419fd6",
+      "text_sha256": "6473c452df5c55b28f5fc301dc8a30658e8ab432822a3a61b73b44761634cfda",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_725267",
+      "title": "北京市房屋建筑安全鉴定合同",
+      "type": "其他",
+      "text_characters": 2708,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_725267.html",
+      "source_sha256": "26bd89271efcc5b527f85bd5ae65a30ea427c5a38143a36be7b3eaf51ee6a65a",
+      "text_sha256": "440d398570116c2428a3e296acc271edd9819f7818c406823c754cc4639cbc00",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_725420",
+      "title": "北京市房屋建筑和市政基础设施工程施工总承包合同",
+      "type": "其他",
+      "text_characters": 57786,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_725420.html",
+      "source_sha256": "02d3e5ffd88047a620c3469f0b2fdcc7d7fe4f87f8b6cb33a95515d28dc1084a",
+      "text_sha256": "ffdf78834f27d622c99c2856f5ff083b4a5cb666d95a3f740b61b7e33f8d754e",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_725737",
+      "title": "北京市房屋建筑和市政基础设施工程劳务分包合同",
+      "type": "劳务",
+      "text_characters": 9138,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_725737.html",
+      "source_sha256": "9314584b49cc1f91fed156c129f64f846d239402f1b60a034b9e73e29e6ce160",
+      "text_sha256": "8299da0e649b43c315f080381fd7454ca392b5c1b6bb1733239af32ce4fe80e1",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_726045",
+      "title": "北京市建设工程施工专业承包合同",
+      "type": "其他",
+      "text_characters": 13930,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_726045.html",
+      "source_sha256": "a524a09a4536f1c13b05a2fe7a2b4098079b4c7bd20f6943ec5c5fe038df4536",
+      "text_sha256": "6461a1c552e023d056c2479a2c7d076639e8b2a0fb69398f4ab4e2e2db50e0b9",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_726190",
+      "title": "北京市建设工程施工专业分包合同",
+      "type": "其他",
+      "text_characters": 14308,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_726190.html",
+      "source_sha256": "395081f45b23a92d82c8989bd1adc7946d86642da2955325c3628322ca75416b",
+      "text_sha256": "5748948c37930006acca8e0bbb58b46cf3b56397d35451de42ed85d20f63fa21",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_739805",
+      "title": "北京市黄芩收购合同",
+      "type": "采购",
+      "text_characters": 1528,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_739805.html",
+      "source_sha256": "2232fe8a0e267d11c29618da5616e717efc29cd15743655025a6708b38c29922",
+      "text_sha256": "a43d7020806016eccd5868e2cf2e91fc6411acca5e34c6cab284def65f03df6f",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_740055",
+      "title": "北京市大桃购销合同",
+      "type": "其他",
+      "text_characters": 1540,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_740055.html",
+      "source_sha256": "965c982630751755bf76a6f48e6014e3350f871a440c1ca21e9b934c8c1af4bf",
+      "text_sha256": "e5ce87a1c608c117f3a9d72cf3b455deab3d44125dd48aeb108c63464023e1d1",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_740226",
+      "title": "北京市蔬菜种植收购合同",
+      "type": "采购",
+      "text_characters": 1608,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_740226.html",
+      "source_sha256": "70e7930a9e8b00bdc78b047d8b3a4f47245359d796b27f07528fcfad196ccf25",
+      "text_sha256": "68cbbb285b8578b392b21dc130044681c00a2d9bcbaeea9b677c09261e62bc53",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_740462",
+      "title": "北京市肉类供货合同",
+      "type": "销售",
+      "text_characters": 1073,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_740462.html",
+      "source_sha256": "ec74bb60bb5f18a1eb05a7b7bd0db5b63522eaf649bb48fe185b090dd4305a6a",
+      "text_sha256": "eafda7d6a77938659601dd840d2dc45550f17ae19db2ccc10539dd7602477d52",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_740703",
+      "title": "北京市种养产品收购合同",
+      "type": "采购",
+      "text_characters": 2995,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_740703.html",
+      "source_sha256": "da7638bc9500b4c67d32208e3efb2740df4199983c55ec1245fbee7ae83b325e",
+      "text_sha256": "0202a84a22934f9d95a099ff5553dfe4a7b4e2b0994db9cb70b83fc2fcf672d6",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_740798",
+      "title": "北京市甘薯种植收购合同",
+      "type": "采购",
+      "text_characters": 1600,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_740798.html",
+      "source_sha256": "acd165c2f6a29de141d218b783ac034b7807de3616be828b13ee35240cb56c87",
+      "text_sha256": "14e61c6f5964c1f54dfb6a99f904e35f14170c61b843a67addf628f266730d4d",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_741178",
+      "title": "北京市农业机械维修合同",
+      "type": "劳务",
+      "text_characters": 3590,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_741178.html",
+      "source_sha256": "04945168945ae434e492e76fb47ff12090ed0ca0e87e235c904f832d56358d0d",
+      "text_sha256": "74a1ded8e856c3cc2d4bc00d7fb1386c820c4a74a54cbd6adf582579f0809e29",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_741789",
+      "title": "北京市农作物种子买卖合同",
+      "type": "销售",
+      "text_characters": 1190,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_741789.html",
+      "source_sha256": "a5c854a989f34585bab9c769c3dff0281fa3530e2bfba1108f69d564e6ed8382",
+      "text_sha256": "668d4a592b1a6dcc4dc20cc967ce7a9350a2fc0888a28a5e4e569b0f693ea393",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_741858",
+      "title": "北京市西瓜种植收购合同",
+      "type": "采购",
+      "text_characters": 1470,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_741858.html",
+      "source_sha256": "80fd21c449367181ee2e04ab50d9be83b94bd437a999d6d0401a1314618cb1ec",
+      "text_sha256": "5916daf4ed83518d69056cb5f03d25429b2306d4322249a1b505cb2f041b6217",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742076",
+      "title": "北京市肥料买卖合同",
+      "type": "销售",
+      "text_characters": 1178,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742076.html",
+      "source_sha256": "5530fe7a51b1e3c883ccc5ecd8873d9790aac828a1b38a9d7a105a915f061203",
+      "text_sha256": "eda9623ca04711e73c35a61de7882d96e8acfae2d677f565a89e0a6ff6613d38",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742153",
+      "title": "北京市豆类种植收购合同",
+      "type": "采购",
+      "text_characters": 2027,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742153.html",
+      "source_sha256": "5b6b883634c30acbaf3097e93bd645e456bde240d928ed133f955a0d70c8bec9",
+      "text_sha256": "0d6934d61d2b755204bfdd4700eb34a096590816a179e8fbf8831c8f01ec4b9e",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742155",
+      "title": "北京市种子繁育收购合同",
+      "type": "采购",
+      "text_characters": 2093,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742155.html",
+      "source_sha256": "92d52a874e614d73c38722741272d18b315265c686a22c80167974dbf571607d",
+      "text_sha256": "029b1d0efee0a14337d10ed69309630261dacd5a96df1a932fd5c7a29a746d65",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742156",
+      "title": "北京市农药买卖合同",
+      "type": "销售",
+      "text_characters": 1165,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742156.html",
+      "source_sha256": "54337e9376526a63399a9001aaeb04dec149b686d23ecd0b3ce782d7b176c59b",
+      "text_sha256": "219bef890ebcd7dbd86af685cb0d045bfd60fd97fefc215b36104021485fd3a9",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742161",
+      "title": "北京市饲料定购合同",
+      "type": "采购",
+      "text_characters": 1126,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742161.html",
+      "source_sha256": "dda01199d2eb020572157b0e49639e8a56e65f22eeb7a82cbbabb583bbd17f57",
+      "text_sha256": "e918319cd10334a0cc9e86cef21c547dcc646a8b883bae1053d4f57fec8e8af1",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742167",
+      "title": "北京市农作物种子代销合同",
+      "type": "其他",
+      "text_characters": 1968,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742167.html",
+      "source_sha256": "2643d8b3686f59fb6e3bc7d46c8a062857100c509219c136f38e6b777cbf735e",
+      "text_sha256": "2331c70665519d611530b2ee73a89ccce3235705dff9e56533d81b3d140c05c8",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742170",
+      "title": "北京市食用菌菌棒定购合同",
+      "type": "采购",
+      "text_characters": 1106,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742170.html",
+      "source_sha256": "e764fb839aa395688246c71eda2f7ccf2db782e9e2ac14480aa3edf75ecd7dda",
+      "text_sha256": "180ba67909bc48e8868a5c88c768926527f78441bb161c1613eb60c6a09e2c36",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742511",
+      "title": "北京市活牛养殖收购合同",
+      "type": "采购",
+      "text_characters": 1184,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742511.html",
+      "source_sha256": "41ff9561139c4265bca054a904807a81fcbae9ff92f55865e1521aeacd49f006",
+      "text_sha256": "fdc0e285b0101b6212360e941dacb5d869732f52ce81990f334929963c362e1e",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742674",
+      "title": "北京市草莓买卖合同",
+      "type": "销售",
+      "text_characters": 2043,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742674.html",
+      "source_sha256": "e589096349e627e90d4af9d86dd1a1beb5587c7016d1405905f34ffa983443fb",
+      "text_sha256": "72e14228408529c7fab2e8890ec1017b98cf021c062c8d12e6b4dd5b7fcaa123",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742764",
+      "title": "北京市蜂产品收购合同",
+      "type": "采购",
+      "text_characters": 1671,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742764.html",
+      "source_sha256": "12d3d1f562dae85ec89757636185124719d3fb8f12413e7eada8157cde1c76f7",
+      "text_sha256": "b9c8db36516b2664a2a06b6f413f31b0253fac347658a31c589269252ff1de21",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_742766",
+      "title": "北京市商品代销合同",
+      "type": "其他",
+      "text_characters": 6255,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_742766.html",
+      "source_sha256": "18fc998ed062098550377f18974ac5d054a3f62dd1db47ce3bfcb78cbd0990f8",
+      "text_sha256": "2b41b8c3dd84ffd1c18f69d6b8f30e08ea98aa8d3257e0b9b7b21fbe87afb768",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_743083",
+      "title": "北京市大型商业零售经营单位知识产权保护合同（承租商专用版）",
+      "type": "其他",
+      "text_characters": 2234,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_743083.html",
+      "source_sha256": "9c1925026f6d9e99742a2746eec43bb7c0b380d70c5f650631f09ca1647523af",
+      "text_sha256": "f8d5c88e03764b60637bfae6b795190413f83e8627c1f9871fb465db7e513b32",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_743707",
+      "title": "北京市市场场地租赁合同",
+      "type": "租赁",
+      "text_characters": 2820,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_743707.html",
+      "source_sha256": "4e2c87780d6cabe93e646f8c9fcd91ff908db7155d386e928f9adc7247f45d86",
+      "text_sha256": "8f9186d437bd3e133169c3b3c21ff42e0ad53f3f5013bd025b222b4bcea9a53d",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_744236",
+      "title": "北京市商品购销合同（商超进货类）",
+      "type": "采购",
+      "text_characters": 6492,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_744236.html",
+      "source_sha256": "23f6921c4a63068a50c46fd6a5034841f9e8029ddfcc89c5db8f77b906f04f53",
+      "text_sha256": "b76bfb3234293079d8b8a11d9c69ee6d7610e66c1576c55d46869691a7c257fa",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_747291",
+      "title": "北京市居间合同",
+      "type": "其他",
+      "text_characters": 1124,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_747291.html",
+      "source_sha256": "325c61903522a1e29a2bcc6b2bb0c255ecd0600bfde2fa01d823f1eca6e5ad01",
+      "text_sha256": "10aa3c7ce3d2957a85224599426e32244120ef3ad9153f70e3008d131659bd8b",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_747294",
+      "title": "北京市加工合同",
+      "type": "其他",
+      "text_characters": 1856,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_747294.html",
+      "source_sha256": "cacc458a0e5d50af7c371546e854a2aac52a8da0144b867a8b29748b432c798a",
+      "text_sha256": "d3c2f8b0d96eb6ff904f3654f9f67c6994218004338f65d6c0cdd86e28d05aa4",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_747448",
+      "title": "北京市保管合同",
+      "type": "其他",
+      "text_characters": 1591,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_747448.html",
+      "source_sha256": "fbda32ae890c3cf39d0e5c86faac5f1e42b25b7c100345e3baa7d3f53ebbd03e",
+      "text_sha256": "8b826019015c8b9268c66652000d3a86ced794c30c19b04e54b13257f3642f43",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_748485",
+      "title": "北京市租赁合同",
+      "type": "租赁",
+      "text_characters": 852,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_748485.html",
+      "source_sha256": "42b04fabba0f06a400949a542c1614c3c874d647e5239aed35c0ae0430f6f766",
+      "text_sha256": "e4bd34e44df556e8c38ab7b4cbc6df644a76303935c17c0eeca5ba8c2eee12aa",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_748853",
+      "title": "北京市市场场地租赁保证金合同",
+      "type": "其他",
+      "text_characters": 1650,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_748853.html",
+      "source_sha256": "e965d461b985a43e5caea403182a2221bfcb11d5f8eb70b467f9c0f48e0b4db1",
+      "text_sha256": "4292cc3da446f68bff60df6816990832dc9a97b43f9ad237b4ca6ca24d69a5f1",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_749076",
+      "title": "北京市定作合同",
+      "type": "其他",
+      "text_characters": 2150,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_749076.html",
+      "source_sha256": "c2f1097335ae7a9d44709ba6c88dfee803d3931ec66316e4ceda5c62f9db7edb",
+      "text_sha256": "5bce243e47a44c3607617b12eabc5ca601294972e996e98cde8196b7a8e1ca39",
+      "attachments_verified": 0,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_749089",
+      "title": "北京市展会知识产权保护合同",
+      "type": "其他",
+      "text_characters": 4478,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_749089.html",
+      "source_sha256": "d5d5c68d89aee56ff5dfba05c9f32ff1caaea31a92b3ed07a49990f3e87324da",
+      "text_sha256": "80b61b42cf0ea75ad7a4e085b53b68c9b1432987ca7ea68bad5bd03b667052a0",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_749098",
+      "title": "北京市大型商业零售经营单位知识产权保护合同（供货商、联营商专用版）",
+      "type": "其他",
+      "text_characters": 2312,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_749098.html",
+      "source_sha256": "7ad00264c76c6ade092862519bd159cf95fa9c05cc758a871abcf3e3427b2aac",
+      "text_sha256": "871c134e9b56e5e544b7d27d536ddd475a824f58ed30042f00ffd0df84189be3",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_749162",
+      "title": "北京市非居民供热采暖合同",
+      "type": "其他",
+      "text_characters": 6295,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_749162.html",
+      "source_sha256": "d878e1d35f71042a6f9932006286deed61ab92190f10e2378e1671dec6d8a65c",
+      "text_sha256": "903d320d143aaab576a57d3032cc0324d5365d20c9af80e1558ce7f57a6410aa",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20220308_2625072",
+      "title": "北京市建设工程质量检测委托合同",
+      "type": "其他",
+      "text_characters": 3620,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20220308_2625072.html",
+      "source_sha256": "2a1c8eebf0669a40374a7a26817d26560998b27724acde3df86c0b45143baad7",
+      "text_sha256": "29fd9f02ddc2f55f0c09914e0cc913a88280e96595da99bc464cd22e6b50d7d4",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20220614_2739954",
+      "title": "北京市商业办公房屋租赁合同",
+      "type": "租赁",
+      "text_characters": 6652,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20220614_2739954.html",
+      "source_sha256": "a1e8508bed3b649cb94a8f1234012b97507046aa193771f68b9792b8e1d71794",
+      "text_sha256": "cb024d981da4103d8a67ef3c776347e8caef4b03b3aa5d529adb9155199f7f37",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20221017_2837494",
+      "title": "北京市预拌混凝土矿物掺合料采购合同",
+      "type": "采购",
+      "text_characters": 5840,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20221017_2837494.html",
+      "source_sha256": "cebe9d60386807b240fbdb08b7aaf8796ec4a3925dc044b4639f4d44aeb819f9",
+      "text_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20250630_4134099",
+      "title": "北京市网络直播带货平台服务合同（示范文本）",
+      "type": "劳务",
+      "text_characters": 7091,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20250630_4134099.html",
+      "source_sha256": "019094f95ccd18fd549252a7685801623a1f89fc377a5087abfe9a434560a5e7",
+      "text_sha256": "33278e2cb30d54ad2524f330b40f5f265b73cfe765645e08ab674474986d4c87",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_724119",
+      "title": "北京市食品买卖合同",
+      "type": "销售",
+      "text_characters": 825,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_724119.html",
+      "source_sha256": "7d4fbb7b3fd58e8e572df968b7331c2326f615c3d83f489bc14b4fb07d15f065",
+      "text_sha256": "943da10b0a9cd764caa9f75537cb8bafc58eb3d8a87427c7cc04f28425cb2617",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_724330",
+      "title": "北京市食品代销合同",
+      "type": "其他",
+      "text_characters": 1033,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_724330.html",
+      "source_sha256": "7708b0bcbc8767fe6832caf1a8371b16a2d46b811ef6f35b3b7b5c4a58014aab",
+      "text_sha256": "a382d819835222cec7a20ec1516146b7ed5694b82209649324c2d52bf50088aa",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_725501",
+      "title": "北京市建设工程预拌砂浆采购合同（2021）",
+      "type": "采购",
+      "text_characters": 5467,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_725501.html",
+      "source_sha256": "51e229c861ebc7b2bd4206474a99e57eeedf01c11413914dce986e6a1d20f405",
+      "text_sha256": "6a59a0fcb740f4e99a3dde0a91ad1271b556e6138abe8e9c98f06a14f3539ae1",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20191129_744224",
+      "title": "北京市计算机信息系统集成合同",
+      "type": "其他",
+      "text_characters": 8587,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20191129_744224.html",
+      "source_sha256": "f5fe6ea3679f3a73a6daf49385f28b6b3c2f09da72bc4a97cb34c6056b0b1812",
+      "text_sha256": "58af2d773f60b4e5b3632fe9b36a492f3bf949896e80a554aac2625b0fa55dc8",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20201022_2118486",
+      "title": "北京市居住小区其他垃圾收集运输服务合同（BF—2020—2726）",
+      "type": "劳务",
+      "text_characters": 3358,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20201022_2118486.html",
+      "source_sha256": "3879bb11452b49b85db7cf68d5336824481c54461b61e38096474d2110bff9d7",
+      "text_sha256": "1d884f5690b72898d1cd0ae6007dd9a6d74268487d1cfd3c3f8ff67910823abc",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20201022_2118490",
+      "title": "北京市居住小区厨余垃圾收集运输服务合同（BF—2020—2725）",
+      "type": "劳务",
+      "text_characters": 4452,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20201022_2118490.html",
+      "source_sha256": "58b4edf206c69b438a0e8c815edeae9b389901ce406019c2fdb101d305100096",
+      "text_sha256": "db998dc47e281e601310acc76170157c05b3dcf52e49a3bb5a9d87a163476c1c",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20201022_2118496",
+      "title": "北京市建筑垃圾收集运输、处置服务合同（BF—2020—2724）",
+      "type": "劳务",
+      "text_characters": 4195,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20201022_2118496.html",
+      "source_sha256": "01483546b583e3d9892ef6c5bb2b90b7c73f08c136927ad28e2ab58d9f558088",
+      "text_sha256": "8630116ce37fc5067ca24af5f7a7590beab5906b11b0c925af649f4e45f6841d",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20210120_2228006",
+      "title": "北京市非居民天然气供用合同（BF—2020—0505）",
+      "type": "其他",
+      "text_characters": 5394,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20210120_2228006.html",
+      "source_sha256": "558466a0ccfacfd1f6411a14ebb5c54be9a63414497f5b7bd1c37acdf5806e3f",
+      "text_sha256": "5c562ab1e4c3883b0b18c7e605e783cf8ab736bbda93e29c98ea6819d59f8458",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20210120_2228013",
+      "title": "北京市非居民瓶装液化石油气供用合同（BF—2020—0502）",
+      "type": "其他",
+      "text_characters": 2882,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20210120_2228013.html",
+      "source_sha256": "60611019e30b10c341a65dca0d8ab1f79524cab5669d409de571c5fa619bac21",
+      "text_sha256": "36ed62caef46d3a51c5b81727271893921a34f410d56485307bd9b768eac70a6",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20220308_2625283",
+      "title": "京津冀网络交易平台服务合同（2021）",
+      "type": "劳务",
+      "text_characters": 9008,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20220308_2625283.html",
+      "source_sha256": "aacf927a11d00fbbd576949bffc3ee636e14d022da6a4016a5f4873971c645b4",
+      "text_sha256": "91f3613d779352a128b59daa026896b3cfa9d938c1a2005f32f4ab48c984d54c",
+      "attachments_verified": 1,
+      "verified": true
+    },
+    {
+      "record_id": "beijing-market-contracts-t20250319_4038679",
+      "title": "北京市建设工程委托监理合同（2025）",
+      "type": "其他",
+      "text_characters": 11031,
+      "source_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20250319_4038679.html",
+      "source_sha256": "af427bb7774dbca49cb8119ad3269bfdf7592490cc8dd5c2dc083a2e23084d8f",
+      "text_sha256": "ab58af276f4751bc5ecc796ded9c2fcc090fb9ae8bd2b3ae47e7fccf9c1d0652",
+      "attachments_verified": 1,
+      "verified": true
+    }
+  ],
+  "total_files": 295
+}

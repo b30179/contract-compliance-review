@@ -1,0 +1,436 @@
+"""Controlled uploads and optional advice around the unchanged W2 rule graph."""
+
+from __future__ import annotations
+
+import copy
+from datetime import datetime, timedelta, timezone
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import threading
+import time
+from typing import Callable
+from uuid import UUID, uuid4
+import zipfile
+
+from src.agents.clause_extractor import clause_extractor
+from src.agents.report_generator import report_generator
+from src.agents.supervisor import build_graph
+from src.data_loader.documents import load_contract
+from src.rag.index import LawRetriever, build_index
+
+
+ROOT = Path(__file__).resolve().parents[2]
+MAX_FILE_BYTES = 5 * 1024 * 1024
+MAX_DOCX_EXPANDED_BYTES = 30 * 1024 * 1024
+MAX_PDF_PAGES = 100
+MAX_TEXT_CHARACTERS = 60_000
+MAX_CLAUSES = 150
+SUPPORTED_SUFFIXES = {".txt", ".docx", ".pdf"}
+SHANGHAI = timezone(timedelta(hours=8))
+BUSINESS_LAW = re.compile(
+    r"民法典|民事诉讼法|仲裁法|公司法|合伙企业法|企业破产法|票据法|电子签名法|"
+    r"招标投标法|政府采购法|产品质量法|标准化法|反不正当竞争法|反垄断法|"
+    r"著作权法|商标法|专利法|劳动合同法|劳动法|保险法|担保法|建筑法|"
+    r"税收征收管理法|涉外民事关系法律适用法|合同法"
+)
+STAGE_LABELS = {
+    "supervisor": "审查任务已调度",
+    "clause_extractor": "条款抽取阶段完成",
+    "compliance_checker": "规则校验与候选法条检索阶段完成",
+    "aggregate": "规则结果汇聚完成",
+    "report_generator": "规则报告生成阶段完成",
+    "finalize": "规则链路结束",
+}
+
+
+class ReviewError(Exception):
+    """A public, stable service error shared by HTTP and UI callers."""
+
+    def __init__(self, status_code: int, code: str, message: str):
+        super().__init__(message)
+        self.status_code = status_code
+        self.code = code
+        self.message = message
+
+
+def _today() -> str:
+    return datetime.now(SHANGHAI).date().isoformat()
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _filename(filename: str) -> tuple[str, str]:
+    name = str(filename or "").replace("\\", "/").rsplit("/", 1)[-1]
+    name = re.sub(r"[\x00-\x1f\x7f]", "", name).strip()
+    suffix = Path(name).suffix.lower()
+    if not name or suffix not in SUPPORTED_SUFFIXES:
+        raise ReviewError(415, "unsupported_format", "仅支持 UTF-8 TXT、DOCX 和有文字层的 PDF。")
+    return name[:240], suffix
+
+
+def _validate_container(data: bytes, suffix: str) -> None:
+    if not data:
+        raise ReviewError(422, "empty_file", "上传文件为空，请选择包含合同正文的文件。")
+    if len(data) > MAX_FILE_BYTES:
+        raise ReviewError(413, "file_too_large", "文件超过 5 MiB 上限。")
+    if suffix == ".txt":
+        try:
+            text = data.decode("utf-8-sig")
+        except UnicodeError as error:
+            raise ReviewError(422, "invalid_text_encoding", "TXT 必须使用 UTF-8 编码。") from error
+        if "\x00" in text:
+            raise ReviewError(422, "invalid_text", "TXT 含二进制空字符，无法作为合同正文读取。")
+        if not text.strip():
+            raise ReviewError(422, "empty_text", "文件没有可审查的合同正文。")
+        if len(text) > MAX_TEXT_CHARACTERS:
+            raise ReviewError(413, "text_too_long", "合同正文超过 60,000 字符上限。")
+    elif suffix == ".docx":
+        try:
+            with zipfile.ZipFile(BytesIO(data)) as archive:
+                entries = archive.infolist()
+                if sum(entry.file_size for entry in entries) > MAX_DOCX_EXPANDED_BYTES:
+                    raise ReviewError(413, "docx_expansion_too_large", "DOCX 解压后超过 30 MiB 上限。")
+                names = {entry.filename for entry in entries}
+                if not {"[Content_Types].xml", "word/document.xml"}.issubset(names):
+                    raise ReviewError(422, "invalid_docx", "文件不是完整的 DOCX 文档。")
+                if any(entry.flag_bits & 1 for entry in entries):
+                    raise ReviewError(422, "encrypted_docx", "不支持加密的 DOCX 文件。")
+        except (zipfile.BadZipFile, OSError, ValueError) as error:
+            raise ReviewError(422, "invalid_docx", "DOCX 文件损坏或格式与扩展名不一致。") from error
+    else:
+        if not data.lstrip().startswith(b"%PDF-"):
+            raise ReviewError(422, "invalid_pdf", "PDF 文件头无效或格式与扩展名不一致。")
+        try:
+            from pypdf import PdfReader
+
+            reader = PdfReader(BytesIO(data))
+            if reader.is_encrypted and not reader.decrypt(""):
+                raise ReviewError(422, "encrypted_pdf", "PDF 已加密，请提供可读取的文字版合同。")
+            if len(reader.pages) > MAX_PDF_PAGES:
+                raise ReviewError(413, "pdf_too_many_pages", "PDF 超过 100 页上限。")
+        except ReviewError:
+            raise
+        except Exception as error:
+            raise ReviewError(422, "invalid_pdf", "PDF 文件损坏，无法读取正文。") from error
+
+
+def _display_result(rule_result: dict) -> tuple[dict, dict]:
+    """Keep W2 intact and expose only conservative business-law candidates."""
+    result = copy.deepcopy(rule_result)
+    compliance = result.get("compliance_result", {})
+    kept, removed, references = 0, 0, {}
+    for finding in compliance.get("findings", []):
+        candidates = finding.get("candidates", [])
+        relevant = [candidate for candidate in candidates
+                    if BUSINESS_LAW.search(str(candidate.get("law_title", "")))]
+        kept += len(relevant)
+        removed += len(candidates) - len(relevant)
+        finding["candidates"] = relevant
+        for candidate in relevant:
+            references[candidate["record_id"]] = candidate
+        # Replace the W2 retrieval suffix, never the underlying rule opinion.
+        opinion = str(finding.get("opinion", ""))
+        opinion = opinion.replace(" 检索结果仅为候选依据，未确认适用。", "")
+        opinion = opinion.replace(" 未检索到满足相似度及词法重合阈值的候选法条。", "")
+        finding["opinion"] = opinion + (
+            " 商务法律主题筛选后仍仅为候选依据，未确认适用。" if relevant else
+            " 商务法律主题筛选后无可展示候选法条，不能据此判断没有法律风险。")
+    references_list = list(references.values())
+    compliance["law_ref"] = references_list
+    result["law_ref"] = references_list
+    policy = {"policy": "business-law-title-allowlist-v1", "kept_candidate_count": kept,
+              "removed_candidate_count": removed,
+              "meaning": "仅保守过滤法律名称主题，不是法律适用性验证；允许无候选。"}
+    compliance.setdefault("rag", {}).update(candidate_count=kept,
+                                            unique_candidate_count=len(references),
+                                            candidate_filter=policy)
+    result["report_result"] = report_generator(result)["report_result"]
+    return result, policy
+
+
+class ReviewService:
+    """One local process, one index-preparation job, one review at a time."""
+
+    def __init__(self, root: Path = ROOT, adviser=None):
+        self.root = Path(root).resolve()
+        if not self.root.is_relative_to(ROOT) or self.root.is_relative_to(ROOT / "data/raw"):
+            raise ValueError("审查服务目录必须位于本项目内且不能是 data/raw。")
+        self.storage = (self.root / "data/reviews").resolve()
+        if not self.storage.is_relative_to(self.root) or self.storage.is_relative_to(ROOT / "data/raw"):
+            raise ValueError("上传与报告存储路径必须位于项目内且不能是 data/raw。")
+        self.laws_path = self.root / "data/processed/laws.jsonl"
+        self.index_path = self.root / "data/indexes/laws-chroma"
+        self.adviser = adviser
+        self._state_lock = threading.RLock()
+        self._prepare_lock = threading.Lock()
+        self._review_lock = threading.Lock()
+        self._prepare_thread: threading.Thread | None = None
+        self._source_stamp: tuple[int, int] | None = None
+        self._index_manifest: dict = {}
+        self._state = {"status": "preparing", "message": "索引尚未准备，等待启动准备任务。", "as_of": _today()}
+
+    def prepare_index(self) -> dict:
+        """Prepare separately from document review, including a genuine query."""
+        with self._prepare_lock:
+            as_of = _today()
+            with self._state_lock:
+                self._state = {"status": "preparing", "message": "正在校验或创建当日法规索引；首次可能需要数分钟。", "as_of": as_of}
+            started = time.perf_counter()
+            try:
+                manifest = build_index(self.laws_path, self.index_path, as_of)
+                with LawRetriever(self.laws_path, self.index_path, as_of) as retriever:
+                    documents = retriever.collection.get(limit=1, include=["documents"])["documents"]
+                    if not documents or not retriever.search(documents[0], top_k=1):
+                        raise ValueError("当日法规索引实际查询未通过。")
+                source_stat = self.laws_path.stat()
+                with self._state_lock:
+                    self._index_manifest = manifest
+                    self._source_stamp = (source_stat.st_size, source_stat.st_mtime_ns)
+                    self._state = {"status": "ready", "message": "当日法规索引已就绪，可以上传合同。", "as_of": as_of,
+                                   "indexed_count": manifest["indexed_count"], "fingerprint": manifest["fingerprint"],
+                                   "preparation_seconds": round(time.perf_counter() - started, 6)}
+            except Exception as error:
+                with self._state_lock:
+                    self._state = {"status": "failed", "message": "法规索引准备失败：" + type(error).__name__ + "：" + str(error),
+                                   "as_of": as_of, "preparation_seconds": round(time.perf_counter() - started, 6)}
+            return self.readiness()
+
+    def start_preparation(self) -> None:
+        """Start one daemon thread; a failed preparation is not retried silently."""
+        with self._state_lock:
+            if self._prepare_thread is not None and self._prepare_thread.is_alive():
+                return
+            if self._state["status"] == "ready" and self._state["as_of"] == _today():
+                return
+            if self._state["status"] == "failed" and self._state["as_of"] == _today():
+                return
+            self._prepare_thread = threading.Thread(target=self.prepare_index, name="contract-index-preparation", daemon=True)
+            self._prepare_thread.start()
+
+    def readiness(self) -> dict:
+        stale = False
+        with self._state_lock:
+            if self._state.get("as_of") != _today():
+                self._state = {"status": "preparing", "message": "审查日期已变化，正在准备当日索引。", "as_of": _today()}
+                stale = True
+            result = dict(self._state)
+            if (self._state["status"] == "preparing" and
+                    (self._prepare_thread is None or not self._prepare_thread.is_alive())):
+                stale = True
+        if stale:
+            self.start_preparation()
+        return result
+
+    def _ready_or_raise(self) -> dict:
+        state = self.readiness()
+        if state["status"] != "ready":
+            raise ReviewError(503, "index_not_ready", state["message"])
+        if self._source_stamp is not None:
+            try:
+                stat = self.laws_path.stat()
+                unchanged = (stat.st_size, stat.st_mtime_ns) == self._source_stamp
+                directory = Path(self._index_manifest["index_directory"])
+                complete = (directory / "manifest.json").is_file() and (directory / "chroma/chroma.sqlite3").is_file()
+                complete = complete and all((directory / "chroma" / name).is_file()
+                                            for name in self._index_manifest.get("native_index_files", []))
+            except (OSError, KeyError):
+                unchanged = complete = False
+            if not unchanged or not complete:
+                with self._state_lock:
+                    self._state = {"status": "preparing", "message": "法规文件或索引已变化，正在重新校验；暂不启动审查。", "as_of": _today()}
+                self.start_preparation()
+                raise ReviewError(503, "index_not_ready", "法规文件或索引已变化，请等待索引重新就绪。")
+        return state
+
+    def review_path(self, path: str | Path, mode: str = "auto", on_progress: Callable[[str], None] | None = None) -> dict:
+        path = Path(path).resolve()
+        if not path.is_relative_to(self.root) or not path.is_file():
+            raise ReviewError(422, "invalid_upload_path", "上传文件必须存在于项目的受控目录。")
+        try:
+            if path.stat().st_size > MAX_FILE_BYTES:
+                raise ReviewError(413, "file_too_large", "文件超过 5 MiB 上限。")
+            data = path.read_bytes()
+        except OSError as error:
+            raise ReviewError(422, "upload_read_failed", "上传文件已失效或无法读取，请重新上传。") from error
+        return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress)
+
+    def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
+        result = copy.deepcopy(state)
+        for step in build_graph("rule_based").stream(state, stream_mode="updates"):
+            for name, update in step.items():
+                if not isinstance(update, dict):
+                    continue
+                for key, value in update.items():
+                    if key in {"events", "errors", "timings"}:
+                        result[key] = result.get(key, []) + copy.deepcopy(value)
+                    else:
+                        result[key] = copy.deepcopy(value)
+                emit(STAGE_LABELS.get(name, "审查阶段完成：" + name))
+        return result
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None) -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+            if len(state["text"]) > MAX_TEXT_CHARACTERS:
+                raise ReviewError(413, "text_too_long", "合同正文超过 60,000 字符上限。")
+            if state.get("source", {}).get("dataset") == "local-user-input":
+                state["title"] = Path(name).stem
+            state.update(mode="rule_based", review_date=ready["as_of"], laws_path=str(self.laws_path),
+                         rag_index_path=str(self.index_path), top_k=3, events=[], errors=[], timings=[])
+            emit("合同正文读取完成")
+            # Bound retrieval work before entering the unchanged W2 graph.
+            # This is a structural preflight; W2 performs its own extraction again.
+            preflight = clause_extractor(state)
+            if len(preflight["clauses"]) > MAX_CLAUSES:
+                raise ReviewError(413, "too_many_clauses", "正文分段超过 150 段上限，请核对文档排版或改由人工审查。")
+            emit("正文分段预检通过")
+            try:
+                raw_result = self._run_rules(state, emit)
+                displayed, candidate_filter = _display_result(raw_result)
+            except ReviewError:
+                raise
+            except Exception as error:
+                raise ReviewError(500, "review_failed", "审查链路异常，未完成合同审查。") from error
+            emit("商务法律主题候选筛选完成")
+            from .llm import LLMAdviser, LLMConfig, render_advisory_markdown
+
+            rule_elapsed = time.perf_counter() - started
+            llm_started = time.monotonic()
+            public_config = (LLMConfig.from_environment(read_key=False) if self.adviser is None
+                             else getattr(self.adviser, "config", None))
+            deepseek = isinstance(public_config, LLMConfig) and public_config.provider == "deepseek"
+            remaining = min(24.0, 28.0 - rule_elapsed)
+            skip_for_time = mode == "auto" and (remaining < 1.0 if deepseek else rule_elapsed >= 19)
+            if skip_for_time:
+                # Skip before constructing the adviser or reading its key configuration.
+                # The completed rule graph remains intact; this is not a timed-out LLM call.
+                advice = {"status": "skipped", "model": None, "configured_model": None,
+                          "mode_label": "真实离线规则审查",
+                          "fallback_reason": "规则与输入处理已接近本次时限，未发起LLM辅助复核",
+                          "attempted_calls": 0, "successful_calls": 0, "provider_response_calls": 0,
+                          "usage": {"prompt_tokens": None if deepseek else 0,
+                                    "completion_tokens": None if deepseek else 0,
+                                    "total_tokens": None if deepseek else 0},
+                          "suggestions": [], "coverage": {}, "disclaimer": "建议，待人工确认。"}
+                advice["failure_code"] = "insufficient_remaining_time_no_request"
+            else:
+                adviser = self.adviser if self.adviser is not None else LLMAdviser()
+                try:
+                    if deepseek:
+                        advice = adviser.advise(displayed, mode=mode, timeout_seconds=remaining)
+                    else:
+                        advice = adviser.advise(displayed, mode=mode)
+                except Exception:
+                    # Provider exceptions can contain credentials or request headers.
+                    # An unexpected adapter failure must still leave the rule report usable.
+                    advice = {"status": "failed", "model": None, "configured_model": None,
+                              "mode_label": "真实离线规则审查", "fallback_reason": "LLM 辅助模块异常，已保留规则结果。",
+                              "attempted_calls": None, "successful_calls": None,
+                              "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
+                              "suggestions": [], "coverage": {}, "disclaimer": "建议，待人工确认。"}
+            llm_finished = time.monotonic()
+            emit("LLM 辅助复核完成" if advice.get("status") == "success" else "已使用真实离线规则结果；LLM 未成功启用")
+            markdown = displayed.get("report_result", {}).get("markdown") or "审查报告未生成，不能据此判断合同合规。\n"
+            markdown += "\n\n## 服务层候选筛选\n\n"
+            markdown += (f"保留 {candidate_filter['kept_candidate_count']} 条次商务法律主题候选；"
+                         f"剔除 {candidate_filter['removed_candidate_count']} 条次其他法律主题候选。"
+                         "原始 W2 结果完整保留于 rule_result；本筛选不代表已确认法律适用。\n")
+            markdown += "\n" + render_advisory_markdown(advice)
+            emit("审查结果和报告已生成，正在保存")
+            result = {"review_id": identifier, "status": displayed.get("report_result", {}).get("status", "error"),
+                      "mode": "llm_assisted" if advice.get("status") == "success" else "rule_based",
+                      "mode_label": advice.get("mode_label", "真实离线规则审查"),
+                      "fallback_reason": advice.get("fallback_reason"), "filename": name,
+                      "created_at_utc": _utc_now(), "elapsed_seconds": round(time.perf_counter() - started, 6),
+                      "input_sha256": hashlib.sha256(data).hexdigest(),
+                      "rule_result": raw_result, "display_rule_result": displayed,
+                      "candidate_filter": candidate_filter, "llm_result": advice,
+                      "report_markdown": markdown, "progress": progress}
+            with (folder / "report.md").open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(markdown)
+            with (folder / "result.json").open("x", encoding="utf-8", newline="\n") as stream:
+                json.dump(result, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+            measured_finished = time.monotonic()
+            total = measured_finished - measured_started
+            result["elapsed_seconds"] = round(total, 6)
+            result["timing_breakdown"] = {
+                "rule_seconds": round(llm_started - measured_started, 6),
+                "llm_seconds": round(llm_finished - llm_started, 6),
+                "other_seconds": round(measured_finished - llm_finished, 6),
+                "total_seconds": round(total, 6), "under_30_seconds": total < 30,
+                "llm_budget_seconds": round(max(0.0, remaining), 6) if deepseek else 8.0,
+                "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"}
+            # Only this invocation's newly created result receives its measured metadata.
+            with (folder / "result.json").open("w", encoding="utf-8", newline="\n") as stream:
+                json.dump(result, stream, ensure_ascii=False, indent=2)
+                stream.write("\n")
+            return result
+        finally:
+            self._review_lock.release()
+
+    def _folder(self, review_id: str) -> Path:
+        try:
+            if str(UUID(review_id)) != review_id:
+                raise ValueError("noncanonical UUID")
+        except (ValueError, AttributeError, TypeError) as error:
+            raise ReviewError(404, "review_not_found", "未找到该审查结果。") from error
+        folder = (self.storage / review_id).resolve()
+        if not folder.is_relative_to(self.storage.resolve()):
+            raise ReviewError(404, "review_not_found", "未找到该审查结果。")
+        return folder
+
+    def get(self, review_id: str) -> dict:
+        path = self._folder(review_id) / "result.json"
+        try:
+            result = json.loads(path.read_text(encoding="utf-8"))
+            if result.get("review_id") != review_id:
+                raise ValueError("review identifier mismatch")
+            return result
+        except (OSError, ValueError, TypeError) as error:
+            raise ReviewError(404, "review_not_found", "未找到已完整保存的审查结果。") from error
+
+    def report_path(self, review_id: str) -> Path:
+        self.get(review_id)
+        path = self._folder(review_id) / "report.md"
+        if not path.is_file():
+            raise ReviewError(404, "report_not_found", "未找到已保存的审查报告。")
+        return path

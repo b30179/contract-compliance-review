@@ -1,0 +1,17 @@
+PROJECT PREFIX ONLY; no global uninstall; direct pinned dependencies
+Collecting SQLAlchemy==2.0.55
+  Downloading sqlalchemy-2.0.55-cp311-cp311-win_amd64.whl.metadata (9.9 kB)
+Collecting PyMySQL==1.2.3
+  Downloading pymysql-1.2.3-py3-none-any.whl.metadata (4.2 kB)
+Collecting PyJWT==2.15.1
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting APScheduler==3.11.3
+  Downloading apscheduler-3.11.3-py3-none-any.whl.metadata (6.5 kB)
+Downloading sqlalchemy-2.0.55-cp311-cp311-win_amd64.whl (2.2 MB)
+   ---------------------------------------- 2.2/2.2 MB 2.6 MB/s  0:00:01
+Downloading pymysql-1.2.3-py3-none-any.whl (46 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading apscheduler-3.11.3-py3-none-any.whl (66 kB)
+Installing collected packages: SQLAlchemy, PyMySQL, PyJWT, APScheduler
+
+Successfully installed APScheduler-3.11.3 PyJWT-2.15.1 PyMySQL-1.2.3 SQLAlchemy-2.0.55

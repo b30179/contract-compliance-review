@@ -1,0 +1,800 @@
+{"mode": "rule_based", "contract_id": "beijing-market-contracts-t20221017_2837494", "status": "success", "elapsed_seconds": 3.615713, "json_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20221017_2837494-20261021T104132187814Z.json", "markdown_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20221017_2837494-20261021T104132187814Z.md"}
+# 合同规则审查报告
+
+当前为规则实现，未接 LLM。
+
+- 合同：北京市预拌混凝土矿物掺合料采购合同
+- 标识：beijing-market-contracts-t20221017_2837494
+- 类型：采购
+- 审查日期：2026-10-21
+- 文档性质：公开示范模板，非已签署交易合同
+- 来源：https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/202210/t20221017_2837494.html
+
+## 汇总
+
+抽取条款：13；完成校验条款：13。
+
+| 风险信号等级 | 条款数 |
+| --- | ---: |
+| 高 | 0 |
+| 中 | 0 |
+| 低 | 0 |
+| 未判定 | 13 |
+
+规则风险指数：未判定（null）。
+指数是命中规则固定优先级权重的最大值；不是违法概率，也不是 CCL 的 0–4 上游评分。
+
+本次规则未检出风险信号，不代表合同没有风险或审查通过，仍需人工审查。
+
+## 检索边界
+
+候选法条仅表示词法相似，均为 candidate_only，未经适用性确认；相似度不是法律效力或风险概率。
+法规状态和日期来自本地来源快照；筛选结果不等于已联网核验审查日全部现行法律。
+检索配置：{'indexed_count': 23039, 'as_of': '2026-10-21', 'top_k': 3, 'queried_clause_count': 13, 'candidate_count': 39, 'unique_candidate_count': 27, 'source_sha256': '2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc', 'source_fingerprint': 'a9f5adde212803781d9e4e7b99a28aa655298c7b24d74940a2d6a520c5c03685', 'index_directory': 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\indexes\\laws-chroma\\snapshot-a9f5adde212803781d9e4e7b', 'vector_config': {'alternate_sign': False, 'analyzer': 'char', 'dtype': 'float32', 'kind': 'HashingVectorizer', 'lowercase': True, 'n_features': 2048, 'ngram_range': [2, 4], 'norm': 'l2'}, 'filter_policy': 'sqlite-current-three-dates-v1', 'storage_policy': 'project-cwd-ascii-relative-v1', 'similarity_threshold': 0.12, 'min_bigram_overlap': 3, 'validity_scope': '上游快照状态与日期筛选；未联网认证审查日法律时效。'}
+
+抽取 confidence 为结构/关键词规则启发值，未经概率校准；未判定不能当作低风险。
+
+## 条款级结果
+
+### 1. 其他
+
+原文偏移：[0, 236)，按 Python Unicode 字符计数。
+
+> BF——2022——
+> 0145
+> 合同编号：
+> 北京市
+> 预拌混凝土矿物掺合料
+> 采购合同
+> 买方（甲方）：
+> 卖方（乙方）：
+> 北京市住房和城乡建设委员会
+> 北京市市场监督管理局
+> 202
+> 2
+> 年
+> 9
+> 月
+> 北京市预拌混凝土矿物掺合料采购合同
+> 买方（甲方）：
+> 卖方（乙方）：
+> 依照《中华人民共和国民法典》《中华人民共和国建筑法》等相关法律法规的规定，甲乙双方在自愿、平等、公平、诚实信用的基础上，就甲方向乙方采购预拌混凝土矿物掺合料（以下简称为矿物掺合料）事宜，经双方协商一致，订立本合同。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国专属经济区和大陆架法 / 第十二条；相似度：0.309593；candidate_only。
+> 中华人民共和国在行使勘查、开发、养护和管理专属经济区的生物资源的主权权利时，为确保中华人民共和国的法律、法规得到遵守，可以采取登临、检查、逮捕、扣留和进行司法程序等必要的措施。
+> 中华人民共和国对在专属经济区和大陆架违反中华人民共和国法律、法规的行为，有权采取必要措施、依法追究法律责任，并可以行使紧追权。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 94, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第一千二百一十一条；相似度：0.309285；candidate_only。
+> 违反本法规定，违反国土空间规划，在禁止开垦的范围内从事土地开发利用活动，或者未经批准，擅自改变土地或者海域用途的，由自然资源、林业草原等部门按照职责分工，依照《中华人民共和国土地管理法》、《中华人民共和国海域使用管理法》、《中华人民共和国水法》等法律法规的规定予以处罚。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19418, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国湿地保护法 / 第二条；相似度：0.306584；candidate_only。
+> 在中华人民共和国领域及管辖的其他海域内从事湿地保护、利用、修复及相关管理活动，适用本法。
+> 本法所称湿地，是指具有显著生态功能的自然或者人工的、常年或者季节性积水地带、水域，包括低潮时水深不超过六米的海域，但是水田以及用于养殖的人工的水域和滩涂除外。国家对湿地实行分级管理及名录制度。
+> 江河、湖泊、海域等的湿地保护、利用及相关管理活动还应当适用《中华人民共和国水法》、《中华人民共和国防洪法》、《中华人民共和国水污染防治法》、《中华人民共和国海洋环境保护法》、《中华人民共和国长江保护法》、《中华人民共
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 17496, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 2. 付款
+
+原文偏移：[237, 604)，按 Python Unicode 字符计数。
+
+> 第一条
+> 基本情况
+> 1.1矿物掺合料及其数量、价格
+> 序号
+> 名称
+> 规格型号
+> 生产厂家
+> 执行标准
+> 数量（吨）
+> 不含税单价（元
+> /
+> 吨）
+> 含税单价
+> （元
+> /
+> 吨）
+> 不含税总价（元）
+> 总税额（元）
+> 含税总价
+> （元）
+> 合计
+> 合计含税总价人民币大写：
+> 				        小写：
+> 备注：本合同数量为暂估数量，双方按乙方实际供货量对账结算支付货款。
+> 1.2
+> 其他约定
+> 1.2.1
+> 甲方支付的
+> 矿物掺合料价款：甲方签收确认矿物掺合料前所发生的费用，包括
+> □材料费
+> □运费
+> □装卸费
+> □出库费
+> □运输保险费
+> □企业管理费
+> □利润
+> □税金
+> □其他：
+> 。
+> 1.2.2本合同签订后如矿物掺合料
+> 品种、型号
+> 、
+> 数量
+> 及
+> 约定价款需调整的，双方协商一致后应另行签订
+> 书面
+> 补充协议（格式见附件）并据此执行；未签订
+> 书面
+> 补充协议的，按照本合同约定的价款执行。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国海警法 / 第十二条；相似度：0.327259；candidate_only。
+> 海警机构依法履行下列职责：
+> （一）在我国管辖海域开展巡航、警戒，值守重点岛礁，管护海上界线，预防、制止、排除危害国家主权、安全和海洋权益的行为；
+> （二）对海上重要目标和重大活动实施安全保卫，采取必要措施保护重点岛礁以及专属经济区和大陆架的人工岛屿、设施和结构安全；
+> （三）实施海上治安管理，查处海上违反治安管理、入境出境管理的行为，防范和处置海上恐怖活动，维护海上治安秩序；
+> （四）对海上有走私嫌疑的运输工具或者货物、物品、人员进行检查，查处海上走私违法行为；
+> （五）在职责范围内对海域使用、海岛保护
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 16934, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国种子法 / 第九十条；相似度：0.326174；candidate_only。
+> 本法下列用语的含义是：
+> （一）种质资源是指选育植物新品种的基础材料，包括各种植物的栽培种、野生种的繁殖材料以及利用上述繁殖材料人工创造的各种植物的遗传材料。
+> （二）品种是指经过人工选育或者发现并经过改良，形态特征和生物学特性一致，遗传性状相对稳定的植物群体。
+> （三）主要农作物是指稻、小麦、玉米、棉花、大豆。
+> （四）主要林木由国务院林业草原主管部门确定并公布；省、自治区、直辖市人民政府林业草原主管部门可以在国务院林业草原主管部门确定的主要林木之外确定其他八种以下的主要林木。
+> （五）林木良种是指通过
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 21037, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第一千一百一十九条；相似度：0.324098；candidate_only。
+> 违反本法规定，有下列情形之一的，由生态环境主管部门没收燃用高污染燃料的设施、燃煤供热锅炉并组织拆除，处二万元以上二十万元以下的罚款：
+> （一）在禁燃区内新建、扩建燃用高污染燃料的设施；
+> （二）在禁燃区内未停止燃用高污染燃料；
+> （三）在城市集中供热管网覆盖地区新建、扩建分散燃煤供热锅炉；
+> （四）未在要求期限内拆除已建成的不能达标排放的燃煤供热锅炉。
+> 违反本法规定，生产、进口、销售不符合规定标准或者要求的锅炉的，由市场监督管理部门责令改正，没收违法所得，并处二万元以上二十万元以下的罚款；使用不符合规定
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19328, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 3. 标的交付
+
+原文偏移：[605, 1016)，按 Python Unicode 字符计数。
+
+> 第二条
+> 质量条款
+> 2.1乙方在
+> 供货前
+> 日内
+> 将具有资质的检测机构出具的
+> 同批次产品的
+> 型式检验报告提供给甲方，经销单位还需提供厂家授权资料。乙方在每批次供货时随车将所供应的产品的合格证书、出厂检测报告提供给甲方。
+> 2.
+> 2
+> 乙方提供的矿物掺合料的各项性能指标需符合标准中的质量要求。上述执行标准如有变动的，以乙方供货时现行
+> 国家、地方和行业
+> 标准为准。若不符合上述要求，甲方有权向乙方索赔由此造成的经济损失。
+> 2.3甲方应按照《预拌混凝土质量管理规程》（DB11/T 385）标准或
+> 其他不低于《预拌混凝土质量管理规程》（
+> DB11/T 385）的技术标准要求取样复试。
+> 2.4甲方当日验收合格入库，并不免除乙方日后经甲方或第三方抽样结果不合格的责任。
+> 2.5若甲方对矿物掺合料有特殊要求或乙方就矿物掺合料向甲方做出特殊承诺的，双方协商一致后应另行签订
+> 书面
+> 补充协议（格式见附件）并据此执行。
+> 2
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国国旗法 / 第二十四条；相似度：0.387512；candidate_only。
+> 本法自1990年10月1日起施行。
+> 附：
+> 国旗制法说明
+> （1949年9月28日中国人民政治协商会议第一届全体会议主席团公布）
+> 国旗的形状、颜色两面相同，旗上五星两面相对。为便利计，本件仅以旗杆在左之一面为说明之标准。对于旗杆在右之一面，凡本件所称左均应改右，所称右均应改左。
+> （一）旗面为红色，长方形，其长与高为三与二之比，旗面左上方缀黄色五角星五颗。一星较大，其外接圆直径为旗高十分之三，居左；四星较小，其外接圆直径为旗高十分之一，环拱于大星之右。旗杆套为白色。
+> （二）五星之位置与画法如下：
+> 甲、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 7825, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国种子法 / 第九十条；相似度：0.366025；candidate_only。
+> 本法下列用语的含义是：
+> （一）种质资源是指选育植物新品种的基础材料，包括各种植物的栽培种、野生种的繁殖材料以及利用上述繁殖材料人工创造的各种植物的遗传材料。
+> （二）品种是指经过人工选育或者发现并经过改良，形态特征和生物学特性一致，遗传性状相对稳定的植物群体。
+> （三）主要农作物是指稻、小麦、玉米、棉花、大豆。
+> （四）主要林木由国务院林业草原主管部门确定并公布；省、自治区、直辖市人民政府林业草原主管部门可以在国务院林业草原主管部门确定的主要林木之外确定其他八种以下的主要林木。
+> （五）林木良种是指通过
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 21037, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生物安全法 / 第八十五条；相似度：0.364646；candidate_only。
+> 本法下列术语的含义：
+> （一）生物因子，是指动物、植物、微生物、生物毒素及其他生物活性物质。
+> （二）重大新发突发传染病，是指我国境内首次出现或者已经宣布消灭再次发生，或者突然发生，造成或者可能造成公众健康和生命安全严重损害，引起社会恐慌，影响社会稳定的传染病。
+> （三）重大新发突发动物疫情，是指我国境内首次发生或者已经宣布消灭的动物疫病再次发生，或者发病率、死亡率较高的潜伏动物疫病突然发生并迅速传播，给养殖业生产安全造成严重威胁、危害，以及可能对公众健康和生命安全造成危害的情形。
+> （四）重大新发突发
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19534, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 4. 标的交付
+
+原文偏移：[1017, 1692)，按 Python Unicode 字符计数。
+
+> 第三条
+> 供货期
+> 、地点和数量
+> 3.1
+> 供货期
+> ：
+> 自
+> 年
+> 月
+> 日至
+> 年
+> 月
+> 日
+> 为
+> 矿物掺合料
+> 的供货期，在供货期内不同批次
+> 矿物掺合料
+> 的具体交付时间以甲方通知为准。
+> 3.2交付地点：
+> 。
+> 乙方负责将矿物掺合料运送到该交付地并交付甲方，甲方收到乙方货物后应向乙方出具收货凭证，该凭证将作为甲乙双方对账的依据。
+> 3
+> .3
+> 甲方授权指定的签收人：
+> 姓名
+> 联系电话
+> 身份证号
+> 签字笔迹
+> 3.
+> 4
+> 甲方授权指定的对账结算人：
+> 姓名
+> 联系电话
+> 身份证号
+> 签字笔迹
+> 3.
+> 5
+> 乙方授权指定的对账结算人：
+> 姓名
+> 联系电话
+> 身份证号
+> 签字笔迹
+> 3.
+> 6
+> 指定矿物掺合料签收人、对账结算人变更约定：
+> 为防止日后对账结算纠纷，若指定的矿物掺合料签收人、对账结算人出现变更，则变更的一方应当在变更当日向对方提供变更后的矿物掺合料签收人、对账结算人的授权书，以及变更后矿物掺合料签收人、对账结算人的姓名、联系电话、身份证号
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国国旗法 / 第二十四条；相似度：0.350551；candidate_only。
+> 本法自1990年10月1日起施行。
+> 附：
+> 国旗制法说明
+> （1949年9月28日中国人民政治协商会议第一届全体会议主席团公布）
+> 国旗的形状、颜色两面相同，旗上五星两面相对。为便利计，本件仅以旗杆在左之一面为说明之标准。对于旗杆在右之一面，凡本件所称左均应改右，所称右均应改左。
+> （一）旗面为红色，长方形，其长与高为三与二之比，旗面左上方缀黄色五角星五颗。一星较大，其外接圆直径为旗高十分之三，居左；四星较小，其外接圆直径为旗高十分之一，环拱于大星之右。旗杆套为白色。
+> （二）五星之位置与画法如下：
+> 甲、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 7825, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国种子法 / 第九十条；相似度：0.344251；candidate_only。
+> 本法下列用语的含义是：
+> （一）种质资源是指选育植物新品种的基础材料，包括各种植物的栽培种、野生种的繁殖材料以及利用上述繁殖材料人工创造的各种植物的遗传材料。
+> （二）品种是指经过人工选育或者发现并经过改良，形态特征和生物学特性一致，遗传性状相对稳定的植物群体。
+> （三）主要农作物是指稻、小麦、玉米、棉花、大豆。
+> （四）主要林木由国务院林业草原主管部门确定并公布；省、自治区、直辖市人民政府林业草原主管部门可以在国务院林业草原主管部门确定的主要林木之外确定其他八种以下的主要林木。
+> （五）林木良种是指通过
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 21037, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国海上交通安全法 / 第一百零三条；相似度：0.325993；candidate_only。
+> 船舶在海上航行、停泊、作业，有下列情形之一的，由海事管理机构责令改正，对违法船舶的所有人、经营人或者管理人处二万元以上二十万元以下的罚款，对船长、责任船员处二千元以上二万元以下的罚款，暂扣船员适任证书三个月至十二个月；情节严重的，吊销船长、责任船员的船员适任证书：
+> （一）船舶进出港口、锚地或者通过桥区水域、海峡、狭水道、重要渔业水域、通航船舶密集的区域、船舶定线区、交通管制区时，未加强瞭望、保持安全航速并遵守前述区域的特殊航行规则；
+> （二）未按照有关规定显示信号、悬挂标志或者保持足够的富余水深；
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15770, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 5. 付款
+
+原文偏移：[1693, 2788)，按 Python Unicode 字符计数。
+
+> 第四条
+> 对账、结算、付款及发票
+> 4.1对账周期：双方约定每月
+> 日
+> 为对账日。
+> 4.2对账、结算
+> 每个对账周期结束后双方应对上一对账周期中乙方货款进行对账并签署对账单，对账单一式四份，双方各执两份，对账单由
+> 双方加盖公章，或由本合同指定的对账结算人或授权的代表签字确认。
+> 对账单是双方结算后付款的凭证。供货结束后，在
+> 日内进行结算，结算单须由双方盖章或授权代表签字
+> 。
+> 如到期未结算的
+> ，
+> 以月度对账单
+> 或
+> 供货小票作为结算依据
+> 。
+> 4.3付款
+> 4.3.1本合同货款支付方式为：□电汇转账  □支票  □银行承兑汇票  □商业承兑  □其他：
+> 。
+> 4.3.2双方约定按以下第
+> 种方式付款：
+> （
+> 1）一次性付款：本合同约定的货物全部供应完毕且货物验收合格，经双方结算后
+> 日内，甲方一次性支付全部货款。
+> （
+> 2）分阶段付款：本合同签订后
+> 日内甲方向乙方支付
+> 元
+> 作为预付款，本合同约定的货物全部供应完毕且货
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国种子法 / 第九十条；相似度：0.401992；candidate_only。
+> 本法下列用语的含义是：
+> （一）种质资源是指选育植物新品种的基础材料，包括各种植物的栽培种、野生种的繁殖材料以及利用上述繁殖材料人工创造的各种植物的遗传材料。
+> （二）品种是指经过人工选育或者发现并经过改良，形态特征和生物学特性一致，遗传性状相对稳定的植物群体。
+> （三）主要农作物是指稻、小麦、玉米、棉花、大豆。
+> （四）主要林木由国务院林业草原主管部门确定并公布；省、自治区、直辖市人民政府林业草原主管部门可以在国务院林业草原主管部门确定的主要林木之外确定其他八种以下的主要林木。
+> （五）林木良种是指通过
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 21037, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国国旗法 / 第二十四条；相似度：0.387148；candidate_only。
+> 本法自1990年10月1日起施行。
+> 附：
+> 国旗制法说明
+> （1949年9月28日中国人民政治协商会议第一届全体会议主席团公布）
+> 国旗的形状、颜色两面相同，旗上五星两面相对。为便利计，本件仅以旗杆在左之一面为说明之标准。对于旗杆在右之一面，凡本件所称左均应改右，所称右均应改左。
+> （一）旗面为红色，长方形，其长与高为三与二之比，旗面左上方缀黄色五角星五颗。一星较大，其外接圆直径为旗高十分之三，居左；四星较小，其外接圆直径为旗高十分之一，环拱于大星之右。旗杆套为白色。
+> （二）五星之位置与画法如下：
+> 甲、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 7825, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国海上交通安全法 / 第一百零三条；相似度：0.38686；candidate_only。
+> 船舶在海上航行、停泊、作业，有下列情形之一的，由海事管理机构责令改正，对违法船舶的所有人、经营人或者管理人处二万元以上二十万元以下的罚款，对船长、责任船员处二千元以上二万元以下的罚款，暂扣船员适任证书三个月至十二个月；情节严重的，吊销船长、责任船员的船员适任证书：
+> （一）船舶进出港口、锚地或者通过桥区水域、海峡、狭水道、重要渔业水域、通航船舶密集的区域、船舶定线区、交通管制区时，未加强瞭望、保持安全航速并遵守前述区域的特殊航行规则；
+> （二）未按照有关规定显示信号、悬挂标志或者保持足够的富余水深；
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15770, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 6. 权利义务
+
+原文偏移：[2789, 3727)，按 Python Unicode 字符计数。
+
+> 第五条
+> 双方义务
+> 5.1甲方义务
+> 5.1.1甲方应当提前
+> 日就送货的具体时间、地点及收货人等情况与乙方进行确认，
+> 以保证乙方有足够的供货准备时间，
+> 并提供必要的协助。
+> 5.1.2甲方应当按照合同约定办理货款对账、结算并支付货款。
+> 5.1.3甲方应根据生产需要，提前
+> 小时以书面传真或其他有效方式向乙方提出采购计划，以保证乙方有足够的供货准备时间。在原材料供应紧张时，双方
+> 可
+> 协商确定供货量。
+> 5.1.4 甲方应对乙
+> 方做好质量、环境、安全、职业健康相关交底。
+> 5.1.5 甲方应遵守国家和北京市的相关安全生产、环境保护和交通安全方面的法律法规。安排专人负责厂区调度指挥，并应提供充分的安全作业环境和通行条件，保证乙方车辆及人员进出现场的安全，以及安排必要的冲洗设备和场地，确保车辆驶出现场达到环保要求。
+> 5.1.6甲方应指派专人负责对交付的原材料发货单载明的内容进行核实确认。
+> 5.1.7 甲方应严
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国海上交通安全法 / 第一百零三条；相似度：0.434759；candidate_only。
+> 船舶在海上航行、停泊、作业，有下列情形之一的，由海事管理机构责令改正，对违法船舶的所有人、经营人或者管理人处二万元以上二十万元以下的罚款，对船长、责任船员处二千元以上二万元以下的罚款，暂扣船员适任证书三个月至十二个月；情节严重的，吊销船长、责任船员的船员适任证书：
+> （一）船舶进出港口、锚地或者通过桥区水域、海峡、狭水道、重要渔业水域、通航船舶密集的区域、船舶定线区、交通管制区时，未加强瞭望、保持安全航速并遵守前述区域的特殊航行规则；
+> （二）未按照有关规定显示信号、悬挂标志或者保持足够的富余水深；
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15770, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国国旗法 / 第二十四条；相似度：0.411688；candidate_only。
+> 本法自1990年10月1日起施行。
+> 附：
+> 国旗制法说明
+> （1949年9月28日中国人民政治协商会议第一届全体会议主席团公布）
+> 国旗的形状、颜色两面相同，旗上五星两面相对。为便利计，本件仅以旗杆在左之一面为说明之标准。对于旗杆在右之一面，凡本件所称左均应改右，所称右均应改左。
+> （一）旗面为红色，长方形，其长与高为三与二之比，旗面左上方缀黄色五角星五颗。一星较大，其外接圆直径为旗高十分之三，居左；四星较小，其外接圆直径为旗高十分之一，环拱于大星之右。旗杆套为白色。
+> （二）五星之位置与画法如下：
+> 甲、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 7825, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国反食品浪费法 / 第七条；相似度：0.403613；candidate_only。
+> 餐饮服务经营者应当采取下列措施，防止食品浪费：
+> （一）建立健全食品采购、储存、加工管理制度，加强服务人员职业培训，将珍惜粮食、反对浪费纳入培训内容；
+> （二）主动对消费者进行防止食品浪费提示提醒，在醒目位置张贴或者摆放反食品浪费标识，或者由服务人员提示说明，引导消费者按需适量点餐；
+> （三）提升餐饮供给质量，按照标准规范制作食品，合理确定数量、分量，提供小份餐等不同规格选择；
+> （四）提供团体用餐服务的，应当将防止食品浪费理念纳入菜单设计，按照用餐人数合理配置菜品、主食；
+> （五）提供自助餐服务的，应当
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 6676, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 7. 保密
+
+原文偏移：[3728, 4030)，按 Python Unicode 字符计数。
+
+> 第六条
+> 保密
+> 条款
+> 6.1双方均对对方提供的资料承担保密义务。保密义务不因本合同履行完毕或解除而终止，无论本合同是否有效、变更、解除、终止，本条款的效力均不受影响。
+> 6.2本合同约定的保密期为
+> 年，自本合同签订之日起算。
+> 6.3在保密期内，双方均应履行以下保密义务：
+> 6.3.1以切实有效的保密措施和制度保护保密信息；
+> 6.3.2不得将保密信息的全部或部分以任何方式向第三方披露；
+> 6.3.3不得将所获悉的保密信息以任何方式用于与本委托事项无关的其他用途或目的；
+> 6.3.4不得以损害对方利益的方式使用保密信息。
+> 6.4一方未经另一方书面许可或授权同意，无论是否获益，有前款行为之一的，视为违反保密义务。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国保守国家秘密法 / 第五十七条；相似度：0.32267；candidate_only。
+> 违反本法规定，有下列情形之一，根据情节轻重，依法给予处分；有违法所得的，没收违法所得：
+> （一）非法获取、持有国家秘密载体的；
+> （二）买卖、转送或者私自销毁国家秘密载体的；
+> （三）通过普通邮政、快递等无保密措施的渠道传递国家秘密载体的；
+> （四）寄递、托运国家秘密载体出境，或者未经有关主管部门批准，携带、传递国家秘密载体出境的；
+> （五）非法复制、记录、存储国家秘密的；
+> （六）在私人交往和通信中涉及国家秘密的；
+> （七）未按照国家保密规定和标准采取有效保密措施，在互联网及其他公共信息网络或者有线和无线通
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 1933, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国期货和衍生品法 / 第一百零六条；相似度：0.310084；candidate_only。
+> 国务院期货监督管理机构依法履行职责，有权采取下列措施：
+> （一）对期货经营机构、期货交易场所、期货结算机构进行现场检查，并要求其报送有关的财务会计、业务活动、内部控制等资料；
+> （二）进入涉嫌违法行为发生场所调查取证；
+> （三）询问当事人和与被调查事件有关的单位和个人，要求其对与被调查事件有关的事项作出说明，或者要求其按照指定的方式报送与被调查事件有关的文件和资料；
+> （四）查阅、复制与被调查事件有关的财产权登记、通讯记录等文件和资料；
+> （五）查阅、复制当事人和与被调查事件有关的单位和个人的期货交易记录
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 11793, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国保守国家秘密法 / 第三十一条；相似度：0.305786；candidate_only。
+> 机关、单位应当加强对信息系统、信息设备的保密管理，建设保密自监管设施，及时发现并处置安全保密风险隐患。任何组织和个人不得有下列行为：
+> （一）未按照国家保密规定和标准采取有效保密措施，将涉密信息系统、涉密信息设备接入互联网及其他公共信息网络；
+> （二）未按照国家保密规定和标准采取有效保密措施，在涉密信息系统、涉密信息设备与互联网及其他公共信息网络之间进行信息交换；
+> （三）使用非涉密信息系统、非涉密信息设备存储或者处理国家秘密；
+> （四）擅自卸载、修改涉密信息系统的安全技术程序、管理程序；
+> （五）将未经
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 1907, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 8. 违约责任
+
+原文偏移：[4031, 4640)，按 Python Unicode 字符计数。
+
+> 第七条
+> 违约责任
+> 7.1
+> 甲乙双方均应全面履行本合同的约定，否则即为违约，除本合同另有约定外，违约方应承担违约责任并赔偿守约方的全部损失。
+> 7.2乙方迟延交付货物的，每迟延一日应按合同总价款（如无合同总价款则按照最终结算价款总额）的
+> 万分之
+> 向甲方支付违约金；逾期交付超过
+> 日或单方停止供货达
+> 日的，甲方有权解除合同，
+> 甲方解除合同的，
+> 乙方应当按合同总
+> 价款
+> （如无合同总价款则按照最终结算价款总额）的
+> 百分之
+> 向甲方支付违约金。违约金不足以弥补甲方损失的，还应赔偿甲方损失。
+> 7.3
+> 乙方提供的产品质量
+> 、
+> 数量等不符合合同的约定，每发生一次，乙方应按照该批次货物总价的
+> 百分之
+> 向甲方支付违约金，同时甲方有权
+> 要求退货退款、
+> 解除合同，违约金不足以弥补甲方损失的，还应赔偿甲方损失。
+> 7.
+> 4
+> 甲方逾期付款的，每逾期一天应按逾期支付金额的
+> 万分之
+> 向乙方支付违约金；逾期付款超过
+> 日的，乙方有权
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国民法典 / 第五百八十五条；相似度：0.39568；candidate_only。
+> 当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。
+> 约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。
+> 当事人就迟延履行约定违约金的，违约方支付违约金后，还应当履行债务。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13624, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国种子法 / 第九十条；相似度：0.33703；candidate_only。
+> 本法下列用语的含义是：
+> （一）种质资源是指选育植物新品种的基础材料，包括各种植物的栽培种、野生种的繁殖材料以及利用上述繁殖材料人工创造的各种植物的遗传材料。
+> （二）品种是指经过人工选育或者发现并经过改良，形态特征和生物学特性一致，遗传性状相对稳定的植物群体。
+> （三）主要农作物是指稻、小麦、玉米、棉花、大豆。
+> （四）主要林木由国务院林业草原主管部门确定并公布；省、自治区、直辖市人民政府林业草原主管部门可以在国务院林业草原主管部门确定的主要林木之外确定其他八种以下的主要林木。
+> （五）林木良种是指通过
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 21037, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国药品管理法 / 第一百二十四条；相似度：0.329578；candidate_only。
+> 违反本法规定，有下列行为之一的，没收违法生产、进口、销售的药品和违法所得以及专门用于违法生产的原料、辅料、包装材料和生产设备，责令停产停业整顿，并处违法生产、进口、销售的药品货值金额十五倍以上三十倍以下的罚款；货值金额不足十万元的，按十万元计算；情节严重的，吊销药品批准证明文件直至吊销药品生产许可证、药品经营许可证或者医疗机构制剂许可证，对法定代表人、主要负责人、直接负责的主管人员和其他责任人员，没收违法行为发生期间自本单位所获收入，并处所获收入百分之三十以上三倍以下的罚款，十年直至终身禁止从事
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 22765, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 9. 期限终止
+
+原文偏移：[4641, 4754)，按 Python Unicode 字符计数。
+
+> 第八条
+> 合同的解除
+> 8.1经甲乙双方协商一致，可以解除本合同；
+> 8.2因不可抗力导致合同目的无法实现的，可以解除本合同；
+> 8.
+> 3出现本合同约定的可以
+> 解除
+> 合同的情形的，
+> 可以解除本合同。
+> 8.4可以解除合同的其他情形：
+> 。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国民法典 / 第五百六十二条；相似度：0.420256；candidate_only。
+> 当事人协商一致，可以解除合同。
+> 当事人可以约定一方解除合同的事由。解除合同的事由发生时，解除权人可以解除合同。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13601, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国保险法 / 第五十八条；相似度：0.314509；candidate_only。
+> 保险标的发生部分损失的，自保险人赔偿之日起三十日内，投保人可以解除合同；除合同另有约定外，保险人也可以解除合同，但应当提前十五日通知投保人。
+> 合同解除的，保险人应当将保险标的未受损失部分的保险费，按照合同约定扣除自保险责任开始之日起至合同解除之日止应收的部分后，退还投保人。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 1999, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国劳动合同法 / 第三十六条；相似度：0.291572；candidate_only。
+> 用人单位与劳动者协商一致，可以解除劳动合同。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 5643, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 10. 期限终止
+
+原文偏移：[4755, 4964)，按 Python Unicode 字符计数。
+
+> 第九条
+> 不可抗力
+> 9.1在本合同履行过程中，不可抗力的范围包括：地震、台风、暴雨、火灾、战争、新冠疫情，以及其他不能预见、不能避免、不能克服的客观事件。
+> 9.
+> 2遇有不可抗力的一方，应立即以书面形式通知另一方，并在
+> 日内提供不可抗力详情以及本合同不能履行或部分不能履行或者需要延期履行的理由的有效证明文件，按该不可抗力事件对履行本合同的影响程度，由双方协商决定是否解除本合同，或者部分免除履行本合同或对本合同进行变更。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国民法典 / 第五百九十条；相似度：0.409198；candidate_only。
+> 当事人一方因不可抗力不能履行合同的，根据不可抗力的影响，部分或者全部免除责任，但是法律另有规定的除外。因不可抗力不能履行合同的，应当及时通知对方，以减轻可能给对方造成的损失，并应当在合理期限内提供证明。
+> 当事人迟延履行后发生不可抗力的，不免除其违约责任。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13629, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国民法典 / 第一百八十条；相似度：0.373343；candidate_only。
+> 因不可抗力不能履行民事义务的，不承担民事责任。法律另有规定的，依照其规定。
+> 不可抗力是不能预见、不能避免且不能克服的客观情况。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13219, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国海警法 / 第十二条；相似度：0.304355；candidate_only。
+> 海警机构依法履行下列职责：
+> （一）在我国管辖海域开展巡航、警戒，值守重点岛礁，管护海上界线，预防、制止、排除危害国家主权、安全和海洋权益的行为；
+> （二）对海上重要目标和重大活动实施安全保卫，采取必要措施保护重点岛礁以及专属经济区和大陆架的人工岛屿、设施和结构安全；
+> （三）实施海上治安管理，查处海上违反治安管理、入境出境管理的行为，防范和处置海上恐怖活动，维护海上治安秩序；
+> （四）对海上有走私嫌疑的运输工具或者货物、物品、人员进行检查，查处海上走私违法行为；
+> （五）在职责范围内对海域使用、海岛保护
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 16934, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 11. 其他
+
+原文偏移：[4965, 5149)，按 Python Unicode 字符计数。
+
+> 第十条
+> 通知与送达
+> 10.1双方因履行本合同发出的通知、文件、资料，均按下列地址送达：
+> 甲方：收件人
+> 收件地址
+> 联系电话
+> 乙方：收件人
+> 收件地址
+> 联系电话
+> 甲乙双方认同在本合同中留存的联系方式为有效联系方式，
+> 一方变更地址或联系人的，应当在变更后
+> 日内书面通知对方，否则以原地址或联系人为准。
+> 10.2以邮寄方式送达的，寄件人应当在邮寄详情单上注明文件名称及简要内容。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国食品安全法 / 第五十三条；相似度：0.264465；candidate_only。
+> 食品经营者采购食品，应当查验供货者的许可证和食品出厂检验合格证或者其他合格证明（以下称合格证明文件）。
+> 食品经营企业应当建立食品进货查验记录制度，如实记录食品的名称、规格、数量、生产日期或者生产批号、保质期、进货日期以及供货者名称、地址、联系方式等内容，并保存相关凭证。记录和凭证保存期限应当符合本法第五十条第二款的规定。
+> 实行统一配送经营方式的食品经营企业，可以由企业总部统一查验供货者的许可证和食品合格证明文件，进行食品进货查验记录。
+> 从事食品批发业务的经营企业应当建立食品销售记录制度，如实记录
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 25229, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国医师法 / 第五十六条；相似度：0.259187；candidate_only。
+> 违反本法规定，医师在执业活动中有下列行为之一的，由县级以上人民政府卫生健康主管部门责令改正，给予警告，没收违法所得，并处一万元以上三万元以下的罚款；情节严重的，责令暂停六个月以上一年以下执业活动直至吊销医师执业证书：
+> （一）泄露患者隐私或者个人信息；
+> （二）出具虚假医学证明文件，或者未经亲自诊查、调查，签署诊断、治疗、流行病学等证明文件或者有关出生、死亡等证明文件；
+> （三）隐匿、伪造、篡改或者擅自销毁病历等医学文书及有关资料；
+> （四）未按照规定使用麻醉药品、医疗用毒性药品、精神药品、放射性药品等
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 5868, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生物安全法 / 第八十五条；相似度：0.25857；candidate_only。
+> 本法下列术语的含义：
+> （一）生物因子，是指动物、植物、微生物、生物毒素及其他生物活性物质。
+> （二）重大新发突发传染病，是指我国境内首次出现或者已经宣布消灭再次发生，或者突然发生，造成或者可能造成公众健康和生命安全严重损害，引起社会恐慌，影响社会稳定的传染病。
+> （三）重大新发突发动物疫情，是指我国境内首次发生或者已经宣布消灭的动物疫病再次发生，或者发病率、死亡率较高的潜伏动物疫病突然发生并迅速传播，给养殖业生产安全造成严重威胁、危害，以及可能对公众健康和生命安全造成危害的情形。
+> （四）重大新发突发
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19534, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 12. 争议解决
+
+原文偏移：[5150, 5246)，按 Python Unicode 字符计数。
+
+> 第十一条
+> 争议解决方式
+> 本合同项下发生的争议，双方可以协商解决；双方不愿协商或者协商不成的，按照下列第
+> 种方式解决：
+> （
+> 1
+> ）
+> 向
+> 人民法院提起诉讼
+> 。
+> （
+> 2
+> ）
+> 向
+> 仲裁委员会申请仲裁。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国劳动法 / 第七十九条；相似度：0.329883；candidate_only。
+> 劳动争议发生后，当事人可以向本单位劳动争议调解委员会申请调解；调解不成，当事人一方要求仲裁的，可以向劳动争议仲裁委员会申请仲裁。当事人一方也可以直接向劳动争议仲裁委员会申请仲裁。对仲裁裁决不服的，可以向人民法院提起诉讼。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 5784, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国水法 / 第五十七条；相似度：0.310136；candidate_only。
+> 单位之间、个人之间、单位与个人之间发生的水事纠纷，应当协商解决；当事人不愿协商或者协商不成的，可以申请县级以上地方人民政府或者其授权的部门调解，也可以直接向人民法院提起民事诉讼。县级以上地方人民政府或者其授权的部门调解不成的，当事人可以向人民法院提起民事诉讼。
+> 在水事纠纷解决前，当事人不得单方面改变现状。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15119, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国劳动法 / 第八十四条；相似度：0.3063；candidate_only。
+> 因签订集体合同发生争议，当事人协商解决不成的，当地人民政府劳动行政部门可以组织有关各方协调处理。
+> 因履行集体合同发生争议，当事人协商解决不成的，可以向劳动争议仲裁委员会申请仲裁；对仲裁裁决不服的，可以自收到仲裁裁决书之日起十五日内向人民法院提起诉讼。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 5789, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 13. 期限终止
+
+原文偏移：[5247, 5840)，按 Python Unicode 字符计数。
+
+> 第十二条
+> 其他事项
+> 12.1本合同自双方签字并加盖公章之日起生效。本合同一式
+> 份，甲方执
+> 份，乙方执
+> 份，具有同等法律效力。
+> 12.2本合同未尽事宜，经双方协商一致签订补充协议。
+> 12.3双方应当在签订
+> 书面
+> 合同时出示各自的营业执照副本，并将复印件交付对方备案。如果合同签约人不是法定代表人，应当提交授权委托书及委托代理人身份证复印件。
+> 12.4其他
+> 约定
+> ：
+> 。
+> （以下无正文，仅为签订信息）
+> 甲方（盖章）：
+> 乙方（盖章）：
+> 统一社会信用代码：
+> 统一社会信用代码：
+> 法定代表人：
+> 法定代表人：
+> 电话：
+> 电话：
+> 委托代理人：
+> 委托代理人：
+> 电话：
+> 电话：
+> 传真：
+> 传真：
+> 签订时间：
+> 签订时间：
+> 附件
+> 合同编号：
+> 附件编号：
+> 北京市预拌混凝土矿物掺合料采购合同补充协议
+> 买方（甲方）：
+> 卖方（乙方）：
+> 鉴于：甲乙双方于
+> 年
+> 月
+> 日签订编号为
+> ：
+> 的《北京市预拌混凝土矿物掺合料采购合同》，双方本着互
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国国旗法 / 第二十四条；相似度：0.359152；candidate_only。
+> 本法自1990年10月1日起施行。
+> 附：
+> 国旗制法说明
+> （1949年9月28日中国人民政治协商会议第一届全体会议主席团公布）
+> 国旗的形状、颜色两面相同，旗上五星两面相对。为便利计，本件仅以旗杆在左之一面为说明之标准。对于旗杆在右之一面，凡本件所称左均应改右，所称右均应改左。
+> （一）旗面为红色，长方形，其长与高为三与二之比，旗面左上方缀黄色五角星五颗。一星较大，其外接圆直径为旗高十分之三，居左；四星较小，其外接圆直径为旗高十分之一，环拱于大星之右。旗杆套为白色。
+> （二）五星之位置与画法如下：
+> 甲、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 7825, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国城市居民委员会组织法 / 第十条；相似度：0.348114；candidate_only。
+> 居民委员会履行下列职责：
+> （一）宣传宪法、法律、法规，宣传党和国家的政策，支持和推动居民履行法律规定的义务，维护居民的合法权益；
+> （二）支持和引导居民践行社会主义核心价值观，铸牢中华民族共同体意识，倡导良好社会风俗和文明健康、绿色环保的生活方式；
+> （三）办理本社区居民的公共事务和公益事业，开展便民利民的社区服务活动，关心关爱老年人、儿童、残疾人和困难居民；
+> （四）调解民间纠纷，促进家庭和睦、邻里和谐、社区安宁；
+> （五）协助维护社会治安，组织居民参与群防群治，协助处理信访事项和协调化解矛盾纠纷，协
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 8614, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国海关法 / 第六条；相似度：0.335947；candidate_only。
+> 海关可以行使下列权力：
+> （一）检查进出境运输工具，查验进出境货物、物品；对违反本法或者其他有关法律、行政法规的，可以扣留。
+> （二）查阅进出境人员的证件；查问违反本法或者其他有关法律、行政法规的嫌疑人，调查其违法行为。
+> （三）查阅、复制与进出境运输工具、货物、物品有关的合同、发票、帐册、单据、记录、文件、业务函电、录音录像制品和其他资料；对其中与违反本法或者其他有关法律、行政法规的进出境运输工具、货物、物品有牵连的，可以扣留。
+> （四）在海关监管区和海关附近沿海沿边规定地区，检查有走私嫌疑的运输工具
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15945, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+## 运行记录
+
+阶段：supervisor → clause_extractor → compliance_checker → aggregate
+
+耗时明细（秒，perf_counter）：[{'stage': 'clause_extractor', 'started_at_utc': '2026-10-21T10:41:28.826305+00:00', 'elapsed_seconds': 0.002053}, {'stage': 'compliance_checker', 'started_at_utc': '2026-10-21T10:41:28.828270+00:00', 'elapsed_seconds': 3.355011}]
+

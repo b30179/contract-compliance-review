@@ -1,0 +1,63 @@
+{
+  "source_path": "data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20221017_2837494.txt",
+  "source_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+  "review_id": "b4ea48c2-101b-44d5-ab71-5310b58d1407",
+  "click_to_report_seconds": 9.721391,
+  "service_seconds": 8.274012,
+  "llm_result": {
+    "status": "failed",
+    "configured_model": "MiniMax-M3.1-Flash",
+    "configured_provider": "minimax",
+    "configured_protocol": "anthropic",
+    "model": null,
+    "mode_label": "真实规则版（LLM失败降级）",
+    "fallback_reason": "LLM请求失败、超时或证据协议无效；保留真实规则，未采纳该响应建议。",
+    "attempted_calls": 1,
+    "successful_calls": 0,
+    "provider_response_calls": 0,
+    "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+    "usage": {
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null
+    },
+    "suggestions": [],
+    "coverage": {
+      "total_clauses": 13,
+      "provided_clauses": 13,
+      "provided_clause_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "omitted_clause_indices": [],
+      "truncated_clause_indices": [],
+      "total_clause_characters": 5828,
+      "provided_clause_characters": 5828,
+      "max_clauses": 24,
+      "max_characters_per_clause": 1200,
+      "max_candidate_characters": 300,
+      "meaning": "仅提供所列条款片段及截短候选；未提供部分未接受LLM复核。"
+    },
+    "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。",
+    "failure_code": "provider_http_402",
+    "provider_error": {
+      "http_status": 402,
+      "type": "insufficient_balance_error",
+      "message": "insufficient balance (1008)"
+    }
+  },
+  "rule_status": "success",
+  "report_download_sha256": "b62edd1a1a114053fd9247c32dd96d4167671917b290c3a226d4cdf5e557340b",
+  "page_errors": []
+}

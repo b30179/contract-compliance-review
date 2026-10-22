@@ -1,0 +1,1322 @@
+{
+  "audit_version": "W2-P0-source-audit-1",
+  "audited_at_utc": "2026-10-21T03:48:02.720959+00:00",
+  "as_of_date": "2026-10-21",
+  "scope": "Read-only data/source audit; only this evidence JSON written. No Agent implementation or src/tests/raw changes.",
+  "inputs": [
+    {
+      "path": "src/data_loader/preprocess.py",
+      "sha256": "cc481f358ed108c5fe86ab6554aa3546cc4454457ba4c38e87da4eee5b36bc5c"
+    },
+    {
+      "path": "tests/test_data_integrity.py",
+      "sha256": "ec084ba6f0aa4fe2446a68d8bb41370bea157638765e9c7c9eafc76b4115f69c"
+    },
+    {
+      "path": "docs/data_schema.md",
+      "sha256": "a8a1bccb83182c3c48d23f24804284ef30749243f1d9f6482acd6b26866a1d39"
+    },
+    {
+      "path": "data/processed/laws.jsonl",
+      "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc"
+    },
+    {
+      "path": "data/processed/clauses.jsonl",
+      "sha256": "3a7d0e5b146c18eabda176d18f8781940b0b7be8bd87c70e1de1a95b6e4361da"
+    },
+    {
+      "path": "data/processed/contracts.jsonl",
+      "sha256": "e1a84d453a6e79392f1e3a5bba2cb45d547b82acdf21acd2560cc41aab393d37"
+    },
+    {
+      "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+      "sha256": "74ec9d12d151f0b03245791d85afe772f6d2a761d75e23e0a1fc30eda7aa4724"
+    }
+  ],
+  "laws": {
+    "raw_sqlite_path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+    "sqlite_schema": {
+      "laws": "CREATE TABLE laws (\n    law_id TEXT PRIMARY KEY, law_name TEXT NOT NULL, doc_type TEXT,\n    level TEXT, issuing_body TEXT, publish_date TEXT, effective_date TEXT,\n    version_date TEXT, status TEXT, law_department TEXT\n)",
+      "articles": "CREATE TABLE articles (\n    id INTEGER PRIMARY KEY, law_id TEXT NOT NULL, law_name TEXT NOT NULL,\n    law_department TEXT, level TEXT, status TEXT, chapter TEXT, section TEXT,\n    article_no TEXT, article_no_arabic INTEGER, article_text TEXT, char_count INTEGER\n)"
+    },
+    "processed_records": 30523,
+    "source_counts": {
+      "CCL-DRR": 4327,
+      "china-law-mcp": 26196
+    },
+    "status_field_presence": {
+      "CCL-DRR": {
+        "rows": 4327,
+        "top_level_status": 0,
+        "raw_fields.status": 0,
+        "law_metadata.status": 0,
+        "law_ref[0].status": 0
+      },
+      "china-law-mcp": {
+        "rows": 26196,
+        "top_level_status": 0,
+        "raw_fields.status": 26196,
+        "law_metadata.status": 26196,
+        "law_ref[0].status": 26196
+      }
+    },
+    "article_status_counts": {
+      "现行有效": 23490,
+      "历史版本": 1198,
+      "已废止": 1003,
+      "已被修改": 505
+    },
+    "metadata_laws": 378,
+    "metadata_status_counts": {
+      "现行有效": 352,
+      "已废止": 14,
+      "历史版本": 11,
+      "已被修改": 1
+    },
+    "status_join_disagreements": 0,
+    "date_fields": {
+      "publish_date": {
+        "present_nonempty": 378,
+        "ISO_parseable": 378,
+        "minimum": "1958-01-09",
+        "maximum": "2026-08-28"
+      },
+      "effective_date": {
+        "present_nonempty": 378,
+        "ISO_parseable": 378,
+        "minimum": "1958-01-09",
+        "maximum": "2027-01-01"
+      },
+      "version_date": {
+        "present_nonempty": 378,
+        "ISO_parseable": 378,
+        "minimum": "1958-01-09",
+        "maximum": "2026-08-28"
+      }
+    },
+    "effective_date_before_version_date_laws": 110,
+    "date_examples": [
+      {
+        "law_id": "2fba77247a80",
+        "law_name": "中华人民共和国劳动合同法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2012-12-28",
+        "effective_date": "2008-01-01",
+        "version_date": "2012-12-28",
+        "status": "现行有效",
+        "law_department": "社会法"
+      },
+      {
+        "law_id": "7772c5d4af34",
+        "law_name": "中华人民共和国民法典",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会",
+        "publish_date": "2020-05-28",
+        "effective_date": "2021-01-01",
+        "version_date": "2020-05-28",
+        "status": "现行有效",
+        "law_department": "民法商法"
+      },
+      {
+        "law_id": "d744436b60a9",
+        "law_name": "中华人民共和国专利法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2020-10-17",
+        "effective_date": "1985-04-01",
+        "version_date": "2020-10-17",
+        "status": "现行有效",
+        "law_department": "民法商法"
+      }
+    ],
+    "future_effective_laws_labelled_current": [
+      {
+        "law_id": "2e6489c7de9d",
+        "law_name": "中华人民共和国商标法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2026-06-26",
+        "effective_date": "2027-01-01",
+        "version_date": "2026-06-26",
+        "status": "现行有效",
+        "law_department": "民法商法",
+        "article_count": 87
+      },
+      {
+        "law_id": "4b53bfbf9046",
+        "law_name": "中华人民共和国医疗保障法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2026-08-28",
+        "effective_date": "2027-01-01",
+        "version_date": "2026-08-28",
+        "status": "现行有效",
+        "law_department": "社会法",
+        "article_count": 56
+      },
+      {
+        "law_id": "7c74f8c17569",
+        "law_name": "中华人民共和国农业法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2026-08-28",
+        "effective_date": "2027-01-01",
+        "version_date": "2026-08-28",
+        "status": "现行有效",
+        "law_department": "经济法",
+        "article_count": 115
+      },
+      {
+        "law_id": "95b0e687003f",
+        "law_name": "中华人民共和国耕地保护和质量提升法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2026-08-28",
+        "effective_date": "2027-01-01",
+        "version_date": "2026-08-28",
+        "status": "现行有效",
+        "law_department": "经济法",
+        "article_count": 72
+      },
+      {
+        "law_id": "b3973e76532e",
+        "law_name": "中华人民共和国监狱法",
+        "doc_type": "法律",
+        "level": "法律",
+        "issuing_body": "全国人民代表大会常务委员会",
+        "publish_date": "2026-04-30",
+        "effective_date": "2026-11-01",
+        "version_date": "2026-04-30",
+        "status": "现行有效",
+        "law_department": "行政法",
+        "article_count": 121
+      }
+    ],
+    "recommended_snapshot_current_view": {
+      "allow_source": "china-law-mcp",
+      "allow_status": [
+        "现行有效"
+      ],
+      "require_raw_status_equal_metadata_status": true,
+      "date_gate": "publish_date, effective_date and version_date all parseable and <=2026-10-21",
+      "status_only_articles": 23490,
+      "date_gated_articles": 23039,
+      "date_gated_laws": 347,
+      "future_effective_articles_excluded": 451,
+      "CCL_unknown_validity_excluded": 4327,
+      "official_current_validity_verified": false
+    },
+    "sqlite_internal_duplicates": {
+      "distinct_texts": 25601,
+      "distinct_law_id_article_no": 26193,
+      "current_view_distinct_texts": 22826,
+      "current_view_distinct_law_id_article_no": 23039
+    },
+    "cross_source_text_overlap": {
+      "raw_exact": {
+        "shared_distinct_texts": 0,
+        "matching_ccl_rows": 0,
+        "matching_sqlite_rows": 0
+      },
+      "strip_only": {
+        "shared_distinct_texts": 0,
+        "matching_ccl_rows": 0,
+        "matching_sqlite_rows": 0
+      },
+      "NFKC_remove_whitespace_terminal_period_semicolon": {
+        "shared_distinct_texts": 3521,
+        "matching_ccl_rows": 3634,
+        "matching_sqlite_rows": 3621
+      }
+    },
+    "canonical_title_article_body_matches": {
+      "CCL_rows": 3620,
+      "unique_sqlite_ids": 3527,
+      "normalization": "NFKC, remove whitespace, trim terminal period/semicolon; remove terminal (YYYY修正/修订) from title; require same article number. Comparison only; do not rewrite source or automatically inherit validity."
+    },
+    "findings_zh": [
+      "问题5的顶层status缺失并非时效信息丢失：26,196条SQLite法条的raw_fields.status、law_metadata.status、law_ref[0].status完整保留，CCL4,327条则确无status/date。",
+      "已被修改505条对应刑法旧版本，不应与现行有效合并为23,995条现行法条。",
+      "378部法律三种日期均非空，但110部effective_date早于version_date；如劳动合同法2008首次生效/2012版本，专利法1985首次生效/2020版本。不能把effective_date当修订版本生效日，也没有expiry_date、status_basis或官方as_of核验字段。",
+      "5部上游标现行有效的法律实际effective_date晚于审查日，451条应在快照日期门禁中排除；剩23,039条只是快照标签与日期可用，不能宣传已官方核验现行。",
+      "CCL含行政法规与规章且有同法不同年份版本，无时效字段不能默认现行。官方核验前宜排除当前法规索引，保留其独立候选/参考库。",
+      "原文hash完全不重叠是末尾句号等格式差异导致；去重候选应结合规范正文、法名、条号与版本。不同法律同文不能全局按正文合并；匹配来源可作为别名保留，不重复占top-k也不自动继承时效。"
+    ]
+  },
+  "ccl": {
+    "raw_rows": 9716,
+    "unique_exact_groups": 9687,
+    "duplicate_groups": 29,
+    "duplicate_group_rows": 58,
+    "cross_split_groups": 18,
+    "cross_split_rows": 36,
+    "pair_overlap": {
+      "train/dev": 5,
+      "train/test": 13,
+      "dev/test": 0
+    },
+    "cross_split_score_disagreement_groups": 0,
+    "NFKC_whitespace_collapsed_unique_groups": 9687,
+    "group_manifest": [
+      {
+        "group_id": "0af543ab710139b8ab07b75fd0232fa9cda6032522cda0ccffd1a0ea741a2e33",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 141,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:7839:1",
+            "split": "train",
+            "id": 7839,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:7840:2",
+            "split": "test",
+            "id": 7840,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "0c8d05fcd56cf0d4dc6525caff53c93c18c936b2a3bc4530b927d22728b11d13",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 135,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:6122:1",
+            "split": "train",
+            "id": 6122,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:6123:2",
+            "split": "test",
+            "id": 6123,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "1368f9fd06958d26231469f3218654819a31bc26738847d72b082fc393d84ce3",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 131,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1040:1",
+            "split": "train",
+            "id": 1040,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:1041:2",
+            "split": "train",
+            "id": 1041,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "19cf302302467cd77228b91811a747d53e4af3ef1a0dbe1a9f3ae8e28cf1dd3d",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 118,
+        "splits": [
+          "train",
+          "dev"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "dev",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:8082:2",
+            "split": "train",
+            "id": 8082,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:dev:8075:1",
+            "split": "dev",
+            "id": 8075,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/dev.json"
+          }
+        ]
+      },
+      {
+        "group_id": "1a5d8c7c27f503b70186577e76e5d05f676673e783867a1b4065248eab007d16",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 154,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:8996:2",
+            "split": "train",
+            "id": 8996,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:9552:1",
+            "split": "train",
+            "id": 9552,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "1dc825f1cd382cd2e8ee409e1661055d9ca60bc10eb0e1d9e6bbde9ca1821370",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 102,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:2216:1",
+            "split": "train",
+            "id": 2216,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:2217:2",
+            "split": "train",
+            "id": 2217,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "21d956d1ced0a3e3da6d31c3a8b104a2fa58ab5a181bb4c1a5d773e05654b082",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 137,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1609:1",
+            "split": "train",
+            "id": 1609,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:1610:2",
+            "split": "test",
+            "id": 1610,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "284357157b340a01b0ad18fd190912a36a408e268d23a23f0407c28fc7330cc7",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 170,
+        "splits": [
+          "train",
+          "dev"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "dev",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:97:2",
+            "split": "train",
+            "id": 97,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:dev:96:1",
+            "split": "dev",
+            "id": 96,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/dev.json"
+          }
+        ]
+      },
+      {
+        "group_id": "2e47183cea1f876a40c23c9b9e223a8dd9e0e0df61ea89057f57bdcb047e123a",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 136,
+        "splits": [
+          "train",
+          "dev"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "dev",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1932:1",
+            "split": "train",
+            "id": 1932,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:dev:1933:2",
+            "split": "dev",
+            "id": 1933,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/dev.json"
+          }
+        ]
+      },
+      {
+        "group_id": "42605dad289a6a825dba8a307ce5173d1a07c4809edc733907df383e49219ad5",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 125,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1693:1",
+            "split": "train",
+            "id": 1693,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:1694:2",
+            "split": "test",
+            "id": 1694,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "4fefa1e0ec8e7ec961daaf80e04c8f756183c32ecc70fb203a8f5ab42d3cfdc3",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 191,
+        "splits": [
+          "train",
+          "dev"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "dev",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:4225:1",
+            "split": "train",
+            "id": 4225,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:dev:4226:2",
+            "split": "dev",
+            "id": 4226,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/dev.json"
+          }
+        ]
+      },
+      {
+        "group_id": "63397323f6253822e6fce3c933c460136d4e70eadd36ba3b70d8e589085c4156",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 165,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:133:2",
+            "split": "train",
+            "id": 133,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:132:1",
+            "split": "test",
+            "id": 132,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "657b011a382b6af4848ad1996b37124738e629f01b9a50622c1c96e6de375818",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 147,
+        "splits": [
+          "train",
+          "dev"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "dev",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:217:2",
+            "split": "train",
+            "id": 217,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:dev:216:1",
+            "split": "dev",
+            "id": 216,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/dev.json"
+          }
+        ]
+      },
+      {
+        "group_id": "66d9922a72dcf8a44a64dc3dcec474afdf86c5a4d12c4d0cdb6a452ab80616e1",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 137,
+        "splits": [
+          "test"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:test:4149:1",
+            "split": "test",
+            "id": 4149,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          },
+          {
+            "record_id": "ccl-drr:test:4150:2",
+            "split": "test",
+            "id": 4150,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "6f669c5ecc84f62ade7822306bf31131b61a9842a0df89ebc23ad0b56c9f22c0",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 124,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:496:1",
+            "split": "train",
+            "id": 496,
+            "variation_id": 1,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:497:2",
+            "split": "train",
+            "id": 497,
+            "variation_id": 2,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "756f40f94ab29f46b83f2520dd6707ee2d68788e4fdff8cf6df8f3058e860e85",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 154,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:5047:1",
+            "split": "train",
+            "id": 5047,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:5048:2",
+            "split": "test",
+            "id": 5048,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "7b2cdb73302827a83969a75a8da6f1c4d84968aa0615643a6f6ed888a8f5a5c1",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 111,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:9197:1",
+            "split": "train",
+            "id": 9197,
+            "variation_id": 1,
+            "overall_score": 1,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:9198:2",
+            "split": "train",
+            "id": 9198,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "822d21b3151ca7cfba2bc45b4d0e4f37bd9f230faa8500700c2bee6c6e69fe49",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 112,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:9263:2",
+            "split": "train",
+            "id": 9263,
+            "variation_id": 2,
+            "overall_score": 3,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:9712:1",
+            "split": "train",
+            "id": 9712,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "8781f7bfa80a25b0a07d19c65e9912fca64645dd3cc2179cd013e4f08489a545",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 126,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:9042:2",
+            "split": "train",
+            "id": 9042,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:9041:1",
+            "split": "test",
+            "id": 9041,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "模糊不清",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "98bb1e4e317e216d06645a0cd407ed825f8b2f1d7828af13f9b538f4e39574d0",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 148,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:5688:2",
+            "split": "train",
+            "id": 5688,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:5687:1",
+            "split": "test",
+            "id": 5687,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "9cd934cb971af7bd6aea8dd053ea9e479356b814c4bd101f02fde8b2934a76a5",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 115,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1092:1",
+            "split": "train",
+            "id": 1092,
+            "variation_id": 1,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:1093:2",
+            "split": "test",
+            "id": 1093,
+            "variation_id": 2,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "c96e001edadf5706da475dfb6768b4621ce061e6e518f4438d4a28bca050b112",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 142,
+        "splits": [
+          "test"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:test:8199:1",
+            "split": "test",
+            "id": 8199,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          },
+          {
+            "record_id": "ccl-drr:test:8200:2",
+            "split": "test",
+            "id": 8200,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "ccfeef6838d088f0321e3ea0545ed69d9e7d1cfad9d4cf03cbcb3ded68838a98",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 127,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1871:2",
+            "split": "train",
+            "id": 1871,
+            "variation_id": 2,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:1870:1",
+            "split": "test",
+            "id": 1870,
+            "variation_id": 1,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "cf521ad7ef8e09e4d19764e80f7c1031fc40c4d6f99de9a2d465a9e17815a4c4",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 107,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:443:2",
+            "split": "train",
+            "id": 443,
+            "variation_id": 2,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:442:1",
+            "split": "test",
+            "id": 442,
+            "variation_id": 1,
+            "overall_score": 4,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "d790be83073bfe76690488a31d552d4916aea4dbd0d076fb947fad7e49088375",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 133,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:1819:1",
+            "split": "train",
+            "id": 1819,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:1820:2",
+            "split": "train",
+            "id": 1820,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "dd31c45f50c2ef552104bda66cf5674f1cff8070539b6efe28d5ef9547cf6b6a",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 140,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:8301:1",
+            "split": "train",
+            "id": 8301,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:8302:2",
+            "split": "train",
+            "id": 8302,
+            "variation_id": 2,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      },
+      {
+        "group_id": "e2f57f7908d881509e86d07da430a3256717bd76a09e007d89e0472794ce8335",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 176,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:5515:1",
+            "split": "train",
+            "id": 5515,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:5653:1",
+            "split": "test",
+            "id": 5653,
+            "variation_id": 1,
+            "overall_score": 0,
+            "label": "清晰明确无风险",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "f7f4d6f785ae96a7ab03de206adda09b8bea929b3a014bed89fbe301c1ad6305",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 130,
+        "splits": [
+          "train",
+          "test"
+        ],
+        "cross_split": true,
+        "assigned_evaluation_split": "test",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:2213:2",
+            "split": "train",
+            "id": 2213,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:test:2219:2",
+            "split": "test",
+            "id": 2219,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json"
+          }
+        ]
+      },
+      {
+        "group_id": "f98228d40e1c7b2985629c8b8e443f9dd3049829096f83383c218d1b8a69cf11",
+        "hash_algorithm": "sha256(exact original contract_clause UTF-8 bytes; no normalization)",
+        "text_characters": 131,
+        "splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "assigned_evaluation_split": "train",
+        "members": [
+          {
+            "record_id": "ccl-drr:train:5676:2",
+            "split": "train",
+            "id": 5676,
+            "variation_id": 2,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          },
+          {
+            "record_id": "ccl-drr:train:5705:1",
+            "split": "train",
+            "id": 5705,
+            "variation_id": 1,
+            "overall_score": 2,
+            "label": "风险高",
+            "source_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json"
+          }
+        ]
+      }
+    ],
+    "evaluation_view_policy": {
+      "source_records_unchanged": true,
+      "group_id": "sha256(exact original clause UTF-8)",
+      "priority": [
+        "test",
+        "dev",
+        "train"
+      ],
+      "exclude_from_lower_priority_views": [
+        {
+          "record_id": "ccl-drr:train:1092:1",
+          "group_id": "9cd934cb971af7bd6aea8dd053ea9e479356b814c4bd101f02fde8b2934a76a5",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:133:2",
+          "group_id": "63397323f6253822e6fce3c933c460136d4e70eadd36ba3b70d8e589085c4156",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:1609:1",
+          "group_id": "21d956d1ced0a3e3da6d31c3a8b104a2fa58ab5a181bb4c1a5d773e05654b082",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:1693:1",
+          "group_id": "42605dad289a6a825dba8a307ce5173d1a07c4809edc733907df383e49219ad5",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:1871:2",
+          "group_id": "ccfeef6838d088f0321e3ea0545ed69d9e7d1cfad9d4cf03cbcb3ded68838a98",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:1932:1",
+          "group_id": "2e47183cea1f876a40c23c9b9e223a8dd9e0e0df61ea89057f57bdcb047e123a",
+          "original_split": "train",
+          "group_assigned_split": "dev"
+        },
+        {
+          "record_id": "ccl-drr:train:217:2",
+          "group_id": "657b011a382b6af4848ad1996b37124738e629f01b9a50622c1c96e6de375818",
+          "original_split": "train",
+          "group_assigned_split": "dev"
+        },
+        {
+          "record_id": "ccl-drr:train:2213:2",
+          "group_id": "f7f4d6f785ae96a7ab03de206adda09b8bea929b3a014bed89fbe301c1ad6305",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:4225:1",
+          "group_id": "4fefa1e0ec8e7ec961daaf80e04c8f756183c32ecc70fb203a8f5ab42d3cfdc3",
+          "original_split": "train",
+          "group_assigned_split": "dev"
+        },
+        {
+          "record_id": "ccl-drr:train:443:2",
+          "group_id": "cf521ad7ef8e09e4d19764e80f7c1031fc40c4d6f99de9a2d465a9e17815a4c4",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:5047:1",
+          "group_id": "756f40f94ab29f46b83f2520dd6707ee2d68788e4fdff8cf6df8f3058e860e85",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:5515:1",
+          "group_id": "e2f57f7908d881509e86d07da430a3256717bd76a09e007d89e0472794ce8335",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:5688:2",
+          "group_id": "98bb1e4e317e216d06645a0cd407ed825f8b2f1d7828af13f9b538f4e39574d0",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:6122:1",
+          "group_id": "0c8d05fcd56cf0d4dc6525caff53c93c18c936b2a3bc4530b927d22728b11d13",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:7839:1",
+          "group_id": "0af543ab710139b8ab07b75fd0232fa9cda6032522cda0ccffd1a0ea741a2e33",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:8082:2",
+          "group_id": "19cf302302467cd77228b91811a747d53e4af3ef1a0dbe1a9f3ae8e28cf1dd3d",
+          "original_split": "train",
+          "group_assigned_split": "dev"
+        },
+        {
+          "record_id": "ccl-drr:train:9042:2",
+          "group_id": "8781f7bfa80a25b0a07d19c65e9912fca64645dd3cc2179cd013e4f08489a545",
+          "original_split": "train",
+          "group_assigned_split": "test"
+        },
+        {
+          "record_id": "ccl-drr:train:97:2",
+          "group_id": "284357157b340a01b0ad18fd190912a36a408e268d23a23f0407c28fc7330cc7",
+          "original_split": "train",
+          "group_assigned_split": "dev"
+        }
+      ],
+      "retained_rows": {
+        "train": 6776,
+        "test": 1946,
+        "dev": 976
+      },
+      "unique_group_units": {
+        "train": 6767,
+        "test": 1944,
+        "dev": 976
+      },
+      "within_split_representative": "Minimum (source.record_id, variation_id) per assigned group, or group weighting; never overwrite source.split.",
+      "limitation": "Exact and whitespace duplicates only, not semantic/template-family leakage elimination."
+    }
+  },
+  "contracts_before_W2": {
+    "records": 510,
+    "source_counts": {
+      "CUAD": 510
+    },
+    "type_counts": {
+      "其他": 460,
+      "劳务": 44,
+      "销售": 5,
+      "租赁": 1
+    },
+    "chinese_complete_contracts": 0,
+    "all_are_CUAD_English": true,
+    "JSONL_reading_note": "Use physical LF iteration for line in open(...), never str.splitlines(). This file has 510 LF records and 16 U+2028 inside legal JSON strings; splitlines incorrectly creates 526 chunks. No corruption or concurrent modification observed."
+  },
+  "W1_raw_protection": {
+    "baseline_files": 690,
+    "changed_or_missing": [],
+    "new_source_files_allowed_without_rebaselining": true
+  },
+  "minimal_integration_plan_zh": [
+    "仅在data/raw/chinese_contracts/<英文小写连字符源名>/新建文件并建立来源/下载/许可/全文审核manifest。模板与已签署合同区分来源性质，不能称公开模板为真实成交合同；不明许可或不许再分发则不入库。",
+    "在preprocess()打开输出前装入已审核manifest，新增中文完整合同迭代器在CUAD循环之前emit；按(dataset,source record_id)确定性排序。原CUAD id/title/hash/split/全文/QAs保持原样，ZIP不解压。",
+    "复用record_kind=contract、唯一contract_id/record_id、title/text/type/original_type/type_method/source；source记录原URL、路径、SHA、许可URL及公开模板/实签性质。无标注clauses=[]、risk_score/risk_score_scale=null、law_ref=[]。不拼接条款或构造风险。",
+    "分类根据标题/官方目录人工复核并记录依据；买卖视角不明归其他，劳动不能冒充劳务。中文>=50且采购/销售/劳务/租赁每类若干为目标，最终只报告实际接收数；不得为满足类型分布重标标签。",
+    "source()目前只有四个dataset白名单，必须明确扩展新来源配置，不能传未知dataset触发KeyError；新来源元数据如增加须在W2 schema明确，不假称W1已有。",
+    "保留laws.jsonl全30,523条与原status/date，过滤只作用于后续单独检索视图/索引清单，不改变W1全量归一化源。",
+    "更新contracts/corpus及manifest真实计数与类型/来源分布。W1报告与旧清单保留为历史证据，不把旧510指标重写为W2数值；原始raw基线无需变更。",
+    "最小测试改动：test_cuad_text_annotations_and_splits中的normalized筛选source.dataset==CUAD，仍严格核验510份原合同及全部span；其他五个完整性测试不放宽，继续验证原raw哈希。",
+    "新增中文接入测试：审核manifest条数、每条全文/文件SHA/来源/许可和唯一ID相符；中文确在CUAD前；类别为五类且真实分布；无新增伪风险；原510CUAD仍完整存在；corpus为分类型并集。",
+    "CCL清单按本报告18个训练record_id建立独立评估视图，不改clauses.jsonl或source.split。保留行6776/976/1946；按唯一group评估6767/976/1944；此阶段不写Agent实现或准确率。"
+  ]
+}

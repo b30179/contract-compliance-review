@@ -1,0 +1,94 @@
+[
+  {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "src.agents.supervisor",
+      "--input",
+      "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "--review-date",
+      "2026-10-21",
+      "--output-dir",
+      "docs\\reports\\evidence\\W2\\e2e"
+    ],
+    "returncode": 1,
+    "process_elapsed_seconds": 7.945827,
+    "input": {
+      "record_id": "beijing-market-contracts-t20221017_2837494",
+      "contract_id": "beijing-market-contracts-t20221017_2837494",
+      "title": "北京市预拌混凝土矿物掺合料采购合同",
+      "type": "采购",
+      "document_status": "public_template",
+      "source_dataset": "beijing-market-contracts",
+      "record_json_path": "data/raw/chinese_contracts/beijing-market-contracts/records/t20221017_2837494.json",
+      "input_text_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_text_absolute_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20221017_2837494.txt",
+      "source_html_path": "data/raw/chinese_contracts/beijing-market-contracts/pages/t20221017_2837494.html",
+      "source_url": "https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/jzgcl/202210/t20221017_2837494.html",
+      "source_html_sha256": "cebe9d60386807b240fbdb08b7aaf8796ec4a3925dc044b4639f4d44aeb819f9",
+      "fulltext_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "text_characters": 5840,
+      "license": "BeijingSAMR-NC-Attribution",
+      "license_url": "https://scjgj.beijing.gov.cn/sy/dbtz/202003/t20200324_1731834.html",
+      "selection_reason": "明确采购预拌混凝土矿物掺合料，正文12条含第四条对账/结算/付款、第七条违约、第十一条争议，含双方法定代表人及签章。模板5840字处于目标区间；引用民法典，适合验证付款条款、偏移和真实法条检索。",
+      "actual_keyword_counts": {
+        "付款": 13,
+        "支付": 21,
+        "违约": 17,
+        "争议": 2,
+        "签字": 8,
+        "盖章": 6
+      }
+    },
+    "output": {
+      "mode": "rule_based",
+      "contract_id": "beijing-market-contracts-t20221017_2837494",
+      "status": "error",
+      "elapsed_seconds": 0.685688,
+      "json_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20221017_2837494-20261021T102521424248Z.json",
+      "markdown_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20221017_2837494-20261021T102521424248Z.md"
+    },
+    "extracted_clauses": 13,
+    "risk_score": null,
+    "risk_distribution": null,
+    "candidate_count": null,
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "errors": [
+      {
+        "stage": "compliance_checker",
+        "error_type": "InternalError",
+        "message": "Error executing plan: Error sending backfill request to compactor: Error constructing hnsw segment reader: Error creating hnsw segment reader: Error loading hnsw index"
+      },
+      {
+        "stage": "report_generator",
+        "error_type": "StageError",
+        "message": "报告含明确故障信息。"
+      }
+    ],
+    "timings": [
+      {
+        "stage": "clause_extractor",
+        "started_at_utc": "2026-10-21T10:25:20.909625+00:00",
+        "elapsed_seconds": 0.002009
+      },
+      {
+        "stage": "compliance_checker",
+        "started_at_utc": "2026-10-21T10:25:20.912624+00:00",
+        "elapsed_seconds": 0.508651
+      },
+      {
+        "stage": "report_generator",
+        "started_at_utc": "2026-10-21T10:25:21.422247+00:00",
+        "elapsed_seconds": 5.2e-05
+      }
+    ]
+  }
+]

@@ -1,0 +1,176 @@
+"""Explainable review signals plus genuine local Chroma candidate retrieval.
+
+Rules produce review priorities, not calibrated probabilities or legal verdicts.
+The CCL 0–4 upstream annotation scale is never read by this implementation.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import re
+
+from src.rag.index import DEFAULT_INDEX, DEFAULT_LAWS, LawRetriever
+
+from .state import AgentState, ComplianceUpdate
+
+
+RULES = [
+    {"rule_id": "R-OLD-CONTRACT-LAW", "weight": 50, "risk_level": "中",
+     "description": "合同中出现旧《合同法》名称；需核对合同年代及审查适用依据。",
+     "opinion": "核对合同签订和履行时间，人工确认是否应调整引用；单凭名称不判断合同无效。",
+     "pattern": r"(?<!劳动)《?(?:中华人民共和国)?合同法(?!律)》?"},
+    {"rule_id": "R-ABSOLUTE-EXEMPTION", "weight": 80, "risk_level": "高",
+     "description": "出现不承担任何/一切责任等绝对免责措辞，需核对责任种类和条款性质。",
+     "opinion": "人工核查免责范围、过错程度及是否为格式条款；不自动宣告违法或无效。",
+     "pattern": r"(?:不承担(?:任何|一切|全部)责任|免除(?:其|自身)?(?:全部|一切|任何)责任)"},
+    {"rule_id": "R-UNILATERAL-DISCRETION", "weight": 50, "risk_level": "中",
+     "description": "单方最终解释或随时任意解除/变更权，需核对双方权利及法定条件。",
+     "opinion": "建议明确权利边界、触发条件、通知程序及相对方救济，交人工确认。",
+     "pattern": r"(?:最终解释权(?:归|由|属于).{0,20}(?:甲方|乙方|一方|本公司)|"
+                r"(?:甲方|乙方|一方|本公司).{0,20}(?:享有|保留).{0,8}最终解释权|"
+                r"(?:甲方|乙方|一方|本公司).{0,10}(?:可|有权).{0,8}(?:随时|任意).{0,8}(?:解除|变更|终止))"},
+    {"rule_id": "R-DAILY-PENALTY", "weight": 50, "risk_level": "中",
+     "description": "每日违约金明示比例高于0.1%触发人工关注；此为工程阈值，并非法定上限。",
+     "opinion": "结合实际损失、计费基数、履行情况与累计上限人工复核，不能单靠该比例认定过高。",
+     "pattern": r"(?:每日|每天|按日|日违约金).{0,30}?(?P<rate>\d+(?:\.\d+)?)\s*(?P<unit>%|％|‰|‱)"},
+    {"rule_id": "R-TEMPLATE-BLANK", "weight": 20, "risk_level": "低",
+     "description": "明确字段后保留模板横线/方框，需填写核对；不虚构交易数据。",
+     "opinion": "由合同双方核对并填写真实字段；公开模板本身的空白不表示已发生交易风险。",
+     "pattern": r"(?:金额|价款|费用|合同期限|签订日期|履行期限|交付日期|付款期限)[^\n。；;]{0,16}(?:_{2,}|＿{2,}|□{2,})"},
+]
+RISK_SCALE = {
+    "name": "rule_priority_max_v1", "range": [0, 100],
+    "formula": "max(matched_rules.weight); null when no rule matches",
+    "weights": {"高": 80, "中": 50, "低": 20},
+    "meaning": "规则复核优先级；不是概率、准确率、司法结论或CCL上游0–4标签。",
+}
+
+
+def _is_negated(text: str, position: int) -> bool:
+    # Conservative local phrase guard, not a claim of general Chinese negation understanding.
+    prefix = re.split(r"[。；;！？!?\n]", text[:position])[-1][-16:]
+    return bool(re.search(r"(?:不得|不能|不可|禁止|不予|无权).{0,10}$", prefix))
+
+
+def evaluate_rules(text: str, start_offset: int = 0) -> list[dict]:
+    """Return exact original evidence spans and public fixed weights."""
+    matches = []
+    for rule in RULES:
+        for match in re.finditer(rule["pattern"], text):
+            if _is_negated(text, match.start()):
+                continue
+            if rule["rule_id"] == "R-UNILATERAL-DISCRETION" and re.search(
+                    r"(?:不得|不能|不可|禁止|不予|无权).{0,10}(?:享有|保留|随时|任意)", match.group()):
+                continue
+            if rule["rule_id"] == "R-DAILY-PENALTY":
+                sentence_start = max(text.rfind(char, 0, match.start()) for char in "。；;\n") + 1
+                sentence_end = len(text)
+                for char in "。；;\n":
+                    end = text.find(char, match.end())
+                    if end >= 0:
+                        sentence_end = min(sentence_end, end)
+                if "违约金" not in text[sentence_start:sentence_end]:
+                    continue
+                daily_percent = float(match.group("rate"))
+                daily_percent /= {"%": 1, "％": 1, "‰": 10, "‱": 100}[match.group("unit")]
+                if daily_percent <= 0.1:
+                    continue
+            evidence = {
+                key: rule[key] for key in ("rule_id", "weight", "risk_level", "description", "opinion")
+            }
+            evidence.update({"matched_text": match.group(),
+                             "start_offset": start_offset + match.start(),
+                             "end_offset": start_offset + match.end()})
+            if rule["rule_id"] == "R-DAILY-PENALTY":
+                evidence.update({"daily_percent": daily_percent, "review_threshold_percent": 0.1,
+                                 "threshold_is_legal_limit": False})
+            matches.append(evidence)
+    return matches
+
+
+def _empty_result(status: str, message: str) -> dict:
+    return {
+        "status": status, "findings": [], "risk_score": None,
+        "risk_score_scale": RISK_SCALE, "law_ref": [], "total_clauses": 0,
+        "risk_distribution": {level: 0 for level in ("高", "中", "低", "未判定")},
+        "summary": message, "rag": {"queried_clause_count": 0, "candidate_count": 0},
+        "message": message,
+    }
+
+
+def compliance_checker(state: AgentState) -> ComplianceUpdate:
+    """Consume only current extraction; exceptions are handled by Supervisor."""
+    if state.get("mode", "offline_stub") == "offline_stub":
+        return {
+            "compliance_result": {
+                "status": "stub", "findings": [], "risk_score": None, "law_ref": [],
+                "message": "待 W2 实现合规校验；本次未评估风险或检索法条。",
+            },
+            "events": ["compliance_checker"],
+        }
+    extraction_status = state.get("extraction_result", {}).get("status")
+    if extraction_status not in ("success", "empty"):
+        return {"compliance_result": _empty_result("skipped", "条款抽取未成功，合规校验已跳过，不能认定无风险。"),
+                "events": ["compliance_checker"]}
+    clauses = state.get("clauses", [])
+    if not clauses:
+        return {"compliance_result": _empty_result("empty", "本次未抽到条款，未完成风险评估。"),
+                "events": ["compliance_checker"]}
+    review_date = state.get("review_date") or datetime.now(
+        timezone(timedelta(hours=8))).date().isoformat()
+    top_k = state.get("top_k", 3)
+    findings, law_refs, all_weights = [], {}, []
+    distribution: Counter = Counter({level: 0 for level in ("高", "中", "低", "未判定")})
+    with LawRetriever(Path(state.get("laws_path") or DEFAULT_LAWS),
+                      Path(state.get("rag_index_path") or DEFAULT_INDEX), review_date) as retriever:
+        for index, clause in enumerate(clauses):
+            text, start, end = clause["text"], clause["start_offset"], clause["end_offset"]
+            if state.get("text", "")[start:end] != text:
+                raise ValueError("条款原文偏移不匹配：clause_index=" + str(index))
+            matched_rules = evaluate_rules(text, start)
+            candidates = retriever.search(text, top_k=top_k)
+            strongest = max(matched_rules, key=lambda item: item["weight"], default=None)
+            risk_level = strongest["risk_level"] if strongest else "未判定"
+            distribution[risk_level] += 1
+            all_weights.extend(item["weight"] for item in matched_rules)
+            for candidate in candidates:
+                law_refs[candidate["record_id"]] = candidate
+            opinion = ("；".join(dict.fromkeys(item["opinion"] for item in matched_rules))
+                       if matched_rules else "本次规则未检出风险信号；规则覆盖有限，待人工复核。")
+            opinion += (" 检索结果仅为候选依据，未确认适用。" if candidates
+                        else " 未检索到满足相似度及词法重合阈值的候选法条。")
+            findings.append({
+                "clause_index": index, "clause_type": clause.get("clause_type", "其他"),
+                "text": text, "start_offset": start, "end_offset": end,
+                "risk_level": risk_level, "matched_rules": matched_rules,
+                "candidates": candidates, "opinion": opinion,
+            })
+        manifest = retriever.manifest
+        rag = {"indexed_count": manifest["indexed_count"], "as_of": review_date,
+               "top_k": top_k, "queried_clause_count": len(clauses),
+               "candidate_count": sum(len(item["candidates"]) for item in findings),
+               "unique_candidate_count": len(law_refs),
+               "source_sha256": manifest["source_sha256"],
+               "source_fingerprint": manifest["fingerprint"],
+               "index_directory": manifest["index_directory"],
+               "vector_config": manifest["vector_config"],
+               "filter_policy": manifest["filter_policy"],
+               "storage_policy": manifest["storage_policy"],
+               "similarity_threshold": manifest["similarity_threshold"],
+               "min_bigram_overlap": manifest["min_bigram_overlap"],
+               "validity_scope": manifest["validity_scope"]}
+    summary = (f"检查 {len(clauses)} 条抽取条款；高 {distribution['高']} / 中 {distribution['中']} / "
+               f"低 {distribution['低']} / 未判定 {distribution['未判定']}。"
+               "当前为规则实现，未接LLM；未检出不等于无风险，候选法条不等于已确认适用。")
+    return {
+        "compliance_result": {
+            "status": "success", "findings": findings,
+            "risk_score": max(all_weights) if all_weights else None,
+            "risk_score_scale": RISK_SCALE, "law_ref": list(law_refs.values()),
+            "summary": summary, "total_clauses": len(clauses),
+            "risk_distribution": dict(distribution), "rag": rag, "message": summary,
+        },
+        "events": ["compliance_checker"],
+    }

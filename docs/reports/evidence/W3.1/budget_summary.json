@@ -1,0 +1,102 @@
+{
+  "scope": "W3.1",
+  "request_cap": 5,
+  "budget_cap_cny": "2",
+  "actual_attempt_slots": 4,
+  "successful_validated_calls": 3,
+  "reserved_upper_sum_cny": "0.47852",
+  "actual_supplier_invoice_cny": null,
+  "reservation_is_actual_charge": false,
+  "ledger": [
+    {
+      "file": ".runtime/llm-w3.1-deepseek/request-1.json",
+      "status": "failed",
+      "configured_model": "deepseek-flash",
+      "configured_provider": "deepseek",
+      "configured_protocol": "openai",
+      "authorization_scope": "W3.1",
+      "reserved_at_utc": "2026-10-22T11:06:32.641495+00:00",
+      "reserved_upper_cost_cny": "0.09678",
+      "reservation_is_actual_charge": false,
+      "pricing_basis": "DeepSeek官方人民币峰时Flash：未命中输入2元/百万token、输出8元/百万token；https://api-docs.deepseek.com/zh-cn/quick_start/pricing/，2026-10-22核对；UTF-8字节加1024输入上界，不计缓存/空闲优惠；仅预算预留，不是扣费。",
+      "model": null,
+      "attempted_calls": 1,
+      "successful_calls": 0,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null
+      },
+      "failure_code": "ConnectTimeout",
+      "finished_at_utc": "2026-10-22T11:06:35.468651+00:00"
+    },
+    {
+      "file": ".runtime/llm-w3.1-deepseek/request-2.json",
+      "status": "success",
+      "configured_model": "deepseek-flash",
+      "configured_provider": "deepseek",
+      "configured_protocol": "openai",
+      "authorization_scope": "W3.1",
+      "reserved_at_utc": "2026-10-22T11:08:58.415039+00:00",
+      "reserved_upper_cost_cny": "0.09678",
+      "reservation_is_actual_charge": false,
+      "pricing_basis": "DeepSeek官方人民币峰时Flash：未命中输入2元/百万token、输出8元/百万token；https://api-docs.deepseek.com/zh-cn/quick_start/pricing/，2026-10-22核对；UTF-8字节加1024输入上界，不计缓存/空闲优惠；仅预算预留，不是扣费。",
+      "model": "deepseek-flash",
+      "attempted_calls": 1,
+      "successful_calls": 1,
+      "usage": {
+        "prompt_tokens": 9423,
+        "completion_tokens": 337,
+        "total_tokens": 9760
+      },
+      "failure_code": null,
+      "finished_at_utc": "2026-10-22T11:09:02.387030+00:00"
+    },
+    {
+      "file": ".runtime/llm-w3.1-deepseek/request-3.json",
+      "status": "success",
+      "configured_model": "deepseek-flash",
+      "configured_provider": "deepseek",
+      "configured_protocol": "openai",
+      "authorization_scope": "W3.1",
+      "reserved_at_utc": "2026-10-22T11:09:07.609383+00:00",
+      "reserved_upper_cost_cny": "0.09678",
+      "reservation_is_actual_charge": false,
+      "pricing_basis": "DeepSeek官方人民币峰时Flash：未命中输入2元/百万token、输出8元/百万token；https://api-docs.deepseek.com/zh-cn/quick_start/pricing/，2026-10-22核对；UTF-8字节加1024输入上界，不计缓存/空闲优惠；仅预算预留，不是扣费。",
+      "model": "deepseek-flash",
+      "attempted_calls": 1,
+      "successful_calls": 1,
+      "usage": {
+        "prompt_tokens": 9423,
+        "completion_tokens": 328,
+        "total_tokens": 9751
+      },
+      "failure_code": null,
+      "finished_at_utc": "2026-10-22T11:09:10.767794+00:00"
+    },
+    {
+      "file": ".runtime/llm-w3.1-deepseek/request-4.json",
+      "status": "success",
+      "configured_model": "deepseek-flash",
+      "configured_provider": "deepseek",
+      "configured_protocol": "openai",
+      "authorization_scope": "W3.1",
+      "reserved_at_utc": "2026-10-22T11:10:13.338160+00:00",
+      "reserved_upper_cost_cny": "0.18818",
+      "reservation_is_actual_charge": false,
+      "pricing_basis": "DeepSeek官方人民币峰时Flash：未命中输入2元/百万token、输出8元/百万token；https://api-docs.deepseek.com/zh-cn/quick_start/pricing/，2026-10-22核对；UTF-8字节加1024输入上界，不计缓存/空闲优惠；仅预算预留，不是扣费。",
+      "model": "deepseek-flash",
+      "attempted_calls": 1,
+      "successful_calls": 1,
+      "usage": {
+        "prompt_tokens": 19554,
+        "completion_tokens": 251,
+        "total_tokens": 19805
+      },
+      "failure_code": null,
+      "finished_at_utc": "2026-10-22T11:10:16.407904+00:00"
+    }
+  ],
+  "legacy_minimax_untouched": true,
+  "old_deepseek_single_clause_probe_is_separate": true
+}

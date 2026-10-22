@@ -1,0 +1,20 @@
+{
+  "relative_path": ".runtime\\tests\\chroma-crossprocess-561dcb194e964ad984c8879e9fdd1797\\relative-ascii",
+  "cwd": "D:\\ZM\\基于多Agent协作的合同合规审查系统",
+  "results": [
+    {
+      "phase": "write",
+      "returncode": 0,
+      "elapsed_seconds": 8.052,
+      "stdout": "{\"count\": 1205, \"query\": [[\"fixture-561\"]]}\n{\"files\": [\"chroma.sqlite3\", \"86f5ed36-91ed-4f6f-bcf7-474473ff105c\\\\data_level0.bin\", \"86f5ed36-91ed-4f6f-bcf7-474473ff105c\\\\header.bin\", \"86f5ed36-91ed-4f6f-bcf7-474473ff105c\\\\index_metadata.pickle\", \"86f5ed36-91ed-4f6f-bcf7-474473ff105c\\\\length.bin\", \"86f5ed36-91ed-4f6f-bcf7-474473ff105c\\\\link_lists.bin\"]}\n",
+      "stderr": ""
+    },
+    {
+      "phase": "read_fresh_process",
+      "returncode": 0,
+      "elapsed_seconds": 2.192,
+      "stdout": "{\"count\": 1205, \"query\": [[\"fixture-1054\"]]}\n",
+      "stderr": ""
+    }
+  ]
+}

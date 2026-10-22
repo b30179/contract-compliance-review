@@ -1,0 +1,45 @@
+{
+  "written_before_implementation": true,
+  "recorded_at_utc": "2026-10-22T05:11:56.851966+00:00",
+  "goal_audit_sha256": "3a06b90ac42ecaa40f09c4666834c1c5c5453024f68ac731514098338d627c12",
+  "plan_sha256": "7ea12968218c246d383652e30cd07f29a98027f3fec9f885e95d47664f080dec",
+  "decision": "one full-document batch request, up to 3 evidence-grounded suggestions; input coverage is not measured risk recall",
+  "answers": [
+    {
+      "question": 1,
+      "answer_markdown": "1. 整份合同与30秒：一次批量请求，合计包含模型\n\n选择单次批量，不串行13次，不并发多次，也不只发送命中规则的片段。首份样本为真实公开采购模板 `data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt`，已有真实规则结果13段。新 DeepSeek 路径发送完整正文及全部稳定 clause_index 对应的完整条款；禁止沿用24段/每段1200字符的静默截断。真实候选法规仍限定每条最多3项、每项300字符，并明确这是候选上下文的局部覆盖，不是完整法规审查。\n\n模型最多返回3条有精确证据的重点建议，不要求为了数量编造风险。完整输入覆盖不等于每段都检出风险，更不等于人工金标准证明质量；不把“返回3条”写成13条逐项通过，也不把建议分类冒充官方五场景分类路由。记录完整输入SHA、正文/条款字符数、实际提供的条款ID与遗漏/截短清单。超出已支持文档上限明确拒绝或降级，不假称整份成功。\n\n30秒计入文件处理、规则、筛选、模型及报告处理；另测浏览器点击到报告。一次批量比13次请求少网络往返，但延迟未知，不能以单段7.09秒乘除估算。实际超30秒就写该次未达；不能把LLM排除后宣布达标。\n"
+    },
+    {
+      "question": 2,
+      "answer_markdown": "2. 超时：改为剩余时间预算，不再固定8秒\n\nDeepSeek 整份路径使用服务入口单调时钟，以30秒为目标，预留2秒给报告保存与交付；模型请求上限24秒，实际预算取两者较小值。整个连接、读取和响应解析都受同一剩余预算约束。规则等处理耗时较长时预算会缩短；不足1秒就不发送并明确未尝试，发送后超时则记录尝试及超时降级。后处理和浏览器调度不可能仅靠预留保证30秒，因此仍以真实合计判定。\n\nMiniMax 原有授权和3次已用账本保留；不以新预算重试它。旧provider路径保留可切换能力，但不得让旧固定门禁限制DeepSeek；原有降级保护的测试要继续证明旧协议行为，新增测试证明新期限行为，不靠改计时断言装作性能达标。\n"
+    },
+    {
+      "question": 3,
+      "answer_markdown": "3. PDF：取消DeepSeek的19秒固定跳过，但不保证任意PDF跑模型\n\n旧22页PDF服务24.03秒，合规阶段21.77秒；只读分项验证显示PDF容器检查、打开、提取和来源匹配不能解释那20多秒，不能未经证据宣称改重复打开即可解决。W2原解析/抽取/检索源码受保护，本轮不为跑分改它。\n\nDeepSeek按实际剩余预算处理PDF；约24秒规则样本可能只剩数秒模型窗口并失败，不能声称所有PDF都有有效建议。先完成指定完整TXT真实浏览器验证，并用现成文字PDF实测当前规则耗时或在额度允许时实测模型，结果分列。旧准备器对该PDF的长段曾大幅截短，新整份路径不得这样宣称全覆盖。扫描件继续明确不支持OCR。本轮不是全部PDF及5–20页代表集的全面性能验收。\n"
+    },
+    {
+      "question": 4,
+      "answer_markdown": "4. 报告三层：并列，不合成指数\n\n报告页分别展示 `rule_result` 原始规则、`display_rule_result` 商务主题候选筛选展示与 `llm_result` 模型建议，保留各自JSON及说明。规则“未判定”表示未得出等级，不能解释为安全；模型“中”是待人工确认建议，并不自动推翻规则。确定等级不同也并列保留，由人工复核原文和候选，不能宣布其中一方是法律事实，不做融合分。\n\n第三Tab按04设计的输入摘要、三张等宽卡、实际结果JSON、实际events排版；直接取本次三个Specialist的status/条款数/规则指数/报告生成状态。当前真实依赖为 supervisor→clause_extractor→compliance_checker→aggregate→report_generator→finalize；LLM是图后独立服务环节，单列其实际状态和usage，不摊给三个规则节点。新任务清掉旧卡，空态不伪装成功，不用默认stub的draw_ascii图。\n"
+    },
+    {
+      "question": 5,
+      "answer_markdown": "5. 可复现性：固定请求，允许实测差异\n\n记录 prompt版本及哈希、完整发送体哈希、输入文件与正文哈希、实际发送范围、法规候选/快照信息、provider配置、非思考开关、temperature=0、输出上限、实际返回model、可用的system_fingerprint、时间和供应商usage。别名deepseek-flash会更新，官方说明的版本不能替代响应model。\n\n首轮成功后，在剩余额度内对同一输入再发一次真实请求，比较建议原文、条款ID和等级。温度固定不保证远端确定性，一致也仅说明这两次；不一致如实记录，不调提示词去掩盖。若首轮失败，不自动重试；先分析失败，允许在总额度内有理由地修复后另立调用记录。相同操作连续失败3次即停止。\n"
+    },
+    {
+      "question": 6,
+      "answer_markdown": "6. 外部发送与授权边界\n\n准确回答：自动LLM模式会把本次完整合同正文/条款与限定的真实候选片段发给DeepSeek云API；这不是离线模型。页面明确提示该范围，并保留规则模式零模型外呼。只用已授权的公开模板补测，不发送本机路径、用户账户或密钥到模型消息。\n\n仅凭api.deepseek.com域名不能断言机房在境外或作法律上的“数据出境”结论。具体API处理地域、留存/训练和开发者数据条款尚未完整核实，报告写未知，不承诺合规；普通产品隐私政策明确不覆盖开发者下游应用的终端数据处理规则，不能当API保证。真实客户合同今后须按其授权及具体协议处理，本轮不扩成隐私产品改造。\n"
+    },
+    {
+      "question": 7,
+      "answer_markdown": "7. 官方协议、缓存口径与预算证据\n\n已重新浏览官方首次调用、人民币价格、Chat Completions、JSON及思考模式文档；保存带获取时间、URL、HTTP状态、内容哈希的官方文档副本与核对记录到 `evidence/W3.1/provider_docs/`。使用 https://api.deepseek.com/chat/completions、deepseek-flash、OpenAI兼容JSON协议、thinking.type=disabled、response_format.type=json_object，prompt提供JSON示例。JSON模式仍需本地严格验证；响应中重复键、未知ID、非精确证据、错误枚举或捏造数字均不采纳。\n\n峰时未命中输入2元/百万token、输出8元/百万token作为保守预留依据，不假设缓存或空闲折扣。输入用UTF-8字节加协议余量取上界，仅供预算，不冒充真实token。实际prompt/completion/total和cache hit/miss均取供应商返回，缺失null；prompt_tokens已包含命中与未命中，不能重复相加。没有供应商账单则实际扣费未知，预留不是扣费凭证。\n\n本轮独立scope=W3.1，最多5次真实请求、总保守预留2元，失败也占槽，不自动重试、不清零。只读专用 CONTRACT_REVIEW_LLM_API_KEY，不读旧provider变量；沿用用户已给DeepSeek key，经不回显输入进入本次进程环境，不写命令行/文件/用户环境配置。历史DeepSeek单条probe及MiniMax三次账本均另列保留。首份浏览器成功与同文重复预计2次；无key真实页面不外呼，失效key真实HTTP故障最多另1次，其他额度仅用于必要修复/格式验证，不以用满为目标。\n\n官方核对链接：[人民币价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)、[接口](https://api-docs.deepseek.com/api/create-chat-completion/)、[JSON](https://api-docs.deepseek.com/guides/json_mode/)、[思考模式](https://api-docs.deepseek.com/guides/thinking_mode/)、[隐私政策适用边界](https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html)。\n"
+    }
+  ],
+  "request_scope": "W3.1",
+  "max_real_requests": 5,
+  "budget_reservation_cny": "2",
+  "llm_max_seconds": 24,
+  "service_target_seconds": 30,
+  "postprocess_reserve_seconds": 2,
+  "minimum_llm_seconds": 1,
+  "legacy_minimax_do_not_retry": true
+}

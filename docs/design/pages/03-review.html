@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>实时审查｜合同合规审查系统</title><link rel="stylesheet" href="../components/styles.css" /></head>
+<body>
+  <div class="app-shell" data-od-id="review-shell"><aside class="sidebar" aria-label="主导航" data-od-id="primary-navigation"><div class="brand"><div class="brand-mark" aria-hidden="true">CC</div><div><span class="brand-title">合同合规审查</span><span class="brand-subtitle">离线资料工作台</span></div></div><nav><p class="nav-label">工作台</p><ul class="nav-list"><li><a class="nav-link" data-nav-file="01-dashboard.html" href="01-dashboard.html"><span class="nav-index">01</span><span>首页／仪表板</span></a></li><li><a class="nav-link" data-nav-file="02-upload.html" href="02-upload.html"><span class="nav-index">02</span><span>合同上传与审阅</span></a></li><li><a class="nav-link" data-nav-file="03-review.html" href="03-review.html"><span class="nav-index">03</span><span>实时审查</span></a></li><li><a class="nav-link" data-nav-file="04-collaboration.html" href="04-collaboration.html"><span class="nav-index">04</span><span>协作审查</span></a></li><li><a class="nav-link" data-nav-file="05-report.html" href="05-report.html"><span class="nav-index">05</span><span>合规报告</span></a></li><li><a class="nav-link" data-nav-file="06-version-diff.html" href="06-version-diff.html"><span class="nav-index">06</span><span>版本对比</span></a></li><li><a class="nav-link" data-nav-file="07-analytics.html" href="07-analytics.html"><span class="nav-index">07</span><span>数据可视化</span></a></li><li><a class="nav-link" data-nav-file="08-auth-library.html" href="08-auth-library.html"><span class="nav-index">08</span><span>资料库</span></a></li><li><a class="nav-link" data-nav-file="09-obligation.html" href="09-obligation.html"><span class="nav-index">09</span><span>履约提醒</span></a></li></ul></nav><p class="sidebar-foot">当前为静态设计原型。不会执行审查或生成风险结果。</p></aside>
+    <main class="main"><header class="topbar" data-od-id="review-topbar"><span class="breadcrumb">工作台 / 实时审查</span><div class="topbar-meta"><span class="status-pill status-stub">三个 Specialist：stub</span><span class="caption">未运行</span></div></header><div class="page"><header class="page-head" data-od-id="review-heading"><div><p class="eyebrow">来源文本浏览</p><h1>实时审查</h1><p class="page-lead">可阅读来源合同与来源答案标注；正式抽取、合规校验和报告均尚未生成。</p></div><div class="field" style="width:360px"><label for="review-contract-select">真实合同资料</label><select id="review-contract-select" data-review-contract data-contract-select data-contract-target="#review-document" data-contract-title="#review-document-title" data-contract-meta="#review-document-meta"><option value="0">加载首条真实合同</option></select></div></header>
+      <section class="split-7-5" data-od-id="review-workspace"><article class="panel"><div class="panel-head"><div><h2 id="review-document-title">合同原文摘录</h2><p id="review-document-meta" class="panel-subtitle">仅展示快照中的摘录范围；完整合同未随静态页加载。</p></div></div><div class="tabs" data-tab-group data-od-id="review-source-tabs"><button class="tab" type="button" role="tab" aria-selected="true" aria-controls="review-raw-panel">原文</button><button class="tab" type="button" role="tab" aria-selected="false" aria-controls="review-annotation-panel">CUAD 来源答案标注</button></div><div id="review-raw-panel" class="tab-panel" role="tabpanel"><pre id="review-document" class="document-scroll">正在加载本地真实合同摘录…</pre></div><div id="review-annotation-panel" class="tab-panel" role="tabpanel" hidden><p class="source-note"><strong>重要：</strong>下列为 CUAD 上游来源答案标注，不是本系统本次抽取结果，也不表示正式风险发现。</p><ul id="review-annotation-list" class="law-list" style="margin-top:16px"></ul></div></article>
+        <aside class="stack" data-od-id="review-results"><section class="panel"><div class="panel-head"><div><h2>正式审查状态</h2><p class="panel-subtitle">当前 AgentState 为离线骨架返回结构。</p></div><span class="status-pill status-stub">stub／待实现</span></div><div class="stack-tight"><div class="notice"><strong>条款抽取：</strong>待 W2 实现条款抽取；本次未抽取条款。</div><div class="notice"><strong>合规校验：</strong>待 W2 实现合规校验；本次未评估风险或检索法条。</div><div class="notice"><strong>报告生成：</strong>待 W2 实现报告生成；本次未生成合规报告。</div></div></section><section class="panel" data-od-id="review-risk-empty"><h2>正式风险分数</h2><div class="empty-state" style="min-height:210px"><div class="empty-state-inner"><div class="empty-icon" aria-hidden="true">—</div><h2>尚未评估</h2><p>`compliance_result.risk_score` 为 null，不展示动态分数、风险热力图或风险颜色。</p></div></div></section><details data-od-id="review-details"><summary>查看当前骨架结果边界</summary><div><pre class="json-box">extraction_result: { status: "stub", clauses: [] }
+compliance_result: { status: "stub", findings: [], risk_score: null, law_ref: [] }
+report_result: { status: "stub", markdown: null }</pre></div></details></aside>
+      </section>
+    </div></main>
+  </div>
+  <script src="../components/data.js"></script><script src="../components/app.js"></script>
+  <script>
+    (function () {
+      const select = document.querySelector('[data-review-contract]');
+      const list = document.getElementById('review-annotation-list');
+      const data = window.ComplianceData || {};
+      function renderAnnotations() {
+        const contract = (data.contracts || [])[Number(select.value)] || (data.contracts || [])[0];
+        if (!contract || !list) return;
+        list.textContent = '';
+        const annotations = contract.clauses || [];
+        if (!annotations.length) { const item = document.createElement('li'); item.textContent = '本份来源摘录没有提供条款标注。'; list.appendChild(item); return; }
+        annotations.forEach(function (entry) { const item = document.createElement('li'); item.textContent = entry.clause_type + '｜字符偏移 ' + entry.start + '–' + entry.end + '｜' + entry.text; list.appendChild(item); });
+      }
+      if (select) { select.addEventListener('change', renderAnnotations); renderAnnotations(); }
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,914 @@
+{"mode": "rule_based", "contract_id": "beijing-market-contracts-t20201022_2118496", "status": "success", "elapsed_seconds": 3.317536, "json_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20201022_2118496-20261021T104141689951Z.json", "markdown_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W2\\e2e\\beijing-market-contracts-t20201022_2118496-20261021T104141689951Z.md"}
+# 合同规则审查报告
+
+当前为规则实现，未接 LLM。
+
+- 合同：北京市建筑垃圾收集运输、处置服务合同（BF—2020—2724）
+- 标识：beijing-market-contracts-t20201022_2118496
+- 类型：劳务
+- 审查日期：2026-10-21
+- 文档性质：公开示范模板，非已签署交易合同
+- 来源：https://scjgj.beijing.gov.cn/bsfw/bmfw/sfwbbm/scjyl/202010/t20201022_2118496.html
+
+## 汇总
+
+抽取条款：14；完成校验条款：14。
+
+| 风险信号等级 | 条款数 |
+| --- | ---: |
+| 高 | 0 |
+| 中 | 0 |
+| 低 | 0 |
+| 未判定 | 14 |
+
+规则风险指数：未判定（null）。
+指数是命中规则固定优先级权重的最大值；不是违法概率，也不是 CCL 的 0–4 上游评分。
+
+本次规则未检出风险信号，不代表合同没有风险或审查通过，仍需人工审查。
+
+## 检索边界
+
+候选法条仅表示词法相似，均为 candidate_only，未经适用性确认；相似度不是法律效力或风险概率。
+法规状态和日期来自本地来源快照；筛选结果不等于已联网核验审查日全部现行法律。
+检索配置：{'indexed_count': 23039, 'as_of': '2026-10-21', 'top_k': 3, 'queried_clause_count': 14, 'candidate_count': 39, 'unique_candidate_count': 33, 'source_sha256': '2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc', 'source_fingerprint': 'a9f5adde212803781d9e4e7b99a28aa655298c7b24d74940a2d6a520c5c03685', 'index_directory': 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\indexes\\laws-chroma\\snapshot-a9f5adde212803781d9e4e7b', 'vector_config': {'alternate_sign': False, 'analyzer': 'char', 'dtype': 'float32', 'kind': 'HashingVectorizer', 'lowercase': True, 'n_features': 2048, 'ngram_range': [2, 4], 'norm': 'l2'}, 'filter_policy': 'sqlite-current-three-dates-v1', 'storage_policy': 'project-cwd-ascii-relative-v1', 'similarity_threshold': 0.12, 'min_bigram_overlap': 3, 'validity_scope': '上游快照状态与日期筛选；未联网认证审查日法律时效。'}
+
+抽取 confidence 为结构/关键词规则启发值，未经概率校准；未判定不能当作低风险。
+
+## 条款级结果
+
+### 1. 其他
+
+原文偏移：[0, 966)，按 Python Unicode 字符计数。
+
+> BF
+> ——
+> 20
+> 20
+> ——
+> 2724
+> 北京市
+> 建筑
+> 垃圾收集运输
+> 、处置
+> 服务合同
+> 建筑垃圾产生单位
+> （甲方）：
+> 收运服务单位（乙方）：
+> 处置服务单位（丙方）
+> :
+> 北京市城市管理委员会
+> 北京市市场监督管理局
+> 二〇二〇年
+> 十
+> 月
+> 使
+> 用
+> 说
+> 明
+> 1.
+> 本合同为示范文本，由北京市城市管理委员会
+> 、北京市市场监督管理局
+> 制定
+> ，适用于本市行政区域内
+> 建筑垃圾产生单位、
+> 建筑
+> 垃圾
+> 收集运输服务单位（简称
+> “收运服务单位”）
+> 、
+> 建筑
+> 垃圾
+> 处置
+> 服务单位（简称
+> “处置服务单位”）
+> 之间
+> 的
+> 建筑
+> 垃圾收集运输
+> 、处置
+> 服务关系。
+> 2.
+> 本合同中的横线处均可由
+> 各
+> 方根据实际情况协商约定具体内容。对于未实际发生或
+> 各
+> 方未作约定的，应当在横线处划
+> ×，以示删除
+> ；
+> □后为待选内容，应当以划√方式选定。
+> 3.有关名词、术语解释
+> （
+> 1）
+> 建筑垃圾产生单位
+> （甲方）：
+> 包括
+> 新建、改建、扩建建设项目
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国生态环境法典 / 第五百一十八条；相似度：0.411545；candidate_only。
+> 县级以上地方人民政府环境卫生主管部门负责建筑垃圾污染防治工作，建立健全建筑垃圾全过程管理制度，按照规定实行联单管理，规范建筑垃圾产生、 收集、贮存、运输、利用、 处置行
+> 为，推进综合利用，加强建筑垃圾处置等设施、场所建设，保障处置安全，防止污染环境。建筑垃圾管理的具体办法由国务院住房城乡建设主管部门制定。
+> 任何单位和个人不得擅自倾倒、堆放、丢弃、抛撒、遗撒或者焚烧建筑垃圾。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18727, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第五百一十六条；相似度：0.405916；candidate_only。
+> 县级以上地方人民政府应当加强建筑垃圾污染的防治，建立健全建筑垃圾分类处理制度。
+> 本法所称建筑垃圾，是指建设单位、施工单位新建、改建、扩建和拆除各类建筑物、构筑物、管网等，以及居民装饰装修房屋过程中产生的弃土、弃料和其他固体废物。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18725, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国国旗法 / 第二十四条；相似度：0.404294；candidate_only。
+> 本法自1990年10月1日起施行。
+> 附：
+> 国旗制法说明
+> （1949年9月28日中国人民政治协商会议第一届全体会议主席团公布）
+> 国旗的形状、颜色两面相同，旗上五星两面相对。为便利计，本件仅以旗杆在左之一面为说明之标准。对于旗杆在右之一面，凡本件所称左均应改右，所称右均应改左。
+> （一）旗面为红色，长方形，其长与高为三与二之比，旗面左上方缀黄色五角星五颗。一星较大，其外接圆直径为旗高十分之三，居左；四星较小，其外接圆直径为旗高十分之一，环拱于大星之右。旗杆套为白色。
+> （二）五星之位置与画法如下：
+> 甲、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 7825, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 2. 期限终止
+
+原文偏移：[967, 1069)，按 Python Unicode 字符计数。
+
+> 第一条
+> 垃圾收集运输
+> 、处置
+> 的服务内容
+> 1.服务期限：
+> 年
+> 月
+> 日起至
+> 年
+> 月
+> 日
+> 。
+> 2.收集地点：
+> 区
+> 街（乡镇）
+> 。
+> 3.收集时间或频率：
+> 。
+> 4.处
+> 置
+> 地点：
+> 。
+> 5.处
+> 置时间
+> 或频率：
+> 。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 未检索到满足相似度及词法重合阈值的候选法条。
+
+依据法条：无匹配法条；未凑入无关条文。
+
+### 3. 其他
+
+原文偏移：[1070, 1362)，按 Python Unicode 字符计数。
+
+> 第二条
+> 三
+> 方资格信息
+> 1
+> .
+> 甲
+> 方主体资格信息
+> □统一社会信用
+> 代
+> 码：
+> □组织机构
+> 代
+> 码：
+> （如两个代码均有，请全部填写）
+> 2
+> .乙方主体资格信息
+> □统一社会信用
+> 代
+> 码：
+> □组织机构
+> 代
+> 码：
+> （如两个代码均有，请全部填写）
+> 乙方应
+> 提供
+> “从事
+> 建筑垃圾
+> 经营性收集运输服务
+> ”行政许可决定书等资质文件复印件
+> （加盖乙方公章）
+> 。
+> 3.丙
+> 方主体资格信息
+> □统一社会信用
+> 代
+> 码：
+> □组织机构
+> 代
+> 码：
+> （如两个代码均有，请全部填写）
+> 丙方应
+> 提供
+> “从事
+> 建筑垃圾
+> 经营性
+> 处置
+> 服务
+> ”行政许可决定书
+> 或建筑垃圾临时处置点登记表
+> 等资质文件复印件
+> （加盖丙方公章）
+> 。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国反食品浪费法 / 第七条；相似度：0.267985；candidate_only。
+> 餐饮服务经营者应当采取下列措施，防止食品浪费：
+> （一）建立健全食品采购、储存、加工管理制度，加强服务人员职业培训，将珍惜粮食、反对浪费纳入培训内容；
+> （二）主动对消费者进行防止食品浪费提示提醒，在醒目位置张贴或者摆放反食品浪费标识，或者由服务人员提示说明，引导消费者按需适量点餐；
+> （三）提升餐饮供给质量，按照标准规范制作食品，合理确定数量、分量，提供小份餐等不同规格选择；
+> （四）提供团体用餐服务的，应当将防止食品浪费理念纳入菜单设计，按照用餐人数合理配置菜品、主食；
+> （五）提供自助餐服务的，应当
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 6676, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国乡村振兴促进法 / 第四条；相似度：0.260769；candidate_only。
+> 全面实施乡村振兴战略，应当坚持中国共产党的领导，贯彻创新、协调、绿色、开放、共享的新发展理念，走中国特色社会主义乡村振兴道路，促进共同富裕，遵循以下原则：
+> （一）坚持农业农村优先发展，在干部配备上优先考虑，在要素配置上优先满足，在资金投入上优先保障，在公共服务上优先安排；
+> （二）坚持农民主体地位，充分尊重农民意愿，保障农民民主权利和其他合法权益，调动农民的积极性、主动性、创造性，维护农民根本利益；
+> （三）坚持人与自然和谐共生，统筹山水林田湖草沙系统治理，推动绿色发展，推进生态文明建设；
+> （四）坚
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 486, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第一千零六十二条；相似度：0.259335；candidate_only。
+> 地方各级人民政府、负有生态环境保护监督管理职责的部门、机构有下列情形之一的，对负有责任的领导人员和直接责任人员给予记过、记大过或者降级处分；造成严重后果的，给予撤职或者开除处分：
+> （一）未依法作出行政许可或者办理批准文件；
+> （二）对生态环境违法行为进行包庇；
+> （三）依法应当作出责令停业、关闭的决定而未作出；
+> （四）对未按照许可证规定排放污染物、 采用逃避监管的方式排放污染物、造成环境污染或者生态破坏事故以及不落实生态保护措施造成生态破坏等行为，发现或者接到举报未及时依法查处；
+> （五）违法查封、扣
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19271, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 4. 付款
+
+原文偏移：[1363, 1537)，按 Python Unicode 字符计数。
+
+> 第
+> 三
+> 条
+> 垃圾收
+> 集
+> 运
+> 输费、处置
+> 费
+> 及
+> 支付
+> 方式
+> 1.
+> 收
+> 集运输费
+> ：
+> 人民币
+> ；支付时间：
+> 。
+> 2.
+> 处置费：人民币
+> ；支付时间：
+> 。
+> 3.支付方式：□银行转账 □银行汇款 □转账支票□现金 □第三方平台支付（微信、支付宝）。
+> 4.
+> 乙方账户
+> 开
+> 户
+> 行：
+> 账户名称：
+> 账
+> 号：
+> 5
+> .
+> 丙
+> 方账户
+> 开
+> 户
+> 行：
+> 账户名称：
+> 账
+> 号：
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国海上交通安全法 / 第一百一十七条；相似度：0.258501；candidate_only。
+> 本法下列用语的含义是：
+> 船舶，是指各类排水或者非排水的船、艇、筏、水上飞行器、潜水器、移动式平台以及其他移动式装置。
+> 海上设施，是指水上水下各种固定或者浮动建筑、装置和固定平台，但是不包括码头、防波堤等港口设施。
+> 内水，是指中华人民共和国领海基线向陆地一侧至海岸线的海域。
+> 施工作业，是指勘探、采掘、爆破，构筑、维修、拆除水上水下构筑物或者设施，航道建设、疏浚（航道养护疏浚除外）作业，打捞沉船沉物。
+> 海上交通事故，是指船舶、海上设施在航行、停泊、作业过程中发生的，由于碰撞、搁浅、触礁、触碰、火灾、
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15784, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国反电信网络诈骗法 / 第十八条；相似度：0.254044；candidate_only。
+> 银行业金融机构、非银行支付机构应当对银行账户、支付账户及支付结算服务加强监测，建立完善符合电信网络诈骗活动特征的异常账户和可疑交易监测机制。
+> 中国人民银行统筹建立跨银行业金融机构、非银行支付机构的反洗钱统一监测系统，会同国务院公安部门完善与电信网络诈骗犯罪资金流转特点相适应的反洗钱可疑交易报告制度。
+> 对监测识别的异常账户和可疑交易，银行业金融机构、非银行支付机构应当根据风险情况，采取核实交易情况、重新核验身份、延迟支付结算、限制或者中止有关业务等必要的防范措施。
+> 银行业金融机构、非银行支付机构依
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 6566, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国核安全法 / 第九十三条；相似度：0.251546；candidate_only。
+> 本法中下列用语的含义：
+> 核事故，是指核设施内的核燃料、放射性产物、放射性废物或者运入运出核设施的核材料所发生的放射性、毒害性、爆炸性或者其他危害性事故，或者一系列事故。
+> 纵深防御，是指通过设定一系列递进并且独立的防护、缓解措施或者实物屏障，防止核事故发生，减轻核事故后果。
+> 核设施营运单位，是指在中华人民共和国境内，申请或者持有核设施安全许可证，可以经营和运行核设施的单位。
+> 核安全设备，是指在核设施中使用的执行核安全功能的设备，包括核安全机械设备和核安全电气设备。
+> 乏燃料，是指在反应堆堆芯内受过辐
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 12212, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 5. 权利义务
+
+原文偏移：[1538, 2167)，按 Python Unicode 字符计数。
+
+> 第
+> 四
+> 条
+> 甲方权利和义务
+> 1.甲方应当按照有关
+> 规定到所在区城市管理部门备案
+> 建筑垃圾
+> 处置情况
+> ，并在
+> 建筑垃圾
+> 收集
+> 点
+> 或工地门前
+> 进行公示。甲方应当将待处
+> 置
+> 的建筑垃圾单独堆放至本合同第一条约定的
+> 收集地点
+> ，
+> 并通知乙方做到随产随清。确实需要贮存的应
+> 做好防扬尘措施
+> ，且
+> 不得混入其他生活垃圾
+> 。
+> 其中，居住区装修垃圾根据本合同约定清运期限实施清运，按照《北京市建筑垃圾处置管理规定》第十条规定，原则上每
+> 5个工作日至少清理一次。
+> 2.甲方
+> 应当依据
+> 本市相关规定、标准，
+> 根据丙方提供的建筑垃圾实际接收量和甲方、乙方向管理与服务平台报告的建筑垃圾管理台账与电子运单，
+> 核算建筑垃圾
+> 收集
+> 运输费、处
+> 置
+> 费，并按约定
+> 向乙方、丙方支付相关费用
+> 。
+> 3.甲方有权监督乙方按照合同约定提供建筑垃圾运输服务，有权要求乙方纠正不符合法律、法规及相关管理规定的行为，有权督促乙方将其产生的建筑
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国生态环境法典 / 第五百一十八条；相似度：0.514913；candidate_only。
+> 县级以上地方人民政府环境卫生主管部门负责建筑垃圾污染防治工作，建立健全建筑垃圾全过程管理制度，按照规定实行联单管理，规范建筑垃圾产生、 收集、贮存、运输、利用、 处置行
+> 为，推进综合利用，加强建筑垃圾处置等设施、场所建设，保障处置安全，防止污染环境。建筑垃圾管理的具体办法由国务院住房城乡建设主管部门制定。
+> 任何单位和个人不得擅自倾倒、堆放、丢弃、抛撒、遗撒或者焚烧建筑垃圾。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18727, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国种子法 / 第九十条；相似度：0.39285；candidate_only。
+> 本法下列用语的含义是：
+> （一）种质资源是指选育植物新品种的基础材料，包括各种植物的栽培种、野生种的繁殖材料以及利用上述繁殖材料人工创造的各种植物的遗传材料。
+> （二）品种是指经过人工选育或者发现并经过改良，形态特征和生物学特性一致，遗传性状相对稳定的植物群体。
+> （三）主要农作物是指稻、小麦、玉米、棉花、大豆。
+> （四）主要林木由国务院林业草原主管部门确定并公布；省、自治区、直辖市人民政府林业草原主管部门可以在国务院林业草原主管部门确定的主要林木之外确定其他八种以下的主要林木。
+> （五）林木良种是指通过
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 21037, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第一千一百一十九条；相似度：0.382563；candidate_only。
+> 违反本法规定，有下列情形之一的，由生态环境主管部门没收燃用高污染燃料的设施、燃煤供热锅炉并组织拆除，处二万元以上二十万元以下的罚款：
+> （一）在禁燃区内新建、扩建燃用高污染燃料的设施；
+> （二）在禁燃区内未停止燃用高污染燃料；
+> （三）在城市集中供热管网覆盖地区新建、扩建分散燃煤供热锅炉；
+> （四）未在要求期限内拆除已建成的不能达标排放的燃煤供热锅炉。
+> 违反本法规定，生产、进口、销售不符合规定标准或者要求的锅炉的，由市场监督管理部门责令改正，没收违法所得，并处二万元以上二十万元以下的罚款；使用不符合规定
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19328, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 6. 权利义务
+
+原文偏移：[2168, 2592)，按 Python Unicode 字符计数。
+
+> 第
+> 五
+> 条
+> 乙方权利和义务
+> 1.乙方应当按照本市相关规定取得建筑垃圾运输企业经营许可，所属车辆应当符合本市相关标准，为建筑垃圾运输车辆依法办理《建筑垃圾运输车辆准运许可证》，并随车携带。
+> 2.乙方应当
+> 按照相关规定及合同约定
+> 将建筑垃圾运输至
+> 甲方
+> 指定的处
+> 置
+> 场所，严禁偷倒乱卸
+> ，
+> 不得在运输过程中发生遗洒、泄漏。
+> 严格执行《北京市建筑垃圾处置管理规定》第二十七条规定，建立建筑垃圾管理台账，如实记录建筑垃圾的种类、数量和流向等情况，并向建筑垃圾管理与服务平台报送相关信息。
+> 3.如甲方将其他生活垃圾混入建筑垃圾，乙方有权拒绝运输，或在待甲方将其他生活垃圾拣出后再进行运输，甲方自行承担相应责任。
+> 4
+> .乙方在运输过程中应当做好安全防范工作，设置警示标志、开启警示灯
+> ，
+> 如因乙方原因发生安全事故的，应当负责解决并承担相应责任。
+> 5
+> .甲方
+> 支付建筑
+> 垃圾收集运输费后，乙方应当开具等额、
+> 合法
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国生态环境法典 / 第五百一十八条；相似度：0.471586；candidate_only。
+> 县级以上地方人民政府环境卫生主管部门负责建筑垃圾污染防治工作，建立健全建筑垃圾全过程管理制度，按照规定实行联单管理，规范建筑垃圾产生、 收集、贮存、运输、利用、 处置行
+> 为，推进综合利用，加强建筑垃圾处置等设施、场所建设，保障处置安全，防止污染环境。建筑垃圾管理的具体办法由国务院住房城乡建设主管部门制定。
+> 任何单位和个人不得擅自倾倒、堆放、丢弃、抛撒、遗撒或者焚烧建筑垃圾。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18727, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第五百一十六条；相似度：0.375656；candidate_only。
+> 县级以上地方人民政府应当加强建筑垃圾污染的防治，建立健全建筑垃圾分类处理制度。
+> 本法所称建筑垃圾，是指建设单位、施工单位新建、改建、扩建和拆除各类建筑物、构筑物、管网等，以及居民装饰装修房屋过程中产生的弃土、弃料和其他固体废物。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18725, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国食品安全法 / 第三十三条；相似度：0.352479；candidate_only。
+> 食品生产经营应当符合食品安全标准，并符合下列要求：
+> （一）具有与生产经营的食品品种、数量相适应的食品原料处理和食品加工、包装、贮存等场所，保持该场所环境整洁，并与有毒、有害场所以及其他污染源保持规定的距离；
+> （二）具有与生产经营的食品品种、数量相适应的生产经营设备或者设施，有相应的消毒、更衣、盥洗、采光、照明、通风、防腐、防尘、防蝇、防鼠、防虫、洗涤以及处理废水、存放垃圾和废弃物的设备或者设施；
+> （三）有专职或者兼职的食品安全专业技术人员、食品安全管理人员和保证食品安全的规章制度；
+> （四）具有合
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 25209, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 7. 权利义务
+
+原文偏移：[2593, 2900)，按 Python Unicode 字符计数。
+
+> 第
+> 六
+> 条
+> 丙方的权利和义务
+> 1.丙
+> 方应当
+> 按照相关规定及合同约定接收并处置
+> 建筑垃圾
+> 。
+> 严格执行《北京市建筑垃圾处置管理规定》第二十七条规定，建立建筑垃圾管理台账，如实记录建筑垃圾的种类、数量和流向等情况，并向建筑垃圾管理与服务平台报送相关信息。
+> 2.乙方未按相关规定及合同约定运输、倾倒
+> 建筑垃圾
+> 的，丙方应及时告知甲方并向相关单位举报。
+> 3.
+> 如
+> 乙
+> 方将其他生活垃圾混入建筑垃圾，
+> 丙
+> 方有权拒绝
+> 接收
+> ，或在待
+> 乙
+> 方将其他生活垃圾拣出后再进行
+> 处置
+> ，
+> 乙
+> 方自行承担相应责任。
+> 4.
+> 甲方
+> 支付建筑
+> 垃圾
+> 处置
+> 费后，
+> 丙
+> 方应当开具等额、
+> 合法、
+> 有效的增值税【
+> 】发票。
+> 5.
+> 其他约定：
+> 。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国生态环境法典 / 第五百一十八条；相似度：0.444948；candidate_only。
+> 县级以上地方人民政府环境卫生主管部门负责建筑垃圾污染防治工作，建立健全建筑垃圾全过程管理制度，按照规定实行联单管理，规范建筑垃圾产生、 收集、贮存、运输、利用、 处置行
+> 为，推进综合利用，加强建筑垃圾处置等设施、场所建设，保障处置安全，防止污染环境。建筑垃圾管理的具体办法由国务院住房城乡建设主管部门制定。
+> 任何单位和个人不得擅自倾倒、堆放、丢弃、抛撒、遗撒或者焚烧建筑垃圾。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18727, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第五百一十六条；相似度：0.356024；candidate_only。
+> 县级以上地方人民政府应当加强建筑垃圾污染的防治，建立健全建筑垃圾分类处理制度。
+> 本法所称建筑垃圾，是指建设单位、施工单位新建、改建、扩建和拆除各类建筑物、构筑物、管网等，以及居民装饰装修房屋过程中产生的弃土、弃料和其他固体废物。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 18725, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第九百八十二条；相似度：0.338702；candidate_only。
+> 国家鼓励采用先进适用技术、工艺、设备、材料和管理措施，推进建筑垃圾源头减量，建立健全建筑垃圾回收利用体系。
+> 县级以上地方人民政府应当推动建筑垃圾综合利用产品应用。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19191, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 8. 违约责任
+
+原文偏移：[2901, 3321)，按 Python Unicode 字符计数。
+
+> 第七条
+> 违约责任
+> 1.甲方未按照合同约定
+> 支付
+> 建筑垃圾
+> 收集
+> 运输费
+> 和
+> /
+> 或
+> 处
+> 置
+> 费的，除按照合同约定
+> 支付
+> 建筑垃圾
+> 收集
+> 运输费
+> 和
+> /
+> 或
+> 处
+> 置
+> 费本金外，还应当自逾期之日起按照全国银行间同业拆借中心
+> 公布的同期贷款市场报价利率
+> 标准支付违约金。
+> 2.乙方未提供建筑垃圾运输服务，或建筑垃圾运输服务不符合合同约定，或未达到
+> 相关规定
+> 服务标准的，甲方有权扣除相应部分的建筑垃圾运输费；由此给甲方造成损失的，乙方应当承担赔偿责任。
+> 3.丙方未按照相关规定及合同约定接收并处置
+> 建筑垃圾
+> ，或未达到相关规定服务标准的，甲方有权扣除相应部分的建筑垃圾
+> 处置费用；由此给甲方造成损失的，丙方应承担赔偿责任。
+> 4
+> .任何一方违反合同约定，经守约方书面催告后
+> 日内，仍未履行或履行仍不符合合同约定的，守约方有权通知违约方解除本合同，违约方应当赔偿给守约方造成的全部损失。
+> 三方
+> 应当按照本合同第
+> （仅显示片段；完整原文可按偏移回溯。）
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国资产评估法 / 第五十二条；相似度：0.338436；candidate_only。
+> 违反本法规定，委托人在法定评估中有下列情形之一的，由有关评估行政管理部门会同有关部门责令改正；拒不改正的，处十万元以上五十万元以下罚款；有违法所得的，没收违法所得；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任：
+> （一）未依法选择评估机构的；
+> （二）索要、收受或者变相索要、收受回扣的；
+> （三）串通、唆使评估机构或者评估师出具虚假评估报告的；
+> （四）不如实向评估机构提供权属证明、财务会计信息和其他资料的；
+> （五）未按照法律
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 23762, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国产品质量法 / 第四十条；相似度：0.336429；candidate_only。
+> 售出的产品有下列情形之一的，销售者应当负责修理、更换、退货；给购买产品的消费者造成损失的，销售者应当赔偿损失：
+> （一）不具备产品应当具备的使用性能而事先未作说明的；
+> （二）不符合在产品或者其包装上注明采用的产品标准的；
+> （三）不符合以产品说明、实物样品等方式表明的质量状况的。
+> 销售者依照前款规定负责修理、更换、退货、赔偿损失后，属于生产者的责任或者属于向销售者提供产品的其他销售者（以下简称供货者）的责任的，销售者有权向生产者、供货者追偿。
+> 销售者未按照第一款规定给予修理、更换、退货或者赔偿损失的
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 596, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国海商法 / 第一百三十七条；相似度：0.336374；candidate_only。
+> 出租人应当在合同约定的卸货港卸货。合同订有承租人选择卸货港条款的，在承租人未按照合同约定及时通知确定的卸货港时，船长可以从约定的选卸港中自行选定一港卸货。承租人未按照合同约定及时通知确定的卸货港，致使出租人遭受损失的，应当承担赔偿责任。出租人未按照合同约定，擅自选定港口卸货致使承租人遭受损失的，应当承担赔偿责任。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 16513, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 9. 权利义务
+
+原文偏移：[3322, 3371)，按 Python Unicode 字符计数。
+
+> 第
+> 八
+> 条
+> 转让限制
+> 各
+> 方均不得将基于本合同所产生的权利及义务的全部或部分转让给
+> 任何第三方
+> 。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国生态环境法典 / 第一千一百三十九条；相似度：0.195034；candidate_only。
+> 违反本法规定，有下列情形之一的，由生态环境主管部门责令改正，处以罚款，可以责令采取限制生产、停产整治等措施；情节严重的，报经有批准权的人民政府批准，责令停业、关闭：
+> （一）未采取有效措施，致使在处理安全生产事故过程中产生的可能严重污染水体的消防废物直接排入水体；
+> （二）稀释排放含有毒有害水污染物的工业废水，但不属于以逃避监管方式排放污染物；
+> （三）向农田灌溉渠道排放工业废水或者医疗污水；
+> （四）向农田灌溉渠道排放城镇污水以及未综合利用的水产养殖尾水、农产品加工废水，致使其下游最近的灌溉取水点的水
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19347, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国旅游法 / 第七十条；相似度：0.187676；candidate_only。
+> 旅行社不履行包价旅游合同义务或者履行合同义务不符合约定的，应当依法承担继续履行、采取补救措施或者赔偿损失等违约责任；造成旅游者人身损害、财产损失的，应当依法承担赔偿责任。旅行社具备履行条件，经旅游者要求仍拒绝履行合同，造成旅游者人身损害、滞留等严重后果的，旅游者还可以要求旅行社支付旅游费用一倍以上三倍以下的赔偿金。
+> 由于旅游者自身原因导致包价旅游合同不能履行或者不能按照约定履行，或者造成旅游者人身损害、财产损失的，旅行社不承担责任。
+> 在旅游者自行安排活动期间，旅行社未尽到安全提示、救助义务的，应
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 11573, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国职业病防治法 / 第七十五条；相似度：0.18625；candidate_only。
+> 违反本法规定，有下列情形之一的，由卫生行政部门责令限期治理，并处五万元以上三十万元以下的罚款；情节严重的，责令停止产生职业病危害的作业，或者提请有关人民政府按照国务院规定的权限责令关闭：
+> （一）隐瞒技术、工艺、设备、材料所产生的职业病危害而采用的；
+> （二）隐瞒本单位职业卫生真实情况的；
+> （三）可能发生急性职业损伤的有毒、有害工作场所、放射工作场所或者放射性同位素的运输、贮存不符合本法第二十五条规定的；
+> （四）使用国家明令禁止使用的可能产生职业病危害的设备或者材料的；
+> （五）将产生职业病危害的作业
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 22286, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 10. 期限终止
+
+原文偏移：[3372, 3491)，按 Python Unicode 字符计数。
+
+> 第
+> 九
+> 条
+> 合同解除
+> 任何一方依法解除本合同的，均应当提前一个月以书面形式通知对方，协商一致并签订书面解除协议。
+> 合同解除后未有新收运
+> 、处置
+> 单位承接的，乙
+> 、丙
+> 方应当继续提供收运
+> 、处置
+> 服务，直至新收运
+> 、处置
+> 单位提供服务为止。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国民法典 / 第五百六十六条；相似度：0.262052；candidate_only。
+> 合同解除后，尚未履行的，终止履行；已经履行的，根据履行情况和合同性质，当事人可以请求恢复原状或者采取其他补救措施，并有权请求赔偿损失。
+> 合同因违约解除的，解除权人可以请求违约方承担违约责任，但是当事人另有约定的除外。
+> 主合同解除后，担保人对债务人应当承担的民事责任仍应当承担担保责任，但是担保合同另有约定的除外。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13605, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国著作权法 / 第五十三条；相似度：0.229056；candidate_only。
+> 有下列侵权行为的，应当根据情况，承担本法第五十二条规定的民事责任；侵权行为同时损害公共利益的，由主管著作权的部门责令停止侵权行为，予以警告，没收违法所得，没收、无害化销毁处理侵权复制品以及主要用于制作侵权复制品的材料、工具、设备等，违法经营额五万元以上的，可以并处违法经营额一倍以上五倍以下的罚款；没有违法经营额、违法经营额难以计算或者不足五万元的，可以并处二十五万元以下的罚款；构成犯罪的，依法追究刑事责任：
+> （一）未经著作权人许可，复制、发行、表演、放映、广播、汇编、通过信息网络向公众传播其作品
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 22849, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国民法典 / 第五百一十一条；相似度：0.223353；candidate_only。
+> 当事人就有关合同内容约定不明确，依据前条规定仍不能确定的，适用下列规定：
+> （一）质量要求不明确的，按照强制性国家标准履行；没有强制性国家标准的，按照推荐性国家标准履行；没有推荐性国家标准的，按照行业标准履行；没有国家标准、行业标准的，按照通常标准或者符合合同目的的特定标准履行。
+> （二）价款或者报酬不明确的，按照订立合同时履行地的市场价格履行；依法应当执行政府定价或者政府指导价的，依照规定履行。
+> （三）履行地点不明确，给付货币的，在接受货币一方所在地履行；交付不动产的，在不动产所在地履行；其他标的
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13550, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 11. 保密
+
+原文偏移：[3492, 3577)，按 Python Unicode 字符计数。
+
+> 第
+> 十
+> 条
+> 保密
+> 对因签订和履行
+> 本
+> 合同知悉的对方任何保密信息，
+> 各
+> 方均负有保密的义务。否则
+> ，
+> 违约方应当赔偿由此给对方造成的损失。本条
+> 约
+> 定不因合同终止而失效。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国保守国家秘密法 / 第五十七条；相似度：0.225501；candidate_only。
+> 违反本法规定，有下列情形之一，根据情节轻重，依法给予处分；有违法所得的，没收违法所得：
+> （一）非法获取、持有国家秘密载体的；
+> （二）买卖、转送或者私自销毁国家秘密载体的；
+> （三）通过普通邮政、快递等无保密措施的渠道传递国家秘密载体的；
+> （四）寄递、托运国家秘密载体出境，或者未经有关主管部门批准，携带、传递国家秘密载体出境的；
+> （五）非法复制、记录、存储国家秘密的；
+> （六）在私人交往和通信中涉及国家秘密的；
+> （七）未按照国家保密规定和标准采取有效保密措施，在互联网及其他公共信息网络或者有线和无线通
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 1933, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国保守国家秘密法 / 第三十一条；相似度：0.214498；candidate_only。
+> 机关、单位应当加强对信息系统、信息设备的保密管理，建设保密自监管设施，及时发现并处置安全保密风险隐患。任何组织和个人不得有下列行为：
+> （一）未按照国家保密规定和标准采取有效保密措施，将涉密信息系统、涉密信息设备接入互联网及其他公共信息网络；
+> （二）未按照国家保密规定和标准采取有效保密措施，在涉密信息系统、涉密信息设备与互联网及其他公共信息网络之间进行信息交换；
+> （三）使用非涉密信息系统、非涉密信息设备存储或者处理国家秘密；
+> （四）擅自卸载、修改涉密信息系统的安全技术程序、管理程序；
+> （五）将未经
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 1907, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国铁路法 / 第四十六条；相似度：0.211131；candidate_only。
+> 在铁路线路和铁路桥梁、涵洞两侧一定距离内，修建山塘、水库、堤坝，开挖河道、干渠，采石挖砂，打井取水，影响铁路路基稳定或者危害铁路桥梁、涵洞安全的，由县级以上地方人民政府责令停止建设或者采挖、打井等活动，限期恢复原状或者责令采取必要的安全防护措施。
+> 在铁路线路上架设电力、通讯线路，埋置电缆、管道设施，穿凿通过铁路路基的地下坑道，必须经铁路运输企业同意，并采取安全防护措施。
+> 在铁路弯道内侧、平交道口和人行过道附近，不得修建妨碍行车瞭望的建筑物和种植妨碍行车瞭望的树木。修建妨碍行车瞭望的建筑物的，由县
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 24309, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 12. 期限终止
+
+原文偏移：[3578, 3740)，按 Python Unicode 字符计数。
+
+> 第十
+> 一
+> 条
+> 不可抗力
+> 由于不可抗力的因素对合同履行产生影响时，受影响的一方应当立即将事件情况通知
+> 其他
+> 方，并在
+> 10日内提供事件详情以及本合同不能履行、或部分不能履行、或需要延期履行的理由的有效证明文件。按不可抗力事件对履行本合同的影响程度，由
+> 各
+> 方协商决定是否解除本合同、部分免除或变更本合同责任，或延期履行本合同。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国民法典 / 第五百九十条；相似度：0.358247；candidate_only。
+> 当事人一方因不可抗力不能履行合同的，根据不可抗力的影响，部分或者全部免除责任，但是法律另有规定的除外。因不可抗力不能履行合同的，应当及时通知对方，以减轻可能给对方造成的损失，并应当在合理期限内提供证明。
+> 当事人迟延履行后发生不可抗力的，不免除其违约责任。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 13629, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国海商法 / 第一百六十七条；相似度：0.304762；candidate_only。
+> 起拖前，因不可抗力或者其他不能归责于双方的原因致使合同不能履行的，双方均可以解除合同，并互相不承担赔偿责任。除合同另有约定外，拖航费已经支付的，承拖方应当退还给被拖方。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 16543, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国生态环境法典 / 第一千一百一十九条；相似度：0.265943；candidate_only。
+> 违反本法规定，有下列情形之一的，由生态环境主管部门没收燃用高污染燃料的设施、燃煤供热锅炉并组织拆除，处二万元以上二十万元以下的罚款：
+> （一）在禁燃区内新建、扩建燃用高污染燃料的设施；
+> （二）在禁燃区内未停止燃用高污染燃料；
+> （三）在城市集中供热管网覆盖地区新建、扩建分散燃煤供热锅炉；
+> （四）未在要求期限内拆除已建成的不能达标排放的燃煤供热锅炉。
+> 违反本法规定，生产、进口、销售不符合规定标准或者要求的锅炉的，由市场监督管理部门责令改正，没收违法所得，并处二万元以上二十万元以下的罚款；使用不符合规定
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 19328, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 13. 争议解决
+
+原文偏移：[3741, 3808)，按 Python Unicode 字符计数。
+
+> 第十
+> 二
+> 条
+> 争议解决方式
+> 本合同项下发生的一切争议，
+> 各
+> 方均应当协商解决；协商不成的，任何一方均可向
+> 有管辖权的人民法院提起诉讼。
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国海域使用管理法 / 第三十一条；相似度：0.332627；candidate_only。
+> 因海域使用权发生争议，当事人协商解决不成的，由县级以上人民政府海洋行政主管部门调解；当事人也可以直接向人民法院提起诉讼。
+> 在海域使用权争议解决前，任何一方不得改变海域使用现状。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 16717, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国行政诉讼法 / 第二十一条；相似度：0.317544；candidate_only。
+> 两个以上人民法院都有管辖权的案件，原告可以选择其中一个人民法院提起诉讼。原告向两个以上有管辖权的人民法院提起诉讼的，由最先立案的人民法院管辖。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 23214, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国民事诉讼法 / 第三十八条；相似度：0.315343；candidate_only。
+> 有管辖权的人民法院由于特殊原因，不能行使管辖权的，由上级人民法院指定管辖。
+> 人民法院之间因管辖权发生争议，由争议双方协商解决；协商解决不了的，报请它们的共同上级人民法院指定管辖。
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 12565, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+### 14. 期限终止
+
+原文偏移：[3809, 4195)，按 Python Unicode 字符计数。
+
+> 第
+> 十三
+> 条
+> 其他
+> 1.本合同自
+> 各
+> 方签字盖章之日起生效。
+> 2.本合同到期后如
+> 各
+> 方同意继续合作的，应当重新签订合同。
+> 3.本合同签订后如出现法律、法规和政策等变化的，按照新法律、法规和政策规定执行。
+> 4.本合同未尽事宜，由
+> 各
+> 方协商解决并签订补充协议。
+> 5.本合同一式
+> 份，甲方执
+> 份，乙方执
+> 份，
+> 丙
+> 方执
+> 份，各份合同具有同等法律效力。
+> 6.其他:
+> 。
+> （以下无正文）
+> （本页为合同签章页）
+> 甲方
+> (盖章)
+> ：
+> 法定代表人
+> 或
+> 委托代理人
+> （签字）
+> ：
+> 通讯地址：
+> 联系人：
+> 联系电话：
+> 电子邮箱：
+> 签约日期：
+> 年
+> 月
+> 日
+> 乙方
+> (盖章)
+> ：
+> 法定代表人
+> 或
+> 委托代理人
+> （签字）：
+> 联系人：
+> 联系电话：
+> 电子邮箱：
+> 签约日期：
+> 年
+> 月
+> 日
+> 丙
+> 方
+> (盖章)
+> ：
+> 法定代表人
+> 或
+> 委托代理人
+> （签字）：
+> 联系人：
+> 联系电话：
+> 电子邮箱：
+> 签约日期：
+> 年
+> 月
+> 日
+
+风险等级：未判定（规则信号）。
+
+审查意见：本次规则未检出风险信号；规则覆盖有限，待人工复核。 检索结果仅为候选依据，未确认适用。
+
+依据法条：以下均为检索候选，需核对适用性。
+
+- 中华人民共和国海上交通安全法 / 第一百零三条；相似度：0.337118；candidate_only。
+> 船舶在海上航行、停泊、作业，有下列情形之一的，由海事管理机构责令改正，对违法船舶的所有人、经营人或者管理人处二万元以上二十万元以下的罚款，对船长、责任船员处二千元以上二万元以下的罚款，暂扣船员适任证书三个月至十二个月；情节严重的，吊销船长、责任船员的船员适任证书：
+> （一）船舶进出港口、锚地或者通过桥区水域、海峡、狭水道、重要渔业水域、通航船舶密集的区域、船舶定线区、交通管制区时，未加强瞭望、保持安全航速并遵守前述区域的特殊航行规则；
+> （二）未按照有关规定显示信号、悬挂标志或者保持足够的富余水深；
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 15770, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国药品管理法 / 第一百二十四条；相似度：0.33412；candidate_only。
+> 违反本法规定，有下列行为之一的，没收违法生产、进口、销售的药品和违法所得以及专门用于违法生产的原料、辅料、包装材料和生产设备，责令停产停业整顿，并处违法生产、进口、销售的药品货值金额十五倍以上三十倍以下的罚款；货值金额不足十万元的，按十万元计算；情节严重的，吊销药品批准证明文件直至吊销药品生产许可证、药品经营许可证或者医疗机构制剂许可证，对法定代表人、主要负责人、直接负责的主管人员和其他责任人员，没收违法行为发生期间自本单位所获收入，并处所获收入百分之三十以上三倍以下的罚款，十年直至终身禁止从事
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 22765, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+- 中华人民共和国传染病防治法 / 第一百零四条；相似度：0.325834；candidate_only。
+> 违反本法规定，医疗机构有下列情形之一的，由县级以上人民政府疾病预防控制部门责令改正，给予警告或者通报批评，可以并处十万元以下罚款；情节严重的，可以由原发证部门或者原备案部门依法吊销医疗机构执业许可证或者责令停止执业活动，对直接负责的主管人员和其他直接责任人员依法给予处分，并可以由原发证部门责令有关责任人员暂停六个月以上一年以下执业活动直至依法吊销执业证书：
+> （一）未按照规定承担本机构的传染病预防、控制工作，医疗机构感染控制任务或者责任区域内的传染病预防工作；
+> （二）未按照规定报告传染病疫情，隐瞒
+> （仅显示片段；完整原文可按偏移回溯。）
+  来源：{'dataset': 'china-law-mcp', 'license': 'MIT', 'license_url': 'https://opensource.org/license/mit', 'path': 'data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db', 'record_id': 1691, 'split': None, 'upstream_url': 'https://github.com/thu-lawyer/china-law-mcp'}
+
+## 运行记录
+
+阶段：supervisor → clause_extractor → compliance_checker → aggregate
+
+耗时明细（秒，perf_counter）：[{'stage': 'clause_extractor', 'started_at_utc': '2026-10-21T10:41:38.520444+00:00', 'elapsed_seconds': 0.002845}, {'stage': 'compliance_checker', 'started_at_utc': '2026-10-21T10:41:38.523443+00:00', 'elapsed_seconds': 3.161862}]
+

@@ -1,0 +1,190 @@
+{
+  "created_at_utc": "2026-10-20T15:44:52.181486+00:00",
+  "scope": "Design artifacts only; no W2 source implementation",
+  "od_generated_business_pages": 9,
+  "gradio_implementation_docs": 9,
+  "od_artifact_bundle_files": 28,
+  "all_od_readbacks_match_local_bytes": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6098,
+      "sha256": "5b6448fcbdadc7a7f468aeecba71d5e038090b8b51a76962621087e0c1f4fb60",
+      "od_readback_evidence": "od_logs/export_verified_read_00.stdout.txt"
+    },
+    {
+      "path": "components/app.js",
+      "bytes": 8746,
+      "sha256": "c4975474b6ba76efce585cf3287873c35d95b52db41876f8484957e6f0a58a78",
+      "od_readback_evidence": "od_logs/export_verified_read_01.stdout.txt"
+    },
+    {
+      "path": "components/components.md",
+      "bytes": 2068,
+      "sha256": "a065b7f1690be4ce36be91488cf94a96596ac741629bb4c1512c0fba773bcffc",
+      "od_readback_evidence": "od_logs/export_verified_read_02.stdout.txt"
+    },
+    {
+      "path": "components/data.js",
+      "bytes": 44361,
+      "sha256": "bd4b69e11b1afa544488a14b678a90b0c04bcaef3cb402653872c7fbf91c91c6",
+      "od_readback_evidence": "od_logs/export_verified_read_03.stdout.txt"
+    },
+    {
+      "path": "components/index.html",
+      "bytes": 3538,
+      "sha256": "2debfe985d6157d9b3652e7ee78a158e6088c47a81d14915897844ac1f6b0aa3",
+      "od_readback_evidence": "od_logs/export_verified_read_04.stdout.txt"
+    },
+    {
+      "path": "components/styles.css",
+      "bytes": 19718,
+      "sha256": "23d1bb775c7fcdc263c314162ba7fbc985e643f561d924c847ce178f40dcea0b",
+      "od_readback_evidence": "od_logs/table_cell_fix_verify_00.stdout.txt"
+    },
+    {
+      "path": "data/real-data.json",
+      "bytes": 44338,
+      "sha256": "e7f0f64abd41559284747e9c8b7c10bdbd866936760818b93976378b2df5c463",
+      "od_readback_evidence": "od_logs/export_verified_read_06.stdout.txt"
+    },
+    {
+      "path": "design-tokens.json",
+      "bytes": 1763,
+      "sha256": "7e66b4e1620f605f2172ddfade4f8d24ee114e1f11e47631ab20e2e2bd1ca6af",
+      "od_readback_evidence": "od_logs/export_verified_read_07.stdout.txt"
+    },
+    {
+      "path": "index.html",
+      "bytes": 933,
+      "sha256": "4a976560493ccec5062af6deb83c66af31c1e0d180c214b6e373b334619b502d",
+      "od_readback_evidence": "od_logs/export_verified_read_08.stdout.txt"
+    },
+    {
+      "path": "pages/01-dashboard-gradio.md",
+      "bytes": 1842,
+      "sha256": "da8738870a922e01fe5fcf5bffe3b8b28e3923d7b1b61d4f668b775e4a0764ab",
+      "od_readback_evidence": "od_logs/export_verified_read_09.stdout.txt"
+    },
+    {
+      "path": "pages/01-dashboard.html",
+      "bytes": 8006,
+      "sha256": "9614e21271ad85d54dbb3f5ddaac87060209609475c5b4d0d4c22294328635b6",
+      "od_readback_evidence": "od_logs/export_verified_read_10.stdout.txt"
+    },
+    {
+      "path": "pages/02-upload-gradio.md",
+      "bytes": 1548,
+      "sha256": "9c96401906692e803981f04151b97824ef8458e00d1bcb55fbb46787b4db24fb",
+      "od_readback_evidence": "od_logs/export_verified_read_11.stdout.txt"
+    },
+    {
+      "path": "pages/02-upload.html",
+      "bytes": 5883,
+      "sha256": "a8580e360b33aeccfabf1c94808cc265fddd24fda9b15b512323fb51ed230b76",
+      "od_readback_evidence": "od_logs/export_verified_read_12.stdout.txt"
+    },
+    {
+      "path": "pages/03-review-gradio.md",
+      "bytes": 1658,
+      "sha256": "42da9596253dda5f30c4a80c84734eed7d46d93a21102264c83800d4197580c6",
+      "od_readback_evidence": "od_logs/export_verified_read_13.stdout.txt"
+    },
+    {
+      "path": "pages/03-review.html",
+      "bytes": 6731,
+      "sha256": "da2affc25a51daf8038da3b8370c15f2cc621db735b49687972575af5f2f7370",
+      "od_readback_evidence": "od_logs/export_verified_read_14.stdout.txt"
+    },
+    {
+      "path": "pages/04-collaboration-gradio.md",
+      "bytes": 1601,
+      "sha256": "9454f63d557a1e11b97d6777acbcec7397cd9758272a6328b2e55a1ed1b5eeeb",
+      "od_readback_evidence": "od_logs/export_verified_read_15.stdout.txt"
+    },
+    {
+      "path": "pages/04-collaboration.html",
+      "bytes": 5601,
+      "sha256": "31cfb3bdfd3355ee1eae43e365e4503239cd98a329b495cd8e298c48a6a14f3c",
+      "od_readback_evidence": "od_logs/export_verified_read_16.stdout.txt"
+    },
+    {
+      "path": "pages/05-report-gradio.md",
+      "bytes": 1591,
+      "sha256": "083e6123ddd2857fc88a957b847078fff31c423a698980e21673f0b3d15793b4",
+      "od_readback_evidence": "od_logs/export_verified_read_17.stdout.txt"
+    },
+    {
+      "path": "pages/05-report.html",
+      "bytes": 6328,
+      "sha256": "eb03748aa73d1d210d82cb61c3840fa8ebef3bb95e9041d9a228cbca48eead21",
+      "od_readback_evidence": "od_logs/export_verified_read_18.stdout.txt"
+    },
+    {
+      "path": "pages/06-version-diff-gradio.md",
+      "bytes": 1274,
+      "sha256": "41d03e69915fa0edc289cdb786d4ef6ac7bab15b6f57fe1b3384a2a810406aea",
+      "od_readback_evidence": "od_logs/export_verified_read_19.stdout.txt"
+    },
+    {
+      "path": "pages/06-version-diff.html",
+      "bytes": 5243,
+      "sha256": "2152aeae118f2f155f905a1b704e56c4b1abf33dc73e23da3fd1bf2d3d6dac3f",
+      "od_readback_evidence": "od_logs/export_verified_read_20.stdout.txt"
+    },
+    {
+      "path": "pages/07-analytics-gradio.md",
+      "bytes": 1750,
+      "sha256": "21d0015a469be9f6457b7202308e8c7a6c91cec4869f1bcc8a5a8f4be15180bb",
+      "od_readback_evidence": "od_logs/export_verified_read_21.stdout.txt"
+    },
+    {
+      "path": "pages/07-analytics.html",
+      "bytes": 8843,
+      "sha256": "814b4b869eaa3fa4f8acbf629aeaf8aa92b849c44be1d679fece23862efdf6cb",
+      "od_readback_evidence": "od_logs/export_verified_read_22.stdout.txt"
+    },
+    {
+      "path": "pages/08-auth-library-gradio.md",
+      "bytes": 1488,
+      "sha256": "f0508acafb9009df68b3e060fb135db102af6ef328e8f80f777269cc82ef83b2",
+      "od_readback_evidence": "od_logs/export_verified_read_23.stdout.txt"
+    },
+    {
+      "path": "pages/08-auth-library.html",
+      "bytes": 5687,
+      "sha256": "ee708bf8b47958442cbad491ef7ce71f5ea8ec0ed6f0e14a8960a046c18d8d45",
+      "od_readback_evidence": "od_logs/export_verified_read_24.stdout.txt"
+    },
+    {
+      "path": "pages/09-obligation-gradio.md",
+      "bytes": 1274,
+      "sha256": "c4711c32da05915e94f706e521774c37c01aa6aa4ce4bf07a7a47873a42f430f",
+      "od_readback_evidence": "od_logs/export_verified_read_25.stdout.txt"
+    },
+    {
+      "path": "pages/09-obligation.html",
+      "bytes": 5185,
+      "sha256": "6483e38fb3a929284cb4b9fba21a7a8bb16193741b9a4cfd9d602698f2d13be1",
+      "od_readback_evidence": "od_logs/export_verified_read_26.stdout.txt"
+    },
+    {
+      "path": "reference/data_schema.md",
+      "bytes": 6239,
+      "sha256": "a8a1bccb83182c3c48d23f24804284ef30749243f1d9f6482acd6b26866a1d39",
+      "od_readback_evidence": "od_logs/export_verified_read_27.stdout.txt"
+    }
+  ],
+  "local_input_documents": [
+    {
+      "path": "UI需求说明书.md",
+      "bytes": 22936,
+      "sha256": "282b5d2f05b15a5aa291853ae50acc4795a3e5c2af3930792555f5c0ff5afee8"
+    },
+    {
+      "path": "真实数据快照.json",
+      "bytes": 44338,
+      "sha256": "e7f0f64abd41559284747e9c8b7c10bdbd866936760818b93976378b2df5c463"
+    }
+  ]
+}

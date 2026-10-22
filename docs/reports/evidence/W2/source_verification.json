@@ -1,0 +1,148 @@
+{
+  "verified_at": "2026-10-21T18:44:17.477393+08:00",
+  "baseline_raw_files_unchanged": 729,
+  "complete_chinese_templates": 58,
+  "raw_source_records": 60,
+  "source_counts": {
+    "beijing-official-contracts": 3,
+    "beijing-market-contracts": 57
+  },
+  "source_type_counts": {
+    "劳务": 9,
+    "其他": 24,
+    "销售": 8,
+    "采购": 14,
+    "租赁": 3
+  },
+  "unique_raw_complete_texts": 60,
+  "deduplicated_aliases": [
+    {
+      "record_id": "beijing-official-677a46a1663d0d63c3bf7304",
+      "retained_record_id": "beijing-market-contracts-t20191129_726045",
+      "reason": "same NFKC whitespace-insensitive title and explicit BF/GF template number",
+      "title": "北京市建设工程施工专业承包合同",
+      "template_number": "BF-2014-0214",
+      "retained_template_number": "BF-2014-0214",
+      "source": {
+        "dataset": "beijing-official-contracts",
+        "path": "data/raw/chinese_contracts/beijing-official-contracts/pages/677a46a1663d0d63c3bf7304.html",
+        "record_id": "677a46a1663d0d63c3bf7304",
+        "upstream_url": "https://www.beijing.gov.cn/fwcj/htsfwb/jzgcl/677a46a1663d0d63c3bf7304.html",
+        "original_url": "https://www.beijing.gov.cn/fwcj/htsfwb/jzgcl/677a46a1663d0d63c3bf7304.html",
+        "license": "BeijingGov-NC-Attribution",
+        "license_url": "https://www.beijing.gov.cn/shouye/zdxx/202512/t20251226_4365275.html",
+        "downloaded_at_utc": "2026-10-21T03:52:48.672890+00:00",
+        "license_note": "非商业学术研究及资料性公共免费信息用途；保留来源：北京市人民政府网站（首都之窗）及页面注明的原制定机关；不曲解、修改合同原意；不得商业化、搭建镜像或冒充官方；不标注为 MIT、CC0 或其他开放许可证。",
+        "sha256": "72a61737eb216616f31d486d803a4002f7bda72e0ae0ff4e1540fe00f75e2d8c",
+        "raw_sha256": "72a61737eb216616f31d486d803a4002f7bda72e0ae0ff4e1540fe00f75e2d8c",
+        "extracted_text_path": "data/raw/chinese_contracts/beijing-official-contracts/texts/677a46a1663d0d63c3bf7304.txt",
+        "text_sha256": "6a1d050744959a82c30a123a7043df8721ca05a79db67d0e118ec863e4cb82b1",
+        "publisher": "北京市人民政府网站（首都之窗）；北京市市场监督管理局合作共建",
+        "attachments": [
+          {
+            "utc": "2026-10-21T03:55:48.094790+00:00",
+            "url": "https://www.beijing.gov.cn/fwcj/attachments/67e646e941ecec12898cad9d.docx",
+            "final_url": "https://www.beijing.gov.cn/fwcj/attachments/67e646e941ecec12898cad9d.docx",
+            "method": "GET",
+            "attempt": 1,
+            "status": 200,
+            "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "size_bytes": 50642,
+            "sha256": "3039af28bfff87af410dfada73f5b5dfde62a5972e26ed6c6178b72f13224fba",
+            "path": "originals/67e646e941ecec12898cad9d.docx",
+            "link_title": "北京市建设工程施工专业承包合同.docx"
+          },
+          {
+            "utc": "2026-10-21T03:55:50.188838+00:00",
+            "url": "https://www.beijing.gov.cn/fwcj/attachments/67e646e941ecec12898cad9e.pdf",
+            "final_url": "https://www.beijing.gov.cn/fwcj/attachments/67e646e941ecec12898cad9e.pdf",
+            "method": "GET",
+            "attempt": 1,
+            "status": 200,
+            "content_type": "application/pdf",
+            "size_bytes": 279774,
+            "sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+            "path": "originals/67e646e941ecec12898cad9e.pdf",
+            "link_title": "北京市建设工程施工专业承包合同.pdf"
+          }
+        ]
+      },
+      "type": "其他",
+      "source_text_sha256": "6a1d050744959a82c30a123a7043df8721ca05a79db67d0e118ec863e4cb82b1"
+    },
+    {
+      "record_id": "beijing-official-677a70b1663d0d63c3bf7357",
+      "retained_record_id": "beijing-market-contracts-t20191129_748485",
+      "reason": "same NFKC whitespace-insensitive title and explicit BF/GF template number",
+      "title": "北京市租赁合同",
+      "template_number": "BF-2001-0601",
+      "retained_template_number": "BF-2001-0601",
+      "source": {
+        "dataset": "beijing-official-contracts",
+        "path": "data/raw/chinese_contracts/beijing-official-contracts/pages/677a70b1663d0d63c3bf7357.html",
+        "record_id": "677a70b1663d0d63c3bf7357",
+        "upstream_url": "https://www.beijing.gov.cn/fwcj/htsfwb/scjyl/677a70b1663d0d63c3bf7357.html",
+        "original_url": "https://www.beijing.gov.cn/fwcj/htsfwb/scjyl/677a70b1663d0d63c3bf7357.html",
+        "license": "BeijingGov-NC-Attribution",
+        "license_url": "https://www.beijing.gov.cn/shouye/zdxx/202512/t20251226_4365275.html",
+        "downloaded_at_utc": "2026-10-21T03:55:52.289836+00:00",
+        "license_note": "非商业学术研究及资料性公共免费信息用途；保留来源：北京市人民政府网站（首都之窗）及页面注明的原制定机关；不曲解、修改合同原意；不得商业化、搭建镜像或冒充官方；不标注为 MIT、CC0 或其他开放许可证。",
+        "sha256": "ae9b379ab3b75f42538301bcf7215088b67b5b24b3d8d091e495902ed1163d25",
+        "raw_sha256": "ae9b379ab3b75f42538301bcf7215088b67b5b24b3d8d091e495902ed1163d25",
+        "extracted_text_path": "data/raw/chinese_contracts/beijing-official-contracts/texts/677a70b1663d0d63c3bf7357.txt",
+        "text_sha256": "1f0d8f5e52bbb5ba72a03727356b5149a7e2bc96dc602ecddeb74bbeb40dbbb4",
+        "publisher": "北京市人民政府网站（首都之窗）；北京市市场监督管理局合作共建",
+        "attachments": [
+          {
+            "utc": "2026-10-21T03:55:54.398852+00:00",
+            "url": "https://www.beijing.gov.cn/fwcj/attachments/67c02af841ecec12898c8ed2.doc",
+            "final_url": "https://www.beijing.gov.cn/fwcj/attachments/67c02af841ecec12898c8ed2.doc",
+            "method": "GET",
+            "attempt": 1,
+            "status": 200,
+            "content_type": "application/msword",
+            "size_bytes": 43008,
+            "sha256": "b85a273e22f5faa00d6682b3d05f13190129eadbdc35254939e7930bb056f142",
+            "path": "originals/67c02af841ecec12898c8ed2.doc",
+            "link_title": "北京市租赁合同.doc"
+          },
+          {
+            "utc": "2026-10-21T03:55:56.507265+00:00",
+            "url": "https://www.beijing.gov.cn/fwcj/attachments/67c02aff41ecec12898c8ed3.pdf",
+            "final_url": "https://www.beijing.gov.cn/fwcj/attachments/67c02aff41ecec12898c8ed3.pdf",
+            "method": "GET",
+            "attempt": 1,
+            "status": 200,
+            "content_type": "application/pdf",
+            "size_bytes": 103515,
+            "sha256": "9b531b0ab840f01f33e9ce9f33c66188016f3ca3598b1d4425d1e7bbe5d8f940",
+            "path": "originals/67c02aff41ecec12898c8ed3.pdf",
+            "link_title": "北京市租赁合同.pdf"
+          }
+        ]
+      },
+      "type": "租赁",
+      "source_text_sha256": "1f0d8f5e52bbb5ba72a03727356b5149a7e2bc96dc602ecddeb74bbeb40dbbb4"
+    }
+  ],
+  "original_html_and_derived_text_equal": true,
+  "attachment_hashes_match": true,
+  "logged_requests": 218,
+  "minimum_logged_request_interval_seconds": 1.587534,
+  "intervals_under_two_seconds": [
+    {
+      "url": "https://www.beijing.gov.cn/fwcj/quickQuery/mongo/v2/query",
+      "seconds": 1.587534,
+      "method": "POST",
+      "utc": "2026-10-21T03:50:47+00:00"
+    }
+  ],
+  "interval_note": "Report historical discovery-probe exceptions honestly; do not rewrite request logs to make a throttle claim pass.",
+  "processed_type_counts": {
+    "劳务": 9,
+    "其他": 23,
+    "销售": 8,
+    "采购": 15,
+    "租赁": 3
+  }
+}

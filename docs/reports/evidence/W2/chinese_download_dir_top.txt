@@ -1,0 +1,19 @@
+COMMAND: Get-ChildItem -LiteralPath 'data/raw/chinese_contracts/beijing-market-contracts' | Select-Object Mode,Length,Name | Format-Table -AutoSize | Out-String -Width 180
+EXIT_CODE: 0
+
+
+Mode   Length Name                      
+----   ------ ----                      
+d-----        evidence                  
+d-----        logs                      
+d-----        originals                 
+d-----        pages                     
+d-----        records                   
+d-----        texts                     
+-a---- 178200 manifest.json             
+-a---- 885915 normalized_contracts.jsonl
+-a---- 2154   README.md                 
+-a---- 7981   _missing.md               
+
+
+

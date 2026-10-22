@@ -1,0 +1,206 @@
+"""W1 fan-out compatibility and W2 dependent rule-review graph/CLI."""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from datetime import date, datetime, timezone
+import json
+from pathlib import Path
+import re
+import sys
+import time
+from typing import Callable
+
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.state import CompiledStateGraph
+
+from .clause_extractor import clause_extractor
+from .compliance_checker import compliance_checker
+from .report_generator import failure_markdown, report_generator
+from .state import AgentState
+
+
+def supervisor(state: AgentState) -> dict:
+    """Dispatch one immutable input snapshot to all three specialists."""
+    return {"mode": "offline_stub", "events": ["supervisor"]}
+
+
+ROOT = Path(__file__).resolve().parents[2]
+RESULT_KEYS = {"clause_extractor": "extraction_result", "compliance_checker": "compliance_result",
+               "report_generator": "report_result"}
+
+
+def _error_update(name: str, error: Exception) -> dict:
+    message = str(error)
+    result: dict = {"status": "error", "message": message}
+    if name == "clause_extractor":
+        result["clauses"] = []
+    elif name == "compliance_checker":
+        result.update(findings=[], risk_score=None, risk_score_scale=None, law_ref=[])
+    else:
+        result["markdown"] = None
+    update = {RESULT_KEYS[name]: result, "events": [name],
+              "errors": [{"stage": name, "error_type": type(error).__name__, "message": message}]}
+    if name == "clause_extractor":
+        update["clauses"] = []
+    return update
+
+
+def _guard(name: str, function: Callable) -> Callable:
+    """Contain a specialist exception and append real, per-stage timings."""
+    def run(state: AgentState) -> dict:
+        started = time.perf_counter()
+        began_at = datetime.now(timezone.utc).isoformat()
+        try:
+            if name == "compliance_checker" and state.get("extraction_result", {}).get("status") == "error":
+                update = {"compliance_result": {"status": "skipped", "findings": [], "risk_score": None,
+                          "risk_score_scale": None, "law_ref": [], "message": "条款抽取失败，未运行合规校验。"},
+                          "events": [name]}
+            else:
+                update = function(state)
+            result = update[RESULT_KEYS[name]]
+            if result.get("status") not in {"success", "empty", "skipped", "error"}:
+                raise ValueError("A real-mode specialist returned an invalid or stub status")
+            if name == "clause_extractor":
+                clauses = result.get("clauses", [])
+                previous_end = 0
+                for clause in clauses:
+                    start, end = clause["start_offset"], clause["end_offset"]
+                    if (not isinstance(start, int) or not isinstance(end, int) or start < previous_end
+                            or not 0 <= start < end <= len(state["text"])
+                            or state["text"][start:end] != clause["text"]):
+                        raise ValueError("Extracted clause offsets do not match the original text")
+                    previous_end = end
+                update["clauses"] = clauses
+            if result.get("status") == "error" and name != "report_generator" and not update.get("errors"):
+                update["errors"] = [{"stage": name, "error_type": "StageError", "message": result.get("message", "阶段失败")}]
+        except Exception as error:
+            update = _error_update(name, error)
+        update["timings"] = [{"stage": name, "started_at_utc": began_at,
+                              "elapsed_seconds": round(time.perf_counter() - started, 6)}]
+        return update
+    return run
+
+
+def _real_supervisor(state: AgentState) -> dict:
+    return {"mode": "rule_based", "clauses": [], "risk_score": None, "risk_score_scale": None,
+            "law_ref": [], "events": ["supervisor"]}
+
+
+def aggregate(state: AgentState) -> dict:
+    """Join dependent results; never promote incomplete coverage to success."""
+    extraction = state.get("extraction_result", {})
+    compliance = state.get("compliance_result", {})
+    findings = compliance.get("findings", [])
+    clauses = extraction.get("clauses", [])
+    update: dict = {"risk_score": compliance.get("risk_score"),
+                    "risk_score_scale": compliance.get("risk_score_scale"),
+                    "law_ref": compliance.get("law_ref", []), "events": ["aggregate"],
+                    "review_summary": {"extracted_clauses": len(clauses), "checked_clauses": len(findings),
+                                       "risk_distribution": dict(Counter(x.get("risk_level", "未判定") for x in findings)),
+                                       "extraction_status": extraction.get("status"),
+                                       "compliance_status": compliance.get("status")}}
+    if compliance.get("status") == "success" and len(findings) != len(clauses):
+        update["errors"] = [{"stage": "aggregate", "error_type": "IncompleteCoverage",
+                              "message": "抽取条款数与校验条款数不一致，不能视为完成审查。"}]
+        update["risk_score"] = None
+        update["compliance_result"] = {**compliance, "status": "error", "risk_score": None,
+                                       "message": "条款校验覆盖不完整。"}
+        update["review_summary"]["compliance_status"] = "error"
+    return update
+
+
+def finalize(state: AgentState) -> dict:
+    result = state.get("report_result", {})
+    update: dict = {"events": ["finalize"]}
+    if not result.get("markdown"):
+        update["report_result"] = {"status": "error", "markdown": failure_markdown(state),
+                                   "message": "报告节点失败，已生成独立故障兜底报告。"}
+    return update
+
+
+def build_graph(mode: str = "offline_stub") -> CompiledStateGraph:
+    if mode not in {"offline_stub", "rule_based"}:
+        raise ValueError("Unsupported mode: " + mode)
+    builder = StateGraph(AgentState)
+    builder.add_node("supervisor", supervisor if mode == "offline_stub" else _real_supervisor)
+    builder.add_edge(START, "supervisor")
+    for name, node in (("clause_extractor", clause_extractor),
+                       ("compliance_checker", compliance_checker),
+                       ("report_generator", report_generator)):
+        builder.add_node(name, node if mode == "offline_stub" else _guard(name, node))
+        if mode == "offline_stub":
+            builder.add_edge("supervisor", name)
+            builder.add_edge(name, END)
+    if mode == "rule_based":
+        builder.add_node("aggregate", aggregate)
+        builder.add_node("finalize", finalize)
+        order = ["supervisor", "clause_extractor", "compliance_checker", "aggregate", "report_generator", "finalize", END]
+        for previous, following in zip(order, order[1:]):
+            builder.add_edge(previous, following)
+    return builder.compile()
+
+
+def draw_ascii(mode: str = "offline_stub") -> str:
+    return build_graph(mode).get_graph().draw_ascii()
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path)
+    parser.add_argument("--mode", choices=["offline_stub", "rule_based"])
+    parser.add_argument("--graph", action="store_true")
+    parser.add_argument("--review-date", default=date.today().isoformat())
+    parser.add_argument("--laws-path", type=Path, default=ROOT / "data/processed/laws.jsonl")
+    parser.add_argument("--index-path", type=Path, default=ROOT / "data/indexes/laws-chroma")
+    parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "data/reports")
+    args = parser.parse_args(argv)
+    mode = args.mode or ("rule_based" if args.input else "offline_stub")
+    if args.graph or not args.input:
+        if not args.graph and mode == "rule_based":
+            parser.error("rule_based mode requires --input")
+        print(draw_ascii(mode))
+        return 0
+    date.fromisoformat(args.review_date)
+    if not 1 <= args.top_k <= 10:
+        parser.error("--top-k must be between 1 and 10")
+    for path in (args.index_path.resolve(), args.output_dir.resolve()):
+        if not path.is_relative_to(ROOT) or path.is_relative_to(ROOT / "data/raw"):
+            parser.error("Index and report outputs must stay inside this project and outside data/raw")
+    started = time.perf_counter()
+    try:
+        from src.data_loader.documents import load_contract
+        state = load_contract(args.input)
+        state.update(mode=mode, review_date=args.review_date, top_k=args.top_k,
+                     laws_path=str(args.laws_path.resolve()), rag_index_path=str(args.index_path.resolve()))
+        result = build_graph(mode).invoke(state)
+    except Exception as error:
+        result = {"contract_id": args.input.name, "mode": mode, "review_date": args.review_date,
+                  "errors": [{"stage": "input_or_graph", "error_type": type(error).__name__, "message": str(error)}]}
+        result["report_result"] = {"status": "error", "markdown": failure_markdown(result), "message": "输入或编排失败。"}
+    elapsed = round(time.perf_counter() - started, 6)
+    result["run_elapsed_seconds"] = elapsed
+    folder = args.output_dir.resolve()
+    folder.mkdir(parents=True, exist_ok=True)
+    slug = re.sub(r"[^\w.-]+", "_", result.get("contract_id", "contract"))[:100]
+    stem = slug + "-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    json_path, markdown_path = folder / (stem + ".json"), folder / (stem + ".md")
+    with json_path.open("x", encoding="utf-8") as stream:
+        json.dump(result, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+    markdown = result.get("report_result", {}).get("markdown")
+    if markdown:
+        with markdown_path.open("x", encoding="utf-8") as stream:
+            stream.write(markdown)
+    print(json.dumps({"mode": mode, "contract_id": result.get("contract_id"),
+          "status": result.get("report_result", {}).get("status"), "elapsed_seconds": elapsed,
+          "json_path": str(json_path), "markdown_path": str(markdown_path) if markdown else None}, ensure_ascii=False), flush=True)
+    if markdown:
+        print(markdown, flush=True)
+    return 1 if result.get("errors") or result.get("report_result", {}).get("status") == "error" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
