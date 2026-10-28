@@ -135,15 +135,14 @@ class WorkspaceFacade:
         for identifier in reversed(recent):
             try:
                 return self.get_review(request, identifier)
-            except StoreError:
-                continue
-        try:
-            reviews = self.repository.list_reviews(principal)
-            if reviews:
-                latest = max(reviews, key=lambda value: value.get("created_at_utc") or "")
-                return self.repository.get_review(latest["review_id"], principal)
-        except StoreError:
-            pass
+            except StoreError as error:
+                if error.status_code != 404:
+                    raise
+        # An unavailable database is a read failure, not evidence of no reviews.
+        reviews = self.repository.list_reviews(principal)
+        if reviews:
+            latest = max(reviews, key=lambda value: value.get("created_at_utc") or "")
+            return self.repository.get_review(latest["review_id"], principal)
         return None
 
     def library(self, request, query="", contract_type="", date_from="", date_to=""):

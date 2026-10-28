@@ -33,8 +33,12 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             service.start_preparation()
         if database.health().get("status") == "ready":
             scheduler.start()
-        yield
-        scheduler.stop()
+        try:
+            yield
+        finally:
+            scheduler.stop()
+            if prepare:
+                service.stop_preparation()
 
     app = FastAPI(title="合同合规审查工作台", version="W4", lifespan=lifespan,
                   docs_url=None, redoc_url=None)
@@ -220,10 +224,10 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.compare(request, left_id=payload.get("left_id", ""), right_id=payload.get("right_id", ""))
 
     if with_ui:
-        from src.ui.workspace import build_workspace_pages
+        from src.ui.workspace import build_workspace
         from src.ui.layout import SHELL_CSS
         from src.ui.app import THEME
-        pages = build_workspace_pages(facade)
+        pages = build_workspace(facade)
         for path, blocks in pages.items():
             blocks.queue(default_concurrency_limit=1, max_size=4)
             app = gr.mount_gradio_app(app, blocks, path=path.rstrip("/"), server_name="127.0.0.1",

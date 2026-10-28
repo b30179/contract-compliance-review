@@ -1,0 +1,12 @@
+interpreter=D:\ZM\基于多Agent协作的合同合规审查系统\.venv\Scripts\python.exe
+command=['D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe', '-B', '-m', 'pytest', 'tests/test_w4_index.py', '-q', '-s', '--tb=short']
+exit=0 process_seconds=80.348858
+
+isolated worker process: parent_pid=21400 worker_pid=38648 controls={"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"} preparation_s=10.455572 status=ready
+.uu..isolated cross-day reuse: same_day_s=0.215997 next_day_s=0.182108 mode=reused same_directory=True built_as_of=2026-10-27 as_of=2026-10-28
+....isolated worker HTTP fixture: samples=329 max_latency_s=0.011813 phases=['None', 'building_index', 'loading_native_libraries', 'ready', 'verifying_query']
+isolated worker UI HTTP latency_s={"/ui/01-dashboard/": 0.024633900000480935, "/ui/02-upload/gradio_api/info": 0.007716899999650195}
+.....
+12 passed, 2 subtests passed in 74.54s (0:01:14)
+
+--- stderr ---

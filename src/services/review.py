@@ -7,8 +7,11 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
+import sys
 import threading
 import time
 from typing import Callable
@@ -19,7 +22,7 @@ from src.agents.clause_extractor import clause_extractor
 from src.agents.report_generator import report_generator
 from src.agents.supervisor import build_graph
 from src.data_loader.documents import load_contract
-from src.rag.index import LawRetriever, build_index
+from src.rag.index import LawRetriever, build_index, prepared_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -170,12 +173,16 @@ class ReviewService:
         self._prepare_lock = threading.Lock()
         self._review_lock = threading.Lock()
         self._prepare_thread: threading.Thread | None = None
+        self._prepare_process: subprocess.Popen | None = None
+        self._prepare_cancel = threading.Event()
         self._source_stamp: tuple[int, int] | None = None
         self._index_manifest: dict = {}
         self._state = {"status": "preparing", "message": "索引尚未准备，等待启动准备任务。", "as_of": _today()}
 
     def prepare_index(self) -> dict:
-        """Prepare separately from document review, including a genuine query."""
+        """Explicit offline preparation; web background jobs delegate to a process."""
+        if threading.current_thread() is self._prepare_thread:
+            return self._prepare_in_worker()
         with self._prepare_lock:
             as_of = _today()
             with self._state_lock:
@@ -183,7 +190,8 @@ class ReviewService:
             started = time.perf_counter()
             try:
                 manifest = build_index(self.laws_path, self.index_path, as_of)
-                with LawRetriever(self.laws_path, self.index_path, as_of) as retriever:
+                with prepared_snapshot(manifest, self.laws_path, self.index_path), \
+                        LawRetriever(self.laws_path, self.index_path, as_of) as retriever:
                     documents = retriever.collection.get(limit=1, include=["documents"])["documents"]
                     if not documents or not retriever.search(documents[0], top_k=1):
                         raise ValueError("当日法规索引实际查询未通过。")
@@ -200,8 +208,83 @@ class ReviewService:
                                    "as_of": as_of, "preparation_seconds": round(time.perf_counter() - started, 6)}
             return self.readiness()
 
+    def _prepare_in_worker(self) -> dict:
+        """The monitor thread only launches/waits/reads JSON; no indexing or queries."""
+        with self._prepare_lock:
+            as_of, started = _today(), time.perf_counter()
+            with self._state_lock:
+                self._state = {"status": "preparing", "message": "法规索引准备中；正在独立进程校验或更新，请稍后。",
+                               "as_of": as_of}
+            status_path = self.root / ".runtime/index-preparation" / (str(uuid4()) + ".json")
+            status_path.parent.mkdir(parents=True, exist_ok=True)
+            environment = dict(os.environ)
+            for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
+                         "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "RAYON_NUM_THREADS"):
+                environment[name] = "1"
+            flags = 0
+            if os.name == "nt":
+                flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
+            process = None
+            try:
+                process = subprocess.Popen([sys.executable, "-B", "-m", "src.services.index_worker",
+                    "--laws", str(self.laws_path), "--index-root", str(self.index_path),
+                    "--as-of", as_of, "--result", str(status_path)], cwd=ROOT,
+                    env=environment, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    creationflags=flags)
+                with self._state_lock:
+                    self._prepare_process = process
+                    self._state["worker_pid"] = process.pid
+                last_status_stamp = None
+                while process.poll() is None:
+                    if self._prepare_cancel.wait(0.1):
+                        process.terminate()
+                        process.wait(timeout=5)
+                        raise RuntimeError("索引准备任务已停止。")
+                    try:
+                        stamp = status_path.stat().st_mtime_ns
+                        if stamp != last_status_stamp:
+                            progress = json.loads(status_path.read_text(encoding="utf-8"))
+                            last_status_stamp = stamp
+                            with self._state_lock:
+                                self._state.update(preparation_phase=progress.get("phase"),
+                                    resource_controls=progress.get("resource_controls", {}))
+                    except (OSError, ValueError):
+                        pass  # A status file is published atomically; initial absence is normal.
+                if not status_path.is_file():
+                    raise RuntimeError("索引准备子进程退出，未生成完整状态。")
+                result = json.loads(status_path.read_text(encoding="utf-8"))
+                if process.returncode != 0 or result.get("status") != "ready":
+                    raise RuntimeError(result.get("message", "法规索引子进程未完成准备。"))
+                with self._state_lock:
+                    self._index_manifest = result["manifest"]
+                    self._source_stamp = tuple(result["source_stamp"])
+                    self._state = {"status": "ready", "message": "当日法规索引已就绪，可以上传合同。",
+                        "as_of": as_of, "indexed_count": result["manifest"]["indexed_count"],
+                        "fingerprint": result["manifest"]["fingerprint"],
+                        "build_mode": result["manifest"].get("build_mode"),
+                        "built_as_of": result["manifest"].get("built_as_of"),
+                        "worker_pid": result["worker_pid"],
+                        "resource_controls": result["resource_controls"],
+                        "preparation_seconds": round(time.perf_counter() - started, 6)}
+            except Exception as error:
+                with self._state_lock:
+                    self._state = {"status": "failed", "message": "法规索引准备失败：" +
+                        type(error).__name__ + "：" + str(error), "as_of": as_of,
+                        "preparation_seconds": round(time.perf_counter() - started, 6)}
+            finally:
+                if process is not None and process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait(timeout=5)
+                with self._state_lock:
+                    self._prepare_process = None
+            return self.readiness(start_if_needed=False)
+
     def start_preparation(self) -> None:
-        """Start one daemon thread; a failed preparation is not retried silently."""
+        """Start one lightweight process monitor; never embed in the web process."""
         with self._state_lock:
             if self._prepare_thread is not None and self._prepare_thread.is_alive():
                 return
@@ -209,10 +292,26 @@ class ReviewService:
                 return
             if self._state["status"] == "failed" and self._state["as_of"] == _today():
                 return
+            self._prepare_cancel.clear()
             self._prepare_thread = threading.Thread(target=self.prepare_index, name="contract-index-preparation", daemon=True)
             self._prepare_thread.start()
 
-    def readiness(self) -> dict:
+    def stop_preparation(self) -> None:
+        """Stop only this service's worker when its owning application shuts down."""
+        self._prepare_cancel.set()
+        with self._state_lock:
+            process, monitor = self._prepare_process, self._prepare_thread
+        if process is not None and process.poll() is None:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
+        if monitor is not None and monitor is not threading.current_thread():
+            monitor.join(timeout=6)
+
+    def readiness(self, *, start_if_needed: bool = True) -> dict:
         stale = False
         with self._state_lock:
             if self._state.get("as_of") != _today():
@@ -222,7 +321,7 @@ class ReviewService:
             if (self._state["status"] == "preparing" and
                     (self._prepare_thread is None or not self._prepare_thread.is_alive())):
                 stale = True
-        if stale:
+        if stale and start_if_needed:
             self.start_preparation()
         return result
 
@@ -261,16 +360,17 @@ class ReviewService:
 
     def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
         result = copy.deepcopy(state)
-        for step in build_graph("rule_based").stream(state, stream_mode="updates"):
-            for name, update in step.items():
-                if not isinstance(update, dict):
-                    continue
-                for key, value in update.items():
-                    if key in {"events", "errors", "timings"}:
-                        result[key] = result.get(key, []) + copy.deepcopy(value)
-                    else:
-                        result[key] = copy.deepcopy(value)
-                emit(STAGE_LABELS.get(name, "审查阶段完成：" + name))
+        with prepared_snapshot(self._index_manifest, self.laws_path, self.index_path):
+            for step in build_graph("rule_based").stream(state, stream_mode="updates"):
+                for name, update in step.items():
+                    if not isinstance(update, dict):
+                        continue
+                    for key, value in update.items():
+                        if key in {"events", "errors", "timings"}:
+                            result[key] = result.get(key, []) + copy.deepcopy(value)
+                        else:
+                            result[key] = copy.deepcopy(value)
+                    emit(STAGE_LABELS.get(name, "审查阶段完成：" + name))
         return result
 
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",

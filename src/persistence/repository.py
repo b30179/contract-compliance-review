@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import defer
 
 from src.runtime import ROOT
 from .database import Database, StoreError, utc_now
@@ -197,10 +198,19 @@ class Repository:
             return copy.deepcopy(row.result_json)
 
     def list_reviews(self, principal):
+        # W4 fix (pit 6): defer the huge result_json column so MySQL does not
+        # materialize it while sorting (MySQL 1038 on big JSON + ORDER BY).
         with self.db.session() as session:
-            rows = session.scalars(self.scope(select(Review).join(Contract, Review.contract_id == Contract.id),
-                                               principal).order_by(Review.created_at_utc))
-            return [{**copy.deepcopy(row.result_json), "db_contract_id": row.contract_id} for row in rows]
+            rows = list(session.scalars(self.scope(select(Review).join(Contract, Review.contract_id == Contract.id),
+                                               principal).options(defer(Review.result_json)).order_by(Review.created_at_utc)))
+            out = []
+            for row in rows:
+                payload = copy.deepcopy(row.result_json)
+                if payload is None:
+                    session.refresh(row, ["result_json"])
+                    payload = copy.deepcopy(row.result_json)
+                out.append({**payload, "db_contract_id": row.contract_id})
+            return out
 
     def archive(self, contract_id, principal):
         with self.db.write_lock, self.db.session() as session:

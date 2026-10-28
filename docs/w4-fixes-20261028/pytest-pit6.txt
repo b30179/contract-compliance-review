@@ -1,0 +1,35 @@
+........................................................ [ 24%]
+.......................................................... [ 49%]
+.......F........................... [ 64%]
+........................................................ [ 89%]
+.........................                                     [100%]
+================================== FAILURES ===================================
+__ LLMTests.test_http_402_keeps_sanitized_message_without_key_bearer_or_url ___
+
+self = <test_w3_llm.LLMTests testMethod=test_http_402_keeps_sanitized_message_without_key_bearer_or_url>
+
+    def test_http_402_keeps_sanitized_message_without_key_bearer_or_url(self):
+        response = {"error": {"type": "billing_error", "code": "subscription_restricted",
+                    "message": "套餐调用受限；key=" + self.config.api_key
+                               + "; other=sk-other-fictional-secret; Bearer another-fictional-token; "
+                                 "see https://example.com/private?token=fictional-query-secret"}}
+        config = self.anthropic_config()
+        result = self.adviser(response, config=config, status=402).advise(fixture_result())
+        self.assertEqual(result["failure_code"], "provider_http_402")
+        self.assertEqual(result["provider_error"]["code"], "subscription_restricted")
+        self.assertIn("套餐调用受限", result["provider_error"]["message"])
+        self.assertEqual(result["attempted_calls"], 1)
+        self.assertEqual(result["successful_calls"], 0)
+        self.assertEqual(result["provider_response_calls"], 0)
+        self.assertIsNone(result["model"])
+        self.assertTrue(all(value is None for value in result["usage"].values()))
+        self.assertEqual(len(self.requests), 1)
+        record = json.loads((config.ledger_dir / "request-1.json").read_text(encoding="utf-8"))
+>       self.assertEqual(record["provider_error"], result["provider_error"])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'provider_error'
+
+tests\test_w3_llm.py:451: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_w3_llm.py::LLMTests::test_http_402_keeps_sanitized_message_without_key_bearer_or_url
+1 failed, 229 passed, 94 subtests passed in 155.04s (0:02:35)

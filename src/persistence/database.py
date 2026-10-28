@@ -4,8 +4,10 @@ from __future__ import annotations
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
+import logging
 import os
 from pathlib import Path
+import re
 import threading
 
 from sqlalchemy import create_engine, inspect, text
@@ -16,6 +18,8 @@ from sqlalchemy.pool import StaticPool
 
 from src.runtime import ROOT
 from .models import Base, SchemaMigration
+
+logger = logging.getLogger(__name__)
 
 
 class StoreError(Exception):
@@ -105,7 +109,18 @@ class Database:
                     yield session
         except StoreError:
             raise
-        except SQLAlchemyError:
+        except SQLAlchemyError as error:
+            # Keep the driver cause (e.g. MySQL 1038), without SQL parameters,
+            # connection userinfo, or credentials in operator logs.
+            original = getattr(error, "orig", None) or error
+            message = str(original)
+            secrets = [self._url.password if self._url else None]
+            secrets.extend(value for key, value in os.environ.items()
+                           if any(part in key.upper() for part in ("PASSWORD", "API_KEY", "JWT_SECRET", "TOKEN")))
+            for secret in sorted({str(value) for value in secrets if value}, key=len, reverse=True):
+                message = message.replace(secret, "[REDACTED]")
+            message = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^\s/@]+(?::[^\s/@]*)?@", r"\1[REDACTED]@", message)
+            logger.error("Database operation failed (%s): %s", type(original).__name__, message)
             raise StoreError(503, "database_unavailable", "项目数据库暂不可用；匿名离线审查仍可使用。") from None
 
     def migrate(self) -> dict:

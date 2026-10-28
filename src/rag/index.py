@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import date, datetime, timedelta, timezone
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -84,6 +87,41 @@ def eligible_law(record: dict, as_of: str) -> tuple[bool, str]:
     return True, "eligible_snapshot_only"
 
 
+def _selection(laws_path: Path, as_of: str) -> dict:
+    """Fingerprint the eligible records, including their displayed provenance."""
+    hashes, excluded, counts = {}, [], Counter()
+    with laws_path.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            counts["input_count"] += 1
+            allowed, reason = eligible_law(record, as_of)
+            if not allowed:
+                counts["excluded_count"] += 1
+                counts["reason:" + reason] += 1
+                excluded.append({"record_id": record.get("record_id"),
+                                 "line_number": line_number, "reason": reason})
+                continue
+            record_id = str(record["record_id"])
+            if record_id in hashes:
+                raise ValueError("法规 record_id 重复，拒绝静默覆盖：" + record_id)
+            hashes[record_id] = hashlib.sha256(_json(record).encode("utf-8")).hexdigest()
+    return {"eligible_sha256": hashlib.sha256(
+                _json(sorted(hashes.items())).encode("utf-8")).hexdigest(),
+            "record_hashes": hashes, "input_count": counts["input_count"],
+            "excluded_count": counts["excluded_count"],
+            "exclusion_counts": {key[7:]: value for key, value in counts.items()
+                                 if key.startswith("reason:")},
+            "excluded_records": excluded}
+
+
+def _fingerprint(spec: dict) -> str:
+    identity = {key: spec[key] for key in ("eligible_sha256", "vector_config",
+                "filter_policy", "storage_policy", "fingerprint_version")}
+    return hashlib.sha256(_json(identity).encode("utf-8")).hexdigest()
+
+
 def _snapshot(laws_path: Path, index_root: Path, as_of: str) -> tuple[Path, dict]:
     date.fromisoformat(as_of)
     laws_path, index_root = Path(laws_path).resolve(), Path(index_root).resolve()
@@ -91,15 +129,116 @@ def _snapshot(laws_path: Path, index_root: Path, as_of: str) -> tuple[Path, dict
         raise ValueError("索引写入路径必须位于本项目内。")
     if index_root.is_relative_to((ROOT / "data/raw").resolve()):
         raise ValueError("索引写入路径禁止位于 data/raw 原始资料目录。")
-    spec = {
-        "laws_path": str(laws_path), "source_sha256": _hash_file(laws_path),
-        "as_of": as_of, "vector_config": VECTOR_CONFIG,
-        "filter_policy": FILTER_POLICY,
-        "storage_policy": STORAGE_POLICY,
-    }
-    fingerprint = hashlib.sha256(_json(spec).encode("utf-8")).hexdigest()
-    spec["fingerprint"] = fingerprint
-    return index_root / ("snapshot-" + fingerprint[:24]), spec
+    spec = {"laws_path": str(laws_path), "source_sha256": _hash_file(laws_path),
+            "as_of": as_of, "vector_config": VECTOR_CONFIG,
+            "filter_policy": FILTER_POLICY, "storage_policy": STORAGE_POLICY,
+            "fingerprint_version": "eligible-records-v2", **_selection(laws_path, as_of)}
+    spec["fingerprint"] = _fingerprint(spec)
+    return index_root / ("snapshot-" + spec["fingerprint"][:24]), spec
+
+
+def _stored_fingerprint(manifest: dict) -> str:
+    if manifest.get("fingerprint_version") == "eligible-records-v2":
+        hashes = manifest.get("record_hashes")
+        if not isinstance(hashes, dict) or hashlib.sha256(
+                _json(sorted(hashes.items())).encode("utf-8")).hexdigest() != manifest.get("eligible_sha256"):
+            raise ValueError("索引记录摘要与合格集合指纹不一致，拒绝增量复用。")
+        return _fingerprint(manifest)
+    legacy = {key: manifest[key] for key in ("laws_path", "source_sha256", "as_of",
+              "vector_config", "filter_policy", "storage_policy")}
+    return hashlib.sha256(_json(legacy).encode("utf-8")).hexdigest()
+
+
+def _validate_snapshot(directory: Path, manifest: dict, expected: str) -> None:
+    if manifest.get("fingerprint") != expected or _stored_fingerprint(manifest) != expected:
+        raise ValueError("索引清单指纹不一致，拒绝使用旧索引。")
+    if Path(manifest["index_directory"]).resolve() != directory.resolve():
+        raise ValueError("索引清单目录与实际快照不一致。")
+    if not (directory / "chroma/chroma.sqlite3").is_file() or any(
+            not (directory / "chroma" / name).is_file()
+            for name in manifest.get("native_index_files", [])):
+        raise ValueError("索引持久化文件不完整，拒绝使用。")
+    client = _client(directory / "chroma")
+    try:
+        collection = client.get_collection(COLLECTION_NAME, embedding_function=None)
+        if collection.count() != manifest["indexed_count"]:
+            raise ValueError("索引条数与完整清单不一致，拒绝使用不完整索引。")
+    finally:
+        client.close()
+
+
+def _runtime_manifest(manifest: dict, spec: dict, *, mode: str = "reused") -> dict:
+    # Physical snapshots remain immutable; audit fields describe both source views.
+    return {**manifest, **spec,
+            "index_directory": manifest["index_directory"],
+            "built_as_of": manifest.get("built_as_of", manifest["as_of"]),
+            "built_source_sha256": manifest.get("built_source_sha256", manifest["source_sha256"]),
+            "stored_fingerprint": manifest["fingerprint"], "build_mode": mode,
+            "updated_record_count": 0, "removed_record_count": 0}
+
+
+def _previous_snapshots(index_root: Path, spec: dict):
+    for path in sorted(index_root.glob("snapshot-*/manifest.json")):
+        try:
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            if all(manifest.get(key) == spec.get(key) for key in (
+                    "laws_path", "vector_config", "filter_policy", "storage_policy")):
+                yield path.parent, manifest
+        except (OSError, ValueError, TypeError):
+            # An incomplete unrelated snapshot cannot be a reuse/incremental base.
+            continue
+
+
+def _legacy_equivalent(index_root: Path, laws_path: Path, spec: dict) -> dict | None:
+    selections = {}
+    for directory, manifest in _previous_snapshots(index_root, spec):
+        if manifest.get("fingerprint_version") or manifest.get("source_sha256") != spec["source_sha256"]:
+            continue
+        built_date = manifest.get("as_of")
+        try:
+            if built_date not in selections:
+                selections[built_date] = _selection(laws_path, built_date)["eligible_sha256"]
+            if selections[built_date] != spec["eligible_sha256"]:
+                continue
+            _validate_snapshot(directory, manifest, _stored_fingerprint(manifest))
+            return _runtime_manifest(manifest, spec, mode="reused_legacy_snapshot")
+        except (KeyError, OSError, TypeError, ValueError):
+            # A bad exact target fails below; never adopt an invalid legacy base.
+            continue
+    return None
+
+
+def _seed_incremental(directory: Path, index_root: Path, spec: dict) -> tuple[dict, str | None]:
+    candidates = []
+    for previous_directory, previous in _previous_snapshots(index_root, spec):
+        hashes = previous.get("record_hashes")
+        if previous_directory == directory or not isinstance(hashes, dict):
+            continue
+        changed = sum(hashes.get(key) != value for key, value in spec["record_hashes"].items())
+        removed = len(set(hashes) - set(spec["record_hashes"]))
+        candidates.append((changed + removed, previous_directory, previous))
+    for _, previous_directory, previous in sorted(candidates, key=lambda item: item[0]):
+        try:
+            _validate_snapshot(previous_directory, previous, previous["fingerprint"])
+        except (KeyError, OSError, TypeError, ValueError):
+            continue
+        # Keep the completed source snapshot immutable. Only delta rows are embedded.
+        shutil.copytree(previous_directory / "chroma", directory / "chroma")
+        return previous["record_hashes"], previous["fingerprint"]
+    return {}, None
+
+
+_prepared_snapshot = ContextVar("prepared_law_snapshot", default=None)
+
+
+@contextmanager
+def prepared_snapshot(manifest: dict, laws_path: Path, index_root: Path):
+    """Use a verified service snapshot inside the graph; never build in requests."""
+    token = _prepared_snapshot.set((Path(laws_path).resolve(), Path(index_root).resolve(), manifest))
+    try:
+        yield
+    finally:
+        _prepared_snapshot.reset(token)
 
 
 def _native_persist_path(path: Path) -> str:
@@ -134,18 +273,17 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
     manifest_path = directory / "manifest.json"
     if manifest_path.is_file():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if manifest.get("fingerprint") != spec["fingerprint"]:
-            raise ValueError("索引清单指纹不一致，拒绝使用旧索引。")
-        client = _client(directory / "chroma")
-        try:
-            collection = client.get_collection(COLLECTION_NAME, embedding_function=None)
-            if collection.count() != manifest["indexed_count"]:
-                raise ValueError("索引条数与完整清单不一致，拒绝使用不完整索引。")
-        finally:
-            client.close()
-        return manifest
+        _validate_snapshot(directory, manifest, spec["fingerprint"])
+        return _runtime_manifest(manifest, spec)
+
+    legacy = _legacy_equivalent(Path(index_root), laws_path, spec)
+    if legacy is not None:
+        return legacy
 
     directory.mkdir(parents=True, exist_ok=True)
+    previous_hashes, incremental_from = ({}, None)
+    if not (directory / "chroma").exists():
+        previous_hashes, incremental_from = _seed_incremental(directory, Path(index_root), spec)
     counts: Counter = Counter()
     excluded: list[dict] = []
     client = _client(directory / "chroma")
@@ -156,7 +294,8 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
     try:
         collection = client.get_or_create_collection(
             COLLECTION_NAME, embedding_function=None,
-            metadata={"hnsw:space": "cosine", "source_fingerprint": spec["fingerprint"]},
+            metadata={"hnsw:space": "cosine", "hnsw:num_threads": 1,
+                      "source_fingerprint": spec["fingerprint"]},
         )
 
         def flush() -> None:
@@ -205,10 +344,16 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
                 accepted_ids.add(record_id)
                 if first_document is None:
                     first_document = record["text"]
-                batch.append(record)
+                if previous_hashes.get(record_id) != spec["record_hashes"][record_id]:
+                    batch.append(record)
                 if len(batch) >= 128:
                     flush()
         flush()
+        # Also recover an interrupted clone/build that has no complete manifest:
+        # previous_hashes is unknown there, but its actual collection still has old IDs.
+        removed_ids = list(set(collection.get(include=[])["ids"]) - accepted_ids)
+        for offset in range(0, len(removed_ids), 128):
+            collection.delete(ids=removed_ids[offset:offset + 128])
         indexed_count = collection.count()
         if indexed_count != len(accepted_ids):
             raise ValueError("构建索引实际条数与合格记录数不一致。")
@@ -225,6 +370,12 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
             raise ValueError("HNSW 已达落盘阈值但缺少 header.bin；拒绝把不完整持久化索引标记完成。")
         manifest = {
             **spec, "index_directory": str(directory),
+            "built_as_of": as_of, "built_source_sha256": spec["source_sha256"],
+            "build_mode": "incremental" if incremental_from else "fresh",
+            "incremental_from": incremental_from,
+            "updated_record_count": sum(previous_hashes.get(key) != value
+                                        for key, value in spec["record_hashes"].items()),
+            "removed_record_count": len(removed_ids),
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "input_count": counts["input_count"], "indexed_count": indexed_count,
             "excluded_count": counts["excluded_count"],
@@ -238,7 +389,9 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
             "native_index_files": native_files,
             "validity_scope": "上游快照状态与日期筛选；未联网认证审查日法律时效。",
         }
-        manifest_path.write_text(_json(manifest) + "\n", encoding="utf-8")
+        temporary_manifest = manifest_path.with_suffix(".tmp")
+        temporary_manifest.write_text(_json(manifest) + "\n", encoding="utf-8")
+        temporary_manifest.replace(manifest_path)
         return manifest
     finally:
         client.close()
@@ -256,9 +409,28 @@ class LawRetriever:
     def __init__(self, laws_path: Path = DEFAULT_LAWS,
                  index_root: Path = DEFAULT_INDEX, as_of: str | None = None):
         as_of = _review_date(as_of)
-        self.manifest = build_index(Path(laws_path), Path(index_root), as_of)
+        prepared = _prepared_snapshot.get()
+        if prepared is None:
+            self.manifest = build_index(Path(laws_path), Path(index_root), as_of)
+        else:
+            prepared_laws, prepared_root, manifest = prepared
+            if (Path(laws_path).resolve(), Path(index_root).resolve(), as_of) != (
+                    prepared_laws, prepared_root, manifest.get("as_of")):
+                raise ValueError("请求法规快照与已准备的路径或审查日期不一致；禁止在请求中重建。")
+            self.manifest = dict(manifest)
+            directory = Path(manifest["index_directory"])
+            stored = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+            if (stored.get("fingerprint") != manifest.get("stored_fingerprint", manifest["fingerprint"])
+                    or stored.get("indexed_count") != manifest["indexed_count"]):
+                raise ValueError("已准备的索引清单变化；请重新准备，未启动同步构建。")
         self.client = _client(Path(self.manifest["index_directory"]) / "chroma")
-        self.collection = self.client.get_collection(COLLECTION_NAME, embedding_function=None)
+        try:
+            self.collection = self.client.get_collection(COLLECTION_NAME, embedding_function=None)
+            if self.collection.count() != self.manifest["indexed_count"]:
+                raise ValueError("索引条数与已准备清单不一致。")
+        except Exception:
+            self.client.close()
+            raise
         self.vectorizer = _vectorizer()
 
     def search(self, text: str, top_k: int = 3) -> list[dict]:

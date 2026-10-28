@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from html import escape
+from inspect import signature
 import json
 from typing import Any
 from urllib.parse import quote
@@ -25,6 +26,54 @@ def empty(title="暂无数据", message="请先上传并审查一份真实合同
 
 def notice(message: Any) -> str:
     return '<p class="source-note">' + text(message) + '</p>'
+
+
+def _readiness(facade, *, start_if_needed=True) -> dict:
+    service = getattr(facade, "service", None)
+    if service is None:
+        return {"status": "unknown", "message": "尚未取得审查服务的法规索引状态。"}
+    if not start_if_needed and "start_if_needed" in signature(service.readiness).parameters:
+        return service.readiness(start_if_needed=False)
+    return service.readiness()
+
+
+def index_notice(facade, *, start_if_needed=True) -> str:
+    """Show the actual index state separately from owner-scoped DB reads."""
+    state = _readiness(facade, start_if_needed=start_if_needed)
+    status = state.get("status")
+    title = {"ready": "法规索引已就绪", "preparing": "法规索引准备中",
+             "failed": "法规索引准备失败"}.get(status, "法规索引状态待确认")
+    context = ("现有审查、资料库筛选和人工履约记录继续读取；新法规检索与审查须等待索引就绪。"
+               if status != "ready" else "可以开始新的法规检索与合同审查；已有记录保持原审查日期与结果。")
+    date = " · 当前审查日期：" + text(state["as_of"]) if state.get("as_of") else ""
+    return ('<section class="panel" role="status" aria-live="polite" data-index-status="'
+            + text(status or "unknown") + '"><strong>' + title + '</strong>' + date
+            + notice(state.get("message") or "尚未取得准备状态。") + notice(context) + '</section>')
+
+
+def _index_status(facade, page, key: str) -> None:
+    banner = gr.HTML(index_notice(facade, start_if_needed=False), elem_id=key + "-index-readiness", elem_classes="od-html")
+
+    def refresh_index_status():
+        return index_notice(facade)
+
+    # Keep this short status request independent of queued database/review work.
+    page.load(refresh_index_status, None, banner, queue=False, show_progress="hidden", api_name=False)
+    timer = gr.Timer(2)
+    timer.tick(refresh_index_status, None, banner, queue=False, show_progress="hidden", api_name=False)
+
+
+def _missing_review(facade) -> tuple[str, str]:
+    state = _readiness(facade)
+    if state.get("status") == "preparing":
+        return "法规索引准备中", "法规索引准备中，请稍后刷新；当前状态不能作为没有审查记录的结论。"
+    if state.get("status") != "ready":
+        return "法规索引尚未就绪", "请查看上方法规索引状态并刷新；当前状态不能作为没有审查记录的结论。"
+    return "暂无当前审查结果", "当前身份没有可读取的审查记录，请先在上传页完成真实审查。"
+
+
+def pending() -> str:
+    return empty("正在读取真实记录", "读取完成前不代表暂无数据，法规索引状态请见上方提示。")
 
 
 def details(title: str, value: Any) -> str:
@@ -136,7 +185,8 @@ def _invoke(facade, method: str, request, *args, **kwargs):
         # Database connection exceptions may contain credentials. Only a known
         # service error's explicitly safe message may reach the user.
         from src.services.review import ReviewError
-        message = error.message if isinstance(error, ReviewError) else "操作未完成，请核对输入、登录状态及数据库状态。"
+        from src.persistence.database import StoreError
+        message = error.message if isinstance(error, (ReviewError, StoreError)) else "操作未完成，请核对输入、登录状态及数据库状态。"
         raise gr.Error(message) from None
 
 
@@ -155,13 +205,14 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("首页／仪表板") as page:
         with design_shell("dashboard", "合同合规审查工作台", "真实审查记录、个人资料和履约信息汇总；所有数字均可追溯。"):
+            _index_status(facade, page, "dashboard")
             status = gr.HTML(elem_id="dashboard-status", elem_classes="od-html")
             gr.Markdown("## 审查业务状态")
-            metrics = gr.HTML(elem_id="dashboard-metrics", elem_classes="od-html")
+            metrics = gr.HTML(pending(), elem_id="dashboard-metrics", elem_classes="od-html")
             with gr.Row(elem_classes="od-grid-2"):
                 with gr.Column(elem_classes="panel", min_width=0):
                     gr.Markdown("## 最近合同记录\n当前身份可访问的真实入库合同。")
-                    contracts = gr.HTML(elem_id="dashboard-contracts", elem_classes="od-html")
+                    contracts = gr.HTML(pending(), elem_id="dashboard-contracts", elem_classes="od-html")
                 with gr.Column(elem_classes="panel", min_width=0):
                     gr.Markdown("## 履约与通知")
                     reminders = gr.HTML(elem_id="dashboard-reminders", elem_classes="od-html")
@@ -187,6 +238,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("合同上传与审阅") as page:
         with design_shell("upload", "合同上传与审阅", "上传真实合同，保存审查版本；规则信号与模型建议保持独立。"):
+            _index_status(facade, page, "upload")
             status = gr.HTML(elem_id="upload-identity", elem_classes="od-html")
             with gr.Row(elem_classes="od-upload-grid"):
                 with gr.Column(elem_classes="panel", min_width=0):
@@ -225,25 +277,32 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("实时审查") as page:
         with design_shell("review", "实时审查", "阅读当前身份最近一次审查的真实原文、条款与执行结果；未返回前不显示完成状态。"):
+            _index_status(facade, page, "review")
             with gr.Row(elem_classes="od-review-grid"):
                 with gr.Column(elem_classes="panel", min_width=0):
                     gr.Markdown("## 合同原文")
-                    document = gr.HTML(empty(), elem_id="review-document", elem_classes="od-html")
+                    document = gr.HTML(pending(), elem_id="review-document", elem_classes="od-html")
                 with gr.Column(min_width=0):
                     with gr.Column(elem_classes="panel"):
                         gr.Markdown("## 正式审查状态")
-                        state = gr.HTML(empty(), elem_id="review-current-state", elem_classes="od-html")
+                        state = gr.HTML(pending(), elem_id="review-current-state", elem_classes="od-html")
                     with gr.Column(elem_classes="panel"):
                         gr.Markdown("## 规则风险信号\n未命中不等于无风险，候选法规不等于法律适用结论。")
-                        findings = gr.HTML(empty(), elem_id="review-current-findings", elem_classes="od-html")
+                        findings = gr.HTML(pending(), elem_id="review-current-findings", elem_classes="od-html")
             with gr.Accordion("本次实际返回边界", open=False):
                 raw = gr.JSON(value={})
             refresh = gr.Button("读取最新审查结果", elem_id="review-refresh")
 
             def load_review(request: gr.Request):
-                result = _current(facade, request)
+                try:
+                    result = _current(facade, request)
+                except gr.Error as error:
+                    waiting = empty("审查记录读取失败", error.message)
+                    return waiting, waiting, waiting, {"status": "unavailable", "message": error.message}
                 if not result:
-                    return empty(), empty("暂无本次结果", "请先在上传页完成真实审查。"), empty(), {}
+                    title, message = _missing_review(facade)
+                    waiting = empty(title, message)
+                    return waiting, waiting, waiting, {}
                 view = report_view(result)
                 rule = result.get("rule_result") or {}
                 content = '<pre class="document-scroll">' + text(view.preview) + '</pre>'
@@ -257,6 +316,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("协作审查") as page:
         with design_shell("collaboration", "Multi-Agent 协作审查", "三个 Specialist 独立展示本次实际状态及返回边界；LLM服务在图后单独列出。"):
+            _index_status(facade, page, "collaboration")
             summary = gr.Markdown(collaboration_view().input_summary, elem_id="collaboration-current-input", elem_classes="panel")
             cards, payloads = [], []
             with gr.Row(elem_classes="specialist-grid"):
@@ -277,7 +337,14 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
             refresh = gr.Button("刷新协作结果", elem_id="collaboration-refresh")
 
             def load_collaboration(request: gr.Request):
-                view = collaboration_view(_current(facade, request))
+                try:
+                    view = collaboration_view(_current(facade, request))
+                except gr.Error as error:
+                    message = "审查记录读取失败：" + error.message
+                    waiting = "**状态：读取失败**\n\n" + text(message)
+                    unavailable = {"status": "unavailable", "message": error.message}
+                    return (text(message), waiting, waiting, waiting, unavailable, unavailable, unavailable,
+                            "当前未取得实际运行事件。", "当前未取得模型调用记录。", unavailable)
                 return (view.input_summary, view.extractor, view.compliance, view.reporter,
                         view.extractor_json, view.compliance_json, view.reporter_json,
                         view.events, view.llm_summary, view.llm_json)
@@ -289,20 +356,21 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("合规报告") as page:
         with design_shell("report", "合规报告", "原始规则、商务主题筛选展示、模型辅助建议分开保留，均待人工复核。"):
-            summary = gr.Markdown("尚未选择审查结果。", elem_classes="panel", elem_id="workspace-report-summary")
+            _index_status(facade, page, "report")
+            summary = gr.Markdown("正在读取当前身份可访问的审查结果；法规索引状态请见上方提示。", elem_classes="panel", elem_id="workspace-report-summary")
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("## 1 规则原始输出")
-                raw_table = gr.HTML(empty(), elem_id="workspace-report-raw", elem_classes="od-html")
+                raw_table = gr.HTML(pending(), elem_id="workspace-report-raw", elem_classes="od-html")
                 with gr.Accordion("原始规则 JSON", open=False):
                     raw = gr.JSON(value={})
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("## 2 商务主题筛选后的展示")
                 filtering = gr.Markdown()
-                shown_table = gr.HTML(empty(), elem_id="workspace-report-display", elem_classes="od-html")
+                shown_table = gr.HTML(pending(), elem_id="workspace-report-display", elem_classes="od-html")
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("## 3 LLM 辅助建议")
                 llm_summary = gr.Markdown()
-                suggestions = gr.HTML(empty(), elem_id="workspace-report-llm", elem_classes="od-html")
+                suggestions = gr.HTML(pending(), elem_id="workspace-report-llm", elem_classes="od-html")
                 differences = gr.HTML(elem_classes="od-html")
             with gr.Accordion("完整审查报告", open=False):
                 markdown = gr.Markdown(sanitize_html=True, latex_delimiters=[])
@@ -315,10 +383,19 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
             refresh = gr.Button("读取当前结果", elem_id="report-refresh")
 
             def load_report(request: gr.Request):
-                result = _current(facade, request)
+                try:
+                    result = _current(facade, request)
+                except gr.Error as error:
+                    message = "审查记录读取失败：" + error.message
+                    waiting = empty("审查记录读取失败", error.message)
+                    return (text(message), waiting, {"status": "unavailable", "message": error.message},
+                            "审查结果尚未取得。", waiting, "当前未取得模型调用记录。", waiting, "",
+                            text(message), "", False, "")
                 if not result:
-                    return ("尚无当前身份可访问的审查报告。", empty(), {}, "暂无筛选记录。", empty(),
-                            "暂无模型调用记录。", empty(), "", "报告尚未生成。", "", False, "")
+                    title, message = _missing_review(facade)
+                    waiting = empty(title, message)
+                    return (message, waiting, {}, "审查结果尚未取得。", waiting,
+                            "当前未取得模型调用记录。", waiting, "", message, "", False, "")
                 view, layer = report_view(result), report_layers(result)
                 headers = ["条款", "类别", "原文", "规则信号", "命中规则", "复核意见"]
                 return (view.mode + "\n\n" + view.summary, table(headers, layer.raw_rows), layer.raw_json,
@@ -343,6 +420,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("合同版本对比") as page:
         with design_shell("version-diff", "合同版本对比", "比较两份真实文件，或同一合同的两次历史审查；载体差异不自动等于法律修订。"):
+            _index_status(facade, page, "version-diff")
             status = gr.HTML(elem_classes="od-html")
             with gr.Row(elem_classes="od-grid-2"):
                 with gr.Column(elem_classes="panel", min_width=0):
@@ -378,12 +456,13 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("数据可视化") as page:
         with design_shell("analytics", "数据可视化", "五张图均从当前身份可访问的真实审查记录聚合；每图显示分母和来源。"):
+            _index_status(facade, page, "analytics")
             status = gr.HTML(elem_id="analytics-status", elem_classes="od-html")
             charts = []
             for offset in (0, 2):
                 with gr.Row(elem_classes="od-grid-2"):
-                    charts.extend(gr.HTML(empty(), elem_id="analytics-chart-" + str(i + 1), elem_classes="od-html") for i in range(offset, offset + 2))
-            charts.append(gr.HTML(empty(), elem_id="analytics-chart-5", elem_classes="od-html"))
+                    charts.extend(gr.HTML(pending(), elem_id="analytics-chart-" + str(i + 1), elem_classes="od-html") for i in range(offset, offset + 2))
+            charts.append(gr.HTML(pending(), elem_id="analytics-chart-5", elem_classes="od-html"))
             refresh = gr.Button("刷新真实统计", elem_id="analytics-refresh")
 
             def load_analytics(request: gr.Request):
@@ -398,6 +477,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("注册登录与合同资料库") as page:
         with design_shell("auth-library", "注册登录与合同资料库", "免登录与注册双模式；当前匿名会话可注册后认领，其他人的资料始终隔离。"):
+            _index_status(facade, page, "auth-library")
             status = gr.HTML(elem_id="library-status", elem_classes="od-html")
             with gr.Accordion("注册／登录／退出", open=True):
                 gr.HTML(auth_forms(), elem_id="workspace-auth-forms", elem_classes="od-html")
@@ -410,7 +490,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
                     after = gr.Textbox(label="开始日期 YYYY-MM-DD（可选）", elem_id="library-date-from")
                     before = gr.Textbox(label="结束日期 YYYY-MM-DD（可选）", elem_id="library-date-to")
                 search = gr.Button("筛选／刷新资料库", elem_id="library-search")
-                listing = gr.HTML(empty(), elem_id="library-rows", elem_classes="od-html")
+                listing = gr.HTML(pending(), elem_id="library-rows", elem_classes="od-html")
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("## 合同详情与操作")
                 selected = gr.Dropdown(label="选择真实合同", choices=[], value=None, elem_id="library-selected-contract")
@@ -478,11 +558,12 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
 
     with _blocks("合同履约提醒") as page:
         with design_shell("obligation", "合同履约提醒", "到期日期仅来自用户有依据的人工录入，按30／60／90天窗口检查并生成站内通知。"):
+            _index_status(facade, page, "obligation")
             status = gr.HTML(elem_id="obligation-status", elem_classes="od-html")
             metrics = gr.HTML(elem_id="obligation-metrics", elem_classes="od-html")
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("## 提醒列表\n没有日期时保持空列表，不用来源日期或法条日期代替。")
-                listing = gr.HTML(empty(), elem_id="obligation-rows", elem_classes="od-html")
+                listing = gr.HTML(pending(), elem_id="obligation-rows", elem_classes="od-html")
                 notifications = gr.HTML(elem_id="obligation-notifications", elem_classes="od-html")
             with gr.Accordion("有依据的人工录入", open=True):
                 contract = gr.Dropdown(label="所属真实合同", choices=[], value=None, elem_id="obligation-contract")
