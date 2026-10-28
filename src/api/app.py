@@ -5,19 +5,15 @@ from src.runtime import ROOT, configure_runtime
 
 configure_runtime()  # Must precede multipart/Gradio imports and their temporary files.
 
-from contextlib import asynccontextmanager
 import os
 from pathlib import Path
 
 from fastapi import FastAPI
 from starlette.exceptions import HTTPException
 from starlette.responses import JSONResponse
-import gradio as gr
 import uvicorn
 
-from src.api.routes import create_router
 from src.services.review import ReviewService
-from src.ui.app import CSS, THEME, build_ui
 
 PORT = int(os.environ.get("CONTRACT_REVIEW_PORT", "17860"))
 
@@ -62,32 +58,8 @@ def create_app(service: ReviewService | None = None, *, with_ui: bool = True,
 
 def create_w3_reference_app(service: ReviewService | None = None, *, with_ui: bool = True,
                             prepare: bool = True) -> FastAPI:
-    """Historical factory kept for code comparison; production uses create_app."""
-    service = service or ReviewService()
-
-    @asynccontextmanager
-    async def lifespan(_app):
-        if prepare:
-            service.start_preparation()
-        yield
-
-    app = FastAPI(title="合同合规辅助审查", version="W3", lifespan=lifespan,
-                  docs_url=None, redoc_url=None)
-    app.state.review_service = service
-    app.add_middleware(UploadBodyLimit)
-    app.include_router(create_router(service))
-    if with_ui:
-        blocks = build_ui(service)
-        blocks.queue(default_concurrency_limit=1, max_size=4)
-        app = gr.mount_gradio_app(
-            app, blocks, path="/", server_name="127.0.0.1", server_port=PORT,
-            theme=THEME, css=CSS, show_error=False, max_file_size=5 * 1024 * 1024,
-            allowed_paths=[str(ROOT / "data/reviews")],
-            blocked_paths=[str(ROOT / relative) for relative in (
-                "data/raw", "data/processed", "data/indexes", ".venv", "src")],
-            enable_monitoring=False,
-        )
-    return app
+    """Compatibility entry point using the current owner-checked HTTP boundary."""
+    return create_app(service, with_ui=with_ui, prepare=prepare)
 
 
 def main() -> None:

@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "before": {
+    "tables": {
+      "contracts": 4,
+      "reviews": 12,
+      "review_findings": 164,
+      "users": 0,
+      "obligations": 0,
+      "obligation_audits": 0,
+      "notifications": 0,
+      "schema_migrations": 1
+    },
+    "contracts_by_owner_kind": {
+      "anonymous": 1,
+      "legacy": 3
+    }
+  },
+  "after": {
+    "tables": {
+      "contracts": 4,
+      "reviews": 12,
+      "review_findings": 164,
+      "users": 0,
+      "obligations": 0,
+      "obligation_audits": 0,
+      "notifications": 0,
+      "schema_migrations": 1
+    },
+    "contracts_by_owner_kind": {
+      "anonymous": 1,
+      "legacy": 3
+    }
+  },
+  "database_rows_unchanged": true,
+  "credential_source": "hidden input -> process environment only",
+  "no_database_drop": true
+}

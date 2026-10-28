@@ -1,0 +1,35 @@
+{
+  "round2_protected_files": 1884,
+  "round2_protected_sha256_changes": [],
+  "legacy_sealed_baseline": {
+    "raw": {
+      "checked": 1081,
+      "mismatches": []
+    },
+    "reviews": {
+      "checked": 33,
+      "mismatches": []
+    },
+    "sealed": {
+      "checked": 9,
+      "mismatches": []
+    }
+  },
+  "current_counts": {
+    "data/raw": 1086,
+    "data/reviews": 36,
+    "docs/design": 549,
+    "docs/reports": 207
+  },
+  "production_index_files": 44,
+  "production_index_bytes": 2597125838,
+  "production_index_name_size_mtime_manifest_sha_changes": [],
+  "frozen_regions_equal_to_cd66931": {
+    "src/persistence/database.py:session": true,
+    "src/services/workspace.py:latest_review": true,
+    "src/api/app.py:create_app": true
+  },
+  "additional_frozen_files_equal_to_cd66931": true,
+  "secret_scan": "Yuki负责；本轮未执行密钥扫描",
+  "index_check_scope": "names/sizes/mtimes and manifest SHA256; no full large index content hash"
+}

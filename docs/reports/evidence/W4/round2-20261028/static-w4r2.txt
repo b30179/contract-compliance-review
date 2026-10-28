@@ -1,0 +1,9 @@
+
+===== stage: static (label=w4r2) =====
+[static] git HEAD: cd66931b0b3cafb6cb4975f46051267426daf9c5
+[static] working tree changes: 12
+[static] 坑⑤    src/api/workspace.py:223 import 名对   -> 已修 ['build_workspace']
+[static] 坑⑥    list_reviews 是否 defer 大 JSON 列       -> 已修 ['defer(']
+[static] 坑⑦a   索引构建是否挪出主进程（子进程/离线）                  -> 已修 ['subprocess', 'Popen']
+[static] 坑⑦b   首屏是否有「索引准备中」提示                       -> 已修 ['索引准备中', '准备中']
+[static] 附加    database.py 是否打印原始异常                 -> 已修 ['logger.error']

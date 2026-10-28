@@ -11,7 +11,7 @@ import re
 import threading
 
 from sqlalchemy import create_engine, inspect, text
-from sqlalchemy.engine import make_url
+from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
@@ -50,7 +50,21 @@ class Database:
     def from_environment(cls):
         raw = os.environ.get("CONTRACT_REVIEW_DATABASE_URL")
         try:
-            return cls(raw)
+            if raw:
+                return cls(raw)
+            prefix = "CONTRACT_REVIEW_DB_"
+            fields = ("HOST", "PORT", "USER", "NAME", "PASSWORD")
+            if not any(prefix + field in os.environ for field in fields):
+                return cls()
+            if prefix + "PASSWORD" not in os.environ:
+                raise StoreError(503, "database_configuration", "分段数据库配置缺少 CONTRACT_REVIEW_DB_PASSWORD；空密码也须显式设置。")
+            # URL.create accepts the raw password and safely handles reserved chars.
+            return cls(URL.create("mysql+pymysql",
+                username=os.environ.get(prefix + "USER", "root"),
+                password=os.environ[prefix + "PASSWORD"],
+                host=os.environ.get(prefix + "HOST", "127.0.0.1"),
+                port=int(os.environ.get(prefix + "PORT", "3306")),
+                database=os.environ.get(prefix + "NAME", "contract_review")))
         except StoreError:
             raise
         except Exception:
@@ -88,7 +102,7 @@ class Database:
             return {"database": "explicit_sqlite_test_fixture", "created_or_existing": True}
         if self._url is None:
             raise StoreError(503, "database_unconfigured", "请配置专用数据库环境变量。")
-        server = create_engine(self._url.set(database=None), echo=False,
+        server = create_engine(self._url._replace(database=None), echo=False,
                                connect_args={"connect_timeout": 2, "read_timeout": 3, "write_timeout": 3})
         try:
             with server.connect() as connection:

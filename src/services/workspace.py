@@ -30,14 +30,25 @@ class WorkspaceFacade:
         self._pending: dict[str, dict] = {}
         self.persistence_metrics: dict[str, dict] = {}
 
+    @staticmethod
+    def _cookies(request) -> dict:
+        # The middleware and endpoint may receive different Request instances.
+        # Gradio keeps the underlying Starlette request in .request.
+        underlying = getattr(request, "request", None) or request
+        state = getattr(underlying, "state", None)
+        established = getattr(state, "workspace_cookies", None)
+        if isinstance(established, dict):
+            return dict(established)
+        return dict(getattr(request, "cookies", {}) or {})
+
     def anonymous(self, request) -> Principal:
-        raw = dict(getattr(request, "cookies", {}) or {}).get(ANON_COOKIE)
+        raw = self._cookies(request).get(ANON_COOKIE)
         if not raw:
             raise StoreError(401, "anonymous_session_missing", "请刷新页面以建立本次匿名会话。")
         return self.auth.anonymous_principal(raw)
 
     def principal(self, request, *, allow_fallback=False) -> Principal:
-        cookie = dict(getattr(request, "cookies", {}) or {}).get(AUTH_COOKIE)
+        cookie = self._cookies(request).get(AUTH_COOKIE)
         if cookie:
             try:
                 return self.auth.authenticate(cookie)
@@ -64,26 +75,25 @@ class WorkspaceFacade:
 
     def _record(self, result: dict, principal: Principal, contract_id=None) -> None:
         identifier = result["review_id"]
+        # Keep the persisted owner and fallback owner atomic with respect to claim().
         with self._lock:
             self._owners[identifier] = principal
             self._recent.setdefault(principal, []).append(identifier)
-        started = time.perf_counter()
-        try:
-            saved = self.repository.save_review(result, principal, contract_id=contract_id)
-            info = {"status": "saved", "database_seconds": round(time.perf_counter() - started, 6),
-                    "contract": saved, "message": "本次结果已入库。"}
-        except StoreError as error:
-            if principal.kind != "anonymous" or error.status_code != 503:
-                # The original successful rule result is still downloadable by its owner.
-                info = {"status": "not_saved", "database_seconds": round(time.perf_counter() - started, 6),
-                        "message": error.message, "error_code": error.code}
-            else:
-                info = {"status": "pending", "database_seconds": round(time.perf_counter() - started, 6),
-                        "message": "数据库不可用；本次匿名规则结果已保存，当前会话仍可查看和下载。"}
-                with self._lock:
+            started = time.perf_counter()
+            try:
+                saved = self.repository.save_review(result, principal, contract_id=contract_id)
+                info = {"status": "saved", "database_seconds": round(time.perf_counter() - started, 6),
+                        "contract": saved, "message": "本次结果已入库。"}
+            except StoreError as error:
+                if principal.kind != "anonymous" or error.status_code != 503:
+                    # The original successful rule result is still downloadable by its owner.
+                    info = {"status": "not_saved", "database_seconds": round(time.perf_counter() - started, 6),
+                            "message": error.message, "error_code": error.code}
+                else:
+                    info = {"status": "pending", "database_seconds": round(time.perf_counter() - started, 6),
+                            "message": "数据库不可用；本次匿名规则结果已保存，当前会话仍可查看和下载。"}
                     self._pending[identifier] = {"result": deepcopy(result), "principal": principal,
                                                  "contract_id": contract_id}
-        with self._lock:
             self.persistence_metrics[identifier] = info
 
     def _flush_pending(self, principal):
@@ -117,6 +127,7 @@ class WorkspaceFacade:
     def get_review(self, request, review_id):
         principal = self.principal(request, allow_fallback=True)
         try:
+            self._flush_pending(principal)
             return self.repository.get_review(review_id, principal)
         except StoreError as error:
             # A denied/missing DB row must never be bypassed by the file fallback.
@@ -212,8 +223,9 @@ class WorkspaceFacade:
         if user.kind != "user":
             raise StoreError(401, "login_required", "请先注册或登录，再显式认领当前匿名记录。")
         anonymous = self.anonymous(request)
-        result = self.repository.claim_anon(anonymous, user)
         with self._lock:
+            self._flush_pending(anonymous)
+            result = self.repository.claim_anon(anonymous, user)
             for identifier, owner in list(self._owners.items()):
                 if owner == anonymous:
                     self._owners[identifier] = user

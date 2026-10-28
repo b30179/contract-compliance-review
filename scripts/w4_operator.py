@@ -21,7 +21,12 @@ def main():
     output=args.evidence.resolve()
     if not output.is_relative_to(ROOT/'docs/reports/evidence/W4') or output.exists():
         ap.error('Evidence must be a new W4 file inside the project')
-    password=getpass.getpass('CONTRACT_REVIEW_DB_PASSWORD (hidden): ')
+    if 'CONTRACT_REVIEW_DB_PASSWORD' in os.environ:
+        password=os.environ['CONTRACT_REVIEW_DB_PASSWORD']
+    elif sys.stdin.isatty() and sys.stderr.isatty():
+        password=getpass.getpass('CONTRACT_REVIEW_DB_PASSWORD (hidden): ')
+    else:
+        ap.error('非交互环境缺少 CONTRACT_REVIEW_DB_PASSWORD；请先设置该环境变量，未尝试终端输入。')
     os.environ.update(CONTRACT_REVIEW_DB_HOST='127.0.0.1',CONTRACT_REVIEW_DB_PORT='3306',
         CONTRACT_REVIEW_DB_USER='root',CONTRACT_REVIEW_DB_NAME='contract_review',
         CONTRACT_REVIEW_DB_PASSWORD=password,CONTRACT_REVIEW_PORT=str(args.port),
