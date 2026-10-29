@@ -1,0 +1,205 @@
+{
+  "created_database": {
+    "database": "contract_review",
+    "created_or_existing": true,
+    "statement": "CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
+  },
+  "migration_first": {
+    "schema_version": 1,
+    "applied": true,
+    "table_count": 8,
+    "destructive": false
+  },
+  "migration_second": {
+    "schema_version": 1,
+    "applied": false,
+    "table_count": 8,
+    "destructive": false
+  },
+  "health": {
+    "status": "ready",
+    "configured": true,
+    "schema_version": 1,
+    "message": "项目数据库已就绪。",
+    "backend": "mysql"
+  },
+  "import_first": {
+    "imported": 11,
+    "skipped": 0,
+    "errors": [],
+    "source": "read_only_legacy_files",
+    "owner_kind": "legacy",
+    "files_modified": 0,
+    "manifest": [
+      {
+        "review_id": "0794adcf-0b27-4d26-92b9-8620430287ca",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "14e97d36cc8393e87ce559aefd138e36d431643cd555badf1f8c89a2ce107b65",
+        "report_sha256": "b16209450611c94b63570606dbc67321b4e8d852a32a93593d0419916fa6dd17"
+      },
+      {
+        "review_id": "0d4c635d-14ea-4a53-af56-3e784b86e728",
+        "contract_id": "1baee724-dc72-4360-b6f6-c01bc9655522",
+        "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+        "result_sha256": "fb0682d8eb2ba435eabd5010f4f2ee375be1934cec667ad32d85f73dc067a321",
+        "report_sha256": "36bd52599096e381a447c30ee962e2393aa043667ec53cdf168570f066181e0d"
+      },
+      {
+        "review_id": "36daca32-7fcd-4100-9b3a-76aef7724e6f",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "78f0c33426f22f60d0c3923c1272d6fe341b0bd42a13421bc8196cacce76a69e",
+        "report_sha256": "0aca3cf96e3fb8dc84e8278f6bdce2dfcbfd50f3c588b84e045f46c81d6bdbd6"
+      },
+      {
+        "review_id": "5540540c-12cc-40c3-9d9e-3b078b77aaaf",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "ed3ea0bc8f0f12d07b2b45c352cde6fa8448abad67674695a92fc0d9d553ffe3",
+        "report_sha256": "8869a3f508b0cd2b2fcf4106d9fa9dcbf21752a6b6a9ff123b396182bf066bee"
+      },
+      {
+        "review_id": "66283216-d550-4998-8243-137e2e5edd51",
+        "contract_id": "1baee724-dc72-4360-b6f6-c01bc9655522",
+        "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+        "result_sha256": "e87c319dc85e340b53100043bf6e7352a95a929c98340e095440d125996221d4",
+        "report_sha256": "8db768c48423614ac22bc6ea31d89328d885e8fbede8d114a6206e4321383963"
+      },
+      {
+        "review_id": "6a7f05b1-3b3c-440f-86cb-0aec7488f218",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "cc8bf86844c1a342469e62dae11bc5a79146162b7d763d7dcc72d406df770716",
+        "report_sha256": "68ba917d1086ff1e4259ba5cafaac16ab930ec6bcd1683fbd72d32cb8b31d020"
+      },
+      {
+        "review_id": "937e2c95-e319-4050-b597-fd8ca787f4ee",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "bdd11974cfe449f56da021dfef611e544503e9c81c2f422f4b43c0b7fd032c79",
+        "report_sha256": "0dab5f1011752f264b4861db385f6fe2eb9914d8b0eee13b94fd721d05131132"
+      },
+      {
+        "review_id": "960d777f-e27f-4905-ac37-587c1ce7dcb4",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "0874aa9123083373ece0ccaeaf674de887619c98eb460d413116fd1b9e276aca",
+        "report_sha256": "d6ed12628d45261f40ce6be8fbacc717134b51d743d30b498a217f98f48bff85"
+      },
+      {
+        "review_id": "b4e4e772-a739-4168-bffc-5c80c01086ac",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "0aad50b095f42e2e3046ae776709509190f96b2bd064b324a88a9d2741a1fff8",
+        "report_sha256": "c93cd98245e27f2e2f183d8cd217954d4c13db586b8a233dce8670ec380bf745"
+      },
+      {
+        "review_id": "b4ea48c2-101b-44d5-ab71-5310b58d1407",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "6671385120ae12369de0f056c78aca4eb4a1c2586b397fffcd798b3d20c37ffa",
+        "report_sha256": "b62edd1a1a114053fd9247c32dd96d4167671917b290c3a226d4cdf5e557340b"
+      },
+      {
+        "review_id": "bc6efa46-8a8f-44fd-8861-7ceaeca012d0",
+        "contract_id": "843e6042-edc8-4dd6-9084-8d5a14ff3ca2",
+        "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+        "result_sha256": "3f697c2360f4195122f0646464fafb9b6e26357042b06651874cb25d9fa659c0",
+        "report_sha256": "50ed0fbcedbea184a680c2aeb72ace8d05b9a9067c9c84342746729ee5455749"
+      }
+    ],
+    "distinct_input_count": 3,
+    "complete_result_count": 11
+  },
+  "import_second": {
+    "imported": 0,
+    "skipped": 11,
+    "errors": [],
+    "source": "read_only_legacy_files",
+    "owner_kind": "legacy",
+    "files_modified": 0,
+    "manifest": [
+      {
+        "review_id": "0794adcf-0b27-4d26-92b9-8620430287ca",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "14e97d36cc8393e87ce559aefd138e36d431643cd555badf1f8c89a2ce107b65",
+        "report_sha256": "b16209450611c94b63570606dbc67321b4e8d852a32a93593d0419916fa6dd17"
+      },
+      {
+        "review_id": "0d4c635d-14ea-4a53-af56-3e784b86e728",
+        "contract_id": "1baee724-dc72-4360-b6f6-c01bc9655522",
+        "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+        "result_sha256": "fb0682d8eb2ba435eabd5010f4f2ee375be1934cec667ad32d85f73dc067a321",
+        "report_sha256": "36bd52599096e381a447c30ee962e2393aa043667ec53cdf168570f066181e0d"
+      },
+      {
+        "review_id": "36daca32-7fcd-4100-9b3a-76aef7724e6f",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "78f0c33426f22f60d0c3923c1272d6fe341b0bd42a13421bc8196cacce76a69e",
+        "report_sha256": "0aca3cf96e3fb8dc84e8278f6bdce2dfcbfd50f3c588b84e045f46c81d6bdbd6"
+      },
+      {
+        "review_id": "5540540c-12cc-40c3-9d9e-3b078b77aaaf",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "ed3ea0bc8f0f12d07b2b45c352cde6fa8448abad67674695a92fc0d9d553ffe3",
+        "report_sha256": "8869a3f508b0cd2b2fcf4106d9fa9dcbf21752a6b6a9ff123b396182bf066bee"
+      },
+      {
+        "review_id": "66283216-d550-4998-8243-137e2e5edd51",
+        "contract_id": "1baee724-dc72-4360-b6f6-c01bc9655522",
+        "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+        "result_sha256": "e87c319dc85e340b53100043bf6e7352a95a929c98340e095440d125996221d4",
+        "report_sha256": "8db768c48423614ac22bc6ea31d89328d885e8fbede8d114a6206e4321383963"
+      },
+      {
+        "review_id": "6a7f05b1-3b3c-440f-86cb-0aec7488f218",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "cc8bf86844c1a342469e62dae11bc5a79146162b7d763d7dcc72d406df770716",
+        "report_sha256": "68ba917d1086ff1e4259ba5cafaac16ab930ec6bcd1683fbd72d32cb8b31d020"
+      },
+      {
+        "review_id": "937e2c95-e319-4050-b597-fd8ca787f4ee",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "bdd11974cfe449f56da021dfef611e544503e9c81c2f422f4b43c0b7fd032c79",
+        "report_sha256": "0dab5f1011752f264b4861db385f6fe2eb9914d8b0eee13b94fd721d05131132"
+      },
+      {
+        "review_id": "960d777f-e27f-4905-ac37-587c1ce7dcb4",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "0874aa9123083373ece0ccaeaf674de887619c98eb460d413116fd1b9e276aca",
+        "report_sha256": "d6ed12628d45261f40ce6be8fbacc717134b51d743d30b498a217f98f48bff85"
+      },
+      {
+        "review_id": "b4e4e772-a739-4168-bffc-5c80c01086ac",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "0aad50b095f42e2e3046ae776709509190f96b2bd064b324a88a9d2741a1fff8",
+        "report_sha256": "c93cd98245e27f2e2f183d8cd217954d4c13db586b8a233dce8670ec380bf745"
+      },
+      {
+        "review_id": "b4ea48c2-101b-44d5-ab71-5310b58d1407",
+        "contract_id": "6700de3e-4f57-4642-827c-a6b206380c6b",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "result_sha256": "6671385120ae12369de0f056c78aca4eb4a1c2586b397fffcd798b3d20c37ffa",
+        "report_sha256": "b62edd1a1a114053fd9247c32dd96d4167671917b290c3a226d4cdf5e557340b"
+      },
+      {
+        "review_id": "bc6efa46-8a8f-44fd-8861-7ceaeca012d0",
+        "contract_id": "843e6042-edc8-4dd6-9084-8d5a14ff3ca2",
+        "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+        "result_sha256": "3f697c2360f4195122f0646464fafb9b6e26357042b06651874cb25d9fa659c0",
+        "report_sha256": "50ed0fbcedbea184a680c2aeb72ace8d05b9a9067c9c84342746729ee5455749"
+      }
+    ],
+    "distinct_input_count": 3,
+    "complete_result_count": 11
+  },
+  "operation": "Only contract_review; no other schema or global server settings changed"
+}

@@ -1,0 +1,10 @@
+commit e5f34c30ad175394bd07a760b86aa57ed0c395ab
+Author: 黄垚钧 <2394252752@qq.com>
+Date:   Thu Oct 29 17:52:06 2026 +0800
+
+    修正W4版本差异分类显示并统一回归口径
+
+ docs/reports/W4_report.md    |   3 +-
+ src/ui/workspace.py          |  13 +++--
+ tests/test_w4_diff_labels.py | 119 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 129 insertions(+), 6 deletions(-)

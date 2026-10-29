@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "head_revision": "e5f34c30ad175394bd07a760b86aa57ed0c395ab",
+  "label": "w4r4",
+  "stage": "static",
+  "output": "\n===== stage: static (label=w4r4) =====\n[static] git HEAD: e5f34c30ad175394bd07a760b86aa57ed0c395ab\n[static] working tree changes: 5\n[static] 坑⑤    src/api/workspace.py:223 import 名对   -> 已修 ['build_workspace']\n[static] 坑⑥    list_reviews 是否 defer 大 JSON 列       -> 已修 ['defer(']\n[static] 坑⑦a   索引构建是否挪出主进程（子进程/离线）                  -> 已修 ['subprocess', 'Popen']\n[static] 坑⑦b   首屏是否有「索引准备中」提示                       -> 已修 ['索引准备中', '准备中']\n[static] 附加    database.py 是否打印原始异常                 -> 已修 ['logger.error']\n"
+}

@@ -1,0 +1,124 @@
+{
+  "base_commit": "271ff87e6ffac92fa48dc26b11d2ed9c64acf37c",
+  "final_commit": "e5f34c30ad175394bd07a760b86aa57ed0c395ab",
+  "commit_files": [
+    "docs/reports/W4_report.md",
+    "src/ui/workspace.py",
+    "tests/test_w4_diff_labels.py"
+  ],
+  "commit_whitelist_pass": true,
+  "protected_file_count": 1530,
+  "changed_protected_files": [],
+  "protected_code": {
+    "src/persistence/repository.py": true,
+    "src/version_diff/service.py": true,
+    "src/api/workspace.py": true,
+    "src/rag/index.py": true,
+    "src/services/index_worker.py": true,
+    "tests/test_w3_app.py": true
+  },
+  "render_diff_only_change": true,
+  "document_scope": {
+    "outside_render_diff_ast_unchanged": true,
+    "report_only_expected_two_edits": true,
+    "performance_row_unchanged": true,
+    "section5_added_row": "| 第四轮 版本比较修复后 | 323 passed / 160 subtests / 0 failed | 284.12 秒 | [step-round4](D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W4/round4-20261029/pytest-final.txt) |",
+    "section8_gate_before": "| 最终交付门禁 | 第⑦件最终回归 283 passed、125 subtests、exit 0；`--label w4r2 --stage static` 已 5/5 通过。完整业务人工验收仍待进行，不宣布 W4 整体验收完成 |",
+    "section8_gate_after": "| 最终交付门禁 | 第四轮最终回归 323 passed / 160 subtests / exit 0；`--label w4r4 --stage static` 已 5/5 通过。完整业务人工验收仍待进行，不宣布 W4 整体验收完成 |",
+    "scope_resolution": "仅提交白名单UI/测试/W4_report三个文件；新证据和独立报告留本地未跟踪。按明确给定文字补第四轮行，第五轮实测写独立报告。"
+  },
+  "performance_row_unchanged": true,
+  "regression": {
+    "exit_code": 0,
+    "wall_seconds": 203.274,
+    "interpreter": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "pytest_args": [
+      "-q"
+    ],
+    "python_file_guard": true,
+    "database_environment_cleared": true,
+    "llm_enabled": false,
+    "passed": 328,
+    "subtests_passed": 174,
+    "failed": 0,
+    "pytest_seconds": 192.14
+  },
+  "collection": {
+    "exit_code": 0,
+    "baseline_count": 323,
+    "final_count": 328,
+    "removed": [],
+    "added": [
+      "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_added_and_unchanged_titles_keep_their_clause_pairs",
+      "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_missing_empty_unknown_and_legacy_fields_have_safe_fallbacks",
+      "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_modified_real_clause_renders_modified_title",
+      "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_original_clause_line_output_and_input_object_remain_unchanged",
+      "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_removed_real_clause_renders_deleted_title"
+    ]
+  },
+  "static": {
+    "exit_code": 0,
+    "head_revision": "e5f34c30ad175394bd07a760b86aa57ed0c395ab",
+    "label": "w4r4",
+    "stage": "static",
+    "fixed_count": 5,
+    "fixed_items": [
+      "[static] 坑⑤    src/api/workspace.py:223 import 名对   -> 已修 ['build_workspace']",
+      "[static] 坑⑥    list_reviews 是否 defer 大 JSON 列       -> 已修 ['defer(']",
+      "[static] 坑⑦a   索引构建是否挪出主进程（子进程/离线）                  -> 已修 ['subprocess', 'Popen']",
+      "[static] 坑⑦b   首屏是否有「索引准备中」提示                       -> 已修 ['索引准备中', '准备中']",
+      "[static] 附加    database.py 是否打印原始异常                 -> 已修 ['logger.error']"
+    ]
+  },
+  "links": {
+    "scope": [
+      "W4_report.md",
+      "W4_round5_report.md"
+    ],
+    "checked": 45,
+    "missing": [],
+    "self_link": "final-check.json created by this invocation"
+  },
+  "user_files": {
+    "docs/W4-问题清单-2026-10-28.md": {
+      "exists": true,
+      "sha256_unchanged": true,
+      "untracked": true
+    },
+    "docs/reports/evidence/W4/operator-20261026.json": {
+      "exists": true,
+      "sha256_unchanged": true,
+      "untracked": true
+    },
+    "docs/reports/evidence/W4/round2-20261028/secret-scan-w4r2.json": {
+      "exists": true,
+      "sha256_unchanged": true,
+      "untracked": true
+    }
+  },
+  "render_check": {
+    "method": "读取第四轮只读JSON，调用真实render_diff并解析HTML；未启动浏览器、服务或真库",
+    "source": "docs\\reports\\evidence\\W4\\round4-20261029\\version-compare.json",
+    "source_sha256": "dab2730a42fba2a6c64b5a8349f2b55998acf32beac5c38bda59a51509c20409",
+    "rendered_entry_count": 13,
+    "headings": {
+      "删除": 1,
+      "修改": 12
+    },
+    "left_right_clause_text_preserved": true,
+    "unified_diff_preserved": true,
+    "input_object_unchanged": true,
+    "live_browser_tested": false,
+    "new_backend_review_performed": false,
+    "render_html": "rendered-diff.html",
+    "interpreter": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe"
+  },
+  "delivery_policy": {
+    "evidence_and_round5_report_committed": false,
+    "reason": "任务要求git show --stat只含白名单三个文件；证据及独立报告留本地未跟踪。"
+  },
+  "real_db_used": false,
+  "browser_probes_run": false,
+  "prohibited_index_roots_queried_copied_or_rebuilt": false,
+  "index_note": "未遍历或哈希三个禁止根；测试仅允许自身.runtime夹具，Python文件访问防护不涵盖原生I/O。"
+}

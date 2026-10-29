@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "baseline_count": 323,
+  "final_count": 328,
+  "removed": [],
+  "added": [
+    "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_added_and_unchanged_titles_keep_their_clause_pairs",
+    "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_missing_empty_unknown_and_legacy_fields_have_safe_fallbacks",
+    "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_modified_real_clause_renders_modified_title",
+    "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_original_clause_line_output_and_input_object_remain_unchanged",
+    "tests/test_w4_diff_labels.py::W4DiffLabelTests::test_removed_real_clause_renders_deleted_title"
+  ]
+}
