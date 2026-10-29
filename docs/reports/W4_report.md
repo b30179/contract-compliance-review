@@ -121,6 +121,7 @@ Yuki post 的九页均 HTTP 200、content_ready=true、iframe 0、page_errors �
 | 第⑤件 认证/归属 | 283 passed / 125 subtests / exit 0 | 224.15 秒 | [step5](D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W4/round2-20261028/pytest-step5.txt) |
 | 第⑥件 完整性复核后 | 283 passed / 125 subtests / exit 0 | 197.14 秒 | [step6](D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W4/round2-20261028/pytest-step6.txt) |
 | 第⑦件 文档完成后的最终回归 | **283 passed / 125 subtests / exit 0** | 201.93 秒 | [step7](D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W4/round2-20261028/pytest-step7.txt) |
+| 第四轮 版本比较修复后 | 323 passed / 160 subtests / 0 failed | 284.12 秒 | [step-round4](D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W4/round4-20261029/pytest-final.txt) |
 
 最终静态检查已按指定命令执行，坑⑤、⑥、⑦a、⑦b及异常日志共 5/5 判定已修；脚本可达，没有跳过。来源：[static-w4r2](D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W4/round2-20261028/static-w4r2.txt)。该静态结果不替代行为测试。
 
@@ -178,7 +179,7 @@ A 使主要界面直接由 Gradio 组件构成，解释成本最低；B 的 DOM 
 
 | 项目 | 当前边界与下一步 |
 |---|---|
-| 最终交付门禁 | 第⑦件最终回归 283 passed、125 subtests、exit 0；`--label w4r2 --stage static` 已 5/5 通过。完整业务人工验收仍待进行，不宣布 W4 整体验收完成 |
+| 最终交付门禁 | 第四轮最终回归 323 passed / 160 subtests / exit 0；`--label w4r4 --stage static` 已 5/5 通过。完整业务人工验收仍待进行，不宣布 W4 整体验收完成 |
 | 建库恢复 | 无 database 的 server URL 已模拟验证，现有真库幂等初始化已实测；未删真库，空库从零完整恢复待另行安全验收 |
 | UI 与浏览器 | 第一轮九页已有 Yuki 复验；第二轮按指令冻结 UI，不跑九页探针。登录/筛选/导出/版本对比/真实义务录入等完整生产交互待实测；同一数据库合同归组下不同输入版本的历史比较链路亦待实测 |
 | 跨日与冷启动 | 隔离小样本已证明集合指纹复用、worker 和响应性；生产大快照跨日复用由 Yuki 负责，本轮不拷贝或重建大索引 |

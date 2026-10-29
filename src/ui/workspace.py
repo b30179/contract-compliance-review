@@ -662,13 +662,16 @@ def render_diff(result: dict) -> str:
     if isinstance(entries, dict):
         entries = entries.get("changes", entries.get("items", []))
     labels = {"insert": ("新增", "add"), "add": ("新增", "add"), "added": ("新增", "add"),
-              "delete": ("删除", "remove"), "deleted": ("删除", "remove"), "remove": ("删除", "remove"),
-              "replace": ("修改", "change"), "modified": ("修改", "change"), "modify": ("修改", "change")}
+              "delete": ("删除", "remove"), "deleted": ("删除", "remove"), "remove": ("删除", "remove"), "removed": ("删除", "remove"),
+              "replace": ("修改", "change"), "modified": ("修改", "change"), "modify": ("修改", "change"),
+              "unchanged": ("未变", "unchanged")}
     for entry in entries if isinstance(entries, list) else []:
-        kind = str(entry.get("kind", entry.get("tag", entry.get("operation", ""))))
-        if kind in {"equal", "unchanged"}:
+        has_change = "change" in entry
+        kind = str((entry.get("change") if has_change else
+                    entry.get("kind", entry.get("tag", entry.get("operation", "")))) or "")
+        if not has_change and kind in {"equal", "unchanged"}:
             continue
-        label, css = labels.get(kind, (kind or "差异", "change"))
+        label, css = labels.get(kind, ("差异", "change"))
         content += '<section class="panel"><h3 class="diff-' + css + '">' + text(label) + '</h3><div class="grid-2">'
         for side in ("left", "right"):
             value = entry.get(side + "_text", entry.get(side, ""))
