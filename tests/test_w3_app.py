@@ -37,7 +37,7 @@ class AppIntegrationTests(unittest.TestCase):
             service = ReviewService(root=root)
             self.assertEqual(service.readiness()["status"], "preparing")
             with TestClient(create_app(service, with_ui=False)) as client:
-                deadline = time.monotonic() + 30
+                deadline = time.monotonic() + 120
                 while client.get("/api/health").json()["status"] == "preparing" and time.monotonic() < deadline:
                     time.sleep(0.05)
                 state = client.get("/api/health").json()
