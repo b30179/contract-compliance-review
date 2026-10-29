@@ -214,6 +214,20 @@ class WorkspaceFacade:
         return self.repository.save_obligation(self.principal(request), contract_id, description,
                                                due_date, source_note)
 
+    def due_date_candidate(self, request, contract_id, review_id=None):
+        """Read a scoped review's original text; extraction never saves an obligation."""
+        from src.services.due_dates import extract_due_date
+        contract = self.repository.get(contract_id, self.principal(request))
+        selected = review_id or contract.get("latest_review_id")
+        if not selected or selected not in {row["review_id"] for row in contract["reviews"]}:
+            raise StoreError(404, "review_not_found", "未找到所选合同下属于当前身份的审查正文。")
+        review = self.get_review(request, selected)
+        return {**extract_due_date((review.get("rule_result") or {}).get("text") or ""),
+                "contract_id": contract["id"], "review_id": selected,
+                "input_sha256": review["input_sha256"], "source": "review.rule_result.text",
+                "selection": "specified_review" if review_id else "latest_review",
+                "persisted": False, "confirmation_required": True}
+
     def run_reminders(self, request):
         from src.notify.service import ReminderService
         return ReminderService(self.repository).run_once(principal=self.principal(request), actor="manual")

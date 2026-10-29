@@ -1,0 +1,147 @@
+{
+  "contract_id": "47bd168c-6e4e-4251-983a-a866adcbf8b4",
+  "uploads": [
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_bytes": 15964,
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "http_status": 200,
+      "http_seconds": 7.711647,
+      "persistence_status": "saved",
+      "database_seconds": "0.649485",
+      "review_id": "114b7a8f-7835-4b39-a2f3-6447e2f3c76f",
+      "service_seconds": 6.328,
+      "timing_breakdown": {
+        "rule_seconds": 6.234,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.094,
+        "total_seconds": 6.328,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 21.756475,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 5840,
+      "clause_count": 13,
+      "input_warnings": [],
+      "attempted_model_calls": 0
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/originals/P020221017541265260286.docx",
+      "input_bytes": 38236,
+      "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+      "http_status": 200,
+      "http_seconds": 11.45031,
+      "persistence_status": "saved",
+      "database_seconds": "0.738018",
+      "review_id": "b911ccc1-f1ac-4c31-aba1-edaf2302043f",
+      "service_seconds": 10.422,
+      "timing_breakdown": {
+        "rule_seconds": 10.312,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.11,
+        "total_seconds": 10.422,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 17.691549,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 7517,
+      "clause_count": 12,
+      "input_warnings": [
+        "DOCX 按正文段落和表格顺序读取；未读取页眉页脚、批注、文本框或修订语义；合并单元格可能重复显示。"
+      ],
+      "attempted_model_calls": 0
+    }
+  ],
+  "contract_detail": {
+    "id": "47bd168c-6e4e-4251-983a-a866adcbf8b4",
+    "title": "北京市预拌混凝土矿物掺合料采购合同",
+    "contract_type": "采购",
+    "type_method": "source_title_review_v1",
+    "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+    "created_at_utc": "2026-10-29T04:13:29.552100+00:00",
+    "updated_at_utc": "2026-10-29T04:13:40.827639+00:00",
+    "archived_at_utc": null,
+    "review_count": 2,
+    "ownership_kind": "anonymous",
+    "latest_review_id": "b911ccc1-f1ac-4c31-aba1-edaf2302043f",
+    "distinct_input_count": 2,
+    "entity_meaning": "同一身份下按输入SHA去重的文件实体；不同载体不自动合并为同一语义合同",
+    "reviews": [
+      {
+        "review_id": "114b7a8f-7835-4b39-a2f3-6447e2f3c76f",
+        "contract_id": "47bd168c-6e4e-4251-983a-a866adcbf8b4",
+        "review_sequence": 1,
+        "sequence_meaning": "同一文件实体中的审查序号，不代表签订或修订版本事实",
+        "filename": "t20221017_2837494.txt",
+        "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+        "created_at_utc": "2026-10-29T04:13:29.552100+00:00",
+        "mode": "rule_based",
+        "status": "success",
+        "elapsed_seconds": 6.328,
+        "imported_legacy": false
+      },
+      {
+        "review_id": "b911ccc1-f1ac-4c31-aba1-edaf2302043f",
+        "contract_id": "47bd168c-6e4e-4251-983a-a866adcbf8b4",
+        "review_sequence": 2,
+        "sequence_meaning": "同一文件实体中的审查序号，不代表签订或修订版本事实",
+        "filename": "P020221017541265260286.docx",
+        "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+        "created_at_utc": "2026-10-29T04:13:40.827639+00:00",
+        "mode": "rule_based",
+        "status": "success",
+        "elapsed_seconds": 10.422,
+        "imported_legacy": false
+      }
+    ]
+  },
+  "sample_meaning": "同一现有公开采购模板 TXT 与 DOCX，两种不同输入；不宣称已签修订版本。",
+  "api_comparison": {
+    "http_status": 500,
+    "body": "Internal Server Error",
+    "difference_count": null,
+    "difference_count_reason": "比较失败，没有返回差异条目，不能记成零。"
+  },
+  "returned_identifiers": [
+    {
+      "review_id": "114b7a8f-7835-4b39-a2f3-6447e2f3c76f",
+      "db_contract_id": null,
+      "rule_contract_id": "beijing-market-contracts-t20221017_2837494"
+    },
+    {
+      "review_id": "b911ccc1-f1ac-4c31-aba1-edaf2302043f",
+      "db_contract_id": null,
+      "rule_contract_id": "local:2805753cd533e79f1505500d"
+    }
+  ],
+  "screenshot": "version-compare.jpg",
+  "dropdown_screenshot": "version-dropdown.jpg",
+  "ui_snapshot": "version-ui.txt",
+  "verdict": "FAIL：同归组历史比较链路中断；按指令未修改产品",
+  "difference_count": null,
+  "browser_observation": {
+    "left_option_count": 1,
+    "right_option_count": 1,
+    "option_meaning": "只有归组最新审查，无法选择旧版本与新版本组成一对"
+  },
+  "breakpoints": [
+    {
+      "path": "src/ui/workspace.py",
+      "lines": "443-446;119-124",
+      "phenomenon": "library列表没有reviews数组，下拉只列latest_review_id，旧输入版本不可选"
+    },
+    {
+      "path": "src/persistence/repository.py",
+      "lines": "192-198",
+      "phenomenon": "get_review仅返回result_json，未携带数据库contract_id"
+    },
+    {
+      "path": "src/version_diff/service.py",
+      "line": 182,
+      "exception_type": "ValueError",
+      "message": "历史版本比较必须选择同一合同的两次真实审查。",
+      "phenomenon": "回退rule_result.contract_id后，两份不同输入摘要被判为不同合同，HTTP返回500"
+    }
+  ],
+  "production_fix_attempted": false
+}

@@ -1,0 +1,84 @@
+- main:
+  - complementary "主导航":
+    - generic: CC
+    - generic: 合同合规审查
+    - generic: 合同审查工作台
+    - navigation:
+      - paragraph: 工作台
+      - list:
+        - link "01 首页／仪表板":
+          - /url: /ui/01-dashboard/
+          - generic: "01"
+          - generic: 首页／仪表板
+        - link "02 合同上传与审阅":
+          - /url: /ui/02-upload/
+          - generic: "02"
+          - generic: 合同上传与审阅
+        - link "03 实时审查":
+          - /url: /ui/03-review/
+          - generic: "03"
+          - generic: 实时审查
+        - link "04 协作审查":
+          - /url: /ui/04-collaboration/
+          - generic: "04"
+          - generic: 协作审查
+        - link "05 合规报告":
+          - /url: /ui/05-report/
+          - generic: "05"
+          - generic: 合规报告
+        - link "06 版本对比":
+          - /url: /ui/06-version-diff/
+          - generic: "06"
+          - generic: 版本对比
+        - link "07 数据可视化":
+          - /url: /ui/07-analytics/
+          - generic: "07"
+          - generic: 数据可视化
+        - link "08 资料库":
+          - /url: /ui/08-auth-library/
+          - generic: "08"
+          - generic: 资料库
+        - link "09 履约提醒":
+          - /url: /ui/09-obligation/
+          - generic: "09"
+          - generic: 履约提醒
+    - paragraph: 规则信号与模型建议独立保留，所有结果均需人工复核。
+  - generic: 工作台 / 合同版本对比
+  - generic: 真实结果
+  - paragraph: 结果边界
+  - heading "合同版本对比" [level=1]
+  - paragraph: 比较两份真实文件，或同一合同的两次历史审查；载体差异不自动等于法律修订。
+  - status:
+    - strong: 法规索引已就绪
+    - text: · 当前审查日期：2026-10-29
+    - paragraph: 当日法规索引已就绪，可以上传合同。
+    - paragraph: 可以开始新的法规检索与合同审查；已有记录保持原审查日期与结果。
+  - paragraph: 匿名会话 · 当前身份真实入库资料；不含无归属历史隔离记录。
+  - heading "左侧版本" [level=2]
+  - generic: 历史左版本
+  - combobox "历史左版本": 北京市预拌混凝土矿物掺合料采购合同 · 最新审查
+  - text: 或选择左侧真实文件
+  - button "Click to upload or drop files":
+    - text: 将文件拖放到此处
+    - generic: "- 或 -"
+    - text: 点击上传
+  - heading "右侧版本" [level=2]
+  - generic: 历史右版本
+  - combobox "历史右版本" [expanded] [active]
+  - listbox:
+    - option "北京市预拌混凝土矿物掺合料采购合同 · 最新审查"
+  - text: 或选择右侧真实文件
+  - button "Click to upload or drop files":
+    - text: 将文件拖放到此处
+    - generic: "- 或 -"
+    - text: 点击上传
+  - button "比较版本"
+  - generic: 删除
+  - generic: 新增
+  - generic: 修改
+  - generic: —
+  - heading "等待双文本" [level=2]
+  - paragraph: 选择两份真实文件，或同一合同的两个历史版本。
+  - button "完整条款对齐、原文与风险变化 ▼":
+    - generic: 完整条款对齐、原文与风险变化
+    - generic: ▼

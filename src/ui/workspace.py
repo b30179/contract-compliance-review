@@ -125,8 +125,31 @@ def review_choices(data: dict) -> list[tuple[str, str]]:
     return list(dict.fromkeys(choices))
 
 
+def due_date_fields(candidate: dict) -> tuple[str, str, str]:
+    """Only prefill a single evidenced date; unknown results clear stale fields."""
+    due = candidate.get("due_date")
+    if candidate.get("status") != "extracted" or not due:
+        return "", "", ""
+    evidence = [row for row in candidate.get("candidates", []) if row.get("due_date") == due]
+    if not evidence:
+        return "", "", ""
+    row = evidence[0]
+    note = ("正文抽取候选，保存前须由用户核验确认；审查ID=" + str(candidate.get("review_id"))
+            + "；输入SHA256=" + str(candidate.get("input_sha256"))
+            + "；原文偏移=" + str(row["start_offset"]) + ":" + str(row["end_offset"])
+            + "；原文=" + row["evidence"])
+    return "合同正文明确期限（抽取候选，待人工确认）", str(due), note
+
+
 def report_link(review_id: str) -> str:
     return PAGE_PATHS["report"] + "?review_id=" + quote(str(review_id), safe="")
+
+
+def save_obligation_from_form(facade, request, contract_id, description, due_date, source_note, candidate):
+    """A late extraction response must not attach contract A's date to contract B."""
+    if candidate and candidate.get("contract_id") != contract_id:
+        raise gr.Error("日期候选来自另一份合同，请重新抽取或切换合同清空候选后人工录入。")
+    return _invoke(facade, "add_obligation", request, contract_id, description, due_date, source_note)
 
 
 def protected_link(url: str, label: str) -> str:
@@ -557,7 +580,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
     pages[PAGE_PATHS["auth-library"]] = page
 
     with _blocks("合同履约提醒") as page:
-        with design_shell("obligation", "合同履约提醒", "到期日期仅来自用户有依据的人工录入，按30／60／90天窗口检查并生成站内通知。"):
+        with design_shell("obligation", "合同履约提醒", "正文可提取明确日期候选，核验后由用户保存；按30／60／90天窗口检查并生成站内通知。"):
             _index_status(facade, page, "obligation")
             status = gr.HTML(elem_id="obligation-status", elem_classes="od-html")
             metrics = gr.HTML(elem_id="obligation-metrics", elem_classes="od-html")
@@ -567,10 +590,12 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
                 notifications = gr.HTML(elem_id="obligation-notifications", elem_classes="od-html")
             with gr.Accordion("有依据的人工录入", open=True):
                 contract = gr.Dropdown(label="所属真实合同", choices=[], value=None, elem_id="obligation-contract")
+                extract_date = gr.Button("从所选合同最新正文抽取日期候选", elem_id="obligation-extract-date")
+                date_candidate = gr.JSON(value={}, label="日期原文、偏移与抽取结果", elem_id="obligation-date-candidate")
                 description = gr.Textbox(label="履约事项", lines=2, elem_id="obligation-description")
                 due = gr.Textbox(label="到期日期 YYYY-MM-DD", value="", elem_id="obligation-due-date")
                 note = gr.Textbox(label="日期来源与依据（必填）", lines=2, elem_id="obligation-source-note")
-                gr.Markdown("录入日期标注为用户提供，保留操作者与时间；系统未声称已从原文核验。")
+                gr.Markdown("无日期或有歧义时保持空白。请核对原文后再保存，保存按用户确认录入留审计，不自动创建提醒。")
                 save = gr.Button("保存真实履约事项", variant="primary", elem_id="obligation-save")
                 operation = gr.HTML(elem_id="obligation-operation", elem_classes="od-html")
             with gr.Row():
@@ -595,10 +620,10 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
                         table(["生成时间", "窗口天数", "状态", "渠道", "消息"], notes, message="暂无站内通知。"),
                         gr.Dropdown(choices=library_choices({"items": data.get("contracts", [])}), value=None))
 
-            def save_obligation(selected_contract, desc, date, source_note, request: gr.Request):
+            def save_obligation(selected_contract, desc, date, source_note, candidate, request: gr.Request):
                 if not selected_contract or not str(desc).strip() or not str(date).strip() or not str(source_note).strip():
                     raise gr.Error("请选择合同并填写履约事项、真实到期日期与日期依据。")
-                data = _invoke(facade, "add_obligation", request, selected_contract, desc, date, source_note)
+                data = save_obligation_from_form(facade, request, selected_contract, desc, date, source_note, candidate)
                 return notice(data.get("message", "履约事项已保存，请刷新列表核对。"))
 
             def trigger_reminders(request: gr.Request):
@@ -608,7 +633,17 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
             outputs = [status, metrics, listing, notifications, contract]
             page.load(load_obligations, None, outputs, api_name=False)
             refresh.click(load_obligations, None, outputs, api_name=False)
-            save.click(save_obligation, [contract, description, due, note], operation, api_name=False)
+            def extract_date_fields(selected_contract, request: gr.Request):
+                if not selected_contract:
+                    raise gr.Error("请先选择所属真实合同。")
+                candidate = _invoke(facade, "due_date_candidate", request, selected_contract)
+                return candidate, *due_date_fields(candidate), notice(candidate["message"])
+
+            contract.change(lambda: ({}, "", "", "", ""), None,
+                            [date_candidate, description, due, note, operation], api_name=False)
+            extract_date.click(extract_date_fields, contract,
+                               [date_candidate, description, due, note, operation], api_name=False)
+            save.click(save_obligation, [contract, description, due, note, date_candidate], operation, api_name=False)
             trigger.click(trigger_reminders, None, operation, api_name=False)
     pages[PAGE_PATHS["obligation"]] = page
     return pages

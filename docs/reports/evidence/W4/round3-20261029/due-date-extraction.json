@@ -1,0 +1,67 @@
+{
+  "http_status": 200,
+  "extraction": {
+    "status": "not_found",
+    "due_date": null,
+    "candidates": [],
+    "message": "未抽取到明确完整的到期日；空白、无效日期和相对期限均不推算。仅支持保守确定性语法，请人工核验。",
+    "contract_id": "47bd168c-6e4e-4251-983a-a866adcbf8b4",
+    "review_id": "4568f58c-3d85-4127-9bdb-83d2ca696a2b",
+    "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+    "source": "review.rule_result.text",
+    "selection": "latest_review",
+    "persisted": false,
+    "confirmation_required": true
+  },
+  "input_bytes": 15964,
+  "input_sha256_verified": true,
+  "text_characters": 5840,
+  "source_excerpts": [
+    {
+      "start_offset": 1011,
+      "end_offset": 1114,
+      "text": "要求：\n。\n第三条\n供货期\n、地点和数量\n3.1\n供货期\n：\n自\n年\n月\n日至\n年\n月\n日\n为\n矿物掺合料\n的供货期，在供货期内不同批次\n矿物掺合料\n的具体交付时间以甲方通知为准。\n3.2交付地点：\n。\n乙"
+    },
+    {
+      "start_offset": 1026,
+      "end_offset": 1129,
+      "text": "地点和数量\n3.1\n供货期\n：\n自\n年\n月\n日至\n年\n月\n日\n为\n矿物掺合料\n的供货期，在供货期内不同批次\n矿物掺合料\n的具体交付时间以甲方通知为准。\n3.2交付地点：\n。\n乙方负责将矿物掺合料运送到该交付"
+    },
+    {
+      "start_offset": 1056,
+      "end_offset": 1159,
+      "text": "\n为\n矿物掺合料\n的供货期，在供货期内不同批次\n矿物掺合料\n的具体交付时间以甲方通知为准。\n3.2交付地点：\n。\n乙方负责将矿物掺合料运送到该交付地并交付甲方，甲方收到乙方货物后应向乙方出具收货凭证，该凭证"
+    },
+    {
+      "start_offset": 1061,
+      "end_offset": 1164,
+      "text": "掺合料\n的供货期，在供货期内不同批次\n矿物掺合料\n的具体交付时间以甲方通知为准。\n3.2交付地点：\n。\n乙方负责将矿物掺合料运送到该交付地并交付甲方，甲方收到乙方货物后应向乙方出具收货凭证，该凭证将作为甲乙"
+    },
+    {
+      "start_offset": 5524,
+      "end_offset": 5628,
+      "text": "：\n传真：\n传真：\n签订时间：\n签订时间：\n附件\n合同编号：\n附件编号：\n北京市预拌混凝土矿物掺合料采购合同补充协议\n买方（甲方）：\n卖方（乙方）：\n鉴于：甲乙双方于\n年\n月\n日签订编号为\n：\n的《北京市预拌"
+    },
+    {
+      "start_offset": 5530,
+      "end_offset": 5634,
+      "text": "传真：\n签订时间：\n签订时间：\n附件\n合同编号：\n附件编号：\n北京市预拌混凝土矿物掺合料采购合同补充协议\n买方（甲方）：\n卖方（乙方）：\n鉴于：甲乙双方于\n年\n月\n日签订编号为\n：\n的《北京市预拌混凝土矿物掺"
+    },
+    {
+      "start_offset": 5819,
+      "end_offset": 5840,
+      "text": "人：\n委托代理人：\n签订时间：\n签订时间："
+    },
+    {
+      "start_offset": 5825,
+      "end_offset": 5840,
+      "text": "理人：\n签订时间：\n签订时间："
+    }
+  ],
+  "evidence_offsets_valid": true,
+  "obligation_count_before": 0,
+  "obligation_count_after": 0,
+  "notification_count_before": 0,
+  "notification_count_after": 0,
+  "verdict": "PASS：从真实正文抽取；无明确到期日保持空白，不新增义务或通知。"
+}

@@ -214,6 +214,10 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.add_obligation(request, payload.get("contract_id", ""), payload.get("description") or payload.get("content", ""),
                                      payload.get("due_date", ""), payload.get("source_note", ""))
 
+    @app.get("/api/contracts/{contract_id}/due-date")
+    def due_date_candidate(request: Request, contract_id: str, review_id: str = ""):
+        return facade.due_date_candidate(request, contract_id, review_id or None)
+
     @app.post("/api/reminders/run")
     def run_reminders(request: Request):
         return facade.run_reminders(request)

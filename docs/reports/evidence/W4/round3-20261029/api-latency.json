@@ -1,0 +1,393 @@
+{
+  "measured_at_utc": "2026-10-29T04:16:14.827111+00:00",
+  "sample_count": 6,
+  "mode": "rule_based",
+  "initial_health": {
+    "status": "ready",
+    "message": "当日法规索引已就绪，可以上传合同。",
+    "as_of": "2026-10-29",
+    "indexed_count": 23039,
+    "fingerprint": "a3ce477e326d36f8bf4141a4be87a4cbb290eb6be4f6b9b03b9a8d6a3b20c8ae",
+    "build_mode": "fresh",
+    "built_as_of": "2026-10-29",
+    "worker_pid": 407612,
+    "resource_controls": {
+      "cpu_affinity_mask": 1,
+      "logical_cpu_limit": 1,
+      "priority": "below_normal"
+    },
+    "preparation_seconds": 721.067674,
+    "database": {
+      "status": "ready",
+      "configured": true,
+      "schema_version": 1,
+      "message": "项目数据库已就绪。",
+      "backend": "mysql"
+    },
+    "mode": "auto",
+    "mode_label": "模型未授权或不可用时使用真实离线规则",
+    "scheduler": {
+      "running": true,
+      "schedule": "每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
+      "last_run": {
+        "status": "success",
+        "as_of": "2026-10-29",
+        "actor": "startup_catchup",
+        "checked_count": 0,
+        "candidate_count": 0,
+        "created_count": 0,
+        "duplicate_or_changed_count": 0,
+        "outside_window_or_unconfirmed_count": 0,
+        "channel": "in_app",
+        "source": "database obligations",
+        "mail_status": {
+          "status": "not_enabled",
+          "reason": "本轮仅站内提醒；SMTP未配置或未获明确发送授权，未发送邮件。"
+        },
+        "created_obligation_ids": [],
+        "message": "站内提醒检查已完成；重复通知未再次创建，未发送邮件。",
+        "completed_at_utc": "2026-10-29T04:00:51.936740+00:00"
+      },
+      "mail_status": {
+        "status": "not_enabled",
+        "reason": "本轮仅站内提醒；SMTP未配置或未获明确发送授权，未发送邮件。"
+      }
+    }
+  },
+  "samples": [
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_bytes": 15964,
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "http_status": 200,
+      "http_seconds": 4.974352,
+      "persistence_status": "saved",
+      "database_seconds": "0.611831",
+      "review_id": "d5a57a67-3d2b-4ece-bb3c-aff7f7104d99",
+      "service_seconds": 3.765,
+      "timing_breakdown": {
+        "rule_seconds": 3.672,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.093,
+        "total_seconds": 3.765,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 24.0,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 5840,
+      "clause_count": 13,
+      "input_warnings": [],
+      "attempted_model_calls": 0,
+      "repetition": 1
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/originals/P020221017541265260286.docx",
+      "input_bytes": 38236,
+      "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+      "http_status": 200,
+      "http_seconds": 5.753957,
+      "persistence_status": "saved",
+      "database_seconds": "0.461072",
+      "review_id": "457cbe26-9bdb-4ff9-8bcd-a73ee52a305f",
+      "service_seconds": 5.14,
+      "timing_breakdown": {
+        "rule_seconds": 5.0,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.14,
+        "total_seconds": 5.14,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 23.005904,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 7517,
+      "clause_count": 12,
+      "input_warnings": [
+        "DOCX 按正文段落和表格顺序读取；未读取页眉页脚、批注、文本框或修订语义；合并单元格可能重复显示。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 1
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67e646e941ecec12898cad9e.pdf",
+      "input_bytes": 279774,
+      "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "http_status": 200,
+      "http_seconds": 12.401985,
+      "persistence_status": "saved",
+      "database_seconds": "0.511629",
+      "review_id": "437b74a8-825f-4e18-adc7-e95ccdd2f54d",
+      "service_seconds": 11.704,
+      "timing_breakdown": {
+        "rule_seconds": 11.516,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.188,
+        "total_seconds": 11.704,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 16.477,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 13692,
+      "clause_count": 13,
+      "input_warnings": [
+        "PDF 仅读取现有文字层；阅读顺序、表格与文字层正确性需人工核对，未做 OCR。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 1
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_bytes": 15964,
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "http_status": 200,
+      "http_seconds": 5.591596,
+      "persistence_status": "saved",
+      "database_seconds": "0.672019",
+      "review_id": "4568f58c-3d85-4127-9bdb-83d2ca696a2b",
+      "service_seconds": 4.735,
+      "timing_breakdown": {
+        "rule_seconds": 4.625,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.11,
+        "total_seconds": 4.735,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 23.378914,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 5840,
+      "clause_count": 13,
+      "input_warnings": [],
+      "attempted_model_calls": 0,
+      "repetition": 2
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/originals/P020221017541265260286.docx",
+      "input_bytes": 38236,
+      "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+      "http_status": 200,
+      "http_seconds": 5.881198,
+      "persistence_status": "saved",
+      "database_seconds": "0.532299",
+      "review_id": "afc0ad91-c3f6-4643-aec9-58d9e17cb675",
+      "service_seconds": 5.172,
+      "timing_breakdown": {
+        "rule_seconds": 5.078,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.094,
+        "total_seconds": 5.172,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 22.91933,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 7517,
+      "clause_count": 12,
+      "input_warnings": [
+        "DOCX 按正文段落和表格顺序读取；未读取页眉页脚、批注、文本框或修订语义；合并单元格可能重复显示。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 2
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67e646e941ecec12898cad9e.pdf",
+      "input_bytes": 279774,
+      "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "http_status": 200,
+      "http_seconds": 8.493926,
+      "persistence_status": "saved",
+      "database_seconds": "0.446216",
+      "review_id": "8bca4bee-9d4a-4852-b2d7-53ae4158648c",
+      "service_seconds": 7.922,
+      "timing_breakdown": {
+        "rule_seconds": 7.844,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.078,
+        "total_seconds": 7.922,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 20.162141,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 13692,
+      "clause_count": 13,
+      "input_warnings": [
+        "PDF 仅读取现有文字层；阅读顺序、表格与文字层正确性需人工核对，未做 OCR。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 2
+    }
+  ],
+  "measurement": "串行真实 HTTP multipart POST；包含接收、解析、规则、检索、落盘、MySQL保存、JSON响应；索引预热单列；无LLM。",
+  "percentile_population": "全部请求；成功请求另列，失败请求不能代表已完成审查耗时。",
+  "percentile_method": "nearest rank: sorted[ceil(p*n)-1]",
+  "p50_seconds": 5.753957,
+  "p95_seconds": 12.401985,
+  "max_seconds": 12.401985,
+  "successful_count": 6,
+  "failed_count": 0,
+  "under_two_seconds_count": 0,
+  "over_two_seconds_samples": [
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_bytes": 15964,
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "http_status": 200,
+      "http_seconds": 4.974352,
+      "persistence_status": "saved",
+      "database_seconds": "0.611831",
+      "review_id": "d5a57a67-3d2b-4ece-bb3c-aff7f7104d99",
+      "service_seconds": 3.765,
+      "timing_breakdown": {
+        "rule_seconds": 3.672,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.093,
+        "total_seconds": 3.765,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 24.0,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 5840,
+      "clause_count": 13,
+      "input_warnings": [],
+      "attempted_model_calls": 0,
+      "repetition": 1
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/originals/P020221017541265260286.docx",
+      "input_bytes": 38236,
+      "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+      "http_status": 200,
+      "http_seconds": 5.753957,
+      "persistence_status": "saved",
+      "database_seconds": "0.461072",
+      "review_id": "457cbe26-9bdb-4ff9-8bcd-a73ee52a305f",
+      "service_seconds": 5.14,
+      "timing_breakdown": {
+        "rule_seconds": 5.0,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.14,
+        "total_seconds": 5.14,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 23.005904,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 7517,
+      "clause_count": 12,
+      "input_warnings": [
+        "DOCX 按正文段落和表格顺序读取；未读取页眉页脚、批注、文本框或修订语义；合并单元格可能重复显示。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 1
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67e646e941ecec12898cad9e.pdf",
+      "input_bytes": 279774,
+      "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "http_status": 200,
+      "http_seconds": 12.401985,
+      "persistence_status": "saved",
+      "database_seconds": "0.511629",
+      "review_id": "437b74a8-825f-4e18-adc7-e95ccdd2f54d",
+      "service_seconds": 11.704,
+      "timing_breakdown": {
+        "rule_seconds": 11.516,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.188,
+        "total_seconds": 11.704,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 16.477,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 13692,
+      "clause_count": 13,
+      "input_warnings": [
+        "PDF 仅读取现有文字层；阅读顺序、表格与文字层正确性需人工核对，未做 OCR。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 1
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+      "input_bytes": 15964,
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "http_status": 200,
+      "http_seconds": 5.591596,
+      "persistence_status": "saved",
+      "database_seconds": "0.672019",
+      "review_id": "4568f58c-3d85-4127-9bdb-83d2ca696a2b",
+      "service_seconds": 4.735,
+      "timing_breakdown": {
+        "rule_seconds": 4.625,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.11,
+        "total_seconds": 4.735,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 23.378914,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 5840,
+      "clause_count": 13,
+      "input_warnings": [],
+      "attempted_model_calls": 0,
+      "repetition": 2
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-market-contracts/originals/P020221017541265260286.docx",
+      "input_bytes": 38236,
+      "input_sha256": "2805753cd533e79f1505500d042acd3f4fe548ad73b5578836614136ebeeb701",
+      "http_status": 200,
+      "http_seconds": 5.881198,
+      "persistence_status": "saved",
+      "database_seconds": "0.532299",
+      "review_id": "afc0ad91-c3f6-4643-aec9-58d9e17cb675",
+      "service_seconds": 5.172,
+      "timing_breakdown": {
+        "rule_seconds": 5.078,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.094,
+        "total_seconds": 5.172,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 22.91933,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 7517,
+      "clause_count": 12,
+      "input_warnings": [
+        "DOCX 按正文段落和表格顺序读取；未读取页眉页脚、批注、文本框或修订语义；合并单元格可能重复显示。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 2
+    },
+    {
+      "input_path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67e646e941ecec12898cad9e.pdf",
+      "input_bytes": 279774,
+      "input_sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "http_status": 200,
+      "http_seconds": 8.493926,
+      "persistence_status": "saved",
+      "database_seconds": "0.446216",
+      "review_id": "8bca4bee-9d4a-4852-b2d7-53ae4158648c",
+      "service_seconds": 7.922,
+      "timing_breakdown": {
+        "rule_seconds": 7.844,
+        "llm_seconds": 0.0,
+        "other_seconds": 0.078,
+        "total_seconds": 7.922,
+        "under_30_seconds": true,
+        "llm_budget_seconds": 20.162141,
+        "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+      },
+      "text_characters": 13692,
+      "clause_count": 13,
+      "input_warnings": [
+        "PDF 仅读取现有文字层；阅读顺序、表格与文字层正确性需人工核对，未做 OCR。"
+      ],
+      "attempted_model_calls": 0,
+      "repetition": 2
+    }
+  ],
+  "verdict": "FAIL：未全部低于2秒",
+  "limits": "现有三格式代表样本各两次，不代表全部5–20页/扫描件或LLM端到端时延。",
+  "successful_request_percentiles": {
+    "p50_seconds": 5.753957,
+    "p95_seconds": 12.401985,
+    "max_seconds": 12.401985
+  }
+}
