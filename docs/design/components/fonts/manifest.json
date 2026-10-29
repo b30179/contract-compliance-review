@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "prepared_at_utc": "2026-10-20T16:32:22.175763+00:00",
+  "sources": {
+    "rsms/inter": {
+      "branch": "master",
+      "sha": "353b61b9f4430d5f420d56605a6e7993e0941470"
+    },
+    "adobe-fonts/source-han-sans": {
+      "branch": "release",
+      "sha": "a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2"
+    }
+  },
+  "license_spdx": "OFL-1.1",
+  "maximum_network_body_bytes": 35000000,
+  "actual_network_body_bytes": 33855041,
+  "asset_total_bytes": 33854343,
+  "system_font_installation": false,
+  "modifications": "None; original upstream bytes preserved.",
+  "local_font_search": "No corresponding Inter or SourceHan font files found in the project or C:/Windows/Fonts. No system font copied.",
+  "assets": [
+    {
+      "filename": "InterVariable.woff2",
+      "source_url": "https://raw.githubusercontent.com/rsms/inter/353b61b9f4430d5f420d56605a6e7993e0941470/docs/font-files/InterVariable.woff2",
+      "repository": "https://github.com/rsms/inter",
+      "size_bytes": 352240,
+      "sha256": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+      "license": "OFL-1.1",
+      "modified": false,
+      "kind": "font",
+      "font_family": [
+        "Inter Variable"
+      ],
+      "font_subfamily": [
+        "Regular"
+      ],
+      "full_name": [
+        "Inter Variable"
+      ],
+      "postscript_name": [
+        "InterVariable"
+      ],
+      "version": [
+        "Version 4.001;git-9221beed3"
+      ],
+      "weight_class": 400,
+      "embedding_fstype": 0,
+      "license_file": "Inter-OFL.txt",
+      "variation_axes": [
+        {
+          "tag": "opsz",
+          "min": 14.0,
+          "default": 14.0,
+          "max": 32.0
+        },
+        {
+          "tag": "wght",
+          "min": 100.0,
+          "default": 400.0,
+          "max": 900.0
+        }
+      ],
+      "coverage_sample": "Contract Compliance Review",
+      "coverage_missing": []
+    },
+    {
+      "filename": "Inter-OFL.txt",
+      "source_url": "https://raw.githubusercontent.com/rsms/inter/353b61b9f4430d5f420d56605a6e7993e0941470/LICENSE.txt",
+      "repository": "https://github.com/rsms/inter",
+      "size_bytes": 4380,
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+      "license": "OFL-1.1",
+      "modified": false,
+      "kind": "license",
+      "copyright_header": "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n-----------------------------------------------------------"
+    },
+    {
+      "filename": "SourceHanSansSC-Regular.otf",
+      "source_url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf",
+      "repository": "https://github.com/adobe-fonts/source-han-sans",
+      "size_bytes": 16529832,
+      "sha256": "f1d8611151880c6c336aabeac4640ef434fa13cbfbf1ffe82d0a71b2a5637256",
+      "license": "OFL-1.1",
+      "modified": false,
+      "kind": "font",
+      "font_family": [
+        "Source Han Sans SC",
+        "思源黑体"
+      ],
+      "font_subfamily": [
+        "Regular"
+      ],
+      "full_name": [
+        "Source Han Sans SC",
+        "思源黑体"
+      ],
+      "postscript_name": [
+        "SourceHanSansSC-Regular"
+      ],
+      "version": [
+        "Version 2.005;addfeatures 5.0.0b21"
+      ],
+      "weight_class": 400,
+      "embedding_fstype": 0,
+      "license_file": "SourceHanSansSC-OFL.txt",
+      "coverage_sample": "合同合规审查风险证据法条报告上传检索审批",
+      "coverage_missing": []
+    },
+    {
+      "filename": "SourceHanSansSC-Bold.otf",
+      "source_url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Bold.otf",
+      "repository": "https://github.com/adobe-fonts/source-han-sans",
+      "size_bytes": 16963428,
+      "sha256": "df2b90f5bcc6d01dfc964cec5f6d535d6b6aebd26ed7fd79a9c1b3f2112fcb6b",
+      "license": "OFL-1.1",
+      "modified": false,
+      "kind": "font",
+      "font_family": [
+        "Source Han Sans SC",
+        "思源黑体"
+      ],
+      "font_subfamily": [
+        "Bold"
+      ],
+      "full_name": [
+        "Source Han Sans SC Bold",
+        "思源黑体 Bold"
+      ],
+      "postscript_name": [
+        "SourceHanSansSC-Bold"
+      ],
+      "version": [
+        "Version 2.005;addfeatures 5.0.0b21"
+      ],
+      "weight_class": 700,
+      "embedding_fstype": 0,
+      "license_file": "SourceHanSansSC-OFL.txt",
+      "coverage_sample": "合同合规审查风险证据法条报告上传检索审批",
+      "coverage_missing": []
+    },
+    {
+      "filename": "SourceHanSansSC-OFL.txt",
+      "source_url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/LICENSE.txt",
+      "repository": "https://github.com/adobe-fonts/source-han-sans",
+      "size_bytes": 4463,
+      "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+      "license": "OFL-1.1",
+      "modified": false,
+      "kind": "license",
+      "copyright_header": "Copyright 2014-2025 Adobe (http://www.adobe.com/), with Reserved Font\nName 'Source'. Source is a trademark of Adobe in the United States\nand/or other countries.\n\nThis Font Software is licensed under the SIL Open Font License,\nVersion 1.1.\n\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n-----------------------------------------------------------"
+    }
+  ],
+  "css_integration": {
+    "english_family": "Inter",
+    "chinese_family": "Source Han Sans SC",
+    "inter_weight_range": "100 900",
+    "source_han_regular_weight": 400,
+    "source_han_bold_weight": 700,
+    "suggested_body_stack": "\"Inter\", \"Source Han Sans SC\", sans-serif",
+    "font_display": "swap",
+    "guidance": "Define @font-face entries that reference the supplied local files; do not rely on installed system fonts. Keep both license files with any redistributed font assets."
+  }
+}
