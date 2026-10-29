@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "baseline_count": 316,
+  "final_count": 323,
+  "removed": [],
+  "added": [
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_archived_group_no_longer_appears_or_compares",
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_different_groups_remain_rejected_even_with_matching_rule_identifiers",
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_get_review_authoritative_metadata_and_nested_copy_preserve_storage",
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_legacy_latest_only_choice_fallback_is_retained",
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_list_and_detail_metadata_neither_sort_nor_lazy_load_large_json",
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_other_identity_cannot_list_read_or_compare_owner_history",
+    "tests/test_w4_version_history.py::W4VersionHistoryTests::test_same_group_distinct_inputs_reach_unique_choices_and_http_comparison"
+  ]
+}

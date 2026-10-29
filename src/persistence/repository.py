@@ -82,6 +82,7 @@ class Repository:
 
     def _contract_dict(self, session, row):
         reviews = list(session.scalars(select(Review).where(Review.contract_id == row.id)
+                                      .options(defer(Review.result_json))
                                       .order_by(Review.review_sequence)))
         return {"id": row.id, "title": row.title, "contract_type": row.contract_type,
                 "type_method": row.type_method, "input_sha256": row.input_sha256,
@@ -89,6 +90,7 @@ class Repository:
                 "archived_at_utc": row.archived_at_utc, "review_count": len(reviews),
                 "ownership_kind": row.owner_kind,
                 "latest_review_id": reviews[-1].id if reviews else None,
+                "reviews": [self._review_meta(review) for review in reviews],
                 "distinct_input_count": len({r.input_sha256 for r in reviews}),
                 "entity_meaning": "同一身份下按输入SHA去重的文件实体；不同载体不自动合并为同一语义合同"}
 
@@ -185,9 +187,7 @@ class Repository:
     def get(self, contract_id, principal):
         with self.db.session() as session:
             row = self._contract(session, contract_id, principal)
-            reviews = list(session.scalars(select(Review).where(Review.contract_id == row.id)
-                                          .order_by(Review.review_sequence)))
-            return {**self._contract_dict(session, row), "reviews": [self._review_meta(r) for r in reviews]}
+            return self._contract_dict(session, row)
 
     def get_review(self, review_id, principal):
         with self.db.session() as session:
@@ -195,7 +195,8 @@ class Repository:
                                             .where(Review.id == review_id), principal))
             if row is None:
                 raise _not_found()
-            return copy.deepcopy(row.result_json)
+            return {**copy.deepcopy(row.result_json), "db_contract_id": row.contract_id,
+                    "filename": row.filename}
 
     def list_reviews(self, principal):
         # W4 fix (pit 6): defer the huge result_json column so MySQL does not

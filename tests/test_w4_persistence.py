@@ -67,7 +67,10 @@ class W4PersistenceTests(unittest.TestCase):
         self.assertEqual(a["id"], b["id"])
         self.assertEqual(b["review_count"], 2)
         self.assertEqual(b["review_sequence"], 2)
-        self.assertEqual(self.repo.get_review(first["review_id"], self.owner), unchanged)
+        fetched = self.repo.get_review(first["review_id"], self.owner)
+        self.assertEqual(fetched["db_contract_id"], a["id"])
+        self.assertEqual(fetched["filename"], unchanged["filename"])
+        self.assertEqual({key: value for key, value in fetched.items() if key != "db_contract_id"}, unchanged)
         self.assertEqual(first, unchanged)
         repeat = self.repo.save_review(first, self.owner)
         self.assertTrue(repeat["already_saved"])
@@ -94,7 +97,12 @@ class W4PersistenceTests(unittest.TestCase):
             with self.assertRaises(StoreError) as caught:
                 action()
             self.assertEqual(caught.exception.status_code, 404)
-        self.assertEqual(self.repo.export(saved["id"], self.owner)["reviews"], [result])
+        exported = self.repo.export(saved["id"], self.owner)["reviews"]
+        self.assertEqual(len(exported), 1)
+        self.assertEqual(exported[0]["db_contract_id"], saved["id"])
+        self.assertEqual(exported[0]["filename"], result["filename"])
+        self.assertEqual([{key: value for key, value in row.items() if key != "db_contract_id"}
+                          for row in exported], [result])
 
     def test_claim_transfers_only_actual_anonymous_owner(self):
         saved = self.repo.save_review(fixture_result(), self.owner)

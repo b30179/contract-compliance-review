@@ -287,7 +287,10 @@ class W4OwnershipTests(unittest.TestCase):
         self.assertFalse(claim_thread.is_alive())
         self.assertEqual(errors, [])
         self.assertEqual(claimed, [{"claimed_contracts": 1, "claimed_reviews": 1}])
-        self.assertEqual(self.facade.repository.get_review(result["review_id"], user), result)
+        fetched = self.facade.repository.get_review(result["review_id"], user)
+        self.assertEqual(fetched["db_contract_id"], self.facade.repository.list(user)[0]["id"])
+        self.assertEqual(fetched["filename"], result["filename"])
+        self.assertEqual({key: value for key, value in fetched.items() if key != "db_contract_id"}, result)
         self.assertEqual(self.facade.repository.list(anonymous), [])
         self.assertEqual(self.facade._owners[result["review_id"]], user)
 

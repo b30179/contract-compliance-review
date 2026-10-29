@@ -1,0 +1,48 @@
+{
+  "protected_files": 1149,
+  "changed_protected_files": [],
+  "test_w3_app_entire_file_preserved": true,
+  "report_only_performance_row_changed": true,
+  "readme_only_fourth_feature_row_changed": true,
+  "frozen_functions": {
+    "src/ui/workspace.py:load_diff": true,
+    "src/version_diff/service.py:compare_reviews": true,
+    "src/persistence/repository.py:list_reviews": true
+  },
+  "regression": {
+    "passed": 323,
+    "subtests_passed": 160,
+    "failed": 0,
+    "pytest_seconds": 284.12,
+    "exit_code": 0
+  },
+  "collection": {
+    "exit_code": 0,
+    "baseline_count": 316,
+    "final_count": 323,
+    "removed": [],
+    "added": [
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_archived_group_no_longer_appears_or_compares",
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_different_groups_remain_rejected_even_with_matching_rule_identifiers",
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_get_review_authoritative_metadata_and_nested_copy_preserve_storage",
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_legacy_latest_only_choice_fallback_is_retained",
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_list_and_detail_metadata_neither_sort_nor_lazy_load_large_json",
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_other_identity_cannot_list_read_or_compare_owner_history",
+      "tests/test_w4_version_history.py::W4VersionHistoryTests::test_same_group_distinct_inputs_reach_unique_choices_and_http_comparison"
+    ]
+  },
+  "links": {
+    "checked": 33,
+    "missing": []
+  },
+  "difference_count": 13,
+  "user_files_not_tracked": {
+    "docs/W4-问题清单-2026-10-28.md": true,
+    "docs/reports/evidence/W4/operator-20261026.json": true,
+    "docs/reports/evidence/W4/round2-20261028/secret-scan-w4r2.json": true
+  },
+  "temporary_session_file_removed": true,
+  "index_boundary": "service/worker仅查询本轮.runtime快照复制件；禁止根未作为查询/复制/重建目标，也未做内容哈希或目录扫描；Python访问防护不涵盖原生I/O。",
+  "verification_service_stopped": true,
+  "final_check_self_link_exists": true
+}

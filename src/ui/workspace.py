@@ -116,12 +116,17 @@ def library_choices(data: dict) -> list[tuple[str, str]]:
 def review_choices(data: dict) -> list[tuple[str, str]]:
     choices = []
     for item in data.get("items", data.get("contracts", [])):
-        if item.get("latest_review_id"):
+        if item.get("latest_review_id") and not item.get("reviews"):
             choices.append((str(item.get("title", item.get("id"))) + " · 最新审查", str(item["latest_review_id"])))
         for review in item.get("reviews") or []:
             review_id = review.get("review_id") or review.get("id")
             if review_id:
-                choices.append((str(item.get("title", "合同")) + " · " + str(review.get("version", review_id)), str(review_id)))
+                label = (str(item.get("title", "合同")) + " · 审查 "
+                         + str(review.get("review_sequence", review_id)) + " · "
+                         + str(review.get("filename") or review_id))
+                if review_id == item.get("latest_review_id"):
+                    label += " · 最新审查"
+                choices.append((label, str(review_id)))
     return list(dict.fromkeys(choices))
 
 

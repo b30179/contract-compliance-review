@@ -1,0 +1,30 @@
+{
+  "created_at_utc": "2026-10-29T05:21:13.603394+00:00",
+  "interpreter": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+  "database": {
+    "status": "ready",
+    "configured": true,
+    "schema_version": 1,
+    "message": "项目数据库已就绪。",
+    "backend": "mysql"
+  },
+  "rows_before": {
+    "contracts": 7,
+    "schema_migrations": 1,
+    "users": 0,
+    "obligations": 0,
+    "reviews": 20,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "review_findings": 265
+  },
+  "contract_owner_kinds": {
+    "anonymous": 4,
+    "legacy": 3
+  },
+  "schema_operations": "none",
+  "llm_enabled": false,
+  "runtime_root": ".runtime\\w4-round4-20261029\\app",
+  "python_file_access_guard": true,
+  "guard_limit": "Python guard does not cover native I/O; service/worker explicitly use only this round's copied runtime snapshot."
+}
