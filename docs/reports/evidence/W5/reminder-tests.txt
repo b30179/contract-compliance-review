@@ -1,0 +1,8 @@
+Command: .venv\Scripts\python.exe -B -m pytest tests/test_w5_reminders.py tests/test_w4_domain.py tests/test_w4_persistence.py -q --tb=short
+Process-only environment: NO_PROXY=*
+Scope: SQLite fixtures and fake SMTP only; no production database or external mail.
+Exit code: 0
+
+.................................................      [100%]
+49 passed, 18 subtests passed in 11.47s
+

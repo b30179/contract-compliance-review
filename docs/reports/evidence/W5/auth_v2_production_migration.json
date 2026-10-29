@@ -1,0 +1,49 @@
+{
+  "first": {
+    "schema_version": 2,
+    "applied": true,
+    "created_tables": [
+      "auth_sessions",
+      "auth_tokens",
+      "auth_user_state"
+    ],
+    "destructive": false,
+    "business_schema_unchanged": true
+  },
+  "idempotent_second": {
+    "schema_version": 2,
+    "applied": false,
+    "created_tables": [],
+    "destructive": false,
+    "business_schema_unchanged": true
+  },
+  "auth_health": {
+    "status": "ready",
+    "enabled": true,
+    "schema_version": 2,
+    "message": "认证 v2 已就绪；旧无会话标识的登录凭据需重新登录。"
+  },
+  "old_business_rows_changed_or_missing": [],
+  "before_rows": {
+    "contracts": 8,
+    "schema_migrations": 1,
+    "users": 1,
+    "obligations": 0,
+    "reviews": 24,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "review_findings": 315
+  },
+  "after_rows": {
+    "contracts": 8,
+    "schema_migrations": 2,
+    "users": 1,
+    "obligations": 0,
+    "reviews": 24,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "review_findings": 315
+  },
+  "sql_sha256": "4e358633db9c5a6498788ddcc038bd36152f54be6d9b8c786b206adf1fb04569",
+  "new_schema_only": "three auth tables and schema_migrations version 2; no ALTER/DROP/DELETE"
+}

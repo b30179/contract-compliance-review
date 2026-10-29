@@ -1,0 +1,7 @@
+# Preserve locked upstream font/license/manifest bytes across Windows checkouts.
+docs/design/components/fonts/* -text
+# These W5 artifacts carry byte-level hashes and must survive checkout verbatim.
+docs/reports/evidence/W5/** -text
+docs/reports/W5* -text
+scripts/w5_family_split.py -text
+scripts/w5_gold_tools.py -text

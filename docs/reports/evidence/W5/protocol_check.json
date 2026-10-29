@@ -1,0 +1,19 @@
+{
+  "protocol_sha256": "d80e1f3b87c34526b622f3d1a98c5d39387bf4cbd57938276f49578789067e6e",
+  "utf8": true,
+  "local_links": 7,
+  "missing_links": [],
+  "duplicate_groups": 29,
+  "cross_split_groups": 18,
+  "excluded_rows": 18,
+  "retained_split": {
+    "test": 13,
+    "dev": 5
+  },
+  "source_manifest_sha256": "91ed606b16c82175f2f83ea1abb90033294b4fbaf106e22e810e23d43904538c",
+  "code_checked": [
+    "LLMAdviser rule_based returns before LLMConfig.from_environment",
+    "classification_override exists in preprocess output"
+  ],
+  "experiment_or_model_run": false
+}

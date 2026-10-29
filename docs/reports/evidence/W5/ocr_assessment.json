@@ -1,0 +1,237 @@
+{
+  "batch_date": "2026-10-29",
+  "host_sampled_at_utc": "2026-10-29T15:35:14.612766+00:00",
+  "method": "read-only host commands, importlib.metadata and earlier successful official metadata JSON GET; no inference, installation or weight download",
+  "interpreter": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "pyvenv_cfg": "home = C:\\Program Files\\Python311\ninclude-system-site-packages = true\nversion = 3.11.9\nexecutable = C:\\Program Files\\Python311\\python.exe\ncommand = C:\\Program Files\\Python311\\python.exe -m venv --without-pip --system-site-packages D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\n",
+  "host": {
+    "os": "Microsoft Windows 11 Home Insider Preview China",
+    "version": "10.0.26340",
+    "architecture": "64-bit",
+    "total_ram_bytes": 17047195648,
+    "free_ram_kib": 5149760,
+    "gpu": [
+      {
+        "Name": "Todesk Virtual Display Adapter",
+        "AdapterRAM": null,
+        "DriverVersion": "16.44.2.509"
+      },
+      {
+        "Name": "GameViewer Virtual Display Adapter",
+        "AdapterRAM": null,
+        "DriverVersion": "15.6.5.199"
+      },
+      {
+        "Name": "NVIDIA GeForce RTX 2070",
+        "AdapterRAM": 4293918720,
+        "DriverVersion": "32.0.16.1742"
+      }
+    ],
+    "drives": [
+      {
+        "Name": "C",
+        "Used": 468746006528,
+        "Free": 40498524160
+      },
+      {
+        "Name": "D",
+        "Used": 551020277760,
+        "Free": 449182814208
+      },
+      {
+        "Name": "E",
+        "Used": 1345696292864,
+        "Free": 702693773312
+      }
+    ]
+  },
+  "dynamic_values_note": "free RAM, GPU free/used memory, and disk free are point-in-time samples; not sustained capacity guarantees",
+  "nvidia_smi": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,compute_cap,memory.total,memory.free,memory.used,driver_version",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "stdout": "NVIDIA GeForce RTX 2070, 7.5, 8192 MiB, 5127 MiB, 2880 MiB, 617.42",
+    "stderr": ""
+  },
+  "packages": {
+    "paddlepaddle": {
+      "version": "3.2.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "paddlepaddle-gpu": null,
+    "paddleocr": {
+      "version": "3.6.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "paddlex": {
+      "version": "3.6.1",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "torch": {
+      "version": "2.11.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "transformers": {
+      "version": "5.8.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "safetensors": {
+      "version": "0.7.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "numpy": {
+      "version": "2.3.5",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    }
+  },
+  "pip_check": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 1,
+    "conflict_lines": [
+      "cozepy 0.20.0 has requirement websockets<15.0.0,>=14.1.0; python_version >= \"3.9\", but you have websockets 16.0.",
+      "dbgpt 0.8.1 has requirement aiohttp==3.8.4, but you have aiohttp 3.14.5.",
+      "doc2docx 0.2.4 has requirement pywin32<306,>=305; sys_platform == \"win32\", but you have pywin32 311.",
+      "hindsight-api-slim 0.6.2 has requirement cryptography<47,>=46.0.6, but you have cryptography 49.0.0.",
+      "paddlenlp 2.6.1 has requirement protobuf==3.20.2, but you have protobuf 7.35.1.",
+      "textract 2.0.0 has requirement chardet>=5.2.0, but you have chardet 5.1.0.",
+      "crawl4ai 0.9.2 has requirement chardet>=5.2.0, but you have chardet 5.1.0.",
+      "opentelemetry-exporter-otlp-proto-http 1.41.1 has requirement opentelemetry-exporter-otlp-proto-common==1.41.1, but you have opentelemetry-exporter-otlp-proto-common 1.45.1.",
+      "opentelemetry-exporter-otlp-proto-http 1.41.1 has requirement opentelemetry-proto==1.41.1, but you have opentelemetry-proto 1.45.1.",
+      "opentelemetry-exporter-otlp-proto-http 1.41.1 has requirement opentelemetry-sdk~=1.41.1, but you have opentelemetry-sdk 1.45.1.",
+      "opentelemetry-exporter-prometheus 0.62b1 has requirement opentelemetry-sdk~=1.41.1, but you have opentelemetry-sdk 1.45.1.",
+      "opentelemetry-instrumentation 0.62b1 has requirement opentelemetry-semantic-conventions==0.62b1, but you have opentelemetry-semantic-conventions 0.66b1.",
+      "opentelemetry-instrumentation-asgi 0.62b1 has requirement opentelemetry-semantic-conventions==0.62b1, but you have opentelemetry-semantic-conventions 0.66b1.",
+      "opentelemetry-instrumentation-fastapi 0.62b1 has requirement opentelemetry-semantic-conventions==0.62b1, but you have opentelemetry-semantic-conventions 0.66b1.",
+      "paddlex 3.6.1 has requirement PyYAML==6.0.2, but you have pyyaml 6.0.3."
+    ],
+    "conflict_count": 15
+  },
+  "official_models_metadata": [
+    {
+      "id": "PaddlePaddle/PaddleOCR-VL",
+      "revision": "7fa00a8c55b735ba51ba49a9058f3f9c57a99a11",
+      "last_modified_utc": "2026-08-08T14:33:12.000Z",
+      "license": "apache-2.0",
+      "repository_total_bytes": 2144156890,
+      "weight": {
+        "path": "model.safetensors",
+        "size_bytes": 1917255968,
+        "sha256": "3085f1042e184f68f8a412aa0f64f2c4b8562989598bbfba326aaa11fc685de8"
+      },
+      "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PaddleOCR-VL?blobs=true"
+    },
+    {
+      "id": "PaddlePaddle/PaddleOCR-VL-1.6",
+      "revision": "c5630abae1d940eafe0697512a0325494b02ab42",
+      "last_modified_utc": "2026-08-08T14:32:21.000Z",
+      "license": "apache-2.0",
+      "repository_total_bytes": 1930462423,
+      "weight": {
+        "path": "model.safetensors",
+        "size_bytes": 1917255968,
+        "sha256": "85a479d506a11e724e7285d395c551be69f41dbc16b6342d3cacfb189aed71db"
+      },
+      "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PaddleOCR-VL-1.6?blobs=true"
+    },
+    {
+      "id": "PaddlePaddle/PP-DocLayoutV3",
+      "revision": "241f8bdfc77a7c7bee915a5057aaee58c235a8d3",
+      "license": "apache-2.0",
+      "repository_total_bytes": 132018611,
+      "weight": {
+        "path": "inference.pdiparams",
+        "size_bytes": 130806572,
+        "sha256": "70bd316b0582769ec968829fd1feb1a6a58b7c941b938327e551b6b12b45c137"
+      },
+      "metadata_url": "https://huggingface.co/api/models/PaddlePaddle/PP-DocLayoutV3?blobs=true"
+    }
+  ],
+  "metadata_observation_note": "Exact values copied from this agent earlier successful three official API JSON responses during this W5 run; their exact fetch time was not captured. A later refresh failed before evidence write with URLError: TLS handshake timed out. No weight request was made and no byte estimate was substituted.",
+  "metadata_refresh_error": "URLError: <urlopen error _ssl.c:989: The handshake operation timed out>",
+  "official_document_facts": [
+    {
+      "url": "https://www.paddleocr.ai/main/en/version3.x/pipeline_usage/PaddleOCR-VL.html",
+      "facts": {
+        "python_verified_range": "3.9-3.13",
+        "paddlepaddle_minimum": "3.2.1",
+        "direct_paddle_transformers_min_compute_capability": "7.0",
+        "direct_paddle_transformers_min_cuda": "11.8",
+        "vllm_recommended_min_compute_capability": "8.0",
+        "fastdeploy_min_compute_capability": "8.0",
+        "native_windows_unsupported_backends": [
+          "vllm",
+          "sglang",
+          "fastdeploy"
+        ],
+        "approximate_offline_image_gb_decimal": {
+          "paddle_pipeline": 10,
+          "vllm_server": 15,
+          "fastdeploy_server": 45
+        },
+        "local_model_directories_required_to_avoid_automatic_download": true
+      }
+    },
+    {
+      "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6",
+      "facts": {
+        "paddlepaddle_minimum": "3.2.1",
+        "paddleocr_doc_parser_minimum": "3.6.0",
+        "pipeline_version": "v1.6"
+      }
+    },
+    {
+      "url": "https://www.paddlepaddle.org.cn/documentation/docs/en/install/pip/windows-pip_en.html",
+      "facts": {
+        "python_3_11_windows_x64_documented": true
+      }
+    },
+    {
+      "url": "https://paddlepaddle.github.io/FastDeploy/best_practices/PaddleOCR-VL-0.9B/",
+      "facts": {
+        "scope": "v1 FastDeploy recommendation only, not VL1.6 full-pipeline guarantee",
+        "gpu_memory_recommended_gb": 8,
+        "shared_memory_recommended_gb": 4
+      }
+    },
+    {
+      "url": "https://github.com/PaddlePaddle/PaddleX/blob/release/3.6/paddlex/configs/pipelines/PaddleOCR-VL-1.6.yaml",
+      "facts": {
+        "layout_model": "PP-DocLayoutV3",
+        "vlm_model": "PaddleOCR-VL-1.6-0.9B",
+        "document_preprocessor_default_enabled": false
+      }
+    }
+  ],
+  "context7": {
+    "operation": "resolve_library_id(PaddleOCR)",
+    "outcome": "Monthly quota exceeded. Create a free API key at https://context7.com/dashboard for more requests.",
+    "new_key_requested": false,
+    "fallback": "Official PaddleOCR/PaddlePaddle documentation and official Hugging Face model metadata"
+  },
+  "assessment": {
+    "current_environment_verified_ready": false,
+    "native_direct_inference_candidate_exists": true,
+    "reason": "Paddle CPU 3.2.0 is below official >=3.2.1; inherited system packages have conflicts; full pipeline was not constructed",
+    "absolute_install_impossibility_proven": false,
+    "vl16_and_layout_repository_total_bytes": 2062481034,
+    "complete_install_bytes": null,
+    "complete_install_seconds": null,
+    "full_pipeline_peak_vram_bytes": null,
+    "full_pipeline_peak_ram_bytes": null,
+    "scan_ocr_latency_seconds": null,
+    "scan_coverage": "not covered",
+    "downloaded_weight_bytes": 0,
+    "installed_packages": 0,
+    "inference_runs": 0
+  }
+}

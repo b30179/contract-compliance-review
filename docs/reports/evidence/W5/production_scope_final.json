@@ -1,0 +1,19 @@
+{
+  "baseline": "production_before.json",
+  "after": "production_after_interactions_visual-label14.json",
+  "old_rows_changed": [],
+  "old_rows_missing": [],
+  "added_rows": {
+    "contracts": 1,
+    "schema_migrations": 1,
+    "users": 1,
+    "obligations": 0,
+    "reviews": 2,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "review_findings": 25
+  },
+  "authorized_schema_version": 2,
+  "authorization": "limited new validation account/contract/two reviews plus separate explicit auth v2 migration approval",
+  "no_real_obligation_date_supplied": true
+}

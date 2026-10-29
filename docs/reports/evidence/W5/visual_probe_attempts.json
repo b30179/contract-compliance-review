@@ -1,0 +1,11 @@
+{
+  "attempts": [
+    {"tag": "20261029-w5-v2-new", "result": "failed", "cause": "net::ERR_CONNECTION_REFUSED: probe started before product listener was ready", "screenshots": 0},
+    {"tag": "20261029-w5-v2-run2", "result": "failed", "cause": "Page.evaluate SyntaxError: Unexpected identifier Source; font-family selector quoting in probe", "screenshots": 0},
+    {"tag": "20261029-w5-v2-run3", "result": "partial", "cause": "Page.goto networkidle timeout 60000ms at /ui/05-report/; first four pages passed", "screenshots": 4}
+  ],
+  "stop_condition": "W5 section 5: asked after three consecutive failures",
+  "human_reply": "继续修正探针并验证",
+  "correction": "wait for listener, use a safe JS font predicate, use DOMContentLoaded and explicit per-page result state; source UI has a two-second index timer",
+  "business_ui_changes_for_probe": false
+}

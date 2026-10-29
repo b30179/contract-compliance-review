@@ -117,8 +117,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         except Exception:
             raise StoreError(422, "invalid_auth_form", "账号表单格式无效。")
 
-    def auth_response(request, result, payload):
-        json_mode = "application/json" in request.headers.get("accept", "") or "application/json" in request.headers.get("content-type", "")
+    def auth_response(request, result, payload, *, force_json=False):
+        json_mode = force_json or "application/json" in request.headers.get("accept", "") or "application/json" in request.headers.get("content-type", "")
         if json_mode:
             response = JSONResponse({"user": jsonable_encoder(result["user"]), "expires_in": result["expires_in"]})
         else:
@@ -126,7 +126,15 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             if not target.startswith("/ui/") or target.startswith("//") or "\r" in target or "\n" in target:
                 target = "/ui/08-auth-library/"
             response = RedirectResponse(target, status_code=303)
-        response.set_cookie(AUTH_COOKIE, result["access_token"], httponly=True, samesite="lax", path="/", max_age=result["expires_in"])
+        secure = request.url.scheme == "https"
+        response.set_cookie(AUTH_COOKIE, result["access_token"], httponly=True, samesite="lax", path="/", max_age=result["expires_in"], secure=secure)
+        from src.api.account import REFRESH_COOKIE
+        if result.get("refresh_token"):
+            response.set_cookie(REFRESH_COOKIE, result["refresh_token"], httponly=True,
+                samesite="lax", path="/api/auth", max_age=result["refresh_expires_in"], secure=secure)
+        else:
+            response.delete_cookie(REFRESH_COOKIE, path="/api/auth")
+        response.headers["Cache-Control"] = "no-store"
         return response
 
     @app.post("/api/auth/register")
@@ -142,10 +150,17 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return auth_response(request, result, payload)
 
     @app.post("/api/auth/logout")
-    def logout():
+    def logout(request: Request):
+        from src.api.account import REFRESH_COOKIE
+        facade.auth.logout(request.cookies.get(AUTH_COOKIE), request.cookies.get(REFRESH_COOKIE))
         response = RedirectResponse("/ui/08-auth-library/", status_code=303)
         response.delete_cookie(AUTH_COOKIE, path="/")
+        response.delete_cookie(REFRESH_COOKIE, path="/api/auth")
+        response.headers["Cache-Control"] = "no-store"
         return response
+
+    from src.api.account import register_account_routes
+    register_account_routes(app, facade, credentials, auth_response)
 
     @app.post("/api/auth/claim")
     def claim(request: Request):
@@ -229,6 +244,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     if with_ui:
         from src.ui.workspace import build_workspace
+        from src.ui.layout import register_font_assets
+        register_font_assets(app)
         from src.ui.layout import SHELL_CSS
         from src.ui.app import THEME
         pages = build_workspace(facade)

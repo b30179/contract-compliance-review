@@ -1,0 +1,11 @@
+{
+  "operation": "first real browser TXT upload",
+  "observed_error": "gradio.exceptions.Error: '上传文件必须存在于项目的受控目录。'",
+  "source": "src/services/review.py:349-352; raised via src/ui/workspace.py:295",
+  "cause": "W5 operator ReviewService root used app subdirectory, while Gradio upload cache defaulted to project .runtime/gradio outside that root",
+  "fix": "Set GRADIO_TEMP_DIR under the same APP_ROOT before importing/mounting Gradio",
+  "business_code_changed": false,
+  "new_reviews": 0,
+  "new_users": 0,
+  "evidence_policy": "retain initial failed interaction report; resume with new evidence tag after config correction"
+}

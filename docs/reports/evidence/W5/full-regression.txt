@@ -1,0 +1,16 @@
+........................................................ [ 14%]
+.....................................................F.... [ 29%]
+................................... [ 38%]
+..................................................................................................................................................................................... [ 85%]
+......................................................                                              [100%]
+================================== FAILURES ===================================
+___ AppIntegrationTests.test_cold_real_index_review_and_fresh_service_read ____
+tests\test_w3_app.py:44: in test_cold_real_index_review_and_fresh_service_read
+    self.assertEqual(state["status"], "ready", state)
+E   AssertionError: 'failed' != 'ready'
+E   - failed
+E   + ready
+E    : {'status': 'failed', 'message': "法规索引准备失败：RuntimeError：法规索引准备失败：PermissionError：[WinError 5] 拒绝访问。: 'D:\\\\ZM\\\\基于多Agent协作的合同合规审查系统\\\\.runtime\\\\tests\\\\w3-app-xbgom29f\\\\.runtime\\\\index-preparation\\\\77192212-4ed1-4e0b-9f55-ea5d6adcf419.tmp' -> 'D:\\\\ZM\\\\基于多Agent协作的合同合规审查系统\\\\.runtime\\\\tests\\\\w3-app-xbgom29f\\\\.runtime\\\\index-preparation\\\\77192212-4ed1-4e0b-9f55-ea5d6adcf419.json'", 'as_of': '2026-10-29', 'preparation_seconds': 13.208893, 'database': {'status': 'unconfigured', 'configured': False, 'message': '未配置项目数据库；匿名离线审查仍可使用。'}, 'mode': 'auto', 'mode_label': '模型未授权或不可用时使用真实离线规则', 'scheduler': {'running': False, 'schedule': '每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。', 'last_run': None, 'mail_status': {'status': 'not_enabled', 'reason': 'SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。'}}}
+=========================== short test summary info ===========================
+FAILED tests/test_w3_app.py::AppIntegrationTests::test_cold_real_index_review_and_fresh_service_read
+1 failed, 383 passed, 219 subtests passed in 278.39s (0:04:38)

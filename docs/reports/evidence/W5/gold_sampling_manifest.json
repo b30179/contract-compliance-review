@@ -1,0 +1,62 @@
+{
+  "created_at_utc": "2026-10-29T11:46:48.605506+00:00",
+  "seed": "20261029",
+  "sampling": "SHA256(seed|stratum|record_id|clause_index) ascending; exact-text unique globally",
+  "stratum_order": [
+    "其他",
+    "采购",
+    "劳务",
+    "销售",
+    "租赁"
+  ],
+  "source_contract_counts": {
+    "劳务": 9,
+    "其他": 23,
+    "销售": 8,
+    "采购": 15,
+    "租赁": 3
+  },
+  "quotas": {
+    "其他": 95,
+    "采购": 62,
+    "劳务": 37,
+    "销售": 33,
+    "租赁": 13
+  },
+  "source_path": "data/processed/contracts.jsonl",
+  "source_sha256": "4c6026f1835a352f321842f8b1ecac4e49fdacaa1dc0441f8dbcdf4d6b6a7236",
+  "boundary_evidence_path": "docs/reports/evidence/W5/clause_boundaries.json",
+  "boundary_evidence_sha256": "6b25ab55e11c3bfa384a4a29979641ed0dea8f3d8fafec40420b52d436ec8260",
+  "pool_clauses": 962,
+  "pool_by_stratum": {
+    "劳务": 186,
+    "其他": 386,
+    "销售": 109,
+    "采购": 233,
+    "租赁": 48
+  },
+  "pool_exact_unique_texts": 804,
+  "selected_contracts": 55,
+  "outputs": {
+    "docs/reports/W5_gold_standard_candidates.csv": "f8d4d7f5250f6d72e51c4d619a0213f4ee893b2cf2c6384f0f28710e34760273",
+    "docs/reports/W5_gold_standard_template.csv": "ab0d9c36560e34d0b37ab35c1309dcbd54ccdfcd70d8dd41b8b1790588811c7d"
+  },
+  "validation": {
+    "rows": 240,
+    "columns": 30,
+    "strata": {
+      "其他": 95,
+      "采购": 62,
+      "劳务": 37,
+      "销售": 33,
+      "租赁": 13
+    },
+    "exact_source_offsets": true,
+    "duplicate_identities": 0,
+    "duplicate_clause_texts": 0,
+    "human_fields_all_blank": true,
+    "split_all_blank": true,
+    "is_gold_standard": false
+  },
+  "source_files_unchanged": true
+}

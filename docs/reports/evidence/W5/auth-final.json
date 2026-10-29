@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_w5_auth_security.py",
+    "tests/test_w5_account_api.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 42.572174,
+  "output": "docs/reports/evidence/W5/auth-final.txt",
+  "last_lines": [
+    ".......................                                              [100%]",
+    "23 passed, 4 subtests passed in 35.33s"
+  ]
+}

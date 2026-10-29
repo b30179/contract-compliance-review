@@ -1,0 +1,19 @@
+{
+  "markdown_links": 9,
+  "all_links_exist": true,
+  "raw_source_hashes_unchanged": true,
+  "processed_source_hash_unchanged": true,
+  "output_hashes_match_manifest": true,
+  "boundary_human_confirmed": false,
+  "candidate_rows": 240,
+  "template_rows": 3,
+  "columns": 30,
+  "human_fields_all_blank": true,
+  "split_all_blank": true,
+  "directed_tests": {
+    "command": ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests -p test_w5_gold_tools.py -v",
+    "tests": 10,
+    "status": "OK",
+    "elapsed_seconds_from_actual_output": 0.365
+  }
+}

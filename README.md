@@ -108,8 +108,8 @@ W2 命令行链路继续可用，不启动界面：
 
 | 路径 | 内容 |
 | --- | --- |
-| `docs/design/` | 已有 Open Design 设计交付物，本轮未重制 |
-| `docs/reports/` | W1–W4 计划、报告和真实验证证据 |
+| `docs/design/` | Open Design 的 V1 静态快照与 V2 产品视觉、OFL 本地字体 |
+| `docs/reports/` | W1–W5 计划、报告和真实验证证据 |
 | `data/raw/` / `data/processed/` | 原始资料与预处理数据 |
 | `data/reviews/` | UUID 独占保存的上传输入、审查结果和报告 |
 | `src/agents/` / `src/services/` / `src/api/` / `src/ui/` | 规则链路、共享业务服务、接口与九页 Gradio 界面 |
@@ -120,6 +120,12 @@ W2 命令行链路继续可用，不启动界面：
 用户通过 Codex 桌面版实施，Yuki 准备任务书并独立验收。
 归档任务书位置和既有决策见[主控文档](项目文件/README.md)，W4 实现与待验边界见 [W4 报告](docs/reports/W4_report.md)。
 
-禁止编造数据、计时或 token；W5 未开始，不提前实现 OCR、五场景分类/路由、邮箱验证、密码恢复或长期会话策略；不做黑盒 Trace、炫技动画或 Docker；不删改已有原始数据。
+禁止编造数据、计时或 token；W5 第一批仅建立实验协议、人工标注工具与家族候选划分，并补齐认证、提醒和视觉。没有运行模型效果实验或安装 OCR；不做黑盒 Trace、炫技动画或 Docker；不删改已有原始数据。
 
-*最后更新：2026-10-29 · W4 第二轮验收通过（283 passed）；W5 未开始。*
+W5 账户维护入口为同源 `/account/security`，可申请邮箱验证、重置密码与手动续期。认证 v2 必须显式授权迁移：先运行 `scripts/migrate_w5_auth.py` 预览 SQL，再按运维授权执行；应用启动不会自动迁移。启用后 access 15 分钟、refresh 绝对上限 30 天，旧无会话 ID 的 JWT 须重新登录。
+
+邮件只读取 `CONTRACT_REVIEW_SMTP_` 前缀变量：`ENABLED=1`、`APPROVED=1`、`HOST`、`PORT`、`FROM`、`SECURITY=starttls|ssl`，可选成对 `USERNAME`/`PASSWORD`，超时 `TIMEOUT_SECONDS` 默认 5、最大 10 秒。不在文件里填密钥。账户安全链接使用 `CONTRACT_REVIEW_PORT`（默认 17860），需与本机服务端口一致；链接含一次性片段令牌，进入维护页后立即清除地址栏片段。未配置时不发送邮件、不自动验证邮箱；提醒降级原因直接显示在原有手动触发结果中。仅当前已验证的合同所有者邮箱接收履约邮件，SMTP 接受不代表实际投递。
+
+本批实测与未完成边界见 [W5 第一批报告](docs/reports/W5_round1_report.md)。
+
+*最后更新：2026-10-29 · W5 第一批。*

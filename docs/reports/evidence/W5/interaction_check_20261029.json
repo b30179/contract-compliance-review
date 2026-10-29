@@ -1,0 +1,152 @@
+{
+  "script_version": "w5-interactions-v1",
+  "script_sha256": "2f92ec7c9c13734a5085dc0a8b3ceb7f68e376013cb6d793fdbf50c1ec6f3096",
+  "captured_at_utc": "2026-10-29T12:06:26.320335+00:00",
+  "base_url": "http://127.0.0.1:17865",
+  "browser_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "headless": true,
+  "acceptance_login": "w5-acceptance-20261029-7e37ca7131@example.invalid",
+  "user_id": null,
+  "contract_id": null,
+  "review_ids": [],
+  "upload_attempts": 1,
+  "register_attempts": 0,
+  "steps": [
+    {
+      "id": "ready-anonymous",
+      "action": "读取同源就绪状态与新匿名范围",
+      "expected": "ready且新匿名库为空",
+      "status": "通过",
+      "actual": {
+        "service_status": "ready",
+        "database": {
+          "status": "ready",
+          "configured": true,
+          "schema_version": 1,
+          "message": "项目数据库已就绪。",
+          "backend": "mysql"
+        },
+        "identity_kind": "anonymous",
+        "existing_visible_contracts": 0
+      },
+      "elapsed_seconds": 5.488356,
+      "screenshot": "docs/reports/evidence/W5/interaction/01-ready-anonymous.png"
+    },
+    {
+      "id": "anonymous-txt",
+      "action": "UI匿名上传现有TXT",
+      "expected": "仅新增第1条真实规则审查",
+      "status": "失败",
+      "actual": {
+        "error_type": "TimeoutError",
+        "message": "Locator.wait_for: Timeout 120000ms exceeded.\nCall log:\n  - waiting for locator(\"#workspace-review-result a[href*=\\\"review_id=\\\"]\") to be visible\n"
+      },
+      "elapsed_seconds": 123.955708,
+      "screenshot": "docs/reports/evidence/W5/interaction/02-anonymous-txt.png"
+    },
+    {
+      "id": "register",
+      "action": "UI注册唯一W5验收账户",
+      "expected": "注册成功但不自动认领",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "explicit-claim",
+      "action": "勾选后UI显式认领本匿名合同",
+      "expected": "只认领本轮1合同1审查",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "logout",
+      "action": "UI退出登录",
+      "expected": "回到匿名且看不到已认领合同",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "wrong-password",
+      "action": "UI输入随机错误密码",
+      "expected": "401且保持匿名",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "login",
+      "action": "UI登录本轮账户",
+      "expected": "恢复同一个user身份",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "grouped-docx",
+      "action": "UI把现有DOCX归入本轮合同",
+      "expected": "第2次也是最后一次审查，同组不同输入",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "library-filters-detail",
+      "action": "UI标题/类型/日期筛选并查看详情",
+      "expected": "真实正负筛选及本轮最新审查",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "export-unconfirmed",
+      "action": "UI未勾确认导出",
+      "expected": "明确拒绝且不提供下载",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "export-confirmed",
+      "action": "UI勾确认并实际下载",
+      "expected": "当前合同两条审查，记录真实文件SHA256",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "version-comparison",
+      "action": "UI选择两个真实历史review并比较",
+      "expected": "删除1/修改12/笼统差异0",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "obligations-unknown",
+      "action": "UI核对空日期、抽取与空窗口手动检查",
+      "expected": "无默认日期、不制造生产事项",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "delete-unconfirmed",
+      "action": "UI未勾确认删除",
+      "expected": "拒绝且本轮合同仍未归档",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    },
+    {
+      "id": "soft-archive",
+      "action": "UI确认仅软归档本轮合同",
+      "expected": "归档1合同，原始/审查文件保留",
+      "status": "未执行",
+      "actual": "关键前置失败，未继续产生新写入"
+    }
+  ],
+  "status_counts": {
+    "通过": 1,
+    "失败": 1,
+    "未执行": 13,
+    "未实现": 0
+  },
+  "blocked_external_requests": [],
+  "page_errors": [],
+  "fatal": null,
+  "password_or_cookie_or_storage_saved": false,
+  "api_verification": "same-origin GET only; business actions use real UI controls",
+  "scope": "one acceptance account; at most two new reviews in one new contract; archive only this contract",
+  "production_reminder_limit": "真实事项及日期事实待用户提供；仅检查无日期边界与空范围手动调度"
+}

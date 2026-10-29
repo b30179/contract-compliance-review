@@ -1,4 +1,4 @@
-"""Idempotent, database-backed in-app obligation reminders; never sends email."""
+"""Database-backed in-app reminders and explicitly enabled, verified-owner email."""
 
 from __future__ import annotations
 
@@ -86,14 +86,27 @@ def summarize_obligations(obligations: list[dict], *, today: date | None = None)
 class ReminderService:
     """Manual callers supply Principal; only internal cron may use None."""
 
-    def __init__(self, repository: ReminderRepository, *, hour: int = 9):
+    def __init__(self, repository: ReminderRepository, *, hour: int = 9, mailer=None):
         if type(hour) is not int or not 0 <= hour <= 23:
             raise ValueError("提醒小时必须在0到23之间。")
         self.repository = repository
+        if mailer is None:
+            from src.notify.mail import SMTPMailer
+            mailer = SMTPMailer.from_environment()
+        self.mailer = mailer
         self.hour = hour
         self._scheduler = None
         self._lock = threading.Lock()
         self._last_run = None
+
+    def _mail_status(self):
+        try:
+            state = self.mailer.status()
+            if isinstance(state, dict) and state.get("status") == "ready":
+                return {"status": "ready", "reason": "SMTP已配置；仅向合同所属账户已验证的当前邮箱发送。"}
+            return {"status": "not_enabled", "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"}
+        except Exception:
+            return {"status": "unavailable", "reason": "无法核验SMTP配置；降级为站内提醒，未发送邮件。"}
 
     def run_once(self, *, principal=None, today: date | None = None,
                  actor: str = "scheduler") -> dict:
@@ -103,7 +116,10 @@ class ReminderService:
                       "checked_count": 0, "candidate_count": 0, "created_count": 0,
                       "duplicate_or_changed_count": 0, "outside_window_or_unconfirmed_count": 0,
                       "channel": "in_app", "source": "database obligations",
-                      "mail_status": dict(MAIL_STATUS), "created_obligation_ids": []}
+                      "mail_status": self._mail_status(), "created_obligation_ids": [],
+                      "email_accepted_count": 0, "email_failed_count": 0,
+                      "email_duplicate_or_changed_count": 0, "email_unverified_count": 0,
+                      "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。"}
             try:
                 rows = self.repository.list_active_obligations(principal)
                 result["checked_count"] = len(rows)
@@ -111,20 +127,44 @@ class ReminderService:
                 result["candidate_count"] = len(candidates)
                 result["outside_window_or_unconfirmed_count"] = len(rows) - len(candidates)
                 for candidate in candidates:
+                    threshold = -1 if candidate["threshold"] == "overdue" else int(candidate["threshold"])
                     inserted = self.repository.insert_notification_if_absent(
-                        candidate["obligation_id"], candidate["revision"], candidate["threshold"],
+                        candidate["obligation_id"], candidate["revision"], threshold,
                         channel="in_app", message=candidate["message"])
                     if inserted:
                         result["created_count"] += 1
                         result["created_obligation_ids"].append(candidate["obligation_id"])
                     else:
                         result["duplicate_or_changed_count"] += 1
-                result["message"] = "站内提醒检查已完成；重复通知未再次创建，未发送邮件。"
+                    if result["mail_status"]["status"] == "ready":
+                        reserved = self.repository.reserve_email_notification(
+                            candidate["obligation_id"], candidate["revision"], threshold,
+                            message=candidate["message"])
+                        if reserved["status"] == "unverified":
+                            result["email_unverified_count"] += 1
+                        elif reserved["status"] != "reserved":
+                            result["email_duplicate_or_changed_count"] += 1
+                        else:
+                            try:
+                                sent = self.mailer.send(reserved["recipient"], "合同履约到期提醒", reserved["message"])
+                                accepted = (isinstance(sent, dict) and sent.get("status") == "sent"
+                                            and sent.get("accepted", True) is True)
+                            except Exception:
+                                accepted = False
+                            self.repository.finish_email_notification(reserved["notification_id"], accepted=accepted)
+                            result["email_accepted_count" if accepted else "email_failed_count"] += 1
+                if result["mail_status"]["status"] != "ready":
+                    mail_reason = result["mail_status"]["reason"]
+                else:
+                    mail_reason = (f"SMTP接受{result['email_accepted_count']}条（不代表收件箱投递），失败或结果未确认"
+                                   f"{result['email_failed_count']}条不会自动重试；未经验证邮箱{result['email_unverified_count']}条仅保留站内提醒。")
+                result["message"] = "站内提醒检查已完成；重复通知未再次创建。" + mail_reason
             except Exception:
                 # Database exceptions can contain connection details. Do not
                 # return their text through a public callback or evidence file.
                 result["status"] = "partial" if result["created_count"] else "unavailable"
-                result["message"] = "提醒检查未全部完成，数据库暂不可用；已写入站内通知保留，未发送邮件。"
+                result["message"] = ("提醒检查未全部完成，数据库或通知记账暂不可用；已写入站内通知保留。"
+                                     "邮件可能已尝试发送，待人工核对，不自动重试；不将未知结果记为成功。")
             result["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
             self._last_run = result
             return result
@@ -153,4 +193,4 @@ class ReminderService:
     def status(self) -> dict:
         return {"running": bool(self._scheduler is not None and self._scheduler.running),
                 "schedule": f"每日{self.hour:02d}:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
-                "last_run": self._last_run, "mail_status": dict(MAIL_STATUS)}
+                "last_run": self._last_run, "mail_status": self._mail_status()}

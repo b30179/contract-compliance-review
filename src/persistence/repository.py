@@ -350,8 +350,8 @@ class Repository:
 
     def insert_notification_if_absent(self, obligation_id, revision, threshold,
                                       channel="in_app", message=None):
-        if channel != "in_app" or threshold not in {30, 60, 90}:
-            raise StoreError(422, "invalid_notification", "当前只支持30/60/90天站内提醒；未发送邮件。")
+        if channel != "in_app" or type(threshold) is not int or threshold not in {-1, 30, 60, 90}:
+            raise StoreError(422, "invalid_notification", "提醒窗口只支持30/60/90天或已逾期（持久值-1）。")
         with self.db.write_lock:
             try:
                 with self.db.session() as session:
@@ -359,23 +359,82 @@ class Repository:
                     if obligation is None or obligation.revision != revision or obligation.status != "open":
                         return False
                     contract = session.get(Contract, obligation.contract_id)
-                    if contract is None or contract.archived_at_utc or contract.owner_kind == "legacy":
+                    if (contract is None or contract.archived_at_utc or contract.owner_kind == "legacy"
+                            or obligation.source_kind != "manual" or not obligation.source_note.strip()):
                         return False
                     existing = session.scalar(select(Notification.id).where(
                         Notification.obligation_id == obligation_id, Notification.revision == revision,
                         Notification.threshold == threshold, Notification.channel == channel))
                     if existing:
                         return False
-                    session.add(Notification(id=str(uuid4()), obligation_id=obligation_id,
-                        revision=revision, threshold=threshold, channel=channel,
-                        status="created_in_app", message=str(message or "合同义务临期，请核对已录入的真实到期日。")[:4000],
-                        created_at_utc=utc_now()))
-                    session.flush()
+                    try:
+                        with session.begin_nested():
+                            session.add(Notification(id=str(uuid4()), obligation_id=obligation_id,
+                                revision=revision, threshold=threshold, channel=channel,
+                                status="created_in_app", message=str(message or "合同义务临期，请核对已录入的真实到期日。")[:4000],
+                                created_at_utc=utc_now()))
+                            session.flush()
+                    except IntegrityError:
+                        return False
                     return True
             except StoreError as error:
                 # The per-process lock prevents local races; a DB unique key handles other processes.
                 # A transient DB failure is not mislabeled a successful/duplicate notification.
                 raise error
+
+    def reserve_email_notification(self, obligation_id, revision, threshold, *, message):
+        """Reserve one attempt per channel/key; recipients come only from a verified owner.
+
+        Pending or failed attempts remain reserved after a process/network failure;
+        an automatic retry could deliver the same message twice. No raw address is
+        returned to API callers; the reminder runner uses it only in memory.
+        """
+        from src.auth.models import AuthUserState
+        from src.auth.security import auth_security_health
+        from .models import User
+
+        if type(threshold) is not int or threshold not in {-1, 30, 60, 90}:
+            raise StoreError(422, "invalid_notification", "无效的提醒窗口。")
+        if not auth_security_health(self.db)["enabled"]:
+            return {"status": "unverified", "reason": "认证v2未就绪，邮件收件邮箱未经验证，仅保留站内提醒。"}
+        with self.db.write_lock, self.db.session() as session:
+            obligation = session.get(Obligation, obligation_id)
+            if (obligation is None or obligation.revision != revision or obligation.status != "open"
+                    or obligation.source_kind != "manual" or not obligation.source_note.strip()):
+                return {"status": "changed"}
+            contract = session.get(Contract, obligation.contract_id)
+            if contract is None or contract.archived_at_utc or contract.owner_kind != "user":
+                return {"status": "unverified", "reason": "匿名或无有效归属记录仅保留站内提醒。"}
+            user = session.get(User, contract.owner_id)
+            state = session.get(AuthUserState, contract.owner_id)
+            if (user is None or state is None or not state.email_verified_at_utc
+                    or state.verified_email != user.email):
+                return {"status": "unverified", "reason": "合同所属账户的当前邮箱未经验证，仅保留站内提醒。"}
+            existing = session.scalar(select(Notification.id).where(
+                Notification.obligation_id == obligation_id, Notification.revision == revision,
+                Notification.threshold == threshold, Notification.channel == "email"))
+            if existing:
+                return {"status": "duplicate"}
+            identifier = str(uuid4())
+            try:
+                with session.begin_nested():
+                    session.add(Notification(id=identifier, obligation_id=obligation_id,
+                        revision=revision, threshold=threshold, channel="email", status="pending",
+                        message=str(message)[:4000], created_at_utc=utc_now()))
+                    session.flush()
+            except IntegrityError:
+                return {"status": "duplicate"}
+            return {"status": "reserved", "notification_id": identifier,
+                    "recipient": user.email, "message": str(message)[:4000]}
+
+    def finish_email_notification(self, notification_id, *, accepted):
+        """SMTP acceptance is not inbox delivery; failed/unknown attempts never auto-retry."""
+        with self.db.write_lock, self.db.session() as session:
+            notice = session.scalar(select(Notification).where(Notification.id == notification_id).with_for_update())
+            if notice is None or notice.channel != "email" or notice.status != "pending":
+                return False
+            notice.status = "accepted_by_smtp" if accepted is True else "failed_not_retried"
+            return True
 
     def list_notifications(self, principal):
         statement = self.scope(select(Notification, Obligation, Contract)
@@ -385,6 +444,7 @@ class Repository:
             return [{"id": notice.id, "obligation_id": notice.obligation_id,
                 "contract_id": contract.id, "contract_title": contract.title,
                 "revision": notice.revision, "threshold": notice.threshold,
+                "threshold_days": "已逾期（持久值-1）" if notice.threshold == -1 else notice.threshold,
                 "channel": notice.channel, "status": notice.status, "message": notice.message,
                 "due_date": obligation.due_date.isoformat(), "created_at_utc": notice.created_at_utc}
                 for notice, obligation, contract in session.execute(statement.order_by(Notification.created_at_utc.desc()))]

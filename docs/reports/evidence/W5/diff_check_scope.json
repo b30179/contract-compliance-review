@@ -1,0 +1,7 @@
+{
+  "source_and_document_diff_check_exit": 0,
+  "command": "git -c core.whitespace=cr-at-eol diff --cached --check with raw evidence/font assets excluded",
+  "full_raw_evidence_check_exit": 1,
+  "raw_diagnostics": "SQLAlchemy-generated SQL keeps trailing spaces and original pytest output keeps its final blank line; preserved as captured evidence",
+  "eol_policy": "CRLF retained where byte provenance requires it; no system Git configuration changed"
+}

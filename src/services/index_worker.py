@@ -8,11 +8,24 @@ from pathlib import Path
 import time
 
 
+_PUBLISH_RETRY_DELAYS = (0.01, 0.02, 0.04, 0.08, 0.16, 0.32)
+
+
 def publish(path: Path, result: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-    temporary.replace(path)
+    # Windows readers can briefly hold the old status file without delete
+    # sharing. Keep atomic replacement (and the last valid status) intact;
+    # retry only that transient permission failure, for at most 0.63 seconds.
+    for attempt in range(len(_PUBLISH_RETRY_DELAYS) + 1):
+        try:
+            temporary.replace(path)
+            return
+        except PermissionError:
+            if attempt == len(_PUBLISH_RETRY_DELAYS):
+                raise
+            time.sleep(_PUBLISH_RETRY_DELAYS[attempt])
 
 
 def constrain_resources() -> dict:

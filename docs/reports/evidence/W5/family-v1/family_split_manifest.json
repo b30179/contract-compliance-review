@@ -1,0 +1,120 @@
+{
+  "parameters": {
+    "version": "w5-simhash-candidate-v1",
+    "seed": 20261029,
+    "bits": 64,
+    "shingle": 3,
+    "max_hamming": 3,
+    "bands": 4,
+    "minimum_characters": 20,
+    "ratio": [
+      7,
+      1,
+      2
+    ],
+    "normalization": "NFKC then collapse Unicode whitespace; digits and punctuation retained",
+    "calibration": "exploratory uncalibrated candidate families; human validation required"
+  },
+  "source_sha256": {
+    "data/processed/ccl_train_no_leakage.jsonl": "3ae71f3412f1970305dc31c19944ecef7e7d3f77d1e1c8e877c849b958d530b0",
+    "data/processed/ccl_dev_no_leakage.jsonl": "33a4cd65d813e22bb10b5195640c13efb1153157adaa4dd8df4738e8d2a92ace",
+    "data/processed/ccl_test_no_leakage.jsonl": "08c5c363fe450cd5a4be1ed5cd24cbfb2e9355faf2969103a14b9bf2dd6bc1bd",
+    "data/processed/ccl_split_manifest.json": "91ed606b16c82175f2f83ea1abb90033294b4fbaf106e22e810e23d43904538c"
+  },
+  "source_files_unchanged": true,
+  "summary": {
+    "input_rows": 9698,
+    "exact_unique_texts": 9687,
+    "exact_duplicate_rows": 11,
+    "short_exact_only_texts": 0,
+    "candidate_pair_comparisons": 4473,
+    "accepted_similarity_edges": 18,
+    "nonnull_source_contract_ids": 0,
+    "requested_ratio": {
+      "train": 7,
+      "dev": 1,
+      "test": 2
+    },
+    "target_rows": {
+      "train": 6789,
+      "dev": 970,
+      "test": 1939
+    },
+    "actual_rows": {
+      "train": 6789,
+      "dev": 970,
+      "test": 1939
+    },
+    "allocation": "descending family size, seed+family SHA tie order, largest remaining row deficit",
+    "candidate_families": 9669,
+    "family_size_histogram": {
+      "1": 9642,
+      "2": 25,
+      "3": 2
+    },
+    "largest_family_rows": 3,
+    "original_cross_split_candidate_families": 5,
+    "new_cross_split_families": 0,
+    "split_family_counts": {
+      "train": 6760,
+      "test": 1939,
+      "dev": 970
+    },
+    "split_unique_texts": {
+      "train": 6778,
+      "dev": 970,
+      "test": 1939
+    },
+    "moved_rows": 4486,
+    "movement_matrix": {
+      "train": {
+        "train": 4727,
+        "dev": 686,
+        "test": 1363
+      },
+      "dev": {
+        "train": 693,
+        "dev": 96,
+        "test": 187
+      },
+      "test": {
+        "train": 1369,
+        "dev": 188,
+        "test": 389
+      }
+    },
+    "source_type_counts_by_split_not_gold": {
+      "train": {
+        "其他": 5341,
+        "租赁": 596,
+        "劳务": 852
+      },
+      "dev": {
+        "其他": 771,
+        "租赁": 86,
+        "劳务": 113
+      },
+      "test": {
+        "其他": 1515,
+        "租赁": 167,
+        "劳务": 257
+      }
+    }
+  },
+  "outputs_sha256": {
+    "family_split_families.json": "538f80c698e6b31658214a4d674fa2c58bb8f81fe66046c67cc4c84249c496de",
+    "family_split_pairs.json": "ae39a2fa1db83685e23c4591e3f1375d2a257c3ac4963d298a4267a0533506f8",
+    "family_split_assignments.json": "c86c5ea90aea36f258ef0657dfc292aeb34b684cf1571903543066253a7b8085",
+    "family_split_train.json": "297b1fc651d181b13200582f441954fbd853744e2182d79e912cf87f134310a7",
+    "family_split_dev.json": "b04e330437b6e7d1a403adac17b9b7969abb942918b4fa842c6cdda622fb48b1",
+    "family_split_test.json": "025186846eda2eeb7709062c29fb878f0aac8cd19266af2b381a09766e77dff0"
+  },
+  "view_format": "assignment indices; join original text by source_path+source_line and verify original_text_sha256",
+  "limitations": [
+    "Uncalibrated candidate grouping, not human-proven semantic families or final evaluation split.",
+    "NFKC/whitespace representation only affects similarity, never original SHA or text.",
+    "Connected components may chain; inspect largest families and edges before freezing.",
+    "No cross-language or template-fragment recall guarantee; all human judgments remain unfilled."
+  ],
+  "evaluation_or_model_run": false
+}

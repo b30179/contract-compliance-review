@@ -1,0 +1,19 @@
+COMMAND: .\.venv\Scripts\python.exe -B scripts/verify_w5_interactions.py --run-authorized --label cache-fixed
+{"step": "ready-anonymous", "status": "通过", "elapsed_seconds": 10.232603}
+{"step": "anonymous-txt", "status": "通过", "elapsed_seconds": 13.171234}
+{"step": "register", "status": "通过", "elapsed_seconds": 6.279247}
+{"step": "explicit-claim", "status": "通过", "elapsed_seconds": 0.835797}
+{"step": "logout", "status": "通过", "elapsed_seconds": 5.707281}
+{"step": "wrong-password", "status": "通过", "elapsed_seconds": 3.393249}
+{"step": "login", "status": "通过", "elapsed_seconds": 4.822076}
+{"step": "grouped-docx", "status": "通过", "elapsed_seconds": 14.059051}
+{"step": "library-filters-detail", "status": "通过", "elapsed_seconds": 6.559241}
+{"step": "export-unconfirmed", "status": "通过", "elapsed_seconds": 0.41027}
+{"step": "export-confirmed", "status": "通过", "elapsed_seconds": 1.507944}
+{"step": "version-comparison", "status": "失败", "elapsed_seconds": 2.961911}
+{"step": "obligations-unknown", "status": "通过", "elapsed_seconds": 3.443505}
+{"step": "delete-unconfirmed", "status": "通过", "elapsed_seconds": 3.601691}
+{"step": "soft-archive", "status": "失败", "elapsed_seconds": 30.075638}
+{"evidence": "docs/reports/evidence/W5/interaction_check_20261029_cache-fixed.json", "status_counts": {"通过": 13, "失败": 2, "未执行": 0, "未实现": 0}, "upload_attempts": 2, "review_ids": ["4d520cd9-66a5-4911-b26f-aa652dbcb3ef", "51f1e81b-bf2f-425b-9ad6-b6401f524c30"], "contract_id": "dd24d077-73c8-4286-a6ab-98b1a464ff1b", "fatal": null}
+
+EXIT_CODE: 1
