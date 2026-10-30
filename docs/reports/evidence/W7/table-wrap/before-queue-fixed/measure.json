@@ -1,0 +1,129 @@
+{
+  "phase": "before",
+  "tag": "w7-before2-20261030-new",
+  "index_root": ".runtime\\w7-ui\\w7-before2-20261030-new\\indexes\\w7-before2-20261030-new",
+  "production_writes_allowed": false,
+  "measure_method": "Yuki TreeWalker+Range line texts, safe endings [-:]",
+  "widths": [
+    {
+      "ok": true,
+      "wrapW": 570,
+      "tableW": 570,
+      "hasHScroll": false,
+      "rowCount": 1,
+      "rowH": 153,
+      "maxRowH": 153,
+      "overflowWrap": "anywhere",
+      "wordBreak": "normal",
+      "tableMinWidth": "0px",
+      "cells": [
+        {
+          "text": "北京市预拌混凝土矿物掺合料采购合同",
+          "w": 95,
+          "lines": 5,
+          "lineTexts": [
+            "北京市预",
+            "拌混凝土",
+            "矿物掺合",
+            "料采购合",
+            "同"
+          ],
+          "badBreaks": 0
+        },
+        {
+          "text": "46fc2fb4-365d-44cd-820f-2577c2198139",
+          "w": 95,
+          "lines": 6,
+          "lineTexts": [
+            "46fc2fb4",
+            "-365d-",
+            "44cd-",
+            "820f-",
+            "2577c21",
+            "98139"
+          ],
+          "badBreaks": 2
+        },
+        {
+          "text": "采购",
+          "w": 95,
+          "lines": 1,
+          "lineTexts": [
+            "采购"
+          ],
+          "badBreaks": 0
+        },
+        {
+          "text": "2026-10-26T15:46:40.710383+00:00",
+          "w": 95,
+          "lines": 6,
+          "lineTexts": [
+            "2026-",
+            "10-",
+            "26T15:4",
+            "6:40.710",
+            "383+00:",
+            "00"
+          ],
+          "badBreaks": 2
+        },
+        {
+          "text": "1",
+          "w": 95,
+          "lines": 1,
+          "lineTexts": [
+            "1"
+          ],
+          "badBreaks": 0
+        },
+        {
+          "text": "anonymous",
+          "w": 95,
+          "lines": 2,
+          "lineTexts": [
+            "anonymo",
+            "us"
+          ],
+          "badBreaks": 1
+        }
+      ],
+      "width": 1440,
+      "screenshot": "docs\\reports\\evidence\\W7\\table-wrap\\before-queue-fixed\\dashboard-1440.png"
+    }
+  ],
+  "pages": [
+    {
+      "route": "08-auth-library",
+      "http_status": 200,
+      "body_chars": 788,
+      "minimum_chars": 758.52,
+      "row_heights": [
+        90
+      ],
+      "iframe_count": 0,
+      "pass": true,
+      "screenshot": "docs\\reports\\evidence\\W7\\table-wrap\\before-queue-fixed\\08-auth-library.png"
+    },
+    {
+      "route": "09-obligation",
+      "http_status": 200,
+      "body_chars": 722,
+      "minimum_chars": 693.84,
+      "row_heights": [
+        48,
+        48
+      ],
+      "iframe_count": 0,
+      "pass": true,
+      "screenshot": "docs\\reports\\evidence\\W7\\table-wrap\\before-queue-fixed\\09-obligation.png"
+    }
+  ],
+  "startup_ui_latency": {
+    "elapsed_s": 0.03097420000085549,
+    "status": 200
+  },
+  "db_before_equals_after": true,
+  "blocked_write_verbs": [],
+  "completed": true,
+  "all_pass": true
+}

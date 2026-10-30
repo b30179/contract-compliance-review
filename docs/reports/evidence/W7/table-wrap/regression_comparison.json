@@ -1,0 +1,36 @@
+{
+  "regression_tables": [
+    {
+      "route": "08-auth-library",
+      "before_heights": [
+        90
+      ],
+      "after_heights": [
+        90
+      ],
+      "unchanged": true,
+      "empty_state_only": false
+    },
+    {
+      "route": "09-obligation",
+      "before_heights": [
+        48,
+        48
+      ],
+      "after_heights": [
+        48,
+        48
+      ],
+      "unchanged": true,
+      "empty_state_only": false
+    }
+  ],
+  "initial_attempt": {
+    "path": "before/measure.json",
+    "valid": false,
+    "reason": "Harness replaced mounted lifespan, preventing Gradio queue startup. Exit1 with zero measurements; historical all_pass=true was an empty-all bug and must be ignored."
+  },
+  "corrected_before": "before-queue-fixed/measure.json",
+  "after": "after/measure.json",
+  "all_pass": true
+}

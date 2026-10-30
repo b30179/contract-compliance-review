@@ -237,14 +237,13 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
             status = gr.HTML(elem_id="dashboard-status", elem_classes="od-html")
             gr.Markdown("## 审查业务状态")
             metrics = gr.HTML(pending(), elem_id="dashboard-metrics", elem_classes="od-html")
-            with gr.Row(elem_classes="od-grid-2"):
-                with gr.Column(elem_classes="panel", min_width=0):
-                    gr.Markdown("## 最近合同记录\n当前身份可访问的真实入库合同。")
-                    contracts = gr.HTML(pending(), elem_id="dashboard-contracts", elem_classes="od-html")
-                with gr.Column(elem_classes="panel", min_width=0):
-                    gr.Markdown("## 履约与通知")
-                    reminders = gr.HTML(elem_id="dashboard-reminders", elem_classes="od-html")
-                    gr.HTML('<a class="btn btn-secondary" href="/ui/09-obligation/">查看履约提醒</a>', elem_classes="od-html")
+            with gr.Column(elem_classes="panel", min_width=0):
+                gr.Markdown("## 最近合同记录\n当前身份可访问的真实入库合同。")
+                contracts = gr.HTML(pending(), elem_id="dashboard-contracts", elem_classes="od-html")
+            with gr.Column(elem_classes="panel", min_width=0):
+                gr.Markdown("## 履约与通知")
+                reminders = gr.HTML(elem_id="dashboard-reminders", elem_classes="od-html")
+                gr.HTML('<a class="btn btn-secondary" href="/ui/09-obligation/">查看履约提醒</a>', elem_classes="od-html")
             with gr.Accordion("数字来源与统计口径", open=False):
                 source = gr.JSON(value={})
             refresh = gr.Button("刷新仪表板", elem_id="dashboard-refresh")
