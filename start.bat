@@ -4,6 +4,10 @@ chcp 65001 >nul
 cd /d "%~dp0"
 if errorlevel 1 exit /b 1
 
+rem All comments in this file stay ASCII: cmd.exe parses bytes with the active
+rem code page and multi-byte comment lines can be split into bogus commands.
+rem Chinese output is printed by scripts\preflight_env.py instead.
+
 if not exist ".runtime\tmp" mkdir ".runtime\tmp"
 set "TEMP=%~dp0.runtime\tmp"
 set "TMP=%TEMP%"
@@ -25,6 +29,17 @@ if not defined CONTRACT_REVIEW_LLM_PROVIDER set "CONTRACT_REVIEW_LLM_PROVIDER=de
 rem Model/protocol/base URL defaults are selected together by LLMConfig.
 rem This script supplies no key and grants no request or spending authorization.
 
+rem ---- optional .env loading ----
+rem Existing environment variables win; .env only fills the gaps.
+rem Delayed expansion stays off so passwords keep their exclamation marks.
+if not exist ".env" goto env_done
+echo [W4] reading .env
+for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do (
+    if not "%%~A"=="" if not "%%~B"=="" if not defined %%~A set "%%~A=%%~B"
+)
+:env_done
+
+rem ---- conda (optional now, no longer a hard requirement) ----
 if defined CONDA_BAT goto conda_found
 for /f "delims=" %%I in ('where conda.bat 2^>nul') do if not defined CONDA_BAT set "CONDA_BAT=%%I"
 if defined CONDA_BAT goto conda_found
@@ -32,26 +47,33 @@ for /f "delims=" %%I in ('where conda.exe 2^>nul') do if exist "%%~dpI..\condabi
 if defined CONDA_BAT goto conda_found
 if exist "%ProgramData%\anaconda3\condabin\conda.bat" set "CONDA_BAT=%ProgramData%\anaconda3\condabin\conda.bat"
 if defined CONDA_BAT goto conda_found
-echo [W3] Conda not found. Set CONDA_BAT to the full path of condabin\conda.bat.
-exit /b 1
+echo [W4] conda not found; skipping activation and using the project .venv.
+goto venv_check
 
 :conda_found
 if not exist "%CONDA_BAT%" (
-    echo [W3] CONDA_BAT does not point to an existing file.
-    exit /b 1
+    echo [W4] CONDA_BAT points to a missing file; skipping activation.
+    goto venv_check
 )
 call "%CONDA_BAT%" activate base
-if errorlevel 1 exit /b 1
-echo [W3] Conda base activated.
+if errorlevel 1 (
+    echo [W4] conda base activation failed; continuing with the project .venv.
+) else (
+    echo [W4] conda base activated.
+)
 
+:venv_check
 if not exist "%~dp0.venv\Scripts\python.exe" (
-    echo [W3] Project environment missing. Run Python 3.11+ with: python -B scripts\bootstrap.py
+    echo [W4] Project environment missing. Run with Python 3.11+: python -B scripts\bootstrap.py
     exit /b 1
 )
 call "%~dp0.venv\Scripts\activate.bat"
 if errorlevel 1 exit /b 1
 if not defined CONTRACT_REVIEW_PORT set "CONTRACT_REVIEW_PORT=17860"
-echo [W3] Starting contract review at http://127.0.0.1:%CONTRACT_REVIEW_PORT%
-echo [W3] Index preparation status is shown in the upload page. First preparation may take several minutes.
+if not defined CONTRACT_REVIEW_HOST set "CONTRACT_REVIEW_HOST=127.0.0.1"
+
+rem ---- preflight: database / JWT / OCR / bind address ----
+"%~dp0.venv\Scripts\python.exe" -B scripts\preflight_env.py
+
 "%~dp0.venv\Scripts\python.exe" -B -m src.api.app
 exit /b %errorlevel%

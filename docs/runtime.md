@@ -21,7 +21,83 @@ cmd /d /c start.bat
 本机 Windows 的排除范围 `7774..7873` 包含 7860，故默认使用 17860；没有更改系统排除范围。
 [port_exclusion.txt](reports/evidence/W3/port_exclusion.txt)保存实际输出。
 可在当前启动进程设置 `CONTRACT_REVIEW_PORT`，范围为 1024–65535；端口不可用时不结束占用它的其他进程。
-只绑定 `127.0.0.1`，不开放 Gradio 分享链接。
+默认只绑定 `127.0.0.1`，不开放 Gradio 分享链接；需要被外部访问时用 `CONTRACT_REVIEW_HOST` 显式改成 `0.0.0.0`，脚本会打印警告。
+
+## 环境变量总表
+
+所有配置都只从进程环境读取，代码里不加载 `.env` 文件。`start.bat` 会读项目根目录的 `.env`
+（已存在的同名环境变量优先，`.env` 只补空缺），模板见根目录 `env.example`，复制成 `.env` 再填。
+`.env` 已被 `.gitignore` 忽略，真实密码和密钥不进版本库。
+
+**全部留空也能启动**：此时只有匿名审查可用，注册/登录/个人库/履约提醒/统计会明确返回 503，
+而不是静默降级或假装成功。`start.bat` 启动前跑 `scripts/preflight_env.py`，把缺什么、哪条功能不可用
+用中文讲清楚；它只是提示，不阻止启动。
+
+### 服务与监听
+
+|变量|默认|说明|
+|---|---|---|
+|`CONTRACT_REVIEW_PORT`|`17860`|1024–65535；不结束占用该端口的其他进程|
+|`CONTRACT_REVIEW_HOST`|`127.0.0.1`|只接受 `127.0.0.1` / `localhost` / `0.0.0.0` / `::`|
+
+### 数据库（MySQL 8.0+）
+
+二选一：完整给 `CONTRACT_REVIEW_DB_*`，或者给一个 `CONTRACT_REVIEW_DATABASE_URL`。
+代码硬校验：只允许 `mysql+pymysql`、库名必须是 `contract_review`、host 只能是 `127.0.0.1` 或 `localhost`
+（`src/persistence/database.py:40-45`）。
+
+|变量|默认|说明|
+|---|---|---|
+|`CONTRACT_REVIEW_DB_HOST`|`127.0.0.1`|只允许本机|
+|`CONTRACT_REVIEW_DB_PORT`|`3306`||
+|`CONTRACT_REVIEW_DB_USER`|`root`||
+|`CONTRACT_REVIEW_DB_NAME`|`contract_review`|写死必须是这个库名|
+|`CONTRACT_REVIEW_DB_PASSWORD`|无|**必须显式设置**，空密码也要给|
+|`CONTRACT_REVIEW_DATABASE_URL`|无|完整 URL，给了它就不用上面五项|
+
+只要设置了任意一个 `CONTRACT_REVIEW_DB_*` 却没给 `PASSWORD`，启动会报
+`503 database_configuration`（「分段数据库配置缺少 CONTRACT_REVIEW_DB_PASSWORD；空密码也须显式设置。」），
+不会静默退回无库模式。
+
+注意 cmd 无法把变量设成空字符串：真的用空密码时请改用 `CONTRACT_REVIEW_DATABASE_URL=mysql+pymysql://root:@127.0.0.1:3306/contract_review`，
+或者在 `.env` 里写 `CONTRACT_REVIEW_DB_PASSWORD=` 时接受 preflight 的提示（`Database.from_environment` 仍会拒）。
+
+### JWT 密钥（功能⑥ 的硬门槛）
+
+|变量|默认|说明|
+|---|---|---|
+|`CONTRACT_REVIEW_JWT_SECRET`|无|**必须 ≥ 32 字节**|
+
+不足 32 字节时 `src/auth/service.py:68-70` 直接抛 `StoreError(503, "authentication_unconfigured", ...)`，
+注册、登录、个人库、履约提醒、统计整条链路不可用，只剩匿名审查。
+生成：`python -c "import secrets;print(secrets.token_urlsafe(48))"`。换密钥会让所有现有登录态失效。
+
+`CONTRACT_REVIEW_JWT_EPHEMERAL` **服务端不读**，只有 `scripts/` 下的验收脚本自己设置它。
+
+### OCR（可选，默认关）
+
+|变量|默认|说明|
+|---|---|---|
+|`CONTRACT_REVIEW_OCR_ENABLED`|`0`|只有 `1` 才启用；有文字层的 PDF 永远直抽，不走 OCR|
+|`CONTRACT_REVIEW_OCR_MODEL_ROOT`|`.runtime/ocr-models`|模型目录|
+|`CONTRACT_REVIEW_OCR_EXTRA_LIBS`|`.runtime/ocr-extras`|额外库目录|
+|`CONTRACT_REVIEW_OCR_CPU_THREADS`|`8`|实测 8 线程比 4 线程快|
+|`CONTRACT_REVIEW_OCR_PAGE_TIMEOUT`|`120`|单页识别超时（秒）|
+|`CONTRACT_REVIEW_OCR_STARTUP_TIMEOUT`|`180`|启动预算（秒）；表格模型与基础模型**共用**这一个预算|
+
+### 邮件提醒（可选，默认关）
+
+|变量|默认|说明|
+|---|---|---|
+|`CONTRACT_REVIEW_SMTP_ENABLED`|`0`|必须与 `APPROVED` **同时**为 `1` 才真发信|
+|`CONTRACT_REVIEW_SMTP_APPROVED`|`0`||
+|`CONTRACT_REVIEW_SMTP_HOST`|空||
+|`CONTRACT_REVIEW_SMTP_PORT`|`587`||
+|`CONTRACT_REVIEW_SMTP_FROM`|空|发件人|
+|`CONTRACT_REVIEW_SMTP_USERNAME`|空|也接受 `..._USER`|
+|`CONTRACT_REVIEW_SMTP_PASSWORD`|空||
+|`CONTRACT_REVIEW_SMTP_SECURITY`|`starttls`|`starttls` / `ssl` / `none`|
+|`CONTRACT_REVIEW_SMTP_TIMEOUT_SECONDS`|`5`||
 
 ## 索引准备与输入边界
 
@@ -91,16 +167,19 @@ W1 首次错误保存在 `docs/reports/evidence/start_attempt1.log`，不是当�
 脚本保留已有 `.venv`，缺失时以 `--system-site-packages --without-pip` 创建，在项目环境安装 `requirements.txt`。
 基础 Python 需已有 pip；缺依赖时需访问官方 PyPI。日志写 `docs/reports/evidence/bootstrap.log`，不安装全局包。
 
-`start.bat` 先激活 conda base，再激活项目 `.venv` 并显式使用项目 Python。
+`start.bat` 先尝试激活 conda base（**可选**，找不到 conda 就跳过并继续），再激活项目 `.venv` 并显式使用项目 Python。
 本机 base Python 为 3.10.9，不能代替项目解释器。脚本通过 PATH 查找 conda，并有 `C:\ProgramData\anaconda3` 回退；
 换机器可设置 `CONDA_BAT` 为实际 `condabin\conda.bat`。
+conda 不再是硬依赖：没有 conda 的机器只要 `.venv` 就绪就能启动。
+启动前会跑 `scripts/preflight_env.py` 报告数据库 / JWT / OCR / 监听地址的实际状态。
 
 临时文件和 pip/Gradio/Hugging Face 缓存均进入项目 `.runtime`，关闭字节码、Gradio 统计与 LangSmith tracing。
 脚本只修改当前进程环境，不改系统配置。
 
 Gradio 固定 6.19.0，主题与 CSS 放 `mount_gradio_app()` 或 `launch()`，不照搬 4.x 的 `Blocks` 参数。
-三Tab用 File、只读 Dataframe、Markdown 与折叠 JSON；风险分布是实际计数表，未提前实现 W4 图表。
-OCR、大型模型权重、登录、个人合同库、版本与提醒均未实施。
+三Tab用 File、只读 Dataframe、Markdown 与折叠 JSON；风险分布是实际计数表。
+登录、个人合同库、履约提醒、版本与统计已在 W4–W5 实现，见上文环境变量总表的数据库与 JWT 两节。
+OCR 已实现但默认关闭；大型模型权重不进版本库，需预置到 `CONTRACT_REVIEW_OCR_MODEL_ROOT`。
 
 ## 可选 LLM 与真实补测
 

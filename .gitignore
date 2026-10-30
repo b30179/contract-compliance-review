@@ -16,6 +16,12 @@ __pycache__/
 venv/
 env/
 
+# ---------- 本机环境变量（真实密码/密钥，绝不进库）----------
+.env
+.env.local
+*.env
+!env.example
+
 # ---------- 运行时产物（LLM 请求账本 / 探测记录 / 缓存）----------
 .runtime/
 logs/
