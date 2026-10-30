@@ -5,6 +5,7 @@ import contextlib
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import sys
 import time
@@ -29,6 +30,51 @@ def table_rows(html):
         rows.append(values)
     if not rows or not cells:raise ValueError('OCR表格为空')
     return rows,cells
+
+
+def table_body(rows,cells):
+    """Change signature reading order only; preserve every cell and its spans."""
+    row_major='\n'.join('\t'.join(row) for row in rows)
+    occupied=set();anchors=[];width=0
+    for cell in cells:
+        row=cell['row'];col=0
+        while (row,col) in occupied:col+=1
+        end=col+cell['colspan'];width=max(width,end)
+        for rr in range(row,row+cell['rowspan']):
+            for cc in range(col,end):occupied.add((rr,cc))
+        anchors.append((row,col,end,cell['text']))
+    if width not in (2,4) or len(rows)<2:return row_major
+    middle=width//2
+    if any(col<middle<end for _,col,end,_ in anchors):return row_major
+    head=[a for a in anchors if a[0]==0]
+    if len(head)!=2 or head[0][1:3]!=(0,middle) or head[1][1:3]!=(middle,width):return row_major
+    first=[re.sub(r'[\s：:（）()章签字盖章]+','',text) for row,_,_,text in anchors if row==0]
+    pairs=(('出卖人','买受人'),('卖方','买方'),('甲方','乙方'),('出租人','承租人'),('委托人','受托人'))
+    if tuple(first) not in pairs:return row_major
+    sides=[[a for a in anchors if (a[1]<middle)==left] for left in (True,False)]
+    signature_fields=('章','签字','代表人','住所','营业执照','开户银行','税号','邮政编码','电话','传真')
+    if any(sum(field in ''.join(a[3] for a in side[1:]) for field in signature_fields)<2 for side in sides):return row_major
+    paragraphs=[]
+    for side in sides:
+        lines=[]
+        for row in range(len(rows)):
+            values=[text for rr,_,_,text in side if rr==row]
+            if values:lines.append('\t'.join(values))
+        paragraphs.append('\n'.join(lines))
+    return '\n\n'.join(paragraphs)
+
+
+def structure_result(result):
+    parts=[];tables=[]
+    for page in result:
+        for block in page.get('parsing_res_list') or []:
+            label=getattr(block,'label','');content=str(getattr(block,'content','') or '')
+            if label=='table':
+                rows,cells=table_rows(content)
+                tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
+                parts.append(table_body(rows,cells))
+            elif content.strip():parts.append(content)
+    return {'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True}
 
 
 def make_engine(engine,config):
@@ -72,16 +118,7 @@ def predict(engine,pipe,path):
         result,_=pipe(image)
         return {'text':'\n'.join(r[1] for r in result or []),'tables':[],'layout_reconstructed':False}
     result=list(pipe.predict(image,use_table_orientation_classify=False,markdown_ignore_labels=[]))
-    parts=[];tables=[]
-    for page in result:
-        for block in page.get('parsing_res_list') or []:
-            label=getattr(block,'label','');content=str(getattr(block,'content','') or '')
-            if label=='table':
-                rows,cells=table_rows(content)
-                tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
-                parts.append('\n'.join('\t'.join(row) for row in rows))
-            elif content.strip():parts.append(content)
-    return {'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True}
+    return structure_result(result)
 
 
 def main():

@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "standard_CER_le_9_5": true,
+    "signature_token_counts_match": true,
+    "characters_preserved": true,
+    "amount_span_positions_74_of_74": true,
+    "amount_tokens_19_of_19": true
+  },
+  "all_pass": true,
+  "command": ".venv/Scripts/python.exe -B scripts/w8_ocr_benchmark.py --phase a --output docs/reports/evidence/W8/<new>.json",
+  "unit_summary": {
+    "command": ".venv/Scripts/python.exe -B -m pytest tests/test_w8_ocr_order.py tests/test_w7_ocr_fallback.py -q --tb=short",
+    "passed": 26,
+    "failed": 0,
+    "seconds": 29.87,
+    "source": "current turn terminal, not a fabricated raw log"
+  },
+  "baseline": {
+    "passed": 418,
+    "subtests_passed": 222,
+    "failed": 0,
+    "seconds": 308.12,
+    "source": "current turn full pytest terminal; task 316/160 is stale"
+  }
+}
