@@ -1,0 +1,80 @@
+# 合同合规审查系统 —— 一键起 app + MySQL
+#
+# 用法：
+#   1. 复制 env.example 成 .env，至少填 CONTRACT_REVIEW_DB_PASSWORD 和
+#      CONTRACT_REVIEW_JWT_SECRET（≥32 字节）。compose 会自动读 .env。
+#   2. 确认 data/processed/laws.jsonl 在位（55MB，法规源，不在版本库里）：
+#        python -B scripts/preprocess_data.py
+#   3. docker compose up -d --build
+#   4. 打开 http://127.0.0.1:17860
+#
+# 索引快照 data/indexes/laws-chroma（2.5GB）用命名卷挂进去：首次启动会在容器里
+# 全量重建一次（约 8 分钟 / 23,039 条），之后每天秒级复用。宿主机上已经建好的
+# 那份是旧格式快照，复用不了，别指望它省时间。
+#
+# 数据目录一律 bind mount，不 COPY 进镜像：data/ 全部被 .gitignore 忽略，
+# 镜像里本来就没有。
+
+name: contract-review
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: contract-review-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${CONTRACT_REVIEW_DB_PASSWORD:?请先在 .env 里设置 CONTRACT_REVIEW_DB_PASSWORD}
+      MYSQL_DATABASE: contract_review
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot",
+             "-p${CONTRACT_REVIEW_DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    # 只给 app 用，不对外暴露 3306；要本机连库调试再取消注释。
+    # ports:
+    #   - "127.0.0.1:3306:3306"
+
+  app:
+    build: .
+    container_name: contract-review-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      CONTRACT_REVIEW_PORT: "17860"
+      # 容器内必须绑 0.0.0.0，否则宿主机映射不进来。
+      CONTRACT_REVIEW_HOST: "0.0.0.0"
+      # 服务名 mysql 是单标签主机名，Database 的白名单放行；带点的域名一律拒绝。
+      CONTRACT_REVIEW_DB_HOST: mysql
+      CONTRACT_REVIEW_DB_PORT: "3306"
+      CONTRACT_REVIEW_DB_USER: root
+      CONTRACT_REVIEW_DB_NAME: contract_review
+      CONTRACT_REVIEW_DB_PASSWORD: ${CONTRACT_REVIEW_DB_PASSWORD:?请先在 .env 里设置 CONTRACT_REVIEW_DB_PASSWORD}
+      CONTRACT_REVIEW_JWT_SECRET: ${CONTRACT_REVIEW_JWT_SECRET:?请先在 .env 里设置 CONTRACT_REVIEW_JWT_SECRET（≥32 字节）}
+      CONTRACT_REVIEW_OCR_ENABLED: ${CONTRACT_REVIEW_OCR_ENABLED:-0}
+      CONTRACT_REVIEW_LLM_ENABLED: ${CONTRACT_REVIEW_LLM_ENABLED:-0}
+      CONTRACT_REVIEW_LLM_APPROVED: ${CONTRACT_REVIEW_LLM_APPROVED:-0}
+      CONTRACT_REVIEW_LLM_PROVIDER: ${CONTRACT_REVIEW_LLM_PROVIDER:-deepseek}
+      CONTRACT_REVIEW_LLM_API_KEY: ${CONTRACT_REVIEW_LLM_API_KEY:-}
+    ports:
+      - "127.0.0.1:17860:17860"
+    volumes:
+      # 法规源（读）：55MB，必须先在宿主机上生成。
+      - ./data/processed:/app/data/processed:ro
+      # 索引快照（读写）：放命名卷，容器重建不丢。
+      - laws-index:/app/data/indexes
+      # 上传件与报告（读写）：留在宿主机，方便直接看文件。
+      - ./data/reviews:/app/data/reviews
+
+volumes:
+  mysql-data:
+  laws-index:

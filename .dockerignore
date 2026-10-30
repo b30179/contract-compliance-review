@@ -1,0 +1,21 @@
+# 镜像里只要代码、依赖清单和界面资源；数据、环境、缓存、证据一律不进镜像。
+.venv/
+venv/
+env/
+.runtime/
+data/
+docs/reports/
+docs/design/history/
+docs/design/od_logs/
+logs/
+.git/
+.env
+*.env
+!env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+Thumbs.db

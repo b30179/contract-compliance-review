@@ -85,3 +85,21 @@ def test_invalid_segmented_configuration_has_safe_errors(field, value):
             Database.from_environment()
     assert caught.value.code == "database_configuration"
     assert password not in caught.value.message
+
+
+@pytest.mark.parametrize("host", ["mysql", "db", "contract-review-mysql"])
+def test_container_service_names_are_accepted_as_database_hosts(host):
+    """docker compose 用单标签服务名连库；白名单要放行，否则容器里起不来。"""
+    target = URL.create("mysql+pymysql", username="fixture", password="pw", host=host,
+                        database="contract_review")
+    assert Database(target)._url.host == host
+
+
+@pytest.mark.parametrize("host", ["host.docker.internal", "evil.example.com", "mysql.example.com", "10.0.0.5"])
+def test_dotted_or_remote_hosts_are_still_refused(host):
+    """带点的域名和远程 IP 一律拒绝，避免把凭据发给外部主机。"""
+    target = URL.create("mysql+pymysql", username="fixture", password="pw", host=host,
+                        database="contract_review")
+    with pytest.raises(StoreError) as caught:
+        Database(target)
+    assert caught.value.code == "database_configuration"

@@ -99,6 +99,37 @@ cmd /d /c start.bat
 |`CONTRACT_REVIEW_SMTP_SECURITY`|`starttls`|`starttls` / `ssl` / `none`|
 |`CONTRACT_REVIEW_SMTP_TIMEOUT_SECONDS`|`5`||
 
+## 容器化部署（docker compose）
+
+仓库根目录有 `Dockerfile`、`.dockerignore`、`docker-compose.yml`，起 app + MySQL 两个服务。
+
+前提：宿主机上已有 `data/processed/laws.jsonl`（55MB 法规源，被 `.gitignore` 忽略，不进镜像）。
+缺它就跑 `python -B scripts/preprocess_data.py`；没有它索引建不起来，`/api/health` 会一直 `preparing`。
+
+步骤：
+
+1. `copy env.example .env`，至少填 `CONTRACT_REVIEW_DB_PASSWORD` 与 `CONTRACT_REVIEW_JWT_SECRET`（≥32 字节）。
+   compose 自动读 `.env`；缺任一项 `docker compose up` 会直接报错停下，不会带着空密码起来。
+2. `docker compose up -d --build`
+3. `http://127.0.0.1:17860`
+
+几个刻意的选择：
+
+- **容器内 `CONTRACT_REVIEW_HOST=0.0.0.0`**，否则端口映射不进来；宿主机侧只发布到 `127.0.0.1:17860`，
+  不默认对局域网开放。要给外人访问就自己改 `ports` 那行。
+- **`CONTRACT_REVIEW_DB_HOST=mysql`**（compose 服务名）。`Database` 的主机白名单放行本机回环地址
+  与单标签容器主机名，带点的域名一律拒绝，避免把凭据发给外部主机。
+- **先迁移再起服务**：`scripts/container_entrypoint.py` 跑完 `CREATE DATABASE IF NOT EXISTS` → 业务结构
+  `schema_version=1` → 认证结构 `schema_version=2`，再交给 `src.api.app`。`src.api.app` 自己不做迁移，
+  少了这步起来就是 `migration_required` 空壳。两步都幂等，重复启动不动数据。
+- **索引快照挂命名卷 `laws-index`**：首次启动会在容器内全量重建一次（约 8 分钟 / 23,039 条），之后每天秒级复用。
+  宿主机 `data/indexes/laws-chroma` 里那份是旧格式快照（没有 `fingerprint_version`），复用不了，别指望省时间。
+- **`data/processed` 只读挂载、`data/reviews` 读写挂载**，都留在宿主机；`data/` 全在 `.gitignore` 里，镜像里本来就没有。
+- **镜像默认不装 OCR**：`requirements-ocr.txt`（paddleocr + paddlepaddle）单独一份，带 756MB 模型权重，
+  只在 `CONTRACT_REVIEW_OCR_ENABLED=1` 时才需要。要扫描件支持得自己扩镜像。
+
+MySQL 容器不对外暴露 3306（`ports` 注释掉了）；要在宿主机连库调试再取消注释。
+
 ## 索引准备与输入边界
 
 启动后单任务后台准备当日法规索引，页面刷新“准备中/已就绪/失败”；首次缺失可自建，不要求用户先跑 CLI。

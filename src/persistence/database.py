@@ -32,6 +32,18 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _local_or_container_host(host) -> bool:
+    """本机回环地址，或 docker compose 里的单标签服务名（如 mysql、db）。
+
+    带点的域名一律拒绝，避免把凭据发给外部主机。
+    """
+    if not isinstance(host, str) or not host:
+        return False
+    if host in {"127.0.0.1", "localhost"}:
+        return True
+    return re.fullmatch(r"[a-z][a-z0-9-]{0,30}", host) is not None
+
+
 class Database:
     """Production accepts only this project's local MySQL database."""
     _MIGRATION_CHECKSUM = hashlib.sha256(b"contract-review-w4-initial-schema-v1").hexdigest()
@@ -43,8 +55,8 @@ class Database:
         self.write_lock = threading.RLock()
         if self._url is not None and not fixture:
             if (self._url.drivername != "mysql+pymysql" or self._url.database != "contract_review"
-                    or self._url.host not in {"127.0.0.1", "localhost"}):
-                raise StoreError(503, "database_configuration", "数据库只允许本机 mysql+pymysql 的 contract_review 库。")
+                    or not _local_or_container_host(self._url.host)):
+                raise StoreError(503, "database_configuration", "数据库只允许本机或容器内服务名的 mysql+pymysql 的 contract_review 库。")
 
     @classmethod
     def from_environment(cls):
