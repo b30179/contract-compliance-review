@@ -108,3 +108,17 @@ service/consulting→劳务。买卖双方或采购/销售方向不明时归其�
 活动法规索引仅收`china-law-mcp`且`raw_fields.status==law_metadata.status==现行有效`，publish/effective/version日期都可解析且不晚于审查日。未知时效的CCL法规不自动继承状态。索引按源SHA、日期、向量参数和过滤策略分目录；向量是2048维char2–4 HashingVectorizer词法向量，不调用模型或API。相似度≥0.12且真实2-gram重合≥3才接受候选；不足top-k不回填。法律状态仅是来源快照，未认证为联网最新时效。
 
 W2验证的完整输出及进程计时在 `docs/reports/evidence/W2/`，对应报告为 `docs/reports/W2_report.md`。
+
+## W7 可选OCR运行态（不改既有processed或金标准）
+
+`load_contract`为PDF逐页生成以下字段，已追加到 `AgentState(total=False)`；本次派生来源不沿用JSON里自报的OCR属性。文字层偏移仍基于未改写的pypdf结果，OCR页偏移基于明确声明的模型派生正文。
+
+|字段|真实含义|
+|---|---|
+|`input_text_source`|`text_layer` / `mixed_ocr` / `ocr_only`；TXT/DOCX/JSON固定text_layer|
+|`input_ocr_pages`|页号、text_layer/ocr/not_reviewed、有效字符数或实际引擎、structure_lost、渲染器/DPI/图像SHA；缺失值保持null|
+|`input_ocr_tables`|结构主路原HTML、行单元格、rowspan/colspan、页号及引擎；verified=false，非人工金标准|
+|`input_unreviewed_pages`|关闭OCR时未读图像的页号；开启后任一扫描页识别失败则拒绝整次读取|
+|`structure_lost`|实际Rapid降级时为true；不因只打开配置就标OCR成功|
+
+新字段由已有JSON审查结果保存，不增SQL列；历史审查不重算。详见 [OCR运行说明](ocr_runtime.md)。

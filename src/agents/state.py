@@ -75,6 +75,11 @@ class AgentState(TypedDict, total=False):
     rag_index_path: str
     top_k: int
     input_warnings: list[str]
+    input_text_source: str
+    input_ocr_pages: list[dict[str, Any]]
+    input_ocr_tables: list[dict[str, Any]]
+    input_unreviewed_pages: list[int]
+    structure_lost: bool
     input_path: str
     input_format: str
     input_sha256: str

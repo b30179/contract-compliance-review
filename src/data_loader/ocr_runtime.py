@@ -1,0 +1,203 @@
+"""Opt-in, offline OCR workers. Importing this module never imports a model."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import queue
+import subprocess
+import sys
+import threading
+import time
+from uuid import uuid4
+
+ROOT=Path(__file__).resolve().parents[2]
+MODEL_NAMES=('PP-DocLayout_plus-L','PP-OCRv5_mobile_det','PP-OCRv5_mobile_rec',
+             'PP-LCNet_x1_0_table_cls','SLANeXt_wired','SLANet_plus',
+             'RT-DETR-L_wired_table_cell_det','RT-DETR-L_wireless_table_cell_det')
+
+
+class OcrUnavailable(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class OcrSettings:
+    enabled: bool=False
+    model_root: str=str(ROOT/'.runtime/ocr-models')
+    extra_libs: str=str(ROOT/'.runtime/ocr-extras')
+    page_timeout: float=120
+    startup_timeout: float=180
+    cpu_threads: int=8
+
+    @classmethod
+    def from_environment(cls):
+        try:
+            timeout=float(os.environ.get('CONTRACT_REVIEW_OCR_PAGE_TIMEOUT','120'))
+            startup=float(os.environ.get('CONTRACT_REVIEW_OCR_STARTUP_TIMEOUT','180'))
+            threads=int(os.environ.get('CONTRACT_REVIEW_OCR_CPU_THREADS','8'))
+            if not 1<=timeout<=120 or not 1<=startup<=300 or not 1<=threads<=8:raise ValueError()
+        except (ValueError,TypeError):
+            raise OcrUnavailable('OCR时间/线程配置无效；未加载模型。') from None
+        return cls(os.environ.get('CONTRACT_REVIEW_OCR_ENABLED')=='1',
+                   os.environ.get('CONTRACT_REVIEW_OCR_MODEL_ROOT',str(ROOT/'.runtime/ocr-models')),
+                   os.environ.get('CONTRACT_REVIEW_OCR_EXTRA_LIBS',str(ROOT/'.runtime/ocr-extras')),timeout,startup,threads)
+
+
+class _Worker:
+    def __init__(self,engine,settings):
+        self.engine,self.settings=engine,settings
+        self.state='not_started';self.reason='尚未预热';self.init_seconds=None
+        self.process=None;self.responses=queue.Queue();self.started=threading.Event()
+        self._log=None;self._closed=False
+        self._lifecycle_lock=threading.Lock()
+
+    def start(self):
+        with self._lifecycle_lock:
+            if self._closed:return
+            self._start()
+
+    def _start(self):
+        self.state='preparing';self.reason='模型在独立进程预热中'
+        folder=ROOT/'.runtime/ocr-workers';folder.mkdir(parents=True,exist_ok=True)
+        self._log=(folder/(self.engine+'-'+str(uuid4())+'.stderr.txt')).open('wb')
+        env={k:v for k,v in os.environ.items() if not any(s in k.upper() for s in ('API_KEY','JWT_SECRET','PASSWORD','DATABASE_URL','SMTP','PROXY'))}
+        env.update(PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8',NO_PROXY='*',OMP_NUM_THREADS='1',
+                   OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',HF_HUB_OFFLINE='1',PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK='True',
+                   PADDLE_PDX_CACHE_HOME=str(folder/'cache'),HF_HOME=str(folder/'huggingface'),XDG_CACHE_HOME=str(folder/'cache'))
+        flags=(subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS) if os.name=='nt' else 0
+        try:
+            self.process=subprocess.Popen([sys.executable,'-B','-m','src.data_loader.ocr_worker','--engine',self.engine],
+                cwd=ROOT,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=self._log,
+                text=True,encoding='utf-8',creationflags=flags)
+            self.process.stdin.write(json.dumps({'model_root':self.settings.model_root,'extra_libs':self.settings.extra_libs,
+                                               'cpu_threads':self.settings.cpu_threads})+'\n');self.process.stdin.flush()
+            threading.Thread(target=self._listen,daemon=True).start()
+            threading.Thread(target=self._startup_deadline,daemon=True).start()
+        except Exception:
+            self.state='failed';self.reason='OCR工作进程启动失败';self.started.set()
+
+    def _listen(self):
+        try:
+            for line in self.process.stdout:
+                try:message=json.loads(line)
+                except (ValueError,TypeError):continue
+                if self._closed:break
+                if message.get('type')=='ready':
+                    self.state='ready';self.reason='模型已加载，离线工作进程就绪';self.init_seconds=message.get('init_seconds');self.started.set()
+                elif message.get('type')=='startup_error':
+                    self.state='failed';self.reason=message.get('message','OCR初始化失败');self.started.set()
+                elif message.get('type')=='result':self.responses.put(message)
+        finally:
+            if not self._closed and self.state!='failed':self.state='failed';self.reason='OCR工作进程已退出'
+            self.started.set()
+
+    def _startup_deadline(self):
+        if not self.started.wait(self.settings.startup_timeout):self.stop('OCR后台加载超时，未自动重试')
+
+    def stop(self,reason='OCR工作进程已停止'):
+        with self._lifecycle_lock:self._stop(reason)
+
+    def _stop(self,reason):
+        self._closed=True;self.state='failed';self.reason=reason;self.started.set()
+        if self.process is not None and self.process.poll() is None:
+            self.process.terminate()
+            try:self.process.wait(timeout=3)
+            except subprocess.TimeoutExpired:self.process.kill();self.process.wait(timeout=3)
+        if self._log is not None:self._log.close()
+
+    def call(self,path,timeout):
+        if self.state!='ready':raise OcrUnavailable(self.reason)
+        request_id=str(uuid4());start=time.monotonic()
+        try:
+            self.process.stdin.write(json.dumps({'id':request_id,'path':str(path)})+'\n');self.process.stdin.flush()
+        except (OSError,ValueError):
+            self.stop('OCR工作进程通信失败');raise OcrUnavailable(self.reason) from None
+        while True:
+            left=timeout-(time.monotonic()-start)
+            if left<=0:
+                self.stop('OCR单页识别超时，工作进程已终止');raise OcrUnavailable(self.reason)
+            try:message=self.responses.get(timeout=min(left,.2))
+            except queue.Empty:
+                if self.state!='ready':raise OcrUnavailable(self.reason)
+                continue
+            if message.get('id')!=request_id:continue
+            if message.get('error'):raise OcrUnavailable(message['error'])
+            value=message.get('value')
+            if not isinstance(value,dict) or not isinstance(value.get('text'),str) or not value['text'].strip():raise OcrUnavailable('OCR未返回可用文字')
+            return value
+
+
+class OcrRuntime:
+    def __init__(self,settings,worker_factory=_Worker):
+        self.settings=settings;self.workers={k:worker_factory(k,settings) for k in ('structure','rapid')}
+        self._started=False;self._start_lock=threading.Lock();self._recognize_lock=threading.Lock()
+        self._closed=threading.Event()
+
+    def start(self):
+        if not self.settings.enabled:return
+        with self._start_lock:
+            if self._started:return
+            self._started=True
+        # No model imports, process construction or waiting on the HTTP thread.
+        def launch():
+            for worker in self.workers.values():
+                if self._closed.is_set():break
+                worker.start()
+        threading.Thread(target=launch,name='ocr-background-prewarm',daemon=True).start()
+
+    def close(self):
+        self._closed.set()
+        for worker in self.workers.values():worker.stop()
+
+    def status(self):
+        if not self.settings.enabled:return {'state':'disabled','message':'OCR兜底未启用；无文字层页会明确提示未审查。','primary':'not_started','fallback':'not_started'}
+        a,b=self.workers['structure'],self.workers['rapid']
+        state='ready' if a.state=='ready' else 'degraded' if a.state=='failed' and b.state=='ready' else 'unavailable' if a.state==b.state=='failed' else 'preparing'
+        message={'ready':'结构OCR已就绪；模型重建的版面和表格需人工核对。',
+                 'degraded':'结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。',
+                 'unavailable':'OCR主路与降级均不可用，不能将未识别图像当作已审查正文。',
+                 'preparing':'OCR正在后台预热，首次扫描请等待状态就绪后重试；文字层PDF仍直接读取。'}[state]
+        return {'state':state,'message':message,'primary':a.state,'fallback':b.state,
+                'primary_reason':a.reason,'fallback_reason':b.reason,
+                'init_seconds':{k:w.init_seconds for k,w in self.workers.items()}}
+
+    def recognize(self,path,timeout=None):
+        if not self.settings.enabled:raise OcrUnavailable('OCR兜底未启用')
+        if not self._started:
+            self.start();raise OcrUnavailable('OCR正在后台预热，请稍后重试')
+        if not self._recognize_lock.acquire(blocking=False):raise OcrUnavailable('另一页正在OCR识别，请稍后重试')
+        try:
+            deadline=time.monotonic()+min(timeout or self.settings.page_timeout,self.settings.page_timeout)
+            primary=self.workers['structure'];fallback=self.workers['rapid']
+            reason=primary.reason
+            if primary.state in ('not_started','preparing'):raise OcrUnavailable('OCR正在后台预热，请稍后重试')
+            if primary.state=='ready':
+                try:
+                    value=primary.call(path,max(.1,(deadline-time.monotonic())*.8))
+                    return {**value,'engine':'pp_structure_v3_mobile','structure_lost':False}
+                except OcrUnavailable as error:reason=str(error)
+            if fallback.state!='ready':raise OcrUnavailable('结构OCR失败且RapidOCR未就绪；'+reason)
+            left=deadline-time.monotonic()
+            if left<=0:raise OcrUnavailable('OCR单页总预算已耗尽')
+            value=fallback.call(path,left)
+            return {**value,'engine':'rapidocr_onnx','structure_lost':True,'fallback_reason':reason}
+        finally:self._recognize_lock.release()
+
+
+_runtime=None
+_runtime_lock=threading.Lock()
+def get_ocr_runtime():
+    global _runtime
+    settings=OcrSettings.from_environment()
+    with _runtime_lock:
+        if _runtime is None or _runtime.settings!=settings or _runtime._closed.is_set():
+            if _runtime is not None:_runtime.close()
+            _runtime=OcrRuntime(settings)
+        return _runtime
+
+
+def ocr_status():
+    try:return get_ocr_runtime().status()
+    except OcrUnavailable as error:return {'state':'unavailable','message':str(error)}

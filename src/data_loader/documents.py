@@ -1,12 +1,15 @@
-"""Read a single contract document without OCR, synthesis, or copied labels."""
+"""Read one contract, preserving text layers and declaring optional OCR derivation."""
 
 from __future__ import annotations
 
 import copy
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
+import time
 
 from .chinese_contracts import APPROVED_SOURCES, validate_chinese_record
 from .preprocess import apply_chinese_classification_override
@@ -39,7 +42,28 @@ def _read_docx(path: Path) -> tuple[str, list[str]]:
     return "\n".join(parts), warnings
 
 
-def _read_pdf(path: Path) -> tuple[str, list[str]]:
+def _has_image(page) -> bool:
+    resources=page.get('/Resources')
+    if not resources:return False
+    objects=resources.get_object().get('/XObject',{})
+    return any(value.get_object().get('/Subtype')=='/Image' for value in objects.get_object().values()) if objects else False
+
+
+def _render_pdf_page(path: Path,number: int,target: Path):
+    import pypdfium2 as pdfium
+    document=pdfium.PdfDocument(str(path))
+    page=None;bitmap=None
+    try:
+        page=document[number-1];w,h=page.get_size();scale=200/72
+        if w*h*scale*scale>8_000_000:raise ValueError('PDF单页超过OCR像素上限，请人工拆分核对。')
+        bitmap=page.render(scale=scale);bitmap.to_pil().save(target)
+    finally:
+        if bitmap is not None:bitmap.close()
+        if page is not None:page.close()
+        document.close()
+
+
+def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
     from pypdf import PdfReader
 
     reader = PdfReader(path)
@@ -47,20 +71,57 @@ def _read_pdf(path: Path) -> tuple[str, list[str]]:
         raise ValueError("PDF 已加密，无法用空密码读取；本阶段不破解或请求外部服务。")
     if not reader.pages:
         raise ValueError("PDF 没有页面，无法读取合同正文。")
-    parts = []
-    empty_pages = []
+    parts=[];empty_pages=[];warnings=[];pages=[];tables=[]
+    enabled=os.environ.get('CONTRACT_REVIEW_OCR_ENABLED')=='1'
+    ocr_count=0;text_count=0;lost=False;started=time.monotonic()
     for number, page in enumerate(reader.pages, 1):
         text = page.extract_text() or ""
-        parts.append(text)
-        if not text.strip():
-            empty_pages.append(number)
+        valid=sum(char.isalnum() and char!='\ufffd' for char in text)
+        if not enabled:
+            parts.append(text)
+            if not text.strip():empty_pages.append(number)
+            pages.append({'page':number,'source':'text_layer' if text.strip() else 'not_reviewed','effective_characters':valid})
+            continue
+        # Keep short valid signature pages. A small text header over an image
+        # is suspicious; never silently discard either source on that branch.
+        needs_ocr=not valid or (valid<=50 and _has_image(page))
+        if valid:text_count+=1
+        if not needs_ocr:
+            parts.append(text);pages.append({'page':number,'source':'text_layer','effective_characters':valid});continue
+        if ocr_count>=20 or time.monotonic()-started>=180:
+            raise ValueError('OCR文档页数或总时间预算已到，剩余图像未审查；请拆分后人工核对。')
+        from .ocr_runtime import get_ocr_runtime, OcrUnavailable
+        folder=ROOT/'.runtime/ocr-pages';folder.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='page-',dir=folder) as temporary:
+            image=Path(temporary)/'page.png'
+            _render_pdf_page(path,number,image)
+            try:value=get_ocr_runtime().recognize(image,timeout=min(120,180-(time.monotonic()-started)))
+            except OcrUnavailable as error:
+                raise ValueError(f'第{number}页OCR兜底未就绪或识别失败：{error}；图像不能当作已审查正文。') from None
+            rendered_hash=hashlib.sha256(image.read_bytes()).hexdigest() if image.is_file() else None
+        recognized=value.get('text','')
+        if not isinstance(recognized,str) or not recognized.strip():raise ValueError(f'第{number}页OCR未返回文字，图像尚未审查。')
+        if text.strip() and text.strip() not in recognized:
+            recognized=text+'\n'+recognized
+            warnings.append(f'第{number}页短文字层与OCR内容合并，须人工核对重复与遗漏。')
+        parts.append(recognized);ocr_count+=1;lost=lost or value.get('structure_lost',False)
+        pages.append({'page':number,'source':'ocr','engine':value['engine'],'structure_lost':bool(value.get('structure_lost')),
+                      'renderer':'pypdfium2','dpi':200,'rendered_image_sha256':rendered_hash})
+        for table in value.get('tables') or []:tables.append({**table,'page':number,'engine':value['engine']})
+        if value.get('structure_lost'):
+            warnings.append(f'第{number}页无完整文字层，已用OCR识别（需人工核对，未做版面还原）；RapidOCR降级，表格结构已丢失。')
+        else:
+            warnings.append(f'第{number}页无完整文字层，已用OCR识别；版面与表格为模型重建，未经人工核验。')
     text = "\n\n".join(parts)
     if not text.strip():
-        raise ValueError("PDF 未提取到文字，可能是扫描件或空白页；W2 不做 OCR，不能将其当作已审查正文。")
-    warnings = ["PDF 仅读取现有文字层；阅读顺序、表格与文字层正确性需人工核对，未做 OCR。"]
+        raise ValueError("PDF 未提取到文字，可能是扫描件或空白页；OCR 兜底未启用或识别失败，不能将其当作已审查正文。")
+    if ocr_count:warnings.insert(0,'本份含OCR识别内容，所有文字、阅读顺序与表格关系均需人工核对。')
+    else:warnings.insert(0,'PDF仅读取现有文字层；本份未调用OCR，阅读顺序和文字层正确性需人工核对。'+('未启用OCR兜底。' if not enabled else ''))
     if empty_pages:
         warnings.append("以下页没有文字层，未审查其图像内容：" + ", ".join(map(str, empty_pages)))
-    return text, warnings
+    metadata={'input_text_source':('mixed_ocr' if text_count else 'ocr_only') if ocr_count else 'text_layer',
+              'structure_lost':bool(lost),'input_ocr_pages':pages,'input_ocr_tables':tables,'input_unreviewed_pages':empty_pages}
+    return text, warnings, metadata
 
 
 def _same_path(value: str | None, path: Path) -> bool:
@@ -158,6 +219,8 @@ def load_contract(path: Path) -> dict:
         raise ValueError("只支持单份 UTF-8 TXT、DOCX、文字型 PDF 或 JSON 合同；不支持 JSONL 多合同输入。")
     file_hash = hashlib.sha256(path.read_bytes()).hexdigest()
     warnings: list[str] = []
+    input_metadata={'input_text_source':'text_layer','structure_lost':False,'input_ocr_pages':[],
+                    'input_ocr_tables':[],'input_unreviewed_pages':[]}
     archived_json = None
     if suffix == ".txt":
         try:
@@ -167,7 +230,7 @@ def load_contract(path: Path) -> dict:
     elif suffix == ".docx":
         text, warnings = _read_docx(path)
     elif suffix == ".pdf":
-        text, warnings = _read_pdf(path)
+        text, warnings, input_metadata = _read_pdf(path)
     else:
         try:
             payload = json.loads(path.read_bytes().decode("utf-8-sig"))
@@ -208,5 +271,5 @@ def load_contract(path: Path) -> dict:
                   "input_attribution_method": "local_file_only; no verified archive match"}
     result.update(text=text, clauses=[], risk_score=None, risk_score_scale=None, law_ref=[],
                   input_path=display_path, input_format=suffix.lstrip("."), input_sha256=file_hash,
-                  input_warnings=warnings)
+                  input_warnings=warnings, **input_metadata)
     return result

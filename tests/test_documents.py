@@ -120,7 +120,7 @@ class DocumentLoaderTests(unittest.TestCase):
         self.assertTrue(any("2" in warning for warning in result["input_warnings"]))
 
     def test_blank_or_scanned_pdf_cannot_succeed_with_empty_text(self):
-        with self.assertRaisesRegex(ValueError, "W2 不做 OCR"):
+        with self.assertRaisesRegex(ValueError, "OCR 兜底"):
             load_contract(self.pdf("blank.pdf"))
 
     def test_encrypted_pdf_fails_without_attempting_passwords(self):

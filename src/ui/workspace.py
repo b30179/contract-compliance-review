@@ -46,9 +46,12 @@ def index_notice(facade, *, start_if_needed=True) -> str:
     context = ("现有审查、资料库筛选和人工履约记录继续读取；新法规检索与审查须等待索引就绪。"
                if status != "ready" else "可以开始新的法规检索与合同审查；已有记录保持原审查日期与结果。")
     date = " · 当前审查日期：" + text(state["as_of"]) if state.get("as_of") else ""
+    from src.data_loader.ocr_runtime import ocr_status
+    ocr=ocr_status()
     return ('<section class="panel" role="status" aria-live="polite" data-index-status="'
             + text(status or "unknown") + '"><strong>' + title + '</strong>' + date
-            + notice(state.get("message") or "尚未取得准备状态。") + notice(context) + '</section>')
+            + notice(state.get("message") or "尚未取得准备状态。") + notice(context)
+            + notice('OCR：'+ocr['message']) + '</section>')
 
 
 def _index_status(facade, page, key: str) -> None:
@@ -279,7 +282,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
                     with gr.Column(elem_classes="panel"):
                         gr.Markdown("## 接入边界\n自动模式仅在专用key与预算可用时发送完整合同正文、全部条款及有限候选法规给云模型。仅离线规则不会发送模型请求。")
                     with gr.Column(elem_classes="panel"):
-                        gr.Markdown("## OCR 状态\n扫描件与图片识别尚未实现。没有可读取文字时会明确拒绝，不生成假识别结果。")
+                        gr.Markdown("## OCR 状态\n上方状态栏显示后台预热及降级状态。文字层优先直抽；无完整文字层时按配置使用结构OCR或RapidOCR降级。模型重建的文字与表格均须人工核对，真实扫描件质量尚未验收。")
             with gr.Column(elem_classes="panel"):
                 gr.Markdown("## 本次合同原文\n仅显示本次服务实际解析的文字。")
                 preview = gr.Textbox(label="实际解析原文", lines=16, interactive=False, elem_id="workspace-source-preview")
@@ -295,6 +298,7 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
                 rule = result.get("rule_result") or {}
                 link = report_link(result["review_id"])
                 return (notice("本次审查已返回，请人工复核。审查标识：" + str(result["review_id"]))
+                        + ''.join(notice(warning) for warning in rule.get('input_warnings') or [])
                         + '<a class="btn btn-primary" href="' + text(link) + '">查看本次合规报告</a>'
                         + '<a class="btn btn-secondary" href="/ui/04-collaboration/">查看协作结果</a>', str(rule.get("text", "")))
 

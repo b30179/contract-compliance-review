@@ -29,13 +29,20 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @asynccontextmanager
     async def lifespan(_app):
+        ocr=None
         if prepare:
             service.start_preparation()
+            from src.data_loader.ocr_runtime import get_ocr_runtime, OcrUnavailable
+            try:
+                ocr=get_ocr_runtime();ocr.start()
+            except OcrUnavailable:
+                pass  # Explicit OCR status remains available; text layers still work.
         if database.health().get("status") == "ready":
             scheduler.start()
         try:
             yield
         finally:
+            if ocr is not None:ocr.close()
             scheduler.stop()
             if prepare:
                 service.stop_preparation()
@@ -100,6 +107,11 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         latest = facade.latest_review(request)
         return {"identity": facade.identity(request), "database": database.health(),
                 "latest_persistence": facade.persistence_metrics.get(latest["review_id"]) if latest else None}
+
+    @app.get('/api/ocr/status')
+    def get_ocr_status():
+        from src.data_loader.ocr_runtime import ocr_status
+        return ocr_status()
 
     @app.get("/api/auth/me")
     def me(request: Request):

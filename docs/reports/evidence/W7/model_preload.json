@@ -1,0 +1,159 @@
+{
+  "models": [
+    "PP-DocLayout_plus-L",
+    "PP-OCRv5_mobile_det",
+    "PP-OCRv5_mobile_rec",
+    "PP-LCNet_x1_0_table_cls",
+    "SLANeXt_wired",
+    "SLANet_plus",
+    "RT-DETR-L_wired_table_cell_det",
+    "RT-DETR-L_wireless_table_cell_det"
+  ],
+  "model_count": 8,
+  "files": [
+    {
+      "file": "PP-DocLayout_plus-L\\inference.yml",
+      "bytes": 1838,
+      "sha256": "d60f782a16f96afb27e8280399899a94c3e9ffc694ffb2f913ea00af1c522f1e"
+    },
+    {
+      "file": "PP-DocLayout_plus-L\\inference.json",
+      "bytes": 1081621,
+      "sha256": "99bd09c0a1b9e88d35c65c305b91711d98055fc94b4a6eecd50da02e04729384"
+    },
+    {
+      "file": "PP-DocLayout_plus-L\\inference.pdiparams",
+      "bytes": 129307978,
+      "sha256": "24ca3e2e442164505e250deef59f7ee9a54ea12dd32875c9cd6155d959dc97da"
+    },
+    {
+      "file": "PP-OCRv5_mobile_det\\inference.yml",
+      "bytes": 903,
+      "sha256": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699"
+    },
+    {
+      "file": "PP-OCRv5_mobile_det\\inference.json",
+      "bytes": 229777,
+      "sha256": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c"
+    },
+    {
+      "file": "PP-OCRv5_mobile_det\\inference.pdiparams",
+      "bytes": 4692937,
+      "sha256": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b"
+    },
+    {
+      "file": "PP-OCRv5_mobile_rec\\inference.yml",
+      "bytes": 148345,
+      "sha256": "5dfeb2777f6d0db8177d8128a8acfcf6e6276dc4ac73ea3bf0dc06d6a5e85d8e"
+    },
+    {
+      "file": "PP-OCRv5_mobile_rec\\inference.json",
+      "bytes": 217724,
+      "sha256": "24587345250c7332d0fc6f9a44e794d078cdaeb64c302fef906f325619de2569"
+    },
+    {
+      "file": "PP-OCRv5_mobile_rec\\inference.pdiparams",
+      "bytes": 16458665,
+      "sha256": "2460da90875937c94db97eba74ae3d9e5d4c4c57c42f1f41531c09a26bcc771a"
+    },
+    {
+      "file": "PP-LCNet_x1_0_table_cls\\inference.yml",
+      "bytes": 762,
+      "sha256": "891b1f4b0ccddaf6aca0fce8c8a38e5ab5da9f62fb9adaa7c75e161ee03bb787"
+    },
+    {
+      "file": "PP-LCNet_x1_0_table_cls\\inference.json",
+      "bytes": 104441,
+      "sha256": "43401e76ed7b0e34787533016ea4ec9193d5b5964c3f948991fc5b531651ef33"
+    },
+    {
+      "file": "PP-LCNet_x1_0_table_cls\\inference.pdiparams",
+      "bytes": 6743918,
+      "sha256": "d0224afd9cfddf22da17407c6c78491baaa1f25922fbb312c9b0d2037c802db0"
+    },
+    {
+      "file": "SLANeXt_wired\\inference.yml",
+      "bytes": 2066,
+      "sha256": "abbbd1b4dc6b1a2e9cd34c035514da53a1a6b1ec267292b0b8802025650a33bf"
+    },
+    {
+      "file": "SLANeXt_wired\\inference.json",
+      "bytes": 959302,
+      "sha256": "5b872f08e74f628ca1db8405db147e82e6e0c7cb358e101fd01cdafc946632d8"
+    },
+    {
+      "file": "SLANeXt_wired\\inference.pdiparams",
+      "bytes": 364771513,
+      "sha256": "ff0362a30f707fa7d27d8453c4396b992fca287377a42d01515bca6eeb3908f5"
+    },
+    {
+      "file": "SLANet_plus\\inference.yml",
+      "bytes": 2035,
+      "sha256": "8a6372d3269a6f112fe13a2da7952a84da6e112c10a3146cbb43de5bd01d19fa"
+    },
+    {
+      "file": "SLANet_plus\\inference.json",
+      "bytes": 315660,
+      "sha256": "aba91cd956f4a1648b0f89df94c3cf8acaa066b47e2b689d109843b40d8545a2"
+    },
+    {
+      "file": "SLANet_plus\\inference.pdiparams",
+      "bytes": 7666515,
+      "sha256": "012986b0e2bfe90410618bfb4b7cf4fcb6c978caefd84c63c2934f8387b09ab8"
+    },
+    {
+      "file": "RT-DETR-L_wired_table_cell_det\\inference.yml",
+      "bytes": 1630,
+      "sha256": "edf6d6180f2b9e3e666c744ee5ded38a72c6ef9056cd193250e3e55ba268acef"
+    },
+    {
+      "file": "RT-DETR-L_wired_table_cell_det\\inference.json",
+      "bytes": 1081363,
+      "sha256": "abea237f1e53d3dc3bf7ea1321dfebe78552a6070e567dfc94028b622fd575e8"
+    },
+    {
+      "file": "RT-DETR-L_wired_table_cell_det\\inference.pdiparams",
+      "bytes": 128841073,
+      "sha256": "357321c2845f0a035e8d118622649685a3cdb89d28b09a64e45a5a3df7a9fedc"
+    },
+    {
+      "file": "RT-DETR-L_wireless_table_cell_det\\inference.yml",
+      "bytes": 1633,
+      "sha256": "f2d0f00ea42aacc162f72a35cf54330e392a7d669e9a1b43896d3bd77a512621"
+    },
+    {
+      "file": "RT-DETR-L_wireless_table_cell_det\\inference.json",
+      "bytes": 1081363,
+      "sha256": "abea237f1e53d3dc3bf7ea1321dfebe78552a6070e567dfc94028b622fd575e8"
+    },
+    {
+      "file": "RT-DETR-L_wireless_table_cell_det\\inference.pdiparams",
+      "bytes": 128841073,
+      "sha256": "c0f8c9ea07be8916ece73a8acf807bd21aed3ef11969b319c2dccb2406774c34"
+    }
+  ],
+  "model_file_bytes": 792554135,
+  "source": "C:\\Users\\MrMW\\.paddlex\\official_models",
+  "destination": ".runtime\\ocr-models",
+  "network_weight_bytes": 0,
+  "source_changed": false,
+  "extras_copied_to_ignored_runtime": [
+    "latex2mathml",
+    "latex2mathml-3.81.1.dist-info",
+    "premailer",
+    "premailer-3.10.0.dist-info",
+    "cssutils",
+    "cssutils-2.15.0.dist-info",
+    "encutils",
+    "encutils-1.0.0.dist-info",
+    "more_itertools",
+    "more_itertools-11.2.1.dist-info"
+  ],
+  "excluded_models": [
+    "PaddleOCR-VL-1.6",
+    "PP-FormulaNet_plus-L",
+    "PP-DocBlockLayout",
+    "UVDoc"
+  ],
+  "global_environment_changed": false
+}

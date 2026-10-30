@@ -1,0 +1,7 @@
+# Optional structural OCR group. Install in a dedicated environment, not globally.
+# Base requirements.txt supplies the lightweight RapidOCR fallback and renderer.
+paddleocr==3.6.0
+paddlex[ocr]==3.6.1
+paddlepaddle==3.2.0
+latex2mathml==3.81.1
+premailer==3.10.0
