@@ -165,6 +165,10 @@ def main():
     start=time.perf_counter()
     with urlopen(url+'/ui/01-dashboard/',timeout=30) as response:response.read();code=response.status
     evidence['startup_ui_latency']={'elapsed_s':time.perf_counter()-start,'status':code}
+    with urlopen(url+'/api/ocr/status',timeout=5) as response:
+        evidence['ocr_at_first_dashboard']=json.load(response)
+    evidence['ocr_enabled_for_probe']=os.environ.get('CONTRACT_REVIEW_OCR_ENABLED')=='1'
+    evidence['model_modules_in_web_process']=[name for name in ('paddle','paddleocr','paddlex') if name in sys.modules]
     from playwright.sync_api import sync_playwright
     token=Path(r'D:\Yuki\secrets\w4_demo_anon_cookie.txt').read_text(encoding='utf-8').strip()
     def settle(page,path):
@@ -204,12 +208,14 @@ def main():
                     row['screenshot']=str((out/(route+'.png')).relative_to(ROOT));page.screenshot(path=str(ROOT/row['screenshot']),full_page=True)
                 evidence['pages'].append(row)
             context.close();browser.close();finished=True
+            with urlopen(url+'/api/ocr/status',timeout=5) as response:
+                evidence['ocr_after_pages']=json.load(response)
     finally:
         server.should_exit=True;thread.join(20)
         evidence['db_before_equals_after']=database_snapshot(db)==before
         evidence['blocked_write_verbs']=blocked
         evidence['completed']=finished
-        evidence['all_pass']=(finished and len(evidence['widths'])==(1 if args.phase=='before' else 4) and len(evidence['pages'])==(2 if args.phase=='before' else 9) and all(r.get('pass',True) for r in evidence['widths']) and all(r['pass'] for r in evidence['pages']) and evidence['db_before_equals_after'] and not blocked and evidence['startup_ui_latency']['elapsed_s']<=1)
+        evidence['all_pass']=(finished and len(evidence['widths'])==(1 if args.phase=='before' else 4) and len(evidence['pages'])==(2 if args.phase=='before' else 9) and all(r.get('pass',True) for r in evidence['widths']) and all(r['pass'] for r in evidence['pages']) and evidence['db_before_equals_after'] and not blocked and evidence['startup_ui_latency']['elapsed_s']<=1 and not evidence['model_modules_in_web_process'] and (not evidence['ocr_enabled_for_probe'] or evidence['ocr_at_first_dashboard']['state'] not in ('disabled','not_started','unavailable')))
         (out/'measure.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
         db.dispose()
     print(json.dumps({'evidence':str((out/'measure.json').relative_to(ROOT)),'all_pass':evidence['all_pass'],'widths':[{k:r.get(k) for k in ('width','maxRowH','pass')} for r in evidence['widths']],'pages':[(r['route'],r['body_chars'],r['pass']) for r in evidence['pages']]},ensure_ascii=True))

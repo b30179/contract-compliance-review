@@ -1,0 +1,16 @@
+{"page": "1", "seconds": 11.660551200000555, "table_count": 0, "yuki_matching_error_percent": 1.6949, "alnum_levenshtein_cer_percent": 1.6949}
+{"page": "20", "seconds": 10.067821200000253, "table_count": 0, "yuki_matching_error_percent": 0.9662, "alnum_levenshtein_cer_percent": 0.9662}
+{"output": "D:\\ZM\\\u57fa\u4e8e\u591aAgent\u534f\u4f5c\u7684\u5408\u540c\u5408\u89c4\u5ba1\u67e5\u7cfb\u7edf\\.runtime\\w7-c1\\structure.json", "status": "recorded"}
+Creating model: ('PP-DocBlockLayout', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\MrMW\.paddlex\official_models\PP-DocBlockLayout`.
+INFO: Could not find files for the given pattern(s).
+C:\Program Files\Python311\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:718: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING: OMP_NUM_THREADS set to 4, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.
+PLEASE USE OMP_NUM_THREADS WISELY.
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I1030 11:54:45.851581 344692 onednn_context.cc:81] oneDNN v3.6.2
+Creating model: ('PP-DocLayout_plus-L', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: `C:\Users\MrMW\.paddlex\official_models\PP-DocLayout_plus-L`.
+Creating model: ('PP-OCRv5_mobile_det', 'C:\\Users\\MrMW\\.paddlex\\official_models\\PP-OCRv5_mobile_det', None)
+Creating model: ('PP-OCRv5_mobile_rec', 'C:\\Users\\MrMW\\.paddlex\\official_models\\PP-OCRv5_mobile_rec', None)

@@ -1,0 +1,116 @@
+"""Temporary C1 read-only model/source probes; no repository-code mutation."""
+from pathlib import Path
+import argparse, difflib, hashlib, importlib.metadata as md, json, os, re, sys, time
+
+ROOT=Path(__file__).resolve().parents[2]
+OUT=Path(__file__).parent
+PDF=ROOT/'data/reviews/0d4c635d-14ea-4a53-af56-3e784b86e728/input.pdf'
+TABLE=ROOT/'data/raw/chinese_contracts/beijing-official-contracts/originals/67c0297b41ecec12898c8e99.pdf'
+MODELS=Path(os.environ['USERPROFILE'])/'.paddlex/official_models'
+
+def save(name,value):
+    p=OUT/(name+'.json')
+    if p.exists():raise RuntimeError('Refuse overwrite '+str(p))
+    p.write_text(json.dumps(value,ensure_ascii=False,indent=2),encoding='utf-8')
+    print(json.dumps({'output':str(p),'status':'recorded'},ensure_ascii=True),flush=True)
+
+def norm(s):return re.sub(r'[^\u4e00-\u9fff0-9A-Za-z]','',s)
+def distance(a,b):
+    prev=list(range(len(b)+1))
+    for i,x in enumerate(a,1):
+        row=[i]
+        for j,y in enumerate(b,1):row.append(min(prev[j]+1,row[-1]+1,prev[j-1]+(x!=y)))
+        prev=row
+    return prev[-1]
+def metrics(a,b):
+    ref,hyp=norm(a),norm(b)
+    loose=1-sum(x.size for x in difflib.SequenceMatcher(None,ref,hyp).get_matching_blocks())/len(ref) if ref else None
+    strict_ref,strict_hyp=re.sub(r'\s+','',a),re.sub(r'\s+','',b)
+    return {'yuki_matching_error_percent':round(loose*100,4) if loose is not None else None,
+            'alnum_levenshtein_cer_percent':round(distance(ref,hyp)/len(ref)*100,4) if ref else None,
+            'punctuation_preserving_cer_percent':round(distance(strict_ref,strict_hyp)/len(strict_ref)*100,4) if strict_ref else None,
+            'reference_characters':len(strict_ref),'recognized_characters':len(strict_hyp)}
+
+def inventory():
+    result={'python':sys.version,'executable':sys.executable,'packages':{},'models':{}}
+    for name in ('paddleocr','paddlex','paddlepaddle','rapidocr-onnxruntime','pymupdf','pypdf','Jinja2','premailer','latex2mathml','pypdfium2','torch','python-doctr','surya-ocr','marker-pdf','olmocr'):
+        try:
+            d=md.distribution(name);result['packages'][name]={'version':d.version,'location':str(d.locate_file(''))}
+        except md.PackageNotFoundError:result['packages'][name]=None
+    selected=('PP-DocLayout_plus-L','PP-DocBlockLayout','PP-OCRv5_mobile_det','PP-OCRv5_mobile_rec','PP-LCNet_x1_0_table_cls','SLANet_plus','SLANeXt_wired','RT-DETR-L_wired_table_cell_det','RT-DETR-L_wireless_table_cell_det')
+    for name in selected:
+        p=MODELS/name
+        result['models'][name]={'path':str(p),'bytes':sum(f.stat().st_size for f in p.rglob('*') if f.is_file()),'files':[f.name for f in p.iterdir() if f.is_file()]} if p.is_dir() else None
+    result['temporary_extra_packages']={}
+    for name in ('latex2mathml','premailer'):
+        try:
+            d=md.distribution(name);result['temporary_extra_packages'][name]=d.version
+        except md.PackageNotFoundError:
+            d=next((d for d in md.distributions(path=[r'D:\Yuki\projects\ocr-bench\libs']) if d.metadata['Name'].lower()==name),None)
+            result['temporary_extra_packages'][name]=d.version if d else None
+    save('inventory',result)
+
+def compare():
+    import fitz
+    from pypdf import PdfReader
+    texts={};timings={}
+    for engine in ('pypdf','pymupdf'):
+        runs=[]
+        for _ in range(2):
+            start=time.perf_counter()
+            if engine=='pypdf':pages=[p.extract_text() or '' for p in PdfReader(PDF).pages]
+            else:
+                with fitz.open(PDF) as doc:pages=[p.get_text() for p in doc]
+            runs.append(time.perf_counter()-start)
+        texts[engine]=pages;timings[engine]=runs
+    rows=[]
+    for n,(a,b) in enumerate(zip(texts['pypdf'],texts['pymupdf']),1):
+        rows.append({'page':n,'raw_equal':a==b,'whitespace_only_normalized_equal':re.sub(r'\s+','',a)==re.sub(r'\s+','',b),'alnum_normalized_equal':norm(a)==norm(b),'pypdf_sha256':hashlib.sha256(a.encode()).hexdigest(),'pymupdf_sha256':hashlib.sha256(b.encode()).hexdigest()})
+    save('pdf_compare',{'source':str(PDF.relative_to(ROOT)),'input_sha256':hashlib.sha256(PDF.read_bytes()).hexdigest(),'pages':rows,'seconds':timings,'counterexamples':{'insertion':metrics('甲方应付100元','甲方应付100元以及完全多余的内容'),'punctuation':metrics('每日违约金0.1%；不超过10%。','每日违约金01%；不超过100%。')}})
+
+def run(kind):
+    os.environ.update(PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK='True',HF_HUB_OFFLINE='1',NO_PROXY='*',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4')
+    # Existing isolated extras are explicitly provided by Yuki, not installed into venv.
+    sys.path.insert(0,r'D:\Yuki\projects\ocr-bench\libs')
+    import fitz
+    import numpy as np
+    images=[]
+    with fitz.open(PDF) as doc:
+        for n in (1,20):
+            pix=doc[n-1].get_pixmap(dpi=200);images.append((str(n),np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.width,3).copy(),doc[n-1].get_text()))
+    if kind in ('table','lean','lean2'):
+        with fitz.open(TABLE) as doc:
+            pix=doc[0].get_pixmap(dpi=200);item=('table',np.frombuffer(pix.samples,dtype=np.uint8).reshape(pix.height,pix.width,3).copy(),doc[0].get_text())
+            images=images+[item] if kind in ('lean','lean2') else [item]
+    start=time.perf_counter()
+    if kind=='rapid':
+        from rapidocr_onnxruntime import RapidOCR
+        pipe=RapidOCR()
+    elif kind=='ocr':
+        from paddleocr import PaddleOCR
+        pipe=PaddleOCR(device='cpu',text_detection_model_name='PP-OCRv5_mobile_det',text_detection_model_dir=str(MODELS/'PP-OCRv5_mobile_det'),text_recognition_model_name='PP-OCRv5_mobile_rec',text_recognition_model_dir=str(MODELS/'PP-OCRv5_mobile_rec'),use_doc_orientation_classify=False,use_doc_unwarping=False,use_textline_orientation=False)
+    else:
+        from paddleocr import PPStructureV3
+        pipe=PPStructureV3(device='cpu',text_detection_model_name='PP-OCRv5_mobile_det',text_detection_model_dir=str(MODELS/'PP-OCRv5_mobile_det'),text_recognition_model_name='PP-OCRv5_mobile_rec',text_recognition_model_dir=str(MODELS/'PP-OCRv5_mobile_rec'),use_table_recognition=kind in ('table','lean','lean2'),use_region_detection=kind not in ('lean','lean2'),use_formula_recognition=False,use_chart_recognition=False,use_seal_recognition=False,use_doc_orientation_classify=False,use_doc_unwarping=False,use_textline_orientation=False)
+    init=time.perf_counter()-start;rows=[]
+    for tag,image,ref in images:
+        start=time.perf_counter();tables=[]
+        if kind=='rapid':
+            result,_=pipe(image);text='\n'.join(r[1] for r in result or [])
+        else:
+            result=list(pipe.predict(image, **({'use_table_orientation_classify':False} if kind=='lean2' else {})));texts=[]
+            for r in result:
+                if kind=='ocr':texts.extend(r.get('rec_texts') or [])
+                else:
+                    v=r.markdown;texts.append(v.get('markdown_texts','') if isinstance(v,dict) else str(v or ''))
+                    for t in r.get('table_res_list') or []:tables.append({'html':t.get('pred_html','')})
+            text='\n'.join(texts)
+        row={'page':tag,'seconds':time.perf_counter()-start,'text':text,'table_count':len(tables),'tables':tables,**metrics(ref,text)}
+        rows.append(row);print(json.dumps({k:row[k] for k in ('page','seconds','table_count','yuki_matching_error_percent','alnum_levenshtein_cer_percent')},ensure_ascii=True),flush=True)
+    save(kind,{'kind':kind,'init_seconds':init,'pages':rows,'sample':'rendered existing text PDF at 200dpi, not real scans','threads_environment':4})
+
+if __name__=='__main__':
+    kind=sys.argv[1]
+    if kind=='inventory':inventory()
+    elif kind=='compare':compare()
+    else:run(kind)

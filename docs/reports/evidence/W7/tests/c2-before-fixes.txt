@@ -1,0 +1,133 @@
+.FFF..FEFF.                                                           [100%]
+=================================== ERRORS ====================================
+_ ERROR at teardown of W7AdversarialTests.test_relative_image_path_survives_different_worker_cwd _
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-vkeg6xtx'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:893: in onerror
+    _os.unlink(path)
+E   PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-vkeg6xtx'
+
+During handling of the above exception, another exception occurred:
+tests\test_w7_adversarial.py:25: in tearDown
+    self.temporary.cleanup()
+C:\Program Files\Python311\Lib\tempfile.py:947: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\tempfile.py:919: in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors,
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-vkeg6xtx'
+================================== FAILURES ===================================
+_ W7AdversarialTests.test_empty_primary_protocol_response_uses_real_fallback_call _
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-sc8f47dv'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:893: in onerror
+    _os.unlink(path)
+E   PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-sc8f47dv'
+
+During handling of the above exception, another exception occurred:
+tests\test_w7_adversarial.py:25: in tearDown
+    self.temporary.cleanup()
+C:\Program Files\Python311\Lib\tempfile.py:947: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\tempfile.py:919: in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors,
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-sc8f47dv'
+_ W7AdversarialTests.test_enabled_but_unstarted_does_not_claim_background_prewarm _
+tests\test_w7_adversarial.py:60: in test_enabled_but_unstarted_does_not_claim_background_prewarm
+    self.assertEqual(status['state'],'not_started')
+E   AssertionError: 'preparing' != 'not_started'
+E   - preparing
+E   + not_started
+_ W7AdversarialTests.test_expired_page_budget_never_dispatches_a_model (timeout=0) _
+tests\test_w7_adversarial.py:97: in test_expired_page_budget_never_dispatches_a_model
+    with self.subTest(timeout=expired),self.assertRaises(OcrUnavailable):
+E   AssertionError: OcrUnavailable not raised
+_ W7AdversarialTests.test_expired_page_budget_never_dispatches_a_model (timeout=-1) _
+tests\test_w7_adversarial.py:97: in test_expired_page_budget_never_dispatches_a_model
+    with self.subTest(timeout=expired),self.assertRaises(OcrUnavailable):
+E   AssertionError: OcrUnavailable not raised
+_ W7AdversarialTests.test_expired_page_budget_never_dispatches_a_model (timeout=nan) _
+tests\test_w7_adversarial.py:97: in test_expired_page_budget_never_dispatches_a_model
+    with self.subTest(timeout=expired),self.assertRaises(OcrUnavailable):
+E   AssertionError: OcrUnavailable not raised
+____ W7AdversarialTests.test_expired_page_budget_never_dispatches_a_model _____
+tests\test_w7_adversarial.py:99: in test_expired_page_budget_never_dispatches_a_model
+    for worker in runtime.workers.values():worker.call.assert_not_called()
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\unittest\mock.py:900: in assert_not_called
+    raise AssertionError(msg)
+E   AssertionError: Expected 'mock' to not have been called. Called 3 times.
+E   Calls: [call(WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tests/w7-c2-0d_x84in/unused.png'), 96.0),
+E    call(WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tests/w7-c2-0d_x84in/unused.png'), 0.1),
+E    call(WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tests/w7-c2-0d_x84in/unused.png'), 0.1)].
+---------------------------- Captured stdout call -----------------------------
+uuu
+__ W7AdversarialTests.test_relative_image_path_survives_different_worker_cwd __
+tests\test_w7_adversarial.py:56: in test_relative_image_path_survives_different_worker_cwd
+    self.assertEqual(worker.call(path.relative_to(ROOT),2)['text'],'path verification')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\ocr_runtime.py:126: in call
+    if message.get('error'):raise OcrUnavailable(message['error'])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   src.data_loader.ocr_runtime.OcrUnavailable: image resolved against worker cwd
+______ W7AdversarialTests.test_short_text_over_inline_image_requests_ocr ______
+tests\test_w7_adversarial.py:90: in test_short_text_over_inline_image_requests_ocr
+    runtime.recognize.assert_called_once()
+C:\Program Files\Python311\Lib\unittest\mock.py:918: in assert_called_once
+    raise AssertionError(msg)
+E   AssertionError: Expected 'recognize' to have been called once. Called 0 times.
+___ W7AdversarialTests.test_short_text_over_nested_form_image_requests_ocr ____
+tests\test_w7_adversarial.py:83: in test_short_text_over_nested_form_image_requests_ocr
+    runtime.recognize.assert_called_once()
+C:\Program Files\Python311\Lib\unittest\mock.py:918: in assert_called_once
+    raise AssertionError(msg)
+E   AssertionError: Expected 'recognize' to have been called once. Called 0 times.
+=========================== short test summary info ===========================
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_empty_primary_protocol_response_uses_real_fallback_call
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_enabled_but_unstarted_does_not_claim_background_prewarm
+SUBFAILED(timeout=0) tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model
+SUBFAILED(timeout=-1) tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model
+SUBFAILED(timeout=nan) tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_relative_image_path_survives_different_worker_cwd
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_short_text_over_inline_image_requests_ocr
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_short_text_over_nested_form_image_requests_ocr
+ERROR tests/test_w7_adversarial.py::W7AdversarialTests::test_relative_image_path_survives_different_worker_cwd
+9 failed, 4 passed, 1 error in 4.25s

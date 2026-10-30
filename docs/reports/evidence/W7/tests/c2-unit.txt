@@ -1,0 +1,37 @@
+..F..............................................               [100%]
+================================== FAILURES ===================================
+_ W7AdversarialTests.test_empty_primary_protocol_response_uses_real_fallback_call _
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-dvz47k2r'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:893: in onerror
+    _os.unlink(path)
+E   PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-dvz47k2r'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:947: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\tempfile.py:919: in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors,
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w7-c2-dvz47k2r'
+=========================== short test summary info ===========================
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_empty_primary_protocol_response_uses_real_fallback_call
+1 failed, 48 passed, 9 subtests passed in 25.37s

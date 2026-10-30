@@ -43,10 +43,33 @@ def _read_docx(path: Path) -> tuple[str, list[str]]:
 
 
 def _has_image(page) -> bool:
-    resources=page.get('/Resources')
-    if not resources:return False
-    objects=resources.get_object().get('/XObject',{})
-    return any(value.get_object().get('/Subtype')=='/Image' for value in objects.get_object().values()) if objects else False
+    from pypdf.generic import ContentStream
+
+    def inline_image(stream):
+        if stream is None:return False
+        operations=getattr(stream,'operations',None)
+        if operations is None:
+            if not hasattr(stream,'get_data'):return False
+            operations=ContentStream(stream,None).operations
+        return any(operator==b'INLINE IMAGE' for _,operator in operations)
+
+    visited=set()
+    def resource_image(resources,depth=0):
+        if not resources:return False
+        objects=resources.get_object().get('/XObject')
+        if not objects:return False
+        for reference in objects.get_object().values():
+            value=reference.get_object()
+            if value.get('/Subtype')=='/Image':return True
+            if value.get('/Subtype')!='/Form' or id(value) in visited:continue
+            visited.add(id(value))
+            # A hostile/deep form must not turn an uninspected image into success.
+            if depth>=32 or inline_image(value) or resource_image(value.get('/Resources'),depth+1):return True
+        return False
+
+    if resource_image(page.get('/Resources')):return True
+    contents=getattr(page,'get_contents',None)
+    return inline_image(contents() if contents else None)
 
 
 def _render_pdf_page(path: Path,number: int,target: Path):

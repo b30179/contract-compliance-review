@@ -1,0 +1,171 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+  "packages": {
+    "paddleocr": {
+      "version": "3.6.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "paddlex": {
+      "version": "3.6.1",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "paddlepaddle": {
+      "version": "3.2.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "rapidocr-onnxruntime": {
+      "version": "1.4.4",
+      "location": "C:\\Users\\MrMW\\AppData\\Roaming\\Python\\Python311\\site-packages"
+    },
+    "pymupdf": {
+      "version": "1.27.2.2",
+      "location": "C:\\Users\\MrMW\\AppData\\Roaming\\Python\\Python311\\site-packages"
+    },
+    "pypdf": {
+      "version": "6.13.3",
+      "location": "C:\\Users\\MrMW\\AppData\\Roaming\\Python\\Python311\\site-packages"
+    },
+    "Jinja2": {
+      "version": "3.1.6",
+      "location": "C:\\Users\\MrMW\\AppData\\Roaming\\Python\\Python311\\site-packages"
+    },
+    "premailer": null,
+    "latex2mathml": null,
+    "pypdfium2": {
+      "version": "5.8.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "torch": {
+      "version": "2.11.0",
+      "location": "C:\\Program Files\\Python311\\Lib\\site-packages"
+    },
+    "python-doctr": null,
+    "surya-ocr": null,
+    "marker-pdf": null,
+    "olmocr": null
+  },
+  "models": {
+    "PP-DocLayout_plus-L": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\PP-DocLayout_plus-L",
+      "bytes": 130405034,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "PP-DocBlockLayout": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\PP-DocBlockLayout",
+      "bytes": 129933809,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "PP-OCRv5_mobile_det": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\PP-OCRv5_mobile_det",
+      "bytes": 4943133,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "PP-OCRv5_mobile_rec": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\PP-OCRv5_mobile_rec",
+      "bytes": 17193464,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "PP-LCNet_x1_0_table_cls": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\PP-LCNet_x1_0_table_cls",
+      "bytes": 6863691,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "SLANet_plus": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\SLANet_plus",
+      "bytes": 8004856,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "SLANeXt_wired": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\SLANeXt_wired",
+      "bytes": 365751143,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "RT-DETR-L_wired_table_cell_det": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\RT-DETR-L_wired_table_cell_det",
+      "bytes": 129944555,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    },
+    "RT-DETR-L_wireless_table_cell_det": {
+      "path": "C:\\Users\\MrMW\\.paddlex\\official_models\\RT-DETR-L_wireless_table_cell_det",
+      "bytes": 129945293,
+      "files": [
+        ".msc",
+        ".mv",
+        "config.json",
+        "inference.json",
+        "inference.pdiparams",
+        "inference.yml",
+        "README.md"
+      ]
+    }
+  },
+  "temporary_extra_packages": {
+    "latex2mathml": "3.81.1",
+    "premailer": "3.10.0"
+  }
+}

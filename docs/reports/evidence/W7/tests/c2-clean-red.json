@@ -1,0 +1,25 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_w7_adversarial.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "elapsed_seconds": 7.686999999999898,
+  "last_lines": [
+    "=========================== short test summary info ===========================",
+    "FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_enabled_but_unstarted_does_not_claim_background_prewarm",
+    "SUBFAILED(timeout=0) tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model",
+    "SUBFAILED(timeout=-1) tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model",
+    "SUBFAILED(timeout=nan) tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model",
+    "FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_expired_page_budget_never_dispatches_a_model",
+    "FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_relative_image_path_survives_different_worker_cwd",
+    "FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_short_text_over_inline_image_requests_ocr",
+    "FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_short_text_over_nested_form_image_requests_ocr",
+    "8 failed, 5 passed in 3.71s"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "baseline": "50e838d",
+  "checks": [
+    {
+      "name": "protected_file_hashes",
+      "pass": true,
+      "count": 1156,
+      "changed_or_missing": []
+    },
+    {
+      "name": "frozen src/ui/app.py",
+      "pass": true
+    },
+    {
+      "name": "frozen tests/test_w3_app.py",
+      "pass": true
+    },
+    {
+      "name": "frozen docs/reports/W3_report.md",
+      "pass": true
+    },
+    {
+      "name": "frozen docs/reports/W5_gold_standard_candidates.csv",
+      "pass": true
+    },
+    {
+      "name": "all_original_test_names_retained",
+      "pass": true,
+      "changed": []
+    },
+    {
+      "name": "only_authorized_old_test_assertion_change",
+      "pass": true
+    },
+    {
+      "name": "load_dashboard_callback_unchanged",
+      "pass": true
+    },
+    {
+      "name": "two_other_grid_rows_retained",
+      "pass": true
+    },
+    {
+      "name": "root_design_tokens_unchanged",
+      "pass": true,
+      "sha256": "acc9fd3a82a85b34c7a8c202cc402617edc950f756fca132c1fcd3159d8c8f83"
+    },
+    {
+      "name": "exact_two_authorized_css_edits",
+      "pass": true
+    },
+    {
+      "name": "paddle_is_optional",
+      "pass": true
+    },
+    {
+      "name": "W5_ocr_history_only_appended",
+      "pass": true
+    },
+    {
+      "name": "W4_checklist_still_untracked",
+      "pass": true
+    },
+    {
+      "name": "no_immutable_data_git_changes",
+      "pass": true
+    },
+    {
+      "name": "no_literal_key_in_W7_diff",
+      "pass": true
+    },
+    {
+      "name": "C2_report_exists",
+      "pass": true
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "all_pass": true,
+  "protected_indexes_traversed": false,
+  "external_static_not_run": "w7_reverify.py lines836-842 enumerate laws-chroma"
+}

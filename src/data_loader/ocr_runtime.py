@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import math
 import os
 from pathlib import Path
 import queue
@@ -111,7 +112,7 @@ class _Worker:
         if self.state!='ready':raise OcrUnavailable(self.reason)
         request_id=str(uuid4());start=time.monotonic()
         try:
-            self.process.stdin.write(json.dumps({'id':request_id,'path':str(path)})+'\n');self.process.stdin.flush()
+            self.process.stdin.write(json.dumps({'id':request_id,'path':str(Path(path).resolve())})+'\n');self.process.stdin.flush()
         except (OSError,ValueError):
             self.stop('OCR工作进程通信失败');raise OcrUnavailable(self.reason) from None
         while True:
@@ -154,8 +155,11 @@ class OcrRuntime:
     def status(self):
         if not self.settings.enabled:return {'state':'disabled','message':'OCR兜底未启用；无文字层页会明确提示未审查。','primary':'not_started','fallback':'not_started'}
         a,b=self.workers['structure'],self.workers['rapid']
-        state='ready' if a.state=='ready' else 'degraded' if a.state=='failed' and b.state=='ready' else 'unavailable' if a.state==b.state=='failed' else 'preparing'
+        state=('not_started' if not self._started and not self._closed.is_set() else
+               'ready' if a.state=='ready' else 'degraded' if a.state=='failed' and b.state=='ready' else
+               'unavailable' if a.state==b.state=='failed' else 'preparing')
         message={'ready':'结构OCR已就绪；模型重建的版面和表格需人工核对。',
+                 'not_started':'OCR已配置启用但尚未启动后台预热；请启动服务后等待就绪。',
                  'degraded':'结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。',
                  'unavailable':'OCR主路与降级均不可用，不能将未识别图像当作已审查正文。',
                  'preparing':'OCR正在后台预热，首次扫描请等待状态就绪后重试；文字层PDF仍直接读取。'}[state]
@@ -165,23 +169,30 @@ class OcrRuntime:
 
     def recognize(self,path,timeout=None):
         if not self.settings.enabled:raise OcrUnavailable('OCR兜底未启用')
+        try:
+            budget=float(self.settings.page_timeout if timeout is None else timeout)
+            if not math.isfinite(budget) or budget<=0:raise ValueError()
+        except (ValueError,TypeError):
+            raise OcrUnavailable('OCR单页总预算已耗尽或无效，未派发识别任务') from None
         if not self._started:
             self.start();raise OcrUnavailable('OCR正在后台预热，请稍后重试')
         if not self._recognize_lock.acquire(blocking=False):raise OcrUnavailable('另一页正在OCR识别，请稍后重试')
         try:
-            deadline=time.monotonic()+min(timeout or self.settings.page_timeout,self.settings.page_timeout)
+            deadline=time.monotonic()+min(budget,self.settings.page_timeout)
             primary=self.workers['structure'];fallback=self.workers['rapid']
             reason=primary.reason
             if primary.state in ('not_started','preparing'):raise OcrUnavailable('OCR正在后台预热，请稍后重试')
             if primary.state=='ready':
                 try:
                     value=primary.call(path,max(.1,(deadline-time.monotonic())*.8))
+                    if time.monotonic()>=deadline:raise OcrUnavailable('OCR单页总预算已耗尽')
                     return {**value,'engine':'pp_structure_v3_mobile','structure_lost':False}
                 except OcrUnavailable as error:reason=str(error)
             if fallback.state!='ready':raise OcrUnavailable('结构OCR失败且RapidOCR未就绪；'+reason)
             left=deadline-time.monotonic()
             if left<=0:raise OcrUnavailable('OCR单页总预算已耗尽')
             value=fallback.call(path,left)
+            if time.monotonic()>=deadline:raise OcrUnavailable('OCR单页总预算已耗尽')
             return {**value,'engine':'rapidocr_onnx','structure_lost':True,'fallback_reason':reason}
         finally:self._recognize_lock.release()
 
