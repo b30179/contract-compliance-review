@@ -1,13 +1,13 @@
 """Private JSON-line OCR worker; models and native calls never load in the web process."""
 from __future__ import annotations
 import argparse
-import contextlib
 import json
 import os
 from pathlib import Path
 import re
 import socket
 import sys
+import threading
 import time
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -89,25 +89,28 @@ def make_engine(engine,config):
     if engine=='rapid':
         from rapidocr_onnxruntime import RapidOCR
         return RapidOCR(intra_op_num_threads=min(config['cpu_threads'],2),inter_op_num_threads=1)
-    from .ocr_runtime import MODEL_NAMES
+    from .ocr_runtime import MODEL_NAMES,BASE_MODEL_NAMES
     directory=Path(config['model_root']).resolve()
-    for name in MODEL_NAMES:
+    for name in BASE_MODEL_NAMES:
         if not all((directory/name/f).is_file() for f in ('inference.yml','inference.json','inference.pdiparams')):
             raise ValueError('结构模型未完整预置：'+name)
     # Paddle's Windows C++ file loader cannot open Unicode absolute paths.
     # Change only this private worker's cwd; native model paths stay ASCII and
     # still refer to the verified project-local files. No junction/subst/cache copy.
     os.chdir(directory)
+    os.environ['PADDLE_PDX_EAGER_INIT']='False'
     from paddleocr import PPStructureV3
     paths=dict(zip(('layout_detection','text_detection','text_recognition','table_classification',
                     'wired_table_structure_recognition','wireless_table_structure_recognition',
                     'wired_table_cells_detection','wireless_table_cells_detection'),MODEL_NAMES))
     options={key+'_model_dir':name for key,name in paths.items()}
-    return PPStructureV3(**options,device='cpu',cpu_threads=config['cpu_threads'],
+    base=PPStructureV3(**options,device='cpu',cpu_threads=config['cpu_threads'],
         text_detection_model_name='PP-OCRv5_mobile_det',text_recognition_model_name='PP-OCRv5_mobile_rec',
-        use_table_recognition=True,use_region_detection=False,use_formula_recognition=False,
+        use_table_recognition=False,use_region_detection=False,use_formula_recognition=False,
         use_chart_recognition=False,use_seal_recognition=False,use_doc_orientation_classify=False,
         use_doc_unwarping=False,use_textline_orientation=False,markdown_ignore_labels=[])
+    from .ocr_tables import StructuralEngine
+    return StructuralEngine(base,directory)
 
 
 def predict(engine,pipe,path):
@@ -126,22 +129,29 @@ def predict(engine,pipe,path):
 
 
 def main():
+    from .ocr_runtime import OcrPreparing
+    protocol=sys.stdout;sys.stdout=sys.stderr;protocol_lock=threading.Lock()
+    def send(value):
+        with protocol_lock:
+            protocol.write(json.dumps(value,ensure_ascii=True)+'\n');protocol.flush()
     parser=argparse.ArgumentParser();parser.add_argument('--engine',choices=('structure','rapid'),required=True)
     args=parser.parse_args();config=json.loads(sys.stdin.readline());start=time.monotonic()
     try:
-        with contextlib.redirect_stdout(sys.stderr):pipe=make_engine(args.engine,config)
+        pipe=make_engine(args.engine,config)
     except Exception as error:
         import traceback
         traceback.print_exc(file=sys.stderr)
-        print(json.dumps({'type':'startup_error','message':'OCR初始化失败（'+type(error).__name__+'）；请核对可选依赖和完整离线模型。'},ensure_ascii=True),flush=True)
+        send({'type':'startup_error','message':'OCR初始化失败（'+type(error).__name__+'）；请核对可选依赖和完整离线模型。'})
         return 1
-    print(json.dumps({'type':'ready','init_seconds':time.monotonic()-start}),flush=True)
+    send({'type':'ready','init_seconds':time.monotonic()-start,'table_state':getattr(pipe,'table_state','not_applicable')})
+    if args.engine=='structure':pipe.start_table_warmup(send)
     for line in sys.stdin:
         request=json.loads(line);response={'type':'result','id':request['id']}
         try:
-            with contextlib.redirect_stdout(sys.stderr):response['value']=predict(args.engine,pipe,request['path'])
+            response['value']=predict(args.engine,pipe,request['path'])
+        except OcrPreparing as error:response.update(error=str(error),error_code='preparing')
         except Exception as error:response['error']='OCR识别失败（'+type(error).__name__+'），本页尚未核验。'
-        print(json.dumps(response,ensure_ascii=True),flush=True)
+        send(response)
     return 0
 
 if __name__=='__main__':raise SystemExit(main())

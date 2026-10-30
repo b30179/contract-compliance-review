@@ -1,0 +1,23 @@
+{
+  "selected_cpu_threads": 8,
+  "selection_reason": "keep existing default and all model weights; 4-thread first prediction was not faster",
+  "functional_gates": {
+    "both_predictions_primary_with_two_tables": true,
+    "amount_spans_tokens_unchanged": true,
+    "no_early_rapid_substitution": true,
+    "no_parent_model_imports": true
+  },
+  "original_performance_gates": {
+    "base_process_ready_le15": false,
+    "full_process_ready_le15": false,
+    "table_prediction_first_le29_12": false
+  },
+  "original_performance_accepted": false,
+  "base_ready_s": 70.13999999999942,
+  "full_ready_s": 101.76499999999942,
+  "first_prediction_s": 40.73399999999674,
+  "second_prediction_s": 36.812999999994645,
+  "alternative4_first_prediction_s": 44.07800000000134,
+  "import_profile_s": 40.472583299997495,
+  "not_done": "No claim of 15s or 29s acceptance. No model replacement, imports bypass, package upgrade, model download or timing subtraction."
+}

@@ -1,0 +1,2556 @@
+{
+  "source": "data\\raw\\chinese_contracts\\beijing-official-contracts\\originals\\67c0297b41ecec12898c8e99.pdf",
+  "input_sha256": "1759c42d6fdb393c6394461c90cc304c6d05a386d998ec184769fe1de816818c",
+  "sample_origin": "existing text-layer PDF rendered at 200dpi, not a real scan",
+  "execution": "real native child process; no mocked inference",
+  "script_sha256": "86b8674d3b3242ffcdd4051322bb564484bf4094649f11869ebe16840224d60b",
+  "threads": 8,
+  "packages": {
+    "paddleocr": "3.6.0",
+    "paddlex": "3.6.1",
+    "paddlepaddle": "3.2.0",
+    "pypdfium2": "5.8.0",
+    "pypdf": "6.13.3",
+    "pymupdf": "1.27.2.2"
+  },
+  "predictions": [
+    {
+      "label": "first_after_full_ready",
+      "status": "success",
+      "seconds": 40.73399999999674,
+      "actual_engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "metrics": {
+        "cer": 3.8922155688622753,
+        "alnum_cer": 3.5906642728904847,
+        "yuki_compat_error_percent": 1.0771992818671472,
+        "reference_chars": 668,
+        "hypothesis_chars": 666
+      },
+      "amount_comparison": {
+        "reference_source": "original PDF vector layer, PyMuPDF geometry; not newly human-annotated gold",
+        "logical_rows": 11,
+        "logical_columns": 8,
+        "reference_anchors": 74,
+        "model_anchors": 74,
+        "span_position_matches": 74,
+        "span_position_total": 74,
+        "span_position_match_ratio": 1.0,
+        "text_differences": [
+          {
+            "row": 10,
+            "col": 0,
+            "reference": "合计人民币金额（大写）：￥：",
+            "model": "合计人民币金额（大写）：￥:"
+          }
+        ],
+        "yuki_token_probe_hits": 19,
+        "yuki_token_probe_total": 19,
+        "yuki_token_probes": [
+          "标的物名称商标规格型号生产厂家计量单位数量价款单价总价合计人民币金额（大写）",
+          "标的物",
+          "物名称",
+          "称商标",
+          "标规格",
+          "格型号",
+          "号生产",
+          "产厂家",
+          "家计量",
+          "量单位",
+          "位数量",
+          "量价款",
+          "款单价",
+          "价总价",
+          "价合计",
+          "计人民",
+          "民币金",
+          "金额（",
+          "（大写"
+        ]
+      },
+      "result": {
+        "text": "BF—2001—0101\n\n北京市工业品买卖合同\n\n出卖人：\n\n\n买受人：\n\n\n合同编号：\n签订地点：\n签订时间：\n\n\n第一条标的物\n\n（注：空格如不够用，可以另接）\n\n标的物名称\t商标\t规格型号\t生产厂家\t计量 单位\t数量\t价款\n单价\t总价\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n合计人民币金额（大写）： ￥:\n\n第二条质量要求：0\n\n第三条包装标准、包装物的提供与回收：o \n\n第四条随附必备品、配件、工具的数量及提供办法：。\n\n第五条合理损耗标准及计算方法：o \n\n第六条标的物所有权自（交付／）时起转移，但买受人未履行（支付价款/）义务的，标的物仍属于出卖人所有；标的物毁损、灭失的风险自交付时起由买受人承担。\n\n第七条交付（提取）标的物或提取标的物单证的方式、时间、地点：0\n\n第八条运输方式及到达站（港）和费用负担：0\n\n第九条验收标准、方法、地点及期限：。\n\n第十条成套设备的安装与调试：。\n\n第十一条出卖人对标的物质量负责的条件及期限：0\n\n第十二条结算方式、时间及地点：o \n\n第十三条担保方式（也可另立担保合同）：。\n\n第十四条本合同解除的条件：。\n\n第十五条出卖人违约责任：o \n\n买受人违约责任：\n\n第十六条合同争议的解决方式：本合同项下发生的争议，由双方当事人协商解决或申请调解解决；协商或调解不成的，按下列第种方式解决：（只能选择一种）\n\n\n（一）提交仲裁委员会仲裁；（二）依法向人民法院起诉。第十七条本合同自起生效。\n\n\n第十八条其他约定事项：\n\n\n出卖人\n出卖人（章）：\t营业执照号码：\n住所： 法定代表人：\t委托代理人：\n电话：\t传真：\n开户银行：\t账号：\n税号：\t\n\t邮政编码：\n\n买受人\n买受人（章）：\t营业执照号码：\n住所： 法定代表人：\t委托代理人：\n电话：\t传真：\n开户银行：\t账号：\n\t\n税号：\t邮政编码：\n\n北京市工商行政管理局制定",
+        "tables": [
+          {
+            "html": "<html><body><table><tbody><tr><td rowspan=\"2\">标的物名称</td><td rowspan=\"2\">商标</td><td rowspan=\"2\">规格型号</td><td rowspan=\"2\">生产厂家</td><td rowspan=\"2\">计量 单位</td><td rowspan=\"2\">数量</td><td colspan=\"2\">价款</td></tr><tr><td>单价</td><td>总价</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">合计人民币金额（大写）： ￥:</td></tr></tbody></table></body></html>",
+            "rows": [
+              [
+                "标的物名称",
+                "商标",
+                "规格型号",
+                "生产厂家",
+                "计量 单位",
+                "数量",
+                "价款"
+              ],
+              [
+                "单价",
+                "总价"
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "合计人民币金额（大写）： ￥:"
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "text": "标的物名称",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "商标",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "规格型号",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "生产厂家",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "计量 单位",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "数量",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "价款",
+                "rowspan": 1,
+                "colspan": 2
+              },
+              {
+                "row": 1,
+                "text": "单价",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "总价",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 10,
+                "text": "合计人民币金额（大写）： ￥:",
+                "rowspan": 1,
+                "colspan": 8
+              }
+            ],
+            "verified": false
+          },
+          {
+            "html": "<html><body><table><tr><td colspan=\"2\">出卖人</td><td colspan=\"2\">买受人</td></tr><tr><td>出卖人（章）：</td><td>营业执照号码：</td><td>买受人（章）：</td><td>营业执照号码：</td></tr><tr><td>住所： 法定代表人：</td><td>委托代理人：</td><td>住所： 法定代表人：</td><td>委托代理人：</td></tr><tr><td>电话：</td><td>传真：</td><td>电话：</td><td>传真：</td></tr><tr><td>开户银行：</td><td>账号：</td><td>开户银行：</td><td>账号：</td></tr><tr><td>税号：</td><td></td><td></td><td></td></tr><tr><td></td><td>邮政编码：</td><td>税号：</td><td>邮政编码：</td></tr></table></body></html>",
+            "rows": [
+              [
+                "出卖人",
+                "买受人"
+              ],
+              [
+                "出卖人（章）：",
+                "营业执照号码：",
+                "买受人（章）：",
+                "营业执照号码："
+              ],
+              [
+                "住所： 法定代表人：",
+                "委托代理人：",
+                "住所： 法定代表人：",
+                "委托代理人："
+              ],
+              [
+                "电话：",
+                "传真：",
+                "电话：",
+                "传真："
+              ],
+              [
+                "开户银行：",
+                "账号：",
+                "开户银行：",
+                "账号："
+              ],
+              [
+                "税号：",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "邮政编码：",
+                "税号：",
+                "邮政编码："
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "text": "出卖人",
+                "rowspan": 1,
+                "colspan": 2
+              },
+              {
+                "row": 0,
+                "text": "买受人",
+                "rowspan": 1,
+                "colspan": 2
+              },
+              {
+                "row": 1,
+                "text": "出卖人（章）：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "营业执照号码：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "买受人（章）：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "营业执照号码：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "住所： 法定代表人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "委托代理人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "住所： 法定代表人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "委托代理人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "电话：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "传真：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "电话：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "传真：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "开户银行：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "账号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "开户银行：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "账号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "税号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "邮政编码：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "税号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "邮政编码：",
+                "rowspan": 1,
+                "colspan": 1
+              }
+            ],
+            "verified": false
+          }
+        ],
+        "layout_reconstructed": true,
+        "layout_audit": [
+          {
+            "page": 1,
+            "status": "partial",
+            "accepted": [
+              {
+                "index": 60,
+                "text": "买受人违约责任：",
+                "bbox": [
+                  368.0,
+                  1558.0,
+                  576.0,
+                  1586.0
+                ],
+                "score": 0.9918946027755737,
+                "insert_before_block": 22,
+                "placement": "between_adjacent_blocks"
+              }
+            ],
+            "decisions": [
+              {
+                "index": 0,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 1,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 2,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 3,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 4,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 5,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 6,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 7,
+                "reason": "inside_table"
+              },
+              {
+                "index": 8,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 9,
+                "reason": "inside_table"
+              },
+              {
+                "index": 10,
+                "reason": "inside_table"
+              },
+              {
+                "index": 11,
+                "reason": "inside_table"
+              },
+              {
+                "index": 12,
+                "reason": "inside_table"
+              },
+              {
+                "index": 13,
+                "reason": "inside_table"
+              },
+              {
+                "index": 14,
+                "reason": "inside_table"
+              },
+              {
+                "index": 15,
+                "reason": "inside_table"
+              },
+              {
+                "index": 16,
+                "reason": "inside_table"
+              },
+              {
+                "index": 17,
+                "reason": "inside_table"
+              },
+              {
+                "index": 18,
+                "reason": "inside_table"
+              },
+              {
+                "index": 19,
+                "reason": "inside_table"
+              },
+              {
+                "index": 20,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 21,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 22,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 23,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 24,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 25,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 26,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 27,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 28,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 29,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 30,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 31,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 32,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 33,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 34,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 35,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 36,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 37,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 38,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 39,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 40,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 41,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 42,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 43,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 44,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 45,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 46,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 47,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 48,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 49,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 50,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 51,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 52,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 53,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 54,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 55,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 56,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 57,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 58,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 59,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 60,
+                "reason": "accepted"
+              },
+              {
+                "index": 61,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 62,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 63,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 64,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 65,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 66,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 67,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 68,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 69,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 70,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 71,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 72,
+                "reason": "low_confidence"
+              },
+              {
+                "index": 73,
+                "reason": "inside_table"
+              },
+              {
+                "index": 74,
+                "reason": "inside_table"
+              },
+              {
+                "index": 75,
+                "reason": "inside_table"
+              },
+              {
+                "index": 76,
+                "reason": "inside_table"
+              },
+              {
+                "index": 77,
+                "reason": "inside_table"
+              },
+              {
+                "index": 78,
+                "reason": "inside_table"
+              },
+              {
+                "index": 79,
+                "reason": "inside_table"
+              },
+              {
+                "index": 80,
+                "reason": "inside_table"
+              },
+              {
+                "index": 81,
+                "reason": "inside_table"
+              },
+              {
+                "index": 82,
+                "reason": "inside_table"
+              },
+              {
+                "index": 83,
+                "reason": "inside_table"
+              },
+              {
+                "index": 84,
+                "reason": "inside_table"
+              },
+              {
+                "index": 85,
+                "reason": "inside_table"
+              },
+              {
+                "index": 86,
+                "reason": "inside_table"
+              },
+              {
+                "index": 87,
+                "reason": "inside_table"
+              },
+              {
+                "index": 88,
+                "reason": "inside_table"
+              },
+              {
+                "index": 89,
+                "reason": "inside_table"
+              },
+              {
+                "index": 90,
+                "reason": "inside_table"
+              },
+              {
+                "index": 91,
+                "reason": "inside_table"
+              },
+              {
+                "index": 92,
+                "reason": "inside_table"
+              },
+              {
+                "index": 93,
+                "reason": "inside_table"
+              },
+              {
+                "index": 94,
+                "reason": "inside_table"
+              },
+              {
+                "index": 95,
+                "reason": "inside_table"
+              },
+              {
+                "index": 96,
+                "reason": "inside_table"
+              },
+              {
+                "index": 97,
+                "reason": "covered_geometry"
+              }
+            ],
+            "unresolved_count": 1,
+            "candidate_count": 98
+          }
+        ],
+        "warnings": [
+          "全页OCR仍有1个不确定文字框未回填，须人工核对。"
+        ],
+        "engine": "pp_structure_v3_mobile",
+        "structure_lost": false
+      },
+      "has_missing_heading": true
+    },
+    {
+      "label": "second_warm",
+      "status": "success",
+      "seconds": 36.812999999994645,
+      "actual_engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "metrics": {
+        "cer": 3.8922155688622753,
+        "alnum_cer": 3.5906642728904847,
+        "yuki_compat_error_percent": 1.0771992818671472,
+        "reference_chars": 668,
+        "hypothesis_chars": 666
+      },
+      "amount_comparison": {
+        "reference_source": "original PDF vector layer, PyMuPDF geometry; not newly human-annotated gold",
+        "logical_rows": 11,
+        "logical_columns": 8,
+        "reference_anchors": 74,
+        "model_anchors": 74,
+        "span_position_matches": 74,
+        "span_position_total": 74,
+        "span_position_match_ratio": 1.0,
+        "text_differences": [
+          {
+            "row": 10,
+            "col": 0,
+            "reference": "合计人民币金额（大写）：￥：",
+            "model": "合计人民币金额（大写）：￥:"
+          }
+        ],
+        "yuki_token_probe_hits": 19,
+        "yuki_token_probe_total": 19,
+        "yuki_token_probes": [
+          "标的物名称商标规格型号生产厂家计量单位数量价款单价总价合计人民币金额（大写）",
+          "标的物",
+          "物名称",
+          "称商标",
+          "标规格",
+          "格型号",
+          "号生产",
+          "产厂家",
+          "家计量",
+          "量单位",
+          "位数量",
+          "量价款",
+          "款单价",
+          "价总价",
+          "价合计",
+          "计人民",
+          "民币金",
+          "金额（",
+          "（大写"
+        ]
+      },
+      "result": {
+        "text": "BF—2001—0101\n\n北京市工业品买卖合同\n\n出卖人：\n\n\n买受人：\n\n\n合同编号：\n签订地点：\n签订时间：\n\n\n第一条标的物\n\n（注：空格如不够用，可以另接）\n\n标的物名称\t商标\t规格型号\t生产厂家\t计量 单位\t数量\t价款\n单价\t总价\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n合计人民币金额（大写）： ￥:\n\n第二条质量要求：0\n\n第三条包装标准、包装物的提供与回收：o \n\n第四条随附必备品、配件、工具的数量及提供办法：。\n\n第五条合理损耗标准及计算方法：o \n\n第六条标的物所有权自（交付／）时起转移，但买受人未履行（支付价款/）义务的，标的物仍属于出卖人所有；标的物毁损、灭失的风险自交付时起由买受人承担。\n\n第七条交付（提取）标的物或提取标的物单证的方式、时间、地点：0\n\n第八条运输方式及到达站（港）和费用负担：0\n\n第九条验收标准、方法、地点及期限：。\n\n第十条成套设备的安装与调试：。\n\n第十一条出卖人对标的物质量负责的条件及期限：0\n\n第十二条结算方式、时间及地点：o \n\n第十三条担保方式（也可另立担保合同）：。\n\n第十四条本合同解除的条件：。\n\n第十五条出卖人违约责任：o \n\n买受人违约责任：\n\n第十六条合同争议的解决方式：本合同项下发生的争议，由双方当事人协商解决或申请调解解决；协商或调解不成的，按下列第种方式解决：（只能选择一种）\n\n\n（一）提交仲裁委员会仲裁；（二）依法向人民法院起诉。第十七条本合同自起生效。\n\n\n第十八条其他约定事项：\n\n\n出卖人\n出卖人（章）：\t营业执照号码：\n住所： 法定代表人：\t委托代理人：\n电话：\t传真：\n开户银行：\t账号：\n税号：\t\n\t邮政编码：\n\n买受人\n买受人（章）：\t营业执照号码：\n住所： 法定代表人：\t委托代理人：\n电话：\t传真：\n开户银行：\t账号：\n\t\n税号：\t邮政编码：\n\n北京市工商行政管理局制定",
+        "tables": [
+          {
+            "html": "<html><body><table><tbody><tr><td rowspan=\"2\">标的物名称</td><td rowspan=\"2\">商标</td><td rowspan=\"2\">规格型号</td><td rowspan=\"2\">生产厂家</td><td rowspan=\"2\">计量 单位</td><td rowspan=\"2\">数量</td><td colspan=\"2\">价款</td></tr><tr><td>单价</td><td>总价</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td colspan=\"8\">合计人民币金额（大写）： ￥:</td></tr></tbody></table></body></html>",
+            "rows": [
+              [
+                "标的物名称",
+                "商标",
+                "规格型号",
+                "生产厂家",
+                "计量 单位",
+                "数量",
+                "价款"
+              ],
+              [
+                "单价",
+                "总价"
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "合计人民币金额（大写）： ￥:"
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "text": "标的物名称",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "商标",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "规格型号",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "生产厂家",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "计量 单位",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "数量",
+                "rowspan": 2,
+                "colspan": 1
+              },
+              {
+                "row": 0,
+                "text": "价款",
+                "rowspan": 1,
+                "colspan": 2
+              },
+              {
+                "row": 1,
+                "text": "单价",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "总价",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 7,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 8,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 9,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 10,
+                "text": "合计人民币金额（大写）： ￥:",
+                "rowspan": 1,
+                "colspan": 8
+              }
+            ],
+            "verified": false
+          },
+          {
+            "html": "<html><body><table><tr><td colspan=\"2\">出卖人</td><td colspan=\"2\">买受人</td></tr><tr><td>出卖人（章）：</td><td>营业执照号码：</td><td>买受人（章）：</td><td>营业执照号码：</td></tr><tr><td>住所： 法定代表人：</td><td>委托代理人：</td><td>住所： 法定代表人：</td><td>委托代理人：</td></tr><tr><td>电话：</td><td>传真：</td><td>电话：</td><td>传真：</td></tr><tr><td>开户银行：</td><td>账号：</td><td>开户银行：</td><td>账号：</td></tr><tr><td>税号：</td><td></td><td></td><td></td></tr><tr><td></td><td>邮政编码：</td><td>税号：</td><td>邮政编码：</td></tr></table></body></html>",
+            "rows": [
+              [
+                "出卖人",
+                "买受人"
+              ],
+              [
+                "出卖人（章）：",
+                "营业执照号码：",
+                "买受人（章）：",
+                "营业执照号码："
+              ],
+              [
+                "住所： 法定代表人：",
+                "委托代理人：",
+                "住所： 法定代表人：",
+                "委托代理人："
+              ],
+              [
+                "电话：",
+                "传真：",
+                "电话：",
+                "传真："
+              ],
+              [
+                "开户银行：",
+                "账号：",
+                "开户银行：",
+                "账号："
+              ],
+              [
+                "税号：",
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "邮政编码：",
+                "税号：",
+                "邮政编码："
+              ]
+            ],
+            "cells": [
+              {
+                "row": 0,
+                "text": "出卖人",
+                "rowspan": 1,
+                "colspan": 2
+              },
+              {
+                "row": 0,
+                "text": "买受人",
+                "rowspan": 1,
+                "colspan": 2
+              },
+              {
+                "row": 1,
+                "text": "出卖人（章）：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "营业执照号码：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "买受人（章）：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 1,
+                "text": "营业执照号码：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "住所： 法定代表人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "委托代理人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "住所： 法定代表人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 2,
+                "text": "委托代理人：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "电话：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "传真：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "电话：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 3,
+                "text": "传真：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "开户银行：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "账号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "开户银行：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 4,
+                "text": "账号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "税号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 5,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "邮政编码：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "税号：",
+                "rowspan": 1,
+                "colspan": 1
+              },
+              {
+                "row": 6,
+                "text": "邮政编码：",
+                "rowspan": 1,
+                "colspan": 1
+              }
+            ],
+            "verified": false
+          }
+        ],
+        "layout_reconstructed": true,
+        "layout_audit": [
+          {
+            "page": 1,
+            "status": "partial",
+            "accepted": [
+              {
+                "index": 60,
+                "text": "买受人违约责任：",
+                "bbox": [
+                  368.0,
+                  1558.0,
+                  576.0,
+                  1586.0
+                ],
+                "score": 0.9918946027755737,
+                "insert_before_block": 22,
+                "placement": "between_adjacent_blocks"
+              }
+            ],
+            "decisions": [
+              {
+                "index": 0,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 1,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 2,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 3,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 4,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 5,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 6,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 7,
+                "reason": "inside_table"
+              },
+              {
+                "index": 8,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 9,
+                "reason": "inside_table"
+              },
+              {
+                "index": 10,
+                "reason": "inside_table"
+              },
+              {
+                "index": 11,
+                "reason": "inside_table"
+              },
+              {
+                "index": 12,
+                "reason": "inside_table"
+              },
+              {
+                "index": 13,
+                "reason": "inside_table"
+              },
+              {
+                "index": 14,
+                "reason": "inside_table"
+              },
+              {
+                "index": 15,
+                "reason": "inside_table"
+              },
+              {
+                "index": 16,
+                "reason": "inside_table"
+              },
+              {
+                "index": 17,
+                "reason": "inside_table"
+              },
+              {
+                "index": 18,
+                "reason": "inside_table"
+              },
+              {
+                "index": 19,
+                "reason": "inside_table"
+              },
+              {
+                "index": 20,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 21,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 22,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 23,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 24,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 25,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 26,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 27,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 28,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 29,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 30,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 31,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 32,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 33,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 34,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 35,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 36,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 37,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 38,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 39,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 40,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 41,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 42,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 43,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 44,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 45,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 46,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 47,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 48,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 49,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 50,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 51,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 52,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 53,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 54,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 55,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 56,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 57,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 58,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 59,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 60,
+                "reason": "accepted"
+              },
+              {
+                "index": 61,
+                "reason": "punctuation_only_noise"
+              },
+              {
+                "index": 62,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 63,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 64,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 65,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 66,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 67,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 68,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 69,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 70,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 71,
+                "reason": "covered_geometry"
+              },
+              {
+                "index": 72,
+                "reason": "low_confidence"
+              },
+              {
+                "index": 73,
+                "reason": "inside_table"
+              },
+              {
+                "index": 74,
+                "reason": "inside_table"
+              },
+              {
+                "index": 75,
+                "reason": "inside_table"
+              },
+              {
+                "index": 76,
+                "reason": "inside_table"
+              },
+              {
+                "index": 77,
+                "reason": "inside_table"
+              },
+              {
+                "index": 78,
+                "reason": "inside_table"
+              },
+              {
+                "index": 79,
+                "reason": "inside_table"
+              },
+              {
+                "index": 80,
+                "reason": "inside_table"
+              },
+              {
+                "index": 81,
+                "reason": "inside_table"
+              },
+              {
+                "index": 82,
+                "reason": "inside_table"
+              },
+              {
+                "index": 83,
+                "reason": "inside_table"
+              },
+              {
+                "index": 84,
+                "reason": "inside_table"
+              },
+              {
+                "index": 85,
+                "reason": "inside_table"
+              },
+              {
+                "index": 86,
+                "reason": "inside_table"
+              },
+              {
+                "index": 87,
+                "reason": "inside_table"
+              },
+              {
+                "index": 88,
+                "reason": "inside_table"
+              },
+              {
+                "index": 89,
+                "reason": "inside_table"
+              },
+              {
+                "index": 90,
+                "reason": "inside_table"
+              },
+              {
+                "index": 91,
+                "reason": "inside_table"
+              },
+              {
+                "index": 92,
+                "reason": "inside_table"
+              },
+              {
+                "index": 93,
+                "reason": "inside_table"
+              },
+              {
+                "index": 94,
+                "reason": "inside_table"
+              },
+              {
+                "index": 95,
+                "reason": "inside_table"
+              },
+              {
+                "index": 96,
+                "reason": "inside_table"
+              },
+              {
+                "index": 97,
+                "reason": "covered_geometry"
+              }
+            ],
+            "unresolved_count": 1,
+            "candidate_count": 98
+          }
+        ],
+        "warnings": [
+          "全页OCR仍有1个不确定文字框未回填，须人工核对。"
+        ],
+        "engine": "pp_structure_v3_mobile",
+        "structure_lost": false
+      },
+      "has_missing_heading": true
+    }
+  ],
+  "render_sha256": "38f0d3c1f831ba9a1956d8b2ffa3360d58c679e559a59fc955507695f5b3c492",
+  "at_base_ready": {
+    "state": "text_ready",
+    "message": "基础文字结构OCR已就绪；表格模型尚在后台预热，含表格页面请等待完整就绪后重试。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "not_started",
+      "reason": "尚未加载",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": 69.5,
+      "rapid": 1.7969999999986612,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 70.13999999999942,
+    "process_start_to_full_ready_seconds": null
+  },
+  "runtime_start_to_base_ready_seconds": 70.18799999999464,
+  "parent_model_modules_loaded": [],
+  "early_table_request": {
+    "state": "explicitly_preparing",
+    "message": "表格模型正在后台预热，请稍后重试；未返回拍平或空正文",
+    "seconds": 8.094000000004598
+  },
+  "rapid_calls_during_early_request": 0,
+  "at_full_ready": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 31.625
+    },
+    "init_seconds": {
+      "structure": 69.5,
+      "rapid": 1.7969999999986612,
+      "table": 31.625
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 70.13999999999942,
+    "process_start_to_full_ready_seconds": 101.76499999999942
+  },
+  "runtime_start_to_full_ready_seconds": 101.8289999999979,
+  "private_worker_stderr_logs": {
+    "structure": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-workers\\structure-10478658-7895-4dbf-8bf7-f8a3d8272c3c.stderr.txt",
+    "rapid": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-workers\\rapid-f95a9a47-3b67-40ca-b185-1605c9c0c3ca.stderr.txt"
+  },
+  "workers_stopped": true,
+  "gates": {
+    "base_process_ready_le15": false,
+    "full_process_ready_le15": false,
+    "table_prediction_first_le29_12": false,
+    "both_predictions_primary_with_two_tables": true,
+    "amount_spans_tokens_unchanged": true,
+    "no_early_rapid_substitution": true,
+    "no_parent_model_imports": true
+  }
+}

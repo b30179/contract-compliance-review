@@ -100,6 +100,11 @@ def main():
             with Image.open(image) as im:array=np.asarray(im.convert('RGB'))[:,:,::-1].copy()
             before=time.perf_counter();engine=make_engine('structure',config)
             result.update(execution='real offline native inference',model_init_s=time.perf_counter()-before,render_sha256=hashlib.sha256(image.read_bytes()).hexdigest())
+            if hasattr(engine,'start_table_warmup'):
+                result['base_model_init_s']=result['model_init_s'];messages=[]
+                engine.start_table_warmup(messages.append);engine._thread.join(180)
+                if engine.table_state!='ready':engine.close();raise RuntimeError('表格模型未就绪，未开始基准预测')
+                result.update(model_init_s=time.perf_counter()-before,table_init_s=engine.table_init_seconds,initialization_events=messages)
             print(json.dumps({'stage':'native_initialized','seconds':result['model_init_s']},ensure_ascii=True),flush=True)
             before=time.perf_counter();pages=list(engine.predict(array,use_table_orientation_classify=False,markdown_ignore_labels=[]))
             result.update(predict_s=time.perf_counter()-before,snapshot=freeze(pages))

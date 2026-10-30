@@ -48,7 +48,8 @@ def main():
     runtime=OcrRuntime(settings);start=time.monotonic();runtime.start()
     while time.monotonic()-start<settings.startup_timeout+5:
         state=runtime.status()
-        if state['primary'] in ('ready','failed') and state['fallback'] in ('ready','failed'):break
+        table_state=(state.get('table') or {}).get('state','ready')
+        if state['primary'] in ('ready','failed') and state['fallback'] in ('ready','failed') and table_state in ('ready','failed','stopped'):break
         time.sleep(.2)
     startup=runtime.status()
     result={'sample_origin':'existing text-layer PDFs rendered and synthetically degraded; no real scans',

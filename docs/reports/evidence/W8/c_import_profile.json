@@ -1,0 +1,209 @@
+{
+  "command": "fresh python -B -X importtime import paddleocr, PADDLE_PDX_EAGER_INIT=False; no OCR inference",
+  "stdout": "{\"import_s\": 40.472583299997495, \"class\": \"PPStructureV3\"}\r\n",
+  "exit_code": 0,
+  "largest_self": [
+    {
+      "self_us": 4704253,
+      "cumulative_us": 4708550,
+      "module": "torch.distributed._functional_collectives"
+    },
+    {
+      "self_us": 1806304,
+      "cumulative_us": 1806304,
+      "module": "transformers.utils.import_utils"
+    },
+    {
+      "self_us": 1789628,
+      "cumulative_us": 1789628,
+      "module": "torch.utils._debug_mode"
+    },
+    {
+      "self_us": 1684770,
+      "cumulative_us": 15088165,
+      "module": "paddlex.inference.utils.official_models"
+    },
+    {
+      "self_us": 1668805,
+      "cumulative_us": 1668805,
+      "module": "transformers.models"
+    },
+    {
+      "self_us": 742351,
+      "cumulative_us": 6382913,
+      "module": "torch"
+    },
+    {
+      "self_us": 534610,
+      "cumulative_us": 544064,
+      "module": "torch._prims"
+    },
+    {
+      "self_us": 451473,
+      "cumulative_us": 478616,
+      "module": "transformers.processing_utils"
+    },
+    {
+      "self_us": 324641,
+      "cumulative_us": 361483,
+      "module": "aiohttp.connector"
+    },
+    {
+      "self_us": 309735,
+      "cumulative_us": 892579,
+      "module": "sentence_transformers.base.modules.transformer"
+    },
+    {
+      "self_us": 291966,
+      "cumulative_us": 291966,
+      "module": "openpyxl.packaging.manifest"
+    },
+    {
+      "self_us": 194972,
+      "cumulative_us": 7654301,
+      "module": "torch._dynamo.symbolic_convert"
+    },
+    {
+      "self_us": 189716,
+      "cumulative_us": 1011177,
+      "module": "torch._meta_registrations"
+    },
+    {
+      "self_us": 188814,
+      "cumulative_us": 217623,
+      "module": "charset_normalizer.api"
+    },
+    {
+      "self_us": 186305,
+      "cumulative_us": 186305,
+      "module": "aiohttp.payload"
+    },
+    {
+      "self_us": 156566,
+      "cumulative_us": 209531,
+      "module": "fsspec"
+    },
+    {
+      "self_us": 156222,
+      "cumulative_us": 208922,
+      "module": "torch._refs"
+    },
+    {
+      "self_us": 155336,
+      "cumulative_us": 1489892,
+      "module": "scipy.stats._stats_py"
+    },
+    {
+      "self_us": 144276,
+      "cumulative_us": 3795619,
+      "module": "paddlex.inference.models.common.genai"
+    },
+    {
+      "self_us": 133431,
+      "cumulative_us": 192633,
+      "module": "paddlex.repo_manager.utils"
+    }
+  ],
+  "largest_cumulative": [
+    {
+      "self_us": 6484,
+      "cumulative_us": 40472445,
+      "module": "paddleocr"
+    },
+    {
+      "self_us": 254,
+      "cumulative_us": 40273141,
+      "module": "paddlex.inference.utils.benchmark"
+    },
+    {
+      "self_us": 202,
+      "cumulative_us": 40272888,
+      "module": "paddlex.inference.utils"
+    },
+    {
+      "self_us": 217,
+      "cumulative_us": 40272686,
+      "module": "paddlex.inference"
+    },
+    {
+      "self_us": 12938,
+      "cumulative_us": 40272469,
+      "module": "paddlex"
+    },
+    {
+      "self_us": 2439,
+      "cumulative_us": 38519003,
+      "module": "paddlex.inference"
+    },
+    {
+      "self_us": 16444,
+      "cumulative_us": 21722409,
+      "module": "paddlex.inference.models"
+    },
+    {
+      "self_us": 10325,
+      "cumulative_us": 16794157,
+      "module": "paddlex.inference.pipelines"
+    },
+    {
+      "self_us": 2821,
+      "cumulative_us": 16132113,
+      "module": "paddlex.inference.pipelines.attribute_recognition"
+    },
+    {
+      "self_us": 4963,
+      "cumulative_us": 16129292,
+      "module": "paddlex.inference.pipelines.attribute_recognition.pipeline"
+    },
+    {
+      "self_us": 4081,
+      "cumulative_us": 16121674,
+      "module": "paddlex.inference.pipelines.components"
+    },
+    {
+      "self_us": 307,
+      "cumulative_us": 15897884,
+      "module": "paddlex.inference.pipelines.components.retriever.base"
+    },
+    {
+      "self_us": 3060,
+      "cumulative_us": 15897577,
+      "module": "paddlex.inference.pipelines.components.retriever"
+    },
+    {
+      "self_us": 4456,
+      "cumulative_us": 15881105,
+      "module": "paddlex.inference.pipelines.components.retriever.openai_bot_retriever"
+    },
+    {
+      "self_us": 20158,
+      "cumulative_us": 15876649,
+      "module": "paddlex.inference.pipelines.components.retriever.base"
+    },
+    {
+      "self_us": 9729,
+      "cumulative_us": 15856491,
+      "module": "langchain_text_splitters"
+    },
+    {
+      "self_us": 1684770,
+      "cumulative_us": 15088165,
+      "module": "paddlex.inference.utils.official_models"
+    },
+    {
+      "self_us": 2612,
+      "cumulative_us": 13850493,
+      "module": "langchain_text_splitters.sentence_transformers"
+    },
+    {
+      "self_us": 12118,
+      "cumulative_us": 13847881,
+      "module": "sentence_transformers"
+    },
+    {
+      "self_us": 295,
+      "cumulative_us": 13323142,
+      "module": "sentence_transformers.base.sampler"
+    }
+  ]
+}
