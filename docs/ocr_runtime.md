@@ -47,3 +47,12 @@ Rapid降级的警告在报告及预览流程可见；主路文案为“模型重
 ```
 
 基准输出仅允许新文件；复跑用 `--output docs/reports/evidence/W7/<新名字>.json`。三个降质档由现有PDF渲染生成，无真实扫描样本；保留标点的标准CER和Yuki兼容匹配误差分列。小图测试现场生成400×200中文图片验证真实Rapid引擎，不向仓库提交图片，不构造“全图PDF端到端验收”伪样本。
+
+
+## W8分阶段加载
+
+基础layout/det/rec先在私有进程构造；五个原表格模型后台加载并接回同一流水线，权重与默认CPU8线程保持。text_ready仅表示基础文字可用，表格仍预热；ready才表示表格完整就绪。预热表格请求明确要求稍后重试，不以Rapid或空正文冒充成功。表格永久失败另列table_unavailable，真实降级仍标structure_lost。
+
+状态init_seconds.structure为基础阶段（含导入），init_seconds.table为表格后台阶段；process_start_to_base_ready_seconds与process_start_to_full_ready_seconds记录实际进程到就绪时间，未就绪为null。加载总预算从进程启动计，不因分阶段重新获得180秒；超时终止原生进程。私有进程关闭PaddleX训练仓库急切初始化，但当前SDK导入仍实测约40秒；15秒启动和29秒表格预测门槛未达到，详见W8报告。
+
+正文只对明确签署双栏按主体顺序输出，二维表格对象保留；overall_ocr_res中未被覆盖的文字按几何位置回填。layout_audit记录接受/拒绝原因，缺少全页OCR、坐标无效或低分候选会有可见补核警告。原文合法重复保留，不按全文4字去重。

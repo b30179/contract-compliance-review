@@ -122,3 +122,8 @@ W2验证的完整输出及进程计时在 `docs/reports/evidence/W2/`，对应�
 |`structure_lost`|实际Rapid降级时为true；不因只打开配置就标OCR成功|
 
 新字段由已有JSON审查结果保存，不增SQL列；历史审查不重算。详见 [OCR运行说明](ocr_runtime.md)。
+
+
+### W8补充诊断字段
+
+`input_ocr_pages[].layout_audit`保存真实查漏诊断：status=complete/partial/unavailable，accepted含原OCR索引、text、bbox、score及插入位置；decisions含拒绝原因；unresolved_count为未自动补入的可疑框数。缺失或未完成不填假成功。状态接口区分基础与表格就绪，字段为运行诊断，不是新增数据库业务列、法律置信度或人工真值。
