@@ -28,6 +28,12 @@ def cer_metrics(reference,hypothesis):
             'reference_chars':len(a),'hypothesis_chars':len(b)}
 
 
+def initialization_finished(state):
+    table_state=(state.get('table') or {}).get('state','ready')
+    table_finished=state['primary']=='failed' or table_state in ('ready','failed','stopped')
+    return state['primary'] in ('ready','failed') and state['fallback'] in ('ready','failed') and table_finished
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--pages',default='1,20');p.add_argument('--profiles',default='normal,moderate,strong')
@@ -48,8 +54,7 @@ def main():
     runtime=OcrRuntime(settings);start=time.monotonic();runtime.start()
     while time.monotonic()-start<settings.startup_timeout+5:
         state=runtime.status()
-        table_state=(state.get('table') or {}).get('state','ready')
-        if state['primary'] in ('ready','failed') and state['fallback'] in ('ready','failed') and table_state in ('ready','failed','stopped'):break
+        if initialization_finished(state):break
         time.sleep(.2)
     startup=runtime.status()
     result={'sample_origin':'existing text-layer PDFs rendered and synthetically degraded; no real scans',

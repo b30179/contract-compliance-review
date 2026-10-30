@@ -116,6 +116,9 @@ class _Worker:
                 elif message.get('type')=='result':self.responses.put(message)
         finally:
             if not self._closed and self.state!='failed':self.state='failed';self.reason='OCR工作进程已退出'
+            if not self._closed and self.engine=='structure' and self.table_state in ('not_started','preparing'):
+                self.table_state='failed';self.table_reason=self.reason
+            self.table_done.set()
             self.started.set()
 
     def _startup_deadline(self):

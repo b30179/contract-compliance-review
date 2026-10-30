@@ -1,0 +1,161 @@
+{
+ "stage": "static",
+ "label": "codex-e-static-20261030",
+ "head": "7c736f50434aea1bd99bbd8a1c39a110791773d7",
+ "changed_files": [
+  ".gitattributes",
+  "docs/data_schema.md",
+  "docs/ocr_runtime.md",
+  "docs/reports/W5_ocr_dependency.md",
+  "docs/reports/W7_round1_report.md",
+  "docs/reports/W8_plan_review.md",
+  "docs/reports/W8_round1_report.md",
+  "docs/reports/evidence/W8/a_acceptance.json",
+  "docs/reports/evidence/W8/a_native.json",
+  "docs/reports/evidence/W8/a_packaging.json",
+  "docs/reports/evidence/W8/b_acceptance.json",
+  "docs/reports/evidence/W8/b_replay.json",
+  "docs/reports/evidence/W8/c_acceptance.json",
+  "docs/reports/evidence/W8/c_import_profile.json",
+  "docs/reports/evidence/W8/c_import_profile.stderr.txt",
+  "docs/reports/evidence/W8/c_runtime_threads4.json",
+  "docs/reports/evidence/W8/c_runtime_threads8.json",
+  "docs/reports/evidence/W8/tests/a-full.json",
+  "docs/reports/evidence/W8/tests/a-full.txt",
+  "docs/reports/evidence/W8/tests/b-existing-failure-check.json",
+  "docs/reports/evidence/W8/tests/b-existing-failure-check.txt",
+  "docs/reports/evidence/W8/tests/b-full-retry.json",
+  "docs/reports/evidence/W8/tests/b-full-retry.txt",
+  "docs/reports/evidence/W8/tests/b-full.json",
+  "docs/reports/evidence/W8/tests/b-full.txt",
+  "docs/reports/evidence/W8/tests/b-targeted.json",
+  "docs/reports/evidence/W8/tests/b-targeted.txt",
+  "docs/reports/evidence/W8/tests/c-full.json",
+  "docs/reports/evidence/W8/tests/c-full.txt",
+  "docs/reports/evidence/W8/tests/c-targeted.json",
+  "docs/reports/evidence/W8/tests/c-targeted.txt",
+  "scripts/run_w8_checks.py",
+  "scripts/w7_ocr_benchmark.py",
+  "scripts/w8_ocr_benchmark.py",
+  "scripts/w8_ocr_runtime_probe.py",
+  "scripts/w8_profile_import.py",
+  "src/data_loader/documents.py",
+  "src/data_loader/ocr_layout.py",
+  "src/data_loader/ocr_runtime.py",
+  "src/data_loader/ocr_tables.py",
+  "src/data_loader/ocr_worker.py",
+  "tests/test_w8_ocr_backfill.py",
+  "tests/test_w8_ocr_loading.py",
+  "tests/test_w8_ocr_order.py"
+ ],
+ "results": [
+  {
+   "id": "A1",
+   "name": "worker 有按表头 colspan 分组的分块输出逻辑",
+   "status": "PASS",
+   "detail": "找到 colspan 分组标识"
+  },
+  {
+   "id": "A2",
+   "name": "按栏判定带签署区/表头条件",
+   "status": "PASS",
+   "detail": "有条件判定"
+  },
+  {
+   "id": "A3",
+   "name": "worker 仍产出 tables[].rows/cells",
+   "status": "PASS",
+   "detail": "rows/cells 关键词存在"
+  },
+  {
+   "id": "B1",
+   "name": "worker 读取 overall_ocr_res 做回填",
+   "status": "PASS",
+   "detail": "找到 overall_ocr_res"
+  },
+  {
+   "id": "B2",
+   "name": "回填含几何/覆盖判据（非仅全局字符相交）",
+   "status": "PASS",
+   "detail": "找到几何/覆盖判据"
+  },
+  {
+   "id": "B3",
+   "name": "回填有可观测输出/计数",
+   "status": "PASS",
+   "detail": "有计数或日志字段"
+  },
+  {
+   "id": "C1",
+   "name": "worker 有表格模型按需/分阶段加载",
+   "status": "PASS",
+   "detail": "找到延迟/分阶段加载标识"
+  },
+  {
+   "id": "C2",
+   "name": "runtime 有预热中状态",
+   "status": "PASS",
+   "detail": "status() 含 preparing"
+  },
+  {
+   "id": "C3",
+   "name": "模型完整性校验仍存在",
+   "status": "PASS",
+   "detail": "校验文案仍在"
+  },
+  {
+   "id": "D1",
+   "name": "W5 §8.1 标注 compat 非标准 CER",
+   "status": "PASS",
+   "detail": "已标注"
+  },
+  {
+   "id": "D2",
+   "name": "W7 报告含逐格真值（74 格 / 100%）",
+   "status": "PASS",
+   "detail": "已含逐格真值"
+  },
+  {
+   "id": "D3",
+   "name": "W8_round1_report.md 存在",
+   "status": "PASS",
+   "detail": "存在"
+  },
+  {
+   "id": "D4",
+   "name": "W8 报告未把逐格真值写成「人工真值/人工标注」",
+   "status": "FAIL",
+   "detail": "发现「人工真值/人工标注」措辞；真值是 PyMuPDF 矢量层自动抽取（C1 裁定）"
+  },
+  {
+   "id": "D5",
+   "name": "W8 报告把启动耗时分基础/表格/完整三段",
+   "status": "PASS",
+   "detail": "三段均出现"
+  },
+  {
+   "id": "F1",
+   "name": "未改动 data/indexes/",
+   "status": "PASS",
+   "detail": "改动文件：.gitattributes, docs/data_schema.md, docs/ocr_runtime.md, docs/reports/W5_ocr_dependency.md, docs/reports/W7_round1_report.md, docs/reports/W8_plan_review.md, docs/reports/W8_round1_report.md, docs/reports/evidence/W8/a_acceptance.json, docs/reports/evidence/W8/a_native.json, docs/reports/evidence/W8/a_packaging.json, docs/reports/evidence/W8/b_acceptance.json, docs/reports/evidence/W8/b_replay.json, docs/reports/evidence/W8/c_acceptance.json, docs/reports/evidence/W8/c_import_profile.json, docs/reports/evidence/W8/c_import_profile.stderr.txt, docs/reports/evidence/W8/c_runtime_threads4.json, docs/reports/evidence/W8/c_runtime_threads8.json, docs/reports/evidence/W8/tests/a-full.json, docs/reports/evidence/W8/tests/a-full.txt, docs/reports/evidence/W8/tests/b-existing-failure-check.json, docs/reports/evidence/W8/tests/b-existing-failure-check.txt, docs/reports/evidence/W8/tests/b-full-retry.json, docs/reports/evidence/W8/tests/b-full-retry.txt, docs/reports/evidence/W8/tests/b-full.json, docs/reports/evidence/W8/tests/b-full.txt, docs/reports/evidence/W8/tests/b-targeted.json, docs/reports/evidence/W8/tests/b-targeted.txt, docs/reports/evidence/W8/tests/c-full.json, docs/reports/evidence/W8/tests/c-full.txt, docs/reports/evidence/W8/tests/c-targeted.json, docs/reports/evidence/W8/tests/c-targeted.txt, scripts/run_w8_checks.py, scripts/w7_ocr_benchmark.py, scripts/w8_ocr_benchmark.py, scripts/w8_ocr_runtime_probe.py, scripts/w8_profile_import.py, src/data_loader/documents.py, src/data_loader/ocr_layout.py, src/data_loader/ocr_runtime.py, src/data_loader/ocr_tables.py, src/data_loader/ocr_worker.py, tests/test_w8_ocr_backfill.py, tests/test_w8_ocr_loading.py, tests/test_w8_ocr_order.py"
+  },
+  {
+   "id": "F2",
+   "name": "W4 问题清单未被删/未提交",
+   "status": "PASS",
+   "detail": "状态行： M docs/ocr_runtime.md |  M docs/reports/W5_ocr_dependency.md |  M docs/reports/W7_round1_report.md |  M docs/reports/W8_round1_report.md |  M scripts/w7_ocr_benchmark.py |  M scripts/w8_ocr_runtime_p"
+  },
+  {
+   "id": "F3",
+   "name": "工作树无超过 5MB 的被跟踪文件",
+   "status": "PASS",
+   "detail": "无大文件"
+  },
+  {
+   "id": "F4",
+   "name": "git 历史最大 blob ≤ 50MB",
+   "status": "FAIL",
+   "detail": "最大 331.0 MB · docs/reports/evidence/W8/a_native.json（历史里那个 331MB a_native.json 需重写历史才能消掉）"
+  }
+ ]
+}

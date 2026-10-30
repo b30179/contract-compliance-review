@@ -1,0 +1,130 @@
+..............F............................F.                            [100%]
+================================== FAILURES ===================================
+_ W8AdversarialTests.test_missing_overall_warning_reaches_actual_upload_and_report_callbacks _
+C:\Program Files\Python311\Lib\site-packages\gradio\utils.py:121: in safe_get_lock
+    loop = asyncio.get_running_loop()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+tests\test_w8_adversarial.py:130: in test_missing_overall_warning_reaches_actual_upload_and_report_callbacks
+    pages=build_workspace(facade);request=SimpleNamespace(query_params={})
+          ^^^^^^^^^^^^^^^^^^^^^^^
+src\ui\workspace.py:237: in build_workspace
+    with _blocks("首页／仪表板") as page:
+         ^^^^^^^^^^^^^^^^^
+src\ui\workspace.py:230: in _blocks
+    return gr.Blocks(analytics_enabled=False, title=title + "｜合同合规审查系统", fill_width=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\site-packages\gradio\blocks.py:1187: in __init__
+    self.queue()
+C:\Program Files\Python311\Lib\site-packages\gradio\blocks.py:2534: in queue
+    self._queue = queueing.Queue(
+C:\Program Files\Python311\Lib\site-packages\gradio\queueing.py:131: in __init__
+    self.pending_message_lock = safe_get_lock()
+                                ^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\site-packages\gradio\utils.py:123: in safe_get_lock
+    loop = asyncio.new_event_loop()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\asyncio\events.py:810: in new_event_loop
+    return get_event_loop_policy().new_event_loop()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\asyncio\events.py:699: in new_event_loop
+    return self._loop_factory()
+           ^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\asyncio\windows_events.py:315: in __init__
+    super().__init__(proactor)
+C:\Program Files\Python311\Lib\asyncio\proactor_events.py:639: in __init__
+    self._make_self_pipe()
+C:\Program Files\Python311\Lib\asyncio\proactor_events.py:784: in _make_self_pipe
+    self._ssock, self._csock = socket.socketpair()
+                               ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\socket.py:641: in socketpair
+    csock.connect((addr, port))
+src\data_loader\ocr_worker.py:87: in denied
+    def denied(*_a,**_kw):raise OSError('OCR offline worker denies network')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OSError: OCR offline worker denies network
+_ W7OcrUiWarningsTests.test_real_gradio_upload_and_report_callbacks_expose_structure_loss _
+C:\Program Files\Python311\Lib\site-packages\gradio\utils.py:121: in safe_get_lock
+    loop = asyncio.get_running_loop()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+tests\test_w7_ocr_fallback.py:109: in test_real_gradio_upload_and_report_callbacks_expose_structure_loss
+    pages=build_workspace(facade);request=SimpleNamespace(query_params={})
+          ^^^^^^^^^^^^^^^^^^^^^^^
+src\ui\workspace.py:237: in build_workspace
+    with _blocks("首页／仪表板") as page:
+         ^^^^^^^^^^^^^^^^^
+src\ui\workspace.py:230: in _blocks
+    return gr.Blocks(analytics_enabled=False, title=title + "｜合同合规审查系统", fill_width=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\site-packages\gradio\blocks.py:1187: in __init__
+    self.queue()
+C:\Program Files\Python311\Lib\site-packages\gradio\blocks.py:2534: in queue
+    self._queue = queueing.Queue(
+C:\Program Files\Python311\Lib\site-packages\gradio\queueing.py:131: in __init__
+    self.pending_message_lock = safe_get_lock()
+                                ^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\site-packages\gradio\utils.py:123: in safe_get_lock
+    loop = asyncio.new_event_loop()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\asyncio\events.py:810: in new_event_loop
+    return get_event_loop_policy().new_event_loop()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\asyncio\events.py:699: in new_event_loop
+    return self._loop_factory()
+           ^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\asyncio\windows_events.py:315: in __init__
+    super().__init__(proactor)
+C:\Program Files\Python311\Lib\asyncio\proactor_events.py:639: in __init__
+    self._make_self_pipe()
+C:\Program Files\Python311\Lib\asyncio\proactor_events.py:784: in _make_self_pipe
+    self._ssock, self._csock = socket.socketpair()
+                               ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\socket.py:641: in socketpair
+    csock.connect((addr, port))
+src\data_loader\ocr_worker.py:87: in denied
+    def denied(*_a,**_kw):raise OSError('OCR offline worker denies network')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OSError: OCR offline worker denies network
+============================== warnings summary ===============================
+tests/test_w7_ocr_fallback.py::W7OcrRoutingTests::test_all_ocr_pages_are_marked_ocr_only
+  C:\Users\MrMW\AppData\Roaming\Python\Python311\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <function BaseEventLoop.__del__ at 0x00000123A4798040>
+  
+  Traceback (most recent call last):
+    File "C:\Program Files\Python311\Lib\asyncio\base_events.py", line 695, in __del__
+      self.close()
+    File "C:\Program Files\Python311\Lib\asyncio\proactor_events.py", line 696, in close
+      self._close_self_pipe()
+    File "C:\Program Files\Python311\Lib\asyncio\proactor_events.py", line 776, in _close_self_pipe
+      self._ssock.close()
+      ^^^^^^^^^^^
+  AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_missing_overall_warning_reaches_actual_upload_and_report_callbacks
+FAILED tests/test_w7_ocr_fallback.py::W7OcrUiWarningsTests::test_real_gradio_upload_and_report_callbacks_expose_structure_loss
+2 failed, 43 passed, 1 warning in 38.57s
+C:\Users\MrMW\AppData\Roaming\Python\Python311\site-packages\_pytest\unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored in: <function BaseEventLoop.__del__ at 0x00000123A4798040>
+
+Traceback (most recent call last):
+  File "C:\Program Files\Python311\Lib\asyncio\base_events.py", line 695, in __del__
+    self.close()
+  File "C:\Program Files\Python311\Lib\asyncio\proactor_events.py", line 696, in close
+    self._close_self_pipe()
+  File "C:\Program Files\Python311\Lib\asyncio\proactor_events.py", line 776, in _close_self_pipe
+    self._ssock.close()
+    ^^^^^^^^^^^
+AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'
+
+Enable tracemalloc to get traceback where the object was allocated.
+See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+  warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))

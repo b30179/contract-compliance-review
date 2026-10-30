@@ -1,0 +1,180 @@
+{
+  "checks": [
+    {
+      "name": "frozen_manifest",
+      "pass": true,
+      "detail": {
+        "files_checked": 1155,
+        "missing": [],
+        "changed": [],
+        "forbidden_paths_opened": 0
+      }
+    },
+    {
+      "name": "w4_already_absent_not_restored",
+      "pass": true,
+      "detail": "Entry state: absent, as revised task confirms"
+    },
+    {
+      "name": "all_baseline_test_files_unchanged",
+      "pass": true,
+      "detail": {
+        "files": 35,
+        "ast_test_definitions": 415,
+        "changed": [],
+        "actual_baseline_passed": 418,
+        "actual_baseline_subtests": 222
+      }
+    },
+    {
+      "name": "ui_main_chain_dependencies_configuration_unchanged",
+      "pass": true,
+      "detail": {
+        "changed": [],
+        "styles_sha256": "3ea15c256e90ba5be0dc2c554ce9cc5b5a423f3cbc2f404b0d5c5b4fabbc03d7"
+      }
+    },
+    {
+      "name": "w5_sections_1_to_7_byte_identical",
+      "pass": true,
+      "detail": "12db912815e21dd7e6cd088bd8714335bbd4d5a0f9d6c8d9053bb1bcbf269cb6"
+    },
+    {
+      "name": "no_original_data_or_credential_paths_changed",
+      "pass": true,
+      "detail": {
+        "changed": []
+      }
+    },
+    {
+      "name": "evidence_size_limits",
+      "pass": true,
+      "detail": {
+        "all_files": 64,
+        "maximum_bytes": 653192,
+        "over_5MiB": [],
+        "json_over_2MB": []
+      }
+    },
+    {
+      "name": "final_report_links_and_no_placeholder",
+      "pass": true,
+      "detail": {
+        "broken_links": []
+      }
+    },
+    {
+      "name": "ui_readonly_data_scope_honestly_reported",
+      "pass": true,
+      "detail": {
+        "nine_pages_http200": 9,
+        "table_row_heights": [
+          {
+            "route": "08-auth-library",
+            "before": [
+              90
+            ],
+            "after": [
+              90
+            ],
+            "pass": true
+          },
+          {
+            "route": "09-obligation",
+            "before": [
+              48,
+              48
+            ],
+            "after": [
+              48,
+              48
+            ],
+            "pass": true
+          }
+        ],
+        "real_obligations": 0,
+        "real_obligation_rows_acceptance": "UNVERIFIED: no such rows exist; placeholders are not business records"
+      }
+    },
+    {
+      "name": "own_ui_probe_port_closed",
+      "pass": true,
+      "detail": 17878
+    },
+    {
+      "name": "local_main_branch",
+      "pass": true,
+      "detail": "No push or history rewrite"
+    },
+    {
+      "name": "ordered_local_commits",
+      "pass": true,
+      "detail": [
+        "e6b3611 W8 C1 独立复核签署顺序、查漏与分阶段加载",
+        "d723506 W8 A 仅将签署双栏按主体顺序输出并保留表结构",
+        "9162574 W8 B 按几何回填遗漏文字、公开查漏诊断并精简快照",
+        "ce29ab9 W8 C 分阶段加载原表格模型并公开完整就绪时延",
+        "7c736f5 W8 D 分离文本CER、阅读顺序与表结构对拍口径"
+      ]
+    },
+    {
+      "name": "staged_evidence_bytes_and_no_literal_secrets",
+      "pass": true,
+      "detail": {
+        "files": 54,
+        "evidence_byte_mismatches": [],
+        "literal_secret_paths": []
+      }
+    },
+    {
+      "name": "full_final_regression",
+      "pass": true,
+      "detail": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 288.61702770000556,
+        "summary": [
+          "........................................................ [ 12%]",
+          ".......................................................... [ 24%]",
+          "................................... [ 32%]",
+          "..................................................................................................................................................................................... [ 72%]",
+          "................................................................................................ [ 93%]",
+          "...............................                                          [100%]",
+          "457 passed, 222 subtests passed in 280.95s (0:04:40)"
+        ]
+      }
+    },
+    {
+      "name": "current_task_AB_gates_and_honest_partial_acceptance",
+      "pass": true,
+      "detail": {
+        "AB": {
+          "A_CER_le6_5": true,
+          "AB_CER_le5": true,
+          "no_extra_4gram_repetitions": true,
+          "signature_token_counts_match": true,
+          "amount_spans74": true,
+          "amount_tokens19": true
+        },
+        "all_requirements_accepted": false
+      }
+    }
+  ],
+  "all_delivery_checks_pass": true,
+  "requirements_not_fully_accepted": [
+    "09 page real obligation records: unavailable (database count zero)",
+    "75s base-ready bound not met during concurrent UI/index cold workload",
+    "33s prediction bound failed on final prescribed three-run minimum (36s); earlier minimum30.797s passed",
+    "historical oversized A blob remains; no history rewrite within W8"
+  ],
+  "historical_A_blob_bytes": 347115998,
+  "forbidden_indexes_neither_listed_nor_opened": true,
+  "credential_files_read": false
+}

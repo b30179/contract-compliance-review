@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_w8_adversarial.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 40.46923120000429,
+  "summary": [
+    "    from scripts.w7_ocr_benchmark import initialization_finished",
+    "E   ImportError: cannot import name 'initialization_finished' from 'scripts.w7_ocr_benchmark' (D:\\ZM\\基于多Agent协作的合同合规审查系统\\scripts\\w7_ocr_benchmark.py)",
+    "=========================== short test summary info ===========================",
+    "FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_eof_during_table_prewarm_resolves_state_instead_of_staying_preparing",
+    "FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_performs_only_explicitly_tagged_fallback",
+    "FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_plus_empty_fallback_cannot_return_success",
+    "FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_legacy_benchmark_stops_waiting_when_primary_permanently_failed",
+    "4 failed, 5 passed in 33.47s"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_w8_adversarial.py",
+    "tests/test_w8_ocr_loading.py",
+    "tests/test_w7_adversarial.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 42.49743099999614,
+  "summary": [
+    ".............................                                         [100%]",
+    "29 passed, 3 subtests passed in 35.48s"
+  ]
+}

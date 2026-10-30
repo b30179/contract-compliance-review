@@ -18,6 +18,8 @@ class W8SignatureOrderTests(unittest.TestCase):
     def test_signature_all_seller_fields_precede_buyer_without_character_edits(self):
         rows,cells=table_rows(self.tables[1]['html']);saved=deepcopy((rows,cells))
         value=table_body(rows,cells);flat=lambda t:re.sub(r'\s+','',t)
+        self.assertNotIn('\t',value)
+        self.assertIn('住所：\n法定代表人：',value)
         self.assertEqual(Counter(flat(value)),Counter(flat(''.join(''.join(r) for r in rows))))
         left,right=value.split('\n\n')
         self.assertIn('出卖人（章）',left);self.assertNotIn('买受人',left)

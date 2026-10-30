@@ -1,0 +1,80 @@
+...FFFF..                                                                [100%]
+================================== FAILURES ===================================
+_ W8AdversarialTests.test_eof_during_table_prewarm_resolves_state_instead_of_staying_preparing _
+tests\test_w8_adversarial.py:68: in test_eof_during_table_prewarm_resolves_state_instead_of_staying_preparing
+    self.assertTrue(worker.table_done.is_set())
+E   AssertionError: False is not true
+_ W8AdversarialTests.test_injected_table_failure_performs_only_explicitly_tagged_fallback _
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w8-e-88rpvkrn'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:893: in onerror
+    _os.unlink(path)
+E   PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w8-e-88rpvkrn'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:947: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\tempfile.py:919: in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors,
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w8-e-88rpvkrn'
+_ W8AdversarialTests.test_injected_table_failure_plus_empty_fallback_cannot_return_success _
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w8-e-ifkgieni'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:893: in onerror
+    _os.unlink(path)
+E   PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w8-e-ifkgieni'
+
+During handling of the above exception, another exception occurred:
+C:\Program Files\Python311\Lib\tempfile.py:947: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\tempfile.py:919: in onerror
+    cls._rmtree(path, ignore_errors=ignore_errors,
+C:\Program Files\Python311\Lib\tempfile.py:929: in _rmtree
+    _shutil.rmtree(name, onerror=onerror)
+C:\Program Files\Python311\Lib\shutil.py:787: in rmtree
+    return _rmtree_unsafe(path, onerror)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\shutil.py:638: in _rmtree_unsafe
+    onerror(os.rmdir, path, sys.exc_info())
+C:\Program Files\Python311\Lib\shutil.py:636: in _rmtree_unsafe
+    os.rmdir(path)
+E   PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w8-e-ifkgieni'
+_ W8AdversarialTests.test_legacy_benchmark_stops_waiting_when_primary_permanently_failed _
+tests\test_w8_adversarial.py:127: in test_legacy_benchmark_stops_waiting_when_primary_permanently_failed
+    from scripts.w7_ocr_benchmark import initialization_finished
+E   ImportError: cannot import name 'initialization_finished' from 'scripts.w7_ocr_benchmark' (D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w7_ocr_benchmark.py)
+=========================== short test summary info ===========================
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_eof_during_table_prewarm_resolves_state_instead_of_staying_preparing
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_performs_only_explicitly_tagged_fallback
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_plus_empty_fallback_cannot_return_success
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_legacy_benchmark_stops_waiting_when_primary_permanently_failed
+4 failed, 5 passed in 33.47s

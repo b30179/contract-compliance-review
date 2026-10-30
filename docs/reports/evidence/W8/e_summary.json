@@ -1,0 +1,146 @@
+{
+  "adversarial_checks": [
+    {
+      "item": "静默失败",
+      "status": "PASS",
+      "evidence": "missing overall emits unavailable + warning; real upload/report callbacks show it"
+    },
+    {
+      "item": "假成功",
+      "status": "PASS",
+      "evidence": "table failure gives explicitly tagged Rapid or OcrUnavailable for empty fallback; prewarm does not invoke Rapid"
+    },
+    {
+      "item": "A+B重复注入",
+      "status": "PASS",
+      "evidence": "real snapshot replay: missing heading once, bank/license twice, spans74/74 and tokens19/19; excess4grams empty"
+    },
+    {
+      "item": "Rapid误触发",
+      "status": "PASS",
+      "evidence": "Rapid path never enters structure_result; explicitly injected fixture"
+    },
+    {
+      "item": "08/09行高与真实数据",
+      "status": "PARTIAL",
+      "evidence": "08 actual contract90px; 09 empty states48/48px; DB obligations=0, not two real records"
+    },
+    {
+      "item": "真实耗时",
+      "status": "PARTIAL",
+      "evidence": "phase times and all prediction runs disclosed; prescribed three-run-min gate assessed separately from first/median; UI base108.859s exceeds75s"
+    },
+    {
+      "item": "离线模型完整性",
+      "status": "PASS",
+      "evidence": "five table assets checked; missing assets fail; Python socket access denied in workers; no downloads or replacement"
+    },
+    {
+      "item": "下游结构与警告",
+      "status": "PASS",
+      "evidence": "serialized tables unchanged, _read_pdf carries layout audit/warnings; real upload/report callbacks; no chain edits"
+    },
+    {
+      "item": "版本和SDK合法性",
+      "status": "PASS",
+      "evidence": "exact PaddleOCR3.6.0/PaddleX3.6.1/Paddle3.2.0 check; actual native predict passes SDK settings validation; no validation bypass"
+    }
+  ],
+  "full_final": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 288.61702770000556,
+    "summary": [
+      "........................................................ [ 12%]",
+      ".......................................................... [ 24%]",
+      "................................... [ 32%]",
+      "..................................................................................................................................................................................... [ 72%]",
+      "................................................................................................ [ 93%]",
+      "...............................                                          [100%]",
+      "457 passed, 222 subtests passed in 280.95s (0:04:40)"
+    ]
+  },
+  "actual_native_release": {
+    "engine": "pp_structure_v3_mobile",
+    "structure_lost": false,
+    "table_count": 2,
+    "cer": 3.8922155688622753,
+    "process_start_to_base_ready_seconds": 71.82800000000134,
+    "process_start_to_full_ready_seconds": 102.875,
+    "table_init_seconds": 31.04699999999866,
+    "per_page_runs": [
+      42.81300000000192,
+      46.81199999999808,
+      36.0
+    ],
+    "per_page_seconds": 36.0,
+    "per_page_median": 42.81300000000192
+  },
+  "current_thresholds": {
+    "A_CER_percent": 6.5,
+    "AB_CER_percent": 5,
+    "base_ready_seconds": 75,
+    "full_ready_seconds": 180,
+    "page_seconds_three_run_minimum": 33
+  },
+  "final_native_script_results": [
+    {
+      "id": "C-A",
+      "name": "表格页标准 CER ≤ 6.5%（基线 15.7186%）",
+      "status": "PASS",
+      "detail": "实测 3.8922%"
+    },
+    {
+      "id": "C-B1",
+      "name": "「买受人违约责任」出现在输出",
+      "status": "PASS",
+      "detail": "出现"
+    },
+    {
+      "id": "C-TBL",
+      "name": "表格页仍返回 2 张表",
+      "status": "PASS",
+      "detail": "table_count=2"
+    },
+    {
+      "id": "C-DUP",
+      "name": "无「模型新增」的 ≥8 字重复片段",
+      "status": "PASS",
+      "detail": "无（参考并列字段的真实重复已排除）"
+    },
+    {
+      "id": "C-START",
+      "name": "完整 ready ≤180 秒（C1 候选界限）",
+      "status": "PASS",
+      "detail": "实测 103.0s"
+    },
+    {
+      "id": "C-PERF",
+      "name": "表格页识别 ≤33 秒（仓库基线 25.3s 的 1.3 倍，取 3 次热态最小值）",
+      "status": "FAIL",
+      "detail": "实测 36.0s（三次 ['42.8', '46.8', '36.0']，仓库基线 25.3s）"
+    }
+  ],
+  "A_B_current_gate_results": {
+    "A_CER_le6_5": true,
+    "AB_CER_le5": true,
+    "no_extra_4gram_repetitions": true,
+    "signature_token_counts_match": true,
+    "amount_spans74": true,
+    "amount_tokens19": true
+  },
+  "ui_probe_pass": true,
+  "obligation_count": 0,
+  "all_requirements_accepted": false,
+  "historical_oversized_A_blob_bytes": 347115998,
+  "history_rewritten": false,
+  "limits": "one rendered text-layer PDF; no real scans/crosspage/unruled table corpus, no new human labels; offline cross-machine rebuild unverified",
+  "task_sha256": "9d0761c45ee137b2ce34ebb7ce96fec29f6308a174abaf9dd4da5c279a28797d"
+}

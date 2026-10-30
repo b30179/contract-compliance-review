@@ -1,8 +1,16 @@
 """Shared base pipeline with separately observable background table initialization."""
 from __future__ import annotations
 from pathlib import Path
+from importlib import metadata
 import threading,time
 from .ocr_runtime import OcrPreparing,OcrUnavailable,TABLE_MODEL_NAMES
+
+
+def validate_sdk():
+    """The internal pipeline adapter is verified only against these exact SDKs."""
+    for name,version in (('paddleocr','3.6.0'),('paddlex','3.6.1'),('paddlepaddle','3.2.0')):
+        if metadata.version(name)!=version:
+            raise ValueError('结构OCR内部适配版本不匹配：'+name+'；未宣称就绪')
 
 
 class StructuralEngine:

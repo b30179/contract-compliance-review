@@ -1,0 +1,26 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_w8_ocr_order.py",
+    "tests/test_w8_adversarial.py",
+    "tests/test_w8_ocr_loading.py",
+    "tests/test_w7_ocr_fallback.py",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 1,
+  "elapsed_s": 45.77685940000083,
+  "summary": [
+    "  File \"C:\\Program Files\\Python311\\Lib\\asyncio\\proactor_events.py\", line 776, in _close_self_pipe",
+    "    self._ssock.close()",
+    "    ^^^^^^^^^^^",
+    "AttributeError: 'ProactorEventLoop' object has no attribute '_ssock'",
+    "",
+    "Enable tracemalloc to get traceback where the object was allocated.",
+    "See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.",
+    "  warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))"
+  ]
+}

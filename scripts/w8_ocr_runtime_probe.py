@@ -63,9 +63,11 @@ def main():
         base_seconds=(result.get('at_base_ready') or {}).get('process_start_to_base_ready_seconds')
         full_seconds=(result.get('at_full_ready') or {}).get('process_start_to_full_ready_seconds')
         successful=[r for r in result['predictions'] if r['status']=='success']
-        result['gates']={'base_process_ready_le15':base_seconds is not None and base_seconds<=15,
-            'full_process_ready_le15':full_seconds is not None and full_seconds<=15,
-            'table_prediction_first_le29_12':bool(successful) and successful[0]['seconds']<=29.12,
+        result['gate_policy']={'source':'revised W8 task: base75/full180/page33 seconds',
+            'prediction_scope':'first successful request after full readiness; Yuki three-run minimum measured separately'}
+        result['gates']={'base_process_ready_le75':base_seconds is not None and base_seconds<=75,
+            'full_process_ready_le180':full_seconds is not None and full_seconds<=180,
+            'table_prediction_first_le33':bool(successful) and successful[0]['seconds']<=33,
             'both_predictions_primary_with_two_tables':len(successful)==2 and all(r['actual_engine']=='pp_structure_v3_mobile' and not r['structure_lost'] and len(r['result']['tables'])==2 for r in successful),
             'amount_spans_tokens_unchanged':len(successful)==2 and all(r['amount_comparison']['span_position_matches']==74 and r['amount_comparison']['yuki_token_probe_hits']==19 for r in successful),
             'no_early_rapid_substitution':result.get('rapid_calls_during_early_request')==0,

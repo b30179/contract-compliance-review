@@ -1,0 +1,20 @@
+[PASS] A1 worker 有按表头 colspan 分组的分块输出逻辑: 找到 colspan 分组标识
+[PASS] A2 按栏判定带签署区/表头条件: 有条件判定
+[PASS] A3 worker 仍产出 tables[].rows/cells: rows/cells 关键词存在
+[PASS] B1 worker 读取 overall_ocr_res 做回填: 找到 overall_ocr_res
+[PASS] B2 回填含几何/覆盖判据（非仅全局字符相交）: 找到几何/覆盖判据
+[PASS] B3 回填有可观测输出/计数: 有计数或日志字段
+[PASS] C1 worker 有表格模型按需/分阶段加载: 找到延迟/分阶段加载标识
+[PASS] C2 runtime 有预热中状态: status() 含 preparing
+[PASS] C3 模型完整性校验仍存在: 校验文案仍在
+[PASS] D1 W5 §8.1 标注 compat 非标准 CER: 已标注
+[PASS] D2 W7 报告含逐格真值（74 格 / 100%）: 已含逐格真值
+[PASS] D3 W8_round1_report.md 存在: 存在
+[PASS] D4 W8 报告未把逐格真值写成「人工真值/人工标注」: 未发现人工真值类措辞
+[PASS] D5 W8 报告把启动耗时分基础/表格/完整三段: 三段均出现
+[PASS] F1 未改动 data/indexes/: 改动文件：.gitattributes, docs/data_schema.md, docs/ocr_runtime.md, docs/reports/W5_ocr_dependency.md, docs/reports/W7_round1_report.md, docs/reports/W8_plan_review.md, docs/reports/W8_round1_report.md, docs/reports/evidence/W8/a_acceptance.json, docs/reports/evidence/W8/a_native.json, docs/reports/evidence/W8/a_packaging.json, docs/reports/evidence/W8/b_acceptance.json, docs/reports/evidence/W8/b_replay.json, docs/reports/evidence/W8/c_acceptance.json, docs/reports/evidence/W8/c_import_profile.json, docs/reports/evidence/W8/c_import_profile.stderr.txt, docs/reports/evidence/W8/c_runtime_threads4.json, docs/reports/evidence/W8/c_runtime_threads8.json, docs/reports/evidence/W8/tests/a-full.json, docs/reports/evidence/W8/tests/a-full.txt, docs/reports/evidence/W8/tests/b-existing-failure-check.json, docs/reports/evidence/W8/tests/b-existing-failure-check.txt, docs/reports/evidence/W8/tests/b-full-retry.json, docs/reports/evidence/W8/tests/b-full-retry.txt, docs/reports/evidence/W8/tests/b-full.json, docs/reports/evidence/W8/tests/b-full.txt, docs/reports/evidence/W8/tests/b-targeted.json, docs/reports/evidence/W8/tests/b-targeted.txt, docs/reports/evidence/W8/tests/c-full.json, docs/reports/evidence/W8/tests/c-full.txt, docs/reports/evidence/W8/tests/c-targeted.json, docs/reports/evidence/W8/tests/c-targeted.txt, scripts/run_w8_checks.py, scripts/w7_ocr_benchmark.py, scripts/w8_ocr_benchmark.py, scripts/w8_ocr_runtime_probe.py, scripts/w8_profile_import.py, src/data_loader/documents.py, src/data_loader/ocr_layout.py, src/data_loader/ocr_runtime.py, src/data_loader/ocr_tables.py, src/data_loader/ocr_worker.py, tests/test_w8_ocr_backfill.py, tests/test_w8_ocr_loading.py, tests/test_w8_ocr_order.py
+[PASS] F2 W4 问题清单未被删/未提交: 状态行： M docs/ocr_runtime.md |  M docs/reports/W5_ocr_dependency.md |  M docs/reports/W7_round1_report.md |  M docs/reports/W8_round1_report.md |  M scripts/w7_ocr_benchmark.py |  M scripts/w8_ocr_runtime_p
+[PASS] F3 工作树无超过 5MB 的被跟踪文件: 无大文件
+[FAIL] F4 git 历史最大 blob ≤ 50MB: 最大 331.0 MB · docs/reports/evidence/W8/a_native.json（历史里那个 331MB a_native.json 需重写历史才能消掉）
+
+static: 17 PASS / 1 FAIL

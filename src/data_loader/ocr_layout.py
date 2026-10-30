@@ -46,7 +46,7 @@ def backfill_parts(blocks,parts,overall):
     boxes=[bounds(getattr(block,'bbox',None)) for block in blocks]
     if not blocks or any(box is None for box in boxes):return unavailable('布局块或其几何位置不完整')
     if not len(texts):return unavailable('全页OCR未返回候选文字')
-    existing=normalized('\n'.join(parts));accepted=[]
+    accepted=[]
     for index,raw in enumerate(texts):
         if not isinstance(raw,str):return unavailable('全页OCR文字类型无效')
         text=normalized(raw);box=bounds(polygons[index])
@@ -62,8 +62,7 @@ def backfill_parts(blocks,parts,overall):
         else:
             nearby=''.join(normalized(parts[i]) for i,b in enumerate(boxes) if intersection(b,box)>0)
             if overlap4(text,nearby):reason='covered_characters_same_region'
-            elif len(text)>=4 and text in existing:reason='already_present_exact_fragment'
-            elif any(contains_center(a['bbox'],box) or (intersection(a['bbox'],box)>0 and overlap4(text,normalized(a['text']))) or text==normalized(a['text']) for a in accepted):reason='duplicate_candidate'
+            elif any(contains_center(a['bbox'],box) or (intersection(a['bbox'],box)>0 and overlap4(text,normalized(a['text']))) for a in accepted):reason='duplicate_candidate'
         if reason:
             audit['decisions'].append({'index':index,'reason':reason})
             if reason in ('invalid_geometry_or_score','low_confidence'):audit['unresolved_count']+=1

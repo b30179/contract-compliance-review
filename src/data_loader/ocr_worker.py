@@ -59,7 +59,7 @@ def table_body(rows,cells):
         lines=[]
         for row in range(len(rows)):
             values=[text for rr,_,_,text in side if rr==row]
-            if values:lines.append('\t'.join(values))
+            lines.extend(re.sub(r'(?<=[：:])\s*(?=法定代表人[：:])','\n',value) for value in values if value)
         paragraphs.append('\n'.join(lines))
     return '\n\n'.join(paragraphs)
 
@@ -83,6 +83,9 @@ def structure_result(result):
 
 def make_engine(engine,config):
     if config.get('extra_libs'):sys.path.insert(0,config['extra_libs'])
+    if engine!='rapid':
+        from .ocr_tables import validate_sdk
+        validate_sdk()
     # Stronger than skipping model-source checks: this worker cannot open sockets.
     def denied(*_a,**_kw):raise OSError('OCR offline worker denies network')
     socket.socket.connect=denied;socket.create_connection=denied
