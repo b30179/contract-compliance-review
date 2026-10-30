@@ -65,16 +65,20 @@ def table_body(rows,cells):
 
 
 def structure_result(result):
-    parts=[];tables=[]
-    for page in result:
-        for block in page.get('parsing_res_list') or []:
+    from .ocr_layout import backfill_parts
+    parts=[];tables=[];audits=[];warnings=[]
+    for number,page in enumerate(result,1):
+        blocks=list(page.get('parsing_res_list') or []);rendered=[]
+        for block in blocks:
             label=getattr(block,'label','');content=str(getattr(block,'content','') or '')
             if label=='table':
                 rows,cells=table_rows(content)
                 tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
-                parts.append(table_body(rows,cells))
-            elif content.strip():parts.append(content)
-    return {'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True}
+                rendered.append(table_body(rows,cells))
+            else:rendered.append(content)
+        recovered,audit,page_warnings=backfill_parts(blocks,rendered,page.get('overall_ocr_res'))
+        parts.extend(recovered);audits.append({'page':number,**audit});warnings.extend(page_warnings)
+    return {'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True,'layout_audit':audits,'warnings':warnings}
 
 
 def make_engine(engine,config):

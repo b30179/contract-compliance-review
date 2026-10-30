@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "tests/test_w3_llm.py::LLMTests::test_http_402_keeps_sanitized_message_without_key_bearer_or_url",
+    "-q",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 6.960934500002622,
+  "summary": [
+    ".                                                                        [100%]",
+    "1 passed in 0.75s"
+  ]
+}

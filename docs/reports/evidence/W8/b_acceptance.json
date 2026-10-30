@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "missing_heading_once": true,
+    "standard_CER_le_8": true,
+    "no_unexpected_new_repeated_4grams": true,
+    "signature_counts_match_reference": true,
+    "amount_spans_74_of_74": true,
+    "amount_tokens_19_of_19": true
+  },
+  "all_pass": true,
+  "execution": "postprocess replay of recorded native A output, not new inference",
+  "duplicate_policy": "user approved source/geometry dedup; keep legitimate original repetitions",
+  "audit": {
+    "status": "partial",
+    "unresolved_count": 1,
+    "warnings": [
+      "全页OCR仍有1个不确定文字框未回填，须人工核对。"
+    ]
+  },
+  "baseline_test_failure": {
+    "name": "test_http_402_keeps_sanitized_message_without_key_bearer_or_url",
+    "initial_full": "1 failed, 436 passed, 222 subtests",
+    "isolated_retry": "1 passed in 0.75s",
+    "final_full": "437 passed, 222 subtests passed in 298.16s",
+    "cause_confirmed": false,
+    "LLM_code_or_assertions_changed": false
+  },
+  "packaging": "A pixels removed from current snapshot; no history rewrite authorization received, fix carried forward in B"
+}

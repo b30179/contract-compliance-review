@@ -51,7 +51,7 @@ def freeze(pages):
         ocr=page.get('overall_ocr_res')
         values.append({'blocks':[{'label':b.label,'content':b.content,'bbox':plain(getattr(b,'bbox',None))} for b in page.get('parsing_res_list') or []],
             'overall_ocr_res':None if ocr is None else {k:plain(ocr.get(k)) for k in ('rec_texts','rec_scores','rec_polys','rec_boxes')},
-            'layout_det_res':plain(page.get('layout_det_res'))})
+            'layout_det_res':{'boxes':plain((page.get('layout_det_res') or {}).get('boxes',[]))}})
     return values
 
 def thaw(raw):
@@ -115,8 +115,14 @@ def main():
     result['signature_token_counts']={t:{'reference':flat(reference).count(t),'current':flat(current['text']).count(t)} for t in tokens}
     result['A_character_multiset_unchanged']=Counter(flat(before))==Counter(flat(after_a))
     result['has_missing_heading']='买受人违约责任' in flat(current['text'])
+    def counts4(text):
+        text=flat(text);return Counter(text[i:i+4] for i in range(len(text)-3))
+    old_counts,new_counts,ref_counts=counts4(after_a),counts4(current['text']),counts4(reference)
+    result['unexpected_new_repeated_4grams']={g:n for g,n in new_counts.items() if n>=2 and n>max(old_counts[g],ref_counts[g])}
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    encoded=json.dumps(result,ensure_ascii=False,indent=2)
+    if len(encoded.encode('utf-8'))>2_000_000:raise ValueError('Diagnostic snapshot unexpectedly large; image arrays must not be serialized')
+    target.write_text(encoded,encoding='utf-8')
     print(json.dumps({k:result[k] for k in ('execution','before','after_a','current','amount_comparison','has_missing_heading')},ensure_ascii=True))
     return 0
 

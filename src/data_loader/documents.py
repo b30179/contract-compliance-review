@@ -129,7 +129,8 @@ def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
             warnings.append(f'第{number}页短文字层与OCR内容合并，须人工核对重复与遗漏。')
         parts.append(recognized);ocr_count+=1;lost=lost or value.get('structure_lost',False)
         pages.append({'page':number,'source':'ocr','engine':value['engine'],'structure_lost':bool(value.get('structure_lost')),
-                      'renderer':'pypdfium2','dpi':200,'rendered_image_sha256':rendered_hash})
+                      'renderer':'pypdfium2','dpi':200,'rendered_image_sha256':rendered_hash,'layout_audit':value.get('layout_audit')})
+        warnings.extend(f'第{number}页：{message}' for message in value.get('warnings') or [])
         for table in value.get('tables') or []:tables.append({**table,'page':number,'engine':value['engine']})
         if value.get('structure_lost'):
             warnings.append(f'第{number}页无完整文字层，已用OCR识别（需人工核对，未做版面还原）；RapidOCR降级，表格结构已丢失。')
