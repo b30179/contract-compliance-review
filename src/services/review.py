@@ -129,20 +129,28 @@ def _display_result(rule_result: dict) -> tuple[dict, dict]:
     kept, removed, references = 0, 0, {}
     for finding in compliance.get("findings", []):
         candidates = finding.get("candidates", [])
-        relevant = [candidate for candidate in candidates
+        base = [candidate for candidate in candidates if not candidate.get("scenario_extra")]
+        extra = [candidate for candidate in candidates if candidate.get("scenario_extra")]
+        relevant = [candidate for candidate in base
                     if BUSINESS_LAW.search(str(candidate.get("law_title", "")))]
         kept += len(relevant)
-        removed += len(candidates) - len(relevant)
-        finding["candidates"] = relevant
+        removed += len(base) - len(relevant)
+        scenario_extra = [candidate for candidate in extra
+                          if BUSINESS_LAW.search(str(candidate.get("law_title", "")))]
+        finding["candidates"] = relevant + scenario_extra
         for candidate in relevant:
             references[candidate["record_id"]] = candidate
         # Replace the W2 retrieval suffix, never the underlying rule opinion.
         opinion = str(finding.get("opinion", ""))
         opinion = opinion.replace(" 检索结果仅为候选依据，未确认适用。", "")
         opinion = opinion.replace(" 未检索到满足相似度及词法重合阈值的候选法条。", "")
-        finding["opinion"] = opinion + (
-            " 商务法律主题筛选后仍仅为候选依据，未确认适用。" if relevant else
-            " 商务法律主题筛选后无可展示候选法条，不能据此判断没有法律风险。")
+        if relevant:
+            finding["opinion"] = opinion + " 商务法律主题筛选后仍仅为候选依据，未确认适用。"
+        elif scenario_extra:
+            finding["opinion"] = (opinion + " 商务法律主题筛选后无直接候选法条；"
+                                  "场景补充候选仅供人工参考，不能据此判断没有法律风险。")
+        else:
+            finding["opinion"] = opinion + " 商务法律主题筛选后无可展示候选法条，不能据此判断没有法律风险。"
     references_list = list(references.values())
     compliance["law_ref"] = references_list
     result["law_ref"] = references_list
@@ -346,7 +354,8 @@ class ReviewService:
                 raise ReviewError(503, "index_not_ready", "法规文件或索引已变化，请等待索引重新就绪。")
         return state
 
-    def review_path(self, path: str | Path, mode: str = "auto", on_progress: Callable[[str], None] | None = None) -> dict:
+    def review_path(self, path: str | Path, mode: str = "auto", on_progress: Callable[[str], None] | None = None,
+                    scenario_override: str = "") -> dict:
         path = Path(path).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise ReviewError(422, "invalid_upload_path", "上传文件必须存在于项目的受控目录。")
@@ -356,7 +365,8 @@ class ReviewService:
             data = path.read_bytes()
         except OSError as error:
             raise ReviewError(422, "upload_read_failed", "上传文件已失效或无法读取，请重新上传。") from error
-        return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress)
+        return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress,
+                                 scenario_override=scenario_override)
 
     def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
         result = copy.deepcopy(state)
@@ -374,7 +384,8 @@ class ReviewService:
         return result
 
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
-                     on_progress: Callable[[str], None] | None = None) -> dict:
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
         started = time.perf_counter()
         measured_started = time.monotonic()
         if mode not in {"auto", "rule_based"}:
@@ -414,7 +425,8 @@ class ReviewService:
             if state.get("source", {}).get("dataset") == "local-user-input":
                 state["title"] = Path(name).stem
             state.update(mode="rule_based", review_date=ready["as_of"], laws_path=str(self.laws_path),
-                         rag_index_path=str(self.index_path), top_k=3, events=[], errors=[], timings=[])
+                         rag_index_path=str(self.index_path), top_k=3, events=[], errors=[], timings=[],
+                         scenario_override=str(scenario_override or ""))
             emit("合同正文读取完成")
             # Bound retrieval work before entering the unchanged W2 graph.
             # This is a structural preflight; W2 performs its own extraction again.

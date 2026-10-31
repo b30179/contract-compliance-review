@@ -28,6 +28,7 @@ class ComplianceResult(TypedDict, total=False):
     total_clauses: int
     rag: dict[str, Any]
     summary: dict[str, Any]
+    scenario_focus: dict[str, Any]
 
 
 class ReportResult(TypedDict, total=False):
@@ -63,6 +64,13 @@ class AgentState(TypedDict, total=False):
     type_method: str
     type_reason: str
     classification_override: dict[str, Any]
+    scenario: str
+    scenario_method: str
+    scenario_confidence: float
+    scenario_evidence: list[dict[str, Any]]
+    scenario_reason: str
+    scenario_policy: dict[str, Any]
+    scenario_override: str
     clauses: list[dict[str, Any]]
     risk_score: float | None
     law_ref: list[str | dict[str, Any]]

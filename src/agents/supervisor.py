@@ -18,6 +18,7 @@ from langgraph.graph.state import CompiledStateGraph
 from .clause_extractor import clause_extractor
 from .compliance_checker import compliance_checker
 from .report_generator import failure_markdown, report_generator
+from .scenario import classify_scenario
 from .state import AgentState
 
 
@@ -83,9 +84,39 @@ def _guard(name: str, function: Callable) -> Callable:
     return run
 
 
+def _source_override_label(state: AgentState) -> str:
+    """Return a source-side human-reviewed label, if the input already carries one."""
+    override = state.get("classification_override")
+    if not isinstance(override, dict):
+        return ""
+    label = override.get("type")
+    return str(label).strip() if label else ""
+
+
 def _real_supervisor(state: AgentState) -> dict:
-    return {"mode": "rule_based", "clauses": [], "risk_score": None, "risk_score_scale": None,
-            "law_ref": [], "events": ["supervisor"]}
+    """Resolve the review scenario before the specialists run.
+
+    The scenario only selects the review policy (retrieval scope, rule focus,
+    prompt focus). It never skips validation or reporting, and it never
+    overwrites the original source category (`type` / `original_type`).
+    """
+    update: dict = {"mode": "rule_based", "clauses": [], "risk_score": None, "risk_score_scale": None,
+                    "law_ref": [], "events": ["supervisor"]}
+    try:
+        decision = classify_scenario(
+            state.get("text", ""),
+            override=state.get("scenario_override") or "",
+            source_override=_source_override_label(state),
+        )
+    except Exception:
+        return update
+    update["scenario"] = decision.get("label", "")
+    update["scenario_method"] = decision.get("method", "")
+    update["scenario_confidence"] = decision.get("confidence", 0.0)
+    update["scenario_evidence"] = decision.get("evidence", [])
+    update["scenario_reason"] = decision.get("reason", "")
+    update["scenario_policy"] = decision.get("policy", {})
+    return update
 
 
 def aggregate(state: AgentState) -> dict:

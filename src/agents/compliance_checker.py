@@ -100,6 +100,84 @@ def _empty_result(status: str, message: str) -> dict:
     }
 
 
+def _scenario_focus(state: AgentState, retriever: LawRetriever,
+                    findings: list[dict]) -> tuple[dict, dict]:
+    """Resolve the scenario policy and collect extra candidate law references.
+
+    Scenario focus only appends information: the base candidate list, the law
+    reference list, the risk score and the risk distribution are never rewritten
+    here. Extra candidates carry ``candidate_only=True`` plus a scenario marker
+    so the service layer can keep them apart from the base candidates.
+    """
+    policy = state.get("scenario_policy") or {}
+    label = str(state.get("scenario") or "")
+    focus: dict = {
+        "label": label,
+        "method": str(state.get("scenario_method") or ""),
+        "confidence": state.get("scenario_confidence", 0.0),
+        "focus_rule_ids": list(policy.get("focus_rule_ids", [])),
+        "matched_focus_rule_ids": [],
+        "extra_retrieval_terms": [],
+        "extra_candidate_count": 0,
+        "extra_candidate_unique_count": 0,
+        "extra_pool_count": 0,
+        "basis": str(policy.get("basis") or ""),
+        "meaning": "场景只追加检索范围与规则侧重；基础候选、法条清单、风险分与风险分布不变。",
+    }
+    if not label or not policy.get("retrieval_terms"):
+        return focus, {}
+    matched: list[str] = []
+    for finding in findings:
+        for rule in finding.get("matched_rules", []):
+            rule_id = str(rule.get("rule_id", ""))
+            if rule_id and rule_id in focus["focus_rule_ids"] and rule_id not in matched:
+                matched.append(rule_id)
+    focus["matched_focus_rule_ids"] = matched
+    terms = [str(term).strip() for term in policy.get("retrieval_terms", []) if str(term).strip()]
+    keywords = [str(word).strip() for word in policy.get("clause_keywords", []) if str(word).strip()]
+    pool: dict[str, dict] = {}
+    used: list[str] = []
+    for term in terms:
+        try:
+            hits = retriever.search(term, top_k=2)
+        except Exception:
+            hits = []
+        if hits:
+            used.append(term)
+        for hit in hits:
+            record_id = str(hit.get("record_id", ""))
+            if not record_id or record_id in pool:
+                continue
+            item = dict(hit)
+            item["scenario_term"] = term
+            pool[record_id] = item
+    focus["extra_retrieval_terms"] = used
+    focus["extra_pool_count"] = len(pool)
+    if not pool:
+        return focus, {}
+    extras: dict[int, list[dict]] = {}
+    for finding in findings:
+        clause_text = str(finding.get("text", ""))
+        if keywords and not any(word in clause_text for word in keywords):
+            continue
+        existing = {str(item.get("record_id", "")) for item in finding.get("candidates", [])}
+        added: list[dict] = []
+        for record_id, item in pool.items():
+            if record_id in existing:
+                continue
+            extra = dict(item)
+            extra["candidate_only"] = True
+            extra["scenario_extra"] = True
+            extra["scenario_label"] = label
+            added.append(extra)
+        if added:
+            extras[int(finding.get("clause_index", -1))] = added
+    focus["extra_candidate_count"] = sum(len(items) for items in extras.values())
+    focus["extra_candidate_unique_count"] = len({str(item.get("record_id", ""))
+                                                 for items in extras.values() for item in items})
+    return focus, extras
+
+
 def compliance_checker(state: AgentState) -> ComplianceUpdate:
     """Consume only current extraction; exceptions are handled by Supervisor."""
     if state.get("mode", "offline_stub") == "offline_stub":
@@ -147,6 +225,7 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
                 "risk_level": risk_level, "matched_rules": matched_rules,
                 "candidates": candidates, "opinion": opinion,
             })
+        scenario_focus, scenario_extras = _scenario_focus(state, retriever, findings)
         manifest = retriever.manifest
         rag = {"indexed_count": manifest["indexed_count"], "as_of": review_date,
                "top_k": top_k, "queried_clause_count": len(clauses),
@@ -161,6 +240,12 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
                "similarity_threshold": manifest["similarity_threshold"],
                "min_bigram_overlap": manifest["min_bigram_overlap"],
                "validity_scope": manifest["validity_scope"]}
+        # Scenario extras are appended after the retrieval counters are frozen,
+        # so the base candidate count and the law reference list stay identical.
+        for finding in findings:
+            added = scenario_extras.get(int(finding.get("clause_index", -1)))
+            if added:
+                finding["candidates"] = list(finding.get("candidates", [])) + added
     summary = (f"检查 {len(clauses)} 条抽取条款；高 {distribution['高']} / 中 {distribution['中']} / "
                f"低 {distribution['低']} / 未判定 {distribution['未判定']}。"
                "当前为规则实现，未接LLM；未检出不等于无风险，候选法条不等于已确认适用。")
@@ -171,6 +256,7 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
             "risk_score_scale": RISK_SCALE, "law_ref": list(law_refs.values()),
             "summary": summary, "total_clauses": len(clauses),
             "risk_distribution": dict(distribution), "rag": rag, "message": summary,
+            "scenario_focus": scenario_focus,
         },
         "events": ["compliance_checker"],
     }

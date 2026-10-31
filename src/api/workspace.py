@@ -179,12 +179,14 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.claim(request)
 
     @app.post("/api/review")
-    def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form("")):
+    def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form(""),
+               scenario: str = Form("")):
         try:
             data = file.file.read(MAX_FILE_BYTES + 1)
             if len(data) > MAX_FILE_BYTES:
                 raise StoreError(413, "file_too_large", "文件超过5 MiB上限。")
-            result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None)
+            result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None,
+                                         scenario_override=scenario)
             response = JSONResponse(jsonable_encoder(result))
             meta = facade.persistence_metrics.get(result["review_id"], {})
             response.headers["X-Persistence-Status"] = meta.get("status", "unknown")

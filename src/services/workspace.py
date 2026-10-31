@@ -106,21 +106,25 @@ class WorkspaceFacade:
                 self.persistence_metrics[identifier] = {"status": "saved_after_recovery",
                                                          "message": "数据库恢复，当前会话记录已幂等补入。"}
 
-    def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None):
+    def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None,
+               scenario_override=""):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)  # Check ownership before running expensive rules.
-        result = self.service.review_path(path, mode=mode, on_progress=on_progress)
+        result = self.service.review_path(path, mode=mode, on_progress=on_progress,
+                                          scenario_override=scenario_override)
         self._record(result, principal, contract_id or None)
         if on_progress:
             on_progress(self.persistence_metrics[result["review_id"]]["message"])
         return result
 
-    def review_bytes(self, request, data, filename, mode="rule_based", contract_id=None):
+    def review_bytes(self, request, data, filename, mode="rule_based", contract_id=None,
+                     scenario_override=""):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)
-        result = self.service.review_bytes(data, filename, mode=mode)
+        result = self.service.review_bytes(data, filename, mode=mode,
+                                           scenario_override=scenario_override)
         self._record(result, principal, contract_id or None)
         return result
 

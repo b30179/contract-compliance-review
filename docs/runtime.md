@@ -239,6 +239,8 @@ DeepSeek账本 `.runtime/llm-w3.1-deepseek/` 与旧 `.runtime/llm/` 分离，重
 
 W3历史MiniMax3次HTTP402/1008的结论不变，不执行第四次MiniMax。官方OCR、五场景分类路由、MySQL/双模式库、版本、业务图与提醒均未在W3.1实现。完整差距、冲突和至2027-04-30的建议排期见 [W3.1报告](reports/W3.1_report.md)。
 
+截至 W10 的实际状态：官方 OCR 已实现（默认关闭，需预置权重）、MySQL 持久化与 docker-compose 部署已实现、五场景分类路由已实现（`src/agents/scenario.py`：场景只决定「按哪套政策审」——检索范围、规则侧重、提示词侧重，不改变风险分、风险分布与法条清单；判定不出来就是「未确定」，不拿「其他」冒充五类之一；标签集合可用 `CONTRACT_REVIEW_SCENARIO_LABELS` 覆盖）。版本、业务图与提醒口径仍按上文 W4–W5 的说明。
+
 ## 证据与停止
 
 [W3.1计划](reports/W3.1_plan.md)、[W3.1报告](reports/W3.1_report.md)、[完整真实响应](reports/evidence/W3.1/full_contract_llm.json)，以及历史[W3 报告](reports/W3_report.md)、

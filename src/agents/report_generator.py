@@ -42,10 +42,22 @@ def report_generator(state: AgentState) -> ReportUpdate:
     distribution = Counter(item.get("risk_level", "未判定") for item in findings)
     signal_count = sum(item.get("risk_level") in {"高", "中", "低"} for item in findings)
     source = state.get("source", {})
+    policy = state.get("scenario_policy") or {}
+    focus = compliance.get("scenario_focus") or {}
+    scenario_label = str(state.get("scenario") or "未确定")
+    scenario_method = str(state.get("scenario_method") or "")
+    scenario_confidence = state.get("scenario_confidence", 0.0)
+    if scenario_label == "未确定":
+        scenario_note = "（本次未判定出唯一场景，按通用政策审查）"
+    else:
+        scenario_note = ("（判定方法：" + _plain(scenario_method) + "，置信度："
+                         + (f"{float(scenario_confidence):.2f}"
+                            if isinstance(scenario_confidence, (int, float)) else "未提供") + "）")
     lines = ["# 合同规则审查报告", "", "当前为规则实现，未接 LLM。", "",
              "- 合同：" + _plain(state.get("title", state.get("contract_id", "未提供"))),
              "- 标识：" + _plain(state.get("contract_id", "未提供")),
              "- 类型：" + _plain(state.get("type", "其他")),
+             "- 场景：" + _plain(scenario_label) + scenario_note,
              "- 审查日期：" + _plain(state.get("review_date", "未提供")),
              "- 文档性质：" + ("公开示范模板，非已签署交易合同" if state.get("document_status") == "public_template" else "未提供签署状态"),
              "- 来源：" + _plain(source.get("upstream_url", source.get("path", "未提供"))),
@@ -97,10 +109,32 @@ def report_generator(state: AgentState) -> ReportUpdate:
                 title = candidate.get("law_title", candidate.get("law_name", "未提供名称"))
                 article = candidate.get("article_number", candidate.get("article_no", "未提供条号"))
                 lines.append("- " + _plain(title) + " / " + _plain(article)
-                             + "；相似度：" + _plain(candidate.get("similarity", "未提供")) + "；candidate_only。")
+                             + "；相似度：" + _plain(candidate.get("similarity", "未提供")) + "；candidate_only。"
+                             + ("；场景补充候选" if candidate.get("scenario_extra") else ""))
                 lines.append(_excerpt(candidate.get("text", candidate.get("article_text", "")), 250))
                 lines.append("  来源：" + _plain(candidate.get("source", {})))
         lines.append("")
+    evidence_items = []
+    for item in state.get("scenario_evidence", []) or []:
+        if not isinstance(item, dict):
+            continue
+        evidence_items.append("%s「%s」（权重 %s）" % (str(item.get("source", "证据")),
+                                                       str(item.get("signal", "")),
+                                                       str(item.get("weight", ""))))
+    extra_terms = focus.get("extra_retrieval_terms") or []
+    lines.extend(["", "## 场景判定与审查政策", "",
+                  "- 判定场景：" + _plain(scenario_label) + scenario_note,
+                  "- 判定依据：" + _plain(state.get("scenario_reason", "未记录判定依据")),
+                  "- 证据：" + _plain("；".join(evidence_items) if evidence_items else "未记录场景证据"),
+                  "- 审查侧重：" + _plain(policy.get("review_focus", "未提供场景审查侧重")),
+                  "- 提示词侧重：" + _plain(policy.get("prompt_focus", "未提供场景提示词侧重")),
+                  "- 政策依据：" + _plain(policy.get("basis", "未提供政策依据")),
+                  "- 场景补充检索：" + _plain(("、".join(str(term) for term in extra_terms)
+                                             if extra_terms else "未触发")
+                                            + "；补充候选 "
+                                            + str(focus.get("extra_candidate_count", 0))
+                                            + " 条（不计入上方检索计数，不进入法条清单）"),
+                  "场景只选择审查政策（检索范围/规则侧重/提示词侧重），不替代合规判断；场景未确定时不省略规则校验与报告。"])
     lines.extend(["## 运行记录", "", "阶段：" + " → ".join(_plain(x) for x in state.get("events", [])), "",
                   "耗时明细（秒，perf_counter）：" + _plain(state.get("timings", [])), ""])
     return {"report_result": {"status": "error" if incomplete else "success",
