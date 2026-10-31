@@ -33,7 +33,7 @@ def utc_now() -> str:
 
 
 def _local_or_container_host(host) -> bool:
-    """本机回环地址，或 docker compose 里的单标签服务名（如 mysql、db）。
+    """本机回环地址，或单标签服务名（如 mysql、db）。
 
     带点的域名一律拒绝，避免把凭据发给外部主机。
     """

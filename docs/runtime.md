@@ -5,7 +5,7 @@
 在项目根目录运行：
 
 ```bat
-cmd /d /c start.bat
+cmd /d /c .\start.bat
 ```
 
 打开 <http://127.0.0.1:17860>，一个 FastAPI 进程挂载三个 Gradio Tab：
@@ -98,37 +98,6 @@ cmd /d /c start.bat
 |`CONTRACT_REVIEW_SMTP_PASSWORD`|空||
 |`CONTRACT_REVIEW_SMTP_SECURITY`|`starttls`|`starttls` / `ssl` / `none`|
 |`CONTRACT_REVIEW_SMTP_TIMEOUT_SECONDS`|`5`||
-
-## 容器化部署（docker compose）
-
-仓库根目录有 `Dockerfile`、`.dockerignore`、`docker-compose.yml`，起 app + MySQL 两个服务。
-
-前提：宿主机上已有 `data/processed/laws.jsonl`（55MB 法规源，被 `.gitignore` 忽略，不进镜像）。
-缺它就跑 `python -B scripts/preprocess_data.py`；没有它索引建不起来，`/api/health` 会一直 `preparing`。
-
-步骤：
-
-1. `copy env.example .env`，至少填 `CONTRACT_REVIEW_DB_PASSWORD` 与 `CONTRACT_REVIEW_JWT_SECRET`（≥32 字节）。
-   compose 自动读 `.env`；缺任一项 `docker compose up` 会直接报错停下，不会带着空密码起来。
-2. `docker compose up -d --build`
-3. `http://127.0.0.1:17860`
-
-几个刻意的选择：
-
-- **容器内 `CONTRACT_REVIEW_HOST=0.0.0.0`**，否则端口映射不进来；宿主机侧只发布到 `127.0.0.1:17860`，
-  不默认对局域网开放。要给外人访问就自己改 `ports` 那行。
-- **`CONTRACT_REVIEW_DB_HOST=mysql`**（compose 服务名）。`Database` 的主机白名单放行本机回环地址
-  与单标签容器主机名，带点的域名一律拒绝，避免把凭据发给外部主机。
-- **先迁移再起服务**：`scripts/container_entrypoint.py` 跑完 `CREATE DATABASE IF NOT EXISTS` → 业务结构
-  `schema_version=1` → 认证结构 `schema_version=2`，再交给 `src.api.app`。`src.api.app` 自己不做迁移，
-  少了这步起来就是 `migration_required` 空壳。两步都幂等，重复启动不动数据。
-- **索引快照挂命名卷 `laws-index`**：首次启动会在容器内全量重建一次（约 8 分钟 / 23,039 条），之后每天秒级复用。
-  宿主机 `data/indexes/laws-chroma` 里那份是旧格式快照（没有 `fingerprint_version`），复用不了，别指望省时间。
-- **`data/processed` 只读挂载、`data/reviews` 读写挂载**，都留在宿主机；`data/` 全在 `.gitignore` 里，镜像里本来就没有。
-- **镜像默认不装 OCR**：`requirements-ocr.txt`（paddleocr + paddlepaddle）单独一份，带 756MB 模型权重，
-  只在 `CONTRACT_REVIEW_OCR_ENABLED=1` 时才需要。要扫描件支持得自己扩镜像。
-
-MySQL 容器不对外暴露 3306（`ports` 注释掉了）；要在宿主机连库调试再取消注释。
 
 ## 索引准备与输入边界
 
@@ -239,7 +208,7 @@ DeepSeek账本 `.runtime/llm-w3.1-deepseek/` 与旧 `.runtime/llm/` 分离，重
 
 W3历史MiniMax3次HTTP402/1008的结论不变，不执行第四次MiniMax。官方OCR、五场景分类路由、MySQL/双模式库、版本、业务图与提醒均未在W3.1实现。完整差距、冲突和至2027-04-30的建议排期见 [W3.1报告](reports/W3.1_report.md)。
 
-截至 W10 的实际状态：官方 OCR 已实现（默认关闭，需预置权重）、MySQL 持久化与 docker-compose 部署已实现、五场景分类路由已实现（`src/agents/scenario.py`：场景只决定「按哪套政策审」——检索范围、规则侧重、提示词侧重，不改变风险分、风险分布与法条清单；判定不出来就是「未确定」，不拿「其他」冒充五类之一；标签集合可用 `CONTRACT_REVIEW_SCENARIO_LABELS` 覆盖）。版本、业务图与提醒口径仍按上文 W4–W5 的说明。
+截至 W10 的实际状态：官方 OCR 已实现（默认关闭，需预置权重）、MySQL 持久化与本机直接部署已实现（`start.bat` 启动前自动建库并执行迁移）、五场景分类路由已实现（`src/agents/scenario.py`：场景只决定「按哪套政策审」——检索范围、规则侧重、提示词侧重，不改变风险分、风险分布与法条清单；判定不出来就是「未确定」，不拿「其他」冒充五类之一；标签集合可用 `CONTRACT_REVIEW_SCENARIO_LABELS` 覆盖）。版本、业务图与提醒口径仍按上文 W4–W5 的说明。
 
 ## 证据与停止
 
