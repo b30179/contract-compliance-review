@@ -127,8 +127,15 @@ def predict(engine,pipe,path):
     if engine=='rapid':
         result,_=pipe(image)
         return {'text':'\n'.join(r[1] for r in result or []),'tables':[],'layout_reconstructed':False}
+    from .ocr_deskew import preprocess_for_structure_ocr
+    image,deskew_audit=preprocess_for_structure_ocr(image)
     result=list(pipe.predict(image,use_table_orientation_classify=False,markdown_ignore_labels=[]))
-    return structure_result(result)
+    payload=structure_result(result)
+    payload.setdefault('layout_audit',[]).append({'page':0,'stage':'deskew',**deskew_audit})
+    if deskew_audit.get('applied'):
+        payload.setdefault('warnings',[]).append(
+            '桌面纠偏已应用：估计角 %.2f°（旋转不裁剪、白色填充，未切表格边框）。'%float(deskew_audit['angle']))
+    return payload
 
 
 def main():
