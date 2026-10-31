@@ -66,18 +66,33 @@ def table_body(rows,cells):
 
 def structure_result(result):
     from .ocr_layout import backfill_parts
+    from .ocr_table_order import body_covered_by_geometry,geometry_table_body
     parts=[];tables=[];audits=[];warnings=[]
     for number,page in enumerate(result,1):
         blocks=list(page.get('parsing_res_list') or []);rendered=[]
+        order_audits=[];order_warnings=[]
         for block in blocks:
             label=getattr(block,'label','');content=str(getattr(block,'content','') or '')
             if label=='table':
                 rows,cells=table_rows(content)
                 tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
-                rendered.append(table_body(rows,cells))
+                body=table_body(rows,cells)
+                ordered,order_audit=geometry_table_body(rows,cells,page.get('overall_ocr_res'),getattr(block,'bbox',None))
+                if ordered is not None:
+                    if body_covered_by_geometry(body,ordered):
+                        body=ordered
+                        order_audits.append(order_audit)
+                        order_warnings.append('表格阅读顺序按检测几何重建（以检测框的行/列位置还原阅读顺序）。')
+                    else:
+                        order_audits.append({**order_audit,'applied':False,'reason':'body_not_covered'})
+                rendered.append(body)
             else:rendered.append(content)
         recovered,audit,page_warnings=backfill_parts(blocks,rendered,page.get('overall_ocr_res'))
-        parts.extend(recovered);audits.append({'page':number,**audit});warnings.extend(page_warnings)
+        parts.extend(recovered)
+        entry={'page':number,**audit}
+        if order_audits:entry['table_order']=order_audits
+        audits.append(entry)
+        warnings.extend(order_warnings);warnings.extend(page_warnings)
     return {'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True,'layout_audit':audits,'warnings':warnings}
 
 
