@@ -67,14 +67,20 @@ def table_body(rows,cells):
 def structure_result(result):
     from .ocr_layout import backfill_parts
     from .ocr_table_order import body_covered_by_geometry,geometry_table_body
-    parts=[];tables=[];audits=[];warnings=[]
+    parts=[];tables=[];audits=[];warnings=[];degraded=[]
     for number,page in enumerate(result,1):
         blocks=list(page.get('parsing_res_list') or []);rendered=[]
-        order_audits=[];order_warnings=[]
+        order_audits=[];order_warnings=[];page_degraded=[]
         for block in blocks:
             label=getattr(block,'label','');content=str(getattr(block,'content','') or '')
             if label=='table':
-                rows,cells=table_rows(content)
+                try:
+                    rows,cells=table_rows(content)
+                except ValueError as error:
+                    # 表格结构不可解析：就地降级为纯文本，整页继续出结果
+                    page_degraded.append({'reason':str(error),'text_length':len(content)})
+                    rendered.append(content)
+                    continue
                 tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
                 body=table_body(rows,cells)
                 ordered,order_audit=geometry_table_body(rows,cells,page.get('overall_ocr_res'),getattr(block,'bbox',None))
@@ -91,9 +97,17 @@ def structure_result(result):
         parts.extend(recovered)
         entry={'page':number,**audit}
         if order_audits:entry['table_order']=order_audits
+        if page_degraded:entry['table_degraded']=page_degraded
         audits.append(entry)
         warnings.extend(order_warnings);warnings.extend(page_warnings)
-    return {'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True,'layout_audit':audits,'warnings':warnings}
+        if page_degraded:
+            warnings.append('第%d页有%d个表格结构无法解析，已降级为纯文本正文保留，表格关系需人工核对。'%(number,len(page_degraded)))
+            for item in page_degraded:degraded.append({**item,'page':number})
+    payload={'text':'\n\n'.join(parts),'tables':tables,'layout_reconstructed':True,'layout_audit':audits,'warnings':warnings}
+    if degraded:
+        payload['structure_lost']=True
+        payload['table_degraded']=degraded
+    return payload
 
 
 def make_engine(engine,config):
@@ -147,6 +161,11 @@ def predict(engine,pipe,path):
     result=list(pipe.predict(image,use_table_orientation_classify=False,markdown_ignore_labels=[]))
     payload=structure_result(result)
     payload.setdefault('layout_audit',[]).append({'page':0,'stage':'deskew',**deskew_audit})
+    reason=getattr(pipe,'table_degraded_reason',None)
+    if reason:
+        payload['structure_lost']=True
+        payload.setdefault('warnings',[]).append(reason)
+        payload.setdefault('layout_audit',[]).append({'page':0,'stage':'table_pipeline','degraded':True,'reason':reason})
     if deskew_audit.get('applied'):
         payload.setdefault('warnings',[]).append(
             '桌面纠偏已应用：估计角 %.2f°（旋转不裁剪、白色填充，未切表格边框）。'%float(deskew_audit['angle']))

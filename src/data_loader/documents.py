@@ -133,7 +133,10 @@ def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
         warnings.extend(f'第{number}页：{message}' for message in value.get('warnings') or [])
         for table in value.get('tables') or []:tables.append({**table,'page':number,'engine':value['engine']})
         if value.get('structure_lost'):
-            warnings.append(f'第{number}页无完整文字层，已用OCR识别（需人工核对，未做版面还原）；RapidOCR降级，表格结构已丢失。')
+            if value.get('engine')=='rapidocr_onnx':
+                warnings.append(f'第{number}页无完整文字层，已用OCR识别（需人工核对，未做版面还原）；RapidOCR降级，表格结构已丢失。')
+            else:
+                warnings.append(f'第{number}页无完整文字层，已用OCR识别（需人工核对，未做版面还原）；表格结构降级，表格正文按纯文本保留，表格关系已丢失。')
         else:
             warnings.append(f'第{number}页无完整文字层，已用OCR识别；版面与表格为模型重建，未经人工核验。')
     text = "\n\n".join(parts)

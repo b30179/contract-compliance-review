@@ -24,6 +24,43 @@ class StructuralEngine:
         self._factory=table_factory or (lambda:self.inner.create_pipeline(self.table_config))
         self.table_state='not_started';self.table_reason='表格尚未开始预热';self.table_init_seconds=None
         self._lock=threading.RLock();self._start_lock=threading.Lock();self._thread=None;self._closed=False
+        self._ocr_shared=False;self.table_degraded_reason=None
+
+    def _share_general_ocr(self,pipeline):
+        """Let the table sub-pipeline reuse the layout OCR sub-pipeline.
+
+        PaddleX 3.6.1 writes use_ocr_model=False inside the TableRecognition
+        block, so the table pipeline owns no general_ocr_pipeline and its
+        wired cell-split path raises AttributeError on text_rec_model. The
+        parent layout pipeline already built a working OCR sub-pipeline, so
+        sharing it replaces the upstream rebuild that would fetch server
+        models we do not have offline.
+
+        create_pipeline() hands back a parallel wrapper whose __getattr__ only
+        forwards reads, so the attribute also has to be written onto the real
+        inner pipeline instances (single device: _pipeline; multi device:
+        every executor pipeline), otherwise the table branch still sees None.
+        """
+        parent=getattr(self.inner,'general_ocr_pipeline',None)
+        if parent is None:return False
+        targets=[]
+        inner=getattr(pipeline,'_pipeline',None)
+        if inner is not None and inner is not pipeline:targets.append(inner)
+        executor=getattr(pipeline,'_executor',None)
+        for item in getattr(executor,'pipelines',[]) or []:
+            if item is None or item is pipeline:continue
+            if any(item is target for target in targets):continue
+            targets.append(item)
+        targets.append(pipeline)
+        shared=False
+        for target in targets:
+            try:
+                if getattr(target,'general_ocr_pipeline',None) is None:
+                    target.general_ocr_pipeline=parent
+                if getattr(target,'general_ocr_pipeline',None) is not None:shared=True
+            except Exception:
+                continue
+        return shared
 
     def start_table_warmup(self,notify):
         with self._start_lock:
@@ -37,6 +74,7 @@ class StructuralEngine:
                         if not all((self.model_root/name/f).is_file() for f in ('inference.yml','inference.json','inference.pdiparams')):
                             raise ValueError('表格模型未完整预置')
                     pipeline=self._factory()
+                    self._ocr_shared=self._share_general_ocr(pipeline)
                     with self._lock:
                         if self._closed:return
                         self.inner.table_recognition_pipeline=pipeline
@@ -59,9 +97,21 @@ class StructuralEngine:
             if contains_table and self.table_state!='ready':
                 if self.table_state=='failed':raise OcrUnavailable('表格模型加载失败，本页未获完整表格识别')
                 raise OcrPreparing('表格模型正在后台预热，请稍后重试；未返回拍平或空正文')
+        self.table_degraded_reason=None
         with self._lock:
             kwargs['use_table_recognition']=self.table_state=='ready'
-            result=list(self.base.predict(image,**kwargs))
+            try:
+                result=list(self.base.predict(image,**kwargs))
+            except AttributeError as error:
+                # Graceful degradation: the table branch lost its OCR
+                # component (upstream leaves general_ocr_pipeline None).
+                # Re-run the page without table recognition so the layout
+                # pipeline keeps plain text for the table region instead of
+                # failing the whole page, and report the reason upstream.
+                detail='共享父级OCR组件后仍失败' if self._ocr_shared else '未获得可用OCR组件'
+                self.table_degraded_reason='表格识别子流水线缺少OCR组件（'+type(error).__name__+'，'+detail+'）；本页表格结构降级为纯文本'
+                degraded=dict(kwargs);degraded['use_table_recognition']=False
+                result=list(self.base.predict(image,**degraded))
         yield from result
 
     def close(self):

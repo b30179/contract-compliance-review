@@ -230,7 +230,7 @@ class OcrRuntime:
                 try:
                     value=primary.call(path,max(.1,(deadline-time.monotonic())*.8))
                     if time.monotonic()>=deadline:raise OcrUnavailable('OCR单页总预算已耗尽')
-                    return {**value,'engine':'pp_structure_v3_mobile','structure_lost':False}
+                    return {**value,'engine':'pp_structure_v3_mobile','structure_lost':bool(value.get('structure_lost'))}
                 except OcrPreparing:raise
                 except OcrUnavailable as error:reason=str(error)
             if fallback.state!='ready':raise OcrUnavailable('结构OCR失败且RapidOCR未就绪；'+reason)
