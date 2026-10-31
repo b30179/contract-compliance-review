@@ -47,7 +47,7 @@ def main() -> int:
         warn = True
     else:
         print("[W4] 数据库：未配置。个人库、履约提醒、统计不可用，仅匿名审查可用。", flush=True)
-        print("[W4]       配置方式见 .env.example 的 CONTRACT_REVIEW_DB_* 一节。", flush=True)
+        print("[W4]       配置方式见 env.example 的 CONTRACT_REVIEW_DB_* 一节。", flush=True)
         warn = True
 
     jwt_status, jwt_size = jwt_state()
