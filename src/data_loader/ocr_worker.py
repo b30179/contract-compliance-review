@@ -109,6 +109,7 @@ def structure_result(result):
     if degraded:
         payload['structure_lost']=True
         payload['table_degraded']=degraded
+        payload['fallback_reason']='；'.join(dict.fromkeys(item['reason'] for item in degraded))
     return payload
 
 
@@ -166,6 +167,7 @@ def predict(engine,pipe,path):
     reason=getattr(pipe,'table_degraded_reason',None)
     if reason:
         payload['structure_lost']=True
+        payload['fallback_reason']=reason
         payload.setdefault('warnings',[]).append(reason)
         payload.setdefault('layout_audit',[]).append({'page':0,'stage':'table_pipeline','degraded':True,'reason':reason})
     if deskew_audit.get('applied'):
@@ -192,7 +194,10 @@ def main():
     send({'type':'ready','init_seconds':time.monotonic()-start,'table_state':getattr(pipe,'table_state','not_applicable')})
     if args.engine=='structure':pipe.start_table_warmup(send)
     for line in sys.stdin:
-        request=json.loads(line);response={'type':'result','id':request['id']}
+        request=json.loads(line)
+        if request.get('type')=='cancel_table_warmup':
+            pipe.cancel_table_warmup(request['reason']);continue
+        response={'type':'result','id':request['id']}
         try:
             response['value']=predict(args.engine,pipe,request['path'])
         except OcrPreparing as error:response.update(error=str(error),error_code='preparing')

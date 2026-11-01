@@ -1,0 +1,189 @@
+{
+  "provenance": "Derived comparison; original native JSON files remain byte-for-byte untouched.",
+  "image_findings": 18,
+  "vector_findings": 19,
+  "article_headers": {
+    "第一条": {
+      "image": [
+        1
+      ],
+      "vector": [
+        1
+      ]
+    },
+    "第二条": {
+      "image": [
+        2
+      ],
+      "vector": [
+        2
+      ]
+    },
+    "第三条": {
+      "image": [
+        3
+      ],
+      "vector": [
+        3
+      ]
+    },
+    "第四条": {
+      "image": [
+        4
+      ],
+      "vector": [
+        4
+      ]
+    },
+    "第五条": {
+      "image": [
+        5
+      ],
+      "vector": [
+        5
+      ]
+    },
+    "第六条": {
+      "image": [
+        6
+      ],
+      "vector": [
+        6
+      ]
+    },
+    "第七条": {
+      "image": [
+        7
+      ],
+      "vector": [
+        7
+      ]
+    },
+    "第八条": {
+      "image": [
+        8
+      ],
+      "vector": [
+        8
+      ]
+    },
+    "第九条": {
+      "image": [
+        9
+      ],
+      "vector": [
+        9
+      ]
+    },
+    "第十条": {
+      "image": [
+        10
+      ],
+      "vector": [
+        10
+      ]
+    },
+    "第十一条": {
+      "image": [
+        11
+      ],
+      "vector": [
+        11
+      ]
+    },
+    "第十二条": {
+      "image": [
+        12
+      ],
+      "vector": [
+        12
+      ]
+    },
+    "第十三条": {
+      "image": [
+        13
+      ],
+      "vector": [
+        13
+      ]
+    },
+    "第十四条": {
+      "image": [
+        14
+      ],
+      "vector": [
+        14
+      ]
+    },
+    "第十五条": {
+      "image": [
+        15
+      ],
+      "vector": [
+        15
+      ]
+    },
+    "第十六条": {
+      "image": [
+        16
+      ],
+      "vector": [
+        16
+      ]
+    },
+    "第十七条": {
+      "image": [
+        16
+      ],
+      "vector": [
+        17
+      ]
+    },
+    "第十八条": {
+      "image": [
+        17
+      ],
+      "vector": [
+        18
+      ]
+    }
+  },
+  "risk": {
+    "image": {
+      "score": null,
+      "distribution": {
+        "高": 0,
+        "中": 0,
+        "低": 0,
+        "未判定": 18
+      }
+    },
+    "vector": {
+      "score": null,
+      "distribution": {
+        "高": 0,
+        "中": 0,
+        "低": 0,
+        "未判定": 19
+      }
+    }
+  },
+  "all_source_article_headers_in_both_findings": true,
+  "article17_difference": {
+    "image": [
+      {
+        "index": 16,
+        "type": "争议解决",
+        "text": "第十六条合同争议的解决方式：本合同项下发生的争议，由双方当事人协商解决或申请调解解决；协商或调解不成的，按下列第种方式解决：（只能选择一种）\n\n\n（一）提交仲裁委员会仲裁；（二）依法向人民法院起诉。第十七条本合同自起生效。"
+      }
+    ],
+    "vector": [
+      {
+        "index": 17,
+        "type": "期限终止",
+        "text": "第十七条  本合同自                                      起生效。"
+      }
+    ],
+    "explanation": "OCR retained article 17 inline at the end of article 16. The line-anchored extractor therefore merged them; article 17 has no separate finding in image mode. Header coverage is not proof of semantic equivalence."
+  }
+}

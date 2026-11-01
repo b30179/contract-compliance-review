@@ -94,10 +94,13 @@ class W8AdversarialTests(unittest.TestCase):
         self.assertTrue(worker.table_done.is_set())
         self.assertEqual(worker.table_state,'failed')
 
-    def test_actual_hanging_table_process_is_terminated_within_total_startup_budget(self):
-        worker=self.protocol("import json,time;print(json.dumps({'type':'ready','table_state':'preparing','init_seconds':.01}),flush=True);time.sleep(30)",timeout=.3)
-        self.assertTrue(worker.table_done.wait(5));worker.process.wait(timeout=5)
-        self.assertIn('表格模型后台加载超时',worker.reason);self.assertIsNotNone(worker.process.poll())
+    def test_hanging_base_startup_process_is_terminated_within_base_budget(self):
+        # W9 F-2 replaces the old table-timeout-kills-ready-base contract.
+        # Preserve the original resource bound for a base that never becomes ready.
+        worker=self.protocol("import time;time.sleep(30)",timeout=.3)
+        threading.Thread(target=worker._startup_deadline,daemon=True).start()
+        self.assertTrue(worker.started.wait(5));worker.process.wait(timeout=5)
+        self.assertIn('OCR后台加载超时',worker.reason);self.assertIsNotNone(worker.process.poll())
 
     def test_background_native_stdout_does_not_corrupt_real_worker_protocol(self):
         runtime,_=self.injected_runtime()

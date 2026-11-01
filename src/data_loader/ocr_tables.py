@@ -25,6 +25,13 @@ class StructuralEngine:
         self.table_state='not_started';self.table_reason='表格尚未开始预热';self.table_init_seconds=None
         self._lock=threading.RLock();self._start_lock=threading.Lock();self._thread=None;self._closed=False
         self._ocr_shared=False;self.table_degraded_reason=None
+        self._table_cancelled=threading.Event()
+
+    def cancel_table_warmup(self,reason):
+        self._table_cancelled.set()
+        with self._lock:
+            self.table_state='failed';self.table_reason=reason
+            self.inner.use_table_recognition=False
 
     def _share_general_ocr(self,pipeline):
         """Let the table sub-pipeline reuse the layout OCR sub-pipeline.
@@ -74,9 +81,13 @@ class StructuralEngine:
                         if not all((self.model_root/name/f).is_file() for f in ('inference.yml','inference.json','inference.pdiparams')):
                             raise ValueError('表格模型未完整预置')
                     pipeline=self._factory()
+                    if self._table_cancelled.is_set() or self._closed:
+                        close=getattr(pipeline,'close',None)
+                        if callable(close):close()
+                        return
                     self._ocr_shared=self._share_general_ocr(pipeline)
                     with self._lock:
-                        if self._closed:return
+                        if self._closed or self._table_cancelled.is_set():return
                         self.inner.table_recognition_pipeline=pipeline
                         self.inner.use_table_recognition=True
                         self.table_state='ready';self.table_reason='全部表格模型已就绪'
@@ -84,6 +95,7 @@ class StructuralEngine:
                     notify({'type':'table_ready','message':self.table_reason,'init_seconds':self.table_init_seconds})
                 except Exception as error:
                     with self._lock:
+                        if self._table_cancelled.is_set() or self._closed:return
                         self.table_state='failed';self.table_reason='表格模型加载失败（'+type(error).__name__+'），未宣称表格可用'
                         self.table_init_seconds=time.monotonic()-started
                     notify({'type':'table_error','message':self.table_reason,'init_seconds':self.table_init_seconds})
@@ -115,5 +127,6 @@ class StructuralEngine:
         yield from result
 
     def close(self):
+        self._table_cancelled.set()
         with self._lock:self._closed=True
         self.base.close()

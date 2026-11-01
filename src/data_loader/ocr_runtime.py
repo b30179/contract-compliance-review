@@ -27,6 +27,10 @@ class OcrUnavailable(RuntimeError):
 
 class OcrPreparing(OcrUnavailable):
     """Explicit pending capability; never substitute Rapid just to appear ready."""
+    def __init__(self,message,*,retry_after_seconds=5,phase='table'):
+        self.retry_after_seconds=max(1,int(retry_after_seconds));self.phase=phase
+        self.queue_state='warming_not_submitted'
+        super().__init__(message+f'；尚未进入审查队列，请在{self.retry_after_seconds}秒后重试（重试间隔不是就绪保证）。')
 
 
 @dataclass(frozen=True)
@@ -37,19 +41,21 @@ class OcrSettings:
     page_timeout: float=120
     startup_timeout: float=180
     cpu_threads: int=8
+    table_startup_timeout: float=120
 
     @classmethod
     def from_environment(cls):
         try:
             timeout=float(os.environ.get('CONTRACT_REVIEW_OCR_PAGE_TIMEOUT','120'))
             startup=float(os.environ.get('CONTRACT_REVIEW_OCR_STARTUP_TIMEOUT','180'))
+            table=float(os.environ.get('CONTRACT_REVIEW_OCR_TABLE_STARTUP_TIMEOUT','120'))
             threads=int(os.environ.get('CONTRACT_REVIEW_OCR_CPU_THREADS','8'))
-            if not 1<=timeout<=120 or not 1<=startup<=300 or not 1<=threads<=8:raise ValueError()
+            if not 1<=timeout<=120 or not 1<=startup<=300 or not 1<=table<=600 or not 1<=threads<=8:raise ValueError()
         except (ValueError,TypeError):
             raise OcrUnavailable('OCR时间/线程配置无效；未加载模型。') from None
         return cls(os.environ.get('CONTRACT_REVIEW_OCR_ENABLED')=='1',
                    os.environ.get('CONTRACT_REVIEW_OCR_MODEL_ROOT',str(ROOT/'.runtime/ocr-models')),
-                   os.environ.get('CONTRACT_REVIEW_OCR_EXTRA_LIBS',str(ROOT/'.runtime/ocr-extras')),timeout,startup,threads)
+                   os.environ.get('CONTRACT_REVIEW_OCR_EXTRA_LIBS',str(ROOT/'.runtime/ocr-extras')),timeout,startup,threads,table)
 
 
 class _Worker:
@@ -63,6 +69,7 @@ class _Worker:
         self.table_reason='尚未加载';self.table_init_seconds=None
         self.ready_elapsed_seconds=None;self.full_ready_elapsed_seconds=None
         self._process_start=None;self.table_done=threading.Event()
+        self._table_started=None;self._table_expired=threading.Event();self._stdin_lock=threading.Lock()
 
     def start(self):
         with self._lifecycle_lock:
@@ -103,14 +110,18 @@ class _Worker:
                     self.table_state=message.get('table_state','ready' if self.engine=='structure' else 'not_applicable')
                     self.state='ready';self.started.set()
                     if self.table_state in ('ready','not_applicable'):self.table_done.set()
-                    else:threading.Thread(target=self._table_deadline,daemon=True).start()
+                    else:
+                        self._table_started=time.monotonic()
+                        threading.Thread(target=self._table_deadline,daemon=True).start()
                 elif message.get('type') in ('table_preparing','table_ready','table_error'):
-                    next_state={'table_preparing':'preparing','table_ready':'ready','table_error':'failed'}[message['type']]
-                    self.table_reason=message.get('message','')
-                    self.table_init_seconds=message.get('init_seconds')
-                    if next_state=='ready':self.full_ready_elapsed_seconds=time.monotonic()-self._process_start
-                    self.table_state=next_state
-                    if self.table_state in ('ready','failed'):self.table_done.set()
+                    with self._lifecycle_lock:
+                        if self._closed or self._table_expired.is_set():continue
+                        next_state={'table_preparing':'preparing','table_ready':'ready','table_error':'failed'}[message['type']]
+                        self.table_reason=message.get('message','')
+                        self.table_init_seconds=message.get('init_seconds')
+                        if next_state=='ready':self.full_ready_elapsed_seconds=time.monotonic()-self._process_start
+                        self.table_state=next_state
+                        if self.table_state in ('ready','failed'):self.table_done.set()
                 elif message.get('type')=='startup_error':
                     self.state='failed';self.reason=message.get('message','OCR初始化失败');self.started.set()
                 elif message.get('type')=='result':self.responses.put(message)
@@ -125,8 +136,21 @@ class _Worker:
         if not self.started.wait(self.settings.startup_timeout):self.stop('OCR后台加载超时，未自动重试')
 
     def _table_deadline(self):
-        left=max(0,self.settings.startup_timeout-(time.monotonic()-self._process_start))
-        if not self.table_done.wait(left):self.stop('表格模型后台加载超时，原生工作进程已终止；未自动重试')
+        began=self._table_started if self._table_started is not None else time.monotonic()
+        left=max(0,self.settings.table_startup_timeout-(time.monotonic()-began))
+        if not self.table_done.wait(left):
+            with self._lifecycle_lock:
+                if self._closed or self.table_done.is_set():return
+                self._table_expired.set();self.table_state='failed'
+                self.table_reason='表格模型独立预热预算耗尽；基础OCR仍可用，未终止进程'
+                self.table_done.set()
+                if self.process is not None:
+                    try:self._send({'type':'cancel_table_warmup','reason':self.table_reason})
+                    except (OSError,ValueError):pass
+
+    def _send(self,message):
+        with self._stdin_lock:
+            self.process.stdin.write(json.dumps(message)+'\n');self.process.stdin.flush()
 
     def stop(self,reason='OCR工作进程已停止'):
         with self._lifecycle_lock:self._stop(reason)
@@ -145,7 +169,7 @@ class _Worker:
         if self.state!='ready':raise OcrUnavailable(self.reason)
         request_id=str(uuid4());start=time.monotonic()
         try:
-            self.process.stdin.write(json.dumps({'id':request_id,'path':str(Path(path).resolve())})+'\n');self.process.stdin.flush()
+            self._send({'id':request_id,'path':str(Path(path).resolve())})
         except (OSError,ValueError):
             self.stop('OCR工作进程通信失败');raise OcrUnavailable(self.reason) from None
         while True:
@@ -209,7 +233,15 @@ class OcrRuntime:
                 'init_seconds':{**{k:w.init_seconds for k,w in self.workers.items()},'table':getattr(a,'table_init_seconds',None)},
                 'init_seconds_basis':'structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null',
                 'process_start_to_base_ready_seconds':getattr(a,'ready_elapsed_seconds',None),
-                'process_start_to_full_ready_seconds':getattr(a,'full_ready_elapsed_seconds',None)}
+                'process_start_to_full_ready_seconds':getattr(a,'full_ready_elapsed_seconds',None),
+                'startup_budgets':{'base_seconds':self.settings.startup_timeout,
+                    'table_seconds':self.settings.table_startup_timeout,
+                    'base_remaining_budget_seconds':max(0,math.ceil(self.settings.startup_timeout-(time.monotonic()-a._process_start)))
+                        if a.state=='preparing' and getattr(a,'_process_start',None) is not None else None,
+                    'table_remaining_budget_seconds':max(0,math.ceil(self.settings.table_startup_timeout-(time.monotonic()-a._table_started)))
+                        if table_state=='preparing' and getattr(a,'_table_started',None) is not None else None,
+                    'meaning':'remaining allowed initialization time, not predicted readiness'},
+                'queue_state':'warming_not_submitted' if state in ('preparing','text_ready') else 'not_queued'}
 
     def recognize(self,path,timeout=None):
         if not self.settings.enabled:raise OcrUnavailable('OCR兜底未启用')
@@ -219,19 +251,21 @@ class OcrRuntime:
         except (ValueError,TypeError):
             raise OcrUnavailable('OCR单页总预算已耗尽或无效，未派发识别任务') from None
         if not self._started:
-            self.start();raise OcrUnavailable('OCR正在后台预热，请稍后重试')
+            self.start();raise OcrPreparing('OCR正在后台预热',phase='base')
         if not self._recognize_lock.acquire(blocking=False):raise OcrUnavailable('另一页正在OCR识别，请稍后重试')
         try:
             deadline=time.monotonic()+min(budget,self.settings.page_timeout)
             primary=self.workers['structure'];fallback=self.workers['rapid']
             reason=primary.reason
-            if primary.state in ('not_started','preparing'):raise OcrUnavailable('OCR正在后台预热，请稍后重试')
+            if primary.state in ('not_started','preparing'):raise OcrPreparing('OCR正在后台预热',phase='base')
             if primary.state=='ready':
                 try:
                     value=primary.call(path,max(.1,(deadline-time.monotonic())*.8))
                     if time.monotonic()>=deadline:raise OcrUnavailable('OCR单页总预算已耗尽')
                     return {**value,'engine':'pp_structure_v3_mobile','structure_lost':bool(value.get('structure_lost'))}
-                except OcrPreparing:raise
+                except OcrPreparing:
+                    if getattr(primary,'table_state',None)!='failed':raise
+                    reason=getattr(primary,'table_reason','表格模型已失败，不能继续标为预热')
                 except OcrUnavailable as error:reason=str(error)
             if fallback.state!='ready':raise OcrUnavailable('结构OCR失败且RapidOCR未就绪；'+reason)
             left=deadline-time.monotonic()

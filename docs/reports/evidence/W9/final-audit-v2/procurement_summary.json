@@ -1,0 +1,33 @@
+{
+  "source": "data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20221017_2837494.txt",
+  "source_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+  "review_date": "2026-11-01",
+  "llm_enabled": false,
+  "elapsed_seconds": 2.3664153999998234,
+  "title": "北京市预拌混凝土矿物掺合料采购合同",
+  "clause_count": 13,
+  "risk_score": null,
+  "risk_score_scale": {
+    "name": "rule_priority_max_v1",
+    "range": [
+      0,
+      100
+    ],
+    "formula": "max(matched_rules.weight); null when no rule matches",
+    "weights": {
+      "高": 80,
+      "中": 50,
+      "低": 20
+    },
+    "meaning": "规则复核优先级；不是概率、准确率、司法结论或CCL上游0–4标签。"
+  },
+  "risk_distribution": {
+    "高": 0,
+    "中": 0,
+    "低": 0,
+    "未判定": 13
+  },
+  "index_count": 23160,
+  "index_path": ".runtime\\w9\\f-service\\indexes\\w9-ef",
+  "status": "success"
+}

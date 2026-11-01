@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--label',required=True)
-    p.add_argument('--stage',choices=('all','pytest','bench','f','w8'),default='all');args=p.parse_args()
+    p.add_argument('--stage',choices=('all','pytest','bench','f','f-tests','w8'),default='all');args=p.parse_args()
     if not args.label.replace('-','').replace('_','').isalnum():p.error('Safe label required')
     out=ROOT/'docs/reports/evidence/W9'/args.label
     if out.exists():p.error('New label required; raw evidence is never overwritten')
@@ -18,7 +18,7 @@ def main():
         'f-tests':['-m','pytest','tests/test_w9_imageonly_pdf.py','-q','--tb=short'],
         'f':['scripts/w9_make_imaged_pdf.py','--label',args.label+'-product','--verify-e2e'],
         'w8':['-m','pytest','tests/test_w8_ocr_order.py','tests/test_w8_ocr_backfill.py','tests/test_w8_ocr_loading.py','-q','--tb=short']}
-    chosen={'all':tuple(commands),'pytest':('pytest',),'bench':('bench',),'f':('f-tests','f'),'w8':('w8',)}[args.stage]
+    chosen={'all':tuple(commands),'pytest':('pytest',),'bench':('bench',),'f':('f-tests','f'),'f-tests':('f-tests',),'w8':('w8',)}[args.stage]
     records=[]
     for name in chosen:
         command=[sys.executable,'-B',*commands[name]];started=time.perf_counter()

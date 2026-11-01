@@ -18,6 +18,15 @@ from .preprocess import apply_chinese_classification_override
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class DocumentOcrPreparing(ValueError):
+    """Controlled retry from the real loader; no successful review exists yet."""
+    def __init__(self,page,error):
+        self.retry_after_seconds=error.retry_after_seconds
+        self.details={'page':page,'phase':error.phase,'queue_state':error.queue_state,
+                      'retry_after_seconds':self.retry_after_seconds,'review_completed':False}
+        super().__init__(f'第{page}页图像未审查：{error}')
+
+
 def _read_docx(path: Path) -> tuple[str, list[str]]:
     from docx import Document
     from docx.oxml.ns import qn
@@ -103,24 +112,26 @@ def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
         if not enabled:
             parts.append(text)
             if not text.strip():empty_pages.append(number)
-            pages.append({'page':number,'source':'text_layer' if text.strip() else 'not_reviewed','effective_characters':valid})
+            pages.append({'page':number,'source':'text_layer' if text.strip() else 'not_reviewed','effective_characters':valid,'fallback_reason':None})
             continue
         # Keep short valid signature pages. A small text header over an image
         # is suspicious; never silently discard either source on that branch.
         needs_ocr=not valid or (valid<=50 and _has_image(page))
         if valid:text_count+=1
         if not needs_ocr:
-            parts.append(text);pages.append({'page':number,'source':'text_layer','effective_characters':valid});continue
+            parts.append(text);pages.append({'page':number,'source':'text_layer','effective_characters':valid,'fallback_reason':None});continue
         if ocr_count>=20 or time.monotonic()-started>=180:
             raise ValueError('OCR文档页数或总时间预算已到，剩余图像未审查；请拆分后人工核对。')
-        from .ocr_runtime import get_ocr_runtime, OcrUnavailable
+        from .ocr_runtime import get_ocr_runtime, OcrUnavailable, OcrPreparing
         folder=ROOT/'.runtime/ocr-pages';folder.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(prefix='page-',dir=folder) as temporary:
             image=Path(temporary)/'page.png'
             _render_pdf_page(path,number,image)
             try:value=get_ocr_runtime().recognize(image,timeout=min(120,180-(time.monotonic()-started)))
+            except OcrPreparing as error:
+                raise DocumentOcrPreparing(number,error) from None
             except OcrUnavailable as error:
-                raise ValueError(f'第{number}页OCR兜底未就绪或识别失败：{error}；图像不能当作已审查正文。') from None
+                raise ValueError(f'第{number}页图像未审查，OCR识别失败：{error}；本次审查未完成，后续页面未继续处理。') from None
             rendered_hash=hashlib.sha256(image.read_bytes()).hexdigest() if image.is_file() else None
         recognized=value.get('text','')
         if not isinstance(recognized,str) or not recognized.strip():raise ValueError(f'第{number}页OCR未返回文字，图像尚未审查。')
@@ -129,7 +140,9 @@ def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
             warnings.append(f'第{number}页短文字层与OCR内容合并，须人工核对重复与遗漏。')
         parts.append(recognized);ocr_count+=1;lost=lost or value.get('structure_lost',False)
         pages.append({'page':number,'source':'ocr','engine':value['engine'],'structure_lost':bool(value.get('structure_lost')),
-                      'renderer':'pypdfium2','dpi':200,'rendered_image_sha256':rendered_hash,'layout_audit':value.get('layout_audit')})
+                      'renderer':'pypdfium2','dpi':200,'rendered_image_sha256':rendered_hash,'layout_audit':value.get('layout_audit'),
+                      'fallback_reason':value.get('fallback_reason')})
+        warnings.append(f"第{number}页OCR引擎：{value['engine']}。"+('降级原因：'+str(value['fallback_reason']) if value.get('fallback_reason') else '本页未报告降级原因。'))
         warnings.extend(f'第{number}页：{message}' for message in value.get('warnings') or [])
         for table in value.get('tables') or []:tables.append({**table,'page':number,'engine':value['engine']})
         if value.get('structure_lost'):

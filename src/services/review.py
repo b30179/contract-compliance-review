@@ -52,11 +52,12 @@ STAGE_LABELS = {
 class ReviewError(Exception):
     """A public, stable service error shared by HTTP and UI callers."""
 
-    def __init__(self, status_code: int, code: str, message: str):
+    def __init__(self, status_code: int, code: str, message: str, *, retry_after_seconds=None, details=None):
         super().__init__(message)
         self.status_code = status_code
         self.code = code
         self.message = message
+        self.retry_after_seconds=retry_after_seconds;self.details=details or {}
 
 
 def _today() -> str:
@@ -419,6 +420,10 @@ class ReviewService:
             try:
                 state = load_contract(input_path)
             except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
                 raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
             if len(state["text"]) > MAX_TEXT_CHARACTERS:
                 raise ReviewError(413, "text_too_long", "合同正文超过 60,000 字符上限。")

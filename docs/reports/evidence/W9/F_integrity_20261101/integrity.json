@@ -1,0 +1,279 @@
+{
+  "basis": "Staged F tree before commit; own integrity files are written afterwards and staged separately.",
+  "checks": {
+    "no_plans_or_runtime_or_indexes_staged": true,
+    "dependencies_unchanged": true,
+    "W7_W8_evidence_unchanged": true,
+    "C1_report_unchanged": true,
+    "protected_index_git_diff_empty": true,
+    "no_container_artifacts": true,
+    "no_private_path_in_bench": true,
+    "laws_source_unchanged": true,
+    "source_whitespace_check": false,
+    "all_W9_staged_evidence_bytes_identical": true,
+    "no_oversize_files": true,
+    "no_pixel_payloads": true,
+    "no_detected_credentials": true,
+    "base_is_ancestor": true
+  },
+  "staged_files": [
+    ".gitattributes",
+    "docs/reports/W9_round1_report.md",
+    "docs/reports/evidence/W9/F_native_20261101/image_review.json",
+    "docs/reports/evidence/W9/F_native_20261101/imaged/contract-image-only.pdf",
+    "docs/reports/evidence/W9/F_native_20261101/imaged/metadata.json",
+    "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+    "docs/reports/evidence/W9/F_native_20261101/vector_review.json",
+    "docs/reports/evidence/W9/F_pytest_20261101/checks.json",
+    "docs/reports/evidence/W9/F_pytest_20261101/pytest.txt",
+    "docs/reports/evidence/W9/F_targeted_final_20261101/checks.json",
+    "docs/reports/evidence/W9/F_targeted_final_20261101/f-tests.txt",
+    "docs/reports/evidence/W9/F_targeted_first_20261101/checks.json",
+    "docs/reports/evidence/W9/F_targeted_first_20261101/f-tests.txt",
+    "docs/reports/evidence/W9/F_w8_20261101/checks.json",
+    "docs/reports/evidence/W9/F_w8_20261101/w8.txt",
+    "docs/reports/evidence/W9/final-audit-v2/core_commits.json",
+    "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+    "docs/reports/evidence/W9/final-audit-v2/procurement_review.json",
+    "docs/reports/evidence/W9/final-audit-v2/procurement_summary.json",
+    "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+    "docs/reports/evidence/W9/final-audit-v2/scanned_manifest_summary.json",
+    "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+    "docs/reports/evidence/W9/final-audit-v2/test_case_counts.json",
+    "docs/reports/evidence/W9/final-audit/index_preparation.json",
+    "docs/reports/evidence/W9/final-audit/reference_comparison.json",
+    "docs/reports/evidence/W9/final-audit/sample_probe_failure.txt",
+    "docs/reports/evidence/W9/final-audit/scanned_manifest_summary.json",
+    "docs/reports/evidence/W9/final-audit/source_numbers.json",
+    "scripts/run_w9_checks.py",
+    "scripts/w9_make_imaged_pdf.py",
+    "src/api/workspace.py",
+    "src/data_loader/documents.py",
+    "src/data_loader/ocr_runtime.py",
+    "src/data_loader/ocr_tables.py",
+    "src/data_loader/ocr_worker.py",
+    "src/services/review.py",
+    "tests/test_w8_adversarial.py",
+    "tests/test_w9_imageonly_pdf.py"
+  ],
+  "only_excluded_preexisting_untracked_root": "docs/plans/",
+  "excluded_paths_count": 2,
+  "raw_evidence_hashes": [
+    {
+      "path": "docs/reports/evidence/W9/F_native_20261101/image_review.json",
+      "bytes": 809720,
+      "git_sha256": "ba3a8b7910539fde58de8b88946b803a8c3109533f0a2aedc677f207a8c32598",
+      "working_sha256": "ba3a8b7910539fde58de8b88946b803a8c3109533f0a2aedc677f207a8c32598",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_native_20261101/imaged/contract-image-only.pdf",
+      "bytes": 427089,
+      "git_sha256": "7304c4ab6622852533234939f1ebb7df27798c34cf137658c700209bdab7e426",
+      "working_sha256": "7304c4ab6622852533234939f1ebb7df27798c34cf137658c700209bdab7e426",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_native_20261101/imaged/metadata.json",
+      "bytes": 771,
+      "git_sha256": "73a8a277bfe15248cc714d4722201837823babef43630fc6e9e43103d072763f",
+      "working_sha256": "73a8a277bfe15248cc714d4722201837823babef43630fc6e9e43103d072763f",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "bytes": 29014,
+      "git_sha256": "7cca75aa4b2e378fc284cc445ae3c1c7e78868aa18a0fcf67cddfed78c5c217c",
+      "working_sha256": "7cca75aa4b2e378fc284cc445ae3c1c7e78868aa18a0fcf67cddfed78c5c217c",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_native_20261101/vector_review.json",
+      "bytes": 728322,
+      "git_sha256": "cd8d4b23a0912b0fd773e784761d8dc5a722e6406663dc448cb5d870bc70514b",
+      "working_sha256": "cd8d4b23a0912b0fd773e784761d8dc5a722e6406663dc448cb5d870bc70514b",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_pytest_20261101/checks.json",
+      "bytes": 1021,
+      "git_sha256": "a6d251f3e9b88fb49a5e806d7b281a579b6ac0b16b3c4c785db5596273d365e5",
+      "working_sha256": "a6d251f3e9b88fb49a5e806d7b281a579b6ac0b16b3c4c785db5596273d365e5",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_pytest_20261101/pytest.txt",
+      "bytes": 654,
+      "git_sha256": "20c69bdaabe0162e9ac090453b99a4c1a674217e48bd007a88ae0592e228b134",
+      "working_sha256": "20c69bdaabe0162e9ac090453b99a4c1a674217e48bd007a88ae0592e228b134",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_targeted_final_20261101/checks.json",
+      "bytes": 463,
+      "git_sha256": "37ce91527baa7224be0398a3ff950048ed135927c03a67c9f029f082f460bc38",
+      "working_sha256": "37ce91527baa7224be0398a3ff950048ed135927c03a67c9f029f082f460bc38",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_targeted_final_20261101/f-tests.txt",
+      "bytes": 100,
+      "git_sha256": "e1707b46bd03646cd32cf2d85289743feef705fcd3d10d684047f7e4b3423751",
+      "working_sha256": "e1707b46bd03646cd32cf2d85289743feef705fcd3d10d684047f7e4b3423751",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_targeted_first_20261101/checks.json",
+      "bytes": 463,
+      "git_sha256": "3765e167c8320cc3858b609f6e0c9c74967bb346055a17b5af052ba4150a1795",
+      "working_sha256": "3765e167c8320cc3858b609f6e0c9c74967bb346055a17b5af052ba4150a1795",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_targeted_first_20261101/f-tests.txt",
+      "bytes": 100,
+      "git_sha256": "a1dd2a9a7a7a05bfb725edff7d3572355a30748966f8b9b3734474f894ed2bef",
+      "working_sha256": "a1dd2a9a7a7a05bfb725edff7d3572355a30748966f8b9b3734474f894ed2bef",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_w8_20261101/checks.json",
+      "bytes": 528,
+      "git_sha256": "c8c05e093dace03013b5ce1179788153b1b06a1bc6fdeab9e37257473f20af3f",
+      "working_sha256": "c8c05e093dace03013b5ce1179788153b1b06a1bc6fdeab9e37257473f20af3f",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/F_w8_20261101/w8.txt",
+      "bytes": 99,
+      "git_sha256": "da217c06b8f9aef6fb84e32c795cbceb89077ebdf05acac94a1ae5f1164332db",
+      "working_sha256": "da217c06b8f9aef6fb84e32c795cbceb89077ebdf05acac94a1ae5f1164332db",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/core_commits.json",
+      "bytes": 2310,
+      "git_sha256": "c3bf47fd0af2080ad0e4cfed01ece23c22abca5d31397e4dc8a60061f1db0d41",
+      "working_sha256": "c3bf47fd0af2080ad0e4cfed01ece23c22abca5d31397e4dc8a60061f1db0d41",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+      "bytes": 450,
+      "git_sha256": "762767fc7802529d6566c5de3654a39012b50d7d12ea996faa4af134307a62a9",
+      "working_sha256": "762767fc7802529d6566c5de3654a39012b50d7d12ea996faa4af134307a62a9",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/procurement_review.json",
+      "bytes": 854505,
+      "git_sha256": "ec0111d68fcf4bf5f3fac1b6aeeca5e49c1a4ed3d1c06bb1bb86c64528ec75e9",
+      "working_sha256": "ec0111d68fcf4bf5f3fac1b6aeeca5e49c1a4ed3d1c06bb1bb86c64528ec75e9",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/procurement_summary.json",
+      "bytes": 951,
+      "git_sha256": "161299769ebd25dfacd2ababad720290ece7f6cffc1c9f9d5e809d95357252e5",
+      "working_sha256": "161299769ebd25dfacd2ababad720290ece7f6cffc1c9f9d5e809d95357252e5",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+      "bytes": 3253,
+      "git_sha256": "2ef064db51280655756fc33e4eef80a0f13ded2938b5aeb2a8a31d90dbdc342e",
+      "working_sha256": "2ef064db51280655756fc33e4eef80a0f13ded2938b5aeb2a8a31d90dbdc342e",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/scanned_manifest_summary.json",
+      "bytes": 5412,
+      "git_sha256": "4776929fe20eea5bd1129dc4d1fdb6263e639ba7aea0b3795f7eb75c19fc342c",
+      "working_sha256": "4776929fe20eea5bd1129dc4d1fdb6263e639ba7aea0b3795f7eb75c19fc342c",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "bytes": 593,
+      "git_sha256": "b6bbed02fedf7387b60c9d4a7e344ed6b416a9ad3f8bfca435e2c7c7389a54de",
+      "working_sha256": "b6bbed02fedf7387b60c9d4a7e344ed6b416a9ad3f8bfca435e2c7c7389a54de",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit-v2/test_case_counts.json",
+      "bytes": 277,
+      "git_sha256": "5adb99e16c325c8a55f4bfd902e1032082e4eef53683d0984f4f8113b6a4226c",
+      "working_sha256": "5adb99e16c325c8a55f4bfd902e1032082e4eef53683d0984f4f8113b6a4226c",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit/index_preparation.json",
+      "bytes": 450,
+      "git_sha256": "762767fc7802529d6566c5de3654a39012b50d7d12ea996faa4af134307a62a9",
+      "working_sha256": "762767fc7802529d6566c5de3654a39012b50d7d12ea996faa4af134307a62a9",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit/reference_comparison.json",
+      "bytes": 3253,
+      "git_sha256": "2ef064db51280655756fc33e4eef80a0f13ded2938b5aeb2a8a31d90dbdc342e",
+      "working_sha256": "2ef064db51280655756fc33e4eef80a0f13ded2938b5aeb2a8a31d90dbdc342e",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit/sample_probe_failure.txt",
+      "bytes": 868,
+      "git_sha256": "9647ce1a6718aa5d6f58d1b394e88a2b081b64606cdeb647264b024b3f85d092",
+      "working_sha256": "9647ce1a6718aa5d6f58d1b394e88a2b081b64606cdeb647264b024b3f85d092",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit/scanned_manifest_summary.json",
+      "bytes": 5412,
+      "git_sha256": "4776929fe20eea5bd1129dc4d1fdb6263e639ba7aea0b3795f7eb75c19fc342c",
+      "working_sha256": "4776929fe20eea5bd1129dc4d1fdb6263e639ba7aea0b3795f7eb75c19fc342c",
+      "byte_identical": true
+    },
+    {
+      "path": "docs/reports/evidence/W9/final-audit/source_numbers.json",
+      "bytes": 593,
+      "git_sha256": "b6bbed02fedf7387b60c9d4a7e344ed6b416a9ad3f8bfca435e2c7c7389a54de",
+      "working_sha256": "b6bbed02fedf7387b60c9d4a7e344ed6b416a9ad3f8bfca435e2c7c7389a54de",
+      "byte_identical": true
+    }
+  ],
+  "json_files_checked": [
+    "docs/reports/evidence/W9/F_native_20261101/image_review.json",
+    "docs/reports/evidence/W9/F_native_20261101/imaged/metadata.json",
+    "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+    "docs/reports/evidence/W9/F_native_20261101/vector_review.json",
+    "docs/reports/evidence/W9/F_pytest_20261101/checks.json",
+    "docs/reports/evidence/W9/F_targeted_final_20261101/checks.json",
+    "docs/reports/evidence/W9/F_targeted_first_20261101/checks.json",
+    "docs/reports/evidence/W9/F_w8_20261101/checks.json",
+    "docs/reports/evidence/W9/final-audit-v2/core_commits.json",
+    "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+    "docs/reports/evidence/W9/final-audit-v2/procurement_review.json",
+    "docs/reports/evidence/W9/final-audit-v2/procurement_summary.json",
+    "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+    "docs/reports/evidence/W9/final-audit-v2/scanned_manifest_summary.json",
+    "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+    "docs/reports/evidence/W9/final-audit-v2/test_case_counts.json",
+    "docs/reports/evidence/W9/final-audit/index_preparation.json",
+    "docs/reports/evidence/W9/final-audit/reference_comparison.json",
+    "docs/reports/evidence/W9/final-audit/scanned_manifest_summary.json",
+    "docs/reports/evidence/W9/final-audit/source_numbers.json"
+  ],
+  "oversize": [],
+  "pixel_keys": [],
+  "secret_hits": [],
+  "protected_access": "Python audit hook rejects open/list/write beneath the three forbidden roots. Git object path diff only; no index root enumeration.",
+  "test_file_changes_from_baseline": [
+    "tests/test_acquire_scanned_contracts.py",
+    "tests/test_w8_adversarial.py",
+    "tests/test_w9_adversarial.py",
+    "tests/test_w9_imageonly_pdf.py"
+  ],
+  "whitespace_note": "Raw evidence may contain original whitespace; git diff --check result is reported without rewriting raw files.",
+  "history": "No reset, amend, rebase, filter-branch, force push, or push in this W9 run."
+}

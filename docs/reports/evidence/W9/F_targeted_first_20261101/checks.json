@@ -1,0 +1,20 @@
+[
+  {
+    "check": "f-tests",
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/test_w9_imageonly_pdf.py",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 17.625391000000036,
+    "tail": [
+      ".............                                                            [100%]",
+      "13 passed in 14.00s"
+    ]
+  }
+]

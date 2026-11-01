@@ -1,0 +1,921 @@
+{
+  "entry": "POST /api/review -> ReviewService.review_bytes -> load_contract -> real rules",
+  "database": "new isolated SQLite fixture; no production DB writes",
+  "llm_enabled": false,
+  "cold_definition": "fresh OCR child processes; OS caches not cleared",
+  "startup_budget_base": 300,
+  "startup_budget_table": 120,
+  "initial_status": {
+    "state": "not_started",
+    "message": "OCR已配置启用但尚未启动后台预热；请启动服务后等待就绪。",
+    "primary": "not_started",
+    "fallback": "not_started",
+    "primary_reason": "尚未预热",
+    "fallback_reason": "尚未预热",
+    "table": {
+      "state": "not_started",
+      "reason": "尚未加载",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": null,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 300.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "first_cold_upload": {
+    "http_status": 503,
+    "seconds": 0.17996760000005452,
+    "retry_after": "5",
+    "body": {
+      "detail": {
+        "code": "ocr_preparing",
+        "message": "第1页图像未审查：OCR正在后台预热；尚未进入审查队列，请在5秒后重试（重试间隔不是就绪保证）。",
+        "page": 1,
+        "phase": "base",
+        "queue_state": "warming_not_submitted",
+        "retry_after_seconds": 5,
+        "review_completed": false
+      }
+    }
+  },
+  "ready_status": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 13.985000000000127
+    },
+    "init_seconds": {
+      "structure": 33.608999999999924,
+      "rapid": 0.9059999999999491,
+      "table": 13.985000000000127
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 33.827999999999975,
+    "process_start_to_full_ready_seconds": 47.8130000000001,
+    "startup_budgets": {
+      "base_seconds": 300.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "cold_to_full_ready_seconds": 48.0619999999999,
+  "image_http_status": 200,
+  "image_end_to_end_seconds": 24.846913200000017,
+  "vector_http_status": 200,
+  "vector_end_to_end_seconds": 4.7912154000000555,
+  "text_layer_triggered_ocr": false,
+  "image_pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "5ed79bea211cd27644418c3b21a470d8296c3cb518f5ae101d9e427955ebd74f",
+      "layout_audit": [
+        {
+          "page": 1,
+          "stage": "layout_backfill",
+          "status": "partial",
+          "accepted": [
+            {
+              "index": 60,
+              "text": "买受人违约责任：",
+              "bbox": [
+                368.0,
+                1558.0,
+                576.0,
+                1586.0
+              ],
+              "score": 0.9920435547828674,
+              "insert_before_block": 22,
+              "placement": "between_adjacent_blocks",
+              "source": "overall_ocr_det",
+              "region_key": [
+                37,
+                2
+              ],
+              "block_ordinal": 21
+            }
+          ],
+          "decisions": [
+            {
+              "index": 0,
+              "reason": "covered_geometry",
+              "text": "BF—2001—0101"
+            },
+            {
+              "index": 1,
+              "reason": "covered_geometry",
+              "text": "北京市工业品买卖合同"
+            },
+            {
+              "index": 2,
+              "reason": "covered_geometry",
+              "text": "合同编号："
+            },
+            {
+              "index": 3,
+              "reason": "covered_geometry",
+              "text": "出卖人："
+            },
+            {
+              "index": 4,
+              "reason": "covered_geometry",
+              "text": "签订地点："
+            },
+            {
+              "index": 5,
+              "reason": "covered_geometry",
+              "text": "买受人："
+            },
+            {
+              "index": 6,
+              "reason": "covered_geometry",
+              "text": "签订时间："
+            },
+            {
+              "index": 7,
+              "reason": "inside_table",
+              "text": "第一条标的物"
+            },
+            {
+              "index": 8,
+              "reason": "covered_geometry",
+              "text": "（注：空格如不够用，可以另接）"
+            },
+            {
+              "index": 9,
+              "reason": "inside_table",
+              "text": "计量"
+            },
+            {
+              "index": 10,
+              "reason": "inside_table",
+              "text": "价款"
+            },
+            {
+              "index": 11,
+              "reason": "inside_table",
+              "text": "标的物名称"
+            },
+            {
+              "index": 12,
+              "reason": "inside_table",
+              "text": "商标"
+            },
+            {
+              "index": 13,
+              "reason": "inside_table",
+              "text": "规格型号"
+            },
+            {
+              "index": 14,
+              "reason": "inside_table",
+              "text": "生产厂家"
+            },
+            {
+              "index": 15,
+              "reason": "inside_table",
+              "text": "数量"
+            },
+            {
+              "index": 16,
+              "reason": "inside_table",
+              "text": "单位"
+            },
+            {
+              "index": 17,
+              "reason": "inside_table",
+              "text": "单价"
+            },
+            {
+              "index": 18,
+              "reason": "inside_table",
+              "text": "总价"
+            },
+            {
+              "index": 19,
+              "reason": "inside_table",
+              "text": "合计人民币金额（大写）："
+            },
+            {
+              "index": 20,
+              "reason": "punctuation_only_noise",
+              "text": "￥:"
+            },
+            {
+              "index": 21,
+              "reason": "covered_geometry",
+              "text": "第二条质量要求："
+            },
+            {
+              "index": 22,
+              "reason": "covered_geometry",
+              "text": "O"
+            },
+            {
+              "index": 23,
+              "reason": "covered_geometry",
+              "text": "第三条"
+            },
+            {
+              "index": 24,
+              "reason": "covered_geometry",
+              "text": "包装标准、包装物的提供与回收："
+            },
+            {
+              "index": 25,
+              "reason": "covered_geometry",
+              "text": "o"
+            },
+            {
+              "index": 26,
+              "reason": "covered_geometry",
+              "text": "第四条"
+            },
+            {
+              "index": 27,
+              "reason": "covered_geometry",
+              "text": "随附必备品、配件、工具的数量及提供办法："
+            },
+            {
+              "index": 28,
+              "reason": "punctuation_only_noise",
+              "text": "。"
+            },
+            {
+              "index": 29,
+              "reason": "covered_geometry",
+              "text": "第五条"
+            },
+            {
+              "index": 30,
+              "reason": "covered_geometry",
+              "text": "合理损耗标准及计算方法："
+            },
+            {
+              "index": 31,
+              "reason": "covered_geometry",
+              "text": "o"
+            },
+            {
+              "index": 32,
+              "reason": "covered_geometry",
+              "text": "第六条"
+            },
+            {
+              "index": 33,
+              "reason": "covered_geometry",
+              "text": "标的物所有权自（交付／"
+            },
+            {
+              "index": 34,
+              "reason": "covered_geometry",
+              "text": "）时起转移，但买受人未履行（支付价"
+            },
+            {
+              "index": 35,
+              "reason": "covered_geometry",
+              "text": "款/"
+            },
+            {
+              "index": 36,
+              "reason": "covered_geometry",
+              "text": "）义务的，标的物仍属于出卖人所有；标的物毁损、灭失的风险自交付时起由买受人承担。"
+            },
+            {
+              "index": 37,
+              "reason": "covered_geometry",
+              "text": "第七条交付（提取）标的物或提取标的物单证的方式、时间、地点："
+            },
+            {
+              "index": 38,
+              "reason": "covered_geometry",
+              "text": "O"
+            },
+            {
+              "index": 39,
+              "reason": "covered_geometry",
+              "text": "第八条运输方式及到达站（港）和费用负担："
+            },
+            {
+              "index": 40,
+              "reason": "covered_geometry",
+              "text": "0"
+            },
+            {
+              "index": 41,
+              "reason": "covered_geometry",
+              "text": "第九条"
+            },
+            {
+              "index": 42,
+              "reason": "covered_geometry",
+              "text": "验收标准、方法、地点及期限："
+            },
+            {
+              "index": 43,
+              "reason": "punctuation_only_noise",
+              "text": "。"
+            },
+            {
+              "index": 44,
+              "reason": "covered_geometry",
+              "text": "第十条成套设备的安装与调试："
+            },
+            {
+              "index": 45,
+              "reason": "covered_geometry",
+              "text": "o"
+            },
+            {
+              "index": 46,
+              "reason": "covered_geometry",
+              "text": "第十一条出卖人对标的物质量负责的条件及期限："
+            },
+            {
+              "index": 47,
+              "reason": "covered_geometry",
+              "text": "0"
+            },
+            {
+              "index": 48,
+              "reason": "covered_geometry",
+              "text": "第十二条"
+            },
+            {
+              "index": 49,
+              "reason": "covered_geometry",
+              "text": "结算方式、时间及地点："
+            },
+            {
+              "index": 50,
+              "reason": "covered_geometry",
+              "text": "o"
+            },
+            {
+              "index": 51,
+              "reason": "covered_geometry",
+              "text": "第十三条"
+            },
+            {
+              "index": 52,
+              "reason": "covered_geometry",
+              "text": "担保方式（也可另立担保合同）："
+            },
+            {
+              "index": 53,
+              "reason": "punctuation_only_noise",
+              "text": "。"
+            },
+            {
+              "index": 54,
+              "reason": "covered_geometry",
+              "text": "第十四条"
+            },
+            {
+              "index": 55,
+              "reason": "covered_geometry",
+              "text": "本合同解除的条件："
+            },
+            {
+              "index": 56,
+              "reason": "punctuation_only_noise",
+              "text": "。"
+            },
+            {
+              "index": 57,
+              "reason": "covered_geometry",
+              "text": "第十五条"
+            },
+            {
+              "index": 58,
+              "reason": "covered_geometry",
+              "text": "出卖人违约责任："
+            },
+            {
+              "index": 59,
+              "reason": "covered_geometry",
+              "text": "o"
+            },
+            {
+              "index": 60,
+              "reason": "accepted",
+              "text": "买受人违约责任："
+            },
+            {
+              "index": 61,
+              "reason": "punctuation_only_noise",
+              "text": "。."
+            },
+            {
+              "index": 62,
+              "reason": "covered_geometry",
+              "text": "第十六条合同争议的解决方式：本合同项下发生的争议，由双方当事人协商解决或申请调解解决；协商"
+            },
+            {
+              "index": 63,
+              "reason": "covered_geometry",
+              "text": "或调解不成的，按下列第"
+            },
+            {
+              "index": 64,
+              "reason": "covered_geometry",
+              "text": "种方式解决：（只能选择一种）"
+            },
+            {
+              "index": 65,
+              "reason": "covered_geometry",
+              "text": "（一）提交"
+            },
+            {
+              "index": 66,
+              "reason": "covered_geometry",
+              "text": "仲裁委员会仲裁；"
+            },
+            {
+              "index": 67,
+              "reason": "covered_geometry",
+              "text": "（二）依法向"
+            },
+            {
+              "index": 68,
+              "reason": "covered_geometry",
+              "text": "人民法院起诉。"
+            },
+            {
+              "index": 69,
+              "reason": "covered_geometry",
+              "text": "第十七条本合同自"
+            },
+            {
+              "index": 70,
+              "reason": "covered_geometry",
+              "text": "起生效。"
+            },
+            {
+              "index": 71,
+              "reason": "covered_geometry",
+              "text": "第十八条其他约定事项："
+            },
+            {
+              "index": 72,
+              "reason": "low_confidence",
+              "text": "0"
+            },
+            {
+              "index": 73,
+              "reason": "inside_table",
+              "text": "出卖人"
+            },
+            {
+              "index": 74,
+              "reason": "inside_table",
+              "text": "买受人"
+            },
+            {
+              "index": 75,
+              "reason": "inside_table",
+              "text": "出卖人（章）："
+            },
+            {
+              "index": 76,
+              "reason": "inside_table",
+              "text": "营业执照号码："
+            },
+            {
+              "index": 77,
+              "reason": "inside_table",
+              "text": "买受人（章）："
+            },
+            {
+              "index": 78,
+              "reason": "inside_table",
+              "text": "营业执照号码："
+            },
+            {
+              "index": 79,
+              "reason": "inside_table",
+              "text": "住所："
+            },
+            {
+              "index": 80,
+              "reason": "inside_table",
+              "text": "住所："
+            },
+            {
+              "index": 81,
+              "reason": "inside_table",
+              "text": "法定代表人："
+            },
+            {
+              "index": 82,
+              "reason": "inside_table",
+              "text": "委托代理人："
+            },
+            {
+              "index": 83,
+              "reason": "inside_table",
+              "text": "法定代表人："
+            },
+            {
+              "index": 84,
+              "reason": "inside_table",
+              "text": "委托代理人："
+            },
+            {
+              "index": 85,
+              "reason": "inside_table",
+              "text": "电话："
+            },
+            {
+              "index": 86,
+              "reason": "inside_table",
+              "text": "传真："
+            },
+            {
+              "index": 87,
+              "reason": "inside_table",
+              "text": "电话："
+            },
+            {
+              "index": 88,
+              "reason": "inside_table",
+              "text": "传真："
+            },
+            {
+              "index": 89,
+              "reason": "inside_table",
+              "text": "开户银行："
+            },
+            {
+              "index": 90,
+              "reason": "inside_table",
+              "text": "账号："
+            },
+            {
+              "index": 91,
+              "reason": "inside_table",
+              "text": "开户银行："
+            },
+            {
+              "index": 92,
+              "reason": "inside_table",
+              "text": "账号："
+            },
+            {
+              "index": 93,
+              "reason": "inside_table",
+              "text": "税号："
+            },
+            {
+              "index": 94,
+              "reason": "inside_table",
+              "text": "邮政编码："
+            },
+            {
+              "index": 95,
+              "reason": "inside_table",
+              "text": "税号："
+            },
+            {
+              "index": 96,
+              "reason": "inside_table",
+              "text": "邮政编码："
+            },
+            {
+              "index": 97,
+              "reason": "covered_geometry",
+              "text": "北京市工商行政管理局制定"
+            }
+          ],
+          "unresolved_count": 1,
+          "consistency": [],
+          "candidate_count": 98,
+          "table_order": [
+            {
+              "stage": "table_order",
+              "mode": "geometry",
+              "applied": true,
+              "group_count": 2,
+              "parties": [
+                "出卖人",
+                "买受人"
+              ],
+              "anchors": [
+                489.5,
+                1147.5
+              ],
+              "detection_count": 24,
+              "dropped_merged": 0,
+              "group_sizes": [
+                12,
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "page": 0,
+          "stage": "deskew",
+          "applied": false,
+          "angle": null,
+          "reason": "within_tolerance",
+          "sharpness": 0.7179,
+          "text_ratio": 0.088655
+        }
+      ],
+      "fallback_reason": null
+    }
+  ],
+  "image_tables": 2,
+  "image_warnings": [
+    "本份含OCR识别内容，所有文字、阅读顺序与表格关系均需人工核对。",
+    "第1页OCR引擎：pp_structure_v3_mobile。本页未报告降级原因。",
+    "第1页：表格阅读顺序按检测几何重建（以检测框的行/列位置还原阅读顺序）。",
+    "第1页：全页OCR仍有1个不确定文字框未回填，须人工核对。",
+    "第1页无完整文字层，已用OCR识别；版面与表格为模型重建，未经人工核验。"
+  ],
+  "image_conclusions": 18,
+  "vector_conclusions": 19,
+  "image_clause_types": [
+    "争议解决",
+    "付款",
+    "其他",
+    "期限终止",
+    "标的交付",
+    "违约责任"
+  ],
+  "vector_clause_types": [
+    "争议解决",
+    "付款",
+    "其他",
+    "期限终止",
+    "标的交付",
+    "违约责任"
+  ],
+  "missing_critical_types": [],
+  "conclusion_details": {
+    "image": [
+      {
+        "clause_index": 0,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "BF—2001—0101\n\n北京市工业品买卖合同\n\n出卖人：\n\n\n买受人：\n\n\n合同编号：\n签订地点：\n签订时间："
+      },
+      {
+        "clause_index": 1,
+        "type": "标的交付",
+        "risk": "未判定",
+        "excerpt": "第一条标的物\n\n（注：空格如不够用，可以另接）\n\n标的物名称\t商标\t规格型号\t生产厂家\t计量 单位\t数量\t价款\n单价\t总价\n\t\t\t\t\t\t\t\n"
+      },
+      {
+        "clause_index": 2,
+        "type": "标的交付",
+        "risk": "未判定",
+        "excerpt": "第二条质量要求：O"
+      },
+      {
+        "clause_index": 3,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第三条包装标准、包装物的提供与回收：o"
+      },
+      {
+        "clause_index": 4,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第四条随附必备品、配件、工具的数量及提供办法：。"
+      },
+      {
+        "clause_index": 5,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第五条合理损耗标准及计算方法：o"
+      },
+      {
+        "clause_index": 6,
+        "type": "付款",
+        "risk": "未判定",
+        "excerpt": "第六条标的物所有权自（交付／）时起转移，但买受人未履行（支付价款/）义务的，标的物仍属于出卖人所有；标的物毁损、灭失的风险自交付时起由买受人"
+      },
+      {
+        "clause_index": 7,
+        "type": "标的交付",
+        "risk": "未判定",
+        "excerpt": "第七条交付（提取）标的物或提取标的物单证的方式、时间、地点：O"
+      },
+      {
+        "clause_index": 8,
+        "type": "付款",
+        "risk": "未判定",
+        "excerpt": "第八条运输方式及到达站（港）和费用负担：0"
+      },
+      {
+        "clause_index": 9,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第九条验收标准、方法、地点及期限：。"
+      },
+      {
+        "clause_index": 10,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第十条成套设备的安装与调试：o"
+      },
+      {
+        "clause_index": 11,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第十一条出卖人对标的物质量负责的条件及期限：0"
+      },
+      {
+        "clause_index": 12,
+        "type": "付款",
+        "risk": "未判定",
+        "excerpt": "第十二条结算方式、时间及地点：o"
+      },
+      {
+        "clause_index": 13,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第十三条担保方式（也可另立担保合同）：。"
+      },
+      {
+        "clause_index": 14,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第十四条本合同解除的条件：。"
+      },
+      {
+        "clause_index": 15,
+        "type": "违约责任",
+        "risk": "未判定",
+        "excerpt": "第十五条出卖人违约责任：o \n\n买受人违约责任："
+      },
+      {
+        "clause_index": 16,
+        "type": "争议解决",
+        "risk": "未判定",
+        "excerpt": "第十六条合同争议的解决方式：本合同项下发生的争议，由双方当事人协商解决或申请调解解决；协商或调解不成的，按下列第种方式解决：（只能选择一种）"
+      },
+      {
+        "clause_index": 17,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第十八条其他约定事项：\n\n\n出卖人\n出卖人（章）：\t营业执照号码：\n住所：\n法定代表人：\t委托代理人：\n电话：\t传真：\n开户银行：\t账号：\n"
+      }
+    ],
+    "vector": [
+      {
+        "clause_index": 0,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "BF—2001—0101 \n  北 京 市 工 业 品 买 卖 合 同    \n                              "
+      },
+      {
+        "clause_index": 1,
+        "type": "标的交付",
+        "risk": "未判定",
+        "excerpt": "第一条 标的物                                               （注：空格如不够用，可以另接） "
+      },
+      {
+        "clause_index": 2,
+        "type": "标的交付",
+        "risk": "未判定",
+        "excerpt": "第二条 质量要求：                                                             "
+      },
+      {
+        "clause_index": 3,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第三条 包装标准、包装物的提供与回收：                                                   "
+      },
+      {
+        "clause_index": 4,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第四条 随附必备品、配件、工具的数量及提供办法：                                          。"
+      },
+      {
+        "clause_index": 5,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第五条 合理损耗标准及计算方法：                                                      "
+      },
+      {
+        "clause_index": 6,
+        "type": "付款",
+        "risk": "未判定",
+        "excerpt": "第六条 标的物所有权自（交付／                          ）时起转移，但买受人未履行（支付价\n款／         "
+      },
+      {
+        "clause_index": 7,
+        "type": "标的交付",
+        "risk": "未判定",
+        "excerpt": "第七条 交付（提取）标的物或提取标的物单证的方式、时间、地点：                            。"
+      },
+      {
+        "clause_index": 8,
+        "type": "付款",
+        "risk": "未判定",
+        "excerpt": "第八条 运输方式及到达站（港）和费用负担：                                                。"
+      },
+      {
+        "clause_index": 9,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第九条 验收标准、方法、地点及期限：                                                    "
+      },
+      {
+        "clause_index": 10,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第十条 成套设备的安装与调试：                                                       "
+      },
+      {
+        "clause_index": 11,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第十一条  出卖人对标的物质量负责的条件及期限：                                            。"
+      },
+      {
+        "clause_index": 12,
+        "type": "付款",
+        "risk": "未判定",
+        "excerpt": "第十二条  结算方式、时间及地点：                                                     "
+      },
+      {
+        "clause_index": 13,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第十三条  担保方式（也可另立担保合同） ：                                                "
+      },
+      {
+        "clause_index": 14,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第十四条  本合同解除的条件：                                                       "
+      },
+      {
+        "clause_index": 15,
+        "type": "违约责任",
+        "risk": "未判定",
+        "excerpt": "第十五条  出卖人违约责任：                                                        "
+      },
+      {
+        "clause_index": 16,
+        "type": "争议解决",
+        "risk": "未判定",
+        "excerpt": "第十六条   合同争议的解决方式：本合同项下发生的争议，由双方当事人协商解决或申请调解解决；协商\n或调解不成的，按下列第        种方"
+      },
+      {
+        "clause_index": 17,
+        "type": "期限终止",
+        "risk": "未判定",
+        "excerpt": "第十七条  本合同自                                      起生效。"
+      },
+      {
+        "clause_index": 18,
+        "type": "其他",
+        "risk": "未判定",
+        "excerpt": "第十八条  其他约定事项：                                                         "
+      }
+    ]
+  },
+  "gates": {
+    "F1_cold_upload_readable_and_not_500": true,
+    "F3_real_structure_no_loss": true,
+    "F4_reason_field_present": true,
+    "warnings_disclose_ocr": true,
+    "real_rule_conclusions": true,
+    "warm_pdf_le90": true,
+    "comparison_allows_vector_more": true,
+    "key_clause_types_covered": true,
+    "vector_bypasses_ocr": true
+  },
+  "workers_stopped": true
+}

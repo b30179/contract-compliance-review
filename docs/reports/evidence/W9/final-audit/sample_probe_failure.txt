@@ -1,0 +1,11 @@
+Auxiliary evidence probe, first attempt; product F and pytest were already successful.
+Command: .venv\Scripts\python.exe -B .runtime\w9\final_evidence.py
+Captured tool-output traceback, retained without replacing the first label:
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\.runtime\w9\final_evidence.py", line 40, in <module>
+    sample=service.review_bytes(filename=source.name,content=source.read_bytes(),mode='rule_based')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ReviewService.review_bytes() got an unexpected keyword argument 'content'
+Exit code: 1
+Cause: probe used content instead of the actual data parameter. No product code changed for this correction.
+Retry evidence is written to final-audit-v2, keeping this partial first attempt.

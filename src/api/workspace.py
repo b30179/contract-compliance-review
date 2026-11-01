@@ -91,7 +91,9 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.exception_handler(ReviewError)
     async def review_error(_request, error):
-        return JSONResponse(status_code=error.status_code, content={"detail": {"code": error.code, "message": error.message}})
+        detail={"code":error.code,"message":error.message,**error.details}
+        headers={'Retry-After':str(error.retry_after_seconds)} if error.retry_after_seconds else None
+        return JSONResponse(status_code=error.status_code,content={'detail':detail},headers=headers)
 
     @app.get("/")
     def home():
