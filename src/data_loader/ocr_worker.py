@@ -78,8 +78,10 @@ def structure_result(result):
                     rows,cells=table_rows(content)
                 except ValueError as error:
                     # 表格结构不可解析：就地降级为纯文本，整页继续出结果
-                    page_degraded.append({'reason':str(error),'text_length':len(content)})
-                    rendered.append(content)
+                    from bs4 import BeautifulSoup
+                    plain=BeautifulSoup(content,'html.parser').get_text(' ',strip=True)
+                    page_degraded.append({'stage':'table_parse','reason':str(error),'text_length':len(plain)})
+                    rendered.append(plain)
                     continue
                 tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
                 body=table_body(rows,cells)
@@ -95,7 +97,7 @@ def structure_result(result):
             else:rendered.append(content)
         recovered,audit,page_warnings=backfill_parts(blocks,rendered,page.get('overall_ocr_res'))
         parts.extend(recovered)
-        entry={'page':number,**audit}
+        entry={'page':number,'stage':'layout_backfill',**audit}
         if order_audits:entry['table_order']=order_audits
         if page_degraded:entry['table_degraded']=page_degraded
         audits.append(entry)

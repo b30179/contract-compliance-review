@@ -90,13 +90,14 @@ def _header_pair(rows):
 
 def table_det_items(overall, bbox):
     """表内的检测文字框，按 (y, x) 排序。"""
-    if not overall or not bbox:
+    if overall is None or bbox is None:
         return []
-    texts = overall.get("rec_texts") or []
+    texts = overall.get("rec_texts")
+    if texts is None:texts=[]
     geometry = overall.get("rec_polys")
-    if not geometry:
+    if geometry is None or len(geometry)==0:
         geometry = overall.get("rec_boxes")
-    if not geometry or len(texts) != len(geometry):
+    if geometry is None or len(geometry)==0 or len(texts) != len(geometry):
         return []
     items = []
     for text, shape in zip(texts, geometry):
@@ -286,7 +287,7 @@ def geometry_table_body(rows, cells, overall, bbox):
     现有的 table_body 结果。audit 记录采用/回落原因，供 layout_audit 留痕。
     """
     audit = {"stage": "table_order", "mode": "geometry", "applied": False}
-    if not rows or not overall or not bbox:
+    if not rows or overall is None or bbox is None:
         audit["reason"] = "no_geometry"
         return None, audit
     names = _header_pair(rows)
