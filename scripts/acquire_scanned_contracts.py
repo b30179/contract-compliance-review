@@ -124,10 +124,11 @@ def main():
     accepted=[r for r in records if r['status']=='accepted']
     result={'label':args.label,'created_at_utc':utc(),'records':records,'accepted_files':len(accepted),
         'accepted_pages':sum(r['page_count'] for r in accepted),'modern_signed_contracts':0,
+        'requested_files':len(records),'all_selected_accepted':len(accepted)==len(records),
         'scope':'Authentic historical contract-form book scans; all pages checked with pypdf; not modern contract representativeness or OCR accuracy',
         'pdf_bytes_transformed':False,'minimum_five_met':len(accepted)>=5}
     (folder/'manifest.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps({'manifest':str((folder/'manifest.json').relative_to(ROOT)),'accepted':len(accepted)},ensure_ascii=False))
-    return 0 if len(accepted)>=5 else 1
+    return 0 if len(accepted)==len(records) else 1
 
 if __name__=='__main__':raise SystemExit(main())
