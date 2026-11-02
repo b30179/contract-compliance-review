@@ -41,7 +41,7 @@
 |每项表格≥2|14/14均2张|PASS|variants[].table_count|
 |正常结构主路未丢结构|14/14 structure_lost=false，均pp_structure_v3_mobile|PASS|variants[].structure_lost/engine|
 |签署字段各==2|营业执照号码/开户银行/账号/税号/邮政编码14/14各2|PASS|variants[].sig_field_duplicates|
-|每项正文含买受人违约责任|14/14原字符串与去空白后都存在|PASS，本轮未复现旧称FAIL|variants[].has_missing_heading/normalized_has_missing_heading/text|
+|每项正文含买受人违约责任|14/14原字符串与去空白后都存在|PASS，本轮未复现旧称FAIL|本行保留W9历史测量；当前字段为heading_present/normalized_heading_present，原text另存|
 |单页≤90秒|最慢25.866996秒|PASS|variants[].seconds|
 |透视两项不崩+有结论|persp/persp_phone均成功、2表、真实规则结论>0|PASS|对应variants[].gates|
 |全量测试基线不下降|526/239/0→547/239/0|PASS|F_pytest_20261101/checks.json与pytest.txt|
@@ -157,7 +157,7 @@ F原始产品脚本由终端直接执行，未单独重建一份伪造stdout日�
 
 ## 6. 已知未达标项与原因
 
-1. 任务书§5.1称标题全缺，true/false描述还互相矛盾。独立14变体原字符串与去空白文本均有“买受人违约责任”，未复现所述FAIL；原has_missing_heading沿旧脚本语义代表“目标标题存在”，JSON写明定义，另给normalized字段和原text。不伪造FAIL、不改回填去重补数字。
+1. 任务书§5.1称标题全缺，true/false描述还互相矛盾。独立14变体原字符串与去空白文本均有“买受人违约责任”，未复现所述FAIL；W10当前字段统一为heading_present，true明确表示“目标标题存在”；历史原始证据按原字节保留，新测量不得沿用相反字段名。不伪造FAIL、不改回填去重补数字。
 2. 旧透视31.8862%/28.2934%，order_free比例0.1108/0.0644；本轮4.1916%/3.4431%，判据仍只是“不崩+有结论”。四角/随机协议未完全相同，不主张算法提升或真实扫描准确率；实际deskew角度/reason/sharpness/text_ratio原样记录。
 3. 真扫描原件现在5份1324页历史书；现代已签样本仍0。无真实扫描件人工金标准/CER、无生产代表性；不混入14项合成表。
 4. 冷态另立口径：E完整就绪124.328秒，超过90秒；F本次47.813秒，不承诺次次如此。就绪后单份24.846913秒满足90秒，5秒是重试间隔而非就绪保证。原历史160/215秒不删除或冒充复现结果。

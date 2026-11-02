@@ -8,7 +8,7 @@ from scripts.w7_ocr_benchmark import cer_metrics,edit_distance
 VARIANTS=('clean200','gray','jpeg30','noise05','noise10','rot1','rot2','rot2_dskx',
           'rot2_dsk','phone','phone_dsk','persp','persp_phone','shadow')
 CER_LIMITS={'clean200':4.5,'gray':4.5,'jpeg30':8,'noise05':6,'noise10':8,'rot1':8,
-            'rot2':12,'rot2_dskx':8,'phone':12,'phone_dsk':8,'shadow':8}
+            'rot2':12,'rot2_dskx':8,'rot2_dsk':8,'phone':12,'phone_dsk':8,'shadow':8}
 FIELDS=('营业执照号码','开户银行','账号','税号','邮政编码')
 SEED=20261101
 
@@ -67,20 +67,33 @@ def perspective(image):
 def make_variant(clean,name):
     from PIL import Image
     import numpy as np
-    note={'seed':SEED,'synthetic':True,'operations':[]}
+    note={'seed':SEED,'synthetic':True,'operations':[],
+        'processing_function':'make_variant','processing_functions':[],
+        'injected_angle_degrees':None,'estimated_angle_degrees':None}
     image=clean.copy()
-    if name=='gray':image=image.convert('L').convert('RGB');note['operations']=['grayscale']
+    if name=='gray':image=image.convert('L');note['operations']=['single-channel grayscale L; PNG retains L mode']
     elif name=='jpeg30':image=jpeg(image,30);note['operations']=['JPEG Q30']
     elif name in ('noise05','noise10'):
         sigma=5 if name=='noise05' else 10;image=noise(image,sigma,SEED+sigma);note['operations']=[f'Gaussian sigma={sigma} RGB']
     elif name.startswith('rot'):
-        angle=1 if name=='rot1' else 2;image=image.rotate(angle,expand=True,fillcolor='white');note['operations']=[f'PIL rotate +{angle} expand=True white']
+        angle=1 if name=='rot1' else 2.7 if name=='rot2_dsk' else 2
+        image=image.rotate(angle,expand=True,fillcolor='white')
+        note['injected_angle_degrees']=angle
+        note['operations']=[f'PIL rotate +{angle} expand=True white']
         if name=='rot2_dskx':
-            image=image.rotate(-2,expand=True,fillcolor='white');note['operations'].append('known inverse -2 expand=True white (uncropped control)')
+            from src.data_loader.ocr_deskew import estimate_skew
+            audit=estimate_skew(np.asarray(image)[:,:,::-1])
+            note['estimated_angle_degrees']=audit.get('angle')
+            note['known_inverse_degrees']=-2
+            image=image.rotate(-2,expand=True,fillcolor='white')
+            note['operations'].append('known inverse -2 expand=True white (uncropped control)')
         elif name=='rot2_dsk':
             from src.data_loader.ocr_deskew import preprocess_for_structure_ocr
-            array,audit=preprocess_for_structure_ocr(np.asarray(image)[:,:,::-1]);image=Image.fromarray(array[:,:,::-1])
-            note['precorrection']=audit;note['operations'].append('independent estimated deskew before worker (uncropped)')
+            array,audit=preprocess_for_structure_ocr(np.asarray(image)[:,:,::-1])
+            image=Image.fromarray(array[:,:,::-1])
+            note['estimated_angle_degrees']=audit.get('angle')
+            note['precorrection']=audit
+            note['operations'].append('estimated inverse of injected +2.7 before worker; not the +2 known-angle pair')
     elif name in ('phone','phone_dsk'):
         image=phone(image);note['operations']=['gray','rotate +1.5 expand=True white','width1200 LANCZOS','JPEG Q40','Gaussian sigma8 RGB']
         if name=='phone_dsk':
@@ -95,6 +108,16 @@ def make_variant(clean,name):
         factor=np.clip(gradient-.3*band,.55,1)
         image=Image.fromarray(np.clip(a*factor[:,:,None],0,255).astype(np.uint8));note['operations']=['linear lighting + diagonal Gaussian shadow; minimum gain0.55']
     elif name!='clean200':raise ValueError('Unknown variant')
+    functions={
+        'clean200':['PIL.Image.Image.copy'],'gray':['PIL.Image.Image.convert'],
+        'jpeg30':['jpeg'],'noise05':['noise'],'noise10':['noise'],
+        'rot1':['PIL.Image.Image.rotate'],'rot2':['PIL.Image.Image.rotate'],
+        'rot2_dskx':['PIL.Image.Image.rotate','estimate_skew'],
+        'rot2_dsk':['PIL.Image.Image.rotate','preprocess_for_structure_ocr'],
+        'phone':['phone'],'phone_dsk':['phone','PIL.Image.Image.rotate'],
+        'persp':['perspective'],'persp_phone':['perspective','phone'],
+        'shadow':['make_variant']}
+    note['processing_functions']=functions[name]
     return image,note
 
 def verdicts(row):
@@ -102,9 +125,20 @@ def verdicts(row):
     result={'no_crash':True,'has_conclusions':row['conclusion_status']=='success' and row['conclusion_count']>0,
         'tables_ge2':row['table_count']>=2,'structure_preserved':not row['structure_lost'],
         'signature_fields_equal2':all(n==2 for n in row['sig_field_duplicates'].values()),
-        'heading_present_raw':row['has_missing_heading'],'page_le90':row['seconds']<=90}
+        'heading_present_raw':row['heading_present'],'page_le90':row['seconds']<=90}
     if row['variant'] in CER_LIMITS:result['raw_CER_limit']=row['cer']<=CER_LIMITS[row['variant']]
     return result
+
+def protocol_checks(rows,names):
+    by_name={r['variant']:r for r in rows}
+    hashes={r.get('image_sha256') for r in rows if r.get('image_sha256')}
+    pair=('rot2_dsk','rot2_dskx')
+    return {
+        'gray_single_channel':by_name.get('gray',{}).get('image_mode')=='L' if 'gray' in names else True,
+        'rotation_controls_distinct':bool(by_name.get(pair[0],{}).get('image_sha256')) and
+            by_name[pair[0]]['image_sha256']!=by_name.get(pair[1],{}).get('image_sha256')
+            if all(n in names for n in pair) else True,
+        'full14_at_least13_unique':len(hashes)>=13 if set(names)==set(VARIANTS) else True}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -128,8 +162,9 @@ def main():
         'input_path':str(PDF.relative_to(ROOT)),'input_sha256':hashlib.sha256(PDF.read_bytes()).hexdigest(),
         'reference':'pypdf vector layer; whitespace omitted and punctuation retained',
         'order_free_unit':'ratio; order_free_cer_percent additionally reports percent; order_loss in percentage points',
-        'heading_flag_definition':'has_missing_heading means literal missing-target heading is PRESENT, not missing; normalized flag also recorded',
-        'protocol_note':'W9 brief leaves dsk/dskx interpolation/seed unspecified; all implemented transforms and seeds are recorded. No private-script dependency. Equal known/estimated inverse can yield equal images.',
+        'heading_flag_definition':'heading_present=true means the literal target heading is present; normalized_heading_present additionally ignores whitespace',
+        'protocol_version':'W10-v2-20261103',
+        'protocol_note':'gray is PNG mode L; rot2_dsk injects +2.7 then estimates the inverse, while rot2_dskx injects +2 and uses its known inverse. Different inputs are not a paired correction-quality comparison.',
         'packages':{n:md.version(n) for n in ('paddleocr','paddlex','paddlepaddle','Pillow','numpy','pypdf')},
         'startup_budget_base_seconds':300,'variants':[]}
     try:
@@ -142,7 +177,11 @@ def main():
                 row={'variant':name,'status':'crash'};began=time.perf_counter()
                 try:
                     image,note=make_variant(clean,name);image_path=Path(temporary)/(name+'.png');image.save(image_path)
-                    row.update(note=note,image_sha256=hashlib.sha256(image_path.read_bytes()).hexdigest())
+                    row.update(note=note,image_sha256=hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                        image_mode=image.mode,processing_function=note['processing_function'],
+                        processing_functions=note['processing_functions'],
+                        injected_angle_degrees=note['injected_angle_degrees'],
+                        estimated_angle_degrees=note['estimated_angle_degrees'])
                     predict_start=time.perf_counter();value=runtime.recognize(image_path)
                     row['seconds']=time.perf_counter()-predict_start
                     row.update(measure(reference,value['text']))
@@ -152,8 +191,8 @@ def main():
                         structure_lost=value['structure_lost'],engine=value['engine'],
                         fallback_reason=value.get('fallback_reason'),warnings=value.get('warnings',[]),
                         sig_field_duplicates={f:re.sub(r'\s+','',value['text']).count(f) for f in FIELDS},
-                        has_missing_heading='买受人违约责任' in value['text'],
-                        normalized_has_missing_heading='买受人违约责任' in re.sub(r'\s+','',value['text']),
+                        heading_present='买受人违约责任' in value['text'],
+                        normalized_heading_present='买受人违约责任' in re.sub(r'\s+','',value['text']),
                         deskew=next((r for r in value.get('layout_audit',[]) if r.get('stage')=='deskew'),{}),
                         layout_audit=value.get('layout_audit',[]),conclusion_count=len(findings),
                         conclusion_status=review.get('compliance_result',{}).get('status'),
@@ -171,11 +210,13 @@ def main():
                 row['total_variant_seconds']=time.perf_counter()-began;row['gates']=verdicts(row)
                 payload['variants'].append(row)
                 with (out.parent/'variants.jsonl').open('a',encoding='utf-8') as stream:stream.write(json.dumps(row,ensure_ascii=False,allow_nan=False)+'\n')
-                print(json.dumps({k:row.get(k) for k in ('variant','status','cer','seconds','table_count','has_missing_heading','normalized_has_missing_heading')},ensure_ascii=False),flush=True)
+                print(json.dumps({k:row.get(k) for k in ('variant','status','cer','seconds','table_count','heading_present','normalized_heading_present')},ensure_ascii=False),flush=True)
     finally:
         runtime.close();service.stop_preparation()
         payload['workers_stopped']=all(w.process is None or w.process.poll() is not None for w in runtime.workers.values())
+        payload['protocol_checks']=protocol_checks(payload['variants'],names)
+        payload['unique_image_count']=len({r.get('image_sha256') for r in payload['variants'] if r.get('image_sha256')})
         write_json(out,payload)
-    return 0 if len(payload['variants'])==len(names) and all(all(r['gates'].values()) for r in payload['variants']) else 1
+    return 0 if len(payload['variants'])==len(names) and all(all(r['gates'].values()) for r in payload['variants']) and all(payload['protocol_checks'].values()) else 1
 
 if __name__=='__main__':raise SystemExit(main())

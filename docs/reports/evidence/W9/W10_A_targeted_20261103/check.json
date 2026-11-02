@@ -1,0 +1,10 @@
+{
+  "command": ".venv/Scripts/python.exe -B -c <strict audit guard + pytest.main W10 A>",
+  "exit_code": 0,
+  "seconds": 8.480486600001313,
+  "guard": ".runtime/, data/indexes/, docs/plans/ denied before access",
+  "tail": [
+    "......                                                     [100%]",
+    "6 passed, 14 subtests passed in 1.11s"
+  ]
+}
