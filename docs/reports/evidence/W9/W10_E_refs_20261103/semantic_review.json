@@ -1,0 +1,68 @@
+{
+  "reviewer": "Codex逐条阅读实际定义行，非仅检查行数范围",
+  "sample_count": 10,
+  "samples": [
+    {
+      "file": "scripts/run_w9_checks.py",
+      "line": 13,
+      "actual": "def main():",
+      "reason": "漂移引用指向当前对应定义，已逐条阅读核对"
+    },
+    {
+      "file": "scripts/w9_degraded_bench.py",
+      "line": 16,
+      "actual": "def measure(reference,hypothesis):",
+      "reason": "漂移引用指向当前对应定义，已逐条阅读核对"
+    },
+    {
+      "file": "src/data_loader/ocr_tables.py",
+      "line": 31,
+      "actual": "    def cancel_table_warmup(self,reason):",
+      "reason": "漂移引用指向当前对应定义，已逐条阅读核对"
+    },
+    {
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 183,
+      "actual": "def main():",
+      "reason": "漂移引用指向当前对应定义，已逐条阅读核对"
+    },
+    {
+      "file": "src/agents/clause_extractor.py",
+      "line": 50,
+      "actual": "def _segments(text: str) -> tuple[list[tuple[int, int]], str, float]:",
+      "reason": "未漂移引用与定义/夹具用途相符，已逐条阅读核对"
+    },
+    {
+      "file": "src/data_loader/ocr_deskew.py",
+      "line": 29,
+      "actual": "def _otsu_threshold(gray: Any) -> int:",
+      "reason": "未漂移引用与定义/夹具用途相符，已逐条阅读核对"
+    },
+    {
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 16,
+      "actual": "def table_rows(html):",
+      "reason": "未漂移引用与定义/夹具用途相符，已逐条阅读核对"
+    },
+    {
+      "file": "tests/test_w9_deskew.py",
+      "line": 30,
+      "actual": "def synthetic_page(width=800,height=600,rows=18):",
+      "reason": "未漂移引用与定义/夹具用途相符，已逐条阅读核对"
+    },
+    {
+      "file": "src/data_loader/ocr_table_order.py",
+      "line": 33,
+      "actual": "def _clean_map(text):",
+      "reason": "未漂移引用与定义/夹具用途相符，已逐条阅读核对"
+    },
+    {
+      "file": "tests/test_w9_table_order.py",
+      "line": 63,
+      "actual": "def make_overall(polys=False):",
+      "reason": "未漂移引用与定义/夹具用途相符，已逐条阅读核对"
+    }
+  ],
+  "local_reference_checks": 117,
+  "range_errors": []
+}

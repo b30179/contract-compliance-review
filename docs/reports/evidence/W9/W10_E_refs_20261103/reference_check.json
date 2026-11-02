@@ -1,0 +1,819 @@
+{
+  "baseline": "f46a348",
+  "changes": [
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "scripts/run_w9_checks.py",
+      "old_line": 6,
+      "new_line": 13
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "scripts/w9_degraded_bench.py",
+      "old_line": 15,
+      "new_line": 16
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "scripts/run_w9_checks.py",
+      "old_line": 6,
+      "new_line": 13
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_tables.py",
+      "old_line": 30,
+      "new_line": 31
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_worker.py",
+      "old_line": 179,
+      "new_line": 183
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_tables.py",
+      "old_line": 30,
+      "new_line": 31
+    }
+  ],
+  "all_local_reference_checks": [
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/agents/clause_extractor.py",
+      "line": 50,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/W9_plan_review.md",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_deskew.py",
+      "line": 29,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 16,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w9_deskew.py",
+      "line": 30,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_table_order.py",
+      "line": 33,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 16,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w9_table_order.py",
+      "line": 63,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_layout.py",
+      "line": 6,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w9_backfill_dedup.py",
+      "line": 30,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/documents.py",
+      "line": 21,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_runtime.py",
+      "line": 24,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_tables.py",
+      "line": 9,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 16,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w9_wireless_table.py",
+      "line": 25,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/W9_round1_report.md",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/bench.txt",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/checks.json",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/variants.jsonl",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/evidence/W9/E_pytest_20261101/checks.json",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/evidence/W9/E_pytest_20261101/pytest.txt",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "scripts/run_w9_checks.py",
+      "line": 13,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "scripts/w9_common.py",
+      "line": 9,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "scripts/w9_degraded_bench.py",
+      "line": 16,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_table_order.py",
+      "line": 33,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 16,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w9_adversarial.py",
+      "line": 5,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "scripts/run_w9_checks.py",
+      "line": 13,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "scripts/w9_make_imaged_pdf.py",
+      "line": 7,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_runtime.py",
+      "line": 138,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_tables.py",
+      "line": 31,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 183,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/documents.py",
+      "line": 21,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/services/review.py",
+      "line": 387,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/api/workspace.py",
+      "line": 22,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w9_imageonly_pdf.py",
+      "line": 10,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "tests/test_w8_adversarial.py",
+      "line": 97,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "docs/reports/W9_round1_report.md",
+      "line": 1,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_table_order.py",
+      "line": 91,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_worker.py",
+      "line": 67,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_runtime.py",
+      "line": 138,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/documents.py",
+      "line": 21,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/services/review.py",
+      "line": 387,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/api/workspace.py",
+      "line": 22,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/documents.py",
+      "line": 98,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_runtime.py",
+      "line": 101,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "file": "src/data_loader/ocr_tables.py",
+      "line": 31,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 4,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 3,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 7,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/交付运行手册.md",
+      "line": 110,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 8,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+      "line": 6,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+      "line": 8,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 11,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 19,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+      "line": 20,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/procurement_summary.json",
+      "line": 8,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/procurement_summary.json",
+      "line": 24,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/procurement_summary.json",
+      "line": 3,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 662,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+      "line": 151,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+      "line": 5,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+      "line": 172,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_pytest_20261101/pytest.txt",
+      "line": 7,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_pytest_20261101/checks.json",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/test_case_counts.json",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/test_case_counts.json",
+      "line": 3,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/test_case_counts.json",
+      "line": 4,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_targeted_final_20261101/f-tests.txt",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_w8_20261101/w8.txt",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 29,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 659,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 1289,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 1914,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 2569,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 3237,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 3842,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 4438,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 5040,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 5637,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 6246,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 6849,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 7453,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 8007,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 44,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 45,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 46,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 52,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 7,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 59,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json",
+      "line": 1913,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_pytest_20261101/pytest.txt",
+      "line": 7,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/B_pytest_20261102/pytest.txt",
+      "line": 17,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 37,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 82,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "tests/test_w9_imageonly_pdf.py",
+      "line": 108,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_targeted_final_20261101/f-tests.txt",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 654,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 911,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 651,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 912,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 662,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+      "line": 172,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 909,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_targeted_final_20261101/f-tests.txt",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 84,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/F_native_20261101/product_e2e.json",
+      "line": 86,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/reference_comparison.json",
+      "line": 172,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/scanned_manifest_summary.json",
+      "line": 2,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/scanned_manifest_summary.json",
+      "line": 3,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/evidence/W9/final-audit-v2/scanned_manifest_summary.json",
+      "line": 4,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/交付运行手册.md",
+      "line": 184,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/交付运行手册.md",
+      "line": 117,
+      "valid": true
+    },
+    {
+      "document": "docs/reports/W9_答辩数字速查.md",
+      "file": "docs/reports/W10_交叉审核报告.md",
+      "line": 111,
+      "valid": true
+    }
+  ],
+  "reference_errors": [],
+  "ten_actual_source_lines_for_review": [
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/agents/clause_extractor.py",
+      "line": 50,
+      "symbol": "_segments",
+      "actual": "def _segments(text: str) -> tuple[list[tuple[int, int]], str, float]:"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_deskew.py",
+      "line": 29,
+      "symbol": "_otsu_threshold",
+      "actual": "def _otsu_threshold(gray: Any) -> int:"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_worker.py",
+      "line": 16,
+      "symbol": "table_rows",
+      "actual": "def table_rows(html):"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "tests/test_w9_deskew.py",
+      "line": 30,
+      "symbol": "synthetic_page",
+      "actual": "def synthetic_page(width=800,height=600,rows=18):"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_table_order.py",
+      "line": 33,
+      "symbol": "_clean_map",
+      "actual": "def _clean_map(text):"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "tests/test_w9_table_order.py",
+      "line": 63,
+      "symbol": "make_overall",
+      "actual": "def make_overall(polys=False):"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_layout.py",
+      "line": 6,
+      "symbol": "normalized",
+      "actual": "def normalized(text):return re.sub(r'\\s+','',text)"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "tests/test_w9_backfill_dedup.py",
+      "line": 30,
+      "symbol": "block",
+      "actual": "def block(text, box, label='text'):"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/documents.py",
+      "line": 21,
+      "symbol": "DocumentOcrPreparing",
+      "actual": "class DocumentOcrPreparing(ValueError):"
+    },
+    {
+      "document": "docs/reports/W9_round1_report.md",
+      "path": "src/data_loader/ocr_runtime.py",
+      "line": 24,
+      "symbol": "OcrUnavailable",
+      "actual": "class OcrUnavailable(RuntimeError):"
+    }
+  ],
+  "semantic_review": "pending Codex reading of the ten actual definition lines, not only range checks"
+}
