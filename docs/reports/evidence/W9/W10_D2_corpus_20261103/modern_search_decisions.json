@@ -1,0 +1,90 @@
+{
+  "created_at_utc": "2026-11-02T18:16:19.401572+00:00",
+  "modern_signed_contracts_accepted": 0,
+  "historical_format_books": 5,
+  "historical_pages": 1324,
+  "downloaded_candidate_contracts": 0,
+  "search_queries": [
+    "Chinese signed contract scanned dataset license Chinese contracts PDF",
+    "中文 已签 合同 扫描 数据集 开源 许可",
+    "site:data.gov.tw 契約 掃描 合約",
+    "site:ccgp.gov.cn 合同扫描件 合同公告"
+  ],
+  "candidates": [
+    {
+      "name": "AOSSig",
+      "source_url": "https://github.com/open-aoslab/AOSSig",
+      "read_url": "https://raw.githubusercontent.com/open-aoslab/AOSSig/main/README.md",
+      "license": "Dataset requires non-commercial application and signed commitment; code license is not blanket dataset access",
+      "material_kind": "volunteer signed document templates / synthetic variants, not evidence of signed transactions",
+      "reason": "Requires approval; names/stamps collected for testing; no application or download performed",
+      "status": "rejected",
+      "downloaded_contract": false,
+      "checked_at_utc": "2026-11-02T18:16:17.024452+00:00",
+      "http_status": 200,
+      "source_page_sha256": "a7a473faba0e75295585fe31436070ef5a6a16cedc7c8e7167895f7d00059409"
+    },
+    {
+      "name": "HanSig",
+      "source_url": "https://github.com/hsinmin/HanSig",
+      "read_url": "https://raw.githubusercontent.com/hsinmin/HanSig/main/README.md",
+      "license": "Data access by form; no permission obtained",
+      "material_kind": "cropped handwritten signature samples, not complete contracts",
+      "reason": "Not full contract PDFs and requires data access request",
+      "status": "rejected",
+      "downloaded_contract": false,
+      "checked_at_utc": "2026-11-02T18:16:17.611466+00:00",
+      "http_status": 200,
+      "source_page_sha256": "ecdff9987cd6d5d6f1a163408bc440b4567bf872973fbdbac467a42793174dec"
+    },
+    {
+      "name": "SCID",
+      "source_url": "https://github.com/DAVAR-Lab/DAVAR-Lab.github.io/blob/master/dataset/scid.html",
+      "read_url": "https://raw.githubusercontent.com/DAVAR-Lab/DAVAR-Lab.github.io/master/dataset/scid.html",
+      "license": "Public annotations CC BY-NC-SA 4.0; does not change material type",
+      "material_kind": "Chinese scanned invoices",
+      "reason": "Invoices are not signed contracts",
+      "status": "rejected",
+      "downloaded_contract": false,
+      "checked_at_utc": "2026-11-02T18:16:18.160405+00:00",
+      "http_status": 200,
+      "source_page_sha256": "245fa16ebb230cf59f7b0ecd697ce45a22a556c4456c7b9ce2c71e491c18ae2b"
+    },
+    {
+      "name": "Contract archive CLI",
+      "source_url": "https://github.com/crhan/contract-archive-cli",
+      "read_url": "https://raw.githubusercontent.com/crhan/contract-archive-cli/main/README.md",
+      "license": "MIT code license is not proof of rights to third-party contract originals",
+      "material_kind": "software / external evaluation directory",
+      "reason": "No reviewed openly licensed signed-contract PDF package identified; do not treat code license as corpus license",
+      "status": "rejected",
+      "downloaded_contract": false,
+      "checked_at_utc": "2026-11-02T18:16:18.794378+00:00",
+      "http_status": 200,
+      "source_page_sha256": "1b9c225f00da24c6027f426c4bcf6fe6bfa24ed73516b02f96ee1877e85056b2"
+    },
+    {
+      "name": "Government forestry purchase scan",
+      "source_url": "https://www.forestry.gov.cn/lyj/1/htgk/20251121/650611.html",
+      "status": "not_accepted",
+      "material_kind": "government published modern contract-scan candidate, original PDF not examined",
+      "license": "Specific reuse permission not established from the publication page",
+      "reason": "Publication alone was not taken as corpus reuse permission; no PDF downloaded and no page-level scan claim",
+      "downloaded_contract": false,
+      "http_status": 200,
+      "source_page_sha256": "3c20308f699684a94f90a26b3d024c111daec7fc3630dc38b87fbebf90e8efcb"
+    },
+    {
+      "name": "Nanjing public contract scan",
+      "source_url": "https://sthjj.nanjing.gov.cn/njshjbhj/202511/t20251105_5683691.html",
+      "status": "not_accepted",
+      "material_kind": "government published modern contract-scan candidate, original PDF not examined",
+      "license": "Specific reuse permission not established from the publication page",
+      "reason": "Publication alone was not taken as corpus reuse permission; no PDF downloaded and no page-level scan claim",
+      "downloaded_contract": false,
+      "http_status": 200,
+      "source_page_sha256": "fd5f3d6d564449a4daf1760b070edcb762e7c4e5cd990cbf899619a55fa5f973"
+    }
+  ],
+  "scope": "Modern signed Chinese contract PDFs require explicit source rights plus per-page no-text validation. No public-template or cropped-signature substitution."
+}

@@ -7,14 +7,9 @@ ROOT=Path(__file__).resolve().parents[1]
 PDF=ROOT/'data/raw/chinese_contracts/beijing-official-contracts/originals/67c0297b41ecec12898c8e99.pdf'
 
 def validation_service():
-    from src.services.review import ReviewService
-    root=ROOT/'.runtime/w9/f-service';laws=root/'data/processed/laws.jsonl'
-    laws.parent.mkdir(parents=True,exist_ok=True)
-    if not laws.exists():shutil.copyfile(ROOT/'data/processed/laws.jsonl',laws)
-    service=ReviewService(root=root);service.index_path=root/'indexes/w9-ef'
-    state=service.prepare_index()
-    if state['status']!='ready':raise RuntimeError('Isolated law preparation failed: '+state['message'])
-    return service
+    from scripts.w10_validation import copied_validation_service
+    return copied_validation_service()
+
 
 def rules_for_text(text,service,identifier):
     state={'mode':'rule_based','text':text,'contract_id':identifier,'title':'合成退化图验证输入',
@@ -22,7 +17,9 @@ def rules_for_text(text,service,identifier):
         'rag_index_path':str(service.index_path),'events':[],'errors':[],'timings':[],'top_k':3,
         'source':{'dataset':'synthetic-benchmark','path':str(PDF.relative_to(ROOT))}}
     from src.agents.supervisor import build_graph
-    return build_graph('rule_based').invoke(state)
+    from src.rag.index import prepared_snapshot
+    with prepared_snapshot(service._index_manifest,service.laws_path,service.index_path):
+        return build_graph('rule_based').invoke(state)
 
 def await_ocr(runtime):
     start=time.monotonic();runtime.start()

@@ -1,6 +1,6 @@
 """Reproducible synthetic-degradation bench, not real-scan accuracy."""
 from pathlib import Path
-import argparse,hashlib,importlib.metadata as md,io,json,re,sys,tempfile,time,traceback
+import argparse,hashlib,importlib.metadata as md,io,json,re,subprocess,sys,tempfile,time,traceback
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.w9_common import PDF,validation_service,rules_for_text,await_ocr,write_json
 from scripts.w7_ocr_benchmark import cer_metrics,edit_distance
@@ -142,6 +142,14 @@ def protocol_checks(rows,names):
             if all(n in names for n in pair) else True,
         'full14_at_least13_unique':len(hashes)>=13 if set(names)==set(VARIANTS) else True}
 
+def source_metadata():
+    tracked=subprocess.check_output(['git','ls-files','-z','--','src','scripts','tests','requirements.txt'],cwd=ROOT).decode('utf-8').split('\0')
+    files={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in tracked if name and (name.endswith('.py') or name=='requirements.txt')}
+    dirty=subprocess.run(['git','diff','--quiet','HEAD','--','src','scripts','tests','requirements.txt'],cwd=ROOT).returncode!=0
+    untracked=subprocess.check_output(['git','ls-files','--others','--exclude-standard','-z','--','src','scripts','tests'],cwd=ROOT).decode('utf-8')
+    return {'git_head':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip(),
+        'source_worktree_changed':dirty or bool(untracked),'source_files_sha256':files}
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--variants',default=','.join(VARIANTS));parser.add_argument('--out',type=Path,required=True)
@@ -160,7 +168,7 @@ def main():
     out.parent.mkdir(parents=True,exist_ok=True)
     service=validation_service()
     runtime=OcrRuntime(OcrSettings(enabled=True,startup_timeout=300));start=time.monotonic()
-    payload={'sample_origin':'synthetic degradation of existing text-layer PDF; not real scans',
+    payload={**source_metadata(),'sample_origin':'synthetic degradation of existing text-layer PDF; not real scans',
         'input_path':str(PDF.relative_to(ROOT)),'input_sha256':hashlib.sha256(PDF.read_bytes()).hexdigest(),
         'reference':'pypdf vector layer; whitespace omitted and punctuation retained',
         'order_free_unit':'ratio; order_free_cer_percent additionally reports percent; order_loss in percentage points',
@@ -168,7 +176,7 @@ def main():
         'protocol_version':'W10-v2-20261103',
         'protocol_note':'gray is PNG mode L; rot2_dsk injects +2.7 then estimates the inverse, while rot2_dskx injects +2 and uses its known inverse. Different inputs are not a paired correction-quality comparison.',
         'packages':{n:md.version(n) for n in ('paddleocr','paddlex','paddlepaddle','Pillow','numpy','pypdf')},
-        'startup_budget_base_seconds':300,'variants':[]}
+        'startup_budget_base_seconds':300,'validation_snapshot':service.validation_snapshot,'variants':[]}
     try:
         payload['startup']=await_ocr(runtime);payload['wall_to_ready_seconds']=time.monotonic()-start
         with tempfile.TemporaryDirectory(prefix='bench-',dir=ROOT/'.runtime/w9') as temporary:

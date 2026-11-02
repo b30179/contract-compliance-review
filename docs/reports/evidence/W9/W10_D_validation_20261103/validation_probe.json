@@ -1,0 +1,37 @@
+{
+  "state": {
+    "status": "ready",
+    "message": "已验证的既有快照副本，仅查询，不构建。",
+    "as_of": "2026-11-03",
+    "indexed_count": 23160,
+    "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+    "build_mode": "copied_validation_snapshot_no_build",
+    "built_as_of": "2026-11-01"
+  },
+  "explicit_rebuild_blocked": "W10 validation forbids index building",
+  "fixture_origin": "explicit synthetic liability sentence, not a scanned contract",
+  "rule_status": "success",
+  "findings": 1,
+  "validation_snapshot": {
+    "source_snapshot": ".runtime\\w9\\f-service\\indexes\\w9-ef\\snapshot-77b9dca1e83dbc29765edffc",
+    "copy_root": ".runtime\\tests\\w10-validation-yrq7rmq6",
+    "built_as_of": "2026-11-01",
+    "review_as_of": "2026-11-03",
+    "indexed_count": 23160,
+    "source_integrity_before": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "no_index_build": true,
+    "original_snapshot_opened_by_chroma": false,
+    "source_integrity_after": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "source_unchanged": true,
+    "new_copy_removed": true
+  },
+  "elapsed_seconds": 18.055802999999287
+}

@@ -28,13 +28,31 @@ geometry_table_body发布实际两主体检测框范围、原始区域文本与t
 
 依据原审稿报告D02/D04，分别处理：
 
-- D02保留现有单向子序列覆盖守卫，不声称它证明重复次数守恒。实测“付款100元”重复两段对一段仍返回true；而既有DEGRADED_HTML真实恢复夹具有3份字段，检测框证明两个主体各1份，盲目改为HTML字符次数相等会拒绝该必需的几何恢复。HTML无逐片段区域来源，不能据其重复次数分清幻觉与合法重复。任务C明确允许写保留理由，本轮采用此分支；B只对实际检测签署区域的五字段给独立计数证明，不能推为全部正文守恒。原始探针evidence/W9/W10_C_targeted_20261103/D02_decision_probe.json，未隐藏未修项。
+- D02保留现有单向子序列覆盖守卫，不声称它证明重复次数守恒。实测“付款100元”重复两段对一段仍返回true；而既有合成DEGRADED_HTML恢复夹具有3份字段，检测框证明两个主体各1份，盲目改为HTML字符次数相等会拒绝该必需的几何恢复。HTML无逐片段区域来源，不能据其重复次数分清幻觉与合法重复。任务C明确允许写保留理由，本轮采用此分支；B只对实际检测签署区域的五字段给独立计数证明，不能推为全部正文守恒。原始探针evidence/W9/W10_C_targeted_20261103/D02_decision_probe.json，未隐藏未修项。
 - D04已修：实际_pipeline与executor.pipelines逐个验证，按对象身份去除别名；wrapper写入仅兼容、不计作实际目标成功。失败目标、异常类型与原有OCR是否已具备均留stage审计；部分实际目标缺失时表格预热失败，不挂入半可用流水线。既有非空设备OCR不覆盖；缺parent保持旧Fake兼容并记录不可验证，不宣称设备匹配或多GPU已验证。worker透传组件审计。
 - 新增tests/test_w10_ocr_targets.py六例覆盖两设备部分失败、全部可写、getter异常、已有设备OCR保留、设备别名、部分注入预热失败。相关回归原始尾行：37 passed in 14.88s；日志evidence/W9/W10_C_targeted_20261103/pytest.txt。没有修改原有测试迁就实现。
 
 ## 5. D：工具链与现代扫描语料
 
-PyMuPDF只读元数据版本1.27.2.2，尚未改依赖。现代已签样本初始0；历史5份1324页不是现代已签合同。原生bench在最终E提交实跑，不覆盖旧label。
+### D1 唯一依赖例外与干净环境
+
+requirements.txt只新增PyMuPDF==1.27.2.2（既有主环境版本），选择主清单而非OCR可选清单，因为F造件和语料逐页检查不启用OCR也会导入fitz。其余钉法不改；未安装/升级项目.venv、全局环境或其他项目。
+
+在系统TEMP/contract-w10-20261103/clean-env新建不含system-site-packages的独立venv，从公共PyPI完整安装主requirements，175.474秒、exit0；pip check原始结果“No broken requirements found.”；fitz实际导入位置属于该新环境；同一清洁环境运行真实w9_make_imaged_pdf.py成功，产出1页1图、两种解析器文字数均0。只证明造件与基本依赖复现，不冒称在该环境已安装可选Paddle模型或完成原生识别。原始输出evidence/W9/W10_D1_clean_20261103/；产物W10_D1_clean_generator_20261103/imaged/。
+
+### D2 现代样本缺口与历史台账修正
+
+本轮现代已签合同新增0、现有仍0，明确只做历史格式书版式参考。五份历史原PDF共1324页，本轮逐份重算SHA与原manifest一致。W9_真扫描语料报告.md改为最终接受的五份表，每份有完整SHA、许可声明、material_kind；银行书的初次429单列历史，最终219页已接受，不再把429与“实收5份”放在同一最终状态表。
+
+公开检索与候选许可/类型/拒收记录在evidence/W9/W10_D2_corpus_20261103/及ignored data/scanned/W10_modern_search_20261103/；AOSSig需申请且为测试模板签署、HanSig为裁切签名、SCID为发票，均不是可直接充数的真实交易合同；政府公开扫描附件没有在所查页面建立逐文件再利用授权，未下载或计数。未代发申请，没有新合同的虚构SHA/页数。
+
+### D3 最终HEAD原生复跑的安全工具链
+
+当前工具不再调用prepare_index冷建。scripts/w10_validation.py只读既有W9专用验证快照，将其复制到新.runtime/tests/w10-validation-*，核对原源SHA/配置/当前合格记录hash集合一致，重定位仅副本manifest，再对副本作真实Chroma查询。原快照7文件409526302字节，前后树哈希相同；当前2026-11-03仍23160条，与2026-11-01的合格集合完全一致。禁止构建函数实测拒绝，原始快照没有交给Chroma打开；本轮未全量重建，副本已清理。
+
+w9_common.rules_for_text使用prepared_snapshot上下文进入真实规则图，防止隐式构建；bench记录git HEAD、源码/测试/requirements的逐文件SHA、原快照前后摘要和复用模式。相关定向原始尾行：25 passed, 18 subtests passed in 1.99s；真实查询探针rule_status=success、有1条测试句结论，见W10_D_validation_20261103/validation_probe.json。测试句不是扫描质量证据。
+
+完整14项原生bench仍严格留到最终E提交之后，在新label W10_final_bench_20261103归档；尚未有CER数值时不先填成功。
 
 ## 6. E：文档、行号与口径
 

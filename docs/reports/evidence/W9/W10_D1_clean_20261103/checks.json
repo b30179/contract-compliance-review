@@ -1,0 +1,73 @@
+[
+  {
+    "stage": "create",
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "venv",
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-20261103\\clean-env"
+    ],
+    "exit_code": 0,
+    "seconds": 7.416766800000914
+  },
+  {
+    "stage": "install",
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-20261103\\clean-env\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "install",
+      "--index-url",
+      "https://pypi.org/simple",
+      "--cache-dir",
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-20261103\\pip-cache",
+      "--timeout",
+      "30",
+      "--retries",
+      "1",
+      "--progress-bar",
+      "off",
+      "-r",
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\requirements.txt"
+    ],
+    "exit_code": 0,
+    "seconds": 175.47372079999877
+  },
+  {
+    "stage": "pip_check",
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-20261103\\clean-env\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "seconds": 2.650309099999504
+  },
+  {
+    "stage": "environment",
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-20261103\\clean-env\\Scripts\\python.exe",
+      "-B",
+      "-c",
+      "import json,sys,importlib.metadata as m,fitz;print(json.dumps({'python':sys.executable,'prefix':sys.prefix,'base_prefix':sys.base_prefix,'PyMuPDF':m.version('PyMuPDF'),'fitz_location':fitz.__file__,'installed':{d.metadata['Name']:d.version for d in m.distributions()}},ensure_ascii=False))"
+    ],
+    "exit_code": 0,
+    "seconds": 0.6078751000004559
+  },
+  {
+    "stage": "generator",
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-20261103\\clean-env\\Scripts\\python.exe",
+      "-B",
+      "scripts/w9_make_imaged_pdf.py",
+      "--label",
+      "W10_D1_clean_generator_20261103"
+    ],
+    "exit_code": 0,
+    "seconds": 1.8149866000003385
+  }
+]

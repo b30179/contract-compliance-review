@@ -1,0 +1,23 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_w10_validation.py",
+    "tests/test_w10_bench_variants.py",
+    "tests/test_w10_sig_region.py",
+    "tests/test_w10_ocr_targets.py",
+    "tests/test_acquire_scanned_contracts.py"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.087455799999589,
+  "tail": [
+    ".........................                              [100%]",
+    "25 passed, 18 subtests passed in 1.99s"
+  ]
+}
