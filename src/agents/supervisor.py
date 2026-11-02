@@ -18,7 +18,7 @@ from langgraph.graph.state import CompiledStateGraph
 from .clause_extractor import clause_extractor
 from .compliance_checker import compliance_checker
 from .report_generator import failure_markdown, report_generator
-from .scenario import classify_scenario
+from .scenario import SCENARIO_UNRESOLVED, classify_scenario, policy_for
 from .state import AgentState
 
 
@@ -108,7 +108,16 @@ def _real_supervisor(state: AgentState) -> dict:
             override=state.get("scenario_override") or "",
             source_override=_source_override_label(state),
         )
-    except Exception:
+    except Exception as error:
+        update["scenario"] = SCENARIO_UNRESOLVED
+        update["scenario_method"] = "classification_error"
+        update["scenario_confidence"] = 0.0
+        update["scenario_evidence"] = []
+        update["scenario_reason"] = ("场景分类异常（%s）：已按通用政策继续审查，未使用场景特化结论。"
+                                     % type(error).__name__)
+        update["scenario_policy"] = policy_for(SCENARIO_UNRESOLVED)
+        update["errors"] = [{"stage": "supervisor", "error_type": type(error).__name__,
+                             "message": "场景分类失败：%s" % error}]
         return update
     update["scenario"] = decision.get("label", "")
     update["scenario_method"] = decision.get("method", "")

@@ -223,12 +223,35 @@ def _title_signal(label: str, title: str) -> str | None:
     return best
 
 
-def _score(title: str, body: str) -> tuple[dict[str, float], dict[str, list[dict]], dict[str, str]]:
-    """Deterministic evidence scoring per scenario label."""
+def _excluded_title_signal(title: str, allowed: tuple[str, ...]) -> tuple[str, str] | None:
+    """Return (label, signal) when the title names a scenario outside the allowed set."""
+    for label in SCENARIO_SIGNALS:
+        if label in allowed:
+            continue
+        signal = _title_signal(label, title)
+        if signal:
+            return label, signal
+    return None
+
+
+def _score(title: str, body: str, labels: tuple[str, ...] | None = None
+           ) -> tuple[dict[str, float], dict[str, list[dict]], dict[str, str]]:
+    """Deterministic evidence scoring per scenario label.
+
+    Only the labels in ``labels`` (the configured allow-list) are scored, so a
+    deployment that narrows CONTRACT_REVIEW_SCENARIO_LABELS can never receive a
+    prediction outside that set. Labels without signal definitions score 0.
+    """
+    scored_labels = tuple(SCENARIO_SIGNALS) if labels is None else tuple(labels)
     scores: dict[str, float] = {}
     evidences: dict[str, list[dict]] = {}
     title_signals: dict[str, str] = {}
-    for label, spec in SCENARIO_SIGNALS.items():
+    for label in scored_labels:
+        spec = SCENARIO_SIGNALS.get(label)
+        if spec is None:
+            scores[label] = 0.0
+            evidences[label] = []
+            continue
         items: list[dict] = []
         score = 0.0
         title_signal = _title_signal(label, title)
@@ -292,7 +315,11 @@ def classify_scenario(text: str, *, override: Any = None, source_override: Any =
 
     title, body = _split_title(body_text)
     effective = _effective_length(body_text)
-    scores, evidences, title_signals = _score(title, body)
+    allowed = allowed_scenario_labels(environment)
+    scores, evidences, title_signals = _score(title, body, allowed)
+    excluded = _excluded_title_signal(title, allowed)
+    if excluded:
+        notes.append("标题指向「%s」，该标签不在当前允许的场景集合内，未采用。" % excluded[0])
     ranked = sorted(scores.items(), key=lambda item: (-item[1], item[0]))
     best_label, best_score = ranked[0]
     second_label, second_score = (ranked[1] if len(ranked) > 1 else ("", 0.0))
@@ -320,8 +347,10 @@ def classify_scenario(text: str, *, override: Any = None, source_override: Any =
     if effective < MIN_TEXT_CHARACTERS and not title_signals:
         return unresolved("正文有效字符仅 %d 个且标题未标明场景，证据不足，拒绝硬分。" % effective)
 
-    buyer_stance = any(re.search(pattern, body) for pattern in SCENARIO_SIGNALS["采购"]["stance"])
-    seller_stance = any(re.search(pattern, body) for pattern in SCENARIO_SIGNALS["销售"]["stance"])
+    buyer_stance = "采购" in allowed and any(
+        re.search(pattern, body) for pattern in SCENARIO_SIGNALS["采购"]["stance"])
+    seller_stance = "销售" in allowed and any(
+        re.search(pattern, body) for pattern in SCENARIO_SIGNALS["销售"]["stance"])
     if buyer_stance and seller_stance and not title_signals:
         return unresolved("同时出现采购方与销售方立场词，审查方立场不明确，拒绝硬分。")
 
