@@ -4,12 +4,13 @@ import argparse,hashlib,importlib.metadata as md,io,json,re,sys,tempfile,time,tr
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.w9_common import PDF,validation_service,rules_for_text,await_ocr,write_json
 from scripts.w7_ocr_benchmark import cer_metrics,edit_distance
+from src.data_loader.ocr_signature import SIGNATURE_FIELDS,signature_region_counts
 
 VARIANTS=('clean200','gray','jpeg30','noise05','noise10','rot1','rot2','rot2_dskx',
           'rot2_dsk','phone','phone_dsk','persp','persp_phone','shadow')
 CER_LIMITS={'clean200':4.5,'gray':4.5,'jpeg30':8,'noise05':6,'noise10':8,'rot1':8,
             'rot2':12,'rot2_dskx':8,'rot2_dsk':8,'phone':12,'phone_dsk':8,'shadow':8}
-FIELDS=('营业执照号码','开户银行','账号','税号','邮政编码')
+FIELDS=SIGNATURE_FIELDS
 SEED=20261101
 
 def measure(reference,hypothesis):
@@ -125,6 +126,7 @@ def verdicts(row):
     result={'no_crash':True,'has_conclusions':row['conclusion_status']=='success' and row['conclusion_count']>0,
         'tables_ge2':row['table_count']>=2,'structure_preserved':not row['structure_lost'],
         'signature_fields_equal2':all(n==2 for n in row['sig_field_duplicates'].values()),
+        'signature_regions_valid':row.get('signature_regions_valid') is True,
         'heading_present_raw':row['heading_present'],'page_le90':row['seconds']<=90}
     if row['variant'] in CER_LIMITS:result['raw_CER_limit']=row['cer']<=CER_LIMITS[row['variant']]
     return result
@@ -190,7 +192,6 @@ def main():
                     row.update(status='success',text=value['text'],table_count=len(value.get('tables') or []),
                         structure_lost=value['structure_lost'],engine=value['engine'],
                         fallback_reason=value.get('fallback_reason'),warnings=value.get('warnings',[]),
-                        sig_field_duplicates={f:re.sub(r'\s+','',value['text']).count(f) for f in FIELDS},
                         heading_present='买受人违约责任' in value['text'],
                         normalized_heading_present='买受人违约责任' in re.sub(r'\s+','',value['text']),
                         deskew=next((r for r in value.get('layout_audit',[]) if r.get('stage')=='deskew'),{}),
@@ -198,6 +199,7 @@ def main():
                         conclusion_status=review.get('compliance_result',{}).get('status'),
                         conclusion_clause_types=sorted({r.get('clause_type','') for r in findings}),
                         rule_seconds=time.perf_counter()-rule_start)
+                    row.update(signature_region_counts(value))
                     if name=='rot2':
                         import numpy as np
                         from src.data_loader.ocr_deskew import preprocess_for_structure_ocr

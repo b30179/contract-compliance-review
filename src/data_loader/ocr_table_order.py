@@ -309,7 +309,17 @@ def geometry_table_body(rows, cells, overall, bbox):
     if groups is None:
         audit["reason"] = detail.get("reason", "unknown")
         return None, audit
-    text = "\n\n".join(_render_group(group) for group in groups)
+    region_texts = [_render_group(group) for group in groups]
+    text = "\n\n".join(region_texts)
+    party_regions = []
+    for index, (name, group, rendered) in enumerate(zip(names, groups, region_texts)):
+        party_regions.append({
+            "stage": "signature_region", "party_index": index, "party": name,
+            "bbox": [min(item["bbox"][0] for item in group), min(item["bbox"][1] for item in group),
+                     max(item["bbox"][2] for item in group), max(item["bbox"][3] for item in group)],
+            "text": rendered, "detection_count": len(group),
+            "basis": "detected_geometry_party_group",
+        })
     audit.update({
         "applied": True,
         "group_count": len(groups),
@@ -318,6 +328,7 @@ def geometry_table_body(rows, cells, overall, bbox):
         "detection_count": len(items),
         "dropped_merged": dropped_merged,
         "group_sizes": [len(group) for group in groups],
+        "party_regions": party_regions,
     })
     return text, audit
 

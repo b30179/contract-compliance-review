@@ -86,6 +86,7 @@ def structure_result(result):
                 tables.append({'html':content,'rows':rows,'cells':cells,'verified':False})
                 body=table_body(rows,cells)
                 ordered,order_audit=geometry_table_body(rows,cells,page.get('overall_ocr_res'),getattr(block,'bbox',None))
+                order_audit['table_index']=len(tables)-1
                 if ordered is not None:
                     if body_covered_by_geometry(body,ordered):
                         body=ordered
