@@ -41,7 +41,7 @@ def main() -> int:
 
     db_status, db_where = database_state()
     if db_status == "ok":
-        print(f"[W4] 数据库：已配置（{db_where}）", flush=True)
+        print(f"[W4] 数据库：已配置（{db_where}）——仅核对配置项，未做连库探测。", flush=True)
     elif db_status == "broken":
         print(f"[W4] 数据库：配置不完整 —— {db_where}", flush=True)
         warn = True
@@ -55,17 +55,17 @@ def main() -> int:
         print(f"[W4] JWT 密钥：已配置（{jwt_size} 字节）", flush=True)
     elif jwt_status == "missing":
         print("[W4] JWT 密钥：未配置 CONTRACT_REVIEW_JWT_SECRET。", flush=True)
-        print("[W4]       注册/登录/个人库/履约提醒/统计会返回 503 authentication_unconfigured。", flush=True)
+        print("[W4]       注册/登录需要签发令牌，会返回 503 authentication_unconfigured；未登录的匿名作用域（健康检查、匿名审查）不校验 JWT，照常可用。", flush=True)
         print("[W4]       生成：.venv\\Scripts\\python.exe -c \"import secrets;print(secrets.token_urlsafe(48))\"", flush=True)
         warn = True
     else:
         print(f"[W4] JWT 密钥：只有 {jwt_size} 字节，要求至少 32 字节。", flush=True)
-        print("[W4]       注册/登录/个人库/履约提醒/统计会返回 503 authentication_unconfigured。", flush=True)
+        print("[W4]       注册/登录需要签发令牌，会返回 503 authentication_unconfigured；未登录的匿名作用域（健康检查、匿名审查）不校验 JWT，照常可用。", flush=True)
         print("[W4]       生成：.venv\\Scripts\\python.exe -c \"import secrets;print(secrets.token_urlsafe(48))\"", flush=True)
         warn = True
 
     if os.environ.get("CONTRACT_REVIEW_OCR_ENABLED") == "1":
-        print("[W4] OCR：已启用；无文字层的扫描件将走 OCR，模型需已预置到 OCR_MODEL_ROOT。", flush=True)
+        print("[W4] OCR：已启用；无文字层的扫描件将走 OCR，模型需已预置到 CONTRACT_REVIEW_OCR_MODEL_ROOT。", flush=True)
     else:
         print("[W4] OCR：未启用（默认）；仅支持带文字层的 PDF/TXT/DOCX。", flush=True)
 
