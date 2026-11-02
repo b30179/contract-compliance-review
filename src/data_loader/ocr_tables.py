@@ -25,6 +25,7 @@ class StructuralEngine:
         self.table_state='not_started';self.table_reason='表格尚未开始预热';self.table_init_seconds=None
         self._lock=threading.RLock();self._start_lock=threading.Lock();self._thread=None;self._closed=False
         self._ocr_shared=False;self.table_degraded_reason=None
+        self._ocr_share_audit=None
         self._table_cancelled=threading.Event()
 
     def cancel_table_warmup(self,reason):
@@ -49,25 +50,42 @@ class StructuralEngine:
         every executor pipeline), otherwise the table branch still sees None.
         """
         parent=getattr(self.inner,'general_ocr_pipeline',None)
-        if parent is None:return False
+        audit={'stage':'ocr_component_share','parent_available':parent is not None,
+               'available':False,'targets':[],'device_compatibility':'not_verified'}
+        self._ocr_share_audit=audit
+        if parent is None:
+            audit['reason']='parent_ocr_unavailable'
+            return False
         targets=[]
+        def add(label,target):
+            if target is None or any(target is item[1] for item in targets):return
+            targets.append((label,target))
         inner=getattr(pipeline,'_pipeline',None)
-        if inner is not None and inner is not pipeline:targets.append(inner)
+        if inner is not pipeline:add('_pipeline',inner)
         executor=getattr(pipeline,'_executor',None)
-        for item in getattr(executor,'pipelines',[]) or []:
-            if item is None or item is pipeline:continue
-            if any(item is target for target in targets):continue
-            targets.append(item)
-        targets.append(pipeline)
-        shared=False
-        for target in targets:
+        devices=getattr(executor,'pipelines',None)
+        if devices is not None:
+            for index,target in enumerate(devices):
+                if target is not pipeline:add(f'_executor.pipelines[{index}]',target)
+        if not targets:add('pipeline',pipeline)
+        required={id(target) for _,target in targets}
+        if not any(target is pipeline for _,target in targets):
+            targets.append(('wrapper_compatibility',pipeline))
+        for label,target in targets:
+            record={'stage':'ocr_component_share_target','target':label,
+                    'required':id(target) in required,'available':False}
             try:
-                if getattr(target,'general_ocr_pipeline',None) is None:
+                previous=getattr(target,'general_ocr_pipeline',None)
+                if previous is None:
                     target.general_ocr_pipeline=parent
-                if getattr(target,'general_ocr_pipeline',None) is not None:shared=True
-            except Exception:
-                continue
-        return shared
+                record['available']=getattr(target,'general_ocr_pipeline',None) is not None
+                record['status']='injected' if previous is None and record['available'] else 'already_available' if record['available'] else 'unavailable'
+            except Exception as error:
+                record.update(status='unavailable',error_type=type(error).__name__)
+            audit['targets'].append(record)
+        audit['available']=all(item['available'] for item in audit['targets'] if item['required'])
+        if not audit['available']:audit['reason']='execution_target_ocr_unavailable'
+        return audit['available']
 
     def start_table_warmup(self,notify):
         with self._start_lock:
@@ -86,6 +104,8 @@ class StructuralEngine:
                         if callable(close):close()
                         return
                     self._ocr_shared=self._share_general_ocr(pipeline)
+                    if self._ocr_share_audit.get('reason')=='execution_target_ocr_unavailable':
+                        raise OcrUnavailable('实际执行目标OCR组件未完整就绪，未挂入部分可用的表格流水线')
                     with self._lock:
                         if self._closed or self._table_cancelled.is_set():return
                         self.inner.table_recognition_pipeline=pipeline
@@ -97,6 +117,9 @@ class StructuralEngine:
                     with self._lock:
                         if self._table_cancelled.is_set() or self._closed:return
                         self.table_state='failed';self.table_reason='表格模型加载失败（'+type(error).__name__+'），未宣称表格可用'
+                        if (self._ocr_share_audit or {}).get('reason')=='execution_target_ocr_unavailable':
+                            failed=[r['target'] for r in self._ocr_share_audit['targets'] if r['required'] and not r['available']]
+                            self.table_reason+='；OCR组件注入失败目标：'+','.join(failed)
                         self.table_init_seconds=time.monotonic()-started
                     notify({'type':'table_error','message':self.table_reason,'init_seconds':self.table_init_seconds})
             self._thread=threading.Thread(target=load,name='table-model-prewarm',daemon=True);self._thread.start()

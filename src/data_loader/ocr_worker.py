@@ -165,6 +165,9 @@ def predict(engine,pipe,path):
     result=list(pipe.predict(image,use_table_orientation_classify=False,markdown_ignore_labels=[]))
     payload=structure_result(result)
     payload.setdefault('layout_audit',[]).append({'page':0,'stage':'deskew',**deskew_audit})
+    share_audit=getattr(pipe,'_ocr_share_audit',None)
+    if share_audit:
+        payload.setdefault('layout_audit',[]).append(dict(share_audit))
     reason=getattr(pipe,'table_degraded_reason',None)
     if reason:
         payload['structure_lost']=True

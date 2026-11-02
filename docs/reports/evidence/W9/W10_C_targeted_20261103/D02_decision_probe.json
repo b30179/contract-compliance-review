@@ -1,0 +1,7 @@
+{
+  "generic_repeated_segment_still_returns": true,
+  "known_corrupted_html_field_count": 3,
+  "adopted_geometry_field_count": 2,
+  "reason_not_strict_counter": "HTML does not carry region provenance and the existing known-corrupted fixture repeats a field three times while detections prove two party locations. Rejecting all multiplicity differences would reject this explicitly required recovery. Keep this as one-way coverage only; B independently checks the actual signature regions, not all prose.",
+  "decision": "D02 retained with explicit limitation, as task C permits; no generic multiplicity-preservation claim"
+}
