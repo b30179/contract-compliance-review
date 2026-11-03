@@ -1,0 +1,50 @@
+{
+  "tested_head": "5bfba48f3dc01e18773b313e824ddca0e87ac591",
+  "source_worktree_changed": false,
+  "matching_source_files": 153,
+  "source_mismatches": [],
+  "pytest": {
+    "passed": 574,
+    "subtests": 257,
+    "failed": 0,
+    "seconds": 192.23,
+    "tail": "574 passed, 257 subtests passed in 192.23s (0:03:12)"
+  },
+  "benchmark_file": "docs/reports/evidence/W9/W10_final_bench_20261103/degraded_scan.json",
+  "protocol_checks": {
+    "gray_single_channel": true,
+    "rotation_controls_distinct": true,
+    "full14_at_least13_unique": true
+  },
+  "unique_image_count": 14,
+  "all_variant_gates": true,
+  "old_raw_evidence_changed": [],
+  "validation_snapshot": {
+    "source_snapshot": ".runtime\\w9\\f-service\\indexes\\w9-ef\\snapshot-77b9dca1e83dbc29765edffc",
+    "copy_root": ".runtime\\tests\\w10-validation-azz1i24k",
+    "built_as_of": "2026-11-01",
+    "review_as_of": "2026-11-03",
+    "indexed_count": 23160,
+    "source_integrity_before": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "no_index_build": true,
+    "original_snapshot_opened_by_chroma": false,
+    "source_integrity_after": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "source_unchanged": true,
+    "new_copy_removed": true
+  },
+  "workers_stopped": true,
+  "dependency_exception": "Only PyMuPDF==1.27.2.2 added to requirements; existing project venv unchanged.",
+  "remaining_gaps": [
+    "modern signed contract scans remain 0",
+    "D02 generic multiplicity guard retained with permitted reason",
+    "multi-GPU device compatibility not verified"
+  ]
+}
