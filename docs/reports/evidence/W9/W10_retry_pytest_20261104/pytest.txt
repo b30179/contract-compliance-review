@@ -1,0 +1,20 @@
+................................................................................................................................................................. [ 27%]
+..................................................................................................................................... [ 50%]
+................................... [ 56%]
+........................................... [ 64%]
+.......................................................... [ 74%]
+...................................... [ 80%]
+................................................................... [ 92%]
+...........................................                              [100%]
+============================ slowest 10 durations =============================
+31.02s call     tests/test_data_integrity.py::DataIntegrityTests::test_schema_and_corpus_union
+27.19s call     tests/test_rag.py::RagTests::test_native_hnsw_persists_and_queries_in_fresh_process
+18.90s call     tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build
+16.59s call     tests/test_w3_app.py::AppIntegrationTests::test_cold_real_index_review_and_fresh_service_read
+10.05s call     tests/test_w4_index.py::W4IndexTests::test_background_worker_has_distinct_pid_and_bounded_resources
+6.50s call     tests/test_data_integrity.py::DataIntegrityTests::test_original_raw_files_unchanged
+6.15s call     tests/test_w4_repairs.py::test_real_nine_page_factory_mounts_upload_info_without_preparing_index
+4.67s call     tests/test_data_integrity.py::DataIntegrityTests::test_chinese_contracts_preserve_source_text_provenance_and_priority
+4.45s call     tests/test_w7_ocr_fallback.py::W7RealOcrSmallImageTests::test_real_rapidocr_small_chinese_image
+4.00s call     tests/test_data_integrity.py::DataIntegrityTests::test_laws_keep_all_versions_without_importing_database_copy
+578 passed, 257 subtests passed in 293.88s (0:04:53)
