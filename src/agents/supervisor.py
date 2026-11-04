@@ -6,6 +6,7 @@ import argparse
 from collections import Counter
 from datetime import date, datetime, timezone
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -48,18 +49,62 @@ def _error_update(name: str, error: Exception) -> dict:
     return update
 
 
+def _retry_settings() -> tuple[int, float]:
+    """Read the node-level retry policy: attempts per stage and backoff seconds.
+
+    CONTRACT_REVIEW_AGENT_RETRY_ATTEMPTS (default 2) counts the total attempts of
+    one specialist call; CONTRACT_REVIEW_AGENT_RETRY_BACKOFF_SECONDS (default
+    0.05) is the pause between attempts. A value of 1 disables retrying.
+    """
+    attempts = 2
+    backoff = 0.05
+    raw_attempts = os.environ.get("CONTRACT_REVIEW_AGENT_RETRY_ATTEMPTS", "").strip()
+    if raw_attempts:
+        try:
+            attempts = max(1, int(raw_attempts))
+        except ValueError:
+            attempts = 2
+    raw_backoff = os.environ.get("CONTRACT_REVIEW_AGENT_RETRY_BACKOFF_SECONDS", "").strip()
+    if raw_backoff:
+        try:
+            backoff = max(0.0, float(raw_backoff))
+        except ValueError:
+            backoff = 0.05
+    return attempts, backoff
+
+
 def _guard(name: str, function: Callable) -> Callable:
-    """Contain a specialist exception and append real, per-stage timings."""
+    """Contain a specialist exception and append real, per-stage timings.
+
+    A specialist call is retried up to the configured number of attempts. The
+    last failure still degrades explicitly through `_error_update`, so retrying
+    never turns into a silent success.
+    """
+    attempts, backoff = _retry_settings()
+
     def run(state: AgentState) -> dict:
         started = time.perf_counter()
         began_at = datetime.now(timezone.utc).isoformat()
+        retry_events: list[dict] = []
+        attempt = 0
         try:
             if name == "compliance_checker" and state.get("extraction_result", {}).get("status") == "error":
                 update = {"compliance_result": {"status": "skipped", "findings": [], "risk_score": None,
                           "risk_score_scale": None, "law_ref": [], "message": "条款抽取失败，未运行合规校验。"},
                           "events": [name]}
             else:
-                update = function(state)
+                while True:
+                    attempt += 1
+                    try:
+                        update = function(state)
+                        break
+                    except Exception as error:
+                        if attempt >= attempts:
+                            raise
+                        retry_events.append({"stage": name, "attempt": attempt,
+                                             "error_type": type(error).__name__, "message": str(error)})
+                        if backoff:
+                            time.sleep(backoff)
             result = update[RESULT_KEYS[name]]
             if result.get("status") not in {"success", "empty", "skipped", "error"}:
                 raise ValueError("A real-mode specialist returned an invalid or stub status")
@@ -79,7 +124,10 @@ def _guard(name: str, function: Callable) -> Callable:
         except Exception as error:
             update = _error_update(name, error)
         update["timings"] = [{"stage": name, "started_at_utc": began_at,
-                              "elapsed_seconds": round(time.perf_counter() - started, 6)}]
+                              "elapsed_seconds": round(time.perf_counter() - started, 6),
+                              "attempts": attempt}]
+        if retry_events:
+            update["retry_events"] = retry_events
         return update
     return run
 

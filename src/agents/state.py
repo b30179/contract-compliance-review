@@ -100,3 +100,4 @@ class AgentState(TypedDict, total=False):
     events: Annotated[list[str], operator.add]
     errors: Annotated[list[dict[str, Any]], operator.add]
     timings: Annotated[list[dict[str, Any]], operator.add]
+    retry_events: Annotated[list[dict[str, Any]], operator.add]
