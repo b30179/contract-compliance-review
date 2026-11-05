@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/w11_cpu_validation.py",
+    "--label",
+    "W11_D_CPU_20261105"
+  ],
+  "exit_code": 1,
+  "audit_guard": "docs/reports/evidence/W9/W10_completion_20261105/guard_directory_fix.py.txt",
+  "stdout_newline": "LF normalized from Windows console"
+}

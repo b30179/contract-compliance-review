@@ -1,0 +1,17 @@
+{
+  "nominal_sample_interval_seconds": 0.1,
+  "actual_max_sample_start_gap_seconds": 8.187000000000005,
+  "samples": 108,
+  "working_set_observed_max_bytes": 458133504,
+  "os_lifetime_peak_working_set_bytes": 486875136,
+  "observed_max_threads": 12,
+  "private_commit_observed_max_bytes": 529289216,
+  "accepted_field_comparisons": 180,
+  "accepted_equal_field_comparisons": 180,
+  "stepwise_equal_fields": 11,
+  "stepwise_total_fields": 12,
+  "stepwise_mismatch_fields": [
+    "report_result"
+  ],
+  "limitation": "Same-process Python sampler can stall under GIL/native work; requested 100ms is not guaranteed. Windows lifetime peak includes unobserved RSS spikes, sampled threads do not bound all spikes. No hard memory/thread limit."
+}

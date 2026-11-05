@@ -1,0 +1,276 @@
+START single_service_clients_4
+{"label": "single_service_clients_4", "requested": 4, "accepted": 1, "rejected": 3, "identical_accepted": 1, "wall_seconds": 2.516}
+START isolated_N1_round1
+{"label": "isolated_N1_round1", "requested": 1, "accepted": 1, "rejected": 0, "identical_accepted": 1, "wall_seconds": 2.657}
+START isolated_N1_round2
+{"label": "isolated_N1_round2", "requested": 1, "accepted": 1, "rejected": 0, "identical_accepted": 1, "wall_seconds": 2.765}
+START isolated_N2_round1
+{"label": "isolated_N2_round1", "requested": 2, "accepted": 2, "rejected": 0, "identical_accepted": 2, "wall_seconds": 3.453}
+START isolated_N2_round2
+{"label": "isolated_N2_round2", "requested": 2, "accepted": 2, "rejected": 0, "identical_accepted": 2, "wall_seconds": 3.782}
+START isolated_N4_round1
+{"label": "isolated_N4_round1", "requested": 4, "accepted": 4, "rejected": 0, "identical_accepted": 4, "wall_seconds": 5.093}
+START isolated_N4_round2
+{"label": "isolated_N4_round2", "requested": 4, "accepted": 4, "rejected": 0, "identical_accepted": 4, "wall_seconds": 7.922}
+{
+  "mode": "CPU rule_based; no GPU execution",
+  "multi_gpu_verified": false,
+  "input_path": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+  "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+  "sample_interval_seconds": 0.1,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "TOKIO_WORKER_THREADS": "1"
+  },
+  "limits": {
+    "single_service_inflight": 1,
+    "experiment_max_client_tasks": 4,
+    "memory_hard_cap_enforced": false,
+    "process_thread_hard_cap_enforced": false,
+    "gpu_execution_tested": false
+  },
+  "groups": [
+    {
+      "label": "single_service_clients_4",
+      "requested": 4,
+      "accepted": 1,
+      "rejected": 3,
+      "identical_accepted": 1,
+      "wall_seconds": 2.516
+    },
+    {
+      "label": "isolated_N1_round1",
+      "requested": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "identical_accepted": 1,
+      "wall_seconds": 2.657
+    },
+    {
+      "label": "isolated_N1_round2",
+      "requested": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "identical_accepted": 1,
+      "wall_seconds": 2.765
+    },
+    {
+      "label": "isolated_N2_round1",
+      "requested": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "identical_accepted": 2,
+      "wall_seconds": 3.453
+    },
+    {
+      "label": "isolated_N2_round2",
+      "requested": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "identical_accepted": 2,
+      "wall_seconds": 3.782
+    },
+    {
+      "label": "isolated_N4_round1",
+      "requested": 4,
+      "accepted": 4,
+      "rejected": 0,
+      "identical_accepted": 4,
+      "wall_seconds": 5.093
+    },
+    {
+      "label": "isolated_N4_round2",
+      "requested": 4,
+      "accepted": 4,
+      "rejected": 0,
+      "identical_accepted": 4,
+      "wall_seconds": 7.922
+    }
+  ],
+  "validation_snapshot": {
+    "source_snapshot": ".runtime\\w9\\f-service\\indexes\\w9-ef\\snapshot-77b9dca1e83dbc29765edffc",
+    "copy_root": ".runtime\\tests\\w10-validation-y8_r8cng",
+    "built_as_of": "2026-11-01",
+    "review_as_of": "2026-11-05",
+    "indexed_count": 23160,
+    "source_integrity_before": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "no_index_build": true,
+    "original_snapshot_opened_by_chroma": false,
+    "source_integrity_after": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "source_unchanged": true,
+    "new_copy_removed": true
+  },
+  "comparison_keys": [
+    "scenario",
+    "scenario_method",
+    "scenario_confidence",
+    "clauses",
+    "extraction_result",
+    "compliance_result",
+    "review_summary",
+    "report_result",
+    "risk_score",
+    "law_ref",
+    "events",
+    "errors"
+  ],
+  "comparison_policy": "Existing compare_states default keys and volatile/timing normalization; not full JSON byte equality",
+  "baseline": {
+    "snapshot": {
+      "scenario": "未确定",
+      "scenario_method": "unresolved",
+      "clauses": 13,
+      "extraction_status": "success",
+      "compliance_status": "success",
+      "findings": 13,
+      "risk_score": null,
+      "report_status": "success",
+      "events": [
+        "supervisor",
+        "clause_extractor",
+        "compliance_checker",
+        "aggregate",
+        "report_generator",
+        "finalize"
+      ],
+      "errors": 0
+    },
+    "llm_attempted_calls": 0,
+    "elapsed_seconds": 3.188
+  },
+  "stepwise_replay_identical": false,
+  "summary": {
+    "attempts_excluding_baseline_and_replay": 18,
+    "accepted": 15,
+    "rejected": 3,
+    "identical_accepted": 15,
+    "accepted_with_state_errors": 0,
+    "accepted_with_llm_requests": 0
+  },
+  "resource_summary": [
+    {
+      "phase": "imports_and_snapshot_copy",
+      "samples": 88,
+      "first_seconds": 0.0,
+      "last_seconds": 32.687,
+      "working_set_bytes_max": 246669312,
+      "os_lifetime_peak_working_set_bytes_max": 258760704,
+      "private_commit_bytes_max": 243589120,
+      "threads_max": 5
+    },
+    {
+      "phase": "baseline_review",
+      "samples": 3,
+      "first_seconds": 37.516,
+      "last_seconds": 40.297,
+      "working_set_bytes_max": 458133504,
+      "os_lifetime_peak_working_set_bytes_max": 468471808,
+      "private_commit_bytes_max": 529289216,
+      "threads_max": 12
+    },
+    {
+      "phase": "single_service_clients_4",
+      "samples": 2,
+      "first_seconds": 40.656,
+      "last_seconds": 43.047,
+      "working_set_bytes_max": 247033856,
+      "os_lifetime_peak_working_set_bytes_max": 468471808,
+      "private_commit_bytes_max": 235986944,
+      "threads_max": 12
+    },
+    {
+      "phase": "isolated_N1_round1",
+      "samples": 1,
+      "first_seconds": 43.266,
+      "last_seconds": 43.266,
+      "working_set_bytes_max": 246857728,
+      "os_lifetime_peak_working_set_bytes_max": 468471808,
+      "private_commit_bytes_max": 236064768,
+      "threads_max": 9
+    },
+    {
+      "phase": "isolated_N1_round2",
+      "samples": 2,
+      "first_seconds": 45.828,
+      "last_seconds": 48.391,
+      "working_set_bytes_max": 247107584,
+      "os_lifetime_peak_working_set_bytes_max": 468471808,
+      "private_commit_bytes_max": 237547520,
+      "threads_max": 9
+    },
+    {
+      "phase": "isolated_N2_round1",
+      "samples": 1,
+      "first_seconds": 48.828,
+      "last_seconds": 48.828,
+      "working_set_bytes_max": 248795136,
+      "os_lifetime_peak_working_set_bytes_max": 468471808,
+      "private_commit_bytes_max": 238919680,
+      "threads_max": 10
+    },
+    {
+      "phase": "isolated_N2_round2",
+      "samples": 1,
+      "first_seconds": 52.219,
+      "last_seconds": 52.219,
+      "working_set_bytes_max": 254959616,
+      "os_lifetime_peak_working_set_bytes_max": 470347776,
+      "private_commit_bytes_max": 247816192,
+      "threads_max": 10
+    },
+    {
+      "phase": "isolated_N4_round1",
+      "samples": 1,
+      "first_seconds": 55.891,
+      "last_seconds": 55.891,
+      "working_set_bytes_max": 255430656,
+      "os_lifetime_peak_working_set_bytes_max": 472354816,
+      "private_commit_bytes_max": 247185408,
+      "threads_max": 12
+    },
+    {
+      "phase": "isolated_N4_round2",
+      "samples": 1,
+      "first_seconds": 60.969,
+      "last_seconds": 60.969,
+      "working_set_bytes_max": 50659328,
+      "os_lifetime_peak_working_set_bytes_max": 486875136,
+      "private_commit_bytes_max": 254341120,
+      "threads_max": 12
+    },
+    {
+      "phase": "stepwise_replay",
+      "samples": 1,
+      "first_seconds": 69.156,
+      "last_seconds": 69.156,
+      "working_set_bytes_max": 80801792,
+      "os_lifetime_peak_working_set_bytes_max": 486875136,
+      "private_commit_bytes_max": 258183168,
+      "threads_max": 12
+    },
+    {
+      "phase": "cleanup_and_source_integrity",
+      "samples": 7,
+      "first_seconds": 71.75,
+      "last_seconds": 73.359,
+      "working_set_bytes_max": 76267520,
+      "os_lifetime_peak_working_set_bytes_max": 486875136,
+      "private_commit_bytes_max": 254386176,
+      "threads_max": 8
+    }
+  ],
+  "sampler_errors": [],
+  "wall_seconds": 73.562
+}

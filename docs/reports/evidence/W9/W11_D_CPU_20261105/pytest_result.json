@@ -1,0 +1,13 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w11_cpu_evidence.py",
+    "tests/test_w10_replay.py"
+  ],
+  "exit_code": 0
+}
