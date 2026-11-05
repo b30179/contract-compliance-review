@@ -1,0 +1,219 @@
+"""单步调试与状态回放。
+
+把审查链路拆成可逐步观察的步骤：每一步记录输入快照、节点输出、状态变更键与耗时；
+回放时用存档状态里的输入重新执行同一条链路，并逐节点与存档输出比对。
+本模块只读存档、只跑已有节点函数，不新增业务判定。
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import time
+from typing import Any
+
+from .state import AgentState
+
+NODE_ORDER = ("supervisor", "clause_extractor", "compliance_checker", "aggregate",
+              "report_generator", "finalize")
+LIST_KEYS = ("events", "errors", "timings", "retry_events")
+STATE_ONLY_KEYS = ("text", "mode", "review_date", "laws_path", "rag_index_path", "top_k",
+                   "contract_id", "title", "record_id", "record_kind", "source", "language",
+                   "input_path", "input_format", "input_sha256", "input_warnings",
+                   "input_text_source", "input_ocr_pages", "input_ocr_tables",
+                   "input_unreviewed_pages", "structure_lost", "scenario_override",
+                   "document_status", "classification_override")
+WATCHED_KEYS = ("scenario", "scenario_method", "scenario_confidence", "clauses",
+                "extraction_result", "compliance_result", "review_summary", "report_result",
+                "risk_score", "law_ref", "events", "errors")
+VOLATILE_KEYS = {"timings", "elapsed_seconds", "started_at_utc", "attempts",
+                 "duration_seconds", "generated_at_utc", "timestamp", "query_seconds"}
+TIMING_LINE_PREFIX = "耗时明细"
+
+
+def node_functions(mode: str = "rule_based") -> dict[str, Any]:
+    """Return the node callables of the given graph mode.
+
+    ``rule_based`` uses the guarded specialists, so a failing node degrades
+    explicitly instead of aborting the chain, exactly like the compiled graph.
+    """
+    from . import supervisor as supervisor_module
+
+    if mode == "offline_stub":
+        return {
+            "supervisor": supervisor_module.supervisor,
+            "clause_extractor": supervisor_module.clause_extractor,
+            "compliance_checker": supervisor_module.compliance_checker,
+            "report_generator": supervisor_module.report_generator,
+        }
+    if mode != "rule_based":
+        raise ValueError("Unsupported mode: " + mode)
+    return {
+        "supervisor": supervisor_module._real_supervisor,
+        "clause_extractor": supervisor_module._guard("clause_extractor", supervisor_module.clause_extractor),
+        "compliance_checker": supervisor_module._guard("compliance_checker", supervisor_module.compliance_checker),
+        "aggregate": supervisor_module.aggregate,
+        "report_generator": supervisor_module._guard("report_generator", supervisor_module.report_generator),
+        "finalize": supervisor_module.finalize,
+    }
+
+
+def merge_state(state: dict[str, Any], update: dict[str, Any]) -> dict[str, Any]:
+    """Apply one node update with the same reducers the compiled graph uses."""
+    merged = dict(state)
+    for key, value in update.items():
+        if key in LIST_KEYS and isinstance(value, list):
+            merged[key] = list(merged.get(key) or []) + list(value)
+        else:
+            merged[key] = value
+    return merged
+
+
+def summarize(value: Any, limit: int = 160) -> Any:
+    """Compact, JSON friendly view of a node output value."""
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        text = str(value)
+        return text if len(text) <= limit else text[:limit] + "…"
+    if isinstance(value, list):
+        return {"items": len(value), "sample": summarize(value[0], limit) if value else None}
+    if isinstance(value, dict):
+        if "status" in value:
+            return {"status": value.get("status"), "keys": sorted(value.keys())}
+        return {"keys": sorted(value.keys())}
+    return str(value)
+
+
+def strip_volatile(value: Any) -> Any:
+    """Drop run dependent fields (timings, timestamps) before comparing."""
+    if isinstance(value, dict):
+        return {key: strip_volatile(item) for key, item in value.items() if key not in VOLATILE_KEYS}
+    if isinstance(value, list):
+        return [strip_volatile(item) for item in value]
+    return value
+
+
+def stable_payload(key: str, value: Any) -> Any:
+    """Comparable view of one state field; the report body keeps its timing line out."""
+    if key == "report_result" and isinstance(value, dict):
+        markdown = value.get("markdown") or ""
+        kept = [line for line in str(markdown).splitlines() if not line.startswith(TIMING_LINE_PREFIX)]
+        return {"status": value.get("status"), "message": value.get("message"),
+                "markdown": "\n".join(kept)}
+    return strip_volatile(value)
+
+
+def snapshot(state: dict[str, Any]) -> dict[str, Any]:
+    """Small readable picture of the shared state between two steps."""
+    extraction = state.get("extraction_result") or {}
+    compliance = state.get("compliance_result") or {}
+    report = state.get("report_result") or {}
+    return {
+        "scenario": state.get("scenario"),
+        "scenario_method": state.get("scenario_method"),
+        "clauses": len(state.get("clauses") or []),
+        "extraction_status": extraction.get("status"),
+        "compliance_status": compliance.get("status"),
+        "findings": len(compliance.get("findings") or []),
+        "risk_score": state.get("risk_score"),
+        "report_status": report.get("status"),
+        "events": list(state.get("events") or []),
+        "errors": len(state.get("errors") or []),
+    }
+
+
+def run_stepwise_state(initial: dict[str, Any], mode: str = "rule_based",
+                       nodes: tuple[str, ...] = NODE_ORDER) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Run the chain node by node; return the trace entries and the final state."""
+    functions = node_functions(mode)
+    state: dict[str, Any] = {"events": [], "errors": [], "timings": [], "retry_events": []}
+    state.update({key: value for key, value in initial.items() if value is not None})
+    state.setdefault("events", [])
+    steps: list[dict[str, Any]] = []
+    for index, name in enumerate(nodes):
+        function = functions.get(name)
+        if function is None:
+            continue
+        before = snapshot(state)
+        started = time.monotonic()
+        status = "ok"
+        error: dict[str, Any] | None = None
+        try:
+            update = function(state) or {}
+        except Exception as failure:  # pragma: no cover - guarded nodes should not raise
+            status = "error"
+            error = {"type": type(failure).__name__, "message": str(failure)}
+            update = {}
+        elapsed = round(time.monotonic() - started, 6)
+        changed = sorted(key for key, value in update.items()
+                         if state.get(key) != value or key in LIST_KEYS)
+        state = merge_state(state, update)
+        steps.append({
+            "index": index,
+            "node": name,
+            "status": status,
+            "elapsed_seconds": elapsed,
+            "changed_keys": changed,
+            "output": {key: summarize(value) for key, value in update.items()},
+            "snapshot_before": before,
+            "snapshot_after": snapshot(state),
+            "error": error,
+        })
+    return steps, state
+
+
+def run_stepwise(initial: dict[str, Any], mode: str = "rule_based",
+                 nodes: tuple[str, ...] = NODE_ORDER) -> list[dict[str, Any]]:
+    """Run the chain node by node and record one trace entry per step."""
+    steps, _ = run_stepwise_state(initial, mode=mode, nodes=nodes)
+    return steps
+
+
+def render_trace(steps: list[dict[str, Any]]) -> str:
+    """Human readable table of one stepwise run."""
+    lines = ["# 单步调试轨迹", "",
+             "| # | 节点 | 状态 | 耗时(s) | 变更键 |",
+             "| --- | --- | --- | --- | --- |"]
+    for step in steps:
+        changed = ", ".join(step["changed_keys"]) or "-"
+        lines.append("| %d | %s | %s | %.4f | %s |" % (
+            step["index"], step["node"], step["status"], step["elapsed_seconds"], changed))
+    return "\n".join(lines)
+
+
+def load_review_state(path: str | Path) -> dict[str, Any]:
+    """Load the stored agent state of one saved review (data/reviews/*/result.json)."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    stored = payload.get("rule_result") or {}
+    if not stored:
+        raise ValueError("存档缺少 rule_result，无法回放。")
+    state = {key: stored.get(key) for key in STATE_ONLY_KEYS if stored.get(key) is not None}
+    state["mode"] = stored.get("mode") or "rule_based"
+    return {"meta": {"review_id": payload.get("review_id"), "mode": payload.get("mode"),
+                     "created_at_utc": payload.get("created_at_utc"),
+                     "elapsed_seconds": payload.get("elapsed_seconds"),
+                     "source": str(path)},
+            "state": state,
+            "stored": stored}
+
+
+def compare_states(stored: dict[str, Any], replayed: dict[str, Any],
+                   keys: tuple[str, ...] = WATCHED_KEYS) -> list[dict[str, Any]]:
+    """Compare the archived output of each node with the replayed output."""
+    rows: list[dict[str, Any]] = []
+    for key in keys:
+        left = stable_payload(key, stored.get(key))
+        right = stable_payload(key, replayed.get(key))
+        rows.append({"key": key, "equal": left == right,
+                     "stored": summarize(left), "replayed": summarize(right)})
+    return rows
+
+
+def replay_review(path: str | Path, mode: str = "rule_based") -> dict[str, Any]:
+    """Replay one archived review and compare node by node with the archive."""
+    loaded = load_review_state(path)
+    steps, replayed = run_stepwise_state(loaded["state"], mode=mode)
+    comparison = compare_states(loaded["stored"], replayed)
+    return {"meta": loaded["meta"], "steps": steps, "comparison": comparison,
+            "identical": all(row["equal"] for row in comparison),
+            "trace_text": render_trace(steps),
+            "final_snapshot": snapshot(replayed)}
