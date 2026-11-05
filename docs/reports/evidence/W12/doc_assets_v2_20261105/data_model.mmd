@@ -1,0 +1,120 @@
+erDiagram
+  contracts {
+    VARCHAR_36_ id PK
+    VARCHAR_20_ owner_kind
+    VARCHAR_64_ owner_id
+    VARCHAR_255_ title
+    VARCHAR_40_ contract_type
+    VARCHAR_100_ type_method
+    VARCHAR_64_ input_sha256
+    VARCHAR_40_ created_at_utc
+    VARCHAR_40_ updated_at_utc
+    VARCHAR_40_ archived_at_utc
+  }
+  notifications {
+    VARCHAR_36_ id PK
+    VARCHAR_36_ obligation_id FK
+    INTEGER revision
+    INTEGER threshold
+    VARCHAR_20_ channel
+    VARCHAR_24_ status
+    TEXT message
+    VARCHAR_40_ created_at_utc
+  }
+  obligation_audits {
+    INTEGER id PK
+    VARCHAR_36_ obligation_id FK
+    INTEGER revision
+    VARCHAR_20_ actor_kind
+    VARCHAR_64_ actor_id
+    VARCHAR_40_ changed_at_utc
+    JSON before_json
+    JSON after_json
+  }
+  obligations {
+    VARCHAR_36_ id PK
+    VARCHAR_36_ contract_id FK
+    TEXT content
+    DATE due_date
+    VARCHAR_24_ source_kind
+    TEXT source_note
+    VARCHAR_20_ status
+    INTEGER revision
+    VARCHAR_40_ created_at_utc
+    VARCHAR_40_ updated_at_utc
+  }
+  review_findings {
+    INTEGER id PK
+    VARCHAR_36_ review_id FK
+    INTEGER clause_index
+    VARCHAR_16_ origin
+    VARCHAR_40_ clause_type
+    VARCHAR_16_ risk_level
+    LONGTEXT text
+    INTEGER start_offset
+    INTEGER end_offset
+    JSON detail_json
+  }
+  reviews {
+    VARCHAR_36_ id PK
+    VARCHAR_36_ contract_id FK
+    INTEGER review_sequence
+    VARCHAR_255_ filename
+    VARCHAR_64_ input_sha256
+    VARCHAR_40_ created_at_utc
+    VARCHAR_40_ mode
+    VARCHAR_40_ status
+    FLOAT elapsed_seconds
+    JSON result_json
+    VARCHAR_64_ result_sha256
+    VARCHAR_1024_ source_folder
+    BOOL imported_legacy
+  }
+  schema_migrations {
+    INTEGER version PK
+    VARCHAR_64_ checksum
+    VARCHAR_40_ applied_at_utc
+  }
+  users {
+    VARCHAR_36_ id PK
+    VARCHAR_254_ email UK
+    TEXT password_hash
+    VARCHAR_40_ created_at_utc
+  }
+  auth_sessions {
+    VARCHAR_36_ id PK
+    VARCHAR_36_ user_id FK
+    INTEGER credentials_version
+    VARCHAR_40_ created_at_utc
+    VARCHAR_40_ expires_at_utc
+    VARCHAR_40_ revoked_at_utc
+  }
+  auth_tokens {
+    VARCHAR_64_ token_hash PK
+    VARCHAR_36_ user_id FK
+    VARCHAR_24_ purpose
+    VARCHAR_36_ session_id FK
+    VARCHAR_254_ email_snapshot
+    INTEGER credentials_version
+    VARCHAR_40_ created_at_utc
+    VARCHAR_40_ expires_at_utc
+    VARCHAR_40_ consumed_at_utc
+    VARCHAR_64_ replacement_hash
+    VARCHAR_24_ delivery_status
+  }
+  auth_user_state {
+    VARCHAR_36_ user_id PK,FK
+    VARCHAR_254_ verified_email
+    VARCHAR_40_ email_verified_at_utc
+    INTEGER credentials_version
+    VARCHAR_40_ updated_at_utc
+  }
+  obligations ||..o{ notifications : obligation_id
+  obligations ||..o{ obligation_audits : obligation_id
+  contracts ||..o{ obligations : contract_id
+  reviews ||..o{ review_findings : review_id
+  contracts ||..o{ reviews : contract_id
+  users ||..o{ auth_sessions : user_id
+  users ||..o{ auth_tokens : user_id
+  auth_sessions |o..o{ auth_tokens : session_id
+  users ||--o| auth_user_state : user_id

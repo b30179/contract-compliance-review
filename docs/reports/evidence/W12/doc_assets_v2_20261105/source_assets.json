@@ -1,0 +1,2193 @@
+{
+  "tables": [
+    {
+      "table": "contracts",
+      "group": "business",
+      "model": "Contract",
+      "column_count": 10,
+      "unique_keys": [
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 31
+    },
+    {
+      "table": "notifications",
+      "group": "business",
+      "model": "Notification",
+      "column_count": 8,
+      "unique_keys": [
+        [
+          "channel",
+          "obligation_id",
+          "revision",
+          "threshold"
+        ],
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 104
+    },
+    {
+      "table": "obligation_audits",
+      "group": "business",
+      "model": "ObligationAudit",
+      "column_count": 8,
+      "unique_keys": [
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 92
+    },
+    {
+      "table": "obligations",
+      "group": "business",
+      "model": "Obligation",
+      "column_count": 10,
+      "unique_keys": [
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 78
+    },
+    {
+      "table": "review_findings",
+      "group": "business",
+      "model": "ReviewFinding",
+      "column_count": 10,
+      "unique_keys": [
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 64
+    },
+    {
+      "table": "reviews",
+      "group": "business",
+      "model": "Review",
+      "column_count": 13,
+      "unique_keys": [
+        [
+          "contract_id",
+          "review_sequence"
+        ],
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 46
+    },
+    {
+      "table": "schema_migrations",
+      "group": "business",
+      "model": "SchemaMigration",
+      "column_count": 3,
+      "unique_keys": [
+        [
+          "version"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 16
+    },
+    {
+      "table": "users",
+      "group": "business",
+      "model": "User",
+      "column_count": 4,
+      "unique_keys": [
+        [
+          "email"
+        ],
+        [
+          "id"
+        ]
+      ],
+      "source": "src/persistence/models.py",
+      "line": 23
+    },
+    {
+      "table": "auth_sessions",
+      "group": "authentication",
+      "model": "AuthSession",
+      "column_count": 6,
+      "unique_keys": [
+        [
+          "id"
+        ]
+      ],
+      "source": "src/auth/models.py",
+      "line": 23
+    },
+    {
+      "table": "auth_tokens",
+      "group": "authentication",
+      "model": "AuthToken",
+      "column_count": 11,
+      "unique_keys": [
+        [
+          "token_hash"
+        ]
+      ],
+      "source": "src/auth/models.py",
+      "line": 33
+    },
+    {
+      "table": "auth_user_state",
+      "group": "authentication",
+      "model": "AuthUserState",
+      "column_count": 5,
+      "unique_keys": [
+        [
+          "user_id"
+        ]
+      ],
+      "source": "src/auth/models.py",
+      "line": 14
+    }
+  ],
+  "columns": [
+    {
+      "table": "contracts",
+      "column": "id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 33
+    },
+    {
+      "table": "contracts",
+      "column": "owner_kind",
+      "mysql_type": "VARCHAR(20)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 34
+    },
+    {
+      "table": "contracts",
+      "column": "owner_id",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 35
+    },
+    {
+      "table": "contracts",
+      "column": "title",
+      "mysql_type": "VARCHAR(255)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 36
+    },
+    {
+      "table": "contracts",
+      "column": "contract_type",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 37
+    },
+    {
+      "table": "contracts",
+      "column": "type_method",
+      "mysql_type": "VARCHAR(100)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 38
+    },
+    {
+      "table": "contracts",
+      "column": "input_sha256",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 39
+    },
+    {
+      "table": "contracts",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 40
+    },
+    {
+      "table": "contracts",
+      "column": "updated_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 41
+    },
+    {
+      "table": "contracts",
+      "column": "archived_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 42
+    },
+    {
+      "table": "notifications",
+      "column": "id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 106
+    },
+    {
+      "table": "notifications",
+      "column": "obligation_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "obligations.id"
+      ],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 107
+    },
+    {
+      "table": "notifications",
+      "column": "revision",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 108
+    },
+    {
+      "table": "notifications",
+      "column": "threshold",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 109
+    },
+    {
+      "table": "notifications",
+      "column": "channel",
+      "mysql_type": "VARCHAR(20)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 110
+    },
+    {
+      "table": "notifications",
+      "column": "status",
+      "mysql_type": "VARCHAR(24)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 111
+    },
+    {
+      "table": "notifications",
+      "column": "message",
+      "mysql_type": "TEXT",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 112
+    },
+    {
+      "table": "notifications",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 113
+    },
+    {
+      "table": "obligation_audits",
+      "column": "id",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 94
+    },
+    {
+      "table": "obligation_audits",
+      "column": "obligation_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "obligations.id"
+      ],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 95
+    },
+    {
+      "table": "obligation_audits",
+      "column": "revision",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 96
+    },
+    {
+      "table": "obligation_audits",
+      "column": "actor_kind",
+      "mysql_type": "VARCHAR(20)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 97
+    },
+    {
+      "table": "obligation_audits",
+      "column": "actor_id",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 98
+    },
+    {
+      "table": "obligation_audits",
+      "column": "changed_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 99
+    },
+    {
+      "table": "obligation_audits",
+      "column": "before_json",
+      "mysql_type": "JSON",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 100
+    },
+    {
+      "table": "obligation_audits",
+      "column": "after_json",
+      "mysql_type": "JSON",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 101
+    },
+    {
+      "table": "obligations",
+      "column": "id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 80
+    },
+    {
+      "table": "obligations",
+      "column": "contract_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "contracts.id"
+      ],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 81
+    },
+    {
+      "table": "obligations",
+      "column": "content",
+      "mysql_type": "TEXT",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 82
+    },
+    {
+      "table": "obligations",
+      "column": "due_date",
+      "mysql_type": "DATE",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 83
+    },
+    {
+      "table": "obligations",
+      "column": "source_kind",
+      "mysql_type": "VARCHAR(24)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 84
+    },
+    {
+      "table": "obligations",
+      "column": "source_note",
+      "mysql_type": "TEXT",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 85
+    },
+    {
+      "table": "obligations",
+      "column": "status",
+      "mysql_type": "VARCHAR(20)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 86
+    },
+    {
+      "table": "obligations",
+      "column": "revision",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": "1",
+      "source": "src/persistence/models.py",
+      "line": 87
+    },
+    {
+      "table": "obligations",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 88
+    },
+    {
+      "table": "obligations",
+      "column": "updated_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 89
+    },
+    {
+      "table": "review_findings",
+      "column": "id",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 66
+    },
+    {
+      "table": "review_findings",
+      "column": "review_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "reviews.id"
+      ],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 67
+    },
+    {
+      "table": "review_findings",
+      "column": "clause_index",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 68
+    },
+    {
+      "table": "review_findings",
+      "column": "origin",
+      "mysql_type": "VARCHAR(16)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 69
+    },
+    {
+      "table": "review_findings",
+      "column": "clause_type",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 70
+    },
+    {
+      "table": "review_findings",
+      "column": "risk_level",
+      "mysql_type": "VARCHAR(16)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 71
+    },
+    {
+      "table": "review_findings",
+      "column": "text",
+      "mysql_type": "LONGTEXT",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 72
+    },
+    {
+      "table": "review_findings",
+      "column": "start_offset",
+      "mysql_type": "INTEGER",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 73
+    },
+    {
+      "table": "review_findings",
+      "column": "end_offset",
+      "mysql_type": "INTEGER",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 74
+    },
+    {
+      "table": "review_findings",
+      "column": "detail_json",
+      "mysql_type": "JSON",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 75
+    },
+    {
+      "table": "reviews",
+      "column": "id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 48
+    },
+    {
+      "table": "reviews",
+      "column": "contract_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "contracts.id"
+      ],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 49
+    },
+    {
+      "table": "reviews",
+      "column": "review_sequence",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 50
+    },
+    {
+      "table": "reviews",
+      "column": "filename",
+      "mysql_type": "VARCHAR(255)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 51
+    },
+    {
+      "table": "reviews",
+      "column": "input_sha256",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 52
+    },
+    {
+      "table": "reviews",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 53
+    },
+    {
+      "table": "reviews",
+      "column": "mode",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 54
+    },
+    {
+      "table": "reviews",
+      "column": "status",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 55
+    },
+    {
+      "table": "reviews",
+      "column": "elapsed_seconds",
+      "mysql_type": "FLOAT",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 56
+    },
+    {
+      "table": "reviews",
+      "column": "result_json",
+      "mysql_type": "JSON",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 57
+    },
+    {
+      "table": "reviews",
+      "column": "result_sha256",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 58
+    },
+    {
+      "table": "reviews",
+      "column": "source_folder",
+      "mysql_type": "VARCHAR(1024)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 59
+    },
+    {
+      "table": "reviews",
+      "column": "imported_legacy",
+      "mysql_type": "BOOL",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": "False",
+      "source": "src/persistence/models.py",
+      "line": 60
+    },
+    {
+      "table": "schema_migrations",
+      "column": "version",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 18
+    },
+    {
+      "table": "schema_migrations",
+      "column": "checksum",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 19
+    },
+    {
+      "table": "schema_migrations",
+      "column": "applied_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 20
+    },
+    {
+      "table": "users",
+      "column": "id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 25
+    },
+    {
+      "table": "users",
+      "column": "email",
+      "mysql_type": "VARCHAR(254)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": true,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 26
+    },
+    {
+      "table": "users",
+      "column": "password_hash",
+      "mysql_type": "TEXT",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 27
+    },
+    {
+      "table": "users",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/persistence/models.py",
+      "line": 28
+    },
+    {
+      "table": "auth_sessions",
+      "column": "id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 25
+    },
+    {
+      "table": "auth_sessions",
+      "column": "user_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "users.id"
+      ],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 26
+    },
+    {
+      "table": "auth_sessions",
+      "column": "credentials_version",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 27
+    },
+    {
+      "table": "auth_sessions",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 28
+    },
+    {
+      "table": "auth_sessions",
+      "column": "expires_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 29
+    },
+    {
+      "table": "auth_sessions",
+      "column": "revoked_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 30
+    },
+    {
+      "table": "auth_tokens",
+      "column": "token_hash",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 35
+    },
+    {
+      "table": "auth_tokens",
+      "column": "user_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "users.id"
+      ],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 36
+    },
+    {
+      "table": "auth_tokens",
+      "column": "purpose",
+      "mysql_type": "VARCHAR(24)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 37
+    },
+    {
+      "table": "auth_tokens",
+      "column": "session_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": true,
+      "foreign_keys": [
+        "auth_sessions.id"
+      ],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 38
+    },
+    {
+      "table": "auth_tokens",
+      "column": "email_snapshot",
+      "mysql_type": "VARCHAR(254)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 39
+    },
+    {
+      "table": "auth_tokens",
+      "column": "credentials_version",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 40
+    },
+    {
+      "table": "auth_tokens",
+      "column": "created_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 41
+    },
+    {
+      "table": "auth_tokens",
+      "column": "expires_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 42
+    },
+    {
+      "table": "auth_tokens",
+      "column": "consumed_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 43
+    },
+    {
+      "table": "auth_tokens",
+      "column": "replacement_hash",
+      "mysql_type": "VARCHAR(64)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 44
+    },
+    {
+      "table": "auth_tokens",
+      "column": "delivery_status",
+      "mysql_type": "VARCHAR(24)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 45
+    },
+    {
+      "table": "auth_user_state",
+      "column": "user_id",
+      "mysql_type": "VARCHAR(36)",
+      "nullable": false,
+      "primary_key": true,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [
+        "users.id"
+      ],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 16
+    },
+    {
+      "table": "auth_user_state",
+      "column": "verified_email",
+      "mysql_type": "VARCHAR(254)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 17
+    },
+    {
+      "table": "auth_user_state",
+      "column": "email_verified_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": true,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 18
+    },
+    {
+      "table": "auth_user_state",
+      "column": "credentials_version",
+      "mysql_type": "INTEGER",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": "1",
+      "source": "src/auth/models.py",
+      "line": 19
+    },
+    {
+      "table": "auth_user_state",
+      "column": "updated_at_utc",
+      "mysql_type": "VARCHAR(40)",
+      "nullable": false,
+      "primary_key": false,
+      "unique": false,
+      "index": false,
+      "foreign_keys": [],
+      "default": null,
+      "source": "src/auth/models.py",
+      "line": 20
+    }
+  ],
+  "http_endpoints": [
+    {
+      "deployment": "legacy",
+      "method": "GET",
+      "path": "/api/health",
+      "handler": "health",
+      "parameters": "",
+      "source": "src/api/routes.py",
+      "line": 17
+    },
+    {
+      "deployment": "legacy",
+      "method": "POST",
+      "path": "/api/review",
+      "handler": "review",
+      "parameters": "file: UploadFile=File(...), mode: str=Form('auto')",
+      "source": "src/api/routes.py",
+      "line": 22
+    },
+    {
+      "deployment": "legacy",
+      "method": "GET",
+      "path": "/api/review/{review_id}",
+      "handler": "get_review",
+      "parameters": "review_id: str",
+      "source": "src/api/routes.py",
+      "line": 38
+    },
+    {
+      "deployment": "legacy",
+      "method": "GET",
+      "path": "/api/review/{review_id}/report",
+      "handler": "download_report",
+      "parameters": "review_id: str",
+      "source": "src/api/routes.py",
+      "line": 45
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/",
+      "handler": "home",
+      "parameters": "",
+      "source": "src/api/workspace.py",
+      "line": 98
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/account/security",
+      "handler": "account_page",
+      "parameters": "",
+      "source": "src/api/account.py",
+      "line": 52
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/analytics",
+      "handler": "analytics",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 230
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/claim",
+      "handler": "claim",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 179
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "handler": "login",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 160
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "handler": "logout",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 166
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "handler": "me",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 118
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/password-reset/confirm",
+      "handler": "confirm_reset",
+      "parameters": "request: Request",
+      "source": "src/api/account.py",
+      "line": 35
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/password-reset/request",
+      "handler": "request_reset",
+      "parameters": "request: Request",
+      "source": "src/api/account.py",
+      "line": 30
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/refresh",
+      "handler": "refresh",
+      "parameters": "request: Request",
+      "source": "src/api/account.py",
+      "line": 44
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "handler": "register",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 154
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/auth/security",
+      "handler": "security",
+      "parameters": "",
+      "source": "src/api/account.py",
+      "line": 14
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/verification/confirm",
+      "handler": "confirm_verification",
+      "parameters": "request: Request",
+      "source": "src/api/account.py",
+      "line": 25
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/auth/verification/request",
+      "handler": "request_verification",
+      "parameters": "request: Request",
+      "source": "src/api/account.py",
+      "line": 18
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/compare",
+      "handler": "compare",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 256
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/contracts",
+      "handler": "contracts",
+      "parameters": "request: Request, title: str='', contract_type: str='', date_from: str='', date_to: str=''",
+      "source": "src/api/workspace.py",
+      "line": 211
+    },
+    {
+      "deployment": "workspace",
+      "method": "DELETE",
+      "path": "/api/contracts/{contract_id}",
+      "handler": "archive",
+      "parameters": "request: Request, contract_id: str, confirmed: bool=False",
+      "source": "src/api/workspace.py",
+      "line": 219
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/contracts/{contract_id}",
+      "handler": "get_contract",
+      "parameters": "request: Request, contract_id: str",
+      "source": "src/api/workspace.py",
+      "line": 215
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/contracts/{contract_id}/due-date",
+      "handler": "due_date_candidate",
+      "parameters": "request: Request, contract_id: str, review_id: str=''",
+      "source": "src/api/workspace.py",
+      "line": 248
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/contracts/{contract_id}/export",
+      "handler": "export",
+      "parameters": "request: Request, contract_id: str, confirmed: bool=False",
+      "source": "src/api/workspace.py",
+      "line": 223
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/dashboard",
+      "handler": "dashboard",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 234
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/health",
+      "handler": "health",
+      "parameters": "",
+      "source": "src/api/workspace.py",
+      "line": 102
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/obligations",
+      "handler": "obligations",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 238
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/obligations",
+      "handler": "obligation",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 242
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/ocr/status",
+      "handler": "get_ocr_status",
+      "parameters": "",
+      "source": "src/api/workspace.py",
+      "line": 113
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/reminders/run",
+      "handler": "run_reminders",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 252
+    },
+    {
+      "deployment": "workspace",
+      "method": "POST",
+      "path": "/api/review",
+      "handler": "review",
+      "parameters": "request: Request, file: UploadFile=File(...), mode: str=Form('auto'), contract_id: str=Form(''), scenario: str=Form('')",
+      "source": "src/api/workspace.py",
+      "line": 183
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/review/{review_id}",
+      "handler": "get_review",
+      "parameters": "request: Request, review_id: str",
+      "source": "src/api/workspace.py",
+      "line": 201
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/review/{review_id}/report",
+      "handler": "report",
+      "parameters": "request: Request, review_id: str",
+      "source": "src/api/workspace.py",
+      "line": 205
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/api/workspace/status",
+      "handler": "workspace_status",
+      "parameters": "request: Request",
+      "source": "src/api/workspace.py",
+      "line": 107
+    },
+    {
+      "deployment": "workspace",
+      "method": "GET",
+      "path": "/assets/design/fonts/{filename}",
+      "handler": "font_asset",
+      "parameters": "filename: str",
+      "source": "src/ui/layout.py",
+      "line": 112
+    }
+  ],
+  "agent_nodes": [
+    "supervisor",
+    "clause_extractor",
+    "compliance_checker",
+    "aggregate",
+    "report_generator",
+    "finalize"
+  ],
+  "agent_node_sources": {
+    "supervisor": {
+      "source": "src/agents/supervisor.py",
+      "line": 144
+    },
+    "clause_extractor": {
+      "source": "src/agents/clause_extractor.py",
+      "line": 73
+    },
+    "compliance_checker": {
+      "source": "src/agents/compliance_checker.py",
+      "line": 181
+    },
+    "aggregate": {
+      "source": "src/agents/supervisor.py",
+      "line": 179
+    },
+    "report_generator": {
+      "source": "src/agents/report_generator.py",
+      "line": 34
+    },
+    "finalize": {
+      "source": "src/agents/supervisor.py",
+      "line": 202
+    }
+  },
+  "state_fields": [
+    {
+      "field": "record_id",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 57
+    },
+    {
+      "field": "record_kind",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 58
+    },
+    {
+      "field": "contract_id",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 59
+    },
+    {
+      "field": "title",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 60
+    },
+    {
+      "field": "text",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 61
+    },
+    {
+      "field": "type",
+      "type": "ContractType",
+      "source": "src/agents/state.py",
+      "line": 62
+    },
+    {
+      "field": "original_type",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 63
+    },
+    {
+      "field": "type_method",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 64
+    },
+    {
+      "field": "type_reason",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 65
+    },
+    {
+      "field": "classification_override",
+      "type": "dict[str, Any]",
+      "source": "src/agents/state.py",
+      "line": 66
+    },
+    {
+      "field": "scenario",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 67
+    },
+    {
+      "field": "scenario_method",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 68
+    },
+    {
+      "field": "scenario_confidence",
+      "type": "float",
+      "source": "src/agents/state.py",
+      "line": 69
+    },
+    {
+      "field": "scenario_evidence",
+      "type": "list[dict[str, Any]]",
+      "source": "src/agents/state.py",
+      "line": 70
+    },
+    {
+      "field": "scenario_reason",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 71
+    },
+    {
+      "field": "scenario_policy",
+      "type": "dict[str, Any]",
+      "source": "src/agents/state.py",
+      "line": 72
+    },
+    {
+      "field": "scenario_override",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 73
+    },
+    {
+      "field": "clauses",
+      "type": "list[dict[str, Any]]",
+      "source": "src/agents/state.py",
+      "line": 74
+    },
+    {
+      "field": "risk_score",
+      "type": "float | None",
+      "source": "src/agents/state.py",
+      "line": 75
+    },
+    {
+      "field": "law_ref",
+      "type": "list[str | dict[str, Any]]",
+      "source": "src/agents/state.py",
+      "line": 76
+    },
+    {
+      "field": "source",
+      "type": "dict[str, Any]",
+      "source": "src/agents/state.py",
+      "line": 77
+    },
+    {
+      "field": "language",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 78
+    },
+    {
+      "field": "document_status",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 79
+    },
+    {
+      "field": "mode",
+      "type": "Literal['offline_stub', 'rule_based']",
+      "source": "src/agents/state.py",
+      "line": 80
+    },
+    {
+      "field": "review_date",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 81
+    },
+    {
+      "field": "laws_path",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 82
+    },
+    {
+      "field": "rag_index_path",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 83
+    },
+    {
+      "field": "top_k",
+      "type": "int",
+      "source": "src/agents/state.py",
+      "line": 84
+    },
+    {
+      "field": "input_warnings",
+      "type": "list[str]",
+      "source": "src/agents/state.py",
+      "line": 85
+    },
+    {
+      "field": "input_text_source",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 86
+    },
+    {
+      "field": "input_ocr_pages",
+      "type": "list[dict[str, Any]]",
+      "source": "src/agents/state.py",
+      "line": 87
+    },
+    {
+      "field": "input_ocr_tables",
+      "type": "list[dict[str, Any]]",
+      "source": "src/agents/state.py",
+      "line": 88
+    },
+    {
+      "field": "input_unreviewed_pages",
+      "type": "list[int]",
+      "source": "src/agents/state.py",
+      "line": 89
+    },
+    {
+      "field": "structure_lost",
+      "type": "bool",
+      "source": "src/agents/state.py",
+      "line": 90
+    },
+    {
+      "field": "input_path",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 91
+    },
+    {
+      "field": "input_format",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 92
+    },
+    {
+      "field": "input_sha256",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 93
+    },
+    {
+      "field": "input_attribution_method",
+      "type": "str",
+      "source": "src/agents/state.py",
+      "line": 94
+    },
+    {
+      "field": "risk_score_scale",
+      "type": "dict[str, Any] | str | None",
+      "source": "src/agents/state.py",
+      "line": 95
+    },
+    {
+      "field": "review_summary",
+      "type": "dict[str, Any]",
+      "source": "src/agents/state.py",
+      "line": 96
+    },
+    {
+      "field": "extraction_result",
+      "type": "ExtractionResult",
+      "source": "src/agents/state.py",
+      "line": 97
+    },
+    {
+      "field": "compliance_result",
+      "type": "ComplianceResult",
+      "source": "src/agents/state.py",
+      "line": 98
+    },
+    {
+      "field": "report_result",
+      "type": "ReportResult",
+      "source": "src/agents/state.py",
+      "line": 99
+    },
+    {
+      "field": "events",
+      "type": "Annotated[list[str], operator.add]",
+      "source": "src/agents/state.py",
+      "line": 100
+    },
+    {
+      "field": "errors",
+      "type": "Annotated[list[dict[str, Any]], operator.add]",
+      "source": "src/agents/state.py",
+      "line": 101
+    },
+    {
+      "field": "timings",
+      "type": "Annotated[list[dict[str, Any]], operator.add]",
+      "source": "src/agents/state.py",
+      "line": 102
+    },
+    {
+      "field": "retry_events",
+      "type": "Annotated[list[dict[str, Any]], operator.add]",
+      "source": "src/agents/state.py",
+      "line": 103
+    }
+  ],
+  "page_paths": [
+    [
+      "dashboard",
+      "/ui/01-dashboard/",
+      "首页／仪表板"
+    ],
+    [
+      "upload",
+      "/ui/02-upload/",
+      "合同上传与审阅"
+    ],
+    [
+      "review",
+      "/ui/03-review/",
+      "实时审查"
+    ],
+    [
+      "collaboration",
+      "/ui/04-collaboration/",
+      "协作审查"
+    ],
+    [
+      "report",
+      "/ui/05-report/",
+      "合规报告"
+    ],
+    [
+      "version-diff",
+      "/ui/06-version-diff/",
+      "版本对比"
+    ],
+    [
+      "analytics",
+      "/ui/07-analytics/",
+      "数据可视化"
+    ],
+    [
+      "auth-library",
+      "/ui/08-auth-library/",
+      "资料库"
+    ],
+    [
+      "obligation",
+      "/ui/09-obligation/",
+      "履约提醒"
+    ],
+    [
+      "human-review",
+      "/ui/10-human-review/",
+      "人工复核"
+    ]
+  ],
+  "import_layers": [
+    "src",
+    "src/agents",
+    "src/api",
+    "src/auth",
+    "src/data_loader",
+    "src/notify",
+    "src/ocr",
+    "src/persistence",
+    "src/rag",
+    "src/services",
+    "src/ui",
+    "src/version_diff"
+  ],
+  "import_edges": [
+    [
+      "src/agents",
+      "src/data_loader"
+    ],
+    [
+      "src/agents",
+      "src/rag"
+    ],
+    [
+      "src/api",
+      "src"
+    ],
+    [
+      "src/api",
+      "src/data_loader"
+    ],
+    [
+      "src/api",
+      "src/notify"
+    ],
+    [
+      "src/api",
+      "src/persistence"
+    ],
+    [
+      "src/api",
+      "src/services"
+    ],
+    [
+      "src/api",
+      "src/ui"
+    ],
+    [
+      "src/auth",
+      "src/notify"
+    ],
+    [
+      "src/auth",
+      "src/persistence"
+    ],
+    [
+      "src/persistence",
+      "src"
+    ],
+    [
+      "src/persistence",
+      "src/auth"
+    ],
+    [
+      "src/services",
+      "src"
+    ],
+    [
+      "src/services",
+      "src/agents"
+    ],
+    [
+      "src/services",
+      "src/auth"
+    ],
+    [
+      "src/services",
+      "src/data_loader"
+    ],
+    [
+      "src/services",
+      "src/notify"
+    ],
+    [
+      "src/services",
+      "src/persistence"
+    ],
+    [
+      "src/services",
+      "src/rag"
+    ],
+    [
+      "src/services",
+      "src/version_diff"
+    ],
+    [
+      "src/ui",
+      "src"
+    ],
+    [
+      "src/ui",
+      "src/agents"
+    ],
+    [
+      "src/ui",
+      "src/data_loader"
+    ],
+    [
+      "src/ui",
+      "src/persistence"
+    ],
+    [
+      "src/ui",
+      "src/services"
+    ],
+    [
+      "src/version_diff",
+      "src/agents"
+    ],
+    [
+      "src/version_diff",
+      "src/data_loader"
+    ]
+  ],
+  "source_sha256": {
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/agents/clause_extractor.py": "5a720491c308e8698e5c8d9c04baa1aefc52f949d4a207cbc2d3ed966409b135",
+    "src/agents/compliance_checker.py": "f9495c1f669f21727a9538237ee4b9595080f319f91ec0d38fe67fd27fa4cedf",
+    "src/agents/replay.py": "6c777cb116b0d4fcdc6dd38763369a2f03aa152879bc4d0c08356e06cf8836eb",
+    "src/agents/report_generator.py": "1f565b3afbd7bbeb074cbc57995387433df94f314ba1fdba40c55f9e0bddd34b",
+    "src/agents/scenario.py": "8d94922b5386a2a31cd3e2dbb2b71205da15f930ce3928d951586509a263f361",
+    "src/agents/state.py": "b58f002bf1e1215c7ae0ddfa190c62da282e6c1bfaf5934d0d4d6efe3f324a41",
+    "src/agents/supervisor.py": "ca6ae4922394c584bbea8e006b438e93f1cc83d3f890a9a1fc50101cbdaa4901",
+    "src/api/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/api/account.py": "cc2be0ee091f5fda05c6958147eaf68e37dbe75187c2c8ce1590a406f4a756c3",
+    "src/api/app.py": "0c188d0adf1408ddd2a369a4a73a136284e4c753b8cfaecacd66bde3a69c3e1d",
+    "src/api/routes.py": "a33f01e9fefe9c3c495a3d9a770fd3b2e510cf05be82436c8c4d1b77c02b645c",
+    "src/api/workspace.py": "05d52f2e5dda98739f33759aa8464a50be9deea77cd83b84e4e23d63e3a69cbf",
+    "src/auth/__init__.py": "33280704a69829315875fc685ef8e79a4395dfd0cc8133d0f01d1bde8fba6de2",
+    "src/auth/models.py": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+    "src/auth/security.py": "9a7bd879671b0d4b2711b42f947573df39a745ecc3d2c87bcc011628e8318155",
+    "src/auth/service.py": "0091fc99761e394205e70bd396bee80116990e3f388f9a41cdb84727a37845ec",
+    "src/data_loader/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/data_loader/chinese_contracts.py": "157f9f6bce31bf78672495927c84eb23bf971878a57bd8d4f7f3d1b0b310bed4",
+    "src/data_loader/documents.py": "09f75c37c044ad08776ef95d180a90824e455c113d7b4d18fc85021a79ad7aed",
+    "src/data_loader/ocr_deskew.py": "300858415ae4f1bd470a3f551f7ea43d8a0f0932abb65926ddcafaafa6a14a91",
+    "src/data_loader/ocr_layout.py": "00b37a31ab78161c00ce71d321c1d1336c480d95f02c53601f04c7aff976fed0",
+    "src/data_loader/ocr_runtime.py": "4ea37b9529e6b2e811899c01d53d5052790cc234b955800f028241e43d3230ef",
+    "src/data_loader/ocr_signature.py": "92c88373e48f5b0f0cb06fb24e75d852f3d64b4198b0a5d687dabd4a8a0654ab",
+    "src/data_loader/ocr_table_order.py": "5697801e437369f7ad4526f5a3da1da71143155260fa6b63afc3570a1d9979b7",
+    "src/data_loader/ocr_tables.py": "877bf9afd6d8592b83cd472a6297f0f8f7ed615cdff05271820240761001f093",
+    "src/data_loader/ocr_worker.py": "e61f6b75eb714852a17582c410e0c825549d04a0a51737c478289212fe6557af",
+    "src/data_loader/preprocess.py": "a8c6b7857a385c4fba4575f94930158179cdd804114330635a036cbc22184204",
+    "src/notify/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/notify/mail.py": "2e490157583459c4bdc19409c652c030eab4105c3b9a5d66d5c057ef00f56de0",
+    "src/notify/service.py": "d283b9c10291d9db8bd43d3747fabdfa4da19d7e77ad136cc1dad082aa3c45e7",
+    "src/ocr/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/persistence/__init__.py": "e1b5977081412505080d12b1ee2680c650c5d4d7a9a9c9131f6f0befaae11b13",
+    "src/persistence/database.py": "91472c2890195a208c1b39af4f577ae8b7f98cee9bba1bcc8b6d020b7c8cb515",
+    "src/persistence/models.py": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+    "src/persistence/repository.py": "af302db1964fded761bf4cf736c75817d0cabed4dec2b90530bbd2e8b7d5b4e0",
+    "src/rag/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/rag/index.py": "1dd168cc3ce855ec0e527eb083654a422ec2072ea54e6b74e556be27aa179c47",
+    "src/runtime.py": "4dfbbdb9e235c1934360cd1ce2ff5c0791dd93cf7077263a77438cf2d93ced0e",
+    "src/services/__init__.py": "abc40bcbac9f75724e4dad5799ea9e50088c616a1e9a4f9875f68294677e5ad3",
+    "src/services/analytics.py": "2e6d2fb6c1334624f84d78651cdbf4e978729513c6ecae87469486f98c3982c7",
+    "src/services/due_dates.py": "a3f5ae79497593b35720291a59610332983a69ae63938bc9d24a29aa721c79d9",
+    "src/services/human_review.py": "d1762732c5ad5b1ed5d39f56cf9b6452013a8f3b54dabc0163ba82e905baabf7",
+    "src/services/index_worker.py": "d35d0e3c4a3ecc306758bc061511892de0359e102d730bdaa1cdf2c6ed295365",
+    "src/services/llm.py": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6",
+    "src/services/review.py": "e548f43e01915c245ac1622a3442f04a05432615416c5926124ff5bdb6727986",
+    "src/services/workspace.py": "c1f815ab10aa97b5a44a9981db907fa3eccb464948249d4c49abb678ca8ede27",
+    "src/ui/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/ui/app.py": "f3e1ea72dc3d02b2e8f5c0be7baaa8dc0f1c4bb49d5a18c050783122490c6cc7",
+    "src/ui/human_review.py": "421c37fc84b4e9aa52b01ce9b22fb210eba6eb60e7c3216dd0b8f438fe70f40b",
+    "src/ui/layout.py": "41c9e304cd2cf13b971c625ffb2290797863a4d8f076d03e044a2de907346d44",
+    "src/ui/workspace.py": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517",
+    "src/version_diff/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/version_diff/service.py": "32c6dfcc6928a55af256deb26fd6bde01a2790359a8511151592b8886b3a009a"
+  },
+  "scope": "All source-declared custom HTTP routes in src/api plus public font route; legacy and workspace separated. Gradio/Starlette generated internals are framework routes, not custom business endpoints."
+}

@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "verified_numbers": 122,
+  "source_derived_counts": {
+    "business_tables": 8,
+    "authentication_tables": 3,
+    "total_tables": 11,
+    "table_fields": 88,
+    "workspace_custom_endpoints": 31,
+    "legacy_custom_endpoints": 4,
+    "all_source_custom_endpoints": 35,
+    "agent_nodes": 6,
+    "state_fields": 47
+  },
+  "note": "Source AST/SQLAlchemy metadata and historical JSON values/lines/hashes rederived; no DB/index opened. Custom routes exclude framework-generated Gradio internals."
+}

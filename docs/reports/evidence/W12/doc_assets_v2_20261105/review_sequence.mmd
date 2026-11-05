@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant Client
+  participant API as src/api/workspace.py
+  participant Facade as src/services/workspace.py
+  participant Review as src/services/review.py
+  participant Graph as src/agents/supervisor.py
+  participant Repo as src/persistence/repository.py
+  Client->>API: POST /api/review
+  API->>Facade: review_bytes
+  Facade->>Review: review_bytes
+  Review->>Review: load_contract / preflight
+  Review->>Graph: _run_rules / build_graph(rule_based)
+  Graph-->>Review: real rule_result
+  Review-->>Facade: filtered result + optional LLM advice
+  Facade->>Repo: _record / save_review
+  Repo-->>Facade: persistence status
+  Facade-->>API: result
+  API-->>Client: JSON + X-Persistence-Status

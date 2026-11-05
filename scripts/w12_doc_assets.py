@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from scripts.w11_materials import json_locations,pointer_value,transformed
 
-DEFAULT=ROOT/'docs/reports/evidence/W12/doc_assets_20261105'
+DEFAULT=ROOT/'docs/reports/evidence/W12/doc_assets_v2_20261105'
 
 def encoded(value):return (json.dumps(value,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
 def csv_bytes(rows,fields):
@@ -44,7 +44,8 @@ def model_rows():
             if table:classes[table]=c
         for name,t in sorted(metadata.tables.items()):
             c=classes[name];lines={n.target.id:n.lineno for n in c.body if isinstance(n,ast.AnnAssign) and isinstance(n.target,ast.Name)}
-            tables.append(dict(table=name,group=group,model=c.name,column_count=len(t.columns),source=path,line=c.lineno))
+            unique_keys=sorted([sorted(col.name for col in key.columns) for key in t.constraints if key.__class__.__name__ in ('PrimaryKeyConstraint','UniqueConstraint')])
+            tables.append(dict(table=name,group=group,model=c.name,column_count=len(t.columns),unique_keys=unique_keys,source=path,line=c.lineno))
             for col in t.columns:
                 columns.append(dict(table=name,column=col.name,mysql_type=str(col.type.compile(dialect=dialect())),
                     nullable=col.nullable,primary_key=col.primary_key,unique=bool(col.unique),index=bool(col.index),
@@ -121,7 +122,13 @@ def diagrams(data):
             er.append('    '+kind+' '+c['column']+(' '+flags if flags else ''))
         er+=['  }']
     for c in data['columns']:
-        for target in c['foreign_keys']:er.append('  '+target.split('.')[0]+' ||--o{ '+c['table']+' : '+c['column'])
+        table=next(t for t in data['tables'] if t['table']==c['table'])
+        unique=c['unique'] or [c['column']] in table['unique_keys']
+        parent='|o' if c['nullable'] else '||'
+        child='o|' if unique else 'o{'
+        identification='--' if c['primary_key'] else '..'
+        for target in c['foreign_keys']:
+            er.append('  '+target.split('.')[0]+' '+parent+identification+child+' '+c['table']+' : '+c['column'])
     # Use the HTTP entry; Gradio invokes the same facade directly via its queue.
     references=[('src/api/workspace.py','review'),('src/services/workspace.py','review_bytes'),
                 ('src/services/review.py','review_bytes'),('src/services/review.py','_run_rules'),

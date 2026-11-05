@@ -1,0 +1,12 @@
+table,group,model,column_count,unique_keys,source,line
+contracts,business,Contract,10,"[[""id""]]",src/persistence/models.py,31
+notifications,business,Notification,8,"[[""channel"", ""obligation_id"", ""revision"", ""threshold""], [""id""]]",src/persistence/models.py,104
+obligation_audits,business,ObligationAudit,8,"[[""id""]]",src/persistence/models.py,92
+obligations,business,Obligation,10,"[[""id""]]",src/persistence/models.py,78
+review_findings,business,ReviewFinding,10,"[[""id""]]",src/persistence/models.py,64
+reviews,business,Review,13,"[[""contract_id"", ""review_sequence""], [""id""]]",src/persistence/models.py,46
+schema_migrations,business,SchemaMigration,3,"[[""version""]]",src/persistence/models.py,16
+users,business,User,4,"[[""email""], [""id""]]",src/persistence/models.py,23
+auth_sessions,authentication,AuthSession,6,"[[""id""]]",src/auth/models.py,23
+auth_tokens,authentication,AuthToken,11,"[[""token_hash""]]",src/auth/models.py,33
+auth_user_state,authentication,AuthUserState,5,"[[""user_id""]]",src/auth/models.py,14
