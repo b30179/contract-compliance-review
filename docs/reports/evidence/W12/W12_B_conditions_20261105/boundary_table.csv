@@ -1,0 +1,9 @@
+example,guard_accepted,violated_premises,explanation
+literal_positive,True,,正控制，未否定定理
+missing_negative,False,"P3,P4",缺失覆盖/文本不保留；原守卫也拒绝
+lost_repeat,True,"P3,P5",丢掉出现；源同区重复还违反至多一次额外前提
+added_repeat,True,P3,无输入对应的额外发射
+legal_two_regions,True,,合法跨主体同名字段；区域键必须隔离
+cross_region_stitch,True,"P2,P3,P4",跨区拼接不提供逐出现保区域映射
+noncontiguous_subsequence,True,P4,字符子序列不等于片段内容保持
+short_segment_skipped,True,"P3,P4",短片段跳过不满足全覆盖和内容保持

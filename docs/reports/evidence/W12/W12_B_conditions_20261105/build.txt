@@ -1,0 +1,88 @@
+{
+  "conclusion": "已证（在所列前提下）",
+  "conservation_requires": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "at_most_once_additionally_requires": [
+    "P5"
+  ],
+  "current_OCR_guard_proven": false,
+  "source_sha256": "4802c688c6107217acbc73d09e6cd8b247924b1ffcef6b863605b0d509ca1c48",
+  "boundary_table": [
+    {
+      "example": "literal_positive",
+      "guard_accepted": true,
+      "violated_premises": [],
+      "explanation": "正控制，未否定定理"
+    },
+    {
+      "example": "missing_negative",
+      "guard_accepted": false,
+      "violated_premises": [
+        "P3",
+        "P4"
+      ],
+      "explanation": "缺失覆盖/文本不保留；原守卫也拒绝"
+    },
+    {
+      "example": "lost_repeat",
+      "guard_accepted": true,
+      "violated_premises": [
+        "P3",
+        "P5"
+      ],
+      "explanation": "丢掉出现；源同区重复还违反至多一次额外前提"
+    },
+    {
+      "example": "added_repeat",
+      "guard_accepted": true,
+      "violated_premises": [
+        "P3"
+      ],
+      "explanation": "无输入对应的额外发射"
+    },
+    {
+      "example": "legal_two_regions",
+      "guard_accepted": true,
+      "violated_premises": [],
+      "explanation": "合法跨主体同名字段；区域键必须隔离"
+    },
+    {
+      "example": "cross_region_stitch",
+      "guard_accepted": true,
+      "violated_premises": [
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "explanation": "跨区拼接不提供逐出现保区域映射"
+    },
+    {
+      "example": "noncontiguous_subsequence",
+      "guard_accepted": true,
+      "violated_premises": [
+        "P4"
+      ],
+      "explanation": "字符子序列不等于片段内容保持"
+    },
+    {
+      "example": "short_segment_skipped",
+      "guard_accepted": true,
+      "violated_premises": [
+        "P3",
+        "P4"
+      ],
+      "explanation": "短片段跳过不满足全覆盖和内容保持"
+    }
+  ],
+  "unverified_real_world_premises": [
+    "真实字符出现/区域及ID的可信识别",
+    "几何块与真实出现一一对应",
+    "OCR内容本身正确",
+    "保留集合选择符合业务目的",
+    "生产算法实施P1-P5"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w12_d02_conditions.py",
+    "tests/test_w11_d02_counts.py"
+  ],
+  "exit_code": 0,
+  "initial_collection_error": "ImportError: _geometry_covers_body does not exist; corrected import to actual body_covered_by_geometry; product and assertions unchanged"
+}
