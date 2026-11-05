@@ -94,33 +94,35 @@ def verify_delivery(out):
 
 def build(root,out,materials,date):
     if git(root,'status','--porcelain'):raise ValueError('Require a clean committed snapshot before delivery')
+    archive_date=datetime.strptime(date,'%Y%m%d')
     head=git(root,'rev-parse','HEAD').decode().strip();items=collect(root,materials)
     out.mkdir(parents=True,exist_ok=False)
-    bundle=out/f'W12_{date}_{head[:7]}.bundle';git(root,'bundle','create',str(bundle.resolve()),'--all')
-    verification=bundle_verify(bundle);items.append(('history/'+bundle.name,bundle,'git bundle create --all; HEAD '+head))
+    project_refs=git(root,'for-each-ref','--format=%(refname)','refs/heads','refs/tags').decode('utf-8').splitlines()
+    bundle=out/f'W12_{date}_{head[:7]}.bundle';git(root,'bundle','create',str(bundle.resolve()),*project_refs,'HEAD')
+    verification=bundle_verify(bundle);items.append(('history/'+bundle.name,bundle,'git bundle: all project branches/tags and HEAD, complete ancestors; HEAD '+head))
     archive=out/f'W12_{date}_{head[:7]}_delivery.zip';entries=[]
     with zipfile.ZipFile(archive,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for name,path,source in sorted(items,key=lambda x:x[0]):
             before=path.stat();h=hashlib.sha256();size=0
-            info=zipfile.ZipInfo(name,date_time=(2026,11,5,0,0,0));info.compress_type=zipfile.ZIP_STORED if name.startswith('history/') else zipfile.ZIP_DEFLATED
+            info=zipfile.ZipInfo(name,date_time=(archive_date.year,archive_date.month,archive_date.day,0,0,0));info.compress_type=zipfile.ZIP_STORED if name.startswith('history/') else zipfile.ZIP_DEFLATED
             with path.open('rb') as s,z.open(info,'w',force_zip64=True) as target:
                 for chunk in iter(lambda:s.read(1024*1024),b''):target.write(chunk);h.update(chunk);size+=len(chunk)
             after=path.stat()
             if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns):raise ValueError('Source changed while packaging: '+source)
             entries.append(dict(file=name,source=source,verification='SHA256 of ZIP member bytes',bytes=size,sha256=h.hexdigest()))
-        manifest=dict(head=head,history='all reachable Git refs, verified in empty repository',files=entries)
+        manifest=dict(head=head,history='all project branch/tag ancestors and HEAD, verified in empty repository; Codex internal snapshot refs excluded',files=entries)
         meta=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
         lines=['# DELIVERY_CHECKLIST','',f'冻结HEAD：{head}。完整历史bundle；源码、所有已跟踪reports/evidence、两章现有草稿、开题DOCX/PDF、官方题目与本机运行手册。',
             '','说明书为现有章节草稿，不是定稿。草稿旧表数/端点/页面数字须对照W12资产校准；未替作者修改原文。',
             '运行仍需按手册配置合法数据、离线模型、依赖与本机数据库；生产索引/模型/主venv/业务记录/密钥/无开放授权扫描PDF不入源码快照。',
-            '全历史bundle如实保留历史对象，源码白名单只针对当前快照，不改写旧历史。',
+            '全历史bundle保留项目分支/标签与HEAD的全部祖先，排除软件内部快照引用；源码白名单只针对当前快照，不改写旧历史。',
             '','以下每个payload文件均有来源、校验方式和SHA。清单与manifest不能包含自身SHA：由包外PACKAGE_RECEIPT.json校验两份元数据及ZIP/bundle整体。回执不声明自哈希。',
             '','| 文件 | 来源 | 校验方式 | 字节 | SHA256 |','| --- | --- | --- | ---: | --- |']
         lines += ['| '+r['file']+' | '+r['source'].replace('|','/')+' | '+r['verification']+' | '+str(r['bytes'])+' | '+r['sha256']+' |' for r in entries]
         checklist=('\n'.join(lines)+'\n').encode('utf-8')
         for name,blob in [('FILE_MANIFEST.json',meta),('DELIVERY_CHECKLIST.md',checklist)]:z.writestr(name,blob);(out/name).write_bytes(blob)
     if git(root,'rev-parse','HEAD').decode().strip()!=head or git(root,'status','--porcelain'):raise ValueError('Repository changed during delivery; choose fresh output after resolving')
-    receipt=dict(head=head,bundle_name=bundle.name,zip_name=archive.name,payload_file_count=len(entries),payload_bytes=sum(r['bytes'] for r in entries),
+    receipt=dict(head=head,history_refs=project_refs+['HEAD'],payload_timestamp_policy='normalized to supplied date at midnight, not original file timestamps',bundle_name=bundle.name,zip_name=archive.name,payload_file_count=len(entries),payload_bytes=sum(r['bytes'] for r in entries),
                  archive_member_count=len(entries)+2,archive_uncompressed_bytes=sum(r['bytes'] for r in entries)+len(meta)+len(checklist),zip_bytes=archive.stat().st_size,
                  external_sha256={p.name:sha(p) for p in (bundle,archive,out/'FILE_MANIFEST.json',out/'DELIVERY_CHECKLIST.md')},bundle_verify_output=verification)
     (out/'PACKAGE_RECEIPT.json').write_bytes((json.dumps(receipt,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))

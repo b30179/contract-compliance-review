@@ -1,0 +1,13 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w12_package.py"
+  ],
+  "exit_code": 0,
+  "initial_prototype_attempt": "Rejected before creating output because concurrent untracked pytest evidence made the repository dirty; no files removed/staged to bypass. Retried after its owner committed 3c37b15."
+}
