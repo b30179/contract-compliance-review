@@ -1,0 +1,27 @@
+[
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "scripts/w11_eval_version_diff.py",
+      "--dataset",
+      "data/eval/w11_version_pairs_complete.json",
+      "--label",
+      "W11_C_standard_terms_20261105"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "tests/test_w11_standard_terms.py",
+      "tests/test_w11_version_evaluation.py"
+    ],
+    "exit_code": 0
+  }
+]

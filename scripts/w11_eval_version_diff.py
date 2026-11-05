@@ -48,6 +48,7 @@ def main():
     if not a.label.replace('-','').replace('_','').isalnum():p.error('Safe new label required')
     out=ROOT/'docs/reports/evidence/W9'/a.label
     if out.exists():p.error('New evidence label required')
+    a.dataset=a.dataset.resolve()
     data=json.loads(a.dataset.read_text('utf-8'));result=run(data);result.update(dataset_path=str(a.dataset.relative_to(ROOT)),dataset_sha256=hashlib.sha256(a.dataset.read_bytes()).hexdigest(),product_path='src/version_diff/service.py',product_sha256=hashlib.sha256((ROOT/'src/version_diff/service.py').read_bytes()).hexdigest())
     out.mkdir();(out/'evaluation.json').write_bytes((json.dumps(result,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     stream=io.StringIO(newline='');writer=csv.writer(stream,lineterminator='\n');writer.writerow(['case','category','tp','fp','fn','strict_event_tp','gold_events','predicted_events','analysis'])

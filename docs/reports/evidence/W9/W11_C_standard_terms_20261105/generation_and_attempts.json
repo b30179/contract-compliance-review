@@ -1,0 +1,32 @@
+{
+  "observed_generation_stdout": {
+    "pairs": 28,
+    "atomic_edits": 30,
+    "human_reviewed_pairs": 0,
+    "original_cases_unchanged": true,
+    "dataset_sha256": "37d208e5700da24a1fb66dce2b1f5c114c890ed1e498028dc52ff2a3bf14068c"
+  },
+  "generation_command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/w11_extend_standard_terms.py"
+  ],
+  "provenance": "Generation stdout observed by tool before the next CLI evaluation failed; archived here after repair. This is not a new generation invocation.",
+  "attempts": [
+    {
+      "stage": "first generation",
+      "exit_code": 1,
+      "error": "ValueError: Unique source anchor required: 实质免责约定",
+      "cause": "赔偿句在原文中合法重复两次，拒绝模糊锚点，没有写数据",
+      "fix": "使用含解除合同前缀的唯一原句锚点，不删除原文合法重复"
+    },
+    {
+      "stage": "first evaluation",
+      "exit_code": 1,
+      "error": "ValueError: relative dataset path is not in the subpath of absolute ROOT",
+      "fix": "评测CLI解析数据路径后resolve；指标算法不变"
+    }
+  ],
+  "old_24_case_archive_unchanged": true,
+  "actual_dataset_sha256": "37d208e5700da24a1fb66dce2b1f5c114c890ed1e498028dc52ff2a3bf14068c"
+}
