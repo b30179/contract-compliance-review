@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "sample_origin": "official public procurement disclosures; no synthetic degradation or constructed signatures",
+  "human_annotations_confirmed": 0,
+  "sources": [
+    {
+      "id": "futian-social",
+      "title": "福田街道社会事务工作购买服务项目服务合同",
+      "publisher": "深圳市福田区福田街道办事处",
+      "source_page": "https://www.szft.gov.cn/bmxx/qftjdbsc/tzgg/content/post_9039847.html",
+      "download_url": "https://www.szft.gov.cn/attachment/0/811/811307/9039847.pdf",
+      "sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+      "expected_pages": 5,
+      "publisher_discloses_signed_transaction": true,
+      "transaction_independently_authenticated": false,
+      "material_kind": "officially_disclosed_contract_scan",
+      "license_status": "site_noncommercial_attribution_terms_attachment_rights_unverified",
+      "license_source": "https://www.szft.gov.cn/zf/bqbh/content/post_4100628.html",
+      "license_statement": "已核对福田政府在线版权声明：非商业转载/摘编须注明来源且不得曲解修改；另提示第三方信息权利责任，附件专门再分发授权未独立确认。原PDF不进Git。",
+      "annotations": [
+        {
+          "page": 1,
+          "clause_types": [
+            "parties",
+            "service_scope",
+            "service_purpose",
+            "beneficiaries",
+            "service_content"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 2,
+          "clause_types": [
+            "service_content",
+            "standards",
+            "term",
+            "fee",
+            "payment"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 3,
+          "clause_types": [
+            "rights_obligations",
+            "confidentiality",
+            "liability"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 4,
+          "clause_types": [
+            "liability",
+            "disputes",
+            "modification",
+            "effectiveness"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 5,
+          "clause_types": [
+            "effectiveness",
+            "execution"
+          ],
+          "signature_regions": [
+            {
+              "party": "party_1",
+              "bbox_norm": [
+                0.08,
+                0.24,
+                0.47,
+                0.43
+              ]
+            },
+            {
+              "party": "party_2",
+              "bbox_norm": [
+                0.5,
+                0.24,
+                0.89,
+                0.43
+              ]
+            }
+          ],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        }
+      ]
+    },
+    {
+      "id": "baqis-microscope",
+      "title": "科研仪器设备扫描电子显微镜政府采购合同",
+      "publisher": "北京量子信息科学研究院",
+      "source_page": "https://www.baqis.ac.cn/events/detail/?cid=1668",
+      "download_url": "https://www.baqis.ac.cn/upload/file/20230321/8377a5c8f4734a4bb00eff91050a54dd.pdf",
+      "sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+      "expected_pages": 24,
+      "publisher_discloses_signed_transaction": true,
+      "transaction_independently_authenticated": false,
+      "material_kind": "officially_disclosed_contract_scan",
+      "license_status": "no_open_redistribution_license_confirmed",
+      "license_source": "https://www.baqis.ac.cn/events/detail/?cid=1668",
+      "license_statement": "来源公告声明删除国家秘密、商业秘密后公开；这不是开放许可。未见附件开放再分发许可，原件仅本机保存，不进Git。",
+      "annotations": [
+        {
+          "page": 1,
+          "clause_types": [
+            "cover",
+            "parties",
+            "execution_seal"
+          ],
+          "signature_regions": [
+            {
+              "party": "cover_seal",
+              "bbox_norm": [
+                0.3,
+                0.55,
+                0.79,
+                0.72
+              ]
+            }
+          ],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 2,
+          "clause_types": [
+            "contents"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 3,
+          "clause_types": [
+            "contents"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 4,
+          "clause_types": [
+            "contract_documents",
+            "subject_matter",
+            "amount"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 5,
+          "clause_types": [
+            "price_composition",
+            "payment",
+            "delivery"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 6,
+          "clause_types": [
+            "effectiveness"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 7,
+          "clause_types": [
+            "execution"
+          ],
+          "signature_regions": [
+            {
+              "party": "party_1",
+              "bbox_norm": [
+                0.08,
+                0.09,
+                0.91,
+                0.46
+              ]
+            },
+            {
+              "party": "party_2",
+              "bbox_norm": [
+                0.08,
+                0.47,
+                0.91,
+                0.85
+              ]
+            }
+          ],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 8,
+          "clause_types": [
+            "definitions",
+            "technical_standards",
+            "ownership_risk"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 9,
+          "clause_types": [
+            "intellectual_property",
+            "packaging",
+            "shipping_marks",
+            "delivery"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 10,
+          "clause_types": [
+            "delivery",
+            "insurance",
+            "payment",
+            "technical_documents",
+            "warranty"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 11,
+          "clause_types": [
+            "warranty",
+            "inspection_acceptance"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 12,
+          "clause_types": [
+            "claims",
+            "late_delivery"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 13,
+          "clause_types": [
+            "liquidated_damages",
+            "force_majeure",
+            "taxes"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 14,
+          "clause_types": [
+            "performance_security",
+            "aftersales",
+            "training",
+            "disputes"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 15,
+          "clause_types": [
+            "termination",
+            "bankruptcy",
+            "assignment",
+            "modification"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 16,
+          "clause_types": [
+            "modification",
+            "notices",
+            "measurement_units",
+            "governing_law",
+            "contract_documents"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 17,
+          "clause_types": [
+            "other_terms",
+            "effectiveness"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 18,
+          "clause_types": [
+            "special_definitions",
+            "delivery",
+            "payment"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 19,
+          "clause_types": [
+            "warranty",
+            "inspection_acceptance",
+            "claims"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 20,
+          "clause_types": [
+            "claims",
+            "liquidated_damages",
+            "force_majeure",
+            "taxes",
+            "performance_security",
+            "disputes",
+            "notices"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 21,
+          "clause_types": [
+            "notices_contacts"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 22,
+          "clause_types": [
+            "goods_schedule"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 23,
+          "clause_types": [
+            "delivery",
+            "acceptance",
+            "installation",
+            "training",
+            "aftersales_commitment"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        },
+        {
+          "page": 24,
+          "clause_types": [
+            "warranty",
+            "technical_support",
+            "aftersales_commitment",
+            "contacts"
+          ],
+          "signature_regions": [],
+          "annotation_role": "AI visual inspection (Codex)",
+          "human_review_status": "pending",
+          "coordinate_system": "normalized [x0,y0,x1,y1], PDF page index is 1-based",
+          "box_scope": "party signing block; approximate visual localization, not ink segmentation"
+        }
+      ]
+    }
+  ]
+}

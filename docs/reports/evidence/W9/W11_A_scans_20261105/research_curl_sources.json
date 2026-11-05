@@ -1,0 +1,53 @@
+[
+  {
+    "id": "futian-social",
+    "command": [
+      "curl.exe",
+      "--fail",
+      "--location",
+      "--proto",
+      "=https",
+      "--max-time",
+      "40",
+      "--max-filesize",
+      "25000000",
+      "--output",
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w11-20261105-o9rxufxk\\futian-social.pdf",
+      "--write-out",
+      "%{http_code}",
+      "https://www.szft.gov.cn/attachment/0/811/811307/9039847.pdf"
+    ],
+    "exit_code": 0,
+    "stdout": "200",
+    "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\r\n                                 Dload  Upload  Total   Spent   Left   Speed\r\n\r  0      0   0      0   0      0      0      0           00:01              0\r 19  1.33M  19 271.5k   0      0 99.77k      0   00:13   00:02   00:11 263.4k\r100  1.33M 100  1.33M   0      0 416.4k      0   00:03   00:03         263.4k\r100  1.33M 100  1.33M   0      0 416.3k      0   00:03   00:03         263.4k\r100  1.33M 100  1.33M   0      0 416.3k      0   00:03   00:03         263.4k\r\n",
+    "bytes": 1395841,
+    "sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w11-20261105-o9rxufxk\\futian-social.pdf"
+  },
+  {
+    "id": "futian-copyright",
+    "command": [
+      "curl.exe",
+      "--fail",
+      "--location",
+      "--proto",
+      "=https",
+      "--max-time",
+      "40",
+      "--max-filesize",
+      "25000000",
+      "--output",
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w11-20261105-o9rxufxk\\futian-copyright.html",
+      "--write-out",
+      "%{http_code}",
+      "https://www.szft.gov.cn/zf/bqbh/index.html"
+    ],
+    "exit_code": 0,
+    "stdout": "200",
+    "stderr": "  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\r\n                                 Dload  Upload  Total   Spent   Left   Speed\r\n\r  0      0   0      0   0      0      0      0                              0\r100    221   0    221   0      0   1682      0                              0\r100    221   0    221   0      0   1679      0                              0\r100    221   0    221   0      0   1676      0                              0\r\n",
+    "bytes": 221,
+    "sha256": "ba7a14303e9b28d34799613ee76a398b6caa9541d2629a199081a51fb9b5a31d",
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w11-20261105-o9rxufxk\\futian-copyright.html",
+    "page_text": ""
+  }
+]
