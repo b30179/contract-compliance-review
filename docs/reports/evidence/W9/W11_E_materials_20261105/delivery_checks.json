@@ -1,0 +1,59 @@
+{
+  "baseline": "053d9b8",
+  "task_commits_before_E": [
+    "2b56f4d W11 A: 采集公开合同扫描影像并区分许可与标注来源",
+    "e3b77ae W11 B: 给出D02通用次数守恒反例与条件证明",
+    "d499922 W11 C: 建立24组受控修订定位评测并保留人工复核缺口",
+    "a9cc3dd W11 D: 实测CPU并发资源并保留回放类型遗漏失败证据",
+    "ec157c5 W11 C 补充: 补齐四组实质格式条款并保留原始评测"
+  ],
+  "product_and_requirements_unchanged": true,
+  "existing_tests_modified": [],
+  "forbidden_paths_committed": [],
+  "git_remotes": [],
+  "audit_runs": [
+    {
+      "label": "W11_D_CPU_20261105",
+      "process_receipts": 1,
+      "denied": 0,
+      "runtime_reads": 152,
+      "runtime_writes": 235
+    },
+    {
+      "label": "W11_full_20261105",
+      "process_receipts": 18,
+      "denied": 0,
+      "runtime_reads": 1653,
+      "runtime_writes": 3703
+    },
+    {
+      "label": "W11_final_full_20261105",
+      "process_receipts": 18,
+      "denied": 0,
+      "runtime_reads": 1654,
+      "runtime_writes": 3704
+    }
+  ],
+  "audit_scope": "Python audit events only; not complete native I/O trace. Existing approved validation source/models read-only, fresh fixtures allowed.",
+  "human_annotators_or_physical_scan_operator_provided": false,
+  "multi_gpu_verified": false,
+  "memory_or_process_thread_hard_limit_verified": false,
+  "extra_stepwise_replay_identical": false,
+  "D_probe_exit_code": 1,
+  "final_pytest_exit_code": 0,
+  "final_pytest_passed": 630,
+  "final_pytest_subtests": 261,
+  "material_numeric_verification": {
+    "metric_count": 113,
+    "source_file_count": 9,
+    "errors": [],
+    "uncited_numeric_literals": [],
+    "ok": true,
+    "scope": "All experimental Arabic numbers in this material report; identifiers/chapter numbering/code excluded. Source SHA, JSON pointer, token line, exact value, formatting and chart CSV verified."
+  },
+  "authority_documents": {
+    "official_topic_docx_sha256": "7bb8c3284639f5929b37c59e0fac27c9dda349151b2f82bf0b34919ab8d58930",
+    "original_TASKS_Codex_sha256": "84c8765f41e859695b529b549c42f2e526642740030189d3cbaca93aa99e3df6",
+    "W11_brief_sha256": "047397c4d34a0ac9e8cf99d57fa52cb010905d429d0b55f63049dfbd8a47525b"
+  }
+}

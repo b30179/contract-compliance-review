@@ -1,0 +1,12 @@
+{
+  "stage": "source manifest before starting pytest",
+  "first_wrapper_exit_code": 1,
+  "error_type": "FileNotFoundError",
+  "mistyped_path": "requirements_w4.txt",
+  "actual_configs": [
+    "requirements.txt",
+    "requirements-ocr.txt"
+  ],
+  "pytest_started_in_first_attempt": false,
+  "correction": "Use actual existing config paths; no code, test or environment repair"
+}

@@ -1,0 +1,15 @@
+................................................................................................................................................................. [ 25%]
+.................................................................................................. [ 41%]
+............................................................................................. [ 55%]
+.................................... [ 61%]
+.................................................... [ 69%]
+................................................................................................ [ 85%]
+................................................................... [ 95%]
+...........................                                              [100%]
+============================= slowest 5 durations =============================
+27.81s call     tests/test_rag.py::RagTests::test_native_hnsw_persists_and_queries_in_fresh_process
+19.53s call     tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build
+17.74s call     tests/test_data_integrity.py::DataIntegrityTests::test_schema_and_corpus_union
+11.08s call     tests/test_w3_app.py::AppIntegrationTests::test_cold_real_index_review_and_fresh_service_read
+9.75s call     tests/test_w4_index.py::W4IndexTests::test_background_worker_has_distinct_pid_and_bounded_resources
+630 passed, 261 subtests passed in 210.85s (0:03:30)

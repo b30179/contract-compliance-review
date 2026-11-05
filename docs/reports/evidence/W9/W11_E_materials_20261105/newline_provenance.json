@@ -1,0 +1,37 @@
+{
+  "policy": "Preserve the already archived A/B original console bytes; new LF-only companion copies change line endings only, not numbers or original files. Markdown and C/D/E text authored with LF.",
+  "files": [
+    {
+      "source": "docs/reports/evidence/W9/W11_A_scans_20261105/build.txt",
+      "source_sha256": "a02ab4963d8c30f5f2982680d43d128280a56da1366973ece2a4f61996699d38",
+      "source_crlf_sequences": 1,
+      "normalized_copy": "docs/reports/evidence/W9/W11_E_materials_20261105/text_lf/A_build.txt",
+      "normalized_sha256": "5e1727cab7ec3a2d336397359f4ddae372cf72812b43e881ae104819d9750c98",
+      "original_unchanged": true
+    },
+    {
+      "source": "docs/reports/evidence/W9/W11_A_scans_20261105/pytest.txt",
+      "source_sha256": "88b32891f316664efe6f00f56ba36ae1baaca0102f29a796bb68b9eed034d166",
+      "source_crlf_sequences": 2,
+      "normalized_copy": "docs/reports/evidence/W9/W11_E_materials_20261105/text_lf/A_pytest.txt",
+      "normalized_sha256": "a753f939ae482e4f7fcf12e726b9e104721bdace4ca8db8e61e884f40b5ebe41",
+      "original_unchanged": true
+    },
+    {
+      "source": "docs/reports/evidence/W9/W11_B_D02_20261105/proof.txt",
+      "source_sha256": "21834c7a10e643b6ab9f8f3e6c5d1805e36e2afb8f5bc77c9190f91afdf7c1a5",
+      "source_crlf_sequences": 1,
+      "normalized_copy": "docs/reports/evidence/W9/W11_E_materials_20261105/text_lf/B_proof.txt",
+      "normalized_sha256": "3f78c1483a6b6931cf8177aaa0492cdf4639f0389e55a46b29a419c957db6239",
+      "original_unchanged": true
+    },
+    {
+      "source": "docs/reports/evidence/W9/W11_B_D02_20261105/pytest.txt",
+      "source_sha256": "54e09f06ecc62f3691e077b0389237b971d9c87b9bcf1b826fe7f6b23536465e",
+      "source_crlf_sequences": 2,
+      "normalized_copy": "docs/reports/evidence/W9/W11_E_materials_20261105/text_lf/B_pytest.txt",
+      "normalized_sha256": "f5093fa67bdab6af15cefe32187264c0a8e9699a2baac95eba203511a6992095",
+      "original_unchanged": true
+    }
+  ]
+}
