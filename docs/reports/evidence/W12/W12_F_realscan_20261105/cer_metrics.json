@@ -1,0 +1,160 @@
+{
+ "sample": "官方公开披露的已签合同扫描件（图像页，PDF 文字层 0 字）",
+ "sample_pages": 10,
+ "reference_nature": "视觉模型逐字转写的印刷体正文，非人工金标准",
+ "excluded": "手写签名与手写日期、印章文字、空白下划线字段",
+ "ocr_path": "src/data_loader/ocr_worker.py 结构路（PPStructureV3），与产品同链路",
+ "metric_definition": "scripts/w7_ocr_benchmark.py::cer_metrics；cer 为去空白原始字符错误率，alnum_cer 仅保留中英文数字",
+ "macro_cer": 1.4803,
+ "macro_alnum_cer": 1.0238,
+ "total_reference_chars": 5088,
+ "total_hypothesis_chars": 5082,
+ "source_contracts": [
+  {
+   "file": "futian-social.pdf",
+   "title": "深圳福田区福田街道社会事务工作购买服务项目服务合同（2021）深福田合第435号",
+   "pages": 5,
+   "provenance": "https://www.szft.gov.cn/bmxx/qftjdbsc/tzgg/post_9039847.html"
+  },
+  {
+   "file": "baqis-microscope.pdf",
+   "title": "北京量子信息科学研究院 科研仪器设备扫描电子显微镜 政府采购合同 HCZB2023-028",
+   "pages": 24,
+   "provenance": "https://www.baqis.ac.cn/upload/file/20230321/8377a5c8f4734a4bb00eff91050a54dd.pdf"
+  }
+ ],
+ "caveats": [
+  "参考文本为视觉模型逐字转写，不是人工金标准；人工复核页数仍为 0。",
+  "本项不得表述为「真实扫描件准确率」，只能表述为「公开披露官方合同扫描件上的 OCR 实测」。",
+  "两份原件的开放再分发权未确认，原件与逐页正文只保存在本机，不进 Git。",
+  "评测只覆盖印刷体正文；手写签名、手写日期、印章文字与空白下划线填写栏不计入评测区。"
+ ],
+ "pages": [
+  {
+   "page": "futian-social_p01.png",
+   "source": "深圳福田区福田街道社会事务工作购买服务项目服务合同（2021）深福田合第435号",
+   "seconds": 12.58,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 472,
+   "hypothesis_chars": 472,
+   "cer": 0.0,
+   "alnum_cer": 0.0,
+   "notes": "甲方电话为空白下划线字段，未计入；右边缘骑缝章文字未计入。"
+  },
+  {
+   "page": "futian-social_p03.png",
+   "source": "同上合同 第3页",
+   "seconds": 12.0,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 534,
+   "hypothesis_chars": 533,
+   "cer": 0.7491,
+   "alnum_cer": 0.8316,
+   "notes": "右边缘骑缝章文字未计入。"
+  },
+  {
+   "page": "futian-social_p05.png",
+   "source": "同上合同 第5页 签署页",
+   "seconds": 10.425,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 82,
+   "hypothesis_chars": 84,
+   "cer": 2.439,
+   "alnum_cer": 1.4706,
+   "notes": "手写签名、手写日期与印章文字不计入评测区（在「日期」字段处截断）。"
+  },
+  {
+   "page": "baqis-microscope_p01.png",
+   "source": "北京量子信息科学研究院 科研仪器设备扫描电子显微镜 政府采购合同 HCZB2023-028",
+   "seconds": 10.148,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 86,
+   "hypothesis_chars": 80,
+   "cer": 6.9767,
+   "alnum_cer": 6.3291,
+   "notes": "手写签署日期与红色印章文字不计入评测区（在「签署日期」字段处截断）。"
+  },
+  {
+   "page": "baqis-microscope_p12.png",
+   "source": "同上合同 第12页 通用条款 13/14",
+   "seconds": 17.79,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 852,
+   "hypothesis_chars": 852,
+   "cer": 0.1174,
+   "alnum_cer": 0.128,
+   "notes": ""
+  },
+  {
+   "page": "baqis-microscope_p24.png",
+   "source": "同上合同 第24页 售后承诺与联系方式",
+   "seconds": 14.74,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 778,
+   "hypothesis_chars": 777,
+   "cer": 0.5141,
+   "alnum_cer": 0.2845,
+   "notes": ""
+  },
+  {
+   "page": "futian-social_p02.png",
+   "source": "福田合同 第2页 服务标准与费用支付",
+   "seconds": 12.176,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 601,
+   "hypothesis_chars": 600,
+   "cer": 0.3328,
+   "alnum_cer": 0.1866,
+   "notes": "左边缘淡印章文字未计入；账号/开户行/户名为印刷正文，正常计入。"
+  },
+  {
+   "page": "futian-social_p04.png",
+   "source": "福田合同 第4页 违约责任与争议解决",
+   "seconds": 14.965,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 616,
+   "hypothesis_chars": 616,
+   "cer": 0.1623,
+   "alnum_cer": 0.1773,
+   "notes": "左边缘骑缝章文字未计入。"
+  },
+  {
+   "page": "baqis-microscope_p04.png",
+   "source": "同上合同 第4页 合同书与金额",
+   "seconds": 11.718,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 620,
+   "hypothesis_chars": 621,
+   "cer": 3.0645,
+   "alnum_cer": 0.5814,
+   "notes": "多币种金额与汇率的空白填写栏不计入（原件为下划线空栏，非文字）。"
+  },
+  {
+   "page": "baqis-microscope_p20.png",
+   "source": "同上合同 第20页 违约赔偿与争议解决",
+   "seconds": 12.083,
+   "structure_lost": false,
+   "tables": 0,
+   "reference_chars": 447,
+   "hypothesis_chars": 447,
+   "cer": 0.4474,
+   "alnum_cer": 0.2488,
+   "notes": "右边缘印章不可辨，未计入；页脚页码 17 计入。"
+  }
+ ],
+ "local_artifacts": {
+  "cer_json_sha16": "45aeb3ea05eac036",
+  "hypotheses_29_sha16": "4d071bfab2b8aa49",
+  "cer_script": "D:/Yuki/scripts/_w12_realscan_cer.py",
+  "eval_script": "D:/Yuki/scripts/_w12_realscan_eval.py"
+ }
+}
