@@ -29,6 +29,7 @@ WATCHED_KEYS = ("scenario", "scenario_method", "scenario_confidence", "clauses",
 VOLATILE_KEYS = {"timings", "elapsed_seconds", "started_at_utc", "attempts",
                  "duration_seconds", "generated_at_utc", "timestamp", "query_seconds"}
 TIMING_LINE_PREFIX = "耗时明细"
+TIMING_MARKERS = ("耗时", "perf_counter", "elapsed")
 
 
 def node_functions(mode: str = "rule_based") -> dict[str, Any]:
@@ -92,13 +93,43 @@ def strip_volatile(value: Any) -> Any:
     return value
 
 
+def stable_markdown(markdown: Any) -> str:
+    """Drop measurement lines; every run writes its own timing numbers there."""
+    kept = []
+    for line in str(markdown or "").splitlines():
+        lowered = line.lower()
+        if line.startswith(TIMING_LINE_PREFIX) or any(marker in lowered for marker in TIMING_MARKERS):
+            continue
+        kept.append(line)
+    return "\n".join(kept).rstrip()
+
+
+def diff_lines(left: Any, right: Any, limit: int = 5) -> list[str]:
+    """First differing lines of two payloads, so a mismatch explains itself."""
+    if left == right:
+        return []
+    if isinstance(left, dict) and isinstance(right, dict):
+        left_lines = str(left.get("markdown", "")).splitlines()
+        right_lines = str(right.get("markdown", "")).splitlines()
+    else:
+        left_lines = str(left).splitlines()
+        right_lines = str(right).splitlines()
+    notes: list[str] = []
+    for index in range(max(len(left_lines), len(right_lines))):
+        first = left_lines[index] if index < len(left_lines) else "<缺失>"
+        second = right_lines[index] if index < len(right_lines) else "<缺失>"
+        if first != second:
+            notes.append("第%d行 存档=%r 回放=%r" % (index + 1, first, second))
+        if len(notes) >= limit:
+            break
+    return notes
+
+
 def stable_payload(key: str, value: Any) -> Any:
-    """Comparable view of one state field; the report body keeps its timing line out."""
+    """Comparable view of one state field; the report body keeps its timing lines out."""
     if key == "report_result" and isinstance(value, dict):
-        markdown = value.get("markdown") or ""
-        kept = [line for line in str(markdown).splitlines() if not line.startswith(TIMING_LINE_PREFIX)]
         return {"status": value.get("status"), "message": value.get("message"),
-                "markdown": "\n".join(kept)}
+                "markdown": stable_markdown(value.get("markdown"))}
     return strip_volatile(value)
 
 
@@ -204,7 +235,8 @@ def compare_states(stored: dict[str, Any], replayed: dict[str, Any],
         left = stable_payload(key, stored.get(key))
         right = stable_payload(key, replayed.get(key))
         rows.append({"key": key, "equal": left == right,
-                     "stored": summarize(left), "replayed": summarize(right)})
+                     "stored": summarize(left), "replayed": summarize(right),
+                     "diff_lines": diff_lines(left, right)})
     return rows
 
 

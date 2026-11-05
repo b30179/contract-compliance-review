@@ -87,9 +87,27 @@ class ReplayTests(unittest.TestCase):
             with patch("src.agents.supervisor.clause_extractor", extracted), \
                  patch("src.agents.supervisor.compliance_checker", checked):
                 result = replay_review(path)
-        self.assertTrue(result["identical"], [row for row in result["comparison"] if not row["equal"]])
+        mismatch = [row for row in result["comparison"] if not row["equal"]]
+        self.assertEqual([row["key"] for row in mismatch], [],
+                         [row["diff_lines"] for row in mismatch])
         self.assertEqual(len(result["steps"]), len(NODE_ORDER))
         self.assertIn("单步调试轨迹", result["trace_text"])
+
+    def test_only_measurement_lines_may_differ_in_the_report(self):
+        _, state = self.invoke()
+        stored = dict(state)
+        replayed = dict(state)
+        noisy = json.loads(json.dumps(stored["report_result"]))
+        noisy["markdown"] = noisy["markdown"] + "\n耗时明细（秒，perf_counter）：0.123"
+        stored["report_result"] = noisy
+        rows = compare_states(stored, replayed, ("report_result",))
+        self.assertTrue(rows[0]["equal"], rows[0]["diff_lines"])
+        changed = json.loads(json.dumps(replayed["report_result"]))
+        changed["markdown"] = changed["markdown"].replace("合同", "协议")
+        replayed["report_result"] = changed
+        rows = compare_states(stored, replayed, ("report_result",))
+        self.assertFalse(rows[0]["equal"])
+        self.assertTrue(rows[0]["diff_lines"])
 
 
 if __name__ == "__main__":
