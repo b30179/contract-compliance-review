@@ -1,0 +1,63 @@
+import os,sys,json,time,atexit
+_ROOT=os.path.normcase(os.path.abspath(os.environ['W10_AUDIT_ROOT']))
+_START=int(os.environ['W10_AUDIT_START_NS'])
+_OUT=os.environ['W10_AUDIT_OUTPUT']
+_counts={'runtime_reads':0,'runtime_writes':0,'denied':0}
+_denied=[]
+def _path(p):
+    if not isinstance(p,(str,bytes,os.PathLike)):return ''
+    return os.path.normcase(os.path.realpath(os.fsdecode(p)))
+def _under(p,base):return p==base or p.startswith(base+os.sep)
+_RT=os.path.join(_ROOT,'.runtime')
+_READONLY=[os.path.join(_RT,'ocr-models'),os.path.join(_RT,'ocr-extras'),os.path.join(_RT,'w9','f-service')]
+_CACHES=[os.path.join(_RT,'ocr-workers','cache'),os.path.join(_RT,'ocr-workers','huggingface')]
+_ORIGINAL=os.path.normcase(os.path.abspath(os.environ['W10_ORIGINAL_ROOT']))
+_DENY=[os.path.join(base,'data','indexes') for base in (_ROOT,_ORIGINAL)]+[os.path.join(base,'docs','plans') for base in (_ROOT,_ORIGINAL)]
+_WRITE_DENY=[os.path.join(base,'.venv') for base in (_ROOT,_ORIGINAL)]+[os.path.join(base,'data',n) for base in (_ROOT,_ORIGINAL) for n in ('raw','processed','reviews','scanned')]+[os.path.join(_ORIGINAL,'.runtime')]
+_CONTAINERS={_RT}|{os.path.join(_RT,n) for n in ('tests','tmp','gradio','huggingface','cache','matplotlib','pip','w9','ocr-workers')}|{os.path.join(_RT,'ocr-workers','cache')}
+def _new(p):
+    try:
+        stat=os.stat(p)
+        return getattr(stat,'st_birthtime_ns',stat.st_ctime_ns)>=_START
+    except FileNotFoundError:return True
+def _reject(event,p):
+    _counts['denied']+=1
+    if len(_denied)<30:_denied.append({'event':event,'path':p})
+    raise PermissionError('W10 verification protects original path: '+p)
+def _check(event,p,write=False,container=False):
+    p=_path(p)
+    if not p:return
+    if any(_under(p,b) for b in _DENY):_reject(event,p)
+    if write and event=='os.mkdir' and os.path.isdir(p):return
+    if write and any(_under(p,b) for b in _WRITE_DENY):_reject(event,p)
+    if not _under(p,_RT):return
+    if write:
+        # Existing mkdir is a no-op; Windows tempfile calls io.open(directory, opener=...).
+        # The opener creates a fresh file which emits its own guarded open event.
+        if (container or event=='open') and os.path.isdir(p):return
+        if any(_under(p,b) for b in _READONLY):_reject(event,p)
+        if not _new(p):_reject(event,p)
+        _counts['runtime_writes']+=1
+    else:
+        if p in _CONTAINERS or any(_under(p,b) for b in _READONLY+_CACHES) or _new(p):_counts['runtime_reads']+=1
+        else:_reject(event,p)
+def _audit(event,args):
+    if event=='open':
+        p,mode,flags=args
+        write=(isinstance(mode,str) and any(c in mode for c in 'wax+')) or (isinstance(flags,int) and bool(flags&(os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND)))
+        _check(event,p,write)
+    elif event in ('os.listdir','os.scandir'):_check(event,args[0])
+    elif event=='os.mkdir':_check(event,args[0],True,True)
+    elif event in ('os.remove','os.rmdir','os.chmod','os.utime','os.truncate'):_check(event,args[0],True)
+    elif event in ('os.rename','os.replace'):
+        _check(event,args[0],True);_check(event,args[1],True)
+    elif event in ('os.link','os.symlink'):
+        _check(event,args[0]);_check(event,args[1],True)
+def _done():
+    try:
+        p=os.path.join(_OUT,str(os.getpid())+'.json')
+        with open(p,'w',encoding='utf-8',newline='\n') as stream:
+            json.dump({'pid':os.getpid(),'counts':_counts,'denied_attempts':_denied,'coverage':'Python audit events only; not a complete native I/O trace.'},stream,ensure_ascii=False,indent=2)
+    except Exception:pass
+sys.addaudithook(_audit)
+atexit.register(_done)

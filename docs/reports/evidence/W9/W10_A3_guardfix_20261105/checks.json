@@ -1,0 +1,29 @@
+{
+  "tested_head": "c3bd5ca0ccf7c0bb4d4b4cf6a19a0cb613fa9f5f",
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w3_service.py::W3ServiceTests::test_http_reports_415_413_422_404_and_health_status"
+  ],
+  "exit_code": 0,
+  "seconds": 9.769583300000022,
+  "guard_sha256": "e02c8d63775650b30814de7bb38bcf3b336f626bb6eaff115d7d37a77d992ddb",
+  "scope": "External validation guard only; no application code or assertions changed.",
+  "guard_fix": "Allow no-op mkdir of existing directories and directory placeholders opened with the Windows tempfile custom opener; actual new file opens remain guarded.",
+  "audit_reports": [
+    {
+      "pid": 14396,
+      "counts": {
+        "runtime_reads": 1,
+        "runtime_writes": 2,
+        "denied": 0
+      },
+      "denied_attempts": [],
+      "coverage": "Python audit events only; not a complete native I/O trace."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "check": "bench",
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w9_degraded_bench.py",
+      "--out",
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-c3bd5ca-20261105-4r36ib9r\\checkout\\docs\\reports\\evidence\\W9\\W10_frozen_bench_20261105\\degraded_scan.json"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 669.4155357,
+    "tail": [
+      "{\"variant\": \"noise10\", \"status\": \"success\", \"cer\": 5.389221556886228, \"seconds\": 33.87074709999979, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"rot1\", \"status\": \"success\", \"cer\": 1.1976047904191616, \"seconds\": 24.713338900000053, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"rot2\", \"status\": \"success\", \"cer\": 4.041916167664671, \"seconds\": 22.53186249999999, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"rot2_dskx\", \"status\": \"success\", \"cer\": 4.041916167664671, \"seconds\": 40.36962420000009, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"rot2_dsk\", \"status\": \"success\", \"cer\": 2.245508982035928, \"seconds\": 30.4297588000004, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"phone\", \"status\": \"success\", \"cer\": 3.143712574850299, \"seconds\": 30.252056100000118, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"phone_dsk\", \"status\": \"success\", \"cer\": 3.143712574850299, \"seconds\": 25.823457799999687, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"persp\", \"status\": \"success\", \"cer\": 4.191616766467066, \"seconds\": 27.801422299999558, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"persp_phone\", \"status\": \"success\", \"cer\": 3.44311377245509, \"seconds\": 28.365963700000066, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}",
+      "{\"variant\": \"shadow\", \"status\": \"success\", \"cer\": 4.191616766467066, \"seconds\": 26.991375199999766, \"table_count\": 2, \"heading_present\": true, \"normalized_heading_present\": true}"
+    ],
+    "bench_summary": {
+      "variants": 14,
+      "unique_images": 14,
+      "heading_present_all": true,
+      "protocol_checks": {
+        "gray_single_channel": true,
+        "rotation_controls_distinct": true,
+        "full14_at_least13_unique": true
+      }
+    }
+  }
+]

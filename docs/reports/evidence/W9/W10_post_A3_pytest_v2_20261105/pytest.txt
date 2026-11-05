@@ -1,0 +1,17 @@
+........................................................................................................................F........................................ [ 27%]
+.................................... [ 33%]
+.................................................................................................... [ 50%]
+................................... [ 56%]
+........................................ [ 63%]
+.......................................................... [ 73%]
+...................................... [ 80%]
+...................................................................... [ 92%]
+.............................................                         [100%]
+================================== FAILURES ===================================
+______ ReplayTests.test_replay_review_compares_archive_with_replayed_run ______
+tests\test_w10_replay.py:90: in test_replay_review_compares_archive_with_replayed_run
+    self.assertTrue(result["identical"], [row for row in result["comparison"] if not row["equal"]])
+E   AssertionError: False is not true : [{'key': 'report_result', 'equal': False, 'stored': {'status': 'success', 'keys': ['markdown', 'message', 'status']}, 'replayed': {'status': 'success', 'keys': ['markdown', 'message', 'status']}}]
+=========================== short test summary info ===========================
+FAILED tests/test_w10_replay.py::ReplayTests::test_replay_review_compares_archive_with_replayed_run
+1 failed, 582 passed, 257 subtests passed in 202.72s (0:03:22)

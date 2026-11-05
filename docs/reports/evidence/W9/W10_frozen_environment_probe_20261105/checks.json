@@ -1,0 +1,38 @@
+{
+  "tested_head": "c3bd5ca0ccf7c0bb4d4b4cf6a19a0cb613fa9f5f",
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_rag.py::RagTests::test_raw_root_and_children_are_rejected_before_any_write",
+    "tests/test_w3_llm.py::LLMTests::test_rule_mode_cli_default_is_offline_and_no_keys_in_output"
+  ],
+  "exit_code": 0,
+  "seconds": 19.434726100000262,
+  "scope": "Frozen checkout environment repaired only: physical raw-data copy and existing venv reuse alias; no source or tests edited.",
+  "audit_reports": [
+    {
+      "pid": 26788,
+      "counts": {
+        "runtime_reads": 0,
+        "runtime_writes": 0,
+        "denied": 0
+      },
+      "denied_attempts": [],
+      "coverage": "Python audit events only; not a complete native I/O trace."
+    },
+    {
+      "pid": 31752,
+      "counts": {
+        "runtime_reads": 12,
+        "runtime_writes": 22,
+        "denied": 0
+      },
+      "denied_attempts": [],
+      "coverage": "Python audit events only; not a complete native I/O trace."
+    }
+  ]
+}

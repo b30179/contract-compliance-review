@@ -1,0 +1,1005 @@
+{
+  "scope": "Python audit events only; terminated native children may not write atexit summaries, so this is not complete native I/O tracing.",
+  "reports": {
+    "audit": [
+      {
+        "pid": 10016,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 15236,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 17668,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 24,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 1840,
+        "counts": {
+          "runtime_reads": 1571,
+          "runtime_writes": 3645,
+          "denied": 142
+        },
+        "denied_attempts": [
+          {
+            "event": "open",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\tmp"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          },
+          {
+            "event": "os.mkdir",
+            "path": "d:\\zm\\基于多agent协作的合同合规审查系统\\.runtime\\gradio\\vibe_edit_history"
+          }
+        ],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 18904,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 18988,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 6,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 19660,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 25536,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 26496,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 26804,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 24,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 28420,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 29760,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 31760,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32260,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32484,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 33128,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 33676,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 4068,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 4148,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 24,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-targeted": [
+      {
+        "pid": 14396,
+        "counts": {
+          "runtime_reads": 1,
+          "runtime_writes": 2,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-v2": [
+      {
+        "pid": 10376,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 13140,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 16644,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 20116,
+        "counts": {
+          "runtime_reads": 1574,
+          "runtime_writes": 3615,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 20208,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 23616,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 24696,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 26380,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 26668,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 6,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 26756,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 26876,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 29412,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 31444,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32500,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32696,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 3572,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 4636,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 5824,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 9552,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-frozen-pytest": [
+      {
+        "pid": 10224,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 10960,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 11584,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 6,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 14948,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 15032,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 15696,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 16248,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 16952,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 19304,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 19764,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 20068,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 23932,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 28996,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 30356,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32568,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32936,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 33776,
+        "counts": {
+          "runtime_reads": 1571,
+          "runtime_writes": 3621,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 6268,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-frozen-probe": [
+      {
+        "pid": 26788,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 31752,
+        "counts": {
+          "runtime_reads": 12,
+          "runtime_writes": 22,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-frozen-pytest-v2": [
+      {
+        "pid": 11472,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 14088,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 6,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 16868,
+        "counts": {
+          "runtime_reads": 3,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 17888,
+        "counts": {
+          "runtime_reads": 1571,
+          "runtime_writes": 3611,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 18292,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 24068,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 28780,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 29600,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 30544,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 30736,
+        "counts": {
+          "runtime_reads": 6,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32932,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 33308,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 33380,
+        "counts": {
+          "runtime_reads": 4,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 4316,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 4856,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 5244,
+        "counts": {
+          "runtime_reads": 7,
+          "runtime_writes": 20,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 5528,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 6360,
+        "counts": {
+          "runtime_reads": 5,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 7196,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-frozen-bench": [
+      {
+        "pid": 24164,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 33360,
+        "counts": {
+          "runtime_reads": 104,
+          "runtime_writes": 86,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-latest-replay": [
+      {
+        "pid": 29052,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ],
+    "audit-frozen-latest-bench": [
+      {
+        "pid": 31204,
+        "counts": {
+          "runtime_reads": 0,
+          "runtime_writes": 0,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      },
+      {
+        "pid": 32008,
+        "counts": {
+          "runtime_reads": 104,
+          "runtime_writes": 86,
+          "denied": 0
+        },
+        "denied_attempts": [],
+        "coverage": "Python audit events only; not a complete native I/O trace."
+      }
+    ]
+  },
+  "original_validation_snapshot_digest_after_all_runs": {
+    "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+    "files": 7,
+    "bytes": 409526302
+  },
+  "original_raw_digest_after_all_runs": {
+    "sha256": "1416991350c52ce5ea66f563616012fb8a5860113d4d9ff61d6ed9886f268c6d",
+    "files": 1086,
+    "bytes": 134081209
+  },
+  "temporary_worktree_cleanup": {
+    "frozen_root": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\contract-w10-c3bd5ca-20261105-4r36ib9r\\checkout",
+    "source_head": "cd7a4d8de006d6653539a63b5bbff52c91ab2913",
+    "removed": true,
+    "junctions_detached": [
+      ".venv",
+      "data\\processed",
+      "data\\scanned",
+      ".runtime\\ocr-extras",
+      ".runtime\\ocr-models"
+    ],
+    "unexpected_reparse_points": [],
+    "exit_code": 0,
+    "output": "",
+    "original_validation_snapshot_unchanged_after_cleanup": true,
+    "original_raw_unchanged_after_cleanup": true
+  },
+  "old_models_and_main_venv_read_only": true,
+  "production_index_access": false,
+  "docs_plans_content_access": false,
+  "no_full_index_build": true
+}

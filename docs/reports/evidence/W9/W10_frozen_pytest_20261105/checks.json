@@ -1,0 +1,27 @@
+[
+  {
+    "check": "pytest",
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 253.21064090000027,
+    "tail": [
+      "C:\\Program Files\\Python311\\Lib\\subprocess.py:1026: in __init__",
+      "    self._execute_child(args, executable, preexec_fn, close_fds,",
+      "C:\\Program Files\\Python311\\Lib\\subprocess.py:1538: in _execute_child",
+      "    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,",
+      "E   FileNotFoundError: [WinError 2] 系统找不到指定的文件。",
+      "=========================== short test summary info ===========================",
+      "SUBFAILED(index_root=WindowsPath('C:/Users/MrMW/AppData/Local/Temp/contract-w10-c3bd5ca-20261105-4r36ib9r/checkout/data/raw')) tests/test_rag.py::RagTests::test_raw_root_and_children_are_rejected_before_any_write",
+      "SUBFAILED(index_root=WindowsPath('C:/Users/MrMW/AppData/Local/Temp/contract-w10-c3bd5ca-20261105-4r36ib9r/checkout/data/raw/forbidden-rag-test')) tests/test_rag.py::RagTests::test_raw_root_and_children_are_rejected_before_any_write",
+      "FAILED tests/test_w3_llm.py::LLMTests::test_rule_mode_cli_default_is_offline_and_no_keys_in_output",
+      "3 failed, 577 passed, 255 subtests passed in 242.36s (0:04:02)"
+    ]
+  }
+]

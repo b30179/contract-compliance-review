@@ -1,0 +1,27 @@
+{
+  "tested_head": "cd7a4d8de006d6653539a63b5bbff52c91ab2913",
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w10_replay.py"
+  ],
+  "exit_code": 0,
+  "seconds": 15.22538059999988,
+  "audit_reports": [
+    {
+      "pid": 29052,
+      "counts": {
+        "runtime_reads": 0,
+        "runtime_writes": 0,
+        "denied": 0
+      },
+      "denied_attempts": [],
+      "coverage": "Python audit events only; not a complete native I/O trace."
+    }
+  ],
+  "scope": "Independently verify the concurrently committed replay tests before final native bench; no source changes."
+}
