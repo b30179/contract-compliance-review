@@ -1,0 +1,16 @@
+{
+  "generate_command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/w11_make_version_pairs.py"
+  ],
+  "generate_exit": 0,
+  "evaluation_command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/w11_eval_version_diff.py",
+    "--label",
+    "W11_C_version_diff_20261105"
+  ],
+  "evaluation_exit": 0
+}

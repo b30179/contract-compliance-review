@@ -1,0 +1,1586 @@
+{
+  "pair_count": 24,
+  "metrics": {
+    "tp": 47,
+    "fp": 1,
+    "fn": 1,
+    "tn": 21069,
+    "line_cells": 21118,
+    "strict_event_tp": 21,
+    "gold_events": 26,
+    "predicted_events": 24,
+    "localization_accuracy": 0.9999052940619377,
+    "precision": 0.9791666666666666,
+    "recall": 0.9791666666666666,
+    "false_positive_rate": 4.746084480303749e-05,
+    "strict_event_precision": 0.875,
+    "strict_event_recall": 0.8076923076923077
+  },
+  "pairs_with_line_errors": 1,
+  "pairs_with_strict_boundary_errors": 3,
+  "annotation_scope": "Controlled edit ledger with pending human review; not a human-gold evaluation or real business revision corpus.",
+  "human_reviewed_pairs": 0,
+  "metric_policy": {
+    "unit": "(side, zero-based line index), both versions counted; half-open intervals",
+    "localization_accuracy": "(TP+TN)/(TP+FP+FN+TN); unchanged lines can inflate this value, so precision/recall/FP and strict-boundary metrics are reported together",
+    "precision": "TP/(TP+FP)",
+    "recall": "TP/(TP+FN)",
+    "false_positive_rate": "FP/(FP+TN)",
+    "strict_event_match": "one-to-one equality of change type and both half-open line ranges, no fuzzy tolerance",
+    "zero_denominators": "empty precision/recall=1; empty false-positive rate=0"
+  },
+  "cases": [
+    {
+      "id": "amount-01",
+      "category": "amount",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "amount-01-1",
+          "category": "amount",
+          "change": "modified",
+          "left_char_start": 355,
+          "left_char_end": 355,
+          "right_char_start": 355,
+          "right_char_end": 362,
+          "left_start": 40,
+          "left_end": 41,
+          "right_start": 40,
+          "right_end": 41,
+          "before": "",
+          "after": "人民币伍万元整"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 40,
+          "left_end": 41,
+          "right_start": 40,
+          "right_end": 41,
+          "left_text": "合计含税总价人民币大写：\n",
+          "right_text": "合计含税总价人民币大写：人民币伍万元整\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "填入的是受控实验金额/税率，不是真实业务事实",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "amount-02",
+      "category": "amount",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "amount-02-1",
+          "category": "amount",
+          "change": "modified",
+          "left_char_start": 371,
+          "left_char_end": 371,
+          "right_char_start": 371,
+          "right_char_end": 379,
+          "left_start": 41,
+          "left_end": 42,
+          "right_start": 41,
+          "right_end": 42,
+          "before": "",
+          "after": "50000.00"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 41,
+          "left_end": 42,
+          "right_start": 41,
+          "right_end": 42,
+          "left_text": "\t\t\t\t        小写：\n",
+          "right_text": "\t\t\t\t        小写：50000.00\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "填入的是受控实验金额/税率，不是真实业务事实",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "amount-03",
+      "category": "amount",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "amount-03-1",
+          "category": "amount",
+          "change": "modified",
+          "left_char_start": 2069,
+          "left_char_end": 2069,
+          "right_char_start": 2069,
+          "right_char_end": 2077,
+          "left_start": 183,
+          "left_end": 184,
+          "right_start": 183,
+          "right_end": 184,
+          "before": "",
+          "after": "10000.00"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 183,
+          "left_end": 184,
+          "right_start": 183,
+          "right_end": 184,
+          "left_text": "元\n",
+          "right_text": "10000.00元\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "填入的是受控实验金额/税率，不是真实业务事实",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "amount-04",
+      "category": "amount",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "amount-04-1",
+          "category": "amount",
+          "change": "modified",
+          "left_char_start": 2467,
+          "left_char_end": 2467,
+          "right_char_start": 2467,
+          "right_char_end": 2469,
+          "left_start": 212,
+          "left_end": 213,
+          "right_start": 212,
+          "right_end": 213,
+          "before": "",
+          "after": "13"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 212,
+          "left_end": 213,
+          "right_start": 212,
+          "right_end": 213,
+          "left_text": "%。\n",
+          "right_text": "13%。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "填入的是受控实验金额/税率，不是真实业务事实",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "date-01",
+      "category": "date",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "date-01-1",
+          "category": "date",
+          "change": "modified",
+          "left_char_start": 1044,
+          "left_char_end": 1044,
+          "right_char_start": 1044,
+          "right_char_end": 1048,
+          "left_start": 97,
+          "left_end": 98,
+          "right_start": 97,
+          "right_end": 98,
+          "before": "",
+          "after": "2027"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 97,
+          "left_end": 98,
+          "right_start": 97,
+          "right_end": 98,
+          "left_text": "年\n",
+          "right_text": "2027年\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "实验供货起年",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "date-02",
+      "category": "date",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "date-02-1",
+          "category": "date",
+          "change": "modified",
+          "left_char_start": 1051,
+          "left_char_end": 1051,
+          "right_char_start": 1051,
+          "right_char_end": 1055,
+          "left_start": 100,
+          "left_end": 101,
+          "right_start": 100,
+          "right_end": 101,
+          "before": "",
+          "after": "2028"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 100,
+          "left_end": 101,
+          "right_start": 100,
+          "right_end": 101,
+          "left_text": "年\n",
+          "right_text": "2028年\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "实验供货止年",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "date-03",
+      "category": "date",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "date-03-1",
+          "category": "date",
+          "change": "modified",
+          "left_char_start": 5539,
+          "left_char_end": 5539,
+          "right_char_start": 5539,
+          "right_char_end": 5548,
+          "left_start": 413,
+          "left_end": 414,
+          "right_start": 413,
+          "right_end": 414,
+          "before": "",
+          "after": "2027年1月2日"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 413,
+          "left_end": 414,
+          "right_start": 413,
+          "right_end": 414,
+          "left_text": "签订时间：\n",
+          "right_text": "签订时间：2027年1月2日\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "实验日期，非签署事实",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "date-04",
+      "category": "date",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "date-04-1",
+          "category": "date",
+          "change": "modified",
+          "left_char_start": 1724,
+          "left_char_end": 1724,
+          "right_char_start": 1724,
+          "right_char_end": 1726,
+          "left_start": 158,
+          "left_end": 159,
+          "right_start": 158,
+          "right_end": 159,
+          "before": "",
+          "after": "15"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 158,
+          "left_end": 159,
+          "right_start": 158,
+          "right_end": 159,
+          "left_text": "日\n",
+          "right_text": "15日\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "实验月度对账日",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "liability-01",
+      "category": "liability",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "liability-01-1",
+          "category": "liability",
+          "change": "modified",
+          "left_char_start": 4078,
+          "left_char_end": 4099,
+          "right_char_start": 4078,
+          "right_char_end": 4101,
+          "left_start": 287,
+          "left_end": 288,
+          "right_start": 287,
+          "right_end": 288,
+          "before": "违约方应承担违约责任并赔偿守约方的全部损失",
+          "after": "违约方应承担违约责任并赔偿守约方的实际直接损失"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 287,
+          "left_end": 288,
+          "right_start": 287,
+          "right_end": 288,
+          "left_text": "甲乙双方均应全面履行本合同的约定，否则即为违约，除本合同另有约定外，违约方应承担违约责任并赔偿守约方的全部损失。\n",
+          "right_text": "甲乙双方均应全面履行本合同的约定，否则即为违约，除本合同另有约定外，违约方应承担违约责任并赔偿守约方的实际直接损失。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "liability-02",
+      "category": "liability",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "liability-02-1",
+          "category": "liability",
+          "change": "modified",
+          "left_char_start": 4181,
+          "left_char_end": 4189,
+          "right_char_start": 4181,
+          "right_char_end": 4191,
+          "left_start": 292,
+          "left_end": 293,
+          "right_start": 292,
+          "right_end": 293,
+          "before": "甲方有权解除合同",
+          "after": "甲方无权单方解除合同"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 292,
+          "left_end": 293,
+          "right_start": 292,
+          "right_end": 293,
+          "left_text": "日的，甲方有权解除合同，\n",
+          "right_text": "日的，甲方无权单方解除合同，\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "liability-03",
+      "category": "liability",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "liability-03-1",
+          "category": "liability",
+          "change": "modified",
+          "left_char_start": 4299,
+          "left_char_end": 4304,
+          "right_char_start": 4299,
+          "right_char_end": 4304,
+          "left_start": 302,
+          "left_end": 303,
+          "right_start": 302,
+          "right_end": 303,
+          "before": "每发生一次",
+          "after": "每累计三次"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 302,
+          "left_end": 303,
+          "right_start": 302,
+          "right_end": 303,
+          "left_text": "数量等不符合合同的约定，每发生一次，乙方应按照该批次货物总价的\n",
+          "right_text": "数量等不符合合同的约定，每累计三次，乙方应按照该批次货物总价的\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "liability-04",
+      "category": "liability",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "liability-04-1",
+          "category": "liability",
+          "change": "modified",
+          "left_char_start": 4247,
+          "left_char_end": 4270,
+          "right_char_start": 4247,
+          "right_char_end": 4258,
+          "left_start": 298,
+          "left_end": 299,
+          "right_start": 298,
+          "right_end": 299,
+          "before": "违约金不足以弥补甲方损失的，还应赔偿甲方损失。",
+          "after": "违约金为全部赔偿上限。"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 298,
+          "left_end": 299,
+          "right_start": 298,
+          "right_end": 299,
+          "left_text": "向甲方支付违约金。违约金不足以弥补甲方损失的，还应赔偿甲方损失。\n",
+          "right_text": "向甲方支付违约金。违约金为全部赔偿上限。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "formatting-01",
+      "category": "formatting",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "formatting-01-1",
+          "category": "formatting",
+          "change": "modified",
+          "left_char_start": 2986,
+          "left_char_end": 2994,
+          "right_char_start": 2986,
+          "right_char_end": 2997,
+          "left_start": 243,
+          "left_end": 244,
+          "right_start": 243,
+          "right_end": 244,
+          "before": "5.1.4 甲方",
+          "after": "5.1.4    甲方"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 243,
+          "left_end": 244,
+          "right_start": 243,
+          "right_end": 244,
+          "left_text": "5.1.4 甲方应对乙\n",
+          "right_text": "5.1.4    甲方应对乙\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "formatting-02",
+      "category": "formatting",
+      "metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 881,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "formatting-02-1",
+          "category": "formatting",
+          "change": "modified",
+          "left_char_start": 166,
+          "left_char_end": 176,
+          "right_char_start": 166,
+          "right_char_end": 177,
+          "left_start": 18,
+          "left_end": 19,
+          "right_start": 18,
+          "right_end": 20,
+          "before": "甲乙双方在自愿、平等",
+          "after": "甲乙双方在自愿、\n平等"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 18,
+          "left_end": 19,
+          "right_start": 18,
+          "right_end": 20,
+          "left_text": "依照《中华人民共和国民法典》《中华人民共和国建筑法》等相关法律法规的规定，甲乙双方在自愿、平等、公平、诚实信用的基础上，就甲方向乙方采购预拌混凝土矿物掺合料（以下简称为矿物掺合料）事宜，经双方协商一致，订立本合同。\n",
+          "right_text": "依照《中华人民共和国民法典》《中华人民共和国建筑法》等相关法律法规的规定，甲乙双方在自愿、\n平等、公平、诚实信用的基础上，就甲方向乙方采购预拌混凝土矿物掺合料（以下简称为矿物掺合料）事宜，经双方协商一致，订立本合同。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "内容不变的行分割",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "formatting-03",
+      "category": "formatting",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 880,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "formatting-03-1",
+          "category": "formatting",
+          "change": "modified",
+          "left_char_start": 237,
+          "left_char_end": 241,
+          "right_char_start": 237,
+          "right_char_end": 242,
+          "left_start": 19,
+          "left_end": 20,
+          "right_start": 19,
+          "right_end": 20,
+          "before": "第一条\n",
+          "after": "第一条\r\n"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "modified",
+          "left_start": 19,
+          "left_end": 20,
+          "right_start": 19,
+          "right_end": 20,
+          "left_text": "第一条\n",
+          "right_text": "第一条\r\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "换行编码变化；按字节比较是修改，未称语义变化",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "formatting-04",
+      "category": "formatting",
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 880,
+        "line_cells": 881,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "formatting-04-1",
+          "category": "formatting",
+          "change": "added",
+          "left_char_start": 3728,
+          "left_char_end": 3728,
+          "right_char_start": 3728,
+          "right_char_end": 3729,
+          "left_start": 272,
+          "left_end": 272,
+          "right_start": 272,
+          "right_end": 273,
+          "before": "",
+          "after": "\n"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "added",
+          "left_start": 272,
+          "left_end": 272,
+          "right_start": 272,
+          "right_end": 273,
+          "left_text": "",
+          "right_text": "\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 13
+      },
+      "notes": [],
+      "case_design_note": "新增空白行，无新增业务约定",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_add-01",
+      "category": "clause_add",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 880,
+        "line_cells": 882,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "clause_add-01-1",
+          "category": "clause_add",
+          "change": "added",
+          "left_char_start": 4641,
+          "left_char_end": 4641,
+          "right_char_start": 4641,
+          "right_char_end": 4667,
+          "left_start": 339,
+          "left_end": 339,
+          "right_start": 339,
+          "right_end": 341,
+          "before": "",
+          "after": "第七条之一\n实验追加条款：本段仅用于版本定位评测。\n"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "added",
+          "left_start": 339,
+          "left_end": 339,
+          "right_start": 339,
+          "right_end": 341,
+          "left_text": "",
+          "right_text": "第七条之一\n实验追加条款：本段仅用于版本定位评测。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 1,
+        "removed": 0,
+        "modified": 0,
+        "unchanged": 13
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_add-02",
+      "category": "clause_add",
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 880,
+        "line_cells": 881,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "clause_add-02-1",
+          "category": "clause_add",
+          "change": "added",
+          "left_char_start": 614,
+          "left_char_end": 614,
+          "right_char_start": 614,
+          "right_char_end": 633,
+          "left_start": 70,
+          "left_end": 70,
+          "right_start": 70,
+          "right_end": 71,
+          "before": "",
+          "after": "实验补充：双方另行核验材料检测报告。\n"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "added",
+          "left_start": 70,
+          "left_end": 70,
+          "right_start": 70,
+          "right_end": 71,
+          "left_text": "",
+          "right_text": "实验补充：双方另行核验材料检测报告。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_add-03",
+      "category": "clause_add",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 880,
+        "line_cells": 882,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 0,
+        "gold_events": 2,
+        "predicted_events": 1,
+        "strict_event_recall": 0.0,
+        "exact_event_set": false
+      },
+      "gold": [
+        {
+          "edit_id": "clause_add-03-1",
+          "category": "clause_add",
+          "change": "added",
+          "left_char_start": 4641,
+          "left_char_end": 4641,
+          "right_char_start": 4641,
+          "right_char_end": 4655,
+          "left_start": 339,
+          "left_end": 339,
+          "right_start": 339,
+          "right_end": 340,
+          "before": "",
+          "after": "实验追加甲：此为受控编辑。\n"
+        },
+        {
+          "edit_id": "clause_add-03-2",
+          "category": "clause_add",
+          "change": "added",
+          "left_char_start": 4641,
+          "left_char_end": 4641,
+          "right_char_start": 4655,
+          "right_char_end": 4670,
+          "left_start": 339,
+          "left_end": 339,
+          "right_start": 340,
+          "right_end": 341,
+          "before": "",
+          "after": "实验追加乙：不构成真实修订。\n"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "added",
+          "left_start": 339,
+          "left_end": 339,
+          "right_start": 339,
+          "right_end": 341,
+          "left_text": "",
+          "right_text": "实验追加甲：此为受控编辑。\n实验追加乙：不构成真实修订。\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [
+        "行覆盖相同，但原子编辑与连续差异块的边界/分组合并不同；不是漏掉字符的证明。"
+      ],
+      "case_design_note": "相邻原子编辑可能被UI合并成一个连续块",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_add-04",
+      "category": "clause_add",
+      "metrics": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "tn": 879,
+        "line_cells": 881,
+        "localization_accuracy": 0.9977298524404086,
+        "precision": 0.0,
+        "recall": 0.0,
+        "false_positive_rate": 0.0011363636363636363,
+        "strict_event_tp": 0,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 0.0,
+        "exact_event_set": false
+      },
+      "gold": [
+        {
+          "edit_id": "clause_add-04-1",
+          "category": "clause_add",
+          "change": "added",
+          "left_char_start": 5540,
+          "left_char_end": 5540,
+          "right_char_start": 5540,
+          "right_char_end": 5546,
+          "left_start": 414,
+          "left_end": 414,
+          "right_start": 414,
+          "right_end": 415,
+          "before": "",
+          "after": "签订时间：\n"
+        }
+      ],
+      "predicted": [
+        {
+          "change": "added",
+          "left_start": 415,
+          "left_end": 415,
+          "right_start": 415,
+          "right_end": 416,
+          "left_text": "",
+          "right_text": "签订时间：\n"
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [
+        "标记行位置与受控编辑台账不一致；重复文本可能有等价对齐，需逐例人工复核。"
+      ],
+      "case_design_note": "重复标签的插入位置存在文本对齐歧义",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_remove-01",
+      "category": "clause_remove",
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 879,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "clause_remove-01-1",
+          "category": "clause_remove",
+          "change": "removed",
+          "left_char_start": 3960,
+          "left_char_end": 3985,
+          "right_char_start": 3960,
+          "right_char_end": 3960,
+          "left_start": 282,
+          "left_end": 283,
+          "right_start": 282,
+          "right_end": 282,
+          "before": "6.3.4不得以损害对方利益的方式使用保密信息。\n",
+          "after": ""
+        }
+      ],
+      "predicted": [
+        {
+          "change": "removed",
+          "left_start": 282,
+          "left_end": 283,
+          "right_start": 282,
+          "right_end": 282,
+          "left_text": "6.3.4不得以损害对方利益的方式使用保密信息。\n",
+          "right_text": ""
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_remove-02",
+      "category": "clause_remove",
+      "metrics": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 868,
+        "line_cells": 874,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "clause_remove-02-1",
+          "category": "clause_remove",
+          "change": "removed",
+          "left_char_start": 4755,
+          "left_char_end": 4965,
+          "right_char_start": 4755,
+          "right_char_end": 4755,
+          "left_start": 350,
+          "left_end": 356,
+          "right_start": 350,
+          "right_end": 350,
+          "before": "第九条\n不可抗力\n9.1在本合同履行过程中，不可抗力的范围包括：地震、台风、暴雨、火灾、战争、新冠疫情，以及其他不能预见、不能避免、不能克服的客观事件。\n9.\n2遇有不可抗力的一方，应立即以书面形式通知另一方，并在\n日内提供不可抗力详情以及本合同不能履行或部分不能履行或者需要延期履行的理由的有效证明文件，按该不可抗力事件对履行本合同的影响程度，由双方协商决定是否解除本合同，或者部分免除履行本合同或对本合同进行变更。\n",
+          "after": ""
+        }
+      ],
+      "predicted": [
+        {
+          "change": "removed",
+          "left_start": 350,
+          "left_end": 356,
+          "right_start": 350,
+          "right_end": 350,
+          "left_text": "第九条\n不可抗力\n9.1在本合同履行过程中，不可抗力的范围包括：地震、台风、暴雨、火灾、战争、新冠疫情，以及其他不能预见、不能避免、不能克服的客观事件。\n9.\n2遇有不可抗力的一方，应立即以书面形式通知另一方，并在\n日内提供不可抗力详情以及本合同不能履行或部分不能履行或者需要延期履行的理由的有效证明文件，按该不可抗力事件对履行本合同的影响程度，由双方协商决定是否解除本合同，或者部分免除履行本合同或",
+          "right_text": ""
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 1,
+        "modified": 0,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_remove-03",
+      "category": "clause_remove",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 876,
+        "line_cells": 878,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 0,
+        "gold_events": 2,
+        "predicted_events": 1,
+        "strict_event_recall": 0.0,
+        "exact_event_set": false
+      },
+      "gold": [
+        {
+          "edit_id": "clause_remove-03-1",
+          "category": "clause_remove",
+          "change": "removed",
+          "left_char_start": 3888,
+          "left_char_end": 3919,
+          "right_char_start": 3888,
+          "right_char_end": 3888,
+          "left_start": 280,
+          "left_end": 281,
+          "right_start": 280,
+          "right_end": 280,
+          "before": "6.3.2不得将保密信息的全部或部分以任何方式向第三方披露；\n",
+          "after": ""
+        },
+        {
+          "edit_id": "clause_remove-03-2",
+          "category": "clause_remove",
+          "change": "removed",
+          "left_char_start": 3919,
+          "left_char_end": 3960,
+          "right_char_start": 3888,
+          "right_char_end": 3888,
+          "left_start": 281,
+          "left_end": 282,
+          "right_start": 280,
+          "right_end": 280,
+          "before": "6.3.3不得将所获悉的保密信息以任何方式用于与本委托事项无关的其他用途或目的；\n",
+          "after": ""
+        }
+      ],
+      "predicted": [
+        {
+          "change": "removed",
+          "left_start": 280,
+          "left_end": 282,
+          "right_start": 280,
+          "right_end": 280,
+          "left_text": "6.3.2不得将保密信息的全部或部分以任何方式向第三方披露；\n6.3.3不得将所获悉的保密信息以任何方式用于与本委托事项无关的其他用途或目的；\n",
+          "right_text": ""
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [
+        "行覆盖相同，但原子编辑与连续差异块的边界/分组合并不同；不是漏掉字符的证明。"
+      ],
+      "case_design_note": "相邻原子删除与连续块粒度不同",
+      "human_review_status": "pending"
+    },
+    {
+      "id": "clause_remove-04",
+      "category": "clause_remove",
+      "metrics": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 878,
+        "line_cells": 879,
+        "localization_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0,
+        "strict_event_tp": 1,
+        "gold_events": 1,
+        "predicted_events": 1,
+        "strict_event_recall": 1.0,
+        "exact_event_set": true
+      },
+      "gold": [
+        {
+          "edit_id": "clause_remove-04-1",
+          "category": "clause_remove",
+          "change": "removed",
+          "left_char_start": 5540,
+          "left_char_end": 5546,
+          "right_char_start": 5540,
+          "right_char_end": 5540,
+          "left_start": 414,
+          "left_end": 415,
+          "right_start": 414,
+          "right_end": 414,
+          "before": "签订时间：\n",
+          "after": ""
+        }
+      ],
+      "predicted": [
+        {
+          "change": "removed",
+          "left_start": 414,
+          "left_end": 415,
+          "right_start": 414,
+          "right_end": 414,
+          "left_text": "签订时间：\n",
+          "right_text": ""
+        }
+      ],
+      "reconstruction": {
+        "line_left_reconstructed": true,
+        "line_right_reconstructed": true,
+        "clause_left_order_preserved": true,
+        "clause_right_order_preserved": true
+      },
+      "clause_counts": {
+        "added": 0,
+        "removed": 0,
+        "modified": 1,
+        "unchanged": 12
+      },
+      "notes": [],
+      "case_design_note": "相同签署标签的删除位置可能不能由文本唯一识别",
+      "human_review_status": "pending"
+    }
+  ],
+  "dataset_path": "data\\eval\\w11_version_pairs.json",
+  "dataset_sha256": "c063dc7ff6d4bcf782e6673fa1596131b41d49560a2cb9fe19213de7957503f2",
+  "product_path": "src/version_diff/service.py",
+  "product_sha256": "32c6dfcc6928a55af256deb26fd6bde01a2790359a8511151592b8886b3a009a"
+}

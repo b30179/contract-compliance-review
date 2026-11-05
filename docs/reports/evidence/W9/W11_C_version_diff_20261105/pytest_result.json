@@ -1,0 +1,14 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w11_version_evaluation.py",
+    "tests/test_w4_diff_labels.py",
+    "tests/test_w4_version_history.py"
+  ],
+  "exit_code": 0
+}
