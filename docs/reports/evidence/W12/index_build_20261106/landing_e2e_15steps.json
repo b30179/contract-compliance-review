@@ -1,0 +1,77 @@
+[
+ {
+  "step": "health",
+  "ok": true,
+  "detail": "ready"
+ },
+ {
+  "step": "register",
+  "ok": true,
+  "detail": "200 {\"user\":{\"id\":\"648cbe19-f795-4875-9baa-07c5806e42bc\",\"email\":\"landing1793468422@example.com\",\"created_at_utc\":\"2026-10-31T17:40:23.924107+00:00\",\"kind\":\"user\",\"email_verified\":false},\"expires_in\":900}"
+ },
+ {
+  "step": "login",
+  "ok": true,
+  "detail": "200 cookie=yes"
+ },
+ {
+  "step": "auth/me",
+  "ok": true,
+  "detail": "200 kind=user"
+ },
+ {
+  "step": "upload+review",
+  "ok": true,
+  "detail": "200 9.0s review_id=677485a9-6843-45ee-9c6b-248824edabcd clauses=0 persist=saved"
+ },
+ {
+  "step": "library",
+  "ok": true,
+  "detail": "200 count=1"
+ },
+ {
+  "step": "detail",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "step": "export",
+  "ok": true,
+  "detail": "200 bytes=806145 ctype=application/json"
+ },
+ {
+  "step": "report",
+  "ok": true,
+  "detail": "200 bytes=21525"
+ },
+ {
+  "step": "/api/analytics",
+  "ok": true,
+  "detail": "200 {\"summary\":{\"reviewed_contracts\":1,\"review_count\":1,\"today_review_count\":1,\"today_reviewed_contracts\":1,\"high_risk_contr"
+ },
+ {
+  "step": "/api/dashboard",
+  "ok": true,
+  "detail": "200 {\"identity\":{\"kind\":\"user\",\"id\":\"648cbe19-f795-4875-9baa-07c5806e42bc\",\"email\":\"landing1793468422@example.com\",\"message\""
+ },
+ {
+  "step": "/api/obligations",
+  "ok": true,
+  "detail": "200 {\"items\":[],\"notifications\":[],\"contracts\":[{\"id\":\"15076ba7-481f-4dcc-9e12-04d11c662ae7\",\"title\":\"67e646e941ecec12898cad"
+ },
+ {
+  "step": "anonymous review",
+  "ok": true,
+  "detail": "200 {\"review_id\":\"9e9e322a-3d63-4cbc-ae47-35a6e88a1e62\",\"status\":\"success\",\"mode\":\"rule_based\",\"mode_label\":\"真实离线规则版\",\"fallback_reason\":\"已选择规则模式；未读取专用key，也未发送LLM请求。"
+ },
+ {
+  "step": "anonymous sees no library data",
+  "ok": true,
+  "detail": "200 items=1 kind=anonymous leaked=0"
+ },
+ {
+  "step": "anonymous cannot read logged-in contract",
+  "ok": true,
+  "detail": "404 cid=15076ba7"
+ }
+]

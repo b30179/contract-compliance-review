@@ -1,0 +1,30 @@
+{
+  "purpose": "索引全量重建与跨日复用的原始证据归档（供第4章 4.4 与第6章引用）",
+  "recorded_at": "2026-11-06T02:05:00+08:00",
+  "items": [
+    {
+      "file": "crossday_result.json",
+      "origin": "D:\\Yuki\\logs\\w4_crossday\\crossday_result.json",
+      "bytes": 1317,
+      "sha256": "d8f45c0eee1c755dc3c66a8c2387d7e10681c5769586fdf86f2d772f4408a804"
+    },
+    {
+      "file": "reuse_check.log",
+      "origin": "D:\\Yuki\\logs\\w4_post_chain_reuse.log",
+      "bytes": 786,
+      "sha256": "893d1a151e4c96936c71ef2419e14c54f70e7c408f504886e6a2935b1b844098"
+    },
+    {
+      "file": "landing_e2e_15steps.json",
+      "origin": "D:\\Yuki\\logs\\landing_e2e\\landing_e2e.json",
+      "bytes": 2129,
+      "sha256": "d04f58125f701ed3b9cd5b66cc3a8f8ad68e653689c54eba65efb087d4199169"
+    }
+  ],
+  "notes": [
+    "crossday_result.json：把 snapshot-a3ce477e326d36f8bf4141a4 拷到隔离根后改写 as_of=2026-10-27，请求 as_of=2026-10-28，runner 返回 build_mode=reused、elapsed_s=17.17、indexed_count=23039、runner_wall_seconds=22.8、exit_code=0；真实索引目录 laws-chroma 未被触碰。",
+    "reuse_check.log：快照指纹 a3ce477e326d36f8bf4141a4be87a4cbb290eb6be4f6b9b03b9a8d6a3b20c8ae、input_count=30523、indexed=23039、legacy_reuse_available=True。",
+    "landing_e2e_15steps.json：10-31 空库落地验收 15 步全通过（注册/登录/上传审查/资料库/导出/报告/看板/履约/匿名隔离/匿名读他人合同 404）。",
+    "全量重建耗时另有两处仓库内既有证据：docs/reports/evidence/W9/final-audit-v2/index_preparation.json:8（隔离根 426.276283 秒）与 docs/reports/evidence/W4/round3-20261029/api-latency.json 的initial_health.preparation_seconds=721.067674（build_mode=fresh、23039 条、CPU 亲和掩码为 1）。"
+  ]
+}
