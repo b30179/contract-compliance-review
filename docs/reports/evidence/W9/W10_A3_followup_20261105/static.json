@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-05",
+  "input_head": "73b870202aaec0bedc4ba9f5997da8cfea9e4c39",
+  "issue": "Two executable W8 reproduction tools still used the reverse-named heading-presence field; they are not historical raw evidence.",
+  "change": "All three output-key constants now use heading_present. Existing raw evidence is preserved.",
+  "files": [
+    {
+      "file": "scripts/w8_ocr_benchmark.py",
+      "renamed_string_constants": 2,
+      "only_output_field_name_changed": true,
+      "syntax_compiles": true,
+      "sha256": "e5ed1e0a72abbdc475eb689cb07079cfe77f8df4930321306f51404e0017cd47"
+    },
+    {
+      "file": "scripts/w8_ocr_runtime_probe.py",
+      "renamed_string_constants": 1,
+      "only_output_field_name_changed": true,
+      "syntax_compiles": true,
+      "sha256": "5fba416c5e2b53f19d06f8df0250dc987937b9763e2cfb9361747f978bb20829"
+    }
+  ],
+  "active_search_exclusions": [
+    "docs/plans content is prohibited",
+    "historical raw evidence is immutable"
+  ],
+  "remaining_old_name_occurrences": [
+    {
+      "file": "docs/reports/W10_round2_report.md",
+      "line": 35
+    }
+  ],
+  "existing_pytest_not_claimed_as_rerun": true,
+  "full_regression": "To be run on this source commit, before an evidence-only archive."
+}

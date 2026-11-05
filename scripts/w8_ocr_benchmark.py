@@ -119,7 +119,7 @@ def main():
     tokens=('出卖人（章）：','买受人（章）：','营业执照号码：','开户银行：','账号：','税号：','邮政编码：')
     result['signature_token_counts']={t:{'reference':flat(reference).count(t),'current':flat(current['text']).count(t)} for t in tokens}
     result['A_character_multiset_unchanged']=Counter(flat(before))==Counter(flat(after_a))
-    result['has_missing_heading']='买受人违约责任' in flat(current['text'])
+    result['heading_present']='买受人违约责任' in flat(current['text'])
     def counts4(text):
         text=flat(text);return Counter(text[i:i+4] for i in range(len(text)-3))
     old_counts,new_counts,ref_counts=counts4(after_a),counts4(current['text']),counts4(reference)
@@ -128,7 +128,7 @@ def main():
     encoded=json.dumps(result,ensure_ascii=False,indent=2)
     if len(encoded.encode('utf-8'))>2_000_000:raise ValueError('Diagnostic snapshot unexpectedly large; image arrays must not be serialized')
     target.write_text(encoded,encoding='utf-8')
-    print(json.dumps({k:result[k] for k in ('execution','before','after_a','current','amount_comparison','has_missing_heading')},ensure_ascii=True))
+    print(json.dumps({k:result[k] for k in ('execution','before','after_a','current','amount_comparison','heading_present')},ensure_ascii=True))
     return 0
 
 if __name__=='__main__':raise SystemExit(main())

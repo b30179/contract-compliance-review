@@ -54,7 +54,7 @@ def main():
                         row={'label':label,'status':'success','seconds':elapsed,'actual_engine':value['engine'],
                              'structure_lost':value['structure_lost'],'metrics':cer_metrics(reference,value['text']),
                              'amount_comparison':compare_amount(value['tables']),'result':value}
-                        row['has_missing_heading']='买受人违约责任' in flat(value['text'])
+                        row['heading_present']='买受人违约责任' in flat(value['text'])
                         result['predictions'].append(row)
                     except Exception as error:result['predictions'].append({'label':label,'status':'failed','seconds':time.monotonic()-before,'error_type':type(error).__name__,'message':str(error)})
     finally:
