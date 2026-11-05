@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "real_csv_created": false,
+  "original_sources_sha256": {
+    "data/eval/w11_version_pairs_complete.json": "37d208e5700da24a1fb66dce2b1f5c114c890ed1e498028dc52ff2a3bf14068c",
+    "data/eval/w11_version_human_review_complete.csv": "9ae8b1300abc5006e6579637ad9043cbfec0bc3fa4b92c7e3f736a1411150e5b",
+    "data/eval/w11_version_pairs.json": "c063dc7ff6d4bcf782e6673fa1596131b41d49560a2cb9fe19213de7957503f2",
+    "data/eval/w11_version_human_review.csv": "ee3540184ad9fbf1ecf42a5aec46a9f843702ed21fe1539437bd200ab0a08f3e"
+  },
+  "save_roundtrip_scope": "synthetic isolated unit/UI fixture only; not human review",
+  "production_route": "/ui/10-human-review/",
+  "compatibility": "legacy builder defaults to nine pages; real app explicitly requests tenth"
+}

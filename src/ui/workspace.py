@@ -230,7 +230,7 @@ def _blocks(title):
     return gr.Blocks(analytics_enabled=False, title=title + "｜合同合规审查系统", fill_width=True)
 
 
-def build_workspace(facade) -> dict[str, gr.Blocks]:
+def build_workspace(facade, *, include_human_review=False, human_review_store=None) -> dict[str, gr.Blocks]:
     """Construct layouts only. Identity-scoped data is fetched on load/actions."""
     pages = {}
 
@@ -654,6 +654,9 @@ def build_workspace(facade) -> dict[str, gr.Blocks]:
             save.click(save_obligation, [contract, description, due, note, date_candidate], operation, api_name=False)
             trigger.click(trigger_reminders, None, operation, api_name=False)
     pages[PAGE_PATHS["obligation"]] = page
+    if include_human_review:
+        from src.ui.human_review import build_human_review_page
+        pages[PAGE_PATHS['human-review']] = build_human_review_page(facade, human_review_store)
     return pages
 
 

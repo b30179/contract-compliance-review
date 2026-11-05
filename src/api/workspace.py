@@ -264,7 +264,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         register_font_assets(app)
         from src.ui.layout import SHELL_CSS
         from src.ui.app import THEME
-        pages = build_workspace(facade)
+        pages = build_workspace(facade, include_human_review=True)
         for path, blocks in pages.items():
             blocks.queue(default_concurrency_limit=1, max_size=4)
             app = gr.mount_gradio_app(app, blocks, path=path.rstrip("/"), server_name="127.0.0.1",

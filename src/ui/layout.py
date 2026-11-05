@@ -19,6 +19,7 @@ NAVIGATION = (
     ("analytics", "/ui/07-analytics/", "数据可视化"),
     ("auth-library", "/ui/08-auth-library/", "资料库"),
     ("obligation", "/ui/09-obligation/", "履约提醒"),
+    ("human-review", "/ui/10-human-review/", "人工复核"),
 )
 
 # Native Gradio wrappers need their default spacing removed. Design tokens and
@@ -85,8 +86,10 @@ NAVIGATION_GROUPS = (
     ("工作台", ("dashboard", "upload", "auth-library")),
     ("审查与证据", ("review", "collaboration", "report", "version-diff")),
     ("分析与履约", ("analytics", "obligation")),
+    ("评测复核", ("human-review",)),
 )
 ICONS = {
+    "human-review": '<path d="M4 3h16v18H4ZM8 9l2 2 5-5M8 16h8"/>',
     "dashboard": '<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>',
     "upload": '<path d="M12 16V3m-5 5 5-5 5 5M4 15v6h16v-6"/>',
     "auth-library": '<path d="M3 6h7l2 3h9v11H3Z"/>',
