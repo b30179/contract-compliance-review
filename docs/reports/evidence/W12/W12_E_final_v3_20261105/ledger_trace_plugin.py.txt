@@ -1,0 +1,21 @@
+import json,os,traceback
+from pathlib import Path
+_errors=[]
+_installed=False
+_current_test=""
+def pytest_runtest_setup(item):
+ global _installed,_current_test
+ _current_test=_current_test
+ if _installed:return
+ from src.services import llm
+ original=llm._Ledger.finish
+ def traced(self,*args,**kwargs):
+  try:return original(self,*args,**kwargs)
+  except (OSError,ValueError) as error:
+   last=traceback.extract_tb(error.__traceback__)[-1]
+   _errors.append(dict(test=_current_test,type=type(error).__name__,errno=getattr(error,'errno',None),winerror=getattr(error,'winerror',None),source=Path(last.filename).name,line=last.lineno))
+   raise
+ llm._Ledger.finish=traced;_installed=True
+def pytest_sessionfinish(session,exitstatus):
+ path=Path(os.environ['W12_LEDGER_TRACE_OUTPUT'])
+ path.write_bytes((json.dumps(dict(unexpected_finish_exceptions=_errors,exit_code=int(exitstatus),scope='Transparent wrapper: original return/exception and all assertions preserved; no raw diagnostic/body/key logged'),indent=2)+'\n').encode('utf-8'))

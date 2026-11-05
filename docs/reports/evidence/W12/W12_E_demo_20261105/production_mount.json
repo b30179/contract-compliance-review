@@ -1,0 +1,20 @@
+{
+  "page_status": 200,
+  "mounted_workspace_pages": 10,
+  "page_paths": [
+    "/ui/01-dashboard",
+    "/ui/02-upload",
+    "/ui/03-review",
+    "/ui/04-collaboration",
+    "/ui/05-report",
+    "/ui/06-version-diff",
+    "/ui/07-analytics",
+    "/ui/08-auth-library",
+    "/ui/09-obligation",
+    "/ui/10-human-review"
+  ],
+  "preparation_calls": [],
+  "real_human_csv_existed_before": false,
+  "real_human_csv_exists_after": false,
+  "scope": "Actual production app factory with all pages and identity middleware, no DB configured, prepare=False; only page HTTP GET, no human save or review"
+}

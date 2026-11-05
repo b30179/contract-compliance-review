@@ -1,0 +1,19 @@
+[
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "scripts/w12_demo.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      ".venv/Scripts/python.exe",
+      "-B",
+      "scripts/w12_demo.py",
+      "--verify"
+    ],
+    "exit_code": 0
+  }
+]

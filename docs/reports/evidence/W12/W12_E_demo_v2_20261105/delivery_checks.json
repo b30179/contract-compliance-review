@@ -1,0 +1,91 @@
+{
+  "checked_at_utc": "2026-11-05T17:10:30.204932+00:00",
+  "baseline": "2039319",
+  "requirements_changed": [],
+  "existing_tests_modified": [],
+  "product_src_changes": [
+    "src/api/workspace.py",
+    "src/services/human_review.py",
+    "src/ui/human_review.py",
+    "src/ui/layout.py",
+    "src/ui/workspace.py"
+  ],
+  "rag_agents_loader_persistence_auth_changes": [],
+  "W11_eval_sources_unchanged": true,
+  "W11_eval_current_sha256": {
+    "data/eval/w11_version_pairs_complete.json": "37d208e5700da24a1fb66dce2b1f5c114c890ed1e498028dc52ff2a3bf14068c",
+    "data/eval/w11_version_human_review_complete.csv": "9ae8b1300abc5006e6579637ad9043cbfec0bc3fa4b92c7e3f736a1411150e5b",
+    "data/eval/w11_version_pairs.json": "c063dc7ff6d4bcf782e6673fa1596131b41d49560a2cb9fe19213de7957503f2",
+    "data/eval/w11_version_human_review.csv": "ee3540184ad9fbf1ecf42a5aec46a9f843702ed21fe1539437bd200ab0a08f3e"
+  },
+  "current_human_progress": {
+    "dataset_sha256": "37d208e5700da24a1fb66dce2b1f5c114c890ed1e498028dc52ff2a3bf14068c",
+    "total_pairs": 28,
+    "total_edits": 30,
+    "reviewed_pairs": 0,
+    "unreviewed_pairs": 28,
+    "reviewed_edits": 0,
+    "unreviewed_edits": 30,
+    "partial_pairs": [],
+    "metrics": null,
+    "cases": [],
+    "scope": "Only fully human-reviewed pairs; pending labels are excluded, not guessed."
+  },
+  "real_human_csv_exists": false,
+  "remote_names": [],
+  "audit_runs": [
+    {
+      "label": "W12_E_final_20261105",
+      "process_receipts": 19,
+      "denied": 0,
+      "runtime_reads": 1799,
+      "runtime_writes": 4027
+    },
+    {
+      "label": "W12_E_final_v2_20261105",
+      "process_receipts": 19,
+      "denied": 0,
+      "runtime_reads": 1799,
+      "runtime_writes": 4028
+    },
+    {
+      "label": "W12_E_final_v3_20261105",
+      "process_receipts": 19,
+      "denied": 0,
+      "runtime_reads": 1799,
+      "runtime_writes": 4028
+    },
+    {
+      "label": "W12_E_ledger_probe_20261105",
+      "process_receipts": 1,
+      "denied": 0,
+      "runtime_reads": 9,
+      "runtime_writes": 33
+    }
+  ],
+  "audit_coverage": "Python file audit events only; not complete native I/O tracing",
+  "ledger_trace": {
+    "unexpected_finish_exceptions": [
+      {
+        "test": "",
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5,
+        "source": "llm.py",
+        "line": 445
+      }
+    ],
+    "exit_code": 0,
+    "scope": "Transparent wrapper: original return/exception and all assertions preserved; no raw diagnostic/body/key logged"
+  },
+  "ledger_interpretation": "One Windows access-denied atomic replacement was observed although all final assertions passed; helper did not record test identity due an assignment typo. Do not attribute it to the 402 test or claim fixed. Failed v2 run and successful probe/v3 retained; product and old assertions unchanged.",
+  "concurrent_F_arithmetic": {
+    "provenance": "Concurrent 1ddb54b metadata, arithmetic checked only; no independent OCR/reference transcription by this execution",
+    "pages_in_metadata": 10,
+    "macro_cer_from_rounded_rows": 1.48033,
+    "macro_cer_reported": 1.4803,
+    "macro_rounding_consistent": true,
+    "reference_character_sum_consistent": true,
+    "human_gold": false
+  }
+}

@@ -1,0 +1,886 @@
+{
+  "baseline": "2039319",
+  "new_git_files": 176,
+  "files": [
+    {
+      "path": "docs/reports/W12_A_人工复核.md",
+      "lines": 27,
+      "bytes": 3248
+    },
+    {
+      "path": "docs/reports/W12_B_D02条件化.md",
+      "lines": 46,
+      "bytes": 4642
+    },
+    {
+      "path": "docs/reports/W12_C_说明书资产.md",
+      "lines": 19,
+      "bytes": 3588
+    },
+    {
+      "path": "docs/reports/W12_D_交付打包.md",
+      "lines": 23,
+      "bytes": 3386
+    },
+    {
+      "path": "docs/reports/W12_E_演示与视频脚本.md",
+      "lines": 61,
+      "bytes": 10977
+    },
+    {
+      "path": "docs/reports/W12_F_扫描件OCR实测.md",
+      "lines": 82,
+      "bytes": 5451
+    },
+    {
+      "path": "docs/reports/W12_completion_20261106.md",
+      "lines": 303,
+      "bytes": 25490
+    },
+    {
+      "path": "docs/reports/W12_plan.md",
+      "lines": 16,
+      "bytes": 2952
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_A_human_20261105/checks.json",
+      "lines": 13,
+      "bytes": 776
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_A_human_20261105/command.json",
+      "lines": 13,
+      "bytes": 209
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_A_human_20261105/pytest.txt",
+      "lines": 2,
+      "bytes": 99
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_A_human_20261105/real_progress.json",
+      "lines": 13,
+      "bytes": 377
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_B_conditions_20261105/boundary_table.csv",
+      "lines": 9,
+      "bytes": 645
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_B_conditions_20261105/build.txt",
+      "lines": 88,
+      "bytes": 2210
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_B_conditions_20261105/command.json",
+      "lines": 14,
+      "bytes": 380
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_B_conditions_20261105/pytest.txt",
+      "lines": 11,
+      "bytes": 829
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_B_conditions_20261105/theorem.json",
+      "lines": 88,
+      "bytes": 2210
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/build.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/commands.json",
+      "lines": 42,
+      "bytes": 925
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/final_publish.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/final_verify.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/pytest.txt",
+      "lines": 2,
+      "bytes": 98
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/repeat.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_assets_20261105/verify.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_er_v2_20261105/build.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_er_v2_20261105/commands.json",
+      "lines": 32,
+      "bytes": 512
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_er_v2_20261105/pytest.txt",
+      "lines": 2,
+      "bytes": 98
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_C_er_v2_20261105/verify.txt",
+      "lines": 1,
+      "bytes": 254
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_D_package_20261105/preflight.json",
+      "lines": 44,
+      "bytes": 1338
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_D_scope_20261105/command.json",
+      "lines": 13,
+      "bytes": 383
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_D_scope_20261105/prototype_BUILD_COMMAND.json",
+      "lines": 12,
+      "bytes": 231
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_D_scope_20261105/prototype_BUILD_CONSOLE.txt",
+      "lines": 10,
+      "bytes": 1058
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_D_scope_20261105/prototype_PACKAGE_RECEIPT.json",
+      "lines": 17,
+      "bytes": 1533
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_D_scope_20261105/pytest.txt",
+      "lines": 2,
+      "bytes": 98
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/build.txt",
+      "lines": 1,
+      "bytes": 250
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/citations.json",
+      "lines": 731,
+      "bytes": 26752
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/commands.json",
+      "lines": 19,
+      "bytes": 273
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/demo_report_draft.md",
+      "lines": 61,
+      "bytes": 10976
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/human_progress.json",
+      "lines": 13,
+      "bytes": 377
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/numbers.csv",
+      "lines": 52,
+      "bytes": 8771
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/plan_validation.json",
+      "lines": 146,
+      "bytes": 3293
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/production_mount.json",
+      "lines": 20,
+      "bytes": 595
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/verify.txt",
+      "lines": 1,
+      "bytes": 250
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/video_plan.json",
+      "lines": 254,
+      "bytes": 8849
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_20261105/voice_script.txt",
+      "lines": 11,
+      "bytes": 2110
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/build.txt",
+      "lines": 1,
+      "bytes": 250
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/citations.json",
+      "lines": 731,
+      "bytes": 26907
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/commands.json",
+      "lines": 22,
+      "bytes": 505
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/delivery_checks.json",
+      "lines": 91,
+      "bytes": 3240
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "lines": 13,
+      "bytes": 377
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress_final.json",
+      "lines": 13,
+      "bytes": 377
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/new_files.json",
+      "lines": 886,
+      "bytes": 22815
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/numbers.csv",
+      "lines": 52,
+      "bytes": 8919
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/verification.json",
+      "lines": 7,
+      "bytes": 245
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/verify.txt",
+      "lines": 1,
+      "bytes": 250
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/version_note.json",
+      "lines": 5,
+      "bytes": 342
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "lines": 254,
+      "bytes": 8849
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/voice_script.txt",
+      "lines": 11,
+      "bytes": 2110
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/10028.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/11632.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/17716.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/2084.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/25580.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/25624.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/26992.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/27140.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/27872.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/29712.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/31720.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/32684.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/36320.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/36612.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/37968.json",
+      "lines": 10,
+      "bytes": 209
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/38204.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/38664.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/9472.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/audit/9872.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/execution.json",
+      "lines": 15,
+      "bytes": 281
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/pytest.txt",
+      "lines": 15,
+      "bytes": 1411
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_20261105/pytest_result.json",
+      "lines": 211,
+      "bytes": 19626
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/17056.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/18760.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/20368.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/22372.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/2280.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/26880.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/26984.json",
+      "lines": 10,
+      "bytes": 209
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/28148.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/31116.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/33884.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/34992.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/35264.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/35588.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/35668.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/38448.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/4384.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/5972.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/7456.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/audit/8928.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/execution.json",
+      "lines": 16,
+      "bytes": 408
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/pytest.txt",
+      "lines": 23,
+      "bytes": 2005
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v2_20261105/pytest_result.json",
+      "lines": 207,
+      "bytes": 19640
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/1296.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/14012.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/16332.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/20556.json",
+      "lines": 10,
+      "bytes": 209
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/20704.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/25140.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/25240.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/25680.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/26160.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/31452.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/32656.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/33748.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/34120.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/36316.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/37828.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/38092.json",
+      "lines": 10,
+      "bytes": 203
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/6136.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/7340.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/audit/9660.json",
+      "lines": 10,
+      "bytes": 202
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/execution.json",
+      "lines": 18,
+      "bytes": 497
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/ledger_trace.json",
+      "lines": 14,
+      "bytes": 334
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/ledger_trace_plugin.py.txt",
+      "lines": 21,
+      "bytes": 1033
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest.txt",
+      "lines": 15,
+      "bytes": 1410
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest_result.json",
+      "lines": 213,
+      "bytes": 19688
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_ledger_probe_20261105/audit/20096.json",
+      "lines": 10,
+      "bytes": 204
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_ledger_probe_20261105/command.json",
+      "lines": 8,
+      "bytes": 113
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_ledger_probe_20261105/probe.py.txt",
+      "lines": 15,
+      "bytes": 1116
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_E_ledger_probe_20261105/probe.txt",
+      "lines": 7,
+      "bytes": 282
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_F_realscan_20261105/cer_metrics.json",
+      "lines": 160,
+      "bytes": 5479
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_F_realscan_20261105/run_summary.json",
+      "lines": 12,
+      "bytes": 412
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_final_pytest_20261105/checks.json",
+      "lines": 7,
+      "bytes": 440
+    },
+    {
+      "path": "docs/reports/evidence/W12/W12_final_pytest_20261105/pytest.txt",
+      "lines": 10,
+      "bytes": 800
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/agent_state_fields.csv",
+      "lines": 48,
+      "bytes": 2359
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/agents.mmd",
+      "lines": 9,
+      "bytes": 290
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/cer.csv",
+      "lines": 15,
+      "bytes": 2844
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/counts.json",
+      "lines": 11,
+      "bytes": 248
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/data_model.mmd",
+      "lines": 120,
+      "bytes": 2989
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/http_endpoints.csv",
+      "lines": 36,
+      "bytes": 3383
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/layered.mmd",
+      "lines": 41,
+      "bytes": 656
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/numbers.json",
+      "lines": 1100,
+      "bytes": 43195
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/numeric_evidence.csv",
+      "lines": 123,
+      "bytes": 29149
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/regression_latency.csv",
+      "lines": 22,
+      "bytes": 4815
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/review_sequence.mmd",
+      "lines": 18,
+      "bytes": 709
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/self_check.json",
+      "lines": 16,
+      "bytes": 515
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/source_assets.json",
+      "lines": 2125,
+      "bytes": 53679
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/table_fields.csv",
+      "lines": 89,
+      "bytes": 8137
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_20261105/tables.csv",
+      "lines": 12,
+      "bytes": 757
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/agent_state_fields.csv",
+      "lines": 48,
+      "bytes": 2359
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/agents.mmd",
+      "lines": 9,
+      "bytes": 290
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/cer.csv",
+      "lines": 15,
+      "bytes": 2844
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/counts.json",
+      "lines": 11,
+      "bytes": 248
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/data_model.mmd",
+      "lines": 120,
+      "bytes": 2989
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/http_endpoints.csv",
+      "lines": 36,
+      "bytes": 3383
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/layered.mmd",
+      "lines": 41,
+      "bytes": 656
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/numbers.json",
+      "lines": 1100,
+      "bytes": 43195
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/numeric_evidence.csv",
+      "lines": 123,
+      "bytes": 29149
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/regression_latency.csv",
+      "lines": 22,
+      "bytes": 4815
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/review_sequence.mmd",
+      "lines": 18,
+      "bytes": 709
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/self_check.json",
+      "lines": 16,
+      "bytes": 515
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/source_assets.json",
+      "lines": 2193,
+      "bytes": 54660
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/table_fields.csv",
+      "lines": 89,
+      "bytes": 8137
+    },
+    {
+      "path": "docs/reports/evidence/W12/doc_assets_v2_20261105/tables.csv",
+      "lines": 12,
+      "bytes": 1046
+    },
+    {
+      "path": "scripts/w12_d02_conditions.py",
+      "lines": 54,
+      "bytes": 3783
+    },
+    {
+      "path": "scripts/w12_demo.py",
+      "lines": 117,
+      "bytes": 11097
+    },
+    {
+      "path": "scripts/w12_doc_assets.py",
+      "lines": 206,
+      "bytes": 15795
+    },
+    {
+      "path": "scripts/w12_human_review.py",
+      "lines": 12,
+      "bytes": 628
+    },
+    {
+      "path": "scripts/w12_package.py",
+      "lines": 142,
+      "bytes": 11891
+    },
+    {
+      "path": "src/services/human_review.py",
+      "lines": 144,
+      "bytes": 8760
+    },
+    {
+      "path": "src/ui/human_review.py",
+      "lines": 51,
+      "bytes": 3591
+    },
+    {
+      "path": "tests/test_w12_d02_conditions.py",
+      "lines": 47,
+      "bytes": 2808
+    },
+    {
+      "path": "tests/test_w12_demo.py",
+      "lines": 14,
+      "bytes": 757
+    },
+    {
+      "path": "tests/test_w12_doc_assets.py",
+      "lines": 31,
+      "bytes": 2098
+    },
+    {
+      "path": "tests/test_w12_human_review.py",
+      "lines": 78,
+      "bytes": 4955
+    },
+    {
+      "path": "tests/test_w12_package.py",
+      "lines": 38,
+      "bytes": 2577
+    }
+  ]
+}

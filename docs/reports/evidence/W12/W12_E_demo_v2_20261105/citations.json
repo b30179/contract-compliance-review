@@ -1,0 +1,731 @@
+{
+  "report": "docs/reports/W12_E_演示与视频脚本.md",
+  "plan": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+  "full_result": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest_result.json",
+  "facts": [
+    {
+      "id": "budget.ready.min",
+      "value": 15,
+      "display": "15",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/0/budget_seconds/0",
+      "line": 17,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.ready.max",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/0/budget_seconds/1",
+      "line": 18,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.register.min",
+      "value": 15,
+      "display": "15",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/1/budget_seconds/0",
+      "line": 32,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.register.max",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/1/budget_seconds/1",
+      "line": 33,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.login.min",
+      "value": 10,
+      "display": "10",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/2/budget_seconds/0",
+      "line": 47,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.login.max",
+      "value": 20,
+      "display": "20",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/2/budget_seconds/1",
+      "line": 48,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.upload.min",
+      "value": 10,
+      "display": "10",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/3/budget_seconds/0",
+      "line": 70,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.upload.max",
+      "value": 20,
+      "display": "20",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/3/budget_seconds/1",
+      "line": 71,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.review.min",
+      "value": 3,
+      "display": "3",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/4/budget_seconds/0",
+      "line": 85,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.review.max",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/4/budget_seconds/1",
+      "line": 86,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.risk.min",
+      "value": 20,
+      "display": "20",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/5/budget_seconds/0",
+      "line": 112,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.risk.max",
+      "value": 35,
+      "display": "35",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/5/budget_seconds/1",
+      "line": 113,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.export.min",
+      "value": 10,
+      "display": "10",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/6/budget_seconds/0",
+      "line": 135,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.export.max",
+      "value": 20,
+      "display": "20",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/6/budget_seconds/1",
+      "line": 136,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.date.min",
+      "value": 15,
+      "display": "15",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/7/budget_seconds/0",
+      "line": 154,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.date.max",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/7/budget_seconds/1",
+      "line": 155,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.obligation.min",
+      "value": 20,
+      "display": "20",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/8/budget_seconds/0",
+      "line": 177,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.obligation.max",
+      "value": 40,
+      "display": "40",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/8/budget_seconds/1",
+      "line": 178,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.reminder.min",
+      "value": 10,
+      "display": "10",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/9/budget_seconds/0",
+      "line": 196,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.reminder.max",
+      "value": 20,
+      "display": "20",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/9/budget_seconds/1",
+      "line": 197,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.human.min",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/10/budget_seconds/0",
+      "line": 215,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "budget.human.max",
+      "value": 60,
+      "display": "60",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/steps/10/budget_seconds/1",
+      "line": 216,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "human.total_pairs",
+      "value": 28,
+      "display": "28",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "pointer": "/total_pairs",
+      "line": 3,
+      "source_sha256": "768ec822f8339c35a4498c5ccd12218022ba7a56627e6f8897ab85d9076047d6",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "human.total_edits",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "pointer": "/total_edits",
+      "line": 4,
+      "source_sha256": "768ec822f8339c35a4498c5ccd12218022ba7a56627e6f8897ab85d9076047d6",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "human.reviewed_pairs",
+      "value": 0,
+      "display": "0",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "pointer": "/reviewed_pairs",
+      "line": 5,
+      "source_sha256": "768ec822f8339c35a4498c5ccd12218022ba7a56627e6f8897ab85d9076047d6",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "human.reviewed_edits",
+      "value": 0,
+      "display": "0",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "pointer": "/reviewed_edits",
+      "line": 7,
+      "source_sha256": "768ec822f8339c35a4498c5ccd12218022ba7a56627e6f8897ab85d9076047d6",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "human.unreviewed_pairs",
+      "value": 28,
+      "display": "28",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "pointer": "/unreviewed_pairs",
+      "line": 6,
+      "source_sha256": "768ec822f8339c35a4498c5ccd12218022ba7a56627e6f8897ab85d9076047d6",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "human.unreviewed_edits",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/human_progress.json",
+      "pointer": "/unreviewed_edits",
+      "line": 8,
+      "source_sha256": "768ec822f8339c35a4498c5ccd12218022ba7a56627e6f8897ab85d9076047d6",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "record.width",
+      "value": 1920,
+      "display": "1920",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/recording/width",
+      "line": 222,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "record.height",
+      "value": 1080,
+      "display": "1080",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/recording/height",
+      "line": 223,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "record.fps",
+      "value": 30,
+      "display": "30",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/recording/fps",
+      "line": 224,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "record.slowdown",
+      "value": 0.5,
+      "display": "0.5",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/recording/slowdown",
+      "line": 225,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "record.pause",
+      "value": 2,
+      "display": "2",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/recording/pause_seconds",
+      "line": 226,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.total",
+      "value": 180,
+      "display": "180",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/3/end",
+      "line": 250,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.0.start",
+      "value": 0,
+      "display": "0",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/0/start",
+      "line": 231,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.0.end",
+      "value": 25,
+      "display": "25",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/0/end",
+      "line": 232,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.1.start",
+      "value": 25,
+      "display": "25",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/1/start",
+      "line": 237,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.1.end",
+      "value": 80,
+      "display": "80",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/1/end",
+      "line": 238,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.2.start",
+      "value": 80,
+      "display": "80",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/2/start",
+      "line": 243,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.2.end",
+      "value": 135,
+      "display": "135",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/2/end",
+      "line": 244,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "pytest.passed",
+      "value": 662,
+      "display": "662",
+      "source": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest_result.json",
+      "pointer": "/passed",
+      "line": 209,
+      "source_sha256": "6cb784242faa274fe40f5dd8ceecb1323e6f4f0edead3bc077a9ed92d29fceea",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "pytest.subtests",
+      "value": 261,
+      "display": "261",
+      "source": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest_result.json",
+      "pointer": "/subtests",
+      "line": 210,
+      "source_sha256": "6cb784242faa274fe40f5dd8ceecb1323e6f4f0edead3bc077a9ed92d29fceea",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "schema.business",
+      "value": 8,
+      "display": "8",
+      "source": "docs/reports/evidence/W12/doc_assets_v2_20261105/counts.json",
+      "pointer": "/business_tables",
+      "line": 2,
+      "source_sha256": "380ef6beb1e3ed74d12bf17575bbf514a8add6584c9e003b2110fadf6ea8a81b",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "schema.auth",
+      "value": 3,
+      "display": "3",
+      "source": "docs/reports/evidence/W12/doc_assets_v2_20261105/counts.json",
+      "pointer": "/authentication_tables",
+      "line": 3,
+      "source_sha256": "380ef6beb1e3ed74d12bf17575bbf514a8add6584c9e003b2110fadf6ea8a81b",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "http.workspace",
+      "value": 31,
+      "display": "31",
+      "source": "docs/reports/evidence/W12/doc_assets_v2_20261105/counts.json",
+      "pointer": "/workspace_custom_endpoints",
+      "line": 6,
+      "source_sha256": "380ef6beb1e3ed74d12bf17575bbf514a8add6584c9e003b2110fadf6ea8a81b",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "scan.files",
+      "value": 2,
+      "display": "2",
+      "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+      "pointer": "/publicly_disclosed_contract_files",
+      "line": 4,
+      "source_sha256": "c640c9d8ccf5d2a4f427c0ea5b2058b36c53694ad3f9d3be5723bf9757b60770",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "scan.pages",
+      "value": 29,
+      "display": "29",
+      "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+      "pointer": "/image_only_pages",
+      "line": 5,
+      "source_sha256": "c640c9d8ccf5d2a4f427c0ea5b2058b36c53694ad3f9d3be5723bf9757b60770",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.3.start",
+      "value": 135,
+      "display": "135",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/3/start",
+      "line": 249,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "voice.3.end",
+      "value": 180,
+      "display": "180",
+      "source": "docs/reports/evidence/W12/W12_E_demo_v2_20261105/video_plan.json",
+      "pointer": "/voice/3/end",
+      "line": 250,
+      "source_sha256": "bc9ae405d2ebd73f6e00d4f0ac5bf679a065d4687dd2244c64948694c630580b",
+      "kind": "planned",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "pytest.failed",
+      "value": 0,
+      "display": "0",
+      "source": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest_result.json",
+      "pointer": "/failed",
+      "line": 211,
+      "source_sha256": "6cb784242faa274fe40f5dd8ceecb1323e6f4f0edead3bc077a9ed92d29fceea",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    },
+    {
+      "id": "pytest.seconds",
+      "value": 199.24,
+      "display": "199.24",
+      "source": "docs/reports/evidence/W12/W12_E_final_v3_20261105/pytest_result.json",
+      "pointer": "/seconds",
+      "line": 212,
+      "source_sha256": "6cb784242faa274fe40f5dd8ceecb1323e6f4f0edead3bc077a9ed92d29fceea",
+      "kind": "measured",
+      "command": ".venv/Scripts/python.exe -B scripts/w12_demo.py --verify"
+    }
+  ],
+  "ui": [
+    {
+      "id": "ui0",
+      "source": "src/ui/workspace.py",
+      "line": 252,
+      "caption": "刷新仪表板",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui1",
+      "source": "src/ui/workspace.py",
+      "line": 206,
+      "caption": "注册",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui2",
+      "source": "src/ui/workspace.py",
+      "line": 205,
+      "caption": "登录",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui3",
+      "source": "src/ui/workspace.py",
+      "line": 276,
+      "caption": "选择合同文件",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui4",
+      "source": "src/ui/workspace.py",
+      "line": 278,
+      "caption": "仅离线规则",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui5",
+      "source": "src/ui/workspace.py",
+      "line": 279,
+      "caption": "解析并开始审查",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui6",
+      "source": "src/ui/workspace.py",
+      "line": 325,
+      "caption": "读取最新审查结果",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui7",
+      "source": "src/ui/layout.py",
+      "line": 17,
+      "caption": "合规报告",
+      "source_sha256": "41c9e304cd2cf13b971c625ffb2290797863a4d8f076d03e044a2de907346d44"
+    },
+    {
+      "id": "ui8",
+      "source": "src/ui/workspace.py",
+      "line": 414,
+      "caption": "读取当前结果",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui9",
+      "source": "src/ui/workspace.py",
+      "line": 395,
+      "caption": "原始规则 JSON",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui10",
+      "source": "src/ui/workspace.py",
+      "line": 431,
+      "caption": "规则信号",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui11",
+      "source": "src/ui/workspace.py",
+      "line": 411,
+      "caption": "我确认导出当前审查的真实报告",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui12",
+      "source": "src/ui/workspace.py",
+      "line": 412,
+      "caption": "准备报告下载",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui13",
+      "source": "src/ui/workspace.py",
+      "line": 444,
+      "caption": "下载真实 Markdown 报告",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui14",
+      "source": "src/ui/workspace.py",
+      "line": 600,
+      "caption": "所属真实合同",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui15",
+      "source": "src/ui/workspace.py",
+      "line": 601,
+      "caption": "从所选合同最新正文抽取日期候选",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui16",
+      "source": "src/ui/workspace.py",
+      "line": 603,
+      "caption": "履约事项",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui17",
+      "source": "src/ui/workspace.py",
+      "line": 605,
+      "caption": "日期来源与依据（必填）",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui18",
+      "source": "src/ui/workspace.py",
+      "line": 607,
+      "caption": "保存真实履约事项",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui19",
+      "source": "src/ui/workspace.py",
+      "line": 610,
+      "caption": "刷新履约列表",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui20",
+      "source": "src/ui/workspace.py",
+      "line": 611,
+      "caption": "手动检查30／60／90天窗口",
+      "source_sha256": "32ae7e66f3fd9e8c4fa15622b9df820f1b00211215c15e837badf3038e4dc517"
+    },
+    {
+      "id": "ui21",
+      "source": "src/ui/human_review.py",
+      "line": 28,
+      "caption": "读取／刷新本条",
+      "source_sha256": "421c37fc84b4e9aa52b01ce9b22fb210eba6eb60e7c3216dd0b8f438fe70f40b"
+    },
+    {
+      "id": "ui22",
+      "source": "src/ui/human_review.py",
+      "line": 29,
+      "caption": "保存本人人工判定",
+      "source_sha256": "421c37fc84b4e9aa52b01ce9b22fb210eba6eb60e7c3216dd0b8f438fe70f40b"
+    }
+  ]
+}

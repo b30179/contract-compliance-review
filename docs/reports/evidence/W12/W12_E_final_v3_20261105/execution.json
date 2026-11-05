@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "--durations=5",
+    "-p",
+    "w12_ledger_trace"
+  ],
+  "pid": 16428,
+  "started_at_utc": "2026-11-05T17:01:41.877050+00:00",
+  "task_label_date": "2026-11-05",
+  "continuation_date": "2026-11-06",
+  "reason": "Prior full run had one nonreproduced mocked-402 ledger finalization failure; add only transparent exception recording, do not change product/tests or filter test set."
+}

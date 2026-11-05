@@ -1,0 +1,146 @@
+{
+  "ui_references": [
+    {
+      "step": "ready",
+      "caption": "刷新仪表板",
+      "source": "src/ui/workspace.py",
+      "line": 252
+    },
+    {
+      "step": "register",
+      "caption": "注册",
+      "source": "src/ui/workspace.py",
+      "line": 206
+    },
+    {
+      "step": "login",
+      "caption": "登录",
+      "source": "src/ui/workspace.py",
+      "line": 205
+    },
+    {
+      "step": "upload",
+      "caption": "选择合同文件",
+      "source": "src/ui/workspace.py",
+      "line": 276
+    },
+    {
+      "step": "upload",
+      "caption": "仅离线规则",
+      "source": "src/ui/workspace.py",
+      "line": 278
+    },
+    {
+      "step": "upload",
+      "caption": "解析并开始审查",
+      "source": "src/ui/workspace.py",
+      "line": 279
+    },
+    {
+      "step": "review",
+      "caption": "读取最新审查结果",
+      "source": "src/ui/workspace.py",
+      "line": 325
+    },
+    {
+      "step": "risk",
+      "caption": "合规报告",
+      "source": "src/ui/layout.py",
+      "line": 17
+    },
+    {
+      "step": "risk",
+      "caption": "读取当前结果",
+      "source": "src/ui/workspace.py",
+      "line": 414
+    },
+    {
+      "step": "risk",
+      "caption": "原始规则 JSON",
+      "source": "src/ui/workspace.py",
+      "line": 395
+    },
+    {
+      "step": "risk",
+      "caption": "规则信号",
+      "source": "src/ui/workspace.py",
+      "line": 431
+    },
+    {
+      "step": "export",
+      "caption": "我确认导出当前审查的真实报告",
+      "source": "src/ui/workspace.py",
+      "line": 411
+    },
+    {
+      "step": "export",
+      "caption": "准备报告下载",
+      "source": "src/ui/workspace.py",
+      "line": 412
+    },
+    {
+      "step": "export",
+      "caption": "下载真实 Markdown 报告",
+      "source": "src/ui/workspace.py",
+      "line": 444
+    },
+    {
+      "step": "date",
+      "caption": "所属真实合同",
+      "source": "src/ui/workspace.py",
+      "line": 600
+    },
+    {
+      "step": "date",
+      "caption": "从所选合同最新正文抽取日期候选",
+      "source": "src/ui/workspace.py",
+      "line": 601
+    },
+    {
+      "step": "obligation",
+      "caption": "履约事项",
+      "source": "src/ui/workspace.py",
+      "line": 603
+    },
+    {
+      "step": "obligation",
+      "caption": "日期来源与依据（必填）",
+      "source": "src/ui/workspace.py",
+      "line": 605
+    },
+    {
+      "step": "obligation",
+      "caption": "保存真实履约事项",
+      "source": "src/ui/workspace.py",
+      "line": 607
+    },
+    {
+      "step": "reminder",
+      "caption": "刷新履约列表",
+      "source": "src/ui/workspace.py",
+      "line": 610
+    },
+    {
+      "step": "reminder",
+      "caption": "手动检查30／60／90天窗口",
+      "source": "src/ui/workspace.py",
+      "line": 611
+    },
+    {
+      "step": "human",
+      "caption": "读取／刷新本条",
+      "source": "src/ui/human_review.py",
+      "line": 28
+    },
+    {
+      "step": "human",
+      "caption": "保存本人人工判定",
+      "source": "src/ui/human_review.py",
+      "line": 29
+    }
+  ],
+  "voice_budget_seconds": 180,
+  "timing_kind": "planned, not measured",
+  "source": "video_plan.json",
+  "no_human_label_written": true
+}

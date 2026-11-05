@@ -1,0 +1,22 @@
+{
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w12_demo.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w12_demo.py",
+        "--verify"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "publication": "The uncommitted v1 report draft was archived byte-for-byte, then updated from generate() against final v3 frozen receipt; old evidence files not overwritten."
+}

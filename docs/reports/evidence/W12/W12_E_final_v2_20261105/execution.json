@@ -1,0 +1,16 @@
+{
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "--durations=5"
+  ],
+  "pid": 15356,
+  "started_at_utc": "2026-11-05T16:54:40.710225+00:00",
+  "task_label_date": "2026-11-05",
+  "continuation_date": "2026-11-06",
+  "reason": "New ER cardinality/source change after previous successful full run; verify final code, not reuse older hashes."
+}

@@ -1,0 +1,254 @@
+{
+  "task_label_date": "2026-11-05",
+  "continuation_date": "2026-11-06",
+  "created_at_utc": "2026-11-05T16:37:49.290461+00:00",
+  "budget_kind": "Authored recording/operation budgets, NOT measured performance or promises",
+  "steps": [
+    {
+      "id": "ready",
+      "page": "/ui/01-dashboard/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "刷新仪表板"
+        ]
+      ],
+      "budget_seconds": [
+        15,
+        30
+      ],
+      "expected": "核对审查就绪、数据库实际状态。未就绪则单列等待，不把冷初始化剪成即时响应；没有记录时应保持暂无数据。"
+    },
+    {
+      "id": "register",
+      "page": "/ui/08-auth-library/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "注册"
+        ]
+      ],
+      "budget_seconds": [
+        15,
+        30
+      ],
+      "expected": "操作者使用自己选择的新验收登录名和密码。注册成功应进入资料库并取得登录会话；冲突/失败须按实际提示处理。此轮仅写剧本，未执行真库注册。"
+    },
+    {
+      "id": "login",
+      "page": "/ui/08-auth-library/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "登录"
+        ]
+      ],
+      "budget_seconds": [
+        10,
+        20
+      ],
+      "expected": "用本人账户登录，资料库读取当前身份的记录；不展示密码、令牌或其他人的合同。"
+    },
+    {
+      "id": "upload",
+      "page": "/ui/02-upload/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "选择合同文件"
+        ],
+        [
+          "src/ui/workspace.py",
+          "仅离线规则"
+        ],
+        [
+          "src/ui/workspace.py",
+          "解析并开始审查"
+        ]
+      ],
+      "budget_seconds": [
+        10,
+        20
+      ],
+      "expected": "选择已有公开采购模板TXT，保持离线规则。确认实际解析原文及进度；不要求模型建议成功。公开模板是演示输入，不称真实业务合同。"
+    },
+    {
+      "id": "review",
+      "page": "/ui/03-review/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "读取最新审查结果"
+        ]
+      ],
+      "budget_seconds": [
+        3,
+        30
+      ],
+      "expected": "核对当前审查状态和真实进度。这个区间是暖态演示预算，不是响应保证；超过预算仍保留实际等待/错误。冷启动与索引准备另列。"
+    },
+    {
+      "id": "risk",
+      "page": "/ui/05-report/",
+      "actions": [
+        [
+          "src/ui/layout.py",
+          "合规报告"
+        ],
+        [
+          "src/ui/workspace.py",
+          "读取当前结果"
+        ],
+        [
+          "src/ui/workspace.py",
+          "原始规则 JSON"
+        ],
+        [
+          "src/ui/workspace.py",
+          "规则信号"
+        ]
+      ],
+      "budget_seconds": [
+        20,
+        35
+      ],
+      "expected": "对照条款原文、规则信号、命中规则与复核意见。展示原始/筛选/建议的来源，未命中不等于无风险，不将模型意见合并成已确认结论。"
+    },
+    {
+      "id": "export",
+      "page": "/ui/05-report/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "我确认导出当前审查的真实报告"
+        ],
+        [
+          "src/ui/workspace.py",
+          "准备报告下载"
+        ],
+        [
+          "src/ui/workspace.py",
+          "下载真实 Markdown 报告"
+        ]
+      ],
+      "budget_seconds": [
+        10,
+        20
+      ],
+      "expected": "本人勾选确认并准备下载，打开真实Markdown报告；受保护报告接口核验身份。无报告或未确认应拒绝，不能换固定样例充数。"
+    },
+    {
+      "id": "date",
+      "page": "/ui/09-obligation/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "所属真实合同"
+        ],
+        [
+          "src/ui/workspace.py",
+          "从所选合同最新正文抽取日期候选"
+        ]
+      ],
+      "budget_seconds": [
+        15,
+        30
+      ],
+      "expected": "读取日期原文、偏移与抽取状态。没有明确日期或有歧义时字段保持空白；这里展示未知分支也是真实流程。"
+    },
+    {
+      "id": "obligation",
+      "page": "/ui/09-obligation/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "履约事项"
+        ],
+        [
+          "src/ui/workspace.py",
+          "日期来源与依据（必填）"
+        ],
+        [
+          "src/ui/workspace.py",
+          "保存真实履约事项"
+        ]
+      ],
+      "budget_seconds": [
+        20,
+        40
+      ],
+      "expected": "仅当操作者已有可追溯真实日期、事项与原文依据时本人保存；当前未提供这些事实时跳过保存，展示空列表。不得为演示编到期日。完整保存链可另录明确标注的隔离测试夹具，不计真实业务。"
+    },
+    {
+      "id": "reminder",
+      "page": "/ui/09-obligation/",
+      "actions": [
+        [
+          "src/ui/workspace.py",
+          "刷新履约列表"
+        ],
+        [
+          "src/ui/workspace.py",
+          "手动检查30／60／90天窗口"
+        ]
+      ],
+      "budget_seconds": [
+        10,
+        20
+      ],
+      "expected": "核对站内通知与实际检查结果；无有据事项不应制造通知。邮件未授权不发送，长期定时运行尚未验收，不把手动触发说成长期调度证据。"
+    },
+    {
+      "id": "human",
+      "page": "/ui/10-human-review/",
+      "actions": [
+        [
+          "src/ui/human_review.py",
+          "读取／刷新本条"
+        ],
+        [
+          "src/ui/human_review.py",
+          "保存本人人工判定"
+        ]
+      ],
+      "budget_seconds": [
+        30,
+        60
+      ],
+      "expected": "可选附录：展示原文/修改/程序位置及空的人工字段。仅真人核对并输入范围后主动保存；本次录屏脚本不代填结论，未复核仍显示未复核。"
+    }
+  ],
+  "recording": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "slowdown": 0.5,
+    "pause_seconds": 2
+  },
+  "voice": [
+    {
+      "label": "问题",
+      "start": 0,
+      "end": 25,
+      "text": "合同初审既需要找到风险线索，也需要指出这些线索对应的原文和依据。本课题面向本机审查工作流，从文件上传，到条款抽取、规则校验、报告导出和履约提醒，尽量让每条结果有据可查。未命中规则不代表没有风险，系统输出仍要由人复核。"
+    },
+    {
+      "label": "方法",
+      "start": 25,
+      "end": 80,
+      "text": "方法上，系统采用带共享状态的Agent流水线。先识别场景并抽取条款，再使用本地法规检索和规则进行校验，然后汇总覆盖情况并生成报告。阶段之间有真实依赖，所以顺序执行。规则原始结果、商务主题筛选和可选模型建议分层展示，发生失败时保留状态与原因。现在演示从注册登录、选择公开模板、执行离线审查，到查看原文和证据、下载真实报告。资料库按身份隔离；录入履约事项必须给出明确日期及原文依据，不能用来源日期替代。人工复核工作台也不会预先选好答案，只记录操作者主动输入的标签和位置。"
+    },
+    {
+      "label": "证据",
+      "start": 80,
+      "end": 135,
+      "text": "证据方面，这次交付的全量回归是{{pytest.passed}}项测试、{{pytest.subtests}}项子测试，通过数和日志一一对应。源码资产自动统计得到基础表{{schema.business}}张、认证表{{schema.auth}}张；正式入口有{{http.workspace}}个源码自定义端点，旧兼容入口另计。版本评测覆盖同一公开模板的{{human.total_pairs}}组受控修订、{{human.total_edits}}处编辑，这些数字来自生成台账和原始证据，不是业务合同质量的宣传指标。可以在代码与证据目录里追到每个数值的位置。现有公开合同影像共{{scan.files}}份、{{scan.pages}}页，提供了补充观察，但参考文本仍需人工核对。"
+    },
+    {
+      "label": "局限",
+      "start": 135,
+      "end": 180,
+      "text": "局限也需要明确。当前人工版本复核完成{{human.reviewed_pairs}}组，真实业务合同的人类金标准没有补齐。OCR覆盖守卫的通用次数性质存在反例，条件化证明依赖可靠区域和出现身份，并不保证现有识别器天然满足前提。多GPU和资源硬上限未验证，附加回放还有类型信息遗漏。后续应先补真人复核、授权样本与这些缺口，再扩大场景，不能用一次绿色回归宣布系统全部合格。"
+    }
+  ]
+}

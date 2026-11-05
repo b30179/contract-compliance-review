@@ -1,0 +1,23 @@
+................................................................................................................................................................. [ 24%]
+.................................................................... [ 34%]
+..............................F........ [ 40%]
+.................................................... [ 48%]
+............................................. [ 55%]
+................................... [ 60%]
+................................................................................................................................................................................................................ [ 91%]
+......................................................              [100%]
+================================== FAILURES ===================================
+__ LLMTests.test_http_402_keeps_sanitized_message_without_key_bearer_or_url ___
+tests\test_w3_llm.py:451: in test_http_402_keeps_sanitized_message_without_key_bearer_or_url
+    self.assertEqual(record["provider_error"], result["provider_error"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'provider_error'
+============================= slowest 5 durations =============================
+19.08s call     tests/test_rag.py::RagTests::test_native_hnsw_persists_and_queries_in_fresh_process
+17.89s call     tests/test_data_integrity.py::DataIntegrityTests::test_schema_and_corpus_union
+15.54s call     tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build
+8.73s call     tests/test_w3_app.py::AppIntegrationTests::test_cold_real_index_review_and_fresh_service_read
+7.60s call     tests/test_w4_index.py::W4IndexTests::test_background_worker_has_distinct_pid_and_bounded_resources
+=========================== short test summary info ===========================
+FAILED tests/test_w3_llm.py::LLMTests::test_http_402_keeps_sanitized_message_without_key_bearer_or_url
+1 failed, 661 passed, 261 subtests passed in 207.51s (0:03:27)

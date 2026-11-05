@@ -1,0 +1,15 @@
+import importlib.util,json,unittest,io
+from pathlib import Path
+from src.services import llm
+errors=[];original=llm._Ledger.finish
+def traced(self,*args,**kwargs):
+ try:return original(self,*args,**kwargs)
+ except (OSError,ValueError) as error:
+  errors.append(dict(type=type(error).__name__,errno=getattr(error,'errno',None),winerror=getattr(error,'winerror',None)))
+  raise
+llm._Ledger.finish=traced
+spec=importlib.util.spec_from_file_location('w12_diagnostic_fixture','tests/test_w3_llm.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+suite=unittest.TestSuite(module.LLMTests('test_http_402_keeps_sanitized_message_without_key_bearer_or_url') for _ in range(3))
+stream=io.StringIO();result=unittest.TextTestRunner(stream=stream,verbosity=1).run(suite)
+print(stream.getvalue());print(json.dumps(dict(runs=result.testsRun,failures=len(result.failures),errors=len(result.errors),ledger_finish_errors=errors,scope='Three isolated mocked 402 tests; original finish and assertions untouched; no live provider request'),ensure_ascii=False))
+raise SystemExit(not result.wasSuccessful())
