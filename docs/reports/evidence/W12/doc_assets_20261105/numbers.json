@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "bench.count",
+    "value": 14,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 201,
+    "pointer": "/variants",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.clean200.cer",
+    "value": 3.8922155688622753,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 225,
+    "pointer": "/variants/0/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.clean200.sha12",
+    "value": "38f0d3c1f831",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 216,
+    "pointer": "/variants/0/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.clean200.ocr_seconds",
+    "value": 26.971922800000357,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 224,
+    "pointer": "/variants/0/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.clean200.rule_seconds",
+    "value": 2.145804400000088,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 876,
+    "pointer": "/variants/0/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.clean200.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 936,
+    "pointer": "/variants/0/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.gray.cer",
+    "value": 3.8922155688622753,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 973,
+    "pointer": "/variants/1/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.gray.sha12",
+    "value": "afdeecaf7442",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 964,
+    "pointer": "/variants/1/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.gray.ocr_seconds",
+    "value": 25.999609500000588,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 972,
+    "pointer": "/variants/1/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.gray.rule_seconds",
+    "value": 1.7302535999997417,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 1624,
+    "pointer": "/variants/1/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.gray.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 1684,
+    "pointer": "/variants/1/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.jpeg30.cer",
+    "value": 6.586826347305389,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 1721,
+    "pointer": "/variants/2/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.jpeg30.sha12",
+    "value": "652a7d266ed2",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 1712,
+    "pointer": "/variants/2/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.jpeg30.ocr_seconds",
+    "value": 26.097252300000036,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 1720,
+    "pointer": "/variants/2/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.jpeg30.rule_seconds",
+    "value": 1.531220900000335,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 2367,
+    "pointer": "/variants/2/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.jpeg30.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 2427,
+    "pointer": "/variants/2/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise05.cer",
+    "value": 4.940119760479042,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 2464,
+    "pointer": "/variants/3/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise05.sha12",
+    "value": "f8674738f392",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 2455,
+    "pointer": "/variants/3/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise05.ocr_seconds",
+    "value": 29.29911230000016,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 2463,
+    "pointer": "/variants/3/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise05.rule_seconds",
+    "value": 1.5168475000000399,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3140,
+    "pointer": "/variants/3/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise05.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3200,
+    "pointer": "/variants/3/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise10.cer",
+    "value": 5.389221556886228,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3237,
+    "pointer": "/variants/4/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise10.sha12",
+    "value": "6a96aba52be6",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3228,
+    "pointer": "/variants/4/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise10.ocr_seconds",
+    "value": 31.717666099999406,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3236,
+    "pointer": "/variants/4/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise10.rule_seconds",
+    "value": 1.3907564999999522,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3926,
+    "pointer": "/variants/4/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.noise10.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 3986,
+    "pointer": "/variants/4/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot1.cer",
+    "value": 1.1976047904191616,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4023,
+    "pointer": "/variants/5/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot1.sha12",
+    "value": "593b368c32f2",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4014,
+    "pointer": "/variants/5/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot1.ocr_seconds",
+    "value": 21.094449500000337,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4022,
+    "pointer": "/variants/5/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot1.rule_seconds",
+    "value": 1.4064581000002363,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4649,
+    "pointer": "/variants/5/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot1.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4709,
+    "pointer": "/variants/5/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2.cer",
+    "value": 4.041916167664671,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4746,
+    "pointer": "/variants/6/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2.sha12",
+    "value": "d8d066b26264",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4737,
+    "pointer": "/variants/6/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2.ocr_seconds",
+    "value": 21.302815400000327,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 4745,
+    "pointer": "/variants/6/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2.rule_seconds",
+    "value": 1.5084569000000556,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 5362,
+    "pointer": "/variants/6/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 5422,
+    "pointer": "/variants/6/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dskx.cer",
+    "value": 4.041916167664671,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 5463,
+    "pointer": "/variants/7/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dskx.sha12",
+    "value": "4c50eee864fb",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 5453,
+    "pointer": "/variants/7/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dskx.ocr_seconds",
+    "value": 24.60309000000052,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 5462,
+    "pointer": "/variants/7/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dskx.rule_seconds",
+    "value": 1.8367765000002692,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6078,
+    "pointer": "/variants/7/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dskx.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6138,
+    "pointer": "/variants/7/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dsk.cer",
+    "value": 2.245508982035928,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6185,
+    "pointer": "/variants/8/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dsk.sha12",
+    "value": "70c52caf4c3f",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6175,
+    "pointer": "/variants/8/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dsk.ocr_seconds",
+    "value": 22.879529400000138,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6184,
+    "pointer": "/variants/8/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dsk.rule_seconds",
+    "value": 1.4141348000002836,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6820,
+    "pointer": "/variants/8/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.rot2_dsk.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6880,
+    "pointer": "/variants/8/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone.cer",
+    "value": 3.143712574850299,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6921,
+    "pointer": "/variants/9/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone.sha12",
+    "value": "67eb53f38863",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6912,
+    "pointer": "/variants/9/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone.ocr_seconds",
+    "value": 19.882337900000493,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 6920,
+    "pointer": "/variants/9/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone.rule_seconds",
+    "value": 1.4448353000007046,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 7546,
+    "pointer": "/variants/9/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 7606,
+    "pointer": "/variants/9/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone_dsk.cer",
+    "value": 3.143712574850299,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 7650,
+    "pointer": "/variants/10/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone_dsk.sha12",
+    "value": "833cab0c5763",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 7640,
+    "pointer": "/variants/10/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone_dsk.ocr_seconds",
+    "value": 19.137160600000243,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 7649,
+    "pointer": "/variants/10/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone_dsk.rule_seconds",
+    "value": 1.5052974000000177,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 8274,
+    "pointer": "/variants/10/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.phone_dsk.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 8334,
+    "pointer": "/variants/10/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp.cer",
+    "value": 4.191616766467066,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 8371,
+    "pointer": "/variants/11/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp.sha12",
+    "value": "e9b44877ec7b",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 8362,
+    "pointer": "/variants/11/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp.ocr_seconds",
+    "value": 21.4575162000001,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 8370,
+    "pointer": "/variants/11/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp.rule_seconds",
+    "value": 1.6127792999996018,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 8996,
+    "pointer": "/variants/11/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9056,
+    "pointer": "/variants/11/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp_phone.cer",
+    "value": 3.44311377245509,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9095,
+    "pointer": "/variants/12/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp_phone.sha12",
+    "value": "06979222cbd9",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9085,
+    "pointer": "/variants/12/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp_phone.ocr_seconds",
+    "value": 18.13622149999992,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9094,
+    "pointer": "/variants/12/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp_phone.rule_seconds",
+    "value": 1.611857300000338,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9671,
+    "pointer": "/variants/12/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.persp_phone.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9731,
+    "pointer": "/variants/12/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.shadow.cer",
+    "value": 4.191616766467066,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9767,
+    "pointer": "/variants/13/cer",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.shadow.sha12",
+    "value": "ce67f629e01d",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9758,
+    "pointer": "/variants/13/image_sha256",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.shadow.ocr_seconds",
+    "value": 22.175264399999833,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 9766,
+    "pointer": "/variants/13/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.shadow.rule_seconds",
+    "value": 1.4567581000001155,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 10407,
+    "pointer": "/variants/13/rule_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "bench.shadow.gates",
+    "value": "PASS",
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 10467,
+    "pointer": "/variants/13/gates",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "startup.base",
+    "value": 54.25,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 10498,
+    "pointer": "/startup/process_start_to_base_ready_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "startup.table",
+    "value": 18.67200000000048,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 10490,
+    "pointer": "/startup/table/init_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "startup.full",
+    "value": 72.92200000000048,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 10499,
+    "pointer": "/startup/process_start_to_full_ready_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "startup.wait",
+    "value": 73.67100000000028,
+    "source": "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json",
+    "line": 10509,
+    "pointer": "/wall_to_ready_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "index.count",
+    "value": 23160,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/cpu_validation.json",
+    "line": 4458,
+    "pointer": "/validation_snapshot/indexed_count",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "index.files",
+    "value": 7,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/cpu_validation.json",
+    "line": 4461,
+    "pointer": "/validation_snapshot/source_integrity_before/files",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "index.bytes",
+    "value": 409526302,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/cpu_validation.json",
+    "line": 4462,
+    "pointer": "/validation_snapshot/source_integrity_before/bytes",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "laws.source_lines",
+    "value": 30523,
+    "source": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+    "line": 2,
+    "pointer": "/laws_source_lines",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "laws.titles",
+    "value": 367,
+    "source": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+    "line": 3,
+    "pointer": "/law_titles_in_source",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "laws.metadata",
+    "value": 378,
+    "source": "docs/reports/evidence/W9/final-audit-v2/source_numbers.json",
+    "line": 4,
+    "pointer": "/law_metadata_records",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "scan.files",
+    "value": 2,
+    "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+    "line": 4,
+    "pointer": "/publicly_disclosed_contract_files",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "scan.pages",
+    "value": 29,
+    "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+    "line": 5,
+    "pointer": "/image_only_pages",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "scan.authenticated",
+    "value": 0,
+    "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+    "line": 7,
+    "pointer": "/independently_authenticated_transactions",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "scan.open_licenses",
+    "value": 0,
+    "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+    "line": 8,
+    "pointer": "/open_redistribution_licenses_confirmed",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "scan.human_pages",
+    "value": 0,
+    "source": "docs/reports/evidence/W9/W11_A_scans_20261105/scan_manifest.json",
+    "line": 9,
+    "pointer": "/human_annotated_pages",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "D02.family",
+    "value": 16,
+    "source": "docs/reports/evidence/W9/W11_B_D02_20261105/counterexamples.json",
+    "line": 255,
+    "pointer": "/bounded_family_size",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "D02.counterexamples",
+    "value": 12,
+    "source": "docs/reports/evidence/W9/W11_B_D02_20261105/counterexamples.json",
+    "line": 256,
+    "pointer": "/bounded_count_counterexamples",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.pairs",
+    "value": 28,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 2,
+    "pointer": "/pair_count",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.edits",
+    "value": 30,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 10,
+    "pointer": "/metrics/gold_events",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.precision",
+    "value": 0.9821428571428571,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 13,
+    "pointer": "/metrics/precision",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.recall",
+    "value": 0.9821428571428571,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 14,
+    "pointer": "/metrics/recall",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.fpr",
+    "value": 4.068017248393133e-05,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 15,
+    "pointer": "/metrics/false_positive_rate",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.accuracy",
+    "value": 0.9999188245799172,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 12,
+    "pointer": "/metrics/localization_accuracy",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.event_recall",
+    "value": 0.8333333333333334,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 17,
+    "pointer": "/metrics/strict_event_recall",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "diff.human_pairs",
+    "value": 0,
+    "source": "docs/reports/evidence/W9/W11_C_standard_terms_20261105/evaluation.json",
+    "line": 22,
+    "pointer": "/human_reviewed_pairs",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.accepted",
+    "value": 15,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/cpu_validation.json",
+    "line": 4515,
+    "pointer": "/summary/accepted",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.rejected",
+    "value": 3,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/cpu_validation.json",
+    "line": 4516,
+    "pointer": "/summary/rejected",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.equal",
+    "value": 15,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/cpu_validation.json",
+    "line": 4517,
+    "pointer": "/summary/identical_accepted",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.fields_equal",
+    "value": 180,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/analysis.json",
+    "line": 10,
+    "pointer": "/accepted_equal_field_comparisons",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.peak_working_set",
+    "value": 486875136,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/analysis.json",
+    "line": 6,
+    "pointer": "/os_lifetime_peak_working_set_bytes",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.sampled_threads",
+    "value": 12,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/analysis.json",
+    "line": 7,
+    "pointer": "/observed_max_threads",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.sample_gap",
+    "value": 8.187000000000005,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/analysis.json",
+    "line": 3,
+    "pointer": "/actual_max_sample_start_gap_seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.replay_equal",
+    "value": 11,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/analysis.json",
+    "line": 11,
+    "pointer": "/stepwise_equal_fields",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "cpu.replay_total",
+    "value": 12,
+    "source": "docs/reports/evidence/W9/W11_D_CPU_20261105/analysis.json",
+    "line": 12,
+    "pointer": "/stepwise_total_fields",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W10历史.passed",
+    "value": 584,
+    "source": "docs/reports/evidence/W9/W11_E_materials_20261105/baseline_pytest.json",
+    "line": 3,
+    "pointer": "/passed",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W10历史.subtests",
+    "value": 257,
+    "source": "docs/reports/evidence/W9/W11_E_materials_20261105/baseline_pytest.json",
+    "line": 4,
+    "pointer": "/subtests",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W10历史.failed",
+    "value": 0,
+    "source": "docs/reports/evidence/W9/W11_E_materials_20261105/baseline_pytest.json",
+    "line": 5,
+    "pointer": "/failed",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W10历史.seconds",
+    "value": 214.28,
+    "source": "docs/reports/evidence/W9/W11_E_materials_20261105/baseline_pytest.json",
+    "line": 6,
+    "pointer": "/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W11本轮.passed",
+    "value": 630,
+    "source": "docs/reports/evidence/W9/W11_final_full_20261105/pytest_result.json",
+    "line": 196,
+    "pointer": "/passed",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W11本轮.subtests",
+    "value": 261,
+    "source": "docs/reports/evidence/W9/W11_final_full_20261105/pytest_result.json",
+    "line": 197,
+    "pointer": "/subtests",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W11本轮.failed",
+    "value": 0,
+    "source": "docs/reports/evidence/W9/W11_final_full_20261105/pytest_result.json",
+    "line": 198,
+    "pointer": "/failed",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "pytest.W11本轮.seconds",
+    "value": 210.85,
+    "source": "docs/reports/evidence/W9/W11_final_full_20261105/pytest_result.json",
+    "line": 199,
+    "pointer": "/seconds",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "historical W10/W11, not a new W12 measurement"
+  },
+  {
+    "id": "business_tables",
+    "value": 8,
+    "source": "src/persistence/models.py",
+    "line": 31,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "authentication_tables",
+    "value": 3,
+    "source": "src/auth/models.py",
+    "line": 23,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "total_tables",
+    "value": 11,
+    "source": "src/persistence/models.py",
+    "line": 31,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "table_fields",
+    "value": 88,
+    "source": "src/persistence/models.py",
+    "line": 31,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "workspace_custom_endpoints",
+    "value": 31,
+    "source": "src/api/workspace.py",
+    "line": 98,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "legacy_custom_endpoints",
+    "value": 4,
+    "source": "src/api/routes.py",
+    "line": 17,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "all_source_custom_endpoints",
+    "value": 35,
+    "source": "src/api/workspace.py",
+    "line": 98,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "agent_nodes",
+    "value": 6,
+    "source": "src/agents/supervisor.py",
+    "line": 227,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  },
+  {
+    "id": "state_fields",
+    "value": 47,
+    "source": "src/agents/state.py",
+    "line": 57,
+    "pointer": "",
+    "command": ".venv/Scripts/python.exe -B scripts/w12_doc_assets.py --verify",
+    "scope": "Derived aggregate: locator is a contributing definition, not a numeric literal; all contributing definitions/lines in source_assets.json"
+  }
+]

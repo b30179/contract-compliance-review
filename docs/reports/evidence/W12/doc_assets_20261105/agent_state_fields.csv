@@ -1,0 +1,48 @@
+field,type,source,line
+record_id,str,src/agents/state.py,57
+record_kind,str,src/agents/state.py,58
+contract_id,str,src/agents/state.py,59
+title,str,src/agents/state.py,60
+text,str,src/agents/state.py,61
+type,ContractType,src/agents/state.py,62
+original_type,str,src/agents/state.py,63
+type_method,str,src/agents/state.py,64
+type_reason,str,src/agents/state.py,65
+classification_override,"dict[str, Any]",src/agents/state.py,66
+scenario,str,src/agents/state.py,67
+scenario_method,str,src/agents/state.py,68
+scenario_confidence,float,src/agents/state.py,69
+scenario_evidence,"list[dict[str, Any]]",src/agents/state.py,70
+scenario_reason,str,src/agents/state.py,71
+scenario_policy,"dict[str, Any]",src/agents/state.py,72
+scenario_override,str,src/agents/state.py,73
+clauses,"list[dict[str, Any]]",src/agents/state.py,74
+risk_score,float | None,src/agents/state.py,75
+law_ref,"list[str | dict[str, Any]]",src/agents/state.py,76
+source,"dict[str, Any]",src/agents/state.py,77
+language,str,src/agents/state.py,78
+document_status,str,src/agents/state.py,79
+mode,"Literal['offline_stub', 'rule_based']",src/agents/state.py,80
+review_date,str,src/agents/state.py,81
+laws_path,str,src/agents/state.py,82
+rag_index_path,str,src/agents/state.py,83
+top_k,int,src/agents/state.py,84
+input_warnings,list[str],src/agents/state.py,85
+input_text_source,str,src/agents/state.py,86
+input_ocr_pages,"list[dict[str, Any]]",src/agents/state.py,87
+input_ocr_tables,"list[dict[str, Any]]",src/agents/state.py,88
+input_unreviewed_pages,list[int],src/agents/state.py,89
+structure_lost,bool,src/agents/state.py,90
+input_path,str,src/agents/state.py,91
+input_format,str,src/agents/state.py,92
+input_sha256,str,src/agents/state.py,93
+input_attribution_method,str,src/agents/state.py,94
+risk_score_scale,"dict[str, Any] | str | None",src/agents/state.py,95
+review_summary,"dict[str, Any]",src/agents/state.py,96
+extraction_result,ExtractionResult,src/agents/state.py,97
+compliance_result,ComplianceResult,src/agents/state.py,98
+report_result,ReportResult,src/agents/state.py,99
+events,"Annotated[list[str], operator.add]",src/agents/state.py,100
+errors,"Annotated[list[dict[str, Any]], operator.add]",src/agents/state.py,101
+timings,"Annotated[list[dict[str, Any]], operator.add]",src/agents/state.py,102
+retry_events,"Annotated[list[dict[str, Any]], operator.add]",src/agents/state.py,103

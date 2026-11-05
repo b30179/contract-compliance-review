@@ -1,0 +1,42 @@
+{
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w12_doc_assets.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w12_doc_assets.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w12_doc_assets.py",
+        "--verify"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "tests/test_w12_doc_assets.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "initial_test_failure": "Imported specialist node was not a local supervisor definition; resolve its actual ImportFrom module and definition. Fixed before any asset publication. No source node or assertion changed."
+}

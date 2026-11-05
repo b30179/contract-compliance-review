@@ -1,0 +1,36 @@
+deployment,method,path,handler,parameters,source,line
+legacy,GET,/api/health,health,,src/api/routes.py,17
+legacy,POST,/api/review,review,"file: UploadFile=File(...), mode: str=Form('auto')",src/api/routes.py,22
+legacy,GET,/api/review/{review_id},get_review,review_id: str,src/api/routes.py,38
+legacy,GET,/api/review/{review_id}/report,download_report,review_id: str,src/api/routes.py,45
+workspace,GET,/,home,,src/api/workspace.py,98
+workspace,GET,/account/security,account_page,,src/api/account.py,52
+workspace,GET,/api/analytics,analytics,request: Request,src/api/workspace.py,230
+workspace,POST,/api/auth/claim,claim,request: Request,src/api/workspace.py,179
+workspace,POST,/api/auth/login,login,request: Request,src/api/workspace.py,160
+workspace,POST,/api/auth/logout,logout,request: Request,src/api/workspace.py,166
+workspace,GET,/api/auth/me,me,request: Request,src/api/workspace.py,118
+workspace,POST,/api/auth/password-reset/confirm,confirm_reset,request: Request,src/api/account.py,35
+workspace,POST,/api/auth/password-reset/request,request_reset,request: Request,src/api/account.py,30
+workspace,POST,/api/auth/refresh,refresh,request: Request,src/api/account.py,44
+workspace,POST,/api/auth/register,register,request: Request,src/api/workspace.py,154
+workspace,GET,/api/auth/security,security,,src/api/account.py,14
+workspace,POST,/api/auth/verification/confirm,confirm_verification,request: Request,src/api/account.py,25
+workspace,POST,/api/auth/verification/request,request_verification,request: Request,src/api/account.py,18
+workspace,POST,/api/compare,compare,request: Request,src/api/workspace.py,256
+workspace,GET,/api/contracts,contracts,"request: Request, title: str='', contract_type: str='', date_from: str='', date_to: str=''",src/api/workspace.py,211
+workspace,DELETE,/api/contracts/{contract_id},archive,"request: Request, contract_id: str, confirmed: bool=False",src/api/workspace.py,219
+workspace,GET,/api/contracts/{contract_id},get_contract,"request: Request, contract_id: str",src/api/workspace.py,215
+workspace,GET,/api/contracts/{contract_id}/due-date,due_date_candidate,"request: Request, contract_id: str, review_id: str=''",src/api/workspace.py,248
+workspace,GET,/api/contracts/{contract_id}/export,export,"request: Request, contract_id: str, confirmed: bool=False",src/api/workspace.py,223
+workspace,GET,/api/dashboard,dashboard,request: Request,src/api/workspace.py,234
+workspace,GET,/api/health,health,,src/api/workspace.py,102
+workspace,GET,/api/obligations,obligations,request: Request,src/api/workspace.py,238
+workspace,POST,/api/obligations,obligation,request: Request,src/api/workspace.py,242
+workspace,GET,/api/ocr/status,get_ocr_status,,src/api/workspace.py,113
+workspace,POST,/api/reminders/run,run_reminders,request: Request,src/api/workspace.py,252
+workspace,POST,/api/review,review,"request: Request, file: UploadFile=File(...), mode: str=Form('auto'), contract_id: str=Form(''), scenario: str=Form('')",src/api/workspace.py,183
+workspace,GET,/api/review/{review_id},get_review,"request: Request, review_id: str",src/api/workspace.py,201
+workspace,GET,/api/review/{review_id}/report,report,"request: Request, review_id: str",src/api/workspace.py,205
+workspace,GET,/api/workspace/status,workspace_status,request: Request,src/api/workspace.py,107
+workspace,GET,/assets/design/fonts/{filename},font_asset,filename: str,src/ui/layout.py,112

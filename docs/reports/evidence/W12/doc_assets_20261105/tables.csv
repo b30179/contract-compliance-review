@@ -1,0 +1,12 @@
+table,group,model,column_count,source,line
+contracts,business,Contract,10,src/persistence/models.py,31
+notifications,business,Notification,8,src/persistence/models.py,104
+obligation_audits,business,ObligationAudit,8,src/persistence/models.py,92
+obligations,business,Obligation,10,src/persistence/models.py,78
+review_findings,business,ReviewFinding,10,src/persistence/models.py,64
+reviews,business,Review,13,src/persistence/models.py,46
+schema_migrations,business,SchemaMigration,3,src/persistence/models.py,16
+users,business,User,4,src/persistence/models.py,23
+auth_sessions,authentication,AuthSession,6,src/auth/models.py,23
+auth_tokens,authentication,AuthToken,11,src/auth/models.py,33
+auth_user_state,authentication,AuthUserState,5,src/auth/models.py,14

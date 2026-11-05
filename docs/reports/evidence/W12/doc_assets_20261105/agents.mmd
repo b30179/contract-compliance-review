@@ -1,0 +1,9 @@
+stateDiagram-v2
+%% src/agents/supervisor.py::build_graph rule_based order
+  [*] --> supervisor
+  supervisor --> clause_extractor
+  clause_extractor --> compliance_checker
+  compliance_checker --> aggregate
+  aggregate --> report_generator
+  report_generator --> finalize
+  finalize --> [*]
