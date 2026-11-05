@@ -1,0 +1,23 @@
+{
+  "proof_command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "scripts/w11_d02_proof.py",
+    "--label",
+    "W11_B_D02_20261105"
+  ],
+  "proof_exit_code": 0,
+  "test_command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_w11_d02_counts.py",
+    "tests/test_w10_sig_region.py",
+    "tests/test_w8_ocr_backfill.py",
+    "tests/test_w9_backfill_dedup.py"
+  ],
+  "test_exit_code": 0
+}

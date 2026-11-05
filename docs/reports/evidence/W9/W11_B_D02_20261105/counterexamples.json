@@ -1,0 +1,268 @@
+{
+  "conclusion": "已给反例",
+  "refuted_claim": "guard(body, geometry) implies region-wise multiplicity conservation or at-most-once for every possible region partition",
+  "guard_scope": "whitespace-normalized, length>=2 per-segment character-subsequence coverage only; no occurrence consumption or region identities",
+  "product_file": "src/data_loader/ocr_table_order.py",
+  "product_sha256": "5697801e437369f7ad4526f5a3da1da71143155260fa6b63afc3570a1d9979b7",
+  "examples": [
+    {
+      "id": "literal_positive",
+      "body": "付款100元",
+      "geometry": "付款100元",
+      "token": "付款100元",
+      "proposed_output_regions": [
+        "付款100元"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 1,
+      "geometry_literal_count": 1,
+      "region_literal_counts": [
+        1
+      ],
+      "global_literal_count_conserved": true,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "missing_negative",
+      "body": "付款100元",
+      "geometry": "纳税10元",
+      "token": "付款100元",
+      "proposed_output_regions": [
+        "纳税10元"
+      ],
+      "guard_accepted": false,
+      "body_literal_count": 1,
+      "geometry_literal_count": 0,
+      "region_literal_counts": [
+        0
+      ],
+      "global_literal_count_conserved": false,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "lost_repeat",
+      "body": "付款100元\n付款100元",
+      "geometry": "付款100元",
+      "token": "付款100元",
+      "proposed_output_regions": [
+        "付款100元"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 2,
+      "geometry_literal_count": 1,
+      "region_literal_counts": [
+        1
+      ],
+      "global_literal_count_conserved": false,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "added_repeat",
+      "body": "付款100元",
+      "geometry": "付款100元\n付款100元",
+      "token": "付款100元",
+      "proposed_output_regions": [
+        "付款100元\n付款100元"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 1,
+      "geometry_literal_count": 2,
+      "region_literal_counts": [
+        2
+      ],
+      "global_literal_count_conserved": false,
+      "all_proposed_regions_at_most_once": false,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "legal_two_regions",
+      "body": "付款100元\n付款100元",
+      "geometry": "付款100元\n付款100元",
+      "token": "付款100元",
+      "proposed_output_regions": [
+        "付款100元",
+        "付款100元"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 2,
+      "geometry_literal_count": 2,
+      "region_literal_counts": [
+        1,
+        1
+      ],
+      "global_literal_count_conserved": true,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "cross_region_stitch",
+      "body": "开户银行",
+      "geometry": "开户\n银行",
+      "token": "开户银行",
+      "proposed_output_regions": [
+        "开户",
+        "银行"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 1,
+      "geometry_literal_count": 1,
+      "region_literal_counts": [
+        0,
+        0
+      ],
+      "global_literal_count_conserved": true,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "noncontiguous_subsequence",
+      "body": "付款100元",
+      "geometry": "付甲款乙100元",
+      "token": "付款100元",
+      "proposed_output_regions": [
+        "付甲款乙100元"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 1,
+      "geometry_literal_count": 0,
+      "region_literal_counts": [
+        0
+      ],
+      "global_literal_count_conserved": false,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    },
+    {
+      "id": "short_segment_skipped",
+      "body": "甲",
+      "geometry": "乙乙",
+      "token": "甲",
+      "proposed_output_regions": [
+        "乙乙"
+      ],
+      "guard_accepted": true,
+      "body_literal_count": 1,
+      "geometry_literal_count": 0,
+      "region_literal_counts": [
+        0
+      ],
+      "global_literal_count_conserved": false,
+      "all_proposed_regions_at_most_once": true,
+      "fixture_kind": "synthetic mathematical counterexample, not corpus data"
+    }
+  ],
+  "bounded_family": [
+    {
+      "source_count": 1,
+      "output_count": 1,
+      "guard_accepted": true,
+      "count_conserved": true
+    },
+    {
+      "source_count": 1,
+      "output_count": 2,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 1,
+      "output_count": 3,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 1,
+      "output_count": 4,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 2,
+      "output_count": 1,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 2,
+      "output_count": 2,
+      "guard_accepted": true,
+      "count_conserved": true
+    },
+    {
+      "source_count": 2,
+      "output_count": 3,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 2,
+      "output_count": 4,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 3,
+      "output_count": 1,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 3,
+      "output_count": 2,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 3,
+      "output_count": 3,
+      "guard_accepted": true,
+      "count_conserved": true
+    },
+    {
+      "source_count": 3,
+      "output_count": 4,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 4,
+      "output_count": 1,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 4,
+      "output_count": 2,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 4,
+      "output_count": 3,
+      "guard_accepted": true,
+      "count_conserved": false
+    },
+    {
+      "source_count": 4,
+      "output_count": 4,
+      "guard_accepted": true,
+      "count_conserved": true
+    }
+  ],
+  "bounded_family_size": 16,
+  "bounded_count_counterexamples": 12,
+  "proof_prerequisites": [
+    "Reliable disjoint region identity and occurrence segmentation",
+    "Unique input occurrence IDs; merged detection boxes must not double-count one occurrence",
+    "Content- and region-preserving bijection between retained source occurrences and output occurrences",
+    "Source per-region count<=1 is additionally necessary if the goal is output at-most-once"
+  ],
+  "not_claimed": [
+    "No general conservation proof for current guard",
+    "No change to production deduplication policy",
+    "No implication that every accepted geometry is wrong"
+  ]
+}
