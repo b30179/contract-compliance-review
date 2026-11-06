@@ -10,82 +10,27 @@ import gradio as gr
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN_CSS = (ROOT / "docs/design/components/styles.css").read_text(encoding="utf-8")
 NAVIGATION = (
-    ("dashboard", "/ui/01-dashboard/", "首页／仪表板"),
-    ("upload", "/ui/02-upload/", "合同上传与审阅"),
-    ("review", "/ui/03-review/", "实时审查"),
+    ("dashboard", "/ui/01-dashboard/", "工作台总览"),
+    ("upload", "/ui/02-upload/", "上传审查"),
+    ("review", "/ui/03-review/", "审查原文"),
     ("collaboration", "/ui/04-collaboration/", "协作审查"),
     ("report", "/ui/05-report/", "合规报告"),
     ("version-diff", "/ui/06-version-diff/", "版本对比"),
-    ("analytics", "/ui/07-analytics/", "数据可视化"),
-    ("auth-library", "/ui/08-auth-library/", "资料库"),
+    ("analytics", "/ui/07-analytics/", "审查统计"),
+    ("auth-library", "/ui/08-auth-library/", "合同资料库"),
     ("obligation", "/ui/09-obligation/", "履约提醒"),
     ("human-review", "/ui/10-human-review/", "人工复核"),
 )
 
-# Native Gradio wrappers need their default spacing removed. Design tokens and
-# the sidebar/page/card geometry remain those of the delivered HTML design.
-SHELL_CSS = DESIGN_CSS.replace('url("fonts/', 'url("/assets/design/fonts/') + """
-.gradio-container { max-width: none !important; padding: 0 !important; margin: 0 !important; background: var(--background); }
-.gradio-container .main { padding: 0 !important; }
-#od-shell { display: grid !important; grid-template-columns: 208px minmax(0,1fr) !important; gap: 0 !important; width: 100%; align-items: start; }
-#od-shell > .od-sidebar-container { position: sticky; top: 0; width: 208px; min-width: 208px; padding: 0 !important; margin: 0 !important; border: 0 !important; border-right: 1px solid var(--line) !important; background: var(--surface); }
-#od-shell > #od-main { min-width: 0 !important; width: 100%; padding: 0 !important; gap: 0 !important; }
-#od-shell .html-container, #od-shell .prose { padding: 0 !important; border-radius: 0; }
-#od-main > .od-topbar { padding: 0 !important; border: 0 !important; }
-#od-page { gap: 24px !important; width: 100%; max-width: 1440px; padding: 32px !important; }
-#od-page > .od-heading { padding: 0 !important; border: 0 !important; }
-#od-page .page-head { margin-bottom: 0; }
-#od-page .panel, #od-page .specialist-card { padding: 24px !important; gap: 12px !important; }
-#od-page .specialist-grid { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important; align-items: stretch; }
-#od-page .specialist-grid > .specialist-card { min-width: 0 !important; width: 100%; }
-#od-page .specialist-card .prose, #od-page .panel .prose { font-size: 14px; }
-#od-page .specialist-card h2 { font-size: 18px; }
-#od-page .specialist-card .block { min-width: 0; }
-#od-page .json-box { font-size: 14px; }
-#od-page .event-list { margin: 0; }
-#od-page .od-html { padding: 0 !important; border: 0 !important; background: transparent !important; }
-#od-page .od-html .panel { margin: 0; }
-#od-page .od-grid-2 { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 24px !important; }
-#od-page .od-grid-2 > *, #od-page .od-upload-grid > * { min-width: 0 !important; }
-#od-page .od-upload-grid, #od-page .od-review-grid { display: grid !important; grid-template-columns: minmax(0,1fr) 300px !important; gap: 24px !important; }
-#od-page .od-upload-grid > *, #od-page .od-review-grid > * { min-width: 0 !important; width: 100% !important; }
-#od-page .document-scroll { white-space: pre-wrap; }
-#od-page .source-note { margin-top: 12px; }
-#od-page .panel .panel { padding: 16px !important; }
-#od-page .od-native-form { display: grid; gap: 12px; }
-#od-page .od-native-form label { color: var(--ink); font-size: 14px; font-weight: 700; }
-#od-page .od-native-form input { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink); background: white; }
-#od-page .od-native-form input[type=hidden] { display: none; }
-#od-page .legend { padding: 0; }
-#od-page .diff-add { color: var(--risk-low); background: var(--risk-low-soft); }
-#od-page .diff-remove { color: var(--risk-high); background: var(--risk-high-soft); text-decoration: line-through; }
-#od-page .diff-change { color: var(--risk-medium); background: var(--risk-medium-soft); }
-.gradio-container, #od-shell { font-family: var(--font-body) !important; font-size: 16px; }
-#od-page h1 { font-size: 28px; } #od-page h2 { font-size: 18px; }
-#od-page label { font-size: 14px !important; }
-#od-page button.primary { background: var(--brand-blue) !important; border-color: var(--brand-blue) !important; color: var(--surface) !important; }
-#od-page button.primary:hover { background: var(--brand-blue-strong) !important; }
-#od-page button.stop { background: var(--risk-high) !important; border-color: var(--risk-high) !important; color: var(--surface) !important; }
-#od-page .numeric, #od-page code, #od-page pre { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
-.od-sidebar-container .sidebar { width: 208px; color: var(--body); background: var(--surface); }
-.od-sidebar-container .brand { border-color: var(--line); }
-.od-sidebar-container .brand-mark, .od-sidebar-container .brand-title { color: var(--ink); border-color: var(--line); }
-.od-sidebar-container .brand-subtitle, .od-sidebar-container .nav-label { color: var(--muted); }
-.od-sidebar-container .nav-list { margin: 0 0 12px; padding: 8px 0; }
-.od-sidebar-container .nav-link { min-height: 44px; grid-template-columns: 20px minmax(0,1fr); border-radius: 8px; color: var(--body); }
-.od-sidebar-container .nav-link:hover { color: var(--ink); background: var(--surface-subtle); }
-.od-sidebar-container .nav-link[aria-current="page"] { color: var(--brand-blue); border-left-color: var(--brand-blue); background: var(--brand-blue-soft); }
-.od-sidebar-container .sidebar-foot { color: var(--muted); border-color: var(--line); }
-.od-sidebar-container .sidebar :focus-visible { outline: 3px solid var(--brand-blue) !important; outline-offset: 3px; }
-.od-sidebar-container .sidebar a[aria-disabled=true] { cursor: default; }
-footer { display: none !important; }
-@media (max-width: 1360px) { #od-page { padding: 24px !important; } }
-"""
+# Keep the archived prototype styles intact. The live overrides are scoped to
+# the native Gradio shell and use the same locally served fonts and palette.
+SHELL_CSS = (DESIGN_CSS.replace('url("fonts/', 'url("/assets/design/fonts/')
+             + "\n" + Path(__file__).with_name("workbench.css").read_text(encoding="utf-8"))
 
 NAVIGATION_GROUPS = (
-    ("工作台", ("dashboard", "upload", "auth-library")),
-    ("审查与证据", ("review", "collaboration", "report", "version-diff")),
-    ("分析与履约", ("analytics", "obligation")),
+    ("工作台", ("dashboard", "upload")),
+    ("审查与证据", ("review", "report", "collaboration", "version-diff")),
+    ("合同管理", ("auth-library", "obligation", "analytics")),
     ("评测复核", ("human-review",)),
 )
 ICONS = {
@@ -136,27 +81,43 @@ def sidebar_html(active: str, *, available: set[str] | None = None) -> str:
             icon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[key] + '</svg>'
             links.append(f'<li><a class="nav-link" href="{path if enabled else "#"}"{attributes}>' + icon + f'<span>{label}</span></a></li>')
         groups.append('<p class="nav-label">' + heading + '</p><ul class="nav-list">' + "".join(links) + '</ul>')
-    return ('<aside class="sidebar" aria-label="主导航"><div class="brand">'
-            '<div class="brand-mark" aria-hidden="true">CC</div><div>'
+    return ('<a class="od-skip-link" href="#workspace-heading">跳到页面内容</a>'
+            '<aside class="sidebar" aria-label="工作台侧栏"><div class="brand">'
+            '<div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" '
+            'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M12 3 4.5 6v5.5c0 4.5 3 7.7 7.5 9.5 4.5-1.8 7.5-5 7.5-9.5V6zM8.8 11.7l2.2 2.2 4.3-4.4"/>'
+            '</svg></div><div>'
             '<span class="brand-title">合同合规审查</span>'
-            '<span class="brand-subtitle">合同审查工作台</span></div></div>'
-            '<nav>' + "".join(groups) + '</nav><p class="sidebar-foot">'
-            '规则信号与模型建议独立保留，所有结果均需人工复核。</p></aside>')
+            '<span class="brand-subtitle">审查与履约</span></div></div>'
+            '<nav aria-label="主导航">' + "".join(groups) + '</nav><p class="sidebar-foot">'
+            '审查结果需人工复核。</p></aside>')
 
 
 @contextmanager
 def design_shell(active: str, title: str, lead: str, *,
-                 status: str = "真实结果", available: set[str] | None = None):
+                 status: str | None = None, available: set[str] | None = None,
+                 actions: tuple[tuple[str, str], ...] = ()):
     """Yield the main page container; all interactive children remain Gradio."""
+    section = next(heading for heading, keys in NAVIGATION_GROUPS if active in keys)
+    entries = {key: (path, label) for key, path, label in NAVIGATION}
+    links = []
+    for index, (key, label) in enumerate(actions):
+        if available is None or key in available:
+            variant = "primary" if index == 0 else "secondary"
+            links.append(f'<a class="btn btn-{variant}" href="{entries[key][0]}">{escape(label)}</a>')
+    page_actions = '<div class="od-actions">' + "".join(links) + '</div>' if links else ""
+    topbar_extra = '<span class="tag">' + escape(status) + '</span>' if status else ""
+    if active not in {"dashboard", "upload"} and available is None:
+        topbar_extra += f'<a class="btn btn-quiet" href="{entries["upload"][0]}">新建审查</a>'
     with gr.Row(elem_id="od-shell"):
         gr.HTML(sidebar_html(active, available=available), elem_classes="od-sidebar-container")
         with gr.Column(scale=1, min_width=0, elem_id="od-main"):
-            gr.HTML('<header class="topbar"><span class="breadcrumb">工作台 / '
-                    + escape(title) + '</span><div class="topbar-meta">'
-                    '<span class="status-pill status-ready">' + escape(status)
-                    + '</span></div></header>', elem_classes="od-topbar")
+            gr.HTML('<header class="topbar"><nav class="breadcrumb" aria-label="当前位置">'
+                    + '<span>' + escape(section) + '</span><span aria-hidden="true">/</span>'
+                    + '<strong aria-current="page">' + escape(entries[active][1]) + '</strong></nav>'
+                    + '<div class="topbar-meta">' + topbar_extra + '</div></header>', elem_classes="od-topbar")
             with gr.Column(elem_id="od-page"):
-                gr.HTML('<header class="page-head"><div><p class="eyebrow">结果边界</p>'
-                        '<h1>' + escape(title) + '</h1><p class="page-lead">'
-                        + escape(lead) + '</p></div></header>', elem_classes="od-heading")
+                gr.HTML('<header class="page-head"><div><h1 id="workspace-heading" tabindex="-1">'
+                        + escape(title) + '</h1><p class="page-lead">' + escape(lead)
+                        + '</p></div>' + page_actions + '</header>', elem_classes="od-heading")
                 yield
