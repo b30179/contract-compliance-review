@@ -1,82 +1,337 @@
 {
-  "purpose": "风险条款评测集的原始材料与评测结果归档（供报告与答辩引用）",
-  "recorded_at": "2026-11-06T12:12:00+08:00",
-  "items": [
+  "purpose": "风险条款检出评测集 v2 原始材料与评测结果归档（法院裁判与市场监管认定文书）",
+  "recorded_at": "2026-11-06T13:30:00+08:00",
+  "benchmark": "风险条款检出评测集 v2（保险免责类 A + 一般消费格式条款类 B）",
+  "reproduce": "python -B scripts/w12_risk_clause_bench.py",
+  "current_rules": {
+    "rule_ids": [
+      "R-OLD-CONTRACT-LAW",
+      "R-ABSOLUTE-EXEMPTION",
+      "R-UNILATERAL-DISCRETION",
+      "R-DAILY-PENALTY",
+      "R-TEMPLATE-BLANK"
+    ],
+    "A": {
+      "detected": 0,
+      "total": 8
+    },
+    "B": {
+      "detected": 0,
+      "total": 5
+    },
+    "note": "只报检出率：样本全部为被认定有问题的条款，缺足量负样本，不报精确率。",
+    "recall_all": 0.0
+  },
+  "draft_rules": {
+    "R-INSURANCE-EXEMPTION": {
+      "pattern": "(?:免赔额|免赔率|比例赔付|责任免除(?:条款|范围)?|间接损失|不(?:承担|负责|予)(?:任何)?(?:赔偿|赔付)|不承担(?:保险)?责任)",
+      "A": {
+        "detected": 6,
+        "total": 8
+      }
+    },
+    "R-UNFAIR-FORMAT-TERM": {
+      "pattern": "(?:最终解释权(?:归|由|属于)[^，。；]{0,10}所有|不支持退换货|不予退(?:还|费|货)|有权[^，。；]{0,12}(?:强制驱离|暂停供应|停水|停电)|给予\\s*\\d+\\s*[-~至]\\s*\\d+\\s*元的罚款|因消费者原因[^。；]{0,30}违约金|扩大[^，。；]{0,8}不可抗力)",
+      "B": {
+        "detected": 4,
+        "total": 5
+      }
+    },
+    "contrast_false_positives": []
+  },
+  "notes": [
+    "每个 case_*.txt 为对应公开页面正文抽取的纯文本，保留认定机关、日期与条款原文。",
+    "A 组依据《保险法》第十七条与《保险法解释（二）》；B 组依据《合同违法行为监督处理办法》与《侵害消费者权益行为处罚办法》。",
+    "只报检出率：样本全部为被认定有问题的条款，缺足量负样本，不报精确率。",
+    "不等同人工金标准，不得宣称真实业务合同准确率。"
+  ],
+  "samples": [
     {
       "sample_id": "RS-01",
-      "court": "河南省南阳市中级人民法院（社旗县人民法院）",
+      "group": "A",
+      "authority": "河南省南阳市中级人民法院（社旗县人民法院）",
       "date": "2026-01-12",
-      "title": "社旗法院：免责条款因未尽法定提示说明义务不产生效力，保险公司应赔偿",
+      "source_title": "社旗法院：免责条款因未尽法定提示说明义务不产生效力，保险公司应赔偿",
       "url": "https://nyzy.hncourt.gov.cn/public/detail.php?id=36988",
-      "local_extract": "case_38b95877.txt",
+      "clause_quote": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "verdict": "保险人未依法履行格式条款提示说明义务，免责事由不成立，判令赔偿停运损失。",
+      "basis": "《保险法》第十七条；《民法典》第一千一百六十五条、第一千二百一十三条；《道交解释》第十二条",
+      "extract_file": "case_38b95877.txt",
+      "bytes": 5398,
+      "sha256": "4d67a801d41a4db80c8a960cbd49fb6d43e3f03400b3bc0f642711035ae66b3a",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-02",
+      "group": "A",
+      "authority": "甘肃省兰州市中级人民法院",
+      "date": "2025-09-19",
+      "source_title": "【以案说法】保险公司对格式条款未尽到提示说明义务，能否免除赔偿责任？",
+      "url": "https://lanzhou.chinagscourt.gov.cn/Show/98734",
+      "clause_quote": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+      "verdict": "上述条款不产生效力，判决保险人在保险限额内承担赔偿责任。",
+      "basis": "《保险法》第十七条；《保险法解释（二）》第九条",
+      "extract_file": "case_39cd19c0.txt",
+      "bytes": 4700,
+      "sha256": "8a5bf43d155e21697d76ac6781b3a0bb96bbda8686c32594075dfde46c106400",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-03",
+      "group": "A",
+      "authority": "湖北省建始县人民法院（澎湃新闻·政务转载）",
+      "date": "2026-02-27",
+      "source_title": "阅读保险条款时长无最低限制，保险人被判承担责任",
+      "url": "https://www.thepaper.cn/newsDetail_forward_32662124",
+      "clause_quote": "对被保险人的故意、重大过失行为造成被监护人的人身伤亡，保险人不负责赔偿",
+      "verdict": "该条对投保人不发生法律效力，判赔 95,001.97 元。",
+      "basis": "《民法典》第四百九十六条；提示说明义务的核心在于实质履行",
+      "extract_file": "case_4a17c2a8.txt",
+      "bytes": 5890,
+      "sha256": "421d604a3502271bed41548f7eb349a709e85cdf0d9974ebb1ccda516eb19c05",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-04",
+      "group": "A",
+      "authority": "河南省临颍县人民法院",
+      "date": "2012-07-19",
+      "source_title": "明确告知义务不到位 保险公司被诉判赔偿",
+      "url": "https://hnlyxfy.hncourt.gov.cn/public/detail.php?id=276",
+      "clause_quote": "发生事故后驾车逃逸，保险公司不负责赔偿",
+      "verdict": "免责条款无效，判赔 24 万余元。",
+      "basis": "《保险法》第十七条（明确说明的含义与举证）",
+      "extract_file": "case_84b7e488.txt",
+      "bytes": 3258,
+      "sha256": "3f37d12c9acb2468437959ec6233986a1db7dc8fd4a1c19466f5c679edbca5d4",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-06",
+      "group": "A",
+      "authority": "吉林省（吉林普法网转载案例）",
+      "date": "2024-09-29",
+      "source_title": "遗传性疾病、先天性畸形除外责任的免责条款认定",
+      "url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+      "clause_quote": "被保险人的遗传性疾病、先天性畸形、变形或染色体异常",
+      "verdict": "该免责条款不产生法律效力，判赔 16,399.19 元。",
+      "basis": "《保险法》第十七条；提示说明义务不因委托代办投保而免除",
+      "extract_file": "case_d75fd59f.txt",
+      "bytes": 4248,
+      "sha256": "8f833ecfe7336e86b73f0d344cf0fb1156dd0ff0c14e8a0b0ee0acbcb8942116",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-07",
+      "group": "A",
+      "authority": "河南省桐柏县人民法院",
+      "date": "2025-03-05",
+      "source_title": "免责条款未履行提示说明义务 拒赔雇主责任险被判败诉",
+      "url": "https://tbxfy.hncourt.gov.cn/public/detail.php?id=3795",
+      "clause_quote": "特别约定清单中注明承保雇员不含高空作业人员，若发生高空作业事故，保险公司不负责赔付",
+      "verdict": "该免责条款未以特别标识提示、未明确说明，不作为合同内容；判赔 55 万元。",
+      "basis": "《保险法》第十七条；《民法典》关于格式条款的规定",
+      "extract_file": "case_RS07_tbxfy.txt",
+      "bytes": 5070,
+      "sha256": "b5bfa5078d91aa1b6f507ef7173032f9835b53dae3c5a68300cfad899505890d",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-08",
+      "group": "A",
+      "authority": "云南省砚山县人民法院（澎湃号·政务）",
+      "date": "2023-09-13",
+      "source_title": "保险公司未尽到提示义务，免责条款无效！",
+      "url": "https://m.thepaper.cn/newsDetail_forward_24601935",
+      "clause_quote": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "verdict": "保险人未交付保单、未提示说明，免责条款不产生效力，判赔意外身故保险金。",
+      "basis": "《保险法》第十七条；《保险法解释（二）》第十条、第十一条、第十三条",
+      "extract_file": "case_RS08_thepaper.txt",
+      "bytes": 4017,
+      "sha256": "987873a694571d739ef1169c378908e6459947ce182d9c84a4da12c87ebed732",
+      "excluded_from_detection": true
+    },
+    {
+      "sample_id": "RS-09",
+      "group": "A",
+      "authority": "山东省高唐县人民法院（聊城市中级人民法院二审）",
+      "date": "2019-06-03",
+      "source_title": "高唐县某运输有限公司诉某财产保险股份有限公司聊城市分公司保险合同纠纷案",
+      "url": "http://lylzqfy.sdcourt.gov.cn/lcgtfy/375040/375041/4442835/index.html",
+      "clause_quote": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+      "verdict": "保险人不能证明已履行提示义务，免责事由不产生效力；判赔 131,847.65 元。",
+      "basis": "《保险法》第十七条；《保险法解释（二）》第十条、第十一条",
+      "extract_file": "case_RS09_lylzqfy.txt",
+      "bytes": 9081,
+      "sha256": "9aa4938646394bf914b0ffe9e575a1496558e1ce7f5f868751bd91d208c7b996",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-10",
+      "group": "A",
+      "authority": "山东省新泰市人民法院（案例指导）",
+      "date": "2017-02-07",
+      "source_title": "于吉连、于士荣诉张志峰等机动车交通事故责任纠纷案",
+      "url": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html",
+      "clause_quote": "“安全锁一对一”、“主挂车唯一性”的特别约定免责条款",
+      "verdict": "即使履行了明确说明义务，该特别约定违背公平、诚实信用原则，亦不产生法律效力。",
+      "basis": "《保险法》第十七条第二款；保险合同公平、诚实信用原则",
+      "extract_file": "case_RS10_taxtfy.txt",
+      "bytes": 22308,
+      "sha256": "eaa0a41ab7a0dacd095224fe2506af7c1d128260aee744b8dae910b9e3010c21",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-11",
+      "group": "B",
+      "authority": "河南省市场监管部门（河南消费网·中国消费者报）",
+      "date": "2017-12-05",
+      "source_title": "家装合同存猫腻 侵害消费者权益被处罚",
+      "url": "http://www.hnxfw.org.cn/anli/7706.html",
+      "clause_quote": "乙方在所提供的材料中存在掺杂、掺假、以次充好或不符合双方约定材料等欺诈行为的，乙方应当以材料价款的一倍给予甲方赔偿",
+      "verdict": "认定为含侵害消费者权益内容的格式条款，责令改正并罚款 2000 元。",
+      "basis": "《侵害消费者权益行为处罚办法》第十二条",
+      "extract_file": "case_RS11_hnxfw.txt",
+      "bytes": 7205,
+      "sha256": "2925f378d8e479689c4f92eb2fe3603a166b13c0ea1bc95c0cab30f8d1cc4e23",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-12",
+      "group": "B",
+      "authority": "杭州市拱墅区市场监督管理局",
+      "date": "2022-10-24",
+      "source_title": "杭州市拱墅区市场监督管理局公布合同格式条款典型违法案例",
+      "url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+      "clause_quote": "兑换的产品，非质量问题，不支持退换货；最终解释权归活动方所有",
+      "verdict": "属于在格式条款中免除自身保证责任、排除消费者解释格式条款权利的违法行为，警告并处罚款。",
+      "basis": "《合同违法行为监督处理办法》第九条第（三）项、第十二条",
+      "extract_file": "case_RS12-14_cqn.txt",
+      "bytes": 7393,
+      "sha256": "4d870ac39b251a2be426c884c7501fb28c24b6c778a71f41a560caea8c040f15",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-13",
+      "group": "B",
+      "authority": "杭州市拱墅区市场监督管理局",
+      "date": "2022-10-24",
+      "source_title": "杭州市拱墅区市场监督管理局公布合同格式条款典型违法案例",
+      "url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+      "clause_quote": "停课1年内未复课，学费不予退还；如因个人特殊情况中断学习提出退费，一对多集体课程不予退费",
+      "verdict": "属于在格式条款中加重消费者责任的违法行为，给予警告处罚。",
+      "basis": "《合同违法行为监督处理办法》第十条第（一）项、第十二条",
+      "extract_file": "case_RS12-14_cqn.txt",
+      "bytes": 7393,
+      "sha256": "4d870ac39b251a2be426c884c7501fb28c24b6c778a71f41a560caea8c040f15",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-14",
+      "group": "B",
+      "authority": "杭州市拱墅区市场监督管理局",
+      "date": "2022-10-24",
+      "source_title": "杭州市拱墅区市场监督管理局公布合同格式条款典型违法案例",
+      "url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+      "clause_quote": "如因消费者原因申请提前退学的，应承担未消耗课时所对应培训费50%金额的违约金，如因当事人的原因，导致无法继续向乙方提供培训服务的，甲方支付剩余培训费10%金额的违约金",
+      "verdict": "属格式合同中的不公平、不合理规定，责令改正并给予警告。",
+      "basis": "《侵害消费者权益行为处罚办法》第十二条、第十五条",
+      "extract_file": "case_RS12-14_cqn.txt",
+      "bytes": 7393,
+      "sha256": "4d870ac39b251a2be426c884c7501fb28c24b6c778a71f41a560caea8c040f15",
+      "excluded_from_detection": false
+    },
+    {
+      "sample_id": "RS-15",
+      "group": "B",
+      "authority": "达州市达川区市场监督管理局",
+      "date": "2022-01-27",
+      "source_title": "达川一物业管理公司合同违法被罚",
+      "url": "http://www.dachuan.gov.cn/xxgk-show-122184.html",
+      "clause_quote": "在装修期间，施工人员严禁在施工现场留宿，一经发现，物业服务单位有权强制驱离，并给予200-1000元的罚款；违反者不但自行清理外，而且将给予相应处罚；物业服务单位有权对其违反规定者要求停止施工及暂停供应装修水、电",
+      "verdict": "物业服务公司加重消费者责任，违反《合同违法行为监督处理办法》，立案调查。",
+      "basis": "《合同违法行为监督处理办法》；《行政处罚法》关于处罚权的规定",
+      "extract_file": "case_RS15_dachuan.txt",
+      "bytes": 4020,
+      "sha256": "41c60f95558fc5c7399a07f08005b3159593cdd7cb89c7f677cecdf57c956d12",
+      "excluded_from_detection": false
+    }
+  ],
+  "all_files": [
+    {
+      "file": "case_38b95877.txt",
       "bytes": 5398,
       "sha256": "4d67a801d41a4db80c8a960cbd49fb6d43e3f03400b3bc0f642711035ae66b3a"
     },
     {
-      "sample_id": "RS-02",
-      "court": "甘肃省兰州市中级人民法院",
-      "date": "2025-09-19",
-      "title": "【以案说法】保险公司对格式条款未尽到提示说明义务，能否免除赔偿责任？",
-      "url": "https://lanzhou.chinagscourt.gov.cn/Show/98734",
-      "local_extract": "case_39cd19c0.txt",
+      "file": "case_39cd19c0.txt",
       "bytes": 4700,
       "sha256": "8a5bf43d155e21697d76ac6781b3a0bb96bbda8686c32594075dfde46c106400"
     },
     {
-      "sample_id": "RS-03",
-      "court": "湖北省建始县人民法院（澎湃新闻·政务转载）",
-      "date": "2026-02-27",
-      "title": "阅读保险条款时长无最低限制，保险人被判承担责任",
-      "url": "https://www.thepaper.cn/newsDetail_forward_32662124",
-      "local_extract": "case_4a17c2a8.txt",
+      "file": "case_4a17c2a8.txt",
       "bytes": 5890,
       "sha256": "421d604a3502271bed41548f7eb349a709e85cdf0d9974ebb1ccda516eb19c05"
     },
     {
-      "sample_id": "RS-04",
-      "court": "河南省临颍县人民法院",
-      "date": "2012-07-19",
-      "title": "明确告知义务不到位 保险公司被诉判赔偿",
-      "url": "https://hnlyxfy.hncourt.gov.cn/public/detail.php?id=276",
-      "local_extract": "case_84b7e488.txt",
+      "file": "case_84b7e488.txt",
       "bytes": 3258,
       "sha256": "3f37d12c9acb2468437959ec6233986a1db7dc8fd4a1c19466f5c679edbca5d4"
     },
     {
-      "sample_id": "RS-06",
-      "court": "吉林省（吉林普法网转载案例）",
-      "date": "2024-09-29",
-      "title": "遗传性疾病、先天性畸形除外责任的免责条款认定",
-      "url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
-      "local_extract": "case_d75fd59f.txt",
+      "file": "case_d75fd59f.txt",
       "bytes": 4248,
       "sha256": "8f833ecfe7336e86b73f0d344cf0fb1156dd0ff0c14e8a0b0ee0acbcb8942116"
     },
     {
-      "sample_id": "RS-05",
-      "court": "湖南省衡阳市石鼓区人民法院（湖南法治报）",
-      "date": "2025-10-10",
-      "title": "保险公司的“免责条款”一定有效？法院：未尽提示说明义务，条款无效！",
-      "url": "http://www.efaw.cn/content/14882710",
-      "local_extract": "case_f7a2862f.txt",
+      "file": "case_f7a2862f.txt",
       "bytes": 5506,
       "sha256": "526de1ba8511c7800f98f0eb001a51116c86d0dcbe82619ca54cc90af4c32b25"
     },
     {
-      "sample_id": "BENCH",
-      "court": "-",
-      "date": "2026-11-06",
-      "title": "规则引擎在风险条款评测集上的检出结果（JSON）",
-      "url": "-",
-      "local_extract": "risk_clause_bench.json",
-      "bytes": 4317,
-      "sha256": "3774df00d6b7f6971c43f0a0db0b181e7e445f69ad79442c3c582e7e4717c356"
+      "file": "case_RS07_tbxfy.txt",
+      "bytes": 5070,
+      "sha256": "b5bfa5078d91aa1b6f507ef7173032f9835b53dae3c5a68300cfad899505890d"
+    },
+    {
+      "file": "case_RS08_thepaper.txt",
+      "bytes": 4017,
+      "sha256": "987873a694571d739ef1169c378908e6459947ce182d9c84a4da12c87ebed732"
+    },
+    {
+      "file": "case_RS09_lylzqfy.txt",
+      "bytes": 9081,
+      "sha256": "9aa4938646394bf914b0ffe9e575a1496558e1ce7f5f868751bd91d208c7b996"
+    },
+    {
+      "file": "case_RS10_taxtfy.txt",
+      "bytes": 22308,
+      "sha256": "eaa0a41ab7a0dacd095224fe2506af7c1d128260aee744b8dae910b9e3010c21"
+    },
+    {
+      "file": "case_RS11_hnxfw.txt",
+      "bytes": 7205,
+      "sha256": "2925f378d8e479689c4f92eb2fe3603a166b13c0ea1bc95c0cab30f8d1cc4e23"
+    },
+    {
+      "file": "case_RS12-14_cqn.txt",
+      "bytes": 7393,
+      "sha256": "4d870ac39b251a2be426c884c7501fb28c24b6c778a71f41a560caea8c040f15"
+    },
+    {
+      "file": "case_RS15_dachuan.txt",
+      "bytes": 4020,
+      "sha256": "41c60f95558fc5c7399a07f08005b3159593cdd7cb89c7f677cecdf57c956d12"
+    },
+    {
+      "file": "risk_clause_bench.json",
+      "bytes": 18993,
+      "sha256": "2bcad0448190f7fd3d2e035d4bd31b0e5bf23adb35295ab8cf1a292f28ea9d34"
+    },
+    {
+      "file": "risk_clause_bench_v2.json",
+      "bytes": 18993,
+      "sha256": "2bcad0448190f7fd3d2e035d4bd31b0e5bf23adb35295ab8cf1a292f28ea9d34"
     }
-  ],
-  "notes": [
-    "每个 case_*.txt 为对应公开页面正文抽取的纯文本，保留法院、日期与原文表述。",
-    "条款表述为原文引用；风险类型标签按《最高人民法院关于适用〈中华人民共和国保险法〉若干问题的解释（二）》第九条（责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或减轻保险人责任的条款）归类。",
-    "评测只报检出率：样本全部为被法院认定有问题的条款，缺足量负样本，不报精确率。",
-    "复核命令：cd 仓库目录 && ./.venv/Scripts/python.exe -B D:/Yuki/scripts/_risk_clause_bench_20261106.py"
   ]
 }
