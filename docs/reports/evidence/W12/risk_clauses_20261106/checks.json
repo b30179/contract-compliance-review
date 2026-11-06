@@ -1,0 +1,82 @@
+{
+  "purpose": "风险条款评测集的原始材料与评测结果归档（供报告与答辩引用）",
+  "recorded_at": "2026-11-06T12:12:00+08:00",
+  "items": [
+    {
+      "sample_id": "RS-01",
+      "court": "河南省南阳市中级人民法院（社旗县人民法院）",
+      "date": "2026-01-12",
+      "title": "社旗法院：免责条款因未尽法定提示说明义务不产生效力，保险公司应赔偿",
+      "url": "https://nyzy.hncourt.gov.cn/public/detail.php?id=36988",
+      "local_extract": "case_38b95877.txt",
+      "bytes": 5398,
+      "sha256": "4d67a801d41a4db80c8a960cbd49fb6d43e3f03400b3bc0f642711035ae66b3a"
+    },
+    {
+      "sample_id": "RS-02",
+      "court": "甘肃省兰州市中级人民法院",
+      "date": "2025-09-19",
+      "title": "【以案说法】保险公司对格式条款未尽到提示说明义务，能否免除赔偿责任？",
+      "url": "https://lanzhou.chinagscourt.gov.cn/Show/98734",
+      "local_extract": "case_39cd19c0.txt",
+      "bytes": 4700,
+      "sha256": "8a5bf43d155e21697d76ac6781b3a0bb96bbda8686c32594075dfde46c106400"
+    },
+    {
+      "sample_id": "RS-03",
+      "court": "湖北省建始县人民法院（澎湃新闻·政务转载）",
+      "date": "2026-02-27",
+      "title": "阅读保险条款时长无最低限制，保险人被判承担责任",
+      "url": "https://www.thepaper.cn/newsDetail_forward_32662124",
+      "local_extract": "case_4a17c2a8.txt",
+      "bytes": 5890,
+      "sha256": "421d604a3502271bed41548f7eb349a709e85cdf0d9974ebb1ccda516eb19c05"
+    },
+    {
+      "sample_id": "RS-04",
+      "court": "河南省临颍县人民法院",
+      "date": "2012-07-19",
+      "title": "明确告知义务不到位 保险公司被诉判赔偿",
+      "url": "https://hnlyxfy.hncourt.gov.cn/public/detail.php?id=276",
+      "local_extract": "case_84b7e488.txt",
+      "bytes": 3258,
+      "sha256": "3f37d12c9acb2468437959ec6233986a1db7dc8fd4a1c19466f5c679edbca5d4"
+    },
+    {
+      "sample_id": "RS-06",
+      "court": "吉林省（吉林普法网转载案例）",
+      "date": "2024-09-29",
+      "title": "遗传性疾病、先天性畸形除外责任的免责条款认定",
+      "url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+      "local_extract": "case_d75fd59f.txt",
+      "bytes": 4248,
+      "sha256": "8f833ecfe7336e86b73f0d344cf0fb1156dd0ff0c14e8a0b0ee0acbcb8942116"
+    },
+    {
+      "sample_id": "RS-05",
+      "court": "湖南省衡阳市石鼓区人民法院（湖南法治报）",
+      "date": "2025-10-10",
+      "title": "保险公司的“免责条款”一定有效？法院：未尽提示说明义务，条款无效！",
+      "url": "http://www.efaw.cn/content/14882710",
+      "local_extract": "case_f7a2862f.txt",
+      "bytes": 5506,
+      "sha256": "526de1ba8511c7800f98f0eb001a51116c86d0dcbe82619ca54cc90af4c32b25"
+    },
+    {
+      "sample_id": "BENCH",
+      "court": "-",
+      "date": "2026-11-06",
+      "title": "规则引擎在风险条款评测集上的检出结果（JSON）",
+      "url": "-",
+      "local_extract": "risk_clause_bench.json",
+      "bytes": 4317,
+      "sha256": "3774df00d6b7f6971c43f0a0db0b181e7e445f69ad79442c3c582e7e4717c356"
+    }
+  ],
+  "notes": [
+    "每个 case_*.txt 为对应公开页面正文抽取的纯文本，保留法院、日期与原文表述。",
+    "条款表述为原文引用；风险类型标签按《最高人民法院关于适用〈中华人民共和国保险法〉若干问题的解释（二）》第九条（责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或减轻保险人责任的条款）归类。",
+    "评测只报检出率：样本全部为被法院认定有问题的条款，缺足量负样本，不报精确率。",
+    "复核命令：cd 仓库目录 && ./.venv/Scripts/python.exe -B D:/Yuki/scripts/_risk_clause_bench_20261106.py"
+  ]
+}
