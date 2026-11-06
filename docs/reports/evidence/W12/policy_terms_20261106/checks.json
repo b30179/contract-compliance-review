@@ -1,0 +1,66 @@
+{
+  "purpose": "在保险公司公开发布的保险条款全文（合同文本）上评测规则集；标签来自合同自身的章节结构，不是人工主观标注。",
+  "evaluation_unit": "条款章节（免责章节 vs 其它章节）",
+  "datasets": {
+    "exempt_sections": 5,
+    "exempt_clause_blocks": 34,
+    "control_sections": 112
+  },
+  "results": {
+    "current_rules_hit_exempt_sections": 0,
+    "draft_v2_hit_exempt_sections": 0,
+    "draft_v4_hit_exempt_sections": 3,
+    "current_rules_hit_control_sections": 0,
+    "draft_v4_hit_control_sections": 12
+  },
+  "documents": [
+    {
+      "file": "junlong.pdf",
+      "title": "君龙健康美满F款重大疾病保险（互联网）条款（责任免除条款节选）",
+      "source_url": "https://upload-1302155418.cos.ap-guangzhou.myqcloud.com/pdf/2026/05/23/1779530236458119442_iX.pdf",
+      "bytes": 67900,
+      "sha256": "a162079d5a295fc9108d451d18d6d91a8be2ead5b97511d47e9c688d4233394c"
+    },
+    {
+      "file": "cpic.pdf",
+      "title": "太保鑫福享（2025）两全保险条款",
+      "source_url": "https://www.psbc.com/cn/grfw/tzlc/bx/hlwbxxxpl/cpfwgg/202509/P020250904609359268870.pdf",
+      "bytes": 654581,
+      "sha256": "578e752ec38588c410cce00c9c069d254a7b97159c05047e8d07078862431377"
+    },
+    {
+      "file": "tongfang.pdf",
+      "title": "同方全球「畅行无忧」两全保险条款",
+      "source_url": "https://market.cmbchina.com/ccard/bx/pdf/tongfang/product23_1.pdf",
+      "bytes": 353694,
+      "sha256": "e802ff6b47593f3143b944a16028643d8f7623ee9ba3e98f29bf16bf7ff37f4e"
+    },
+    {
+      "file": "sunshine.pdf",
+      "title": "阳光人寿 i 客保两全保险条款",
+      "source_url": "https://main.citiccardcdn.citicbank.com/tc/baoxian/yangguangrenshou/ikebaoquan01.pdf",
+      "bytes": 715258,
+      "sha256": "10bcfb512bcd845ccfe0890c9247caabf0a04cf403fed236d72fb9d11ff23615"
+    },
+    {
+      "file": "caixin.pdf",
+      "title": "财信人寿安行保（御享版）两全保险条款",
+      "source_url": "https://life.hnchasing.com/assets/content/file/20250915/1757919003537074119.pdf",
+      "bytes": 860815,
+      "sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af"
+    },
+    {
+      "file": "taikang.pdf",
+      "title": "泰康健康人生 D 款两全保险条款（下载失败，站点返回非 PDF）",
+      "source_url": "https://www.taikanglife.com/uploader/interProductFile/2021/01/27/eac731f4e-4853-4285-a6a7-9b175840db2d.pdf",
+      "bytes": null,
+      "sha256": null
+    }
+  ],
+  "notes": [
+    "第三方保险公司条款原文只保存在本机（D:\\Yuki\\logs\\policyterms\\），仓库内只归档评测指标与来源指纹，避免二次分发受版权保护的条款全文。",
+    "PDF 文本层均为可复制文本（数字版条款），不是扫描件，故本组不参与 OCR 质量评测。",
+    "复跑脚本：D:\\Yuki\\scripts\\_policy_terms_eval5_20261106.py（需本机条款原文）。"
+  ],
+  "recorded_at": "2026-11-06"
+}
