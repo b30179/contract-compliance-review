@@ -333,5 +333,41 @@
       "bytes": 18993,
       "sha256": "2bcad0448190f7fd3d2e035d4bd31b0e5bf23adb35295ab8cf1a292f28ea9d34"
     }
-  ]
+  ],
+  "realscan_crosscheck": {
+    "corpus": {
+      "source": "data/scanned/W11_public_contracts_20261105/（深圳福田街道购买服务合同 5 页 ＋ 北京量子院扫描电子显微镜政府采购合同 24 页，共 29 页图像页，每页文字层 0 字）",
+      "ocr_hypotheses": "D:\\Yuki\\logs\\w12_scan\\hypotheses_29.json",
+      "pages": 29,
+      "total_chars": 16031
+    },
+    "current_rules": {
+      "rule_ids": [
+        "R-OLD-CONTRACT-LAW",
+        "R-ABSOLUTE-EXEMPTION",
+        "R-UNILATERAL-DISCRETION",
+        "R-DAILY-PENALTY",
+        "R-TEMPLATE-BLANK"
+      ],
+      "pages_hit": 0,
+      "hits": 0
+    },
+    "draft_rules": {
+      "R-INSURANCE-EXEMPTION": {
+        "pages_hit": 0,
+        "hits": 0
+      },
+      "R-UNFAIR-FORMAT-TERM": {
+        "pages_hit": 1,
+        "hits": 1
+      },
+      "pages_hit": 1
+    },
+    "caveats": [
+      "命中不等于风险成立：真实合同里的免责与赔偿表述需要结合上下文判读，本检查只给命中位置与前后文。",
+      "这 29 页是政府采购与服务合同，不含保险责任免除类条款，因此保险规则零命中属于样本构成原因，不能推广为结论。",
+      "OCR 文本存在识别错误（如金额 4.180.000.00、签署日期 7V.），命中统计受此影响。"
+    ],
+    "reproduce": "python -B scripts/w12_realscan_crosscheck.py"
+  }
 }

@@ -1,0 +1,51 @@
+{
+  "purpose": "用 W12 G 的风险条款标尺去扫真实已签合同扫描件的 OCR 文本，看现行规则与拟新增规则的命中情况",
+  "recorded_at": "2026-11-06T14:10:00+08:00",
+  "corpus": {
+    "source": "data/scanned/W11_public_contracts_20261105/（深圳福田街道购买服务合同 5 页 ＋ 北京量子院扫描电子显微镜政府采购合同 24 页，共 29 页图像页，每页文字层 0 字）",
+    "ocr_hypotheses": "D:\\Yuki\\logs\\w12_scan\\hypotheses_29.json",
+    "pages": 29,
+    "total_chars": 16031
+  },
+  "current_rules": {
+    "rule_ids": [
+      "R-OLD-CONTRACT-LAW",
+      "R-ABSOLUTE-EXEMPTION",
+      "R-UNILATERAL-DISCRETION",
+      "R-DAILY-PENALTY",
+      "R-TEMPLATE-BLANK"
+    ],
+    "pages_hit": 0,
+    "hits": 0,
+    "detail": []
+  },
+  "draft_rules": {
+    "R-INSURANCE-EXEMPTION": {
+      "pages_hit": 0,
+      "hits": 0
+    },
+    "R-UNFAIR-FORMAT-TERM": {
+      "pages_hit": 1,
+      "hits": 1
+    },
+    "pages_hit": 1,
+    "detail": [
+      {
+        "page": "baqis-microscope_p14.png",
+        "chars": 681,
+        "current_rule_ids": [],
+        "current_hits": 0,
+        "draft_insurance_hits": 0,
+        "draft_unfair_hits": 1,
+        "draft_contexts": [
+          "证金用于补偿买方因卖方不能履行其合同义务而蒙受的损失。发生如下情况履约保证金将被不予退还：由于卖方原因，未全部或部分履行完合同义务的。   19.售后服务  卖方承诺在"
+        ]
+      }
+    ]
+  },
+  "caveats": [
+    "命中不等于风险成立：真实合同里的免责与赔偿表述需要结合上下文判读，本检查只给命中位置与前后文。",
+    "这 29 页是政府采购与服务合同，不含保险责任免除类条款，因此保险规则零命中属于样本构成原因，不能推广为结论。",
+    "OCR 文本存在识别错误（如金额 4.180.000.00、签署日期 7V.），命中统计受此影响。"
+  ]
+}
