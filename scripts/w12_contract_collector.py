@@ -315,6 +315,30 @@ def main() -> int:
                                          "text_docs": len(run["text_docs"])})
     save_state(state)
 
+    # --- 仓库只留指标：任何正文一律剥离，命中片段超过 80 字截断并留哈希 ---
+    WORK.mkdir(parents=True, exist_ok=True)
+    (WORK / ("run_full_%s.json" % today)).write_bytes(
+        json.dumps(run, ensure_ascii=False, indent=1).encode("utf-8"))
+    body_keys = ("text", "content", "markdown", "html", "raw", "body", "ocr_text")
+    for item in run["scanned_new"]:
+        ocr = item.get("ocr")
+        if not isinstance(ocr, dict):
+            continue
+        for row in ocr.get("rows") or []:
+            if not isinstance(row, dict):
+                continue
+            for key in body_keys:
+                if key in row:
+                    row[key] = "[omitted: body not stored in repository]"
+        for hit in ocr.get("hits") or []:
+            if not isinstance(hit, dict):
+                continue
+            snippet = str(hit.get("matched_text") or "")
+            if len(snippet) > 80:
+                hit["matched_text_sha256"] = hashlib.sha256(snippet.encode("utf-8")).hexdigest()
+                hit["matched_text"] = snippet[:80] + "..."
+    # --- 补丁结束 ---
+
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     target = EVIDENCE / today
     target.mkdir(parents=True, exist_ok=True)
@@ -325,7 +349,8 @@ def main() -> int:
         "errors": len(run["errors"]), "dry_run": args.dry_run,
         "caveats": ["命中不等于条款违法，法律定性仍需人工复核",
                     "标签一律来自法院认定、律师核查或监管处罚，未使用模型自评标签",
-                    "第三方 PDF 原文不入仓库，只保存指标与来源指纹"],
+                    "第三方 PDF 原文不入仓库，只保存指标与来源指纹",
+                    "仓库不存档任何正文，命中片段超过 80 字截断并留哈希"],
     }, ensure_ascii=False, indent=1).encode("utf-8"))
 
     summary = "采集 %d 份新扫描件 / %d 份带文字层文件" % (len(run["scanned_new"]), len(run["text_docs"]))
