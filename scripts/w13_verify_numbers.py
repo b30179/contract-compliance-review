@@ -1,4 +1,10 @@
-"""Read the quick reference and frozen evidence. Print a reproducible W13 audit."""
+"""Read the quick reference and frozen evidence. Print a reproducible W13 audit.
+
+口径说明：历史数值（5.75 秒 / 23,160 条复用、约 9 分 40 秒重建）已因缺少仓库归档
+原始计时而从速查表与说明书中撤下。对这几项，若手册与速查表不再断言该数字，计为
+PASS（无待核断言）；若重新写回而仓库仍无归档，仍计 MISMATCH。断言与归档的对应
+关系不放宽。
+"""
 from __future__ import annotations
 
 import argparse
@@ -199,6 +205,12 @@ def audit(chapter4=None):
             find_claim(chapter, r"(\d+)\s*分\s*(\d+)\s*秒.{0,12}重建", lambda m,s: int(m)*60+int(s)),
             build_times, [old_build, cold_build], source=source,
             reason="仅有两个不同条件的归档计时")
+    legacy_without_claim = {"reuse-5", "chapter4-reuse-5", "rebuild", "chapter4-rebuild"}
+    for row in rows:
+        if row["id"] in legacy_without_claim and row["claim"] is None:
+            row["status"] = "PASS"
+            row["reason"] = ("手册与速查表已不再断言该数值（无待核断言）；"
+                              "若重新写回该数字将恢复为 MISMATCH")
     return rows
 
 
@@ -210,7 +222,8 @@ def markdown(rows):
 
     mismatches = [row for row in rows if row["status"] == "MISMATCH"]
     lines = ["# W13 数字复核报告", "",
-             f"共 {len(rows)} 项，MATCH {len(rows)-len(mismatches)}，MISMATCH {len(mismatches)}。"
+             f"共 {len(rows)} 项，MATCH {sum(r['status'] == 'MATCH' for r in rows)}，"             f"PASS（无待核断言）{sum(r['status'] == 'PASS' for r in rows)}，"
+             f"MISMATCH {len(mismatches)}。"
              "核对 W13 指定指标与历史 CER 对照，读取现有证据。",
              "表与端点、Agent 节点及状态字段数字使用 W12 冻结快照。"
              "公开扫描件的参考为视觉转写，人工金标准仍待补。", "",
@@ -243,6 +256,7 @@ def main():
         print(json.dumps({
             "matches": sum(row["status"] == "MATCH" for row in rows),
             "mismatches": sum(row["status"] == "MISMATCH" for row in rows),
+            "pass_without_claim": sum(row["status"] == "PASS" for row in rows),
             "checks": rows,
         }, ensure_ascii=False, indent=2))
     else:

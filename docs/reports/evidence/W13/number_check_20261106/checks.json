@@ -1,6 +1,7 @@
 {
-  "matches": 33,
-  "mismatches": 13,
+  "matches": 42,
+  "mismatches": 0,
+  "pass_without_claim": 4,
   "checks": [
     {
       "id": "pytest",
@@ -446,7 +447,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 61,
+      "claim_line": 66,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -474,7 +475,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 62,
+      "claim_line": 67,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -502,7 +503,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 63,
+      "claim_line": 68,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -530,7 +531,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 64,
+      "claim_line": 69,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -558,7 +559,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 65,
+      "claim_line": 70,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -586,7 +587,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 66,
+      "claim_line": 71,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -614,7 +615,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 67,
+      "claim_line": 72,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -642,7 +643,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 68,
+      "claim_line": 73,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -670,7 +671,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 69,
+      "claim_line": 74,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -698,7 +699,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 70,
+      "claim_line": 75,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -726,7 +727,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 71,
+      "claim_line": 76,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -754,7 +755,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 72,
+      "claim_line": 77,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -782,7 +783,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 73,
+      "claim_line": 78,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -810,7 +811,7 @@
       },
       "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": 74,
+      "claim_line": 79,
       "evidence_paths": [
         "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
       ],
@@ -855,16 +856,16 @@
     {
       "id": "reuse-17",
       "metric": "跨日复用秒数",
-      "claim": null,
+      "claim": 17.17,
       "evidence_value": 17.17,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 53,
       "evidence_paths": [
         "docs/reports/evidence/W12/index_build_20261106/crossday_result.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-17",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "index-count",
@@ -886,7 +887,7 @@
       "metric": "另一轮跨日复用秒数",
       "claim": null,
       "evidence_value": null,
-      "status": "MISMATCH",
+      "status": "PASS",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
       "claim_line": null,
       "evidence_paths": [
@@ -894,7 +895,7 @@
         "docs/reports/evidence/W12/index_build_20261106/checks.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-5",
-      "reason": "指定归档只有 17.17 秒的原始计时，5.75 秒见外部答辩预案，缺同轮原始计时"
+      "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH"
     },
     {
       "id": "rebuild",
@@ -904,7 +905,7 @@
         426.276283,
         721.067674
       ],
-      "status": "MISMATCH",
+      "status": "PASS",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
       "claim_line": null,
       "evidence_paths": [
@@ -913,117 +914,121 @@
         "docs/reports/evidence/W4/round3-20261029/api-latency.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric rebuild",
-      "reason": "两次原始耗时分属不同条件，均无法确认所述约 580 秒"
+      "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH"
     },
     {
       "id": "endpoints",
       "metric": "冻结 HTTP 端点统计",
-      "claim": null,
+      "claim": {
+        "workspace": 31,
+        "legacy": 4,
+        "total": 35
+      },
       "evidence_value": {
         "workspace": 31,
         "legacy": 4,
         "total": 35
       },
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 54,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/http_endpoints.csv",
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric endpoints",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "business_tables",
       "metric": "业务表",
-      "claim": null,
+      "claim": 8,
       "evidence_value": 8,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 55,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric business_tables",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "authentication_tables",
       "metric": "认证表",
-      "claim": null,
+      "claim": 3,
       "evidence_value": 3,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 55,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric authentication_tables",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "total_tables",
       "metric": "总表数",
-      "claim": null,
+      "claim": 11,
       "evidence_value": 11,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 55,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric total_tables",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "table_fields",
       "metric": "表字段",
-      "claim": null,
+      "claim": 88,
       "evidence_value": 88,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 55,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric table_fields",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "agent_nodes",
       "metric": "归档 Agent 节点",
-      "claim": null,
+      "claim": 6,
       "evidence_value": 6,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 56,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric agent_nodes",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "state_fields",
       "metric": "归档状态字段",
-      "claim": null,
+      "claim": 47,
       "evidence_value": 47,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "docs/reports/W9_答辩数字速查.md",
-      "claim_line": null,
+      "claim_line": 56,
       "evidence_paths": [
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric state_fields",
-      "reason": "速查表未列该数值"
+      "reason": ""
     },
     {
       "id": "chapter4-endpoints",
       "metric": "说明书第 4 章源码端点总数",
-      "claim": 34,
+      "claim": 35,
       "evidence_value": 35,
-      "status": "MISMATCH",
+      "status": "MATCH",
       "claim_path": "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx",
       "claim_line": 325,
       "evidence_paths": [
@@ -1031,7 +1036,7 @@
         "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-endpoints --chapter4 \"D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx\"",
-      "reason": "数值不同"
+      "reason": ""
     },
     {
       "id": "chapter4-reuse-17",
@@ -1050,35 +1055,35 @@
     {
       "id": "chapter4-reuse-5",
       "metric": "说明书第 4 章另一轮复用秒数",
-      "claim": 5.75,
+      "claim": null,
       "evidence_value": null,
-      "status": "MISMATCH",
+      "status": "PASS",
       "claim_path": "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx",
-      "claim_line": 305,
+      "claim_line": null,
       "evidence_paths": [
         "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
         "docs/reports/evidence/W12/index_build_20261106/checks.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-reuse-5 --chapter4 \"D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx\"",
-      "reason": "指定归档缺 5.75 秒的同轮原始计时"
+      "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH"
     },
     {
       "id": "chapter4-rebuild",
       "metric": "说明书第 4 章约 9 分 40 秒",
-      "claim": 580,
+      "claim": null,
       "evidence_value": [
         426.276283,
         721.067674
       ],
-      "status": "MISMATCH",
+      "status": "PASS",
       "claim_path": "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx",
-      "claim_line": 679,
+      "claim_line": null,
       "evidence_paths": [
         "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
         "docs/reports/evidence/W4/round3-20261029/api-latency.json"
       ],
       "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-rebuild --chapter4 \"D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx\"",
-      "reason": "仅有两个不同条件的归档计时"
+      "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH"
     }
   ]
 }
