@@ -38,6 +38,7 @@ for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do (
     if not "%%~A"=="" if not "%%~B"=="" if not defined %%~A set "%%~A=%%~B"
 )
 :env_done
+if /i "%~1"=="--check" goto venv_check
 
 rem ---- conda (optional now, no longer a hard requirement) ----
 if defined CONDA_BAT goto conda_found
@@ -67,6 +68,7 @@ if not exist "%~dp0.venv\Scripts\python.exe" (
     echo [W4] Project environment missing. Run with Python 3.11+: python -B scripts\bootstrap.py
     exit /b 1
 )
+if /i "%~1"=="--check" goto check_only
 call "%~dp0.venv\Scripts\activate.bat"
 if errorlevel 1 exit /b 1
 if not defined CONTRACT_REVIEW_PORT set "CONTRACT_REVIEW_PORT=17860"
@@ -79,4 +81,8 @@ rem ---- prepare database (create schema + migrate) before serving ----
 
 
 "%~dp0.venv\Scripts\python.exe" -B -m src.api.app
+exit /b %errorlevel%
+
+:check_only
+"%~dp0.venv\Scripts\python.exe" -B scripts\preflight_env.py --check
 exit /b %errorlevel%

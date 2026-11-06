@@ -171,7 +171,13 @@ W1 首次错误保存在 `docs/reports/evidence/start_attempt1.log`，不是当�
 本机 base Python 为 3.10.9，不能代替项目解释器。脚本通过 PATH 查找 conda，并有 `C:\ProgramData\anaconda3` 回退；
 换机器可设置 `CONDA_BAT` 为实际 `condabin\conda.bat`。
 conda 不再是硬依赖：没有 conda 的机器只要 `.venv` 就绪就能启动。
-启动前会跑 `scripts/preflight_env.py` 报告数据库 / JWT / OCR / 监听地址的实际状态。
+启动前会跑 `scripts/preflight_env.py` 检查数据库、JWT、OCR 与监听配置。可在项目根目录单独运行：
+
+```bat
+cmd /d /c .\start.bat --check
+```
+
+此入口使用与启动脚本相同的环境变量优先级，读取本机 MySQL 健康、业务表和认证 v2 结构，并检查 JWT 长度、监听参数与规则编排。数据库及认证可用且配置通过时返回 0，否则返回 1。匿名审查仍按其单独的运行条件使用。
 
 临时文件和 pip/Gradio/Hugging Face 缓存均进入项目 `.runtime`，关闭字节码、Gradio 统计与 LangSmith tracing。
 脚本只修改当前进程环境，不改系统配置。
@@ -180,6 +186,17 @@ Gradio 固定 6.19.0，主题与 CSS 放 `mount_gradio_app()` 或 `launch()`，�
 三Tab用 File、只读 Dataframe、Markdown 与折叠 JSON；风险分布是实际计数表。
 登录、个人合同库、履约提醒、版本与统计已在 W4–W5 实现，见上文环境变量总表的数据库与 JWT 两节。
 OCR 已实现但默认关闭；大型模型权重不进版本库，需预置到 `CONTRACT_REVIEW_OCR_MODEL_ROOT`。
+
+## 规则编排与回放
+
+默认 `CONTRACT_REVIEW_AGENT_ORCHESTRATION=sequential`。在启动环境中设置 `CONTRACT_REVIEW_AGENT_ORCHESTRATION=parallel` 后，Supervisor 在同一超步派发场景识别和条款抽取，合规节点等待两路完成，再依次汇聚并生成报告。规则、索引口径和原有失败处理在两种模式共用。该编排采用 [LangGraph 的超步与汇聚机制](https://docs.langchain.com/oss/python/langgraph/graph-api#super-steps)。
+
+```powershell
+.venv\Scripts\python.exe -B -m src.agents.supervisor --mode rule_based --orchestration parallel --graph
+.venv\Scripts\python.exe -B scripts/replay_review.py --review data/reviews/<审查标识>/result.json --out .runtime/replay.json
+```
+
+回放使用存档的正文、合同来源类型、审查日期和编排。旧存档没有编排字段时按顺序执行。并行轨迹逐项记录节点返回，两个分支使用同一个汇聚前快照。比较存档时应提供对应法规快照，复制快照会改变报告中记录的绝对目录。
 
 ## 可选 LLM 与真实补测
 

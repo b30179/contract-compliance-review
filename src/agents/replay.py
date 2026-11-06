@@ -1,8 +1,7 @@
 """单步调试与状态回放。
 
-把审查链路拆成可逐步观察的步骤：每一步记录输入快照、节点输出、状态变更键与耗时；
-回放时用存档状态里的输入重新执行同一条链路，并逐节点与存档输出比对。
-本模块只读存档、只跑已有节点函数，不新增业务判定。
+每一步记录输入快照、节点输出、状态变更键与实测耗时。
+回放用存档输入和原编排重新执行规则链路，再与存档结果比对。
 """
 
 from __future__ import annotations
@@ -17,8 +16,9 @@ from .state import AgentState
 NODE_ORDER = ("supervisor", "clause_extractor", "compliance_checker", "aggregate",
               "report_generator", "finalize")
 LIST_KEYS = ("events", "errors", "timings", "retry_events")
-STATE_ONLY_KEYS = ("text", "mode", "review_date", "laws_path", "rag_index_path", "top_k",
+STATE_ONLY_KEYS = ("text", "mode", "orchestration", "review_date", "laws_path", "rag_index_path", "top_k",
                    "contract_id", "title", "record_id", "record_kind", "source", "language",
+                   "type", "original_type", "type_method", "type_reason", "input_attribution_method",
                    "input_path", "input_format", "input_sha256", "input_warnings",
                    "input_text_source", "input_ocr_pages", "input_ocr_tables",
                    "input_unreviewed_pages", "structure_lost", "scenario_override",
@@ -152,43 +152,68 @@ def snapshot(state: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _trace_step(index, name, before, update, after, elapsed, error=None):
+    return {
+        "index": index,
+        "node": name,
+        "status": "error" if error else "ok",
+        "elapsed_seconds": elapsed,
+        "changed_keys": sorted(key for key, value in update.items()
+                               if before.get(key) != value or key in LIST_KEYS),
+        "output": {key: summarize(value) for key, value in update.items()},
+        "snapshot_before": snapshot(before),
+        "snapshot_after": snapshot(after),
+        "error": error,
+    }
+
+
+def _run_parallel_state(initial: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    from .supervisor import build_graph
+
+    state = initial
+    steps = []
+    graph = build_graph("rule_based", orchestration="parallel")
+    for channel, payload in graph.stream(initial, stream_mode=["updates", "values"]):
+        if channel == "values":
+            state = payload
+        else:
+            for name, update in payload.items():
+                if not isinstance(update, dict):
+                    continue
+                elapsed = next((row["elapsed_seconds"] for row in update.get("timings", [])
+                                if row.get("stage") == name), None)
+                # Both parallel branches see the same committed pre-branch snapshot.
+                steps.append(_trace_step(len(steps), name, state, update,
+                                         merge_state(state, update), elapsed))
+    return steps, state
+
+
 def run_stepwise_state(initial: dict[str, Any], mode: str = "rule_based",
                        nodes: tuple[str, ...] = NODE_ORDER) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Run the chain node by node; return the trace entries and the final state."""
-    functions = node_functions(mode)
+    """Observe individual node updates, using the archived execution plan."""
     state: dict[str, Any] = {"events": [], "errors": [], "timings": [], "retry_events": []}
     state.update({key: value for key, value in initial.items() if value is not None})
-    state.setdefault("events", [])
+    if mode == "rule_based" and state.get("orchestration") == "parallel":
+        if nodes != NODE_ORDER:
+            raise ValueError("并行回放需要执行完整拓扑。")
+        return _run_parallel_state(state)
+    functions = node_functions(mode)
     steps: list[dict[str, Any]] = []
     for index, name in enumerate(nodes):
         function = functions.get(name)
         if function is None:
             continue
-        before = snapshot(state)
+        before = state
         started = time.monotonic()
-        status = "ok"
         error: dict[str, Any] | None = None
         try:
             update = function(state) or {}
         except Exception as failure:  # pragma: no cover - guarded nodes should not raise
-            status = "error"
             error = {"type": type(failure).__name__, "message": str(failure)}
             update = {}
         elapsed = round(time.monotonic() - started, 6)
-        changed = sorted(key for key, value in update.items()
-                         if state.get(key) != value or key in LIST_KEYS)
         state = merge_state(state, update)
-        steps.append({
-            "index": index,
-            "node": name,
-            "status": status,
-            "elapsed_seconds": elapsed,
-            "changed_keys": changed,
-            "output": {key: summarize(value) for key, value in update.items()},
-            "snapshot_before": before,
-            "snapshot_after": snapshot(state),
-            "error": error,
-        })
+        steps.append(_trace_step(index, name, before, update, state, elapsed, error))
     return steps, state
 
 
@@ -206,8 +231,10 @@ def render_trace(steps: list[dict[str, Any]]) -> str:
              "| --- | --- | --- | --- | --- |"]
     for step in steps:
         changed = ", ".join(step["changed_keys"]) or "-"
-        lines.append("| %d | %s | %s | %.4f | %s |" % (
-            step["index"], step["node"], step["status"], step["elapsed_seconds"], changed))
+        elapsed = step["elapsed_seconds"]
+        duration = "—" if elapsed is None else f"{elapsed:.4f}"
+        lines.append("| %d | %s | %s | %s | %s |" % (
+            step["index"], step["node"], step["status"], duration, changed))
     return "\n".join(lines)
 
 
@@ -220,6 +247,7 @@ def load_review_state(path: str | Path) -> dict[str, Any]:
     state = {key: stored.get(key) for key in STATE_ONLY_KEYS if stored.get(key) is not None}
     state["mode"] = stored.get("mode") or "rule_based"
     return {"meta": {"review_id": payload.get("review_id"), "mode": payload.get("mode"),
+                     "orchestration": state.get("orchestration") or "sequential",
                      "created_at_utc": payload.get("created_at_utc"),
                      "elapsed_seconds": payload.get("elapsed_seconds"),
                      "source": str(path)},

@@ -5,10 +5,12 @@ import json
 from contextlib import redirect_stdout
 from pathlib import Path
 import tempfile
+from threading import Barrier
 import unittest
 from unittest.mock import patch
 
 from src.agents.report_generator import report_generator
+from src.agents.scenario import classify_scenario
 from src.agents.supervisor import build_graph, main
 
 
@@ -48,6 +50,32 @@ class ReviewGraphTests(unittest.TestCase):
         self.assertEqual(result["report_result"]["status"], "success")
         self.assertEqual(len(result["timings"]), 3)
         self.assertTrue(all(t["elapsed_seconds"] >= 0 for t in result["timings"]))
+
+    def test_parallel_route_and_extraction_overlap_before_checker(self):
+        both_started = Barrier(2, timeout=5)
+
+        def route(*args, **kwargs):
+            both_started.wait()
+            return classify_scenario(*args, **kwargs)
+
+        def extract(state):
+            both_started.wait()
+            return extracted(state)
+
+        def check(state):
+            self.assertEqual(state["scenario"], "服务")
+            self.assertEqual(set(state["events"]), {"supervisor", "scenario_router", "clause_extractor"})
+            return checked(state)
+
+        with patch("src.agents.supervisor.classify_scenario", route), \
+             patch("src.agents.supervisor.clause_extractor", extract), \
+             patch("src.agents.supervisor.compliance_checker", check):
+            result = build_graph("rule_based", orchestration="parallel").invoke(
+                {"text": TEXT, "scenario_override": "服务", "contract_id": "parallel-fixture"})
+        self.assertEqual(result["orchestration"], "parallel")
+        self.assertEqual(result["errors"], [])
+        self.assertEqual(result["review_summary"]["checked_clauses"], 1)
+        self.assertEqual(result["report_result"]["status"], "success")
 
     def test_source_annotations_and_scores_are_not_reused_as_review_results(self):
         source = {"text": TEXT, "clauses": [{"text": "old annotation"}], "risk_score": 4,

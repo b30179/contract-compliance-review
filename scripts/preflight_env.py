@@ -1,11 +1,11 @@
-"""启动前自检：把「缺什么、哪条功能不可用」用中文讲清楚，不阻止启动。
-
-只读环境变量，不写任何东西。start.bat 在拉起服务前调用一次。
-退出码恒为 0：这里是提示，不是闸门。
-"""
+"""默认提示启动配置。--check 额外只读探测 MySQL 和账户结构。"""
 from __future__ import annotations
 
+import argparse
+import logging
 import os
+from pathlib import Path
+import sys
 
 DB_FIELDS = ("CONTRACT_REVIEW_DB_HOST", "CONTRACT_REVIEW_DB_PORT",
              "CONTRACT_REVIEW_DB_USER", "CONTRACT_REVIEW_DB_NAME",
@@ -34,14 +34,68 @@ def jwt_state() -> tuple[str, int]:
     return ("ok" if size >= 32 else "short"), size
 
 
-def main() -> int:
+def probe_database() -> bool:
+    from sqlalchemy import inspect
+    from src.auth.security import auth_security_health
+    from src.persistence.database import Database
+    from src.persistence.models import Base
+
+    database = Database.from_environment()
+    try:
+        health = database.health()
+        if health["status"] != "ready":
+            print("[自检] MySQL：" + health["message"], flush=True)
+            return False
+        missing = set(Base.metadata.tables) - set(inspect(database.engine).get_table_names())
+        if missing:
+            print("[自检] MySQL 缺少业务表：" + "、".join(sorted(missing)), flush=True)
+        else:
+            print(f"[自检] MySQL 已连通，业务表 {len(Base.metadata.tables)} 张齐全。", flush=True)
+        auth = auth_security_health(database)
+        print("[自检] 认证：" + auth["message"], flush=True)
+        return not missing and auth["enabled"]
+    finally:
+        database.dispose()
+
+
+def check_workspace(host: str, port: str, jwt_status: str) -> int:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    try:
+        from src.agents.supervisor import configured_orchestration
+        plan = configured_orchestration()
+        valid_address = (host.strip() in {"127.0.0.1", "localhost", "0.0.0.0", "::"}
+                         and 1024 <= int(port) <= 65535)
+    except (ImportError, ValueError):
+        print("[自检] 请检查项目依赖、规则编排、监听地址和端口。", flush=True)
+        return 1
+    print(f"[自检] 当前规则编排：{plan}。", flush=True)
+    database_logger = logging.getLogger("src.persistence.database")
+    was_disabled = database_logger.disabled
+    database_logger.disabled = True
+    try:
+        database_ready = probe_database()
+    except Exception:
+        # Do not echo driver messages or connection settings into a check log.
+        print("[自检] MySQL 检查失败，请核对专用数据库配置和项目依赖。", flush=True)
+        database_ready = False
+    finally:
+        database_logger.disabled = was_disabled
+    if not valid_address:
+        print("[自检] 监听地址或端口无效。", flush=True)
+    return 0 if database_ready and valid_address and jwt_status == "ok" else 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="只读核对规则编排、监听配置、MySQL 与认证。")
+    args = parser.parse_args(argv)
     host = os.environ.get("CONTRACT_REVIEW_HOST") or "127.0.0.1"
     port = os.environ.get("CONTRACT_REVIEW_PORT") or "17860"
     warn = False
 
     db_status, db_where = database_state()
     if db_status == "ok":
-        print(f"[W4] 数据库：已配置（{db_where}）——仅核对配置项，未做连库探测。", flush=True)
+        print(f"[W4] 数据库配置来源：{db_where}。", flush=True)
     elif db_status == "broken":
         print(f"[W4] 数据库：配置不完整 —— {db_where}", flush=True)
         warn = True
@@ -69,6 +123,8 @@ def main() -> int:
     else:
         print("[W4] OCR：未启用（默认）；仅支持带文字层的 PDF/TXT/DOCX。", flush=True)
 
+    if args.check:
+        return check_workspace(host, port, jwt_status)
     print(f"[W4] 监听地址：http://{host}:{port}", flush=True)
     if host not in {"127.0.0.1", "localhost"}:
         print(f"[W4] 注意：正在监听 {host}，局域网或外部可直接访问；"

@@ -20,7 +20,7 @@ import zipfile
 
 from src.agents.clause_extractor import clause_extractor
 from src.agents.report_generator import report_generator
-from src.agents.supervisor import build_graph
+from src.agents.supervisor import build_graph, configured_orchestration
 from src.data_loader.documents import load_contract
 from src.rag.index import LawRetriever, build_index, prepared_snapshot
 
@@ -41,6 +41,7 @@ BUSINESS_LAW = re.compile(
 )
 STAGE_LABELS = {
     "supervisor": "审查任务已调度",
+    "scenario_router": "合同场景识别完成",
     "clause_extractor": "条款抽取阶段完成",
     "compliance_checker": "规则校验与候选法条检索阶段完成",
     "aggregate": "规则结果汇聚完成",
@@ -372,12 +373,22 @@ class ReviewService:
     def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
         result = copy.deepcopy(state)
         with prepared_snapshot(self._index_manifest, self.laws_path, self.index_path):
+            if state.get("orchestration") == "parallel":
+                graph = build_graph("rule_based", orchestration="parallel")
+                for channel, payload in graph.stream(state, stream_mode=["updates", "values"]):
+                    if channel == "values":
+                        # Save the graph's merged state. Parallel updates may arrive in either order.
+                        result = payload
+                    else:
+                        for name in payload:
+                            emit(STAGE_LABELS.get(name, "审查阶段完成：" + name))
+                return result
             for step in build_graph("rule_based").stream(state, stream_mode="updates"):
                 for name, update in step.items():
                     if not isinstance(update, dict):
                         continue
                     for key, value in update.items():
-                        if key in {"events", "errors", "timings"}:
+                        if key in {"events", "errors", "timings", "retry_events"}:
                             result[key] = result.get(key, []) + copy.deepcopy(value)
                         else:
                             result[key] = copy.deepcopy(value)
@@ -393,6 +404,10 @@ class ReviewService:
             raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
         if not isinstance(data, bytes):
             raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
         name, suffix = _filename(filename)
         _validate_container(data, suffix)
         ready = self._ready_or_raise()
@@ -429,7 +444,7 @@ class ReviewService:
                 raise ReviewError(413, "text_too_long", "合同正文超过 60,000 字符上限。")
             if state.get("source", {}).get("dataset") == "local-user-input":
                 state["title"] = Path(name).stem
-            state.update(mode="rule_based", review_date=ready["as_of"], laws_path=str(self.laws_path),
+            state.update(mode="rule_based", orchestration=orchestration, review_date=ready["as_of"], laws_path=str(self.laws_path),
                          rag_index_path=str(self.index_path), top_k=3, events=[], errors=[], timings=[],
                          scenario_override=str(scenario_override or ""))
             emit("合同正文读取完成")

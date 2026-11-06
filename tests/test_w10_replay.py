@@ -36,6 +36,7 @@ class ReplayTests(unittest.TestCase):
         with patch("src.agents.supervisor.clause_extractor", extractor), \
              patch("src.agents.supervisor.compliance_checker", checker):
             return run_stepwise_state({"text": TEXT, "mode": "rule_based", "contract_id": "unit-fixture",
+                                       "type": "采购", "original_type": "公开采购合同", "type_method": "fixture",
                                        "review_date": REVIEW_DATE, "events": []})
 
     def test_stepwise_visits_every_node_in_order(self):
@@ -84,6 +85,8 @@ class ReplayTests(unittest.TestCase):
             path.write_text(json.dumps(archive, ensure_ascii=False), encoding="utf-8")
             loaded = load_review_state(path)
             self.assertEqual(loaded["state"]["text"], TEXT)
+            self.assertEqual(loaded["state"]["type"], "采购")
+            self.assertNotIn("compliance_result", loaded["state"])
             with patch("src.agents.supervisor.clause_extractor", extracted), \
                  patch("src.agents.supervisor.compliance_checker", checked):
                 result = replay_review(path)

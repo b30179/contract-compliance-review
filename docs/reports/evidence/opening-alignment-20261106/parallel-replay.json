@@ -1,0 +1,800 @@
+{
+  "meta": {
+    "review_id": "bbac3cd3-7c15-4386-808e-80f6521235bc",
+    "mode": "rule_based",
+    "orchestration": "parallel",
+    "created_at_utc": "2026-11-06T11:03:01.075070+00:00",
+    "elapsed_seconds": 2.234,
+    "source": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w10-validation-_pybi_5l\\data\\reviews\\bbac3cd3-7c15-4386-808e-80f6521235bc\\result.json"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "node": "supervisor",
+      "status": "ok",
+      "elapsed_seconds": null,
+      "changed_keys": [
+        "clauses",
+        "events",
+        "law_ref"
+      ],
+      "output": {
+        "mode": "rule_based",
+        "orchestration": "parallel",
+        "clauses": {
+          "items": 0,
+          "sample": null
+        },
+        "risk_score": "None",
+        "risk_score_scale": "None",
+        "law_ref": {
+          "items": 0,
+          "sample": null
+        },
+        "events": {
+          "items": 1,
+          "sample": "supervisor"
+        }
+      },
+      "snapshot_before": {
+        "scenario": null,
+        "scenario_method": null,
+        "clauses": 0,
+        "extraction_status": null,
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": null,
+        "scenario_method": null,
+        "clauses": 0,
+        "extraction_status": null,
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor"
+        ],
+        "errors": 0
+      },
+      "error": null
+    },
+    {
+      "index": 1,
+      "node": "clause_extractor",
+      "status": "ok",
+      "elapsed_seconds": 0.000408,
+      "changed_keys": [
+        "clauses",
+        "events",
+        "extraction_result",
+        "timings"
+      ],
+      "output": {
+        "clauses": {
+          "items": 13,
+          "sample": {
+            "keys": [
+              "clause_type",
+              "confidence",
+              "confidence_basis",
+              "end_offset",
+              "segmentation_method",
+              "start_offset",
+              "text"
+            ]
+          }
+        },
+        "extraction_result": {
+          "status": "success",
+          "keys": [
+            "clauses",
+            "message",
+            "method",
+            "status"
+          ]
+        },
+        "events": {
+          "items": 1,
+          "sample": "clause_extractor"
+        },
+        "timings": {
+          "items": 1,
+          "sample": {
+            "keys": [
+              "attempts",
+              "elapsed_seconds",
+              "stage",
+              "started_at_utc"
+            ]
+          }
+        }
+      },
+      "snapshot_before": {
+        "scenario": null,
+        "scenario_method": null,
+        "clauses": 0,
+        "extraction_status": null,
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor"
+        ],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": null,
+        "scenario_method": null,
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "clause_extractor"
+        ],
+        "errors": 0
+      },
+      "error": null
+    },
+    {
+      "index": 2,
+      "node": "scenario_router",
+      "status": "ok",
+      "elapsed_seconds": 0.000762,
+      "changed_keys": [
+        "events",
+        "scenario",
+        "scenario_confidence",
+        "scenario_evidence",
+        "scenario_method",
+        "scenario_policy",
+        "scenario_reason",
+        "timings"
+      ],
+      "output": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "scenario_confidence": "0.0",
+        "scenario_evidence": {
+          "items": 5,
+          "sample": {
+            "keys": [
+              "signal",
+              "source",
+              "weight"
+            ]
+          }
+        },
+        "scenario_reason": "同时出现采购方与销售方立场词，审查方立场不明确，拒绝硬分。",
+        "scenario_policy": {
+          "keys": [
+            "basis",
+            "clause_keywords",
+            "focus_rule_ids",
+            "label",
+            "prompt_focus",
+            "retrieval_terms",
+            "review_focus"
+          ]
+        },
+        "events": {
+          "items": 1,
+          "sample": "scenario_router"
+        },
+        "timings": {
+          "items": 1,
+          "sample": {
+            "keys": [
+              "elapsed_seconds",
+              "stage",
+              "started_at_utc"
+            ]
+          }
+        }
+      },
+      "snapshot_before": {
+        "scenario": null,
+        "scenario_method": null,
+        "clauses": 0,
+        "extraction_status": null,
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor"
+        ],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 0,
+        "extraction_status": null,
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "scenario_router"
+        ],
+        "errors": 0
+      },
+      "error": null
+    },
+    {
+      "index": 3,
+      "node": "compliance_checker",
+      "status": "ok",
+      "elapsed_seconds": 2.024285,
+      "changed_keys": [
+        "compliance_result",
+        "events",
+        "timings"
+      ],
+      "output": {
+        "compliance_result": {
+          "status": "success",
+          "keys": [
+            "findings",
+            "law_ref",
+            "message",
+            "rag",
+            "risk_distribution",
+            "risk_score",
+            "risk_score_scale",
+            "scenario_focus",
+            "status",
+            "summary",
+            "total_clauses"
+          ]
+        },
+        "events": {
+          "items": 1,
+          "sample": "compliance_checker"
+        },
+        "timings": {
+          "items": 1,
+          "sample": {
+            "keys": [
+              "attempts",
+              "elapsed_seconds",
+              "stage",
+              "started_at_utc"
+            ]
+          }
+        }
+      },
+      "snapshot_before": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": null,
+        "findings": 0,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router"
+        ],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker"
+        ],
+        "errors": 0
+      },
+      "error": null
+    },
+    {
+      "index": 4,
+      "node": "aggregate",
+      "status": "ok",
+      "elapsed_seconds": null,
+      "changed_keys": [
+        "events",
+        "law_ref",
+        "review_summary",
+        "risk_score_scale"
+      ],
+      "output": {
+        "risk_score": "None",
+        "risk_score_scale": {
+          "keys": [
+            "formula",
+            "meaning",
+            "name",
+            "range",
+            "weights"
+          ]
+        },
+        "law_ref": {
+          "items": 26,
+          "sample": {
+            "keys": [
+              "article_number",
+              "as_of",
+              "bigram_overlap_count",
+              "candidate_only",
+              "law_metadata",
+              "law_ref",
+              "law_title",
+              "matched_bigrams",
+              "raw_fields",
+              "record_id",
+              "similarity",
+              "source",
+              "source_fingerprint",
+              "text"
+            ]
+          }
+        },
+        "events": {
+          "items": 1,
+          "sample": "aggregate"
+        },
+        "review_summary": {
+          "keys": [
+            "checked_clauses",
+            "compliance_status",
+            "extracted_clauses",
+            "extraction_status",
+            "risk_distribution"
+          ]
+        }
+      },
+      "snapshot_before": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker"
+        ],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker",
+          "aggregate"
+        ],
+        "errors": 0
+      },
+      "error": null
+    },
+    {
+      "index": 5,
+      "node": "report_generator",
+      "status": "ok",
+      "elapsed_seconds": 0.002362,
+      "changed_keys": [
+        "events",
+        "report_result",
+        "timings"
+      ],
+      "output": {
+        "report_result": {
+          "status": "success",
+          "keys": [
+            "markdown",
+            "message",
+            "status"
+          ]
+        },
+        "events": {
+          "items": 1,
+          "sample": "report_generator"
+        },
+        "timings": {
+          "items": 1,
+          "sample": {
+            "keys": [
+              "attempts",
+              "elapsed_seconds",
+              "stage",
+              "started_at_utc"
+            ]
+          }
+        }
+      },
+      "snapshot_before": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": null,
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker",
+          "aggregate"
+        ],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": "success",
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker",
+          "aggregate",
+          "report_generator"
+        ],
+        "errors": 0
+      },
+      "error": null
+    },
+    {
+      "index": 6,
+      "node": "finalize",
+      "status": "ok",
+      "elapsed_seconds": null,
+      "changed_keys": [
+        "events"
+      ],
+      "output": {
+        "events": {
+          "items": 1,
+          "sample": "finalize"
+        }
+      },
+      "snapshot_before": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": "success",
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker",
+          "aggregate",
+          "report_generator"
+        ],
+        "errors": 0
+      },
+      "snapshot_after": {
+        "scenario": "未确定",
+        "scenario_method": "unresolved",
+        "clauses": 13,
+        "extraction_status": "success",
+        "compliance_status": "success",
+        "findings": 13,
+        "risk_score": null,
+        "report_status": "success",
+        "events": [
+          "supervisor",
+          "clause_extractor",
+          "scenario_router",
+          "compliance_checker",
+          "aggregate",
+          "report_generator",
+          "finalize"
+        ],
+        "errors": 0
+      },
+      "error": null
+    }
+  ],
+  "comparison": [
+    {
+      "key": "scenario",
+      "equal": true,
+      "stored": "未确定",
+      "replayed": "未确定",
+      "diff_lines": []
+    },
+    {
+      "key": "scenario_method",
+      "equal": true,
+      "stored": "unresolved",
+      "replayed": "unresolved",
+      "diff_lines": []
+    },
+    {
+      "key": "scenario_confidence",
+      "equal": true,
+      "stored": "0.0",
+      "replayed": "0.0",
+      "diff_lines": []
+    },
+    {
+      "key": "clauses",
+      "equal": true,
+      "stored": {
+        "items": 13,
+        "sample": {
+          "keys": [
+            "clause_type",
+            "confidence",
+            "confidence_basis",
+            "end_offset",
+            "segmentation_method",
+            "start_offset",
+            "text"
+          ]
+        }
+      },
+      "replayed": {
+        "items": 13,
+        "sample": {
+          "keys": [
+            "clause_type",
+            "confidence",
+            "confidence_basis",
+            "end_offset",
+            "segmentation_method",
+            "start_offset",
+            "text"
+          ]
+        }
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "extraction_result",
+      "equal": true,
+      "stored": {
+        "status": "success",
+        "keys": [
+          "clauses",
+          "message",
+          "method",
+          "status"
+        ]
+      },
+      "replayed": {
+        "status": "success",
+        "keys": [
+          "clauses",
+          "message",
+          "method",
+          "status"
+        ]
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "compliance_result",
+      "equal": true,
+      "stored": {
+        "status": "success",
+        "keys": [
+          "findings",
+          "law_ref",
+          "message",
+          "rag",
+          "risk_distribution",
+          "risk_score",
+          "risk_score_scale",
+          "scenario_focus",
+          "status",
+          "summary",
+          "total_clauses"
+        ]
+      },
+      "replayed": {
+        "status": "success",
+        "keys": [
+          "findings",
+          "law_ref",
+          "message",
+          "rag",
+          "risk_distribution",
+          "risk_score",
+          "risk_score_scale",
+          "scenario_focus",
+          "status",
+          "summary",
+          "total_clauses"
+        ]
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "review_summary",
+      "equal": true,
+      "stored": {
+        "keys": [
+          "checked_clauses",
+          "compliance_status",
+          "extracted_clauses",
+          "extraction_status",
+          "risk_distribution"
+        ]
+      },
+      "replayed": {
+        "keys": [
+          "checked_clauses",
+          "compliance_status",
+          "extracted_clauses",
+          "extraction_status",
+          "risk_distribution"
+        ]
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "report_result",
+      "equal": true,
+      "stored": {
+        "status": "success",
+        "keys": [
+          "markdown",
+          "message",
+          "status"
+        ]
+      },
+      "replayed": {
+        "status": "success",
+        "keys": [
+          "markdown",
+          "message",
+          "status"
+        ]
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "risk_score",
+      "equal": true,
+      "stored": "None",
+      "replayed": "None",
+      "diff_lines": []
+    },
+    {
+      "key": "law_ref",
+      "equal": true,
+      "stored": {
+        "items": 26,
+        "sample": {
+          "keys": [
+            "article_number",
+            "as_of",
+            "bigram_overlap_count",
+            "candidate_only",
+            "law_metadata",
+            "law_ref",
+            "law_title",
+            "matched_bigrams",
+            "raw_fields",
+            "record_id",
+            "similarity",
+            "source",
+            "source_fingerprint",
+            "text"
+          ]
+        }
+      },
+      "replayed": {
+        "items": 26,
+        "sample": {
+          "keys": [
+            "article_number",
+            "as_of",
+            "bigram_overlap_count",
+            "candidate_only",
+            "law_metadata",
+            "law_ref",
+            "law_title",
+            "matched_bigrams",
+            "raw_fields",
+            "record_id",
+            "similarity",
+            "source",
+            "source_fingerprint",
+            "text"
+          ]
+        }
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "events",
+      "equal": true,
+      "stored": {
+        "items": 7,
+        "sample": "supervisor"
+      },
+      "replayed": {
+        "items": 7,
+        "sample": "supervisor"
+      },
+      "diff_lines": []
+    },
+    {
+      "key": "errors",
+      "equal": true,
+      "stored": {
+        "items": 0,
+        "sample": null
+      },
+      "replayed": {
+        "items": 0,
+        "sample": null
+      },
+      "diff_lines": []
+    }
+  ],
+  "identical": true,
+  "trace_text": "# 单步调试轨迹\n\n| # | 节点 | 状态 | 耗时(s) | 变更键 |\n| --- | --- | --- | --- | --- |\n| 0 | supervisor | ok | — | clauses, events, law_ref |\n| 1 | clause_extractor | ok | 0.0004 | clauses, events, extraction_result, timings |\n| 2 | scenario_router | ok | 0.0008 | events, scenario, scenario_confidence, scenario_evidence, scenario_method, scenario_policy, scenario_reason, timings |\n| 3 | compliance_checker | ok | 2.0243 | compliance_result, events, timings |\n| 4 | aggregate | ok | — | events, law_ref, review_summary, risk_score_scale |\n| 5 | report_generator | ok | 0.0024 | events, report_result, timings |\n| 6 | finalize | ok | — | events |",
+  "final_snapshot": {
+    "scenario": "未确定",
+    "scenario_method": "unresolved",
+    "clauses": 13,
+    "extraction_status": "success",
+    "compliance_status": "success",
+    "findings": 13,
+    "risk_score": null,
+    "report_status": "success",
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "scenario_router",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "errors": 0
+  }
+}

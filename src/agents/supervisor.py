@@ -1,4 +1,4 @@
-"""W1 fan-out compatibility and W2 dependent rule-review graph/CLI."""
+"""Supervisor and specialists for sequential or partially parallel rule review."""
 
 from __future__ import annotations
 
@@ -29,6 +29,8 @@ def supervisor(state: AgentState) -> dict:
 
 
 ROOT = Path(__file__).resolve().parents[2]
+ORCHESTRATIONS = ("sequential", "parallel")
+ORCHESTRATION_ENV = "CONTRACT_REVIEW_AGENT_ORCHESTRATION"
 RESULT_KEYS = {"clause_extractor": "extraction_result", "compliance_checker": "compliance_result",
                "report_generator": "report_result"}
 
@@ -141,15 +143,21 @@ def _source_override_label(state: AgentState) -> str:
     return str(label).strip() if label else ""
 
 
-def _real_supervisor(state: AgentState) -> dict:
-    """Resolve the review scenario before the specialists run.
+def configured_orchestration() -> str:
+    plan = os.environ.get(ORCHESTRATION_ENV, "").strip().lower() or "sequential"
+    if plan not in ORCHESTRATIONS:
+        raise ValueError(f"{ORCHESTRATION_ENV} 必须为 sequential 或 parallel。")
+    return plan
 
-    The scenario only selects the review policy (retrieval scope, rule focus,
-    prompt focus). It never skips validation or reporting, and it never
-    overwrites the original source category (`type` / `original_type`).
-    """
-    update: dict = {"mode": "rule_based", "clauses": [], "risk_score": None, "risk_score_scale": None,
-                    "law_ref": [], "events": ["supervisor"]}
+
+def _initial_rule_state(orchestration: str) -> dict:
+    return {"mode": "rule_based", "orchestration": orchestration, "clauses": [], "risk_score": None,
+            "risk_score_scale": None, "law_ref": [], "events": ["supervisor"]}
+
+
+def _resolve_scenario(state: AgentState, *, stage: str) -> dict:
+    """Select review policy while preserving the original source category."""
+    update: dict = {}
     try:
         decision = classify_scenario(
             state.get("text", ""),
@@ -164,7 +172,7 @@ def _real_supervisor(state: AgentState) -> dict:
         update["scenario_reason"] = ("场景分类异常（%s）：已按通用政策继续审查，未使用场景特化结论。"
                                      % type(error).__name__)
         update["scenario_policy"] = policy_for(SCENARIO_UNRESOLVED)
-        update["errors"] = [{"stage": "supervisor", "error_type": type(error).__name__,
+        update["errors"] = [{"stage": stage, "error_type": type(error).__name__,
                              "message": "场景分类失败：%s" % error}]
         return update
     update["scenario"] = decision.get("label", "")
@@ -173,6 +181,24 @@ def _real_supervisor(state: AgentState) -> dict:
     update["scenario_evidence"] = decision.get("evidence", [])
     update["scenario_reason"] = decision.get("reason", "")
     update["scenario_policy"] = decision.get("policy", {})
+    return update
+
+
+def _real_supervisor(state: AgentState) -> dict:
+    return {**_initial_rule_state("sequential"), **_resolve_scenario(state, stage="supervisor")}
+
+
+def _parallel_supervisor(_state: AgentState) -> dict:
+    return _initial_rule_state("parallel")
+
+
+def _scenario_router(state: AgentState) -> dict:
+    started = time.perf_counter()
+    began_at = datetime.now(timezone.utc).isoformat()
+    update = _resolve_scenario(state, stage="scenario_router")
+    update["events"] = ["scenario_router"]
+    update["timings"] = [{"stage": "scenario_router", "started_at_utc": began_at,
+                          "elapsed_seconds": round(time.perf_counter() - started, 6)}]
     return update
 
 
@@ -208,11 +234,17 @@ def finalize(state: AgentState) -> dict:
     return update
 
 
-def build_graph(mode: str = "offline_stub") -> CompiledStateGraph:
+def build_graph(mode: str = "offline_stub", *, orchestration: str = "sequential") -> CompiledStateGraph:
     if mode not in {"offline_stub", "rule_based"}:
         raise ValueError("Unsupported mode: " + mode)
+    if orchestration not in ORCHESTRATIONS:
+        raise ValueError("Unsupported rule orchestration: " + orchestration)
+    parallel = mode == "rule_based" and orchestration == "parallel"
+    supervisor_node = supervisor if mode == "offline_stub" else _real_supervisor
+    if parallel:
+        supervisor_node = _parallel_supervisor
     builder = StateGraph(AgentState)
-    builder.add_node("supervisor", supervisor if mode == "offline_stub" else _real_supervisor)
+    builder.add_node("supervisor", supervisor_node)
     builder.add_edge(START, "supervisor")
     for name, node in (("clause_extractor", clause_extractor),
                        ("compliance_checker", compliance_checker),
@@ -224,20 +256,29 @@ def build_graph(mode: str = "offline_stub") -> CompiledStateGraph:
     if mode == "rule_based":
         builder.add_node("aggregate", aggregate)
         builder.add_node("finalize", finalize)
-        order = ["supervisor", "clause_extractor", "compliance_checker", "aggregate", "report_generator", "finalize", END]
+        builder.add_edge("supervisor", "clause_extractor")
+        if parallel:
+            builder.add_node("scenario_router", _scenario_router)
+            builder.add_edge("supervisor", "scenario_router")
+            builder.add_edge(["clause_extractor", "scenario_router"], "compliance_checker")
+        else:
+            builder.add_edge("clause_extractor", "compliance_checker")
+        order = ["compliance_checker", "aggregate", "report_generator", "finalize", END]
         for previous, following in zip(order, order[1:]):
             builder.add_edge(previous, following)
     return builder.compile()
 
 
-def draw_ascii(mode: str = "offline_stub") -> str:
-    return build_graph(mode).get_graph().draw_ascii()
+def draw_ascii(mode: str = "offline_stub", *, orchestration: str = "sequential") -> str:
+    return build_graph(mode, orchestration=orchestration).get_graph().draw_ascii()
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path)
     parser.add_argument("--mode", choices=["offline_stub", "rule_based"])
+    parser.add_argument("--orchestration", choices=ORCHESTRATIONS,
+                        help=f"规则编排，默认取 {ORCHESTRATION_ENV} 或 sequential。")
     parser.add_argument("--graph", action="store_true")
     parser.add_argument("--review-date", default=date.today().isoformat())
     parser.add_argument("--laws-path", type=Path, default=ROOT / "data/processed/laws.jsonl")
@@ -246,10 +287,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data/reports")
     args = parser.parse_args(argv)
     mode = args.mode or ("rule_based" if args.input else "offline_stub")
+    try:
+        orchestration = (args.orchestration or configured_orchestration()) if mode == "rule_based" else "sequential"
+    except ValueError as error:
+        parser.error(str(error))
     if args.graph or not args.input:
         if not args.graph and mode == "rule_based":
             parser.error("rule_based mode requires --input")
-        print(draw_ascii(mode))
+        print(draw_ascii(mode, orchestration=orchestration))
         return 0
     date.fromisoformat(args.review_date)
     if not 1 <= args.top_k <= 10:
@@ -263,7 +308,7 @@ def main(argv: list[str] | None = None) -> int:
         state = load_contract(args.input)
         state.update(mode=mode, review_date=args.review_date, top_k=args.top_k,
                      laws_path=str(args.laws_path.resolve()), rag_index_path=str(args.index_path.resolve()))
-        result = build_graph(mode).invoke(state)
+        result = build_graph(mode, orchestration=orchestration).invoke(state)
     except Exception as error:
         result = {"contract_id": args.input.name, "mode": mode, "review_date": args.review_date,
                   "errors": [{"stage": "input_or_graph", "error_type": type(error).__name__, "message": str(error)}]}

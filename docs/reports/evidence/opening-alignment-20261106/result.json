@@ -1,0 +1,296 @@
+{
+  "case": "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt",
+  "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+  "review_date": "2026-11-05",
+  "original_w11_comparison": {
+    "equal": 11,
+    "total": 12,
+    "mismatches": [
+      "report_result"
+    ]
+  },
+  "runs": {
+    "sequential": {
+      "http": 200,
+      "report_status": "success",
+      "source_type": "采购",
+      "policy_scenario": "未确定",
+      "checked_clauses": 13,
+      "law_candidates": 39,
+      "events": [
+        "supervisor",
+        "clause_extractor",
+        "compliance_checker",
+        "aggregate",
+        "report_generator",
+        "finalize"
+      ],
+      "elapsed_seconds": 1.953,
+      "replay_equal": 12,
+      "llm_attempted_calls": 0
+    },
+    "parallel": {
+      "http": 200,
+      "report_status": "success",
+      "source_type": "采购",
+      "policy_scenario": "未确定",
+      "checked_clauses": 13,
+      "law_candidates": 39,
+      "events": [
+        "supervisor",
+        "clause_extractor",
+        "scenario_router",
+        "compliance_checker",
+        "aggregate",
+        "report_generator",
+        "finalize"
+      ],
+      "elapsed_seconds": 2.234,
+      "replay_equal": 12,
+      "llm_attempted_calls": 0
+    }
+  },
+  "validation_snapshot": {
+    "source_snapshot": ".runtime\\w9\\f-service\\indexes\\w9-ef\\snapshot-77b9dca1e83dbc29765edffc",
+    "copy_root": ".runtime\\tests\\w10-validation-_pybi_5l",
+    "built_as_of": "2026-11-01",
+    "review_as_of": "2026-11-05",
+    "indexed_count": 23160,
+    "source_integrity_before": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "no_index_build": true,
+    "original_snapshot_opened_by_chroma": false,
+    "source_integrity_after": {
+      "sha256": "f6e59ff612a312ec8980c4457b0f7aef54268c927c20dacbbee8b335af2818cc",
+      "files": 7,
+      "bytes": 409526302
+    },
+    "source_unchanged": true,
+    "new_copy_removed": true
+  },
+  "between_plans": {
+    "comparison": [
+      {
+        "key": "scenario",
+        "equal": true,
+        "stored": "未确定",
+        "replayed": "未确定",
+        "diff_lines": []
+      },
+      {
+        "key": "scenario_method",
+        "equal": true,
+        "stored": "unresolved",
+        "replayed": "unresolved",
+        "diff_lines": []
+      },
+      {
+        "key": "scenario_confidence",
+        "equal": true,
+        "stored": "0.0",
+        "replayed": "0.0",
+        "diff_lines": []
+      },
+      {
+        "key": "clauses",
+        "equal": true,
+        "stored": {
+          "items": 13,
+          "sample": {
+            "keys": [
+              "clause_type",
+              "confidence",
+              "confidence_basis",
+              "end_offset",
+              "segmentation_method",
+              "start_offset",
+              "text"
+            ]
+          }
+        },
+        "replayed": {
+          "items": 13,
+          "sample": {
+            "keys": [
+              "clause_type",
+              "confidence",
+              "confidence_basis",
+              "end_offset",
+              "segmentation_method",
+              "start_offset",
+              "text"
+            ]
+          }
+        },
+        "diff_lines": []
+      },
+      {
+        "key": "extraction_result",
+        "equal": true,
+        "stored": {
+          "status": "success",
+          "keys": [
+            "clauses",
+            "message",
+            "method",
+            "status"
+          ]
+        },
+        "replayed": {
+          "status": "success",
+          "keys": [
+            "clauses",
+            "message",
+            "method",
+            "status"
+          ]
+        },
+        "diff_lines": []
+      },
+      {
+        "key": "compliance_result",
+        "equal": true,
+        "stored": {
+          "status": "success",
+          "keys": [
+            "findings",
+            "law_ref",
+            "message",
+            "rag",
+            "risk_distribution",
+            "risk_score",
+            "risk_score_scale",
+            "scenario_focus",
+            "status",
+            "summary",
+            "total_clauses"
+          ]
+        },
+        "replayed": {
+          "status": "success",
+          "keys": [
+            "findings",
+            "law_ref",
+            "message",
+            "rag",
+            "risk_distribution",
+            "risk_score",
+            "risk_score_scale",
+            "scenario_focus",
+            "status",
+            "summary",
+            "total_clauses"
+          ]
+        },
+        "diff_lines": []
+      },
+      {
+        "key": "review_summary",
+        "equal": true,
+        "stored": {
+          "keys": [
+            "checked_clauses",
+            "compliance_status",
+            "extracted_clauses",
+            "extraction_status",
+            "risk_distribution"
+          ]
+        },
+        "replayed": {
+          "keys": [
+            "checked_clauses",
+            "compliance_status",
+            "extracted_clauses",
+            "extraction_status",
+            "risk_distribution"
+          ]
+        },
+        "diff_lines": []
+      },
+      {
+        "key": "risk_score",
+        "equal": true,
+        "stored": "None",
+        "replayed": "None",
+        "diff_lines": []
+      },
+      {
+        "key": "law_ref",
+        "equal": true,
+        "stored": {
+          "items": 26,
+          "sample": {
+            "keys": [
+              "article_number",
+              "as_of",
+              "bigram_overlap_count",
+              "candidate_only",
+              "law_metadata",
+              "law_ref",
+              "law_title",
+              "matched_bigrams",
+              "raw_fields",
+              "record_id",
+              "similarity",
+              "source",
+              "source_fingerprint",
+              "text"
+            ]
+          }
+        },
+        "replayed": {
+          "items": 26,
+          "sample": {
+            "keys": [
+              "article_number",
+              "as_of",
+              "bigram_overlap_count",
+              "candidate_only",
+              "law_metadata",
+              "law_ref",
+              "law_title",
+              "matched_bigrams",
+              "raw_fields",
+              "record_id",
+              "similarity",
+              "source",
+              "source_fingerprint",
+              "text"
+            ]
+          }
+        },
+        "diff_lines": []
+      },
+      {
+        "key": "errors",
+        "equal": true,
+        "stored": {
+          "items": 0,
+          "sample": null
+        },
+        "replayed": {
+          "items": 0,
+          "sample": null
+        },
+        "diff_lines": []
+      }
+    ],
+    "report_body_equal": true
+  },
+  "w11_replay_before_report_path_mapping": {
+    "equal": 11,
+    "total": 12,
+    "mismatches": [
+      "report_result"
+    ]
+  },
+  "w11_replay": {
+    "equal": 12,
+    "total": 12,
+    "path_only_difference": true,
+    "archived_input_type": "采购"
+  }
+}

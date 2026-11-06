@@ -78,6 +78,7 @@ class AgentState(TypedDict, total=False):
     language: str
     document_status: str
     mode: Literal["offline_stub", "rule_based"]
+    orchestration: Literal["sequential", "parallel"]
     review_date: str
     laws_path: str
     rag_index_path: str
