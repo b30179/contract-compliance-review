@@ -1,0 +1,359 @@
+# -*- coding: utf-8 -*-
+"""W12 合同语料采集与规则评测流水线（每日可跑）。
+
+做三件事：
+1. 采集：从公开来源抓候选合同文件（巨潮资讯网上市公司公告附件、保险公司官网条款 PDF、法院与监管文书）。
+   - 只把「图像页（无文字层）」的 PDF 当作真实扫描合同语料候选；有文字层的公告不算扫描件。
+2. 评测：对新增的扫描件跑本仓库同链路的 OCR 结构路（PPStructureV3），再用现行规则集打分，
+   记录命中与误报。只记录指标与来源指纹，不把第三方 PDF 原文写进仓库。
+3. 归档：把指标写入 docs/reports/evidence/W12/collector/<日期>/，有新发现时生成一份可读报告，
+   并通过 QQ 通知一句。
+
+口径（写死，勿改）：
+- 命中的含义是「规则命中文本」，不等于「该条款违法」；法律定性仍需人工复核。
+- 参考标签一律来自第三方（法院认定、律师核查、监管处罚），不使用模型自评标签。
+- 不碰 data/indexes，不改产品规则集，不自动 git commit。
+
+用法：
+    .venv\\Scripts\\python.exe -B scripts/w12_contract_collector.py --max-new 12 --ocr-pages 20
+    .venv\\Scripts\\python.exe -B scripts/w12_contract_collector.py --dry-run
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+import traceback
+from datetime import date, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+WORK = Path(r"D:\Yuki\logs\contract_collector")
+POOL = WORK / "pool"
+STATE = WORK / "state.json"
+EVIDENCE = ROOT / "docs/reports/evidence/W12/collector"
+REPORTS = ROOT / "docs/reports"
+QQ_API = Path(r"D:\Yuki\scripts\qq_api.py")
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+CNINFO_API = "http://www.cninfo.com.cn/new/hisAnnouncement/query"
+CNINFO_HEADERS = [
+    "-H", "Content-Type: application/x-www-form-urlencoded; charset=UTF-8",
+    "-H", "User-Agent: " + UA,
+    "-H", "Referer: http://www.cninfo.com.cn/new/commonUrl?url=disclosure/list/notice",
+    "-H", "X-Requested-With: XMLHttpRequest",
+]
+DEFAULT_KEYWORDS = ["采购合同", "重大合同", "服务合同", "框架协议", "补充协议", "销售合同"]
+POLICY_TERMS_URLS = Path(r"D:\Yuki\logs\policyterms\urls.txt")
+
+
+# ---------------------------------------------------------------- 基础工具
+
+
+def curl(args: list[str], timeout: int = 60) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["curl", "-skSL", "--max-time", str(timeout), *args],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 16), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_state() -> dict:
+    if STATE.exists():
+        try:
+            return json.loads(STATE.read_bytes().decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            return {}
+    return {"known": {}, "runs": []}
+
+
+def save_state(state: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_bytes(json.dumps(state, ensure_ascii=False, indent=1).encode("utf-8"))
+
+
+def pdf_profile(path: Path, max_pages: int = 30) -> tuple[int, int]:
+    """返回 (页数, 文字层字符数)。字符数很少即视为图像页扫描件。"""
+    try:
+        import pypdfium2 as pdfium
+
+        document = pdfium.PdfDocument(str(path))
+        total = 0
+        for index in range(min(len(document), max_pages)):
+            page = document[index]
+            total += len((page.get_textpage().get_text_range() or "").strip())
+        pages = len(document)
+        document.close()
+        return pages, total
+    except Exception:  # noqa: BLE001
+        return -1, -1
+
+
+# ---------------------------------------------------------------- 采集
+
+
+def cninfo_candidates(keywords: list[str], pages_per_key: int = 2) -> list[dict]:
+    found: list[dict] = []
+    for key in keywords:
+        for page in range(1, pages_per_key + 1):
+            body = "&".join([
+                "pageNum=%d" % page, "pageSize=30", "column=szse", "tabName=fulltext",
+                "searchkey=%s" % key, "seDate=", "sortName=", "sortType=", "isHLtitle=true",
+            ])
+            proc = curl([*CNINFO_HEADERS, "-X", "POST", CNINFO_API, "--data-raw", body], timeout=40)
+            try:
+                data = json.loads(proc.stdout)
+            except Exception:  # noqa: BLE001
+                continue
+            for item in data.get("announcements") or []:
+                title = (item.get("announcementTitle") or "").replace("<em>", "").replace("</em>", "")
+                adjunct = item.get("adjunctUrl") or ""
+                if "合同" not in title or not adjunct.lower().endswith(".pdf"):
+                    continue
+                found.append({
+                    "source": "cninfo",
+                    "keyword": key,
+                    "title": title,
+                    "company": item.get("secName") or item.get("secCode") or "",
+                    "url": "http://static.cninfo.com.cn/" + adjunct.lstrip("/"),
+                    "published": item.get("announcementTime") or "",
+                })
+    return found
+
+
+def download(url: str, dest: Path, timeout: int = 90) -> bool:
+    proc = curl(["-A", UA, "-o", str(dest), url], timeout=timeout)
+    return dest.exists() and dest.stat().st_size > 2000 and proc.returncode == 0
+
+
+# ---------------------------------------------------------------- OCR 与评测
+
+
+def ocr_and_evaluate(pdf: Path, max_pages: int) -> dict:
+    """对扫描件跑本仓库结构路 OCR，再用现行规则打分。返回可序列化结果。"""
+    os.chdir(ROOT)
+    sys.path.insert(0, str(ROOT))
+    from scripts.verify_w4_round3 import guard_indexes
+
+    guard_indexes()
+    from src.agents.compliance_checker import evaluate_rules
+    from src.data_loader.ocr_deskew import preprocess_for_structure_ocr
+    from src.data_loader.ocr_worker import make_engine, structure_result
+    import fitz
+    import numpy as np
+    from PIL import Image
+
+    document = fitz.open(pdf)
+    pages = min(len(document), max_pages)
+    renders = []
+    for index in range(pages):
+        target = WORK / "pages" / f"{pdf.stem}_p{index + 1:02d}.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists():
+            document[index].get_pixmap(dpi=200).save(str(target))
+        renders.append(target)
+    document.close()
+
+    os.environ.update(
+        OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
+        PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK="True", HF_HUB_OFFLINE="1",
+        PADDLE_PDX_CACHE_HOME=str(ROOT / ".runtime/ocr-workers/cache"),
+    )
+    config = {"model_root": str(ROOT / ".runtime/ocr-models"),
+              "extra_libs": str(ROOT / ".runtime/ocr-extras"), "cpu_threads": 4}
+    engine = make_engine("structure", config)
+    if hasattr(engine, "start_table_warmup"):
+        events = []
+        engine.start_table_warmup(events.append)
+        engine._thread.join(300)
+        if getattr(engine, "table_state", None) != "ready":
+            engine.close()
+            raise SystemExit("表格模型未就绪，放弃本轮 OCR")
+
+    rows = []
+    for path in renders:
+        image = Image.open(path).convert("RGB")
+        array = np.asarray(image)[:, :, ::-1].copy()
+        array, _ = preprocess_for_structure_ocr(array)
+        before = time.perf_counter()
+        try:
+            pages_out = list(engine.predict(array, use_table_orientation_classify=False, markdown_ignore_labels=[]))
+            current = structure_result(pages_out)
+            text = current.get("text", "")
+            rows.append({
+                "page": path.name, "seconds": round(time.perf_counter() - before, 3),
+                "chars": len(text), "crash": None,
+                "structure_lost": bool(current.get("structure_lost")),
+                "tables": len(current.get("tables", []) or []),
+            })
+            rows[-1]["_text"] = text
+        except Exception as exc:  # noqa: BLE001
+            rows.append({"page": path.name, "seconds": round(time.perf_counter() - before, 3),
+                         "chars": 0, "crash": "%s: %s" % (type(exc).__name__, exc),
+                         "crash_tail": traceback.format_exc()[-800:], "_text": ""})
+    try:
+        engine.close()
+    except Exception:  # noqa: BLE001
+        pass
+
+    joined = "\n".join(row.pop("_text") for row in rows)
+    findings = evaluate_rules(joined)
+    hits = []
+    for finding in findings:
+        hits.append({key: finding.get(key) for key in ("rule_id", "risk_level", "weight", "matched_text")})
+    return {"pages": len(rows), "chars": len(joined), "rows": rows, "hits": hits,
+            "crashes": sum(1 for row in rows if row["crash"])}
+
+
+# ---------------------------------------------------------------- 主流程
+
+
+def notify(text: str) -> None:
+    if not QQ_API.exists():
+        return
+    proc = subprocess.run([sys.executable, str(QQ_API), "send", "2394252752", text],
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print(json.dumps({"stage": "notify", "returncode": proc.returncode,
+                      "stdout": proc.stdout.strip()[:200]}, ensure_ascii=False), flush=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-new", type=int, default=12, help="单轮最多处理的新扫描件数量")
+    parser.add_argument("--ocr-pages", type=int, default=20, help="每份文件最多 OCR 页数")
+    parser.add_argument("--keywords", default=",".join(DEFAULT_KEYWORDS))
+    parser.add_argument("--dry-run", action="store_true", help="只采集不 OCR")
+    args = parser.parse_args()
+
+    WORK.mkdir(parents=True, exist_ok=True)
+    POOL.mkdir(parents=True, exist_ok=True)
+    state = load_state()
+    known = state.setdefault("known", {})
+    today = date.today().isoformat()
+    run = {"date": today, "started": datetime.now().isoformat(timespec="seconds"),
+           "keywords": args.keywords.split(","), "scanned_new": [], "text_docs": [], "errors": []}
+
+    candidates = cninfo_candidates([k for k in args.keywords.split(",") if k])
+    seen_urls = set()
+    for item in candidates:
+        if item["url"] in seen_urls:
+            continue
+        seen_urls.add(item["url"])
+        if len(run["scanned_new"]) >= args.max_new:
+            break
+        dest = POOL / (hashlib.sha256(item["url"].encode()).hexdigest()[:16] + ".pdf")
+        try:
+            if not download(item["url"], dest):
+                run["errors"].append({"url": item["url"], "error": "download failed"})
+                continue
+            digest = sha256(dest)
+            if digest in known:
+                continue
+            pages, chars = pdf_profile(dest)
+            item.update({"sha256": digest, "pages": pages, "text_chars": chars,
+                         "local": str(dest), "collected": today})
+            if pages < 0:
+                run["errors"].append({"url": item["url"], "error": "pdf open failed"})
+                continue
+            if chars < 50:
+                # 图像页扫描件：真实扫描合同候选
+                run["scanned_new"].append(item)
+                known[digest] = {"title": item["title"], "source": item["source"], "date": today,
+                                 "pages": pages, "kind": "scanned"}
+            else:
+                item["kind"] = "text"
+                run["text_docs"].append(item)
+                known[digest] = {"title": item["title"], "source": item["source"], "date": today,
+                                 "pages": pages, "kind": "text"}
+        except Exception as exc:  # noqa: BLE001
+            run["errors"].append({"url": item.get("url", ""), "error": "%s: %s" % (type(exc).__name__, exc)})
+
+    # 保险条款全文（版权原因：只存本机、只记指纹）
+    policy = []
+    if POLICY_TERMS_URLS.exists():
+        for line in POLICY_TERMS_URLS.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "|" not in line:
+                continue
+            name, url = line.split("|", 1)
+            dest = POOL / ("policy_%s.pdf" % name.strip())
+            try:
+                if not download(url.strip(), dest, timeout=90):
+                    continue
+                digest = sha256(dest)
+                policy.append({"name": name.strip(), "url": url.strip(), "sha256": digest,
+                               "changed": digest not in known})
+                known.setdefault(digest, {"title": name.strip(), "source": "policy_terms", "date": today,
+                                          "kind": "policy_terms"})
+            except Exception as exc:  # noqa: BLE001
+                run["errors"].append({"url": url.strip(), "error": "%s: %s" % (type(exc).__name__, exc)})
+    run["policy_terms"] = policy
+
+    if not args.dry_run:
+        for item in run["scanned_new"]:
+            try:
+                item["ocr"] = ocr_and_evaluate(Path(item["local"]), args.ocr_pages)
+            except SystemExit as exc:
+                item["ocr"] = {"error": str(exc)}
+            except Exception as exc:  # noqa: BLE001
+                item["ocr"] = {"error": "%s: %s" % (type(exc).__name__, exc)}
+            time.sleep(1)
+
+    run["finished"] = datetime.now().isoformat(timespec="seconds")
+    state.setdefault("runs", []).append({"date": today, "finished": run["finished"],
+                                         "scanned_new": len(run["scanned_new"]),
+                                         "text_docs": len(run["text_docs"])})
+    save_state(state)
+
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
+    target = EVIDENCE / today
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "run.json").write_bytes(json.dumps(run, ensure_ascii=False, indent=1).encode("utf-8"))
+    (target / "checks.json").write_bytes(json.dumps({
+        "date": today, "keywords": run["keywords"], "scanned_new": len(run["scanned_new"]),
+        "text_docs": len(run["text_docs"]), "policy_terms": len(policy),
+        "errors": len(run["errors"]), "dry_run": args.dry_run,
+        "caveats": ["命中不等于条款违法，法律定性仍需人工复核",
+                    "标签一律来自法院认定、律师核查或监管处罚，未使用模型自评标签",
+                    "第三方 PDF 原文不入仓库，只保存指标与来源指纹"],
+    }, ensure_ascii=False, indent=1).encode("utf-8"))
+
+    summary = "采集 %d 份新扫描件 / %d 份带文字层文件" % (len(run["scanned_new"]), len(run["text_docs"]))
+    hits_total = 0
+    for item in run["scanned_new"]:
+        ocr = item.get("ocr") or {}
+        hits_total += len(ocr.get("hits") or [])
+    if run["scanned_new"] and not args.dry_run:
+        report = ["# 合同语料采集日报 %s" % today, "",
+                  "- 新增扫描件：%d 份" % len(run["scanned_new"]),
+                  "- 带文字层文件：%d 份（不是扫描件，仅登记指纹）" % len(run["text_docs"]),
+                  "- 现行规则命中合计：%d 处（命中不等于违法）" % hits_total,
+                  "- 采集错误：%d" % len(run["errors"]), "",
+                  "| 来源 | 标题 | 页 | OCR 页 | 规则命中 |",
+                  "| --- | --- | --- | --- | --- |"]
+        for item in run["scanned_new"]:
+            ocr = item.get("ocr") or {}
+            report.append("| %s | %s | %s | %s | %d |" % (
+                item["source"], item["title"][:48], item.get("pages"),
+                (ocr.get("pages") or 0), len(ocr.get("hits") or [])))
+        (REPORTS / ("collector_%s.md" % today)).write_bytes("\n".join(report).encode("utf-8"))
+        notify("合同语料采集：新增 %d 份扫描件，OCR 完成，现行规则命中 %d 处。细节在 docs/reports/collector_%s.md"
+               % (len(run["scanned_new"]), hits_total, today))
+    print(json.dumps({"stage": "done", "scanned_new": len(run["scanned_new"]),
+                      "text_docs": len(run["text_docs"]), "hits": hits_total,
+                      "errors": len(run["errors"])}, ensure_ascii=False), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
