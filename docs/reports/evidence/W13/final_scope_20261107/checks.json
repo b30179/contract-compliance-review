@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-11-07T13:30:06.146903+08:00",
+  "unchanged_protected_files": {
+    "src/agents/compliance_checker.py": {
+      "same_as_baseline_B": true,
+      "sha256": "f9495c1f669f21727a9538237ee4b9595080f319f91ec0d38fe67fd27fa4cedf"
+    },
+    "requirements.txt": {
+      "same_as_baseline_B": true,
+      "sha256": "23b677652205832f6c8600c3c96090215bae7256d9ef4a554c39ea36a271a4b8"
+    },
+    "scripts/w9_degraded_bench.py": {
+      "same_as_baseline_B": true,
+      "sha256": "aa6808a8378b38d91d52e5ef309dfc138e4eca0720acba4ebb6603a3a21a0835"
+    },
+    "src/data_loader/ocr_layout.py": {
+      "same_as_baseline_B": true,
+      "sha256": "00b37a31ab78161c00ce71d321c1d1336c480d95f02c53601f04c7aff976fed0"
+    }
+  },
+  "verified_screenshot_hashes": 10,
+  "progress_exit_code": 0,
+  "real_ledger_and_lock_unchanged": true,
+  "real_reviewed_pairs": 0,
+  "agreement": {
+    "rate": null,
+    "comparable_pairs": 0,
+    "agreed_pairs": 0,
+    "reason": "尚无人工复核，无法计算一致率。"
+  },
+  "insurance_dataset_created": false,
+  "w9_files_lf": true,
+  "active_legacy_field_hits": 0,
+  "latest_head": "9f0c0bfd621bdba4bffe8d536ebdd4b19ca3b3a5"
+}

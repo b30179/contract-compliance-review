@@ -279,7 +279,7 @@ def main():
         print(json.dumps({
             "matches": sum(row["status"] == "MATCH" for row in rows),
             "mismatches": sum(row["status"] == "MISMATCH" for row in rows),
-            "pass_without_claim": sum(row["status"] == "PASS" for row in rows),
+            "withdrawn_count": sum(row["status"] == "WITHDRAWN" for row in rows),
             "withdrawn": [{key: value for key, value in row.items() if key != "status"}
                           for row in rows if row["status"] == "WITHDRAWN"],
             "checks": [row for row in rows if row["status"] != "WITHDRAWN"],
