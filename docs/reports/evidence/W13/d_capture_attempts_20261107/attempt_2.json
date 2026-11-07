@@ -1,0 +1,157 @@
+{
+  "status": "FAIL",
+  "port": 17860,
+  "cpu_before_pct": 37.34,
+  "cpu_limit_pct": 45.0,
+  "source": "实际 Gradio 工作台。两个无个人信息的本机合成版本走真实离线审查，只写隔离 SQLite。人工复核语料使用逐字符遮蔽副本，台账为空。",
+  "llm_attempted_calls": 0,
+  "browser_request_scope": "loopback/data/blob",
+  "pages": [
+    {
+      "page": "dashboard",
+      "label": "工作台总览",
+      "route": "/ui/01-dashboard/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "dashboard.png",
+      "sha256": "c3aa17ac25cacd205df6baa2a02a858037ae2fd40e0559bd86d62b1f42e5e902",
+      "timestamp": "2026-11-07T01:27:56.420363+08:00"
+    },
+    {
+      "page": "upload",
+      "label": "上传审查",
+      "route": "/ui/02-upload/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "upload.png",
+      "sha256": "78aa5317692d840fd638b4afbd97765d77a887f75d8d8c570c0e29a928d5c138",
+      "timestamp": "2026-11-07T01:28:01.052804+08:00"
+    },
+    {
+      "page": "review",
+      "label": "审查原文",
+      "route": "/ui/03-review/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "review.png",
+      "sha256": "b0c62ce72562afabba2c981ae2ce120f5330aa47fdb5bacba21ebe4c0ec2e71a",
+      "timestamp": "2026-11-07T01:28:04.155425+08:00"
+    },
+    {
+      "page": "collaboration",
+      "label": "协作审查",
+      "route": "/ui/04-collaboration/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "collaboration.png",
+      "sha256": "06549720032df4aa7be62ec9095493145f5615ecc977943ce6b7720c60af8fe3",
+      "timestamp": "2026-11-07T01:28:07.374857+08:00"
+    },
+    {
+      "page": "report",
+      "label": "合规报告",
+      "route": "/ui/05-report/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "report.png",
+      "sha256": "d81321465a3fa2cf1b9353a4f5e8c01fae77825218eaecac959efcd5c3db6d78",
+      "timestamp": "2026-11-07T01:28:10.627445+08:00"
+    },
+    {
+      "page": "version-diff",
+      "label": "版本对比",
+      "route": "/ui/06-version-diff/",
+      "resolution": null,
+      "sensitive_text_found": null,
+      "status": "FAIL",
+      "stage": "select_right_version",
+      "error_type": "Error",
+      "timestamp": "2026-11-07T01:28:13.976132+08:00"
+    },
+    {
+      "page": "analytics",
+      "label": "审查统计",
+      "route": "/ui/07-analytics/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "analytics.png",
+      "sha256": "b1d003b7a97a16e3687332e62da7499e98f176827c0c98662483c1ed94fa1b5e",
+      "timestamp": "2026-11-07T01:28:16.553347+08:00"
+    },
+    {
+      "page": "auth-library",
+      "label": "合同资料库",
+      "route": "/ui/08-auth-library/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "auth-library.png",
+      "sha256": "8b93b04375fdc9a2a9ab2676dc001498749b70922dde10d0aa0dbb3db3b275bf",
+      "timestamp": "2026-11-07T01:28:19.915980+08:00"
+    },
+    {
+      "page": "obligation",
+      "label": "履约提醒",
+      "route": "/ui/09-obligation/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "obligation.png",
+      "sha256": "922b9a7d4656d98a97c7f02a177765367c5b92f30e44e2b12428b27c24758d87",
+      "timestamp": "2026-11-07T01:28:22.919392+08:00"
+    },
+    {
+      "page": "human-review",
+      "label": "人工复核",
+      "route": "/ui/10-human-review/",
+      "resolution": {
+        "width": 1440,
+        "height": 960
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "human-review.png",
+      "sha256": "394c35a1eb9eba2d0c7d7362e4ba6cc3dd122dc0a360f71ce45416ed461cf9aa",
+      "timestamp": "2026-11-07T01:28:26.822194+08:00"
+    }
+  ]
+}

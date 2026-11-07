@@ -1,8 +1,11 @@
 """Opt-in tenth workspace page; no default answer and no writes on load."""
-import json
+import base64
+import csv
+from uuid import uuid4
+
 import gradio as gr
 from src.ui.layout import design_shell
-from src.services.human_review import HumanReviewStore
+from src.services.human_review import ALL_BATCH, QUEUE_FILTERS, HumanReviewStore, annotation_zip
 from src.ui.workspace import text
 
 
@@ -11,10 +14,30 @@ def build_human_review_page(facade, store=None):
     with gr.Blocks(title='人工复核工作台',analytics_enabled=False,fill_width=True) as page:
         with design_shell('human-review','人工复核工作台','核对评测语料中的版本差异，记录本人判定。未复核条目不计入人工评测。'):
             progress=gr.HTML(elem_classes='od-html')
+            batches = gr.State({})
+            with gr.Column(elem_classes='od-panel'):
+                gr.Markdown('## 批次与进度')
+                with gr.Row(elem_classes='od-grid-2'):
+                    batch = gr.Dropdown(choices=[ALL_BATCH], value=ALL_BATCH, label='复核批次',
+                                        elem_id='human-review-batch')
+                    selection = gr.Dropdown(choices=list(QUEUE_FILTERS), value='全部', label='筛选条目',
+                                            elem_id='human-review-filter')
+                batch_progress = gr.HTML(elem_id='human-review-batch-progress', elem_classes='od-html')
+                with gr.Accordion('导入批次清单', open=False):
+                    gr.Markdown('CSV 使用单列 `edit_id`，JSON 使用 `edit_ids` 数组。批次保存在当前页面会话。')
+                    batch_file = gr.File(file_types=['.csv', '.json'], type='binary', label='选择批次清单',
+                                         height=100, elem_id='human-review-batch-file')
+                    add_batch = gr.Button('添加批次', size='sm')
+                    import_notice = gr.HTML(elem_classes='od-html')
+                with gr.Row(elem_classes='od-compact-actions'):
+                    export = gr.Button('导出本批标注包', size='sm', scale=0, elem_id='human-review-export')
+                    download = gr.HTML(elem_id='human-review-download', elem_classes='od-html',
+                                       js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
             with gr.Column(elem_classes='od-panel'):
                 gr.Markdown('## 核对两侧原文')
                 with gr.Row(elem_classes='od-form-toolbar'):
-                    selected=gr.Dropdown(choices=list(store.edits),value=next(iter(store.edits)),label='评测编辑 ID')
+                    selected=gr.Dropdown(choices=list(store.edits),value=next(iter(store.edits), None),
+                                         label='评测编辑 ID', elem_id='human-review-edit')
                     refresh=gr.Button('读取／刷新本条',size='md',scale=0)
                 with gr.Row(elem_classes='od-grid-2'):
                     left=gr.Textbox(label='原文片段（带行号）',lines=9,interactive=False)
@@ -39,28 +62,82 @@ def build_human_review_page(facade, store=None):
                 status=gr.JSON(label='实际复核进度与人工范围指标')
             revision=gr.State('missing')
 
-            def load_record(edit_id):
-                v=store.view(edit_id);h=v['human'] or {}
+            def user_id(request):
+                actor = facade.principal(request)
+                return str(actor.id) if getattr(actor, 'kind', None) == 'user' else ''
+
+            def load_record(edit_id, request: gr.Request = None):
+                actor_id = user_id(request)
                 counts=store.summary()
+                if not actor_id:
+                    counts['reviewer_distribution'] = []
+                agreement = counts['agreement']
+                agreement_label = (agreement['reason'] if agreement['rate'] is None
+                                   else f"判定一致率 {agreement['rate']:.1%}（{agreement['comparable_pairs']} 组）")
                 progress_html=('<div class="od-scope-note" role="status">'
                                '<span class="tag">已复核条目 <span class="numeric">'
                                + text(counts['reviewed_edits']) + ' / ' + text(counts['total_edits'])
                                + '</span></span><span class="tag">已完整复核版本对 <span class="numeric">'
-                               + text(counts['reviewed_pairs']) + ' / ' + text(counts['total_pairs']) + '</span></span></div>')
+                               + text(counts['reviewed_pairs']) + ' / ' + text(counts['total_pairs'])
+                               + '</span></span><span>' + text(agreement_label) + '</span></div>')
+                if edit_id is None:
+                    return '', '', {}, [], '', '', None, '', '', False, 'missing', counts, progress_html
+                v=store.view(edit_id, actor_user_id=actor_id);h=v['human'] or {}
                 return (v['snippets']['left'],v['snippets']['right'],v['proposal'],v['program_positions'],
                         h.get('reviewer',''),h.get('reviewer_role',''),h.get('decision'),h.get('human_gold_json',''),
                         h.get('note',''),False,v['revision'],counts,progress_html)
 
             def save_human(edit_id,name,actual_role,choice,comment,locations,confirm,token,request:gr.Request):
                 try:
+                    if edit_id is None:
+                        raise ValueError('请先选择一条待复核记录。')
                     actor=facade.principal(request)
                     store.save(edit_id,name,actual_role,choice,comment,locations,confirm,token,actor)
-                    return load_record(edit_id)
-                except (ValueError,KeyError,json.JSONDecodeError) as error: raise gr.Error(str(error)) from None
+                    return load_record(edit_id, request)
+                except (ValueError, KeyError) as error:
+                    raise gr.Error(str(error)) from None
+
+            def import_batch(content, existing):
+                try:
+                    loaded = store.parse_batch(content, name=f'导入批次 {len(existing)+1}')
+                    if loaded.name in existing:
+                        raise ValueError('已有同名批次，请修改清单名称。')
+                except (ValueError, csv.Error) as error:
+                    raise gr.Error(str(error)) from None
+                updated = {**existing, loaded.name: loaded}
+                return updated, gr.Dropdown(choices=[ALL_BATCH, *updated], value=loaded.name), (
+                    '<p role="status">已导入 ' + text(len(loaded.edit_ids)) + ' 条。</p>')
+
+            def update_queue(batch_name, view_filter, available, previous, request: gr.Request):
+                choices, count = store.queue(available.get(batch_name), view_filter, user_id(request))
+                new_selection = previous if previous in choices else (choices[0] if choices else None)
+                done, total = count['reviewed_edits'], count['total_edits']
+                progress_text = text(count['status']) + f' · 已复核 {done} / {total}'
+                bar = (f'<progress max="{total}" value="{done}" aria-label="批次复核进度"></progress> ' if total else '')
+                if not choices:
+                    progress_text += ' · 当前筛选没有记录。'
+                return gr.Dropdown(choices=choices, value=new_selection), (
+                    '<div role="status">' + bar + progress_text + '</div>'), ''
+
+            def export_batch(batch_name, available, request: gr.Request):
+                if not user_id(request):
+                    raise gr.Error('请登录后导出标注包。')
+                json_data, csv_data = store.export_package(available.get(batch_name))
+                payload = base64.b64encode(annotation_zip(json_data, csv_data)).decode('ascii')
+                return (f'<a class="btn btn-secondary" data-export="{uuid4().hex}" download="human-review-annotations.zip" '
+                        'href="data:application/zip;base64,' + payload + '">下载 JSON 与 CSV</a>')
 
             outputs=[left,right,proposal,predicted,reviewer,role,decision,gold,note,confirmed,revision,status,progress]
+            queue_inputs = [batch, selection, batches, selected]
+            queue_outputs = [selected, batch_progress, download]
             page.load(load_record,selected,outputs,api_name=False)
+            page.load(update_queue,queue_inputs,queue_outputs,api_name=False)
             selected.change(load_record,selected,outputs,api_name=False)
             refresh.click(load_record,selected,outputs,api_name=False)
-            save.click(save_human,[selected,reviewer,role,decision,note,gold,confirmed,revision],outputs,api_name=False)
+            gr.on([batch.input, selection.input], update_queue, queue_inputs, queue_outputs, api_name=False)
+            add_batch.click(import_batch, [batch_file, batches], [batches, batch, import_notice], api_name=False).success(
+                update_queue, queue_inputs, queue_outputs, api_name=False)
+            save.click(save_human,[selected,reviewer,role,decision,note,gold,confirmed,revision],outputs,api_name=False).success(
+                update_queue, queue_inputs, queue_outputs, api_name=False)
+            export.click(export_batch, [batch, batches], download, api_name=False)
     return page

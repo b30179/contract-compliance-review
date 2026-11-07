@@ -1,0 +1,129 @@
+................................................................................................................................................................. [ 23%]
+.................................................................... [ 33%]
+.........FF.....FF................................... [ 41%]
+........................................... [ 47%]
+................................................ [ 54%]
+..................................... [ 60%]
+...................................... [ 65%]
+................................................................................................................................................................ [ 89%]
+................................................................... [ 99%]
+.....                                                                    [100%]
+================================== FAILURES ===================================
+_____________ test_image_masks_account_when_ocr_joins_label_words _____________
+
+tmp_path = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/pytest-of-MrMW/pytest-1/test_image_masks_account_when_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020428B8F850>
+
+    def test_image_masks_account_when_ocr_joins_label_words(tmp_path, monkeypatch):
+        source = tmp_path / "fixture-original.png"
+        image = Image.new("RGB", (320, 100), "white")
+        ImageDraw.Draw(image).text((20, 32), "Account number: 000000001234", fill="black")
+        image.save(source)
+        line = redact.TextLine("Accountnumber:000000001234", ((18, 28, 195, 46),))
+        monkeypatch.setattr(redact, "_ocr_lines", lambda _: [line])
+>       manifest = redact.redact_image(source, tmp_path / "output")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w13_c_safety.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\w13_desensitize.py:242: in redact_image
+    out_dir = _outside_repo(out_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+out_dir = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/pytest-of-MrMW/pytest-1/test_image_masks_account_when_0/output')
+
+    def _outside_repo(out_dir: Path) -> Path:
+        path = out_dir.resolve()
+        if path.is_relative_to(ROOT):
+>           raise ValueError("脱敏副本只能写到仓库外。")
+E           ValueError: 脱敏副本只能写到仓库外。
+
+scripts\w13_desensitize.py:173: ValueError
+_______________ test_unrecognized_nonblank_image_is_not_copied ________________
+
+tmp_path = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/pytest-of-MrMW/pytest-1/test_unrecognized_nonblank_ima0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000204237F2AD0>
+
+    def test_unrecognized_nonblank_image_is_not_copied(tmp_path, monkeypatch):
+        source = tmp_path / "fixture.png"
+        image = Image.new("RGB", (80, 60), "white")
+        ImageDraw.Draw(image).line((0, 0, 50, 50), fill="black")
+        image.save(source)
+        monkeypatch.setattr(redact, "_ocr_lines", lambda _: [])
+        output = tmp_path / "output"
+>       with pytest.raises(ValueError, match="未识别到文字"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: '未识别到文字'
+E         Actual message: '脱敏副本只能写到仓库外。'
+
+tests\test_w13_c_safety.py:34: AssertionError
+_________ RedactPdfTest.test_image_input_is_marked_for_manual_review __________
+
+self = <test_w13_desensitize.RedactPdfTest testMethod=test_image_input_is_marked_for_manual_review>
+
+    def test_image_input_is_marked_for_manual_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "scan.png"
+            from PIL import Image
+            Image.new("RGB", (40, 40), (255, 255, 255)).save(source)
+>           manifest = redact_image(source, root / "out")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w13_desensitize.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\w13_desensitize.py:242: in redact_image
+    out_dir = _outside_repo(out_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+out_dir = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/tmpqrh08rx_/out')
+
+    def _outside_repo(out_dir: Path) -> Path:
+        path = out_dir.resolve()
+        if path.is_relative_to(ROOT):
+>           raise ValueError("脱敏副本只能写到仓库外。")
+E           ValueError: 脱敏副本只能写到仓库外。
+
+scripts\w13_desensitize.py:173: ValueError
+_________ RedactPdfTest.test_pdf_redaction_writes_pages_and_manifest __________
+
+self = <test_w13_desensitize.RedactPdfTest testMethod=test_pdf_redaction_writes_pages_and_manifest>
+
+    def test_pdf_redaction_writes_pages_and_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "policy.pdf"
+            source.write_bytes(build_pdf([
+                "Insured: John Doe",
+                "ID %s" % ID_CARD,
+                "phone %s" % PHONE,
+                "mail %s" % EMAIL,
+            ]))
+            out_dir = root / "out"
+>           manifest = redact_pdf(source, out_dir, dpi=100)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w13_desensitize.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+scripts\w13_desensitize.py:209: in redact_pdf
+    out_dir = _outside_repo(out_dir)
+              ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+out_dir = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/tmpsbsj82ak/out')
+
+    def _outside_repo(out_dir: Path) -> Path:
+        path = out_dir.resolve()
+        if path.is_relative_to(ROOT):
+>           raise ValueError("脱敏副本只能写到仓库外。")
+E           ValueError: 脱敏副本只能写到仓库外。
+
+scripts\w13_desensitize.py:173: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_w13_c_safety.py::test_image_masks_account_when_ocr_joins_label_words
+FAILED tests/test_w13_c_safety.py::test_unrecognized_nonblank_image_is_not_copied
+FAILED tests/test_w13_desensitize.py::RedactPdfTest::test_image_input_is_marked_for_manual_review
+FAILED tests/test_w13_desensitize.py::RedactPdfTest::test_pdf_redaction_writes_pages_and_manifest
+4 failed, 676 passed, 261 subtests passed in 236.45s (0:03:56)

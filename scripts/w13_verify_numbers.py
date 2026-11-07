@@ -1,9 +1,8 @@
 """Read the quick reference and frozen evidence. Print a reproducible W13 audit.
 
 口径说明：历史数值（5.75 秒 / 23,160 条复用、约 9 分 40 秒重建）已因缺少仓库归档
-原始计时而从速查表与说明书中撤下。对这几项，若手册与速查表不再断言该数字，计为
-PASS（无待核断言）；若重新写回而仓库仍无归档，仍计 MISMATCH。断言与归档的对应
-关系不放宽。
+原始计时而从速查表与说明书中撤下。撤回项单列在 withdrawn 中，不计入 MATCH。
+若重新写回而仓库仍无归档，仍计 MISMATCH。断言与归档的对应关系不放宽。
 """
 from __future__ import annotations
 
@@ -153,8 +152,27 @@ def audit(chapter4=None):
     # replacement for a 9m40s measurement of a third run.
     old_build = f"{EVIDENCE}/W9/final-audit-v2/index_preparation.json"
     cold_build = f"{EVIDENCE}/W4/round3-20261029/api-latency.json"
-    build_times = [read_json(old_build)["state"]["preparation_seconds"],
-                   read_json(cold_build)["initial_health"]["preparation_seconds"]]
+    old_state = read_json(old_build)["state"]
+    cold_state = read_json(cold_build)["initial_health"]
+    build_times = [old_state["preparation_seconds"], cold_state["preparation_seconds"]]
+    archived_builds = [
+        {"seconds": state["preparation_seconds"], "indexed_count": state["indexed_count"]}
+        for state in (old_state, cold_state)
+    ]
+    build_pattern = (
+        r"隔离根(?:全量)?重建\s*([\d.]+)\s*秒、([\d,]+)\s*条"
+        r".*?资源受限.*?([\d.]+)\s*秒(?:、|，build_mode=fresh、)([\d,]+)\s*条"
+    )
+
+    def build_claim(first_seconds, first_count, second_seconds, second_count):
+        return [
+            {"seconds": float(first_seconds), "indexed_count": int(first_count.replace(",", ""))},
+            {"seconds": float(second_seconds), "indexed_count": int(second_count.replace(",", ""))},
+        ]
+
+    add("archived-rebuilds", "两轮归档重建的耗时及各自法条数",
+        quick(build_pattern, build_claim), archived_builds, [old_build, cold_build],
+        valid=cold_state.get("build_mode") == "fresh")
     add("reuse-5", "另一轮跨日复用秒数",
         quick(r"跨日复用.*?([\d.]+)\s*秒、23,160\s*条", float), None,
         [crossday, f"{INDEX}/checks.json"],
@@ -197,8 +215,12 @@ def audit(chapter4=None):
         add("chapter4-reuse-17", "说明书第 4 章跨日复用秒数",
             find_claim(chapter, r"([\d.]+)\s*秒、23,039\s*条", float),
             reuse["elapsed_s"], [crossday], source=source)
+        add("chapter4-archived-rebuilds", "说明书第 4 章两轮归档重建及法条数",
+            find_claim(chapter, build_pattern, build_claim),
+            archived_builds, [old_build, cold_build], source=source,
+            valid=cold_state.get("build_mode") == "fresh")
         add("chapter4-reuse-5", "说明书第 4 章另一轮复用秒数",
-            find_claim(chapter, r"([\d.]+)\s*秒、23,160\s*条", float),
+            find_claim(chapter, r"跨日复用.*?([\d.]+)\s*秒、23,160\s*条", float),
             None, [crossday, f"{INDEX}/checks.json"], source=source,
             reason="指定归档缺 5.75 秒的同轮原始计时")
         add("chapter4-rebuild", "说明书第 4 章约 9 分 40 秒",
@@ -208,7 +230,7 @@ def audit(chapter4=None):
     legacy_without_claim = {"reuse-5", "chapter4-reuse-5", "rebuild", "chapter4-rebuild"}
     for row in rows:
         if row["id"] in legacy_without_claim and row["claim"] is None:
-            row["status"] = "PASS"
+            row["status"] = "WITHDRAWN"
             row["reason"] = ("手册与速查表已不再断言该数值（无待核断言）；"
                               "若重新写回该数字将恢复为 MISMATCH")
     return rows
@@ -222,7 +244,8 @@ def markdown(rows):
 
     mismatches = [row for row in rows if row["status"] == "MISMATCH"]
     lines = ["# W13 数字复核报告", "",
-             f"共 {len(rows)} 项，MATCH {sum(r['status'] == 'MATCH' for r in rows)}，"             f"PASS（无待核断言）{sum(r['status'] == 'PASS' for r in rows)}，"
+             f"共 {len(rows)} 项，MATCH {sum(r['status'] == 'MATCH' for r in rows)}，"
+             f"无待核断言 {sum(r['status'] == 'WITHDRAWN' for r in rows)}，"
              f"MISMATCH {len(mismatches)}。"
              "核对 W13 指定指标与历史 CER 对照，读取现有证据。",
              "表与端点、Agent 节点及状态字段数字使用 W12 冻结快照。"
@@ -257,7 +280,9 @@ def main():
             "matches": sum(row["status"] == "MATCH" for row in rows),
             "mismatches": sum(row["status"] == "MISMATCH" for row in rows),
             "pass_without_claim": sum(row["status"] == "PASS" for row in rows),
-            "checks": rows,
+            "withdrawn": [{key: value for key, value in row.items() if key != "status"}
+                          for row in rows if row["status"] == "WITHDRAWN"],
+            "checks": [row for row in rows if row["status"] != "WITHDRAWN"],
         }, ensure_ascii=False, indent=2))
     else:
         print(markdown(rows))

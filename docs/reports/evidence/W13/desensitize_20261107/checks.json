@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-11-07T01:13:23.489583+08:00",
+  "input_provenance": "本地合成验证夹具；没有人工标注或业务原件",
+  "samples": [
+    {
+      "sample": "sample-001",
+      "format": ".pdf",
+      "detection": "pdf_text",
+      "masked_regions": 8,
+      "kinds": [
+        "address",
+        "bank_account",
+        "bank_card",
+        "email",
+        "id_card",
+        "person_name",
+        "phone",
+        "policy_no"
+      ],
+      "reocr_sensitive_pattern_hits": 0
+    },
+    {
+      "sample": "sample-002",
+      "format": ".png",
+      "detection": "ocr",
+      "masked_regions": 8,
+      "kinds": [
+        "address",
+        "bank_account",
+        "bank_card",
+        "email",
+        "id_card",
+        "person_name",
+        "phone",
+        "policy_no"
+      ],
+      "reocr_sensitive_pattern_hits": 0
+    },
+    {
+      "sample": "sample-003",
+      "format": ".pdf",
+      "detection": "ocr",
+      "masked_regions": 8,
+      "kinds": [
+        "address",
+        "bank_account",
+        "bank_card",
+        "email",
+        "id_card",
+        "person_name",
+        "phone",
+        "policy_no"
+      ],
+      "reocr_sensitive_pattern_hits": 0
+    }
+  ],
+  "manifest_id_or_phone_pattern_hits": 0,
+  "template_header_exact": true,
+  "imported_rows": 0,
+  "dataset_created": false
+}

@@ -1,0 +1,644 @@
+[
+  {
+    "sample": "sample-001",
+    "source_sha256": "f63303873fe44a7c7a5d2821518fe1cb16921eae7ce15b5a6976465754757ffa",
+    "output": "redacted.pdf",
+    "coordinate_system": "渲染像素，左上为原点；location 为识别行内从 0 开始的字符区间，右端不含。",
+    "pages": [
+      {
+        "page": 1,
+        "width": 1105,
+        "height": 750,
+        "detection": "pdf_text",
+        "image": "policy_p001.png"
+      }
+    ],
+    "hits": [
+      {
+        "page": 1,
+        "kind": "person_name",
+        "box": [
+          258.62,
+          120.42,
+          443.88,
+          166.22
+        ],
+        "mask_box": [
+          253,
+          115,
+          449,
+          172
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 2,
+          "start": 11,
+          "end": 23
+        },
+        "placeholder": "[NAME]"
+      },
+      {
+        "page": 1,
+        "kind": "id_card",
+        "box": [
+          219.72,
+          180.83,
+          553.32,
+          226.63
+        ],
+        "mask_box": [
+          214,
+          175,
+          559,
+          232
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 3,
+          "start": 9,
+          "end": 27
+        },
+        "placeholder": "[ID]"
+      },
+      {
+        "page": 1,
+        "kind": "phone",
+        "box": [
+          208.65,
+          241.25,
+          412.52,
+          287.05
+        ],
+        "mask_box": [
+          203,
+          236,
+          418,
+          293
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 4,
+          "start": 7,
+          "end": 18
+        },
+        "placeholder": "[PHONE]"
+      },
+      {
+        "page": 1,
+        "kind": "email",
+        "box": [
+          195.62,
+          301.67,
+          622.15,
+          347.47
+        ],
+        "mask_box": [
+          190,
+          296,
+          628,
+          353
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 5,
+          "start": 7,
+          "end": 34
+        },
+        "placeholder": "[EMAIL]"
+      },
+      {
+        "page": 1,
+        "kind": "address",
+        "box": [
+          234.55,
+          362.08,
+          716.22,
+          407.88
+        ],
+        "mask_box": [
+          229,
+          357,
+          722,
+          413
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 6,
+          "start": 9,
+          "end": 42
+        },
+        "placeholder": "[ADDRESS]"
+      },
+      {
+        "page": 1,
+        "kind": "policy_no",
+        "box": [
+          323.45,
+          422.5,
+          562.42,
+          468.3
+        ],
+        "mask_box": [
+          318,
+          417,
+          568,
+          474
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 7,
+          "start": 15,
+          "end": 27
+        },
+        "placeholder": "[POLICY]"
+      },
+      {
+        "page": 1,
+        "kind": "bank_account",
+        "box": [
+          354.98,
+          482.92,
+          577.38,
+          528.72
+        ],
+        "mask_box": [
+          349,
+          477,
+          583,
+          534
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 8,
+          "start": 16,
+          "end": 28
+        },
+        "placeholder": "[ACCOUNT]"
+      },
+      {
+        "page": 1,
+        "kind": "bank_card",
+        "box": [
+          306.78,
+          543.33,
+          603.32,
+          589.13
+        ],
+        "mask_box": [
+          301,
+          538,
+          609,
+          595
+        ],
+        "location": {
+          "origin": "pdf_text",
+          "line": 9,
+          "start": 13,
+          "end": 29
+        },
+        "placeholder": "[CARD]"
+      }
+    ],
+    "hit_total": 8,
+    "kinds": [
+      "address",
+      "bank_account",
+      "bank_card",
+      "email",
+      "id_card",
+      "person_name",
+      "phone",
+      "policy_no"
+    ],
+    "needs_manual_redaction": true,
+    "note": "自动定位可能漏掉手写、OCR 误识别或缺少标签的字段。逐页人工核对后才可使用副本。"
+  },
+  {
+    "sample": "sample-002",
+    "source_sha256": "9c71b449a5e3fb1348cf064fcfb62bbe433856ad15dabdb3b2bed0123af4f626",
+    "output": "redacted.png",
+    "coordinate_system": "渲染像素，左上为原点；location 为识别行内从 0 开始的字符区间，右端不含。",
+    "pages": [
+      {
+        "page": 1,
+        "width": 1105,
+        "height": 750,
+        "detection": "ocr",
+        "image": "redacted.png"
+      }
+    ],
+    "hits": [
+      {
+        "page": 1,
+        "kind": "person_name",
+        "box": [
+          94.0,
+          126.0,
+          446.0,
+          168.0
+        ],
+        "mask_box": [
+          89,
+          121,
+          451,
+          173
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 2,
+          "start": 11,
+          "end": 23
+        },
+        "placeholder": "[NAME]"
+      },
+      {
+        "page": 1,
+        "kind": "id_card",
+        "box": [
+          97.0,
+          192.0,
+          551.0,
+          222.0
+        ],
+        "mask_box": [
+          94,
+          189,
+          554,
+          225
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 3,
+          "start": 7,
+          "end": 25
+        },
+        "placeholder": "[ID]"
+      },
+      {
+        "page": 1,
+        "kind": "phone",
+        "box": [
+          95.0,
+          250.0,
+          412.0,
+          286.0
+        ],
+        "mask_box": [
+          91,
+          246,
+          416,
+          290
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 4,
+          "start": 6,
+          "end": 17
+        },
+        "placeholder": "[PHONE]"
+      },
+      {
+        "page": 1,
+        "kind": "email",
+        "box": [
+          95.0,
+          310.0,
+          623.0,
+          349.0
+        ],
+        "mask_box": [
+          91,
+          306,
+          627,
+          353
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 5,
+          "start": 7,
+          "end": 34
+        },
+        "placeholder": "[EMAIL]"
+      },
+      {
+        "page": 1,
+        "kind": "address",
+        "box": [
+          94.0,
+          370.0,
+          718.0,
+          408.0
+        ],
+        "mask_box": [
+          90,
+          366,
+          722,
+          412
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 6,
+          "start": 9,
+          "end": 42
+        },
+        "placeholder": "[ADDRESS]"
+      },
+      {
+        "page": 1,
+        "kind": "policy_no",
+        "box": [
+          94.0,
+          430.0,
+          561.0,
+          468.0
+        ],
+        "mask_box": [
+          90,
+          426,
+          565,
+          472
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 7,
+          "start": 15,
+          "end": 27
+        },
+        "placeholder": "[POLICY]"
+      },
+      {
+        "page": 1,
+        "kind": "bank_account",
+        "box": [
+          97.0,
+          494.0,
+          575.0,
+          525.0
+        ],
+        "mask_box": [
+          93,
+          490,
+          579,
+          529
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 8,
+          "start": 14,
+          "end": 26
+        },
+        "placeholder": "[ACCOUNT]"
+      },
+      {
+        "page": 1,
+        "kind": "bank_card",
+        "box": [
+          97.0,
+          553.0,
+          600.0,
+          584.0
+        ],
+        "mask_box": [
+          93,
+          549,
+          604,
+          588
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 9,
+          "start": 12,
+          "end": 28
+        },
+        "placeholder": "[CARD]"
+      }
+    ],
+    "hit_total": 8,
+    "kinds": [
+      "address",
+      "bank_account",
+      "bank_card",
+      "email",
+      "id_card",
+      "person_name",
+      "phone",
+      "policy_no"
+    ],
+    "needs_manual_redaction": true,
+    "note": "自动定位可能漏掉手写、OCR 误识别或缺少标签的字段。逐页人工核对后才可使用副本。"
+  },
+  {
+    "sample": "sample-003",
+    "source_sha256": "55e27212a1b103153b196c7402eabddc717558b7d6c1b24387390eb1d7c33cb4",
+    "output": "redacted.pdf",
+    "coordinate_system": "渲染像素，左上为原点；location 为识别行内从 0 开始的字符区间，右端不含。",
+    "pages": [
+      {
+        "page": 1,
+        "width": 1105,
+        "height": 750,
+        "detection": "ocr",
+        "image": "policy_p001.png"
+      }
+    ],
+    "hits": [
+      {
+        "page": 1,
+        "kind": "person_name",
+        "box": [
+          94.0,
+          126.0,
+          446.0,
+          168.0
+        ],
+        "mask_box": [
+          89,
+          121,
+          451,
+          173
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 2,
+          "start": 11,
+          "end": 23
+        },
+        "placeholder": "[NAME]"
+      },
+      {
+        "page": 1,
+        "kind": "id_card",
+        "box": [
+          97.0,
+          192.0,
+          551.0,
+          222.0
+        ],
+        "mask_box": [
+          94,
+          189,
+          554,
+          225
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 3,
+          "start": 7,
+          "end": 25
+        },
+        "placeholder": "[ID]"
+      },
+      {
+        "page": 1,
+        "kind": "phone",
+        "box": [
+          95.0,
+          250.0,
+          412.0,
+          286.0
+        ],
+        "mask_box": [
+          91,
+          246,
+          416,
+          290
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 4,
+          "start": 6,
+          "end": 17
+        },
+        "placeholder": "[PHONE]"
+      },
+      {
+        "page": 1,
+        "kind": "email",
+        "box": [
+          95.0,
+          310.0,
+          623.0,
+          349.0
+        ],
+        "mask_box": [
+          91,
+          306,
+          627,
+          353
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 5,
+          "start": 7,
+          "end": 34
+        },
+        "placeholder": "[EMAIL]"
+      },
+      {
+        "page": 1,
+        "kind": "address",
+        "box": [
+          94.0,
+          370.0,
+          718.0,
+          408.0
+        ],
+        "mask_box": [
+          90,
+          366,
+          722,
+          412
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 6,
+          "start": 9,
+          "end": 42
+        },
+        "placeholder": "[ADDRESS]"
+      },
+      {
+        "page": 1,
+        "kind": "policy_no",
+        "box": [
+          94.0,
+          430.0,
+          561.0,
+          468.0
+        ],
+        "mask_box": [
+          90,
+          426,
+          565,
+          472
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 7,
+          "start": 15,
+          "end": 27
+        },
+        "placeholder": "[POLICY]"
+      },
+      {
+        "page": 1,
+        "kind": "bank_account",
+        "box": [
+          97.0,
+          494.0,
+          575.0,
+          525.0
+        ],
+        "mask_box": [
+          93,
+          490,
+          579,
+          529
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 8,
+          "start": 14,
+          "end": 26
+        },
+        "placeholder": "[ACCOUNT]"
+      },
+      {
+        "page": 1,
+        "kind": "bank_card",
+        "box": [
+          97.0,
+          553.0,
+          600.0,
+          584.0
+        ],
+        "mask_box": [
+          93,
+          549,
+          604,
+          588
+        ],
+        "location": {
+          "origin": "ocr",
+          "line": 9,
+          "start": 12,
+          "end": 28
+        },
+        "placeholder": "[CARD]"
+      }
+    ],
+    "hit_total": 8,
+    "kinds": [
+      "address",
+      "bank_account",
+      "bank_card",
+      "email",
+      "id_card",
+      "person_name",
+      "phone",
+      "policy_no"
+    ],
+    "needs_manual_redaction": true,
+    "note": "自动定位可能漏掉手写、OCR 误识别或缺少标签的字段。逐页人工核对后才可使用副本。"
+  }
+]

@@ -1,8 +1,10 @@
 """Human-entered evaluation labels. Loading/scoring never creates a file."""
 from __future__ import annotations
 
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 import csv
+from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import io
@@ -11,6 +13,7 @@ import os
 from pathlib import Path
 import tempfile
 import threading
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from src.runtime import ROOT
 
@@ -20,7 +23,33 @@ KEYS = ('change', 'left_start', 'left_end', 'right_start', 'right_end')
 FIELDS = ('dataset_sha256', 'case_id', 'edit_id', 'reviewer', 'reviewer_role',
           'actor_user_id', 'decision', 'note', 'human_gold_json', 'reviewed_at_utc', 'previous_revision')
 DECISIONS = ('对', '错', '边界差异')
+ALL_BATCH = '全部条目'
+QUEUE_FILTERS = ('全部', '未复核', '已完成', '我复核的')
+EXPORT_FIELDS = ('dataset_sha256', 'case_id', 'edit_id', 'left_start', 'left_end', 'right_start',
+                 'right_end', 'left_snippet', 'right_snippet', 'decision', 'human_gold_json',
+                 'reviewer', 'reviewer_role', 'actor_user_id', 'reviewed_at_utc', 'note',
+                 'revision', 'previous_revision')
 _LOCK = threading.RLock()
+
+
+@dataclass(frozen=True)
+class ReviewBatch:
+    name: str
+    edit_ids: tuple[str, ...]
+
+
+def annotation_zip(json_data: bytes, csv_data: bytes) -> bytes:
+    buffer = io.BytesIO()
+    with ZipFile(buffer, 'w', compression=ZIP_DEFLATED) as archive:
+        archive.writestr('annotations.json', json_data)
+        archive.writestr('annotations.csv', csv_data)
+    return buffer.getvalue()
+
+
+def _spreadsheet_text(value):
+    if isinstance(value, str) and value.lstrip().startswith(('=', '+', '-', '@')):
+        return "'" + value
+    return value
 
 
 @contextmanager
@@ -50,6 +79,60 @@ class HumanReviewStore:
         self.edits = {e['edit_id']: (c, e) for c in data['cases'] for e in c['oracle']}
         if len(self.cases) != len(data['cases']) or len(self.edits) != sum(len(c['oracle']) for c in data['cases']):
             raise ValueError('Duplicate evaluation identity')
+
+    def parse_batch(self, data: bytes, name='导入批次') -> ReviewBatch:
+        if not data or len(data) > 64 * 1024:
+            raise ValueError('批次清单必须非空且不超过 64 KiB。')
+        content = data.decode('utf-8-sig')
+        if content.lstrip().startswith(('{', '[')):
+            batch = json.loads(content)
+            if isinstance(batch, dict):
+                if set(batch) - {'name', 'edit_ids'} or 'edit_ids' not in batch:
+                    raise ValueError('JSON 批次字段为 name（可选）与 edit_ids。')
+                name, edit_ids = batch.get('name', name), batch['edit_ids']
+            else:
+                edit_ids = batch
+        else:
+            reader = csv.reader(io.StringIO(content, newline=''), strict=True)
+            if next(reader, None) != ['edit_id']:
+                raise ValueError('CSV 批次须只有 edit_id 列。')
+            edit_ids = []
+            for row in reader:
+                if not row:
+                    continue
+                if len(row) != 1:
+                    raise ValueError('CSV 批次每行须有一个编辑 ID。')
+                edit_ids.append(row[0])
+        if not isinstance(name, str) or not name.strip() or len(name) > 80 or any(ord(c) < 32 for c in name):
+            raise ValueError('批次名称无效。')
+        name = name.strip()
+        if name == ALL_BATCH:
+            raise ValueError('此批次名称保留给全量视图。')
+        if not isinstance(edit_ids, list) or not edit_ids or any(
+            not isinstance(edit_id, str) or edit_id not in self.edits for edit_id in edit_ids
+        ):
+            raise ValueError('批次须包含台账中存在的编辑 ID。')
+        if len(set(edit_ids)) != len(edit_ids):
+            raise ValueError('同一批次内不得重复编辑 ID。')
+        return ReviewBatch(name, tuple(edit_ids))
+
+    def queue(self, batch=None, selection='全部', actor_user_id=None):
+        if selection not in QUEUE_FILTERS:
+            raise ValueError('未知复核筛选条件。')
+        ids = batch.edit_ids if batch else tuple(self.edits)
+        rows, _ = self.read()
+        completed = {row['edit_id'] for row in rows}
+        reviewed = sum(edit_id in completed for edit_id in ids)
+        state = '未开始' if not reviewed else '已完成' if reviewed == len(ids) else '进行中'
+        eligible = {
+            '全部': set(ids),
+            '未复核': set(ids) - completed,
+            '已完成': completed,
+            '我复核的': {row['edit_id'] for row in rows if row['actor_user_id'] == actor_user_id},
+        }[selection]
+        progress = dict(name=batch.name if batch else ALL_BATCH, status=state,
+                        total_edits=len(ids), reviewed_edits=reviewed, pending_edits=len(ids)-reviewed)
+        return [edit_id for edit_id in ids if edit_id in eligible], progress
 
     def read(self):
         if not self.csv_path.exists(): return [], 'missing'
@@ -82,17 +165,47 @@ class HumanReviewStore:
             if row['change']=='removed' and row['right_start']!=row['right_end']: raise ValueError('删除的右侧区间应为空。')
         return rows
 
-    def view(self, edit_id):
+    def snippets(self, edit_id):
+        case, edit = self.edits[edit_id]
+        snippets = {}
+        for side in ('left', 'right'):
+            lines = case[side+'_text'].splitlines(keepends=True)
+            start, end = edit[side+'_start'], edit[side+'_end']
+            snippets[side] = ''.join(f'{i}: {lines[i]}' for i in
+                                     range(max(0, start-2), min(len(lines), max(end, start+1)+2)))
+        return snippets
+
+    def view(self, edit_id, *, actor_user_id=None):
         case, edit = self.edits[edit_id]; rows, revision = self.read()
-        current = next((r for r in reversed(rows) if r['edit_id']==edit_id), None)
+        current = next((r for r in reversed(rows) if r['edit_id'] == edit_id
+                        and (actor_user_id is None or r['actor_user_id'] == actor_user_id)), None)
         from src.version_diff.service import compare_texts
         predicted = [r for r in compare_texts(case['left_text'],case['right_text'])['line_diff'] if r['change']!='unchanged']
-        snippets = {}
-        for side in ('left','right'):
-            lines = case[side+'_text'].splitlines(keepends=True); start=edit[side+'_start']; end=edit[side+'_end']
-            snippets[side] = ''.join(f'{i}: {lines[i]}' for i in range(max(0,start-2),min(len(lines),max(end,start+1)+2)))
-        return dict(case_id=case['id'], edit_id=edit_id, snippets=snippets, revision=revision, human=current,
+        return dict(case_id=case['id'], edit_id=edit_id, snippets=self.snippets(edit_id), revision=revision, human=current,
                     proposal={k:edit[k] for k in KEYS}, program_positions=[{k:r[k] for k in KEYS} for r in predicted])
+
+    def export_package(self, batch=None) -> tuple[bytes, bytes]:
+        rows, revision = self.read()
+        allowed = set(batch.edit_ids if batch else self.edits)
+        latest = {(row['edit_id'], row['actor_user_id']): row
+                  for row in rows if row['edit_id'] in allowed}
+        records = []
+        for (edit_id, _), row in sorted(latest.items()):
+            _, edit = self.edits[edit_id]
+            snippets = self.snippets(edit_id)
+            record = {key: row[key] for key in EXPORT_FIELDS if key in row}
+            record.update({key: edit[key] for key in KEYS if key != 'change'})
+            record.update(left_snippet=snippets['left'], right_snippet=snippets['right'], revision=revision)
+            records.append(record)
+        package = dict(dataset_sha256=self.dataset_sha, revision=revision,
+                       batch=batch.name if batch else ALL_BATCH, line_numbering='zero_based_half_open',
+                       annotations=records)
+        stream = io.StringIO(newline='')
+        writer = csv.DictWriter(stream, fieldnames=EXPORT_FIELDS, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows({key: _spreadsheet_text(value) for key, value in row.items()} for row in records)
+        json_data = (json.dumps(package, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+        return json_data, stream.getvalue().encode('utf-8-sig')
 
     def save(self, edit_id, reviewer, role, decision, note, human_gold_json, confirmed, revision, actor):
         if not confirmed or decision not in DECISIONS or not reviewer.strip() or not role.strip():
@@ -122,8 +235,26 @@ class HumanReviewStore:
         from scripts.w11_eval_version_diff import score
         from src.version_diff.service import compare_texts
         rows,_=self.read();latest={r['edit_id']:r for r in rows};evaluated=[];partial=[]
+        by_author = {(r['edit_id'], r['actor_user_id']): r for r in rows}
+        authors = {r['actor_user_id']: r for r in rows}
+        reviewer_counts = Counter(author for _, author in by_author)
+        reviewers = [dict(actor_user_id=author, reviewer=authors[author]['reviewer'],
+                          reviewer_role=authors[author]['reviewer_role'], reviewed_edits=count)
+                     for author, count in sorted(reviewer_counts.items())]
+        authors_by_edit = defaultdict(set)
+        for edit_id, author in by_author:
+            authors_by_edit[edit_id].add(author)
+        comparable = agreed = 0
         for case in self.cases.values():
             ids=[e['edit_id'] for e in case['oracle']]
+            if not ids:
+                continue
+            complete_authors = set.intersection(*(authors_by_edit[edit_id] for edit_id in ids))
+            if len(complete_authors) >= 2:
+                comparable += 1
+                decisions = {tuple(by_author[edit_id, author]['decision'] for edit_id in ids)
+                             for author in complete_authors}
+                agreed += int(len(decisions) == 1)
             if not all(i in latest for i in ids):
                 if any(i in latest for i in ids): partial.append(case['id'])
                 continue
@@ -138,7 +269,13 @@ class HumanReviewStore:
             metrics={**m,'precision':ratio(m['tp'],m['tp']+m['fp']),'recall':ratio(m['tp'],m['tp']+m['fn']),
                      'false_positive_rate':ratio(m['fp'],m['fp']+m['tn']),
                      'strict_event_recall':ratio(m['strict_event_tp'],m['gold_events'])}
+        reason = (None if comparable else '尚无人工复核，无法计算一致率。' if not authors
+                  else '单人复核，无法计算一致率。' if len(authors) == 1
+                  else '尚无两名复核人各自完成同一个版本对。')
+        agreement = dict(rate=agreed/comparable if comparable else None, comparable_pairs=comparable,
+                         agreed_pairs=agreed, reason=reason)
         return dict(dataset_sha256=self.dataset_sha,total_pairs=len(self.cases),total_edits=len(self.edits),
                     reviewed_pairs=len(evaluated),unreviewed_pairs=len(self.cases)-len(evaluated),
                     reviewed_edits=len(latest),unreviewed_edits=len(self.edits)-len(latest),partial_pairs=partial,
-                    metrics=metrics,cases=evaluated,scope='Only fully human-reviewed pairs; pending labels are excluded, not guessed.')
+                    reviewer_distribution=reviewers, agreement=agreement, metrics=metrics,cases=evaluated,
+                    scope='范围指标按每条最新提交计算。判定一致率以至少两人各自完成的同一版本对为分母。')
