@@ -1,0 +1,9 @@
+[数字守门] 43 项：41 MATCH / 0 MISMATCH / 2 WITHDRAWN。
+[W4] 数据库：未配置。个人库、履约提醒、统计不可用，仅匿名审查可用。
+[W4]       配置方式见 env.example 的 CONTRACT_REVIEW_DB_* 一节。
+[W4] JWT 密钥：未配置 CONTRACT_REVIEW_JWT_SECRET。
+[W4]       注册/登录需要签发令牌，会返回 503 authentication_unconfigured；未登录的匿名作用域（健康检查、匿名审查）不校验 JWT，照常可用。
+[W4]       生成：.venv\Scripts\python.exe -c "import secrets;print(secrets.token_urlsafe(48))"
+[W4] OCR：未启用（默认）；仅支持带文字层的 PDF/TXT/DOCX。
+[W4] 监听地址：http://127.0.0.1:17860
+[W4] 以上只是提示，不阻止启动；对应功能会明确报 503 而不是静默降级。

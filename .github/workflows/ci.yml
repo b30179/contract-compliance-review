@@ -1,0 +1,38 @@
+name: Read-only CI (no PaddleX model measurements)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks_without_ocr_models:
+    name: Regression and audits; model skips listed, native measurements use archived logs
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GRADIO_ANALYTICS_ENABLED: 'False'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install existing product requirements
+        run: python -m pip install -r requirements.txt
+      - name: Install user-approved existing test runner (pytest 9.1.1)
+        run: python -m pip install pytest==9.1.1
+      - name: Four read-only checks; skipped_requires_model is not a pass
+        run: python -B scripts/ci_local.py --out-dir .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload small audit results only (no datasets, models or screenshots)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: read-only-checks
+          path: .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/checks.json
+          retention-days: 7
+          if-no-files-found: warn

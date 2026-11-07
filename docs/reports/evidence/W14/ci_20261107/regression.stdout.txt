@@ -1,0 +1,2323 @@
+....s.s................................sssssssss....................................................................... [ 16%]
+.............................................. [ 23%]
+................................................................ [ 32%]
+....................................................FF...s...... [ 41%]
+................................FFF..F [ 47%]
+.F...FF.F..F....FFF.FF.F.................. [ 53%]
+...........s....................................... [ 60%]
+.....s.........................................FF.FFFF.F.FFFF................................... [ 74%]
+.................................. [ 79%]
+......................F.........s..............FF.....F....... [ 87%]
+.................................................s...ss............ [ 97%]
+..................                                                       [100%]
+================================== FAILURES ===================================
+______ W31Tests.test_service_deepseek_no_time_does_not_read_key_or_call _______
+
+self = <src.services.review.ReviewService object at 0x000001C1F1016450>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = 'fixture.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w31.W31Tests testMethod=test_service_deepseek_no_time_does_not_read_key_or_call>
+
+    def test_service_deepseek_no_time_does_not_read_key_or_call(self):
+        adviser=self.adviser();service=ReviewService(self.directory,adviser=adviser)
+        service._state={"status":"ready","message":"fixture","as_of":_today()}
+        with patch('src.services.review.build_graph',return_value=FixtureGraph()), \
+             patch('src.services.review.time.perf_counter',side_effect=[100,127.5,128]), \
+             patch.object(adviser,'advise',side_effect=AssertionError('no request')) as call:
+>           result=service.review_bytes(TEXT.encode(), 'fixture.txt')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w31.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F1016450>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = 'fixture.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+__ W31Tests.test_service_deepseek_uses_remaining_time_after_nineteen_seconds __
+
+self = <src.services.review.ReviewService object at 0x000001C1F5097010>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = 'fixture.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w31.W31Tests testMethod=test_service_deepseek_uses_remaining_time_after_nineteen_seconds>
+
+    def test_service_deepseek_uses_remaining_time_after_nineteen_seconds(self):
+        adviser=self.adviser()
+        service=ReviewService(self.directory,adviser=adviser)
+        service._state={"status":"ready","message":"fixture","as_of":_today()}
+        with patch('src.services.review.build_graph',return_value=FixtureGraph()), \
+             patch('src.services.review.time.perf_counter',side_effect=[100,120,121]), \
+             patch.object(adviser,'advise',return_value={"status":"skipped","fallback_reason":"fixture","usage":{},"suggestions":[]}) as call:
+>           result=service.review_bytes(TEXT.encode(), 'fixture.txt')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w31.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F5097010>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = 'fixture.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+____ W3ServiceTests.test_actual_docx_paragraphs_are_loaded_into_rule_graph ____
+
+self = <src.services.review.ReviewService object at 0x000001C1F4FFF6D0>
+data = b'PK\x03\x04\x14\x00\x00\x00\x08\x00j\x9dg]\xadR\xa5\x91\x95\x01\x00\x00\xca\x06\x00\x00\x13\x00\x00\x00[Content_Types...\xca\x84\x00\x00docProps/thumbnail.jpegPK\x05\x06\x00\x00\x00\x00\x11\x00\x11\x00a\x04\x00\x00\xbc\x8a\x00\x00\x00\x00'
+filename = 'fixture.docx', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_actual_docx_paragraphs_are_loaded_into_rule_graph>
+
+    def test_actual_docx_paragraphs_are_loaded_into_rule_graph(self):
+        from docx import Document
+        output = BytesIO()
+        document = Document()
+        document.add_paragraph("第一条 付款")
+        document.add_paragraph("甲方按照约定支付货款。")
+        document.save(output)
+>       result = self.service.review_bytes(output.getvalue(), "fixture.docx")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F4FFF6D0>
+data = b'PK\x03\x04\x14\x00\x00\x00\x08\x00j\x9dg]\xadR\xa5\x91\x95\x01\x00\x00\xca\x06\x00\x00\x13\x00\x00\x00[Content_Types...\xca\x84\x00\x00docProps/thumbnail.jpegPK\x05\x06\x00\x00\x00\x00\x11\x00\x11\x00a\x04\x00\x00\xbc\x8a\x00\x00\x00\x00'
+filename = 'fixture.docx', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W3ServiceTests.test_adviser_failure_still_saves_rule_report_without_secret_error _
+
+self = <src.services.review.ReviewService object at 0x000001C1F5183310>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_adviser_failure_still_saves_rule_report_without_secret_error>
+
+    def test_adviser_failure_still_saves_rule_report_without_secret_error(self):
+        self.adviser.advise = MagicMock(side_effect=RuntimeError("SECRET-fixture-must-not-be-shown"))
+>       result = self.review()
+                 ^^^^^^^^^^^^^
+
+tests\test_w3_service.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F5183310>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W3ServiceTests.test_all_irrelevant_candidates_can_be_empty_without_changing_w2 _
+
+self = <src.services.review.ReviewService object at 0x000001C1F2223FD0>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_all_irrelevant_candidates_can_be_empty_without_changing_w2>
+
+    def test_all_irrelevant_candidates_can_be_empty_without_changing_w2(self):
+>       result = self.review()
+                 ^^^^^^^^^^^^^
+
+tests\test_w3_service.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F2223FD0>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_________ W3ServiceTests.test_changed_saved_identifier_is_not_trusted _________
+
+self = <src.services.review.ReviewService object at 0x000001C1F111F350>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_changed_saved_identifier_is_not_trusted>
+
+    def test_changed_saved_identifier_is_not_trusted(self):
+>       result = self.review()
+                 ^^^^^^^^^^^^^
+
+tests\test_w3_service.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F111F350>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W3ServiceTests.test_disconnected_progress_consumer_does_not_destroy_result __
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FED590>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto'
+on_progress = <function W3ServiceTests.test_disconnected_progress_consumer_does_not_destroy_result.<locals>.broken at 0x000001C1F2228680>
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_disconnected_progress_consumer_does_not_destroy_result>
+
+    def test_disconnected_progress_consumer_does_not_destroy_result(self):
+        def broken(_message):
+            raise RuntimeError("fixture disconnected consumer")
+>       self.assertEqual(self.review(on_progress=broken)["status"], "success")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:153: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FED590>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto'
+on_progress = <function W3ServiceTests.test_disconnected_progress_consumer_does_not_destroy_result.<locals>.broken at 0x000001C1F2228680>
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+__________ W3ServiceTests.test_graph_failure_releases_business_lock ___________
+
+self = <test_w3_service.W3ServiceTests testMethod=test_graph_failure_releases_business_lock>
+
+    def test_graph_failure_releases_business_lock(self):
+        self.graph.return_value.stream = MagicMock(side_effect=RuntimeError("fixture graph failure"))
+>       self.assert_service_error("review_failed", 500, self.review)
+
+tests\test_w3_service.py:311: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:103: in assert_service_error
+    self.assertEqual(caught.exception.code, code)
+E   AssertionError: 'document_parse_failed' != 'review_failed'
+E   - document_parse_failed
+E   + review_failed
+________ W3ServiceTests.test_http_real_upload_get_and_report_download _________
+
+self = <test_w3_service.W3ServiceTests testMethod=test_http_real_upload_get_and_report_download>
+
+    def test_http_real_upload_get_and_report_download(self):
+        with self.client() as client:
+            response = client.post("/api/review", files={"file": ("合同.txt", TEXT.encode(), "text/plain")}, data={"mode": "auto"})
+>           self.assertEqual(response.status_code, 200, response.text)
+E           AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+
+tests\test_w3_service.py:376: AssertionError
+_ W3ServiceTests.test_input_report_and_json_are_saved_under_uuid_and_survive_restart _
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FA1C90>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_input_report_and_json_are_saved_under_uuid_and_survive_restart>
+
+    def test_input_report_and_json_are_saved_under_uuid_and_survive_restart(self):
+>       result = self.review()
+                 ^^^^^^^^^^^^^
+
+tests\test_w3_service.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FA1C90>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W3ServiceTests.test_local_upload_path_is_copied_not_used_as_result_storage __
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FD5C10>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = 'upload.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_local_upload_path_is_copied_not_used_as_result_storage>
+
+    def test_local_upload_path_is_copied_not_used_as_result_storage(self):
+        path = self.root / "upload.txt"
+        path.write_bytes(TEXT.encode())
+>       result = self.service.review_path(path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:281: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\services\review.py:370: in review_path
+    return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FD5C10>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = 'upload.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_____ W3ServiceTests.test_progress_callbacks_follow_actual_graph_updates ______
+
+self = <src.services.review.ReviewService object at 0x000001C1F2357CD0>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto'
+on_progress = <built-in method append of list object at 0x000001C1F509C300>
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_progress_callbacks_follow_actual_graph_updates>
+
+    def test_progress_callbacks_follow_actual_graph_updates(self):
+        calls = []
+>       result = self.review(on_progress=calls.append)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F2357CD0>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto'
+on_progress = <built-in method append of list object at 0x000001C1F509C300>
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_______ W3ServiceTests.test_report_escapes_uploaded_title_and_evidence ________
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FC7310>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82\n<script>alert(1)</script>'
+filename = '<img onerror=bad>.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_report_escapes_uploaded_title_and_evidence>
+
+    def test_report_escapes_uploaded_title_and_evidence(self):
+>       result = self.service.review_bytes((TEXT + "\n<script>alert(1)</script>").encode(), "<img onerror=bad>.txt")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F0FC7310>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82\n<script>alert(1)</script>'
+filename = '<img onerror=bad>.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W3ServiceTests.test_slow_rule_processing_skips_adviser_and_saves_real_rule_report _
+
+self = <src.services.review.ReviewService object at 0x000001C1B02F8E90>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_slow_rule_processing_skips_adviser_and_saves_real_rule_report>
+
+    def test_slow_rule_processing_skips_adviser_and_saves_real_rule_report(self):
+        self.adviser.advise = MagicMock(side_effect=AssertionError("no adviser call after time gate"))
+        with patch("src.services.review.time.perf_counter", side_effect=[100.0, 119.0, 119.2]), \
+             patch("src.services.llm.LLMAdviser") as constructor:
+>           result = self.review(mode="auto")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:297: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1B02F8E90>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+__ W3ServiceTests.test_supported_upload_retains_w2_and_filters_only_display ___
+
+self = <src.services.review.ReviewService object at 0x000001C1F0E00B90>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_supported_upload_retains_w2_and_filters_only_display>
+
+    def test_supported_upload_retains_w2_and_filters_only_display(self):
+>       result = self.review()
+                 ^^^^^^^^^^^^^
+
+tests\test_w3_service.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:98: in review
+    return self.service.review_bytes(TEXT.encode("utf-8"), "真实输入测试夹具.txt", **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F0E00B90>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '真实输入测试夹具.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W3ServiceTests.test_twelve_thousand_fixture_segments_are_rejected_before_retrieval _
+
+self = <test_w3_service.W3ServiceTests testMethod=test_twelve_thousand_fixture_segments_are_rejected_before_retrieval>
+
+    def test_twelve_thousand_fixture_segments_are_rejected_before_retrieval(self):
+        text = "字。\n" * 12000  # Synthetic stress fixture, never a real-contract result.
+        self.assertLess(len(text), 60000)
+        with patch.object(self.service, "_run_rules") as run_rules:
+>           self.assert_service_error("too_many_clauses", 413,
+                                      lambda: self.service.review_bytes(text.encode(), "stress-fixture.txt"))
+
+tests\test_w3_service.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w3_service.py:103: in assert_service_error
+    self.assertEqual(caught.exception.code, code)
+E   AssertionError: 'document_parse_failed' != 'too_many_clauses'
+E   - document_parse_failed
+E   + too_many_clauses
+______ W3ServiceTests.test_uploaded_filename_cannot_choose_storage_path _______
+
+self = <src.services.review.ReviewService object at 0x000001C1F10F1390>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '../../合同.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+>               state = load_contract(input_path)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+src\services\review.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\data_loader\documents.py:290: in load_contract
+    matched, association_warnings = _archived_match(text, path)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\data_loader\documents.py:225: in _archived_match
+    with processed.open(encoding="utf-8") as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w14_ci_probe.py:66: in audit
+    unavailable(kind, path.relative_to(root).as_posix())
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kind = 'requires_data', resource = 'data/processed/contracts.jsonl'
+
+    def unavailable(kind, resource):
+        reason = f"W14 {kind}: CI 不提供该资源：{resource}"
+        record({"kind": "resource", "resource_kind": kind, "resource": resource, "reason": reason})
+>       raise unittest.SkipTest(reason)
+E       unittest.case.SkipTest: W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+scripts\w14_ci_probe.py:41: SkipTest
+
+The above exception was the direct cause of the following exception:
+
+self = <test_w3_service.W3ServiceTests testMethod=test_uploaded_filename_cannot_choose_storage_path>
+
+    def test_uploaded_filename_cannot_choose_storage_path(self):
+>       result = self.service.review_bytes(TEXT.encode(), "../../合同.txt")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w3_service.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.services.review.ReviewService object at 0x000001C1F10F1390>
+data = b'\xe7\xac\xac\xe4\xb8\x80\xe6\x9d\xa1 \xe4\xbb\x98\xe6\xac\xbe\n\xe7\x94\xb2\xe6\x96\xb9\xe6\x8c\x89\xe7\x85\xa7\xe7\...e4\xba\xa4\xe4\xbb\x98\xe5\x90\x88\xe5\x90\x8c\xe7\xba\xa6\xe5\xae\x9a\xe7\x9a\x84\xe8\xb4\xa7\xe7\x89\xa9\xe3\x80\x82'
+filename = '../../合同.txt', mode = 'auto', on_progress = None
+scenario_override = ''
+
+    def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
+                     on_progress: Callable[[str], None] | None = None,
+                     scenario_override: str = "") -> dict:
+        started = time.perf_counter()
+        measured_started = time.monotonic()
+        if mode not in {"auto", "rule_based"}:
+            raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if not isinstance(data, bytes):
+            raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
+        try:
+            orchestration = configured_orchestration()
+        except ValueError as error:
+            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        name, suffix = _filename(filename)
+        _validate_container(data, suffix)
+        ready = self._ready_or_raise()
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
+        progress: list[str] = []
+    
+        def emit(message: str) -> None:
+            progress.append(message)
+            if on_progress is not None:
+                try:
+                    on_progress(message)
+                except Exception:
+                    # A disconnected progress consumer cannot invalidate a saved review.
+                    pass
+    
+        try:
+            identifier = str(uuid4())
+            folder = self.storage / identifier
+            folder.mkdir(parents=True, exist_ok=False)
+            input_path = folder / ("input" + suffix)
+            with input_path.open("xb") as stream:
+                stream.write(data)
+            emit("上传文件已保存，开始读取合同正文")
+            try:
+                state = load_contract(input_path)
+            except Exception as error:
+                from src.data_loader.documents import DocumentOcrPreparing
+                if isinstance(error,DocumentOcrPreparing):
+                    raise ReviewError(503,'ocr_preparing',str(error),retry_after_seconds=error.retry_after_seconds,
+                                      details=error.details) from None
+>               raise ReviewError(422, "document_parse_failed", "合同读取失败：" + str(error)) from error
+E               src.services.review.ReviewError: 合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl
+
+src\services\review.py:442: ReviewError
+_ W4OwnershipTests.test_anonymous_read_result_report_detail_and_export_are_owner_scoped _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_anonymous_read_result_report_detail_and_export_are_owner_scoped>
+
+    def test_anonymous_read_result_report_detail_and_export_are_owner_scoped(self):
+        owner, other = self.client(), self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_archive_404_cannot_be_bypassed_using_the_memory_owner_map _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_archive_404_cannot_be_bypassed_using_the_memory_owner_map>
+
+    def test_archive_404_cannot_be_bypassed_using_the_memory_owner_map(self):
+        owner = self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_claim_requires_login_and_does_not_transfer_anonymous_data_on_rejection _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_claim_requires_login_and_does_not_transfer_anonymous_data_on_rejection>
+
+    def test_claim_requires_login_and_does_not_transfer_anonymous_data_on_rejection(self):
+        owner = self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_database_down_file_fallback_is_bound_to_the_current_owner _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_database_down_file_fallback_is_bound_to_the_current_owner>
+
+    def test_database_down_file_fallback_is_bound_to_the_current_owner(self):
+        owner, other = self.client(), self.client()
+        with patch.object(self.facade.repository, "save_review",
+                          side_effect=StoreError(503, "fixture_database_offline", "隔离数据库暂不可用")), \
+             patch.object(self.facade.repository, "get_review",
+                          side_effect=StoreError(503, "fixture_database_offline", "隔离数据库暂不可用")):
+>           result = self.upload(owner).json()
+                     ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_first_request_identity_and_upload_use_the_new_anonymous_cookie _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_first_request_identity_and_upload_use_the_new_anonymous_cookie>
+
+    def test_first_request_identity_and_upload_use_the_new_anonymous_cookie(self):
+        fresh_identity = self.client().get("/api/auth/me")
+        self.assertEqual(fresh_identity.status_code, 200)
+        self.assertEqual(fresh_identity.json()["kind"], "anonymous")
+        owner = self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_gradio_direct_file_routes_are_denied_even_for_the_owner _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_gradio_direct_file_routes_are_denied_even_for_the_owner>
+
+    def test_gradio_direct_file_routes_are_denied_even_for_the_owner(self):
+        owner, other = self.client(), self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_historical_factory_uses_the_same_owner_checked_download_boundary _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_historical_factory_uses_the_same_owner_checked_download_boundary>
+
+    def test_historical_factory_uses_the_same_owner_checked_download_boundary(self):
+        owner = self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_malformed_expired_wrong_signature_and_unsigned_auth_cookies_never_downgrade _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_malformed_expired_wrong_signature_and_unsigned_auth_cookies_never_downgrade>
+
+    def test_malformed_expired_wrong_signature_and_unsigned_auth_cookies_never_downgrade(self):
+        owner = self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+___ W4OwnershipTests.test_pending_anonymous_review_is_flushed_before_claim ____
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_pending_anonymous_review_is_flushed_before_claim>
+
+    def test_pending_anonymous_review_is_flushed_before_claim(self):
+        owner = self.client()
+        with patch.object(self.facade.repository, "save_review",
+                          side_effect=StoreError(503, "fixture_database_offline", "隔离数据库暂不可用")):
+>           response = self.upload(owner)
+                       ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:144: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_pending_review_is_readable_immediately_after_database_recovery _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_pending_review_is_readable_immediately_after_database_recovery>
+
+    def test_pending_review_is_readable_immediately_after_database_recovery(self):
+        owner = self.client()
+        with patch.object(self.facade.repository, "save_review",
+                          side_effect=StoreError(503, "fixture_database_offline", "隔离数据库暂不可用")):
+>           result = self.upload(owner).json()
+                     ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W4OwnershipTests.test_register_claim_logout_and_login_keep_claimed_records_user_scoped _
+
+self = <test_w4_round2_auth.W4OwnershipTests testMethod=test_register_claim_logout_and_login_keep_claimed_records_user_scoped>
+
+    def test_register_claim_logout_and_login_keep_claimed_records_user_scoped(self):
+        owner, other = self.client(), self.client()
+>       result = self.upload(owner).json()
+                 ^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_round2_auth.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w4_round2_auth.py:63: in upload
+    self.assertEqual(response.status_code, 200, response.text)
+E   AssertionError: 422 != 200 : {"detail":{"code":"document_parse_failed","message":"合同读取失败：W14 requires_data: CI 不提供该资源：data/processed/contracts.jsonl"}}
+_ W7AdversarialTests.test_injected_missing_dependency_is_a_real_worker_startup_failure _
+
+self = <test_w7_adversarial.W7AdversarialTests testMethod=test_injected_missing_dependency_is_a_real_worker_startup_failure>
+
+    def test_injected_missing_dependency_is_a_real_worker_startup_failure(self):
+        # Shadow only this private child's import, without changing installed packages.
+        (self.folder/'paddleocr.py').write_text("raise ImportError('C2 injected missing dependency')\n",encoding='utf-8')
+        models=self.folder/'model-presence-fixture'
+        for name in MODEL_NAMES:
+            directory=models/name;directory.mkdir(parents=True)
+            for filename in ('inference.yml','inference.json','inference.pdiparams'):
+                (directory/filename).write_bytes(b'presence fixture; import must fail before loading')
+        worker=self.startup_failure('structure',extra=self.folder,model_root=models)
+>       self.assertIn('ImportError',worker.reason)
+E       AssertionError: 'ImportError' not found in 'OCR初始化失败（SkipTest）；请核对可选依赖和完整离线模型。'
+
+tests\test_w7_adversarial.py:142: AssertionError
+_______ W7RealOcrSmallImageTests.test_real_rapidocr_small_chinese_image _______
+
+self = <test_w7_ocr_fallback.W7RealOcrSmallImageTests testMethod=test_real_rapidocr_small_chinese_image>
+
+    def test_real_rapidocr_small_chinese_image(self):
+        # One 400x200 image, generated locally; no image-PDF endpoint fixture.
+        from PIL import Image,ImageDraw,ImageFont
+        try:
+            import importlib.metadata as md
+            md.version('rapidocr-onnxruntime')
+        except md.PackageNotFoundError:self.skipTest('Install declared RapidOCR dependency for this real-engine test')
+        folder=ROOT/'.runtime/tests';folder.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='w7-real-ocr-',dir=folder) as temporary:
+            p=Path(temporary)/'known.png';im=Image.new('RGB',(400,200),'white')
+            font=ImageFont.truetype(str(ROOT/'docs/design/components/fonts/SourceHanSansSC-Regular.otf'),28)
+            ImageDraw.Draw(im).text((20,40),'合同金额100元\n付款期限30日',font=font,fill='black');im.save(p)
+            from src.data_loader.ocr_runtime import _Worker
+            worker=_Worker('rapid',OcrSettings(enabled=True,startup_timeout=30,cpu_threads=2));worker.start()
+            try:
+>               self.assertTrue(worker.started.wait(30));value=worker.call(p,20)
+                                                               ^^^^^^^^^^^^^^^^^
+
+tests\test_w7_ocr_fallback.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.data_loader.ocr_runtime._Worker object at 0x000001C1F7D66450>
+path = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tests/w7-real-ocr-cpqoyyj9/known.png')
+timeout = 20
+
+    def call(self,path,timeout):
+>       if self.state!='ready':raise OcrUnavailable(self.reason)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       src.data_loader.ocr_runtime.OcrUnavailable: OCR初始化失败（SkipTest）；请核对可选依赖和完整离线模型。
+
+src\data_loader\ocr_runtime.py:169: OcrUnavailable
+_ W8AdversarialTests.test_background_native_stdout_does_not_corrupt_real_worker_protocol _
+
+self = <test_w8_adversarial.W8AdversarialTests testMethod=test_background_native_stdout_does_not_corrupt_real_worker_protocol>
+
+    def test_background_native_stdout_does_not_corrupt_real_worker_protocol(self):
+        runtime,_=self.injected_runtime()
+        worker=runtime.workers['structure'];state=runtime.status()
+>       self.assertEqual(state['state'],'ready');self.assertEqual(worker.table_state,'ready')
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: 'degraded' != 'ready'
+E       - degraded
+E       + ready
+
+tests\test_w8_adversarial.py:108: AssertionError
+_ W8AdversarialTests.test_injected_table_failure_performs_only_explicitly_tagged_fallback _
+
+self = <test_w8_adversarial.W8AdversarialTests testMethod=test_injected_table_failure_performs_only_explicitly_tagged_fallback>
+
+    def test_injected_table_failure_performs_only_explicitly_tagged_fallback(self):
+        runtime,image=self.injected_runtime(fail_table=True)
+>       self.assertEqual(runtime.status()['state'],'table_unavailable')
+E       AssertionError: 'degraded' != 'table_unavailable'
+E       - degraded
+E       + table_unavailable
+
+tests\test_w8_adversarial.py:115: AssertionError
+============================== warnings summary ===============================
+C:\Users\MrMW\AppData\Roaming\Python\Python311\site-packages\_pytest\config\__init__.py:864
+  C:\Users\MrMW\AppData\Roaming\Python\Python311\site-packages\_pytest\config\__init__.py:864: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; scripts.w14_ci_probe
+    self.import_plugin(arg, consider_entry_points=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_w31.py::W31Tests::test_service_deepseek_no_time_does_not_read_key_or_call
+FAILED tests/test_w31.py::W31Tests::test_service_deepseek_uses_remaining_time_after_nineteen_seconds
+FAILED tests/test_w3_service.py::W3ServiceTests::test_actual_docx_paragraphs_are_loaded_into_rule_graph
+FAILED tests/test_w3_service.py::W3ServiceTests::test_adviser_failure_still_saves_rule_report_without_secret_error
+FAILED tests/test_w3_service.py::W3ServiceTests::test_all_irrelevant_candidates_can_be_empty_without_changing_w2
+FAILED tests/test_w3_service.py::W3ServiceTests::test_changed_saved_identifier_is_not_trusted
+FAILED tests/test_w3_service.py::W3ServiceTests::test_disconnected_progress_consumer_does_not_destroy_result
+FAILED tests/test_w3_service.py::W3ServiceTests::test_graph_failure_releases_business_lock
+FAILED tests/test_w3_service.py::W3ServiceTests::test_http_real_upload_get_and_report_download
+FAILED tests/test_w3_service.py::W3ServiceTests::test_input_report_and_json_are_saved_under_uuid_and_survive_restart
+FAILED tests/test_w3_service.py::W3ServiceTests::test_local_upload_path_is_copied_not_used_as_result_storage
+FAILED tests/test_w3_service.py::W3ServiceTests::test_progress_callbacks_follow_actual_graph_updates
+FAILED tests/test_w3_service.py::W3ServiceTests::test_report_escapes_uploaded_title_and_evidence
+FAILED tests/test_w3_service.py::W3ServiceTests::test_slow_rule_processing_skips_adviser_and_saves_real_rule_report
+FAILED tests/test_w3_service.py::W3ServiceTests::test_supported_upload_retains_w2_and_filters_only_display
+FAILED tests/test_w3_service.py::W3ServiceTests::test_twelve_thousand_fixture_segments_are_rejected_before_retrieval
+FAILED tests/test_w3_service.py::W3ServiceTests::test_uploaded_filename_cannot_choose_storage_path
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_anonymous_read_result_report_detail_and_export_are_owner_scoped
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_archive_404_cannot_be_bypassed_using_the_memory_owner_map
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_claim_requires_login_and_does_not_transfer_anonymous_data_on_rejection
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_database_down_file_fallback_is_bound_to_the_current_owner
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_first_request_identity_and_upload_use_the_new_anonymous_cookie
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_gradio_direct_file_routes_are_denied_even_for_the_owner
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_historical_factory_uses_the_same_owner_checked_download_boundary
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_malformed_expired_wrong_signature_and_unsigned_auth_cookies_never_downgrade
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_pending_anonymous_review_is_flushed_before_claim
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_pending_review_is_readable_immediately_after_database_recovery
+FAILED tests/test_w4_round2_auth.py::W4OwnershipTests::test_register_claim_logout_and_login_keep_claimed_records_user_scoped
+FAILED tests/test_w7_adversarial.py::W7AdversarialTests::test_injected_missing_dependency_is_a_real_worker_startup_failure
+FAILED tests/test_w7_ocr_fallback.py::W7RealOcrSmallImageTests::test_real_rapidocr_small_chinese_image
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_background_native_stdout_does_not_corrupt_real_worker_protocol
+FAILED tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_performs_only_explicitly_tagged_fallback
+32 failed, 651 passed, 18 skipped, 1 warning, 253 subtests passed in 167.15s (0:02:47)

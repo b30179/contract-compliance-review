@@ -2,14 +2,44 @@
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 DB_FIELDS = ("CONTRACT_REVIEW_DB_HOST", "CONTRACT_REVIEW_DB_PORT",
              "CONTRACT_REVIEW_DB_USER", "CONTRACT_REVIEW_DB_NAME",
              "CONTRACT_REVIEW_DB_PASSWORD")
+
+
+def verify_numbers() -> bool:
+    root = Path(__file__).resolve().parents[1]
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    from scripts.ci_local import evaluate_numbers
+    try:
+        process = subprocess.run(
+            [sys.executable, "-B", (root / "scripts/w13_verify_numbers.py").as_posix(), "--format", "json"],
+            cwd=root, capture_output=True, text=True, encoding="utf-8", timeout=30,
+        )
+        payload = json.loads(process.stdout)
+        result = evaluate_numbers(payload, process.returncode)
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.TimeoutExpired) as error:
+        print("[数字守门] 核对未完成，拒绝启动（" + type(error).__name__ + "）。", flush=True)
+        return False
+    if result["status"] == "PASS":
+        print("[数字守门] 43 项：41 MATCH / 0 MISMATCH / 2 WITHDRAWN。", flush=True)
+        return True
+    print("[数字守门] 核对不通过，拒绝启动；期望 43 项 / 41 MATCH / 0 MISMATCH / 2 WITHDRAWN。", flush=True)
+    print(json.dumps({"checker_exit_code": process.returncode,
+                      **{key: result.get(key) for key in ("total", "matches", "mismatches", "withdrawn_count")}},
+                     ensure_ascii=False), flush=True)
+    for row in result.get("differences", []):
+        print(json.dumps({key: row.get(key) for key in ("id", "claim", "evidence_value", "status", "reason")},
+                         ensure_ascii=False), flush=True)
+    return False
 
 
 def database_state() -> tuple[str, str]:
@@ -89,6 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="只读核对规则编排、监听配置、MySQL 与认证。")
     args = parser.parse_args(argv)
+    if os.environ.get("CONTRACT_REVIEW_VERIFY_NUMBERS") == "1" and not verify_numbers():
+        return 1
     host = os.environ.get("CONTRACT_REVIEW_HOST") or "127.0.0.1"
     port = os.environ.get("CONTRACT_REVIEW_PORT") or "17860"
     warn = False

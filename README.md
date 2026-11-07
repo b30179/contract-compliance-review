@@ -45,6 +45,8 @@ cmd /d /c .\start.bat
 
 可先运行 `cmd /d /c .\start.bat --check`，只读检查 MySQL、认证、监听参数和所选规则编排。
 
+CI 与本地体检：`.venv/Scripts/python.exe -B scripts/ci_local.py`；只核数字用 `--only numbers`。输出为新目录中的 `checks.json`，模型/SDK/本机语料的跳过均单列，不算通过。按需在 `.env` 设置 `CONTRACT_REVIEW_VERIFY_NUMBERS=1` 可启用启动前数字守门，失败会在数据库准备前退出；默认关闭。答辩现场以本机实跑数字为准，CI 只是一道守门。
+
 访问 <http://127.0.0.1:17860>，等待“审查服务：已就绪”，在“上传审查”页选择文件并点击“开始审查”。
 完成后自动进入“合规报告”，可核对条款原文、规则信号计数、独立 LLM 建议和实际 Markdown 报告，并下载报告文件。
 

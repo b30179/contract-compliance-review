@@ -49,6 +49,16 @@ CNINFO_HEADERS = [
 ]
 DEFAULT_KEYWORDS = ["采购合同", "重大合同", "服务合同", "框架协议", "补充协议", "销售合同"]
 POLICY_TERMS_URLS = Path(r"D:\Yuki\logs\policyterms\urls.txt")
+PUBLIC_SOURCES = (
+    {"source": "cpic_official_terms", "category": "insurance_terms", "document_kind": "public_policy_terms",
+     "title": "太平洋人寿官网公开保险条款", "method": "GET public PDF; no login or cookies",
+     "url": "https://life.cpic.com.cn/upload/resources/file/2025/07/31/88371.pdf"},
+    {"source": "futian_government_public_contract", "category": "government_procurement", "document_kind": "public_disclosed_contract_existing_W12_source",
+     "title": "福田街道政府购买服务公开合同（W12 已有来源，非新增独立评测样本）",
+     "method": "GET government HTTPS public attachment; existing W12 source, no WAF bypass",
+     "entry_url": "https://www.szft.gov.cn/bmxx/qftjdbsc/tzgg/post_9039847.html",
+     "url": "https://www.szft.gov.cn/attachment/0/811/811307/9039847.pdf"},
+)
 
 
 # ---------------------------------------------------------------- 基础工具
@@ -69,18 +79,35 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def load_state() -> dict:
-    if STATE.exists():
+def load_state(path: Path | None = None) -> dict:
+    path = path or STATE
+    if path.exists():
         try:
-            return json.loads(STATE.read_bytes().decode("utf-8"))
+            return json.loads(path.read_bytes().decode("utf-8"))
         except Exception:  # noqa: BLE001
             return {}
     return {"known": {}, "runs": []}
 
 
-def save_state(state: dict) -> None:
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_bytes(json.dumps(state, ensure_ascii=False, indent=1).encode("utf-8"))
+def save_state(state: dict, path: Path | None = None) -> None:
+    path = path or STATE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(json.dumps(state, ensure_ascii=False, indent=1).encode("utf-8"))
+
+
+def new_evidence_directory(path: Path) -> Path:
+    path.mkdir(parents=True, exist_ok=False)
+    return path
+
+
+def public_candidates() -> list[dict]:
+    return [dict(source) for source in PUBLIC_SOURCES]
+
+
+def has_image_pages(path: Path) -> bool:
+    import fitz
+    with fitz.open(path) as document:
+        return any(page.get_images(full=True) for page in document)
 
 
 def pdf_profile(path: Path, max_pages: int = 30) -> tuple[int, int]:
@@ -134,7 +161,10 @@ def cninfo_candidates(keywords: list[str], pages_per_key: int = 2) -> list[dict]
 
 def download(url: str, dest: Path, timeout: int = 90) -> bool:
     proc = curl(["-A", UA, "-o", str(dest), url], timeout=timeout)
-    return dest.exists() and dest.stat().st_size > 2000 and proc.returncode == 0
+    if not (dest.exists() and dest.stat().st_size > 2000 and proc.returncode == 0):
+        return False
+    with dest.open("rb") as stream:
+        return stream.read(5) == b"%PDF-"
 
 
 # ---------------------------------------------------------------- OCR 与评测
@@ -229,22 +259,41 @@ def notify(text: str) -> None:
 
 
 def main() -> int:
+    global WORK, POOL
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-new", type=int, default=12, help="单轮最多处理的新扫描件数量")
     parser.add_argument("--ocr-pages", type=int, default=20, help="每份文件最多 OCR 页数")
     parser.add_argument("--keywords", default=",".join(DEFAULT_KEYWORDS))
     parser.add_argument("--dry-run", action="store_true", help="只采集不 OCR")
+    parser.add_argument("--sources", choices=("all", "legacy", "extensions"), default="all")
+    parser.add_argument("--work-dir", type=Path, help="新的仓库外本机工作目录；沿用既有 SHA 去重")
+    parser.add_argument("--state-file", type=Path, default=STATE, help="读取的 SHA 去重状态；新工作目录写自己的状态副本")
+    parser.add_argument("--evidence-dir", type=Path, help="新的指标目录；存在即拒绝")
+    parser.add_argument("--no-notify", action="store_true", help="禁止运行通知分支")
     args = parser.parse_args()
+
+    label = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    if args.work_dir:
+        if args.work_dir.resolve().is_relative_to(ROOT.resolve()) or args.work_dir.exists():
+            parser.error("采集工作目录须为新的仓库外目录。")
+        WORK = args.work_dir.resolve()
+        POOL = WORK / "pool"
+    target = new_evidence_directory(args.evidence_dir or EVIDENCE / date.today().isoformat() / label)
 
     WORK.mkdir(parents=True, exist_ok=True)
     POOL.mkdir(parents=True, exist_ok=True)
-    state = load_state()
+    state = load_state(args.state_file)
     known = state.setdefault("known", {})
     today = date.today().isoformat()
     run = {"date": today, "started": datetime.now().isoformat(timespec="seconds"),
-           "keywords": args.keywords.split(","), "scanned_new": [], "text_docs": [], "errors": []}
+           "keywords": args.keywords.split(","), "scanned_new": [], "text_docs": [], "errors": [],
+           "duplicate_docs": [], "sources": args.sources,
+           "state_seed_sha256": sha256(args.state_file) if args.state_file.is_file() else None,
+           "notify_enabled": not args.no_notify and not args.dry_run}
 
-    candidates = cninfo_candidates([k for k in args.keywords.split(",") if k])
+    candidates = cninfo_candidates([k for k in args.keywords.split(",") if k]) if args.sources != "extensions" else []
+    if args.sources != "legacy":
+        candidates.extend(public_candidates())
     seen_urls = set()
     for item in candidates:
         if item["url"] in seen_urls:
@@ -252,13 +301,14 @@ def main() -> int:
         seen_urls.add(item["url"])
         if len(run["scanned_new"]) >= args.max_new:
             break
-        dest = POOL / (hashlib.sha256(item["url"].encode()).hexdigest()[:16] + ".pdf")
+        dest = POOL / (hashlib.sha256(item["url"].encode()).hexdigest()[:16] + "_" + label + ".pdf")
         try:
             if not download(item["url"], dest):
                 run["errors"].append({"url": item["url"], "error": "download failed"})
                 continue
             digest = sha256(dest)
             if digest in known:
+                run["duplicate_docs"].append({"url": item["url"], "sha256": digest, "source": item["source"]})
                 continue
             pages, chars = pdf_profile(dest)
             item.update({"sha256": digest, "pages": pages, "text_chars": chars,
@@ -267,6 +317,9 @@ def main() -> int:
                 run["errors"].append({"url": item["url"], "error": "pdf open failed"})
                 continue
             if chars < 50:
+                if not has_image_pages(dest):
+                    run["errors"].append({"url": item["url"], "error": "少文字但没有图像页，不认作扫描件"})
+                    continue
                 # 图像页扫描件：真实扫描合同候选
                 run["scanned_new"].append(item)
                 known[digest] = {"title": item["title"], "source": item["source"], "date": today,
@@ -281,12 +334,12 @@ def main() -> int:
 
     # 保险条款全文（版权原因：只存本机、只记指纹）
     policy = []
-    if POLICY_TERMS_URLS.exists():
+    if args.sources != "extensions" and POLICY_TERMS_URLS.exists():
         for line in POLICY_TERMS_URLS.read_text(encoding="utf-8", errors="replace").splitlines():
             if "|" not in line:
                 continue
             name, url = line.split("|", 1)
-            dest = POOL / ("policy_%s.pdf" % name.strip())
+            dest = POOL / ("policy_" + hashlib.sha256(url.strip().encode()).hexdigest()[:16] + "_" + label + ".pdf")
             try:
                 if not download(url.strip(), dest, timeout=90):
                     continue
@@ -313,11 +366,11 @@ def main() -> int:
     state.setdefault("runs", []).append({"date": today, "finished": run["finished"],
                                          "scanned_new": len(run["scanned_new"]),
                                          "text_docs": len(run["text_docs"])})
-    save_state(state)
+    save_state(state, WORK / "state.json" if args.work_dir else STATE)
 
     # --- 仓库只留指标：任何正文一律剥离，命中片段超过 80 字截断并留哈希 ---
     WORK.mkdir(parents=True, exist_ok=True)
-    (WORK / ("run_full_%s.json" % today)).write_bytes(
+    (WORK / ("run_full_%s_%s.json" % (today, label))).write_bytes(
         json.dumps(run, ensure_ascii=False, indent=1).encode("utf-8"))
     body_keys = ("text", "content", "markdown", "html", "raw", "body", "ocr_text")
     for item in run["scanned_new"]:
@@ -339,14 +392,13 @@ def main() -> int:
                 hit["matched_text"] = snippet[:80] + "..."
     # --- 补丁结束 ---
 
-    EVIDENCE.mkdir(parents=True, exist_ok=True)
-    target = EVIDENCE / today
-    target.mkdir(parents=True, exist_ok=True)
     (target / "run.json").write_bytes(json.dumps(run, ensure_ascii=False, indent=1).encode("utf-8"))
     (target / "checks.json").write_bytes(json.dumps({
         "date": today, "keywords": run["keywords"], "scanned_new": len(run["scanned_new"]),
         "text_docs": len(run["text_docs"]), "policy_terms": len(policy),
         "errors": len(run["errors"]), "dry_run": args.dry_run,
+        "duplicates": len(run["duplicate_docs"]), "sources": args.sources,
+        "notification_sent": False if args.no_notify or args.dry_run else None,
         "caveats": ["命中不等于条款违法，法律定性仍需人工复核",
                     "标签一律来自法院认定、律师核查或监管处罚，未使用模型自评标签",
                     "第三方 PDF 原文不入仓库，只保存指标与来源指纹",
@@ -371,9 +423,10 @@ def main() -> int:
             report.append("| %s | %s | %s | %s | %d |" % (
                 item["source"], item["title"][:48], item.get("pages"),
                 (ocr.get("pages") or 0), len(ocr.get("hits") or [])))
-        (REPORTS / ("collector_%s.md" % today)).write_bytes("\n".join(report).encode("utf-8"))
-        notify("合同语料采集：新增 %d 份扫描件，OCR 完成，现行规则命中 %d 处。细节在 docs/reports/collector_%s.md"
-               % (len(run["scanned_new"]), hits_total, today))
+        (REPORTS / ("collector_%s_%s.md" % (today, label))).write_bytes("\n".join(report).encode("utf-8"))
+        if not args.no_notify:
+            notify("合同语料采集：新增 %d 份扫描件，OCR 完成，现行规则命中 %d 处。细节在本轮采集报告。"
+                   % (len(run["scanned_new"]), hits_total))
     print(json.dumps({"stage": "done", "scanned_new": len(run["scanned_new"]),
                       "text_docs": len(run["text_docs"]), "hits": hits_total,
                       "errors": len(run["errors"])}, ensure_ascii=False), flush=True)

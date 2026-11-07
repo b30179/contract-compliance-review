@@ -1,0 +1,418 @@
+{
+  "status": "PASS",
+  "checked_references": 1580,
+  "active_errors": [],
+  "historical_issues": [
+    {
+      "document": "docs/plans/毕设-W13-Codex-开工指令-2026-11-06.md",
+      "line": 24,
+      "reference": "docs/design/产品工作台改造版说明.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 42,
+      "reference": "scripts/_check_docx_tables_20261107.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 74,
+      "reference": "scripts/container_entrypoint.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 75,
+      "reference": "scripts/w4_reverify.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 75,
+      "reference": "scripts/_w4_crossday_e2e.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 75,
+      "reference": "docs/reports/W5_family_split.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 76,
+      "reference": "src/api/app.py",
+      "referenced_lines": [
+        85,
+        93
+      ],
+      "file_lines": 83,
+      "kind": "line_out_of_range",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 54,
+      "reference": "src/database.py",
+      "referenced_lines": [
+        49
+      ],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 56,
+      "reference": "docs/reports/W15_迁移校验改造_20261107.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 67,
+      "reference": "scripts/w15_mysql_e2e.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 73,
+      "reference": "docs/reports/W15_MySQL端到端写入回归_20261107.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/reports/W10_交叉审核报告.md",
+      "line": 135,
+      "reference": "scripts/container_entrypoint.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 10,
+      "reference": "scripts/container_entrypoint.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 11,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 12,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 13,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W5_round1_report.md",
+      "line": 230,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W7_round1_report.md",
+      "line": 241,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W8_plan_review.md",
+      "line": 11,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    }
+  ],
+  "non_concrete_patterns": [
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 41,
+      "reference": "docs/reports/*.md"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 41,
+      "reference": "docs/plans/*.md"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 14,
+      "reference": "scripts/w14_*.py"
+    }
+  ],
+  "missing_file": [
+    {
+      "document": "docs/plans/毕设-W13-Codex-开工指令-2026-11-06.md",
+      "line": 24,
+      "reference": "docs/design/产品工作台改造版说明.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 42,
+      "reference": "scripts/_check_docx_tables_20261107.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 74,
+      "reference": "scripts/container_entrypoint.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 75,
+      "reference": "scripts/w4_reverify.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 75,
+      "reference": "scripts/_w4_crossday_e2e.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 75,
+      "reference": "docs/reports/W5_family_split.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 54,
+      "reference": "src/database.py",
+      "referenced_lines": [
+        49
+      ],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 56,
+      "reference": "docs/reports/W15_迁移校验改造_20261107.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 67,
+      "reference": "scripts/w15_mysql_e2e.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 73,
+      "reference": "docs/reports/W15_MySQL端到端写入回归_20261107.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    },
+    {
+      "document": "docs/reports/W10_交叉审核报告.md",
+      "line": 135,
+      "reference": "scripts/container_entrypoint.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 10,
+      "reference": "scripts/container_entrypoint.py",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 11,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 12,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W14_历史遗留引用清理_20261107.md",
+      "line": 13,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W5_round1_report.md",
+      "line": 230,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W7_round1_report.md",
+      "line": 241,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    },
+    {
+      "document": "docs/reports/W8_plan_review.md",
+      "line": 11,
+      "reference": "docs/W4-问题清单-2026-10-28.md",
+      "referenced_lines": [],
+      "file_lines": null,
+      "kind": "missing_file",
+      "classification": "historical",
+      "reason": "文档已逐项注明历史引用，不是当前执行入口"
+    }
+  ],
+  "line_out_of_range": [
+    {
+      "document": "docs/plans/毕设-W14-Codex-开工指令-2026-11-07.md",
+      "line": 76,
+      "reference": "src/api/app.py",
+      "referenced_lines": [
+        85,
+        93
+      ],
+      "file_lines": 83,
+      "kind": "line_out_of_range",
+      "classification": "historical",
+      "reason": "指令中的历史引用或待处理目标，单列供追溯；不当作现行源码存在断言"
+    }
+  ]
+}

@@ -76,6 +76,8 @@ if not defined CONTRACT_REVIEW_HOST set "CONTRACT_REVIEW_HOST=127.0.0.1"
 
 rem ---- preflight: database / JWT / OCR / bind address ----
 "%~dp0.venv\Scripts\python.exe" -B scripts\preflight_env.py
+rem Numbers verification is opt-in; failure stops before any database preparation.
+if "%CONTRACT_REVIEW_VERIFY_NUMBERS%"=="1" if errorlevel 1 exit /b 1
 rem ---- prepare database (create schema + migrate) before serving ----
 "%~dp0.venv\Scripts\python.exe" -B scripts\prepare_database.py
 

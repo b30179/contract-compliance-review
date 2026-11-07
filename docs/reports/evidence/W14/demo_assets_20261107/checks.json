@@ -1,0 +1,251 @@
+{
+  "status": "PARTIAL",
+  "cpu_before_pct": 26.95,
+  "port": 17866,
+  "pages": [
+    {
+      "page": "dashboard",
+      "label": "工作台总览",
+      "route": "/ui/01-dashboard/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "dashboard.png",
+      "sha256": "9614ff3144cd24a94023d9948bbed146023d08975b21de817e203f79ee4abeee",
+      "timestamp": "2026-11-07T20:15:26.745384+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "upload",
+      "label": "上传审查",
+      "route": "/ui/02-upload/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "upload.png",
+      "sha256": "4c77b60cc2b4fbd745252bfd80cb4fd9f115eda27b9e957b8dec85486be61253",
+      "timestamp": "2026-11-07T20:15:30.908014+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "review",
+      "label": "审查原文",
+      "route": "/ui/03-review/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "review.png",
+      "sha256": "e974c8a0986ec3a1fad97cf0b81e1893c30d7d0979edb4c7083652390800ea5f",
+      "timestamp": "2026-11-07T20:15:33.480976+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns",
+      "ocr_recheck": {
+        "scale": 1.5,
+        "pii_count": 0,
+        "pii_types": [],
+        "token_count": 0,
+        "same_engine": "RapidOCR; scale changed, not an independent human review"
+      }
+    },
+    {
+      "page": "collaboration",
+      "label": "协作审查",
+      "route": "/ui/04-collaboration/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "collaboration.png",
+      "sha256": "83580c4aa5e1f2a65d01d3463b48dde863b46c3292e8d0dd1225bb3eb43dca99",
+      "timestamp": "2026-11-07T20:15:35.962210+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "report",
+      "label": "合规报告",
+      "route": "/ui/05-report/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "report.png",
+      "sha256": "050d2cd9b87cad25c75805b2cadcb23313837b5a348b5b4fb024fe03324ebfa6",
+      "timestamp": "2026-11-07T20:15:38.149383+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns",
+      "ocr_recheck": {
+        "scale": 1.5,
+        "pii_count": 0,
+        "pii_types": [],
+        "token_count": 0,
+        "same_engine": "RapidOCR; scale changed, not an independent human review"
+      }
+    },
+    {
+      "page": "version-diff",
+      "label": "版本对比",
+      "route": "/ui/06-version-diff/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "version-diff.png",
+      "sha256": "984b381fe62aaccb2870a4d95c86b603a2d8dee9af3aa29e37e0fcf653508928",
+      "timestamp": "2026-11-07T20:15:43.006108+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "analytics",
+      "label": "审查统计",
+      "route": "/ui/07-analytics/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "analytics.png",
+      "sha256": "9391a10c1244f6ac0689841e63a9afd838bc7a7c54d83dd8cacdf30f82f563ad",
+      "timestamp": "2026-11-07T20:15:44.746677+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "auth-library",
+      "label": "合同资料库",
+      "route": "/ui/08-auth-library/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "auth-library.png",
+      "sha256": "c365a747649387f404f80c3332bac3e73e9d84eda22c788396b8624111425f26",
+      "timestamp": "2026-11-07T20:15:47.409691+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "obligation",
+      "label": "履约提醒",
+      "route": "/ui/09-obligation/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "obligation.png",
+      "sha256": "4e55898af85f49d8988e718169002643de01c458da461e0715aa90dc0e91de3d",
+      "timestamp": "2026-11-07T20:15:49.958376+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns"
+    },
+    {
+      "page": "human-review",
+      "label": "人工复核",
+      "route": "/ui/10-human-review/",
+      "resolution": {
+        "width": 1360,
+        "height": 820
+      },
+      "sensitive_text_found": false,
+      "sensitive_types": [],
+      "status": "PASS",
+      "file": "human-review.png",
+      "sha256": "01c98e38e958967f3db1f8c54dce487b843eb86d9400b7f2e709baf4c5af8dd3",
+      "timestamp": "2026-11-07T20:15:52.583727+08:00",
+      "address_bar": false,
+      "capture_kind": "page_screenshot",
+      "pixel_pii_count": 0,
+      "pixel_pii_types": [],
+      "pixel_token_count": 0,
+      "pii_scan": "RapidOCR pixel text + find_sensitive + token patterns",
+      "ocr_recheck": {
+        "scale": 1.5,
+        "pii_count": 0,
+        "pii_types": [],
+        "token_count": 0,
+        "same_engine": "RapidOCR; scale changed, not an independent human review"
+      }
+    }
+  ],
+  "address_bar_pages": 0,
+  "seed_data": "两个无个人信息的合成合同版本；人工版本语料为逐字符遮蔽副本，无人工标签",
+  "database_backend": "sqlite_fixture",
+  "production_database_connected": false,
+  "data_indexes_modified": false,
+  "index_directory": "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w14/demo_assets_page_only_20261107/verification-index",
+  "llm_attempted_calls": 0,
+  "browser_requests": "loopback/data/blob only",
+  "limits": [
+    "未带原生截图时为页面级截屏，不含地址栏；没有绘制假地址栏",
+    "原生地址栏由 Computer Use 伴随采集；脚本独立运行不冒称具有该工具接口",
+    "OCR 复检不是人审，自动模式扫描不保证识别所有敏感信息"
+  ]
+}

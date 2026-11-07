@@ -1,0 +1,42 @@
+{
+ "date": "2026-11-07",
+ "started": "2026-11-07T20:41:03",
+ "keywords": [
+  "采购合同",
+  "重大合同",
+  "服务合同",
+  "框架协议",
+  "补充协议",
+  "销售合同"
+ ],
+ "scanned_new": [
+  {
+   "source": "futian_government_public_contract",
+   "category": "government_procurement",
+   "document_kind": "public_disclosed_contract_existing_W12_source",
+   "title": "福田街道政府购买服务公开合同（W12 已有来源，非新增独立评测样本）",
+   "method": "GET government HTTPS public attachment; existing W12 source, no WAF bypass",
+   "entry_url": "https://www.szft.gov.cn/bmxx/qftjdbsc/tzgg/post_9039847.html",
+   "url": "https://www.szft.gov.cn/attachment/0/811/811307/9039847.pdf",
+   "sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+   "pages": 5,
+   "text_chars": 0,
+   "local": "D:\\Yuki\\logs\\w14_collector\\20261107_204101_903421\\pool\\177eaf99adb2a4ca_20261107_204103_217194.pdf",
+   "collected": "2026-11-07"
+  }
+ ],
+ "text_docs": [],
+ "errors": [],
+ "duplicate_docs": [
+  {
+   "url": "https://life.cpic.com.cn/upload/resources/file/2025/07/31/88371.pdf",
+   "sha256": "b18033b3efe10bc61af514f341d79f194e251e9736e6617edcb03ba2395d05bc",
+   "source": "cpic_official_terms"
+  }
+ ],
+ "sources": "extensions",
+ "state_seed_sha256": "2c72a43bbc03e7bb2c00179cba3af555034ecbdb28031cc0ba86bc0e201b30dd",
+ "notify_enabled": false,
+ "policy_terms": [],
+ "finished": "2026-11-07T20:41:04"
+}
