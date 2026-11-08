@@ -1,0 +1,9 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m pytest -q",
+  "head": "W18 整轮（Codex 已提交 44a9d2a + 25ac0e4，Yuki 独立复验）",
+  "summary": "937 passed, 261 subtests passed in 242.43s (0:04:02)",
+  "exit_code": 0,
+  "recorded_at": "2026-11-08T13:33:57.110493+00:00",
+  "note": "基线 B=874（HEAD a529a3f）；W18 后 937 passed / 261 subtests / 0 failed。数字核对 43/41/0/2 PASS（ci_local --only numbers，0.430s）。硬约束：RULES 五条与权重等级未动、requirements.txt 未改、src/services/llm.py 未改、src/persistence/{models,database,schema}.py 未改（无新表/新列/未改 schema_migrations）；repository.py 仅 save_obligation 增加 candidate_key 幂等参数；无 PDF/图片入库；未 push。",
+  "log_sha256": "7441ccf7f22bc25a42300936a112f235ffb027d53a4a471e47a885bc6c68b511"
+}
