@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-11-08T15:55:15.900381+08:00",
+  "command": [
+    "scripts/w16_advisory_ui_probe.py",
+    "--out-dir",
+    "docs/reports/evidence/W16/llm_preflight_20261108/ui_final"
+  ],
+  "run_type": "synthetic_ui_fixture_not_model_output",
+  "llm_enabled": false,
+  "key_configured": false,
+  "model_requests": 0,
+  "checks": [
+    "closed_slot_and_synthetic_item_visible",
+    "adopted_clicked",
+    "rejected_clicked",
+    "exact_original_evidence_highlighted",
+    "decision_restored_in_same_browser_session",
+    "server_review_unchanged_after_choices"
+  ],
+  "exit_code": 0,
+  "server_stopped": true,
+  "finished_at": "2026-11-08T15:55:24.422751+08:00",
+  "file_sha256": {
+    "suggestions.html": "33677b7061cf1754622f8952308b55e7514a5e61cc6b941192c862d3eac043b2"
+  }
+}

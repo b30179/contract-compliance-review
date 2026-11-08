@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-11-08T15:53:38.176221+08:00",
+  "checks": [
+    {
+      "name": "provider",
+      "status": "default",
+      "value": "deepseek",
+      "missing": "",
+      "advice": "按作者另行授权选择提供商；默认deepseek，不自动换供应商。"
+    },
+    {
+      "name": "base_url",
+      "status": "default",
+      "value": "https://api.deepseek.com",
+      "missing": "",
+      "advice": "沿用src/services/llm.py的既有白名单；DeepSeek还需AUTHORIZATION_SCOPE=W3.1。"
+    },
+    {
+      "name": "model",
+      "status": "default",
+      "value": "deepseek-flash",
+      "missing": "",
+      "advice": "沿用src/services/llm.py的既有白名单；DeepSeek还需AUTHORIZATION_SCOPE=W3.1。"
+    },
+    {
+      "name": "key_placeholder",
+      "status": "missing",
+      "value": "变量名不存在",
+      "missing": "作者另行配置专用key",
+      "advice": "不要把key发到聊天或写入证据；本体检不会配key或核验有效性。"
+    },
+    {
+      "name": "budget_cny",
+      "status": "missing_or_invalid",
+      "value": null,
+      "missing": "有效且单独授权的金额上限",
+      "advice": "既有上限为2元；先取得作者授权，不因体检而启用。"
+    },
+    {
+      "name": "max_requests",
+      "status": "missing_or_invalid",
+      "value": null,
+      "missing": "有效且单独授权的次数上限",
+      "advice": "既有范围1至5次；不得重置历史账本以续额度。"
+    },
+    {
+      "name": "ledger_directory",
+      "status": "ok",
+      "value": {
+        "relative_path": ".runtime/llm-w3.1-deepseek",
+        "exists": true,
+        "content_read": false
+      },
+      "missing": "",
+      "advice": "仅检查位置和存在性，不创建目录，不读写账本；实际目录由既有LLMConfig决定。"
+    },
+    {
+      "name": "authorization",
+      "status": "closed",
+      "value": {
+        "enabled": false,
+        "approved": false,
+        "scope_matches": false
+      },
+      "missing": "尚无本轮启用授权",
+      "advice": "由作者另行决定；本脚本不变更ENABLED/APPROVED/授权范围。"
+    }
+  ],
+  "network_requests": 0,
+  "key_value_read": false,
+  "ledger_writes": 0,
+  "configuration_writes": 0,
+  "enabled": false,
+  "approved": false,
+  "policy_satisfied": false,
+  "message": "未启用（作者未开启）",
+  "scope": "只检查当前进程环境，不加载.env、不验证凭据或额度余额、不保证供应商可用。"
+}

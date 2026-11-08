@@ -1,0 +1,15 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w16_llm_preflight.py",
+    "tests/test_w16_advisory_ui.py",
+    "tests/test_w4_readiness_ui.py"
+  ],
+  "actual_summary": "1 failed, 26 passed, 21 subtests passed in 15.50s",
+  "failure": "test_ledger_outside_runtime_is_rejected",
+  "cause": "pytest tmp_path位于项目.runtime，原夹具outside仍在.runtime内；已把测试项目根设为tmp_path/project，以真实表达越界，不改旧测试或产品判据。"
+}

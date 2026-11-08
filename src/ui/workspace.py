@@ -12,6 +12,7 @@ import gradio as gr
 
 from src.ui.app import collaboration_view, report_layers, report_view
 from src.ui.layout import NAVIGATION, design_shell
+from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 PAGE_PATHS = {key: path for key, path, _ in NAVIGATION}
@@ -396,7 +397,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             with gr.Row(elem_classes="od-review-grid"):
                 with gr.Column(elem_classes="od-panel", min_width=0):
                     gr.Markdown("## 合同原文")
-                    document = gr.HTML(pending(), elem_id="review-document", elem_classes="od-html")
+                    document = gr.HTML(pending(), elem_id="review-document", elem_classes="od-html",
+                                       js_on_load=ORIGINAL_POSITION_JS)
                 with gr.Column(min_width=0, elem_classes="od-side-stack"):
                     with gr.Column(elem_classes="od-panel"):
                         gr.Markdown("## 执行状态")
@@ -419,7 +421,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return waiting, notice(message), notice("当前没有已读取的规则信号。"), {}
                 view = report_view(result)
                 rule = result.get("rule_result") or {}
-                content = (template_blank_notice(result) + '<pre class="document-scroll" tabindex="0" aria-label="合同原文">' + text(view.preview) + '</pre>'
+                content = (template_blank_notice(result) + render_original(result, request.query_params or {})
                            + review_actions(view.review_id, (("report", "打开本次报告"), ("collaboration", "查看协作结果"))))
                 phases = (("条款抽取", "extraction_result"), ("合规校验", "compliance_result"), ("报告生成", "report_result"))
                 states = table(["阶段", "状态"], [[label, (rule.get(key) or {}).get("status")] for label, key in phases],
@@ -498,7 +500,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 with gr.Tab("模型建议", id="suggestions"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
                         llm_summary = gr.Markdown()
-                        suggestions = gr.HTML(pending(), elem_id="workspace-report-llm", elem_classes="od-html")
+                        suggestions = gr.HTML(render_advisory({}), elem_id="workspace-report-llm", elem_classes="od-html",
+                                              js_on_load=ADVISORY_ACTIONS_JS)
                         differences = gr.HTML(elem_classes="od-html")
                 with gr.Tab("报告正文", id="document"):
                     markdown = gr.Markdown(sanitize_html=True, latex_delimiters=[], elem_classes=["od-panel", "od-report-body"],
@@ -517,14 +520,14 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     message = "审查记录读取失败：" + error.message
                     waiting = empty("审查记录读取失败", error.message)
                     return (text(message), waiting, {"status": "unavailable", "message": error.message},
-                            "审查结果尚未取得。", waiting, "当前未取得模型调用记录。", waiting, "",
+                            "审查结果尚未取得。", waiting, "当前未取得模型调用记录。", render_advisory({}), "",
                             text(message), "", gr.Checkbox(value=False, interactive=False), "", "",
                             gr.Button(interactive=False), "")
                 if not result:
                     title, message = _missing_review(facade)
                     waiting = empty(title, message, upload=title == "暂无当前审查结果")
                     return (message, waiting, {}, "审查结果尚未取得。", waiting,
-                            "当前未取得模型调用记录。", waiting, "", message, "",
+                            "当前未取得模型调用记录。", render_advisory({}), "", message, "",
                             gr.Checkbox(value=False, interactive=False), "", "", gr.Button(interactive=False), "")
                 view, layer = report_view(result), report_layers(result)
                 headers = ["条款", "类别", "原文", "规则信号", "命中规则", "复核意见"]
@@ -536,8 +539,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         table(headers, layer.raw_rows, kind="clause", risk_column=3, message="未返回原始规则条款。"), layer.raw_json,
                         layer.filter_summary, table(headers, view.clause_rows, kind="clause", risk_column=3,
                                                     message="展示范围内没有已校验条款。"), view.llm_metadata,
-                        table(["条款", "建议类别", "建议等级", "原文证据", "复核建议", "候选法条"], view.llm_rows,
-                              risk_column=2, message="本次未返回模型建议。"),
+                        render_advisory(result),
                         ('<h3 class="od-result-detail">与规则结果的差异</h3>'
                          + table(["条款", "原规则", "展示", "模型", "复核说明"], layer.differences))
                         if layer.differences else "", view.markdown,
