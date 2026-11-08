@@ -31,6 +31,7 @@ class WorkspaceFacade:
         self._recent: dict[Principal, list[str]] = {}
         self._pending: dict[str, dict] = {}
         self.persistence_metrics: dict[str, dict] = {}
+        self.human_review_store = None
 
     @staticmethod
     def _cookies(request) -> dict:
@@ -172,6 +173,41 @@ class WorkspaceFacade:
             latest = max(reviews, key=lambda value: value.get("created_at_utc") or "")
             return self.repository.get_review(latest["review_id"], principal)
         return None
+
+    def _adoption_store(self):
+        if self.human_review_store is None:
+            from src.services.human_review import HumanReviewStore
+            self.human_review_store = HumanReviewStore()
+        return self.human_review_store
+
+    def adoption_history(self, request, review_id):
+        self.get_review(request, review_id)
+        actor = self.principal(request, allow_fallback=True)
+        if actor.kind != 'user':
+            return {'records': [], 'revision': 'login_required', 'skipped_rows': [],
+                    'human_review_completed': False, 'message': '登录后可回看和导出自己的建议采纳台账。'}
+        return self._adoption_store().read_adoptions(actor, review_id)
+
+    def save_adoption(self, request, review_id, suggestion_id, decision):
+        from src.services.llm import LLMConfig
+        config = LLMConfig.from_environment(read_key=False)
+        if not config.enabled or not config.approved or config.approval_problem():
+            raise StoreError(403, 'llm_adoption_disabled', 'LLM未启用或授权配置不满足要求，未写入建议采纳台账。')
+        result = self.get_review(request, review_id)
+        actor = self.principal(request, allow_fallback=True)
+        try:
+            return self._adoption_store().save_adoption(result, suggestion_id, decision, actor, config=config)
+        except ValueError as error:
+            raise StoreError(422, 'adoption_invalid', str(error)) from None
+        except OSError:
+            raise StoreError(503, 'adoption_unavailable', '采纳台账暂不可写；结果未确认，请刷新核对，未将未知结果标为成功。') from None
+
+    def export_adoptions(self, request, review_id):
+        self.get_review(request, review_id)
+        actor = self.principal(request, allow_fallback=True)
+        if actor.kind != 'user':
+            raise StoreError(401, 'adoption_login_required', '请登录后导出自己的建议采纳台账。')
+        return self._adoption_store().export_adoptions(actor, review_id)
 
     def library(self, request, query="", contract_type="", date_from="", date_to=""):
         health = self.database.health()

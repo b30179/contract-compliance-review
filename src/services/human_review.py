@@ -1,4 +1,4 @@
-"""Human-entered evaluation labels. Loading/scoring never creates a file."""
+"""Human gold labels and separate suggestion actions; loading/scoring never writes."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict
@@ -15,6 +15,8 @@ import re
 import tempfile
 import threading
 from zipfile import ZIP_DEFLATED, ZipFile
+from urllib.parse import urlencode
+from uuid import uuid4
 
 from src.runtime import ROOT
 
@@ -79,9 +81,124 @@ def _lock_path(path):
     return ROOT / '.runtime/locks/human-review' / (hashlib.sha256(identity.encode('utf-8')).hexdigest() + '.lock')
 
 
+ADOPTION_LOG = ROOT / 'data/eval/w17_llm_adoptions.jsonl'
+ADOPTION_FIELDS = ('record_id', 'record_kind', 'review_id', 'suggestion_id', 'clause_index',
+                   'suggestion_summary', 'evidence', 'evidence_sha256', 'source_text_sha256',
+                   'source_ref', 'source_start', 'source_end', 'model', 'review_created_at_utc',
+                   'recorded_at_utc', 'decision', 'operator_id', 'operator_kind',
+                   'human_review_completed', 'previous_record_id')
+
+
+def _adoption_actor(actor):
+    if (getattr(actor, 'kind', None) != 'user' or not isinstance(getattr(actor, 'id', None), str)
+            or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', actor.id)):
+        raise ValueError('请先登录，再保存或读取自己的建议采纳记录。')
+    return hashlib.sha256(('user:' + actor.id).encode('utf-8')).hexdigest()
+
+
+def _adoption_time(value):
+    try:
+        stamp = datetime.fromisoformat(value)
+        return stamp.astimezone(timezone.utc).isoformat() if stamp.tzinfo else ''
+    except (ValueError, TypeError):
+        return ''
+
+
+def _redact_adoption(value):
+    from scripts.w13_desensitize import find_sensitive
+    chars = list(value)
+    spans = [(start, end) for start, end, _ in find_sensitive(value)]
+    for pattern in (r'\bsk-[A-Za-z0-9_-]{12,}', r'\beyJ[\w-]+\.[\w-]+\.[\w-]+',
+                    r'(?i)\bBearer\s+[^\s,;<>]+',
+                    r'(?:[¥￥]\s*\d[\d,.]*|\d[\d,.]*(?:万|亿)?元|\d+(?:\.\d+)?[%％])'):
+        spans.extend(match.span() for match in re.finditer(pattern, value))
+    for start, end in spans:
+        chars[start:end] = ['■'] * (end - start)
+    return ''.join(chars)
+
+
+def _validate_adoption_row(row):
+    if not isinstance(row, dict) or set(row) != set(ADOPTION_FIELDS):
+        raise ValueError('采纳记录字段不匹配。')
+    if (row['record_kind'] != 'llm_suggestion_adoption' or row['decision'] not in {'adopted', 'rejected'}
+            or row['operator_kind'] != 'user' or row['human_review_completed'] is not False):
+        raise ValueError('采纳来源或动作无效。')
+    for field in ('record_id', 'review_id', 'suggestion_id', 'model', 'operator_id', 'evidence', 'suggestion_summary'):
+        if not isinstance(row[field], str) or not row[field] or len(row[field]) > 5000:
+            raise ValueError('采纳标识或文本无效。')
+    if not re.fullmatch(r'[a-f0-9]{32}', row['record_id']):
+        raise ValueError('记录ID无效。')
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', row['review_id']):
+        raise ValueError('审查ID无效。')
+    for field in ('operator_id', 'evidence_sha256', 'source_text_sha256'):
+        if not isinstance(row[field], str) or not re.fullmatch(r'[a-f0-9]{64}', row[field]):
+            raise ValueError('采纳来源摘要无效。')
+    if (type(row['clause_index']) is not int or row['clause_index'] < 0
+            or type(row['source_start']) is not int or type(row['source_end']) is not int
+            or not 0 <= row['source_start'] < row['source_end']
+            or row['source_end'] - row['source_start'] != len(row['evidence'])
+            or row['source_ref'] != 'review.rule_result.text'):
+        raise ValueError('采纳证据位置无效。')
+    if not re.fullmatch(re.escape(row['review_id']) + r':[a-f0-9]{24}', row['suggestion_id']):
+        raise ValueError('建议标识无效。')
+    previous = row['previous_record_id']
+    if not isinstance(previous, str) or (previous and not re.fullmatch(r'[a-f0-9]{32}', previous)):
+        raise ValueError('采纳历史来源无效。')
+    if not isinstance(row['review_created_at_utc'], str) or (row['review_created_at_utc'] and not _adoption_time(row['review_created_at_utc'])):
+        raise ValueError('审查来源时间无效。')
+    if not _adoption_time(row['recorded_at_utc']):
+        raise ValueError('采纳记录时间无效。')
+
+
+def _adoption_integer(value):
+    return type(value) is int and value >= 0
+
+
+def advisory_items(result, *, persistent=False):
+    """Offsets are original Unicode [start,end); initial choices are unconfirmed until an explicit save."""
+    llm = result.get('llm_result') or {}
+    if llm.get('status') != 'success':
+        return []
+    rule = result.get('rule_result') or {}
+    clauses = (rule.get('extraction_result') or {}).get('clauses') or rule.get('clauses') or []
+    original = rule.get('text') or ''
+    review_id = str(result.get('review_id') or '')
+    items = []
+    for suggestion in llm.get('suggestions') or []:
+        index, evidence = suggestion.get('clause_index'), suggestion.get('evidence')
+        if not _adoption_integer(index) or index >= len(clauses) or not isinstance(evidence, str) or not evidence:
+            continue
+        clause = clauses[index]
+        if not isinstance(clause, dict):
+            continue
+        fragment, offset = clause.get('text', ''), clause.get('start_offset')
+        if not isinstance(fragment, str) or not isinstance(original, str):
+            continue
+        found = fragment.find(evidence)
+        if found < 0:
+            continue
+        located = (_adoption_integer(offset) and original[offset:offset + len(fragment)] == fragment and bool(review_id))
+        start = offset + found if located else None
+        end = start + len(evidence) if located else None
+        identity = hashlib.sha256(json.dumps([review_id, index, evidence, suggestion.get('opinion')],
+                                             ensure_ascii=False).encode()).hexdigest()[:24]
+        query = {'review_id': review_id, 'clause_index': index, 'evidence_start': start, 'evidence_end': end}
+        items.append({'id': review_id + ':' + identity, 'clause_index': index,
+                      'opinion': str(suggestion.get('opinion') or '待人工复核'), 'evidence': evidence,
+                      'suggested_type': str(suggestion.get('suggested_type') or '未建议'),
+                      'risk_level': str(suggestion.get('risk_level') or '未判定'),
+                      'law_record_ids': list(suggestion.get('law_record_ids') or []),
+                      'evidence_start': start, 'evidence_end': end,
+                      'source_href': '/ui/03-review/?' + urlencode(query) if located else None,
+                      'confirmation': '待人工确认', 'decision': None,
+                      'decision_storage': 'human_review_ledger' if persistent else 'browser_session_only', 'persisted': False})
+    return items
+
+
 class HumanReviewStore:
-    def __init__(self, dataset=DATASET, csv_path=HUMAN_CSV):
+    def __init__(self, dataset=DATASET, csv_path=HUMAN_CSV, *, adoption_path=ADOPTION_LOG):
         self.dataset_path = Path(dataset); self.csv_path = Path(csv_path)
+        self.adoption_path = Path(adoption_path)
         raw = self.dataset_path.read_bytes(); self.dataset_sha = hashlib.sha256(raw).hexdigest()
         data = json.loads(raw); self.cases = {c['id']: c for c in data['cases']}
         self.edits = {e['edit_id']: (c, e) for c in data['cases'] for e in c['oracle']}
@@ -318,3 +435,100 @@ class HumanReviewStore:
                     reviewer_distribution=reviewers, agreement=agreement, metrics=metrics,cases=evaluated,
                     skipped_rows=len(skipped), skipped_row_reasons=skipped,
                     scope='范围指标按每条最新提交计算。判定一致率以至少两人各自完成的同一版本对为分母。')
+
+
+    def read_adoptions(self, actor, review_id=None):
+        actor_id = _adoption_actor(actor)
+        if not self.adoption_path.exists():
+            return {'records': [], 'revision': 'missing', 'skipped_rows': [],
+                    'human_review_completed': False, 'message': '暂无模型建议采纳记录。'}
+        try:
+            raw = self.adoption_path.read_bytes()
+        except OSError:
+            return {'records': [], 'revision': 'unavailable', 'skipped_rows': [],
+                    'human_review_completed': False, 'message': '建议采纳台账暂不可读，未写入任何记录。'}
+        records, skipped = [], []
+        for number, line in enumerate(raw.splitlines(), start=1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line.decode('utf-8'))
+                _validate_adoption_row(row)
+            except (ValueError, TypeError, KeyError, UnicodeError):
+                skipped.append({'line': number, 'reason': '记录结构或来源无效；已跳过，原文件保留。'})
+                continue
+            if row['operator_id'] != actor_id or (review_id is not None and row['review_id'] != review_id):
+                continue
+            row = dict(row)
+            for field in ('suggestion_summary', 'evidence', 'model'):
+                row[field] = _redact_adoption(row[field])
+            records.append(row)
+        return {'records': records, 'revision': hashlib.sha256(raw).hexdigest(), 'skipped_rows': skipped,
+                'human_review_completed': False,
+                'message': '模型建议采纳记录独立留痕，不等于人工已复核，不进入人工金标准或完成组数。'}
+
+    def save_adoption(self, result, suggestion_id, decision, actor, *, config=None):
+        from src.services.llm import LLMConfig
+        config = config or LLMConfig.from_environment(read_key=False)
+        if not config.enabled or not config.approved or config.approval_problem():
+            raise ValueError('LLM未启用或授权配置不满足要求，未写入建议采纳台账。')
+        actor_id = _adoption_actor(actor)
+        if not isinstance(decision, str) or decision not in {'adopted', 'rejected'}:
+            raise ValueError('建议动作只能是采纳或不采纳。')
+        item = next((item for item in advisory_items(result, persistent=True)
+                     if item['id'] == suggestion_id), None)
+        if item is None or item['source_href'] is None:
+            raise ValueError('建议或精确原文位置不可核验，未写入台账。')
+        model = (result.get('llm_result') or {}).get('model')
+        if not isinstance(model, str) or not model.strip() or len(model) > 200:
+            raise ValueError('本次响应未提供可追溯模型标识，未用配置模型冒充。')
+        original = (result.get('rule_result') or {}).get('text') or ''
+        row = {'record_id': uuid4().hex, 'record_kind': 'llm_suggestion_adoption',
+               'review_id': str(result.get('review_id') or ''), 'suggestion_id': item['id'],
+               'clause_index': item['clause_index'],
+               'suggestion_summary': _redact_adoption(item['opinion'])[:800],
+               'evidence': _redact_adoption(item['evidence']),
+               'evidence_sha256': hashlib.sha256(item['evidence'].encode('utf-8')).hexdigest(),
+               'source_text_sha256': hashlib.sha256(original.encode('utf-8')).hexdigest(),
+               'source_ref': 'review.rule_result.text', 'source_start': item['evidence_start'],
+               'source_end': item['evidence_end'], 'model': _redact_adoption(model),
+               'review_created_at_utc': _adoption_time(result.get('created_at_utc')),
+               'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
+               'decision': decision, 'operator_id': actor_id, 'operator_kind': 'user',
+               'human_review_completed': False, 'previous_record_id': ''}
+        _validate_adoption_row(row)
+        self.adoption_path.parent.mkdir(parents=True, exist_ok=True)
+        with _write_lock(self.adoption_path):
+            history = self.read_adoptions(actor, row['review_id'])
+            if history['revision'] == 'unavailable':
+                raise ValueError('建议采纳台账暂不可读，未追加记录。')
+            previous = next((entry for entry in reversed(history['records'])
+                             if entry['suggestion_id'] == suggestion_id), None)
+            if previous and previous['decision'] == decision:
+                return {'created': False, 'record': previous, 'history': history}
+            row['previous_record_id'] = previous['record_id'] if previous else ''
+            # Preserve every prior byte, including malformed rows. A damaged tail
+            # is separated before appending, never silently rewritten or deleted.
+            needs_separator = self.adoption_path.exists() and self.adoption_path.stat().st_size > 0
+            if needs_separator:
+                with self.adoption_path.open('rb') as stream:
+                    stream.seek(-1, os.SEEK_END)
+                    needs_separator = stream.read(1) != b'\n'
+            with self.adoption_path.open('ab') as stream:
+                if needs_separator:
+                    stream.write(b'\n')
+                stream.write((json.dumps(row, ensure_ascii=False, separators=(',', ':')) + '\n').encode('utf-8'))
+                stream.flush()
+                os.fsync(stream.fileno())
+            return {'created': True, 'record': row, 'history': self.read_adoptions(actor, row['review_id'])}
+
+    def export_adoptions(self, actor, review_id=None):
+        history = self.read_adoptions(actor, review_id)
+        package = {**history, 'record_kind': 'llm_suggestion_adoption',
+                   'scope': '当前登录用户的模型建议采纳日志；不是人工金标准，不计人工复核完成数。'}
+        stream = io.StringIO(newline='')
+        writer = csv.DictWriter(stream, fieldnames=ADOPTION_FIELDS, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows({key: _spreadsheet_text(value) for key, value in row.items()} for row in history['records'])
+        return ((json.dumps(package, ensure_ascii=False, indent=2) + '\n').encode('utf-8'),
+                stream.getvalue().encode('utf-8-sig'))

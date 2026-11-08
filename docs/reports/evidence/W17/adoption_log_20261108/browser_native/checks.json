@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-11-08T17:47:37.069350+08:00",
+  "command": [
+    "scripts/w17_adoption_probe.py",
+    "--out-dir",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_native"
+  ],
+  "run_type": "synthetic_ui_and_sqlite_fixture_not_model_or_human_review",
+  "real_llm_enabled": false,
+  "key_written": false,
+  "model_requests": 0,
+  "configuration_override": "仅本探针进程用构造器夹具模拟已授权条件；不设置真实LLM开关或key",
+  "checks": [
+    "adopted_saved_via_actual_browser_post",
+    "rejected_saved_via_actual_browser_post",
+    "fresh_browser_context_reads_two_file_records",
+    "downloaded_json_csv_complete_and_masked",
+    "human_gold_untouched_and_zero_model_calls"
+  ],
+  "exit_code": 0,
+  "export_responses": [],
+  "export_link": "/api/review/25946807-3ace-4629-9f96-0ded74cda195/adoptions/export",
+  "direct_export_status": 200,
+  "download_request_origins": [
+    "127.0.0.1"
+  ],
+  "server_stopped": true,
+  "actual_llm_enabled_after_fixture": false,
+  "production_log_created": false,
+  "finished_at": "2026-11-08T17:48:21.540718+08:00",
+  "file_sha256": {
+    "export.csv": "f165fdd338d60cbd3d24de7720ca75ca82af6b7c0e29a87ac0516b97499dda80",
+    "export.json": "38607e3f1b707559097e8bdf8f5e467afa2dce4f67a74020d33d916fdf0fd4a8",
+    "history.html": "0f7dc3f6addd1a51ccab2e2c5912e55bf0349605526a4b949c1184d379049b6a"
+  }
+}

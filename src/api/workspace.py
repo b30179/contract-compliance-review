@@ -19,11 +19,12 @@ from src.services.review import ReviewService, ReviewError, MAX_FILE_BYTES
 from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
 
 
-def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True):
+def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None):
     from src.api.app import UploadBodyLimit
     service = service or ReviewService()
     database = database or Database.from_environment()
     facade = WorkspaceFacade(service, database)
+    facade.human_review_store = human_review_store
     from src.notify.service import ReminderService
     scheduler = ReminderService(facade.repository)
 
@@ -109,6 +110,27 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         latest = facade.latest_review(request)
         return {"identity": facade.identity(request), "database": database.health(),
                 "latest_persistence": facade.persistence_metrics.get(latest["review_id"]) if latest else None}
+
+    @app.get('/api/review/{review_id}/adoptions')
+    def adoption_history(request: Request, review_id: str):
+        return facade.adoption_history(request, review_id)
+
+    @app.post('/api/review/{review_id}/adoptions')
+    async def save_adoption(request: Request, review_id: str):
+        try:
+            payload = await request.json()
+        except ValueError:
+            raise StoreError(422, 'adoption_invalid', '建议动作须为JSON对象。') from None
+        if not isinstance(payload, dict) or set(payload) != {'suggestion_id', 'decision'}:
+            raise StoreError(422, 'adoption_invalid', '只接收建议ID与采纳动作；证据和操作者由服务端核验。')
+        return facade.save_adoption(request, review_id, payload['suggestion_id'], payload['decision'])
+
+    @app.get('/api/review/{review_id}/adoptions/export')
+    def export_adoptions(request: Request, review_id: str):
+        from src.services.human_review import annotation_zip
+        json_data, csv_data = facade.export_adoptions(request, review_id)
+        return Response(annotation_zip(json_data, csv_data), media_type='application/zip',
+                        headers={'Content-Disposition': 'attachment; filename="llm-adoption-log.zip"'})
 
     @app.get('/api/ocr/status')
     def get_ocr_status():
@@ -266,7 +288,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         register_font_assets(app)
         from src.ui.layout import SHELL_CSS
         from src.ui.app import THEME
-        pages = build_workspace(facade, include_human_review=True)
+        pages = build_workspace(facade, include_human_review=True, human_review_store=human_review_store)
         for path, blocks in pages.items():
             blocks.queue(default_concurrency_limit=1, max_size=4)
             app = gr.mount_gradio_app(app, blocks, path=path.rstrip("/"), server_name="127.0.0.1",

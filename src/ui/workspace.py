@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from html import escape
 from inspect import signature
+import base64
 import json
 from typing import Any
 from urllib.parse import quote
@@ -39,6 +40,17 @@ def template_blank_notice(result: dict) -> str:
         return ''
     return ('<aside class="od-scope-note od-template-blank" role="status" aria-label="输入充分性提示">'
             '<strong>未填写模板，已跳过实质审查</strong><p>' + text(TEMPLATE_BLANK_NOTICE) + '</p></aside>')
+
+
+def advisory_panel(facade, request, result):
+    history = None
+    if callable(getattr(facade, 'adoption_history', None)):
+        try:
+            history = facade.adoption_history(request, result['review_id'])
+        except Exception:
+            history = {'records': [], 'revision': 'unavailable', 'skipped_rows': [],
+                       'message': '建议采纳台账暂不可读；审查结果仍可查看，未改任何记录。'}
+    return render_advisory(result, history=history)
 
 
 def _readiness(facade, *, start_if_needed=True) -> dict:
@@ -517,6 +529,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         llm_summary = gr.Markdown()
                         suggestions = gr.HTML(render_advisory({}), elem_id="workspace-report-llm", elem_classes="od-html",
                                               js_on_load=ADVISORY_ACTIONS_JS)
+                        adoption_export = gr.Button('导出采纳台账 JSON／CSV', size='sm',
+                                                    elem_id='adoption-export-button')
+                        adoption_download = gr.HTML(elem_id='adoption-export-download', elem_classes='od-html',
+                            js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
                         differences = gr.HTML(elem_classes="od-html")
                 with gr.Tab("报告正文", id="document"):
                     markdown = gr.Markdown(sanitize_html=True, latex_delimiters=[], elem_classes=["od-panel", "od-report-body"],
@@ -554,7 +570,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         table(headers, layer.raw_rows, kind="clause", risk_column=3, message="未返回原始规则条款。"), layer.raw_json,
                         layer.filter_summary, table(headers, view.clause_rows, kind="clause", risk_column=3,
                                                     message="展示范围内没有已校验条款。"), view.llm_metadata,
-                        render_advisory(result),
+                        advisory_panel(facade, request, result),
                         ('<h3 class="od-result-detail">与规则结果的差异</h3>'
                          + table(["条款", "原规则", "展示", "模型", "复核说明"], layer.differences))
                         if layer.differences else "", view.markdown,
@@ -570,6 +586,15 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 _invoke(facade, "get_review", request, selected_review)
                 return protected_link("/api/review/" + quote(selected_review, safe="") + "/report", "下载真实 Markdown 报告")
 
+            def export_adoption_log(selected_review, request: gr.Request):
+                from src.services.human_review import annotation_zip
+                if not selected_review:
+                    raise gr.Error('请先读取当前审查记录。')
+                json_data, csv_data = _invoke(facade, 'export_adoptions', request, selected_review)
+                payload = base64.b64encode(annotation_zip(json_data, csv_data)).decode('ascii')
+                return ('<a class="btn" download="llm-adoption-log.zip" href="data:application/zip;base64,'
+                        + payload + '">下载建议采纳台账（不计人工复核完成数）</a>')
+
             outputs = [summary, raw_table, raw, filtering, shown_table, llm_summary, suggestions, differences,
                        markdown, review_id, confirm, download, risk, export, context_links]
             page.load(load_report, None, outputs, api_name=False)
@@ -577,6 +602,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
             export.click(export_report, [review_id, confirm], download, api_name=False)
+            adoption_export.click(export_adoption_log, review_id, adoption_download, api_name=False)
     pages[PAGE_PATHS["report"]] = page
 
     with _blocks("合同版本对比") as page:

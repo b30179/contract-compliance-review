@@ -1,32 +1,93 @@
-"""模型建议的纯展示契约：原文定位与浏览器会话内选择，不写业务库。"""
+"""模型建议呈现：原文定位、会话预览及经服务端核验的文件台账。"""
 from __future__ import annotations
 
-import hashlib
 from html import escape
-import json
-from urllib.parse import urlencode
+from urllib.parse import quote
 
 from src.services.llm import LLMConfig
+from src.services.human_review import advisory_items
 
 
 ADVISORY_ACTIONS_JS = """
-const paint = (card, decision) => {
+const paint = (card, decision, persisted = false) => {
   card.querySelectorAll('button[data-advisory-action]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.advisoryAction === decision));
   });
   const status = card.querySelector('[data-advisory-decision]');
-  if (status) status.textContent = decision === 'adopted' ? '已采纳（仅当前浏览器会话）'
-    : decision === 'rejected' ? '不采纳（仅当前浏览器会话）' : '待人工确认';
+  if (!status) return;
+  if (persisted && decision) {
+    status.textContent = (decision === 'adopted' ? '模型建议已采纳' : '模型建议不采纳') + '（已入采纳台账；不等于人工已复核）';
+  } else {
+    status.textContent = decision === 'adopted' ? '已采纳（仅当前浏览器会话）'
+      : decision === 'rejected' ? '不采纳（仅当前浏览器会话）' : '待人工确认';
+  }
+};
+const paintHistory = (history) => {
+  const body = element.querySelector('[data-adoption-rows]');
+  if (!body) return;
+  body.replaceChildren();
+  const records = history.records || [];
+  for (const row of [...records].reverse()) {
+    const tr = document.createElement('tr');
+    const values = [row.recorded_at_utc, String(row.clause_index + 1),
+      row.decision === 'adopted' ? '模型建议已采纳' : '模型建议不采纳', row.model,
+      row.operator_id.slice(0, 12) + '（脱敏账户标识）', row.suggestion_summary, row.evidence,
+      String(row.source_start) + '–' + String(row.source_end)];
+    for (const value of values) { const td = document.createElement('td'); td.textContent = value; tr.append(td); }
+    body.append(tr);
+  }
+  if (!records.length) {
+    const tr = document.createElement('tr'); const td = document.createElement('td');
+    td.colSpan = 8; td.textContent = '暂无已入台账的建议动作。'; tr.append(td); body.append(tr);
+  }
+  const status = element.querySelector('[data-adoption-history-status]');
+  if (status) status.textContent = (history.message || '') + ((history.skipped_rows || []).length
+    ? ' 已跳过 ' + history.skipped_rows.length + ' 条损坏行，原文件保留。' : '');
+  element.querySelectorAll('[data-advisory-persist-url]').forEach(card => {
+    const latest = [...records].reverse().find(row => row.suggestion_id === card.dataset.advisoryId);
+    card.dataset.ledgerDecision = latest?.decision || '';
+    paint(card, latest?.decision, Boolean(latest));
+  });
 };
 const restore = () => element.querySelectorAll('[data-advisory-id]').forEach(card => {
+  if (card.dataset.advisoryPersistUrl) {
+    paint(card, card.dataset.ledgerDecision, Boolean(card.dataset.ledgerDecision)); return;
+  }
   try { paint(card, sessionStorage.getItem('contract-advisory:' + card.dataset.advisoryId)); }
   catch (_) { paint(card, null); }
 });
-element.addEventListener('click', event => {
+element.addEventListener('click', async event => {
+  const refresh = event.target.closest('button[data-adoption-refresh]');
+  if (refresh && element.contains(refresh)) {
+    try {
+      const response = await fetch(refresh.dataset.adoptionRefresh, {credentials: 'same-origin'});
+      if (!response.ok) throw new Error();
+      paintHistory(await response.json());
+    } catch (_) {
+      element.querySelector('[data-adoption-history-status]').textContent = '台账暂不可读，请重新登录或稍后刷新；未改任何记录。';
+    }
+    return;
+  }
   const button = event.target.closest('button[data-advisory-action]');
   if (!button || !element.contains(button)) return;
   const card = button.closest('[data-advisory-id]');
   const decision = button.dataset.advisoryAction;
+  if (card.dataset.advisoryPersistUrl) {
+    const controls = card.querySelectorAll('button[data-advisory-action]');
+    controls.forEach(control => { control.disabled = true; });
+    try {
+      const response = await fetch(card.dataset.advisoryPersistUrl, {
+        method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({suggestion_id: card.dataset.advisoryId, decision})
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.record || !payload.history) throw new Error();
+      paintHistory(payload.history);
+    } catch (_) {
+      card.querySelector('[data-advisory-decision]').textContent = '保存失败或结果未确认，请刷新台账核对；本次选择未标记为已入台账。';
+    } finally { controls.forEach(control => { control.disabled = false; }); }
+    return;
+  }
   paint(card, decision);
   try { sessionStorage.setItem('contract-advisory:' + card.dataset.advisoryId, decision); }
   catch (_) { card.querySelector('[data-advisory-decision]').textContent += '；浏览器禁止保存，刷新后不保留'; }
@@ -42,59 +103,56 @@ reveal();
 """
 
 
-def _integer(value):
-    return type(value) is int and value >= 0
+def advice_items(result, *, persistent=False):
+    return advisory_items(result, persistent=persistent)
+
+def render_adoption_history(history, review_id):
+    history = history or {'records': [], 'message': '未读取建议采纳台账。', 'revision': 'not_loaded'}
+    parts = ['<section class="od-panel" aria-label="建议采纳台账"><h3>建议采纳台账（独立于人工金标准）</h3>',
+             '<p class="source-note" data-adoption-history-status>' + escape(history.get('message', ''))
+             + (' 已跳过 ' + str(len(history['skipped_rows'])) + ' 条损坏行，原文件保留。'
+                if history.get('skipped_rows') else '') + '</p>']
+    if review_id and history.get('revision') not in {'login_required', 'not_loaded'}:
+        endpoint = '/api/review/' + quote(str(review_id), safe='') + '/adoptions'
+        parts += ['<div class="od-toolbar"><button type="button" class="btn" data-adoption-refresh="'
+                  + escape(endpoint, quote=True) + '">刷新采纳台账</button></div>']
+    parts.append('<div class="data-table-wrap"><table class="data-table"><thead><tr>'
+                 + ''.join('<th scope="col">' + label + '</th>' for label in
+                           ('记录时间', '条款', '建议动作', '实际模型', '操作账户', '建议摘要', '脱敏证据', '原文偏移'))
+                 + '</tr></thead><tbody data-adoption-rows>')
+    rows = history.get('records') or []
+    for row in reversed(rows):
+        values = (row['recorded_at_utc'], str(row['clause_index'] + 1),
+                  '模型建议已采纳' if row['decision'] == 'adopted' else '模型建议不采纳', row['model'],
+                  row['operator_id'][:12] + '（脱敏账户标识）', row['suggestion_summary'], row['evidence'],
+                  str(row['source_start']) + '–' + str(row['source_end']))
+        parts.append('<tr>' + ''.join('<td>' + escape(value) + '</td>' for value in values) + '</tr>')
+    if not rows:
+        parts.append('<tr><td colspan="8">暂无已入台账的建议动作。</td></tr>')
+    parts.append('</tbody></table></div></section>')
+    return ''.join(parts)
 
 
-def advice_items(result):
-    """Offsets are original Unicode [start,end); decisions are deliberately not server records."""
-    llm = result.get('llm_result') or {}
-    if llm.get('status') != 'success':
-        return []
-    rule = result.get('rule_result') or {}
-    clauses = (rule.get('extraction_result') or {}).get('clauses') or rule.get('clauses') or []
-    original = rule.get('text') or ''
-    review_id = str(result.get('review_id') or '')
-    items = []
-    for suggestion in llm.get('suggestions') or []:
-        index, evidence = suggestion.get('clause_index'), suggestion.get('evidence')
-        if not _integer(index) or index >= len(clauses) or not isinstance(evidence, str) or not evidence:
-            continue
-        clause = clauses[index]
-        fragment, offset = clause.get('text', ''), clause.get('start_offset')
-        found = fragment.find(evidence)
-        if found < 0:
-            continue
-        located = (_integer(offset) and original[offset:offset + len(fragment)] == fragment and bool(review_id))
-        start = offset + found if located else None
-        end = start + len(evidence) if located else None
-        identity = hashlib.sha256(json.dumps([review_id, index, evidence, suggestion.get('opinion')],
-                                             ensure_ascii=False).encode()).hexdigest()[:24]
-        query = {'review_id': review_id, 'clause_index': index, 'evidence_start': start, 'evidence_end': end}
-        items.append({'id': review_id + ':' + identity, 'clause_index': index,
-                      'opinion': str(suggestion.get('opinion') or '待人工复核'), 'evidence': evidence,
-                      'suggested_type': str(suggestion.get('suggested_type') or '未建议'),
-                      'risk_level': str(suggestion.get('risk_level') or '未判定'),
-                      'law_record_ids': list(suggestion.get('law_record_ids') or []),
-                      'evidence_start': start, 'evidence_end': end,
-                      'source_href': '/ui/03-review/?' + urlencode(query) if located else None,
-                      'confirmation': '待人工确认', 'decision': None,
-                      'decision_storage': 'browser_session_only', 'persisted': False})
-    return items
-
-
-def render_advisory(result, *, config=None):
+def render_advisory(result, *, config=None, history=None):
     config = config or LLMConfig.from_environment(read_key=False)
     status = ('未启用（作者未开启）' if not config.enabled else
               '尚未获得独立授权，未调用模型' if not config.approved else '当前配置已授权；本次结果以实际调用记录为准')
     parts = ['<section class="od-scope-note" aria-label="LLM辅助建议状态"><strong>' + escape(status)
              + '</strong><p>模型建议独立于规则分数，均待人工确认；以下若有建议，来自所选审查存档。</p></section>']
-    items = advice_items(result)
+    persistent = (config.enabled and config.approved and config.approval_problem() is None
+                  and history is not None and history.get('revision') not in {'login_required', 'unavailable'})
+    items = advice_items(result, persistent=persistent)
     if not items:
-        return ''.join(parts) + '<p class="source-note">本次未返回可展示的模型建议。</p>'
-    parts.append('<p class="source-note">“已采纳／不采纳”仅保存于当前浏览器会话，未写入业务库或人工金标准。</p>')
+        return ''.join(parts) + '<p class="source-note">本次未返回可展示的模型建议。</p>' + render_adoption_history(history, result.get('review_id'))
+    parts.append('<p class="source-note">“已采纳／不采纳”'
+                 + ('经服务端核验后保存至建议采纳台账' if persistent else '仅保存于当前浏览器会话，LLM未启用或未登录时不写台账')
+                 + '，未写入业务库或人工金标准；采纳动作不等于人工已复核。</p>')
     for item in items:
-        parts += ['<article class="od-panel" data-advisory-id="' + escape(item['id'], quote=True) + '">',
+        previous = next((row for row in reversed((history or {}).get('records') or [])
+                         if row['suggestion_id'] == item['id']), None)
+        persistence = (' data-advisory-persist-url="/api/review/' + quote(str(result['review_id']), safe='')
+                       + '/adoptions" data-ledger-decision="' + (previous['decision'] if previous else '') + '"') if persistent else ''
+        parts += ['<article class="od-panel" data-advisory-id="' + escape(item['id'], quote=True) + '"' + persistence + '>',
                   '<h3>条款 ' + str(item['clause_index'] + 1) + ' · ' + escape(item['suggested_type']) + '</h3>',
                   '<p><span class="tag">待人工确认</span> 建议等级：' + escape(item['risk_level']) + '</p>',
                   '<p><strong>复核结论／建议：</strong>' + escape(item['opinion']) + '</p>',
@@ -108,7 +166,7 @@ def render_advisory(result, *, config=None):
                   '<div class="od-toolbar"><button type="button" class="btn" data-advisory-action="adopted" aria-pressed="false">已采纳</button>'
                   '<button type="button" class="btn" data-advisory-action="rejected" aria-pressed="false">不采纳</button></div>',
                   '<p role="status" data-advisory-decision>待人工确认</p></article>']
-    return ''.join(parts)
+    return ''.join(parts) + render_adoption_history(history, result.get('review_id'))
 
 
 def render_original(result, query):
