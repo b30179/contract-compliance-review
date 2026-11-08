@@ -15,6 +15,7 @@ class ExtractionResult(TypedDict, total=False):
     clauses: list[dict[str, Any]]
     message: str
     method: str
+    template_blank: dict[str, Any] | None
 
 
 class ComplianceResult(TypedDict, total=False):

@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from .state import AgentState, ExtractionUpdate
+from .template_blank import analyze_template_blank
 
 
 # HTML text extraction may put separate inline spans on different physical
@@ -76,7 +77,7 @@ def clause_extractor(state: AgentState) -> ExtractionUpdate:
     if mode == "offline_stub":
         return {
             "extraction_result": {
-                "status": "stub", "clauses": [],
+                "status": "stub", "clauses": [], "template_blank": None,
                 "message": "待 W2 实现条款抽取；本次未抽取条款。",
             },
             "events": ["clause_extractor"],
@@ -89,7 +90,7 @@ def clause_extractor(state: AgentState) -> ExtractionUpdate:
     if not text.strip():
         return {"clauses": [], "extraction_result": {
             "status": "empty", "clauses": [], "message": "原文为空或仅含空白，未抽取条款。",
-            "method": "structural_rules_v1; 当前为规则实现，未接 LLM。"},
+            "method": "structural_rules_v1; 当前为规则实现，未接 LLM。", "template_blank": analyze_template_blank(text)},
             "events": ["clause_extractor"]}
     spans, method, confidence = _segments(text)
     clauses = []
@@ -103,7 +104,7 @@ def clause_extractor(state: AgentState) -> ExtractionUpdate:
                         "confidence": confidence, "segmentation_method": method,
                         "confidence_basis": "结构边界启发值；不是概率、模型置信度或实测准确率。"})
     return {"clauses": clauses, "extraction_result": {
-        "status": "success" if clauses else "empty", "clauses": clauses,
+        "status": "success" if clauses else "empty", "clauses": clauses, "template_blank": analyze_template_blank(text),
         "message": f"已按结构规则抽取 {len(clauses)} 段；类别为关键词归类，未读取已有条款标注。当前为规则实现，未接 LLM。",
         "method": f"structural_rules_v1/{method}; Unicode字符左闭右开偏移；confidence为结构启发值，非概率；类别不覆盖CUAD全部41类。"},
         "events": ["clause_extractor"]}
