@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from datetime import date
 from pathlib import Path
 import threading
 import time
 from typing import Any
+
+from sqlalchemy.exc import SQLAlchemyError
 
 from src.runtime import ROOT
 from src.auth.service import AuthService, Principal
@@ -16,6 +17,7 @@ from src.services.review import ReviewError, ReviewService, MAX_FILE_BYTES, _val
 
 ANON_COOKIE = "contract_anon"
 AUTH_COOKIE = "contract_auth"
+MEMORY_RETENTION_NOTICE = "暂存于本次会话内存，进程重启即失效；如需长期保留请登录后再审一次。"
 
 
 class WorkspaceFacade:
@@ -82,29 +84,40 @@ class WorkspaceFacade:
             started = time.perf_counter()
             try:
                 saved = self.repository.save_review(result, principal, contract_id=contract_id)
-                info = {"status": "saved", "database_seconds": round(time.perf_counter() - started, 6),
+                info = {"status": "saved", "persisted": True, "database_seconds": round(time.perf_counter() - started, 6),
                         "contract": saved, "message": "本次结果已入库。"}
             except StoreError as error:
                 if principal.kind != "anonymous" or error.status_code != 503:
                     # The original successful rule result is still downloadable by its owner.
-                    info = {"status": "not_saved", "database_seconds": round(time.perf_counter() - started, 6),
+                    info = {"status": "not_saved", "persisted": False, "database_seconds": round(time.perf_counter() - started, 6),
                             "message": error.message, "error_code": error.code}
                 else:
-                    info = {"status": "pending", "database_seconds": round(time.perf_counter() - started, 6),
-                            "message": "数据库不可用；本次匿名规则结果已保存，当前会话仍可查看和下载。"}
+                    info = {"status": "pending", "persisted": False, "database_seconds": round(time.perf_counter() - started, 6),
+                            "message": "数据库不可用；本次匿名规则结果" + MEMORY_RETENTION_NOTICE + "当前会话仍可查看和下载。"}
                     self._pending[identifier] = {"result": deepcopy(result), "principal": principal,
                                                  "contract_id": contract_id}
             self.persistence_metrics[identifier] = info
 
     def _flush_pending(self, principal):
+        failures, saved_count = [], 0
         with self._lock:
             pending = [(key, value) for key, value in self._pending.items() if value["principal"] == principal]
-        for identifier, item in pending:
-            self.repository.save_review(item["result"], principal, contract_id=item["contract_id"])
-            with self._lock:
+            for identifier, item in pending:
+                try:
+                    self.repository.save_review(item["result"], principal, contract_id=item["contract_id"])
+                except (StoreError, SQLAlchemyError) as error:
+                    failure = {"review_id": identifier,
+                               "error_code": error.code if isinstance(error, StoreError) else "database_unavailable",
+                               "message": (error.message if isinstance(error, StoreError) else "项目数据库暂不可用。")
+                                          + " " + MEMORY_RETENTION_NOTICE}
+                    failures.append(failure)
+                    self.persistence_metrics[identifier] = {**failure, "status": "pending", "persisted": False}
+                    continue
                 self._pending.pop(identifier, None)
-                self.persistence_metrics[identifier] = {"status": "saved_after_recovery",
+                saved_count += 1
+                self.persistence_metrics[identifier] = {"status": "saved_after_recovery", "persisted": True,
                                                          "message": "数据库恢复，当前会话记录已幂等补入。"}
+        return {"saved_count": saved_count, "failures": failures}
 
     def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None,
                scenario_override=""):
@@ -183,28 +196,14 @@ class WorkspaceFacade:
             return {"charts": [], "summary": {}, "db_status": health, "message": error.message}
 
     def obligations(self, request):
-        from src.notify.service import threshold_for
         health = self.database.health()
         try:
             principal = self.principal(request)
             items = self.repository.list_obligations(principal)
-            counts = {"within_30": 0, "within_60": 0, "within_90": 0, "expired": 0}
             from zoneinfo import ZoneInfo
             from datetime import datetime
             today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
-            for item in items:
-                if item.get("status") != "open":
-                    continue
-                value = item.get("due_date")
-                if not value:
-                    continue
-                due = date.fromisoformat(str(value)[:10])
-                days = (due - today).days
-                if days < 0:
-                    counts["expired"] += 1
-                else:
-                    for limit in (30, 60, 90):
-                        counts[f"within_{limit}"] += int(days <= limit)
+            counts = self.repository.obligation_metrics(principal, today=today)
             return {"items": items, "notifications": self.repository.list_notifications(principal),
                     "contracts": self.repository.list(principal), "metrics": counts,
                     "identity": self.identity(request), "db_status": health,
@@ -242,8 +241,19 @@ class WorkspaceFacade:
             raise StoreError(401, "login_required", "请先注册或登录，再显式认领当前匿名记录。")
         anonymous = self.anonymous(request)
         with self._lock:
-            self._flush_pending(anonymous)
-            result = self.repository.claim_anon(anonymous, user)
+            flushed = self._flush_pending(anonymous)
+            if flushed["failures"]:
+                return {"status": "pending", "claimed_contracts": 0, "claimed_reviews": 0,
+                        "persisted": False, "errors": flushed["failures"],
+                        "message": "匿名结果补写失败，尚未认领；会话内存记录与归属保持不变，请稍后重试。"}
+            try:
+                result = self.repository.claim_anon(anonymous, user)
+            except StoreError as error:
+                if error.status_code != 503:
+                    raise
+                return {"status": "not_claimed", "claimed_contracts": 0, "claimed_reviews": 0,
+                        "errors": [{"error_code": error.code, "message": error.message}],
+                        "message": "数据库暂不可用，尚未认领；原匿名归属保持不变，请稍后重试。"}
             for identifier, owner in list(self._owners.items()):
                 if owner == anonymous:
                     self._owners[identifier] = user
@@ -259,7 +269,7 @@ class WorkspaceFacade:
     def export_link(self, request, contract_id, confirmed=False):
         if confirmed is not True:
             raise StoreError(422, "confirmation_required", "导出前请再次确认当前合同。")
-        self.repository.get(contract_id, self.principal(request))
+        self.repository.get(contract_id, self.principal(request), include_archived=True)
         return "/api/contracts/" + str(contract_id) + "/export?confirmed=true"
 
     def compare(self, request, left_id="", right_id="", left_path=None, right_path=None):
@@ -268,14 +278,19 @@ class WorkspaceFacade:
             return compare_reviews(self.get_review(request, left_id), self.get_review(request, right_id))
         if not left_path or not right_path:
             raise StoreError(422, "comparison_inputs_missing", "请选择两份真实文件或两次属于当前身份的审查。")
+        # Native Gradio uploads and review archives are separate from source/config files.
+        roots = [ROOT / "data/uploads", ROOT / ".runtime/gradio", self.service.storage]
+        roots = [Path(root).resolve() for root in roots]
+        paths = []
         for value in (left_path, right_path):
             path = Path(value).resolve()
-            if not path.is_relative_to(ROOT) or not path.is_file():
-                raise StoreError(422, "invalid_comparison_path", "对比文件必须是本项目受控上传文件。")
+            if not any(path.is_relative_to(root) for root in roots) or not path.is_file():
+                raise StoreError(422, "invalid_comparison_path", "对比文件必须位于受控上传目录或审查归档目录。")
             if path.stat().st_size > MAX_FILE_BYTES:
                 raise StoreError(413, "file_too_large", "对比文件超过5 MiB。")
             _validate_container(path.read_bytes(), path.suffix.lower())
-        return compare_files(Path(left_path), Path(right_path))
+            paths.append(path)
+        return compare_files(*paths)
 
     def overview(self, request):
         analytics = self.analytics(request)

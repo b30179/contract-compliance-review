@@ -1,0 +1,375 @@
+{
+  "database": "contract_review_e2e_f6b79df28fcf4276bdeb85b8f914a5c7",
+  "started_at": "2026-11-08T00:56:12.919984+08:00",
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w15_mysql_e2e.py",
+    "--run-isolated",
+    "--out-dir",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/evidence/W15/mysql_e2e_20261107"
+  ],
+  "head": "3098ebc01f592995e86b518e558079fe36f8e3db",
+  "api_transport": "FastAPI TestClient ASGI with real MySQL; not browser timing",
+  "stages": [
+    {
+      "stage": "before_business_write",
+      "rows": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 3,
+        "users": 0
+      }
+    },
+    {
+      "stage": "two_authenticated_fixture_users",
+      "owner_user_id": "a304c373-827c-48e6-ae89-a95213200984",
+      "rows": {
+        "auth_sessions": 2,
+        "auth_tokens": 2,
+        "auth_user_state": 2,
+        "contracts": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 3,
+        "users": 2
+      }
+    },
+    {
+      "stage": "review_saved",
+      "rows": {
+        "auth_sessions": 2,
+        "auth_tokens": 2,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      }
+    },
+    {
+      "stage": "obligation_and_audit_saved",
+      "rows": {
+        "auth_sessions": 2,
+        "auth_tokens": 2,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "notifications": 0,
+        "obligation_audits": 1,
+        "obligations": 1,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      }
+    },
+    {
+      "stage": "reminders_saved",
+      "rows": {
+        "auth_sessions": 2,
+        "auth_tokens": 2,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "notifications": 1,
+        "obligation_audits": 1,
+        "obligations": 1,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      }
+    },
+    {
+      "stage": "archived",
+      "rows": {
+        "auth_sessions": 2,
+        "auth_tokens": 2,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "notifications": 1,
+        "obligation_audits": 1,
+        "obligations": 1,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      }
+    },
+    {
+      "stage": "before_cleanup",
+      "rows": {
+        "auth_sessions": 2,
+        "auth_tokens": 2,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "notifications": 1,
+        "obligation_audits": 1,
+        "obligations": 1,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      }
+    }
+  ],
+  "status": "FAIL",
+  "primary_rows_before": {
+    "auth_sessions": 0,
+    "auth_tokens": 0,
+    "auth_user_state": 0,
+    "contracts": 0,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "obligations": 0,
+    "review_findings": 0,
+    "reviews": 0,
+    "schema_migrations": 2,
+    "users": 0
+  },
+  "legacy_upgrade": {
+    "before": {
+      "status": "migration_required",
+      "configured": true,
+      "error_code": "legacy_schema_upgrade_required",
+      "message": "已识别旧版常量迁移标记；请先备份，再运行 .venv/Scripts/python.exe -B scripts/migrate_w15_schema.py --plan；经授权后使用 --apply-authorized。未修改既有数据库。"
+    },
+    "first": {
+      "database": "contract_review_e2e_f6b79df28fcf4276bdeb85b8f914a5c7",
+      "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+      "from_checksum": "295465b379598fe082e8d4e73d7f6ae22025855f58bc60a5ff18d1730a388579",
+      "schema_version": 3,
+      "requires_apply": true,
+      "original_version_1_preserved": true,
+      "ddl": [],
+      "sql": "INSERT INTO schema_migrations (version, checksum, applied_at_utc) VALUES (3, :model_checksum, :applied_at_utc); -- after exact structure verification",
+      "applied": true,
+      "destructive": false
+    },
+    "second": {
+      "database": "contract_review_e2e_f6b79df28fcf4276bdeb85b8f914a5c7",
+      "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+      "from_checksum": "295465b379598fe082e8d4e73d7f6ae22025855f58bc60a5ff18d1730a388579",
+      "schema_version": 3,
+      "requires_apply": false,
+      "original_version_1_preserved": true,
+      "ddl": [],
+      "sql": null,
+      "applied": false,
+      "destructive": false
+    },
+    "after": {
+      "status": "ready",
+      "configured": true,
+      "schema_version": 3,
+      "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+      "message": "项目数据库已就绪。",
+      "backend": "mysql"
+    }
+  },
+  "review": {
+    "review_id": "0b1b0ceb-8333-447a-9b93-82ed05cc6543",
+    "contract_id": "274c4204-6e51-4d62-a66a-d97fc122b5dc",
+    "status": "success",
+    "input_sha256": "cf453e2173fc7d540a840cac98a6fbab76b1674e6810f997db3a2278e659a4a6",
+    "clauses": 4,
+    "persisted_header": "true",
+    "rule_ids": [
+      "R-ABSOLUTE-EXEMPTION",
+      "R-OLD-CONTRACT-LAW"
+    ],
+    "llm_attempted_calls": 0
+  },
+  "obligation": {
+    "id": "3c28a136-a91f-40d1-8f6d-19b734d6b697",
+    "due_date": "2026-11-15",
+    "source": "synthetic text third clause"
+  },
+  "reminders": {
+    "first": {
+      "status": "success",
+      "as_of": "2026-11-08",
+      "actor": "manual",
+      "checked_count": 1,
+      "candidate_count": 1,
+      "created_count": 1,
+      "duplicate_or_changed_count": 0,
+      "outside_window_or_unconfirmed_count": 0,
+      "channel": "in_app",
+      "source": "database obligations",
+      "mail_status": {
+        "status": "not_enabled",
+        "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+      },
+      "created_obligation_ids": [
+        "3c28a136-a91f-40d1-8f6d-19b734d6b697"
+      ],
+      "email_accepted_count": 0,
+      "email_failed_count": 0,
+      "email_duplicate_or_changed_count": 0,
+      "email_unverified_count": 0,
+      "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+      "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+      "completed_at_utc": "2026-11-07T16:56:31.465420+00:00"
+    },
+    "idempotent_second": {
+      "status": "success",
+      "as_of": "2026-11-08",
+      "actor": "manual",
+      "checked_count": 1,
+      "candidate_count": 1,
+      "created_count": 0,
+      "duplicate_or_changed_count": 1,
+      "outside_window_or_unconfirmed_count": 0,
+      "channel": "in_app",
+      "source": "database obligations",
+      "mail_status": {
+        "status": "not_enabled",
+        "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+      },
+      "created_obligation_ids": [],
+      "email_accepted_count": 0,
+      "email_failed_count": 0,
+      "email_duplicate_or_changed_count": 0,
+      "email_unverified_count": 0,
+      "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+      "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+      "completed_at_utc": "2026-11-07T16:56:31.496949+00:00"
+    }
+  },
+  "annotation_fixture": {
+    "rows": 1,
+    "json_bytes": 1215,
+    "csv_bytes": 685,
+    "csv_sha256": "a41734feba7daa15de072b159a125047cbba426dbb0865dc9a3f8d8241420255",
+    "real_human_pairs_added": 0,
+    "scope": "disposable synthetic ledger only"
+  },
+  "cross_identity_responses": [
+    {
+      "identity": "other_registered_user",
+      "path": "/api/contracts/274c4204-6e51-4d62-a66a-d97fc122b5dc",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "other_registered_user",
+      "path": "/api/review/0b1b0ceb-8333-447a-9b93-82ed05cc6543",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "other_registered_user",
+      "path": "/api/review/0b1b0ceb-8333-447a-9b93-82ed05cc6543/report",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "other_registered_user",
+      "path": "/api/contracts/274c4204-6e51-4d62-a66a-d97fc122b5dc/export?confirmed=true",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/contracts/274c4204-6e51-4d62-a66a-d97fc122b5dc",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/review/0b1b0ceb-8333-447a-9b93-82ed05cc6543",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/review/0b1b0ceb-8333-447a-9b93-82ed05cc6543/report",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    },
+    {
+      "identity": "anonymous",
+      "path": "/api/contracts/274c4204-6e51-4d62-a66a-d97fc122b5dc/export?confirmed=true",
+      "status_code": 404,
+      "body": {
+        "detail": {
+          "code": "record_not_found",
+          "message": "未找到属于当前身份的记录。"
+        }
+      }
+    }
+  ],
+  "archive": {
+    "id": "274c4204-6e51-4d62-a66a-d97fc122b5dc",
+    "archived": true,
+    "files_deleted": false,
+    "message": "已从个人库归档；原始输入和审查文件保持不变。"
+  },
+  "error": {
+    "type": "AssertionError",
+    "code": null,
+    "message": "HTTP 404, expected 200: {\"detail\":{\"code\":\"record_not_found\",\"message\":\"未找到属于当前身份的记录。\"}}"
+  },
+  "primary_rows_after": {
+    "auth_sessions": 0,
+    "auth_tokens": 0,
+    "auth_user_state": 0,
+    "contracts": 0,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "obligations": 0,
+    "review_findings": 0,
+    "reviews": 0,
+    "schema_migrations": 2,
+    "users": 0
+  }
+}

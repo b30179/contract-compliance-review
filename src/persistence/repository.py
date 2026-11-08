@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 import hashlib
 import json
 from pathlib import Path
 import re
 from uuid import UUID, uuid4
 
-from sqlalchemy import func, select
+from sqlalchemy import and_, case, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import defer
 
@@ -184,15 +184,15 @@ class Repository:
             return [self._contract_dict(session, row) for row in
                     session.scalars(statement.order_by(Contract.updated_at_utc.desc()))]
 
-    def get(self, contract_id, principal):
+    def get(self, contract_id, principal, *, include_archived=False):
         with self.db.session() as session:
-            row = self._contract(session, contract_id, principal)
+            row = self._contract(session, contract_id, principal, include_archived=include_archived)
             return self._contract_dict(session, row)
 
-    def get_review(self, review_id, principal):
+    def get_review(self, review_id, principal, *, include_archived=False):
         with self.db.session() as session:
             row = session.scalar(self.scope(select(Review).join(Contract, Review.contract_id == Contract.id)
-                                            .where(Review.id == review_id), principal))
+                                            .where(Review.id == review_id), principal, include_archived=include_archived))
             if row is None:
                 raise _not_found()
             return {**copy.deepcopy(row.result_json), "db_contract_id": row.contract_id,
@@ -221,9 +221,9 @@ class Repository:
                     "message": "已从个人库归档；原始输入和审查文件保持不变。"}
 
     def export(self, contract_id, principal):
-        detail = self.get(contract_id, principal)
+        detail = self.get(contract_id, principal, include_archived=True)
         return {"contract": detail,
-                "reviews": [self.get_review(r["review_id"], principal) for r in detail["reviews"]],
+                "reviews": [self.get_review(r["review_id"], principal, include_archived=True) for r in detail["reviews"]],
                 "source": "current_owner_database", "exported_at_utc": utc_now()}
 
     def claim_anon(self, anonymous_principal, user_principal):
@@ -335,7 +335,7 @@ class Repository:
     def list_active_obligations(self, principal=None):
         return self._list_obligations(principal, active_only=True)
 
-    def _list_obligations(self, principal, *, active_only):
+    def _obligation_statement(self, principal, *, active_only):
         statement = select(Obligation, Contract).join(Contract, Obligation.contract_id == Contract.id)
         if principal is not None:
             statement = self.scope(statement, principal)
@@ -344,9 +344,34 @@ class Repository:
             statement = statement.where(Contract.archived_at_utc.is_(None), Contract.owner_kind != "legacy")
         if active_only:
             statement = statement.where(Obligation.status == "open")
+        return statement
+
+    def _list_obligations(self, principal, *, active_only):
+        statement = self._obligation_statement(principal, active_only=active_only)
         with self.db.session() as session:
             return [self._obligation_dict(row, contract) for row, contract in
                     session.execute(statement.order_by(Obligation.due_date))]
+
+    def due_obligation_window(self, principal=None, *, today):
+        """SQL bounds materialization; total active count preserves reminder metrics."""
+        statement = self._obligation_statement(principal, active_only=True)
+        bounded = statement.where(Obligation.due_date <= today + timedelta(days=90),
+                                  Obligation.source_kind == "manual", func.trim(Obligation.source_note) != "")
+        with self.db.session() as session:
+            total = session.scalar(statement.with_only_columns(func.count(), maintain_column_froms=True)) or 0
+            items = [self._obligation_dict(row, contract) for row, contract in
+                     session.execute(bounded.order_by(Obligation.due_date))]
+        return {"items": items, "active_count": int(total)}
+
+    def obligation_metrics(self, principal, *, today):
+        statement = self._obligation_statement(principal, active_only=True)
+        expressions = [func.coalesce(func.sum(case((and_(Obligation.due_date >= today,
+                       Obligation.due_date <= today + timedelta(days=limit)), 1), else_=0)), 0).label(f"within_{limit}")
+                       for limit in (30, 60, 90)]
+        expressions.append(func.coalesce(func.sum(case((Obligation.due_date < today, 1), else_=0)), 0).label("expired"))
+        with self.db.session() as session:
+            row = session.execute(statement.with_only_columns(*expressions, maintain_column_froms=True)).mappings().one()
+            return {key: int(value) for key, value in row.items()}
 
     def insert_notification_if_absent(self, obligation_id, revision, threshold,
                                       channel="in_app", message=None):

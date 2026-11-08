@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "backend": "disposable_sqlite_in_memory",
+  "production_accessed": false,
+  "create_all_added_existing_column": false,
+  "old_model_checksum": "b4dc60302adeaa17fbb2224b0bb9fc1c05afb46179d6284eaed19c23732595cc",
+  "new_model_checksum": "edf91a4fb827ebc18befada8e1c20404f4d19621846363e46b8f4ac49b54aa88",
+  "explicit_ddl": [
+    "ALTER TABLE w15_example_records ADD COLUMN review_note VARCHAR(120) NULL",
+    "CREATE INDEX ix_w15_example_note ON w15_example_records (review_note)",
+    "\nCREATE TABLE w15_example_audits (\n\tid INTEGER NOT NULL, \n\trecord_id INTEGER NOT NULL, \n\tPRIMARY KEY (id), \n\tFOREIGN KEY(record_id) REFERENCES w15_example_records (id)\n)\n\n"
+  ],
+  "post_migration_differences": [],
+  "preserved_rows": 1,
+  "restore_differences": [],
+  "restored_tables": [
+    "w15_example_records"
+  ],
+  "restored_original_row": true
+}

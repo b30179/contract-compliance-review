@@ -189,8 +189,10 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                 raise StoreError(413, "file_too_large", "文件超过5 MiB上限。")
             result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None,
                                          scenario_override=scenario)
-            response = JSONResponse(jsonable_encoder(result))
             meta = facade.persistence_metrics.get(result["review_id"], {})
+            # Persistence is mutable operational metadata, outside the immutable review snapshot.
+            response = JSONResponse(jsonable_encoder(result))
+            response.headers["X-Persisted"] = str(bool(meta.get("persisted", False))).lower()
             response.headers["X-Persistence-Status"] = meta.get("status", "unknown")
             if meta.get("database_seconds") is not None:
                 response.headers["X-Persistence-Seconds"] = str(meta["database_seconds"])

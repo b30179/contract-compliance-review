@@ -1,0 +1,57 @@
+....................................................................................................................... [ 16%]
+.............................................. [ 22%]
+................................................................ [ 30%]
+........................................................................ [ 40%]
+.........................F.............................................................................................................. [ 58%]
+..................................... [ 63%]
+.......................................... [ 69%]
+............................................................................................... [ 82%]
+..................................................................... [ 91%]
+.............................................................       [100%]
+================================== FAILURES ===================================
+___ AppIntegrationTests.test_cold_real_index_review_and_fresh_service_read ____
+
+self = <test_w3_app.AppIntegrationTests testMethod=test_cold_real_index_review_and_fresh_service_read>
+
+    def test_cold_real_index_review_and_fresh_service_read(self):
+        parent = ROOT / ".runtime/tests"
+        parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="w3-app-", dir=parent) as folder:
+            root = Path(folder)
+            laws = root / "data/processed/laws.jsonl"
+            laws.parent.mkdir(parents=True)
+            selected = []
+            with (ROOT / "data/processed/laws.jsonl").open(encoding="utf-8") as stream:
+                for line in stream:
+                    record = json.loads(line)
+                    if eligible_law(record, _today())[0]:
+                        selected.append(line)
+                    if len(selected) == 3:
+                        break
+            self.assertEqual(len(selected), 3)
+            laws.write_text("".join(selected), encoding="utf-8")
+            service = ReviewService(root=root)
+            self.assertEqual(service.readiness()["status"], "preparing")
+            with TestClient(create_app(service, with_ui=False)) as client:
+                deadline = time.monotonic() + 120
+                while client.get("/api/health").json()["status"] == "preparing" and time.monotonic() < deadline:
+                    time.sleep(0.05)
+                state = client.get("/api/health").json()
+                self.assertEqual(state["status"], "ready", state)
+                self.assertEqual(state["indexed_count"], 3)
+                path = ROOT / "data/raw/chinese_contracts/beijing-market-contracts/texts/t20221017_2837494.txt"
+                response = client.post("/api/review", files={"file": (path.name, path.read_bytes())}, data={"mode": "rule_based"})
+                self.assertEqual(response.status_code, 200, response.text)
+                result = response.json()
+                self.assertEqual(result["status"], "success")
+                self.assertGreater(len(result["rule_result"]["clauses"]), 0)
+                self.assertEqual(result["llm_result"]["attempted_calls"], 0)
+                identifier = result["review_id"]
+>               self.assertEqual(client.get("/api/review/" + identifier).json(), result)
+E               AssertionError: {'rev[145005 chars]测量。'}} != {'rev[145005 chars]测量。'}, 'persisted': False, 'persistence': {'st[138 chars]载。'}}
+E               Diff is 552537 characters long. Set self.maxDiff to None to see it.
+
+tests\test_w3_app.py:54: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_w3_app.py::AppIntegrationTests::test_cold_real_index_review_and_fresh_service_read
+1 failed, 740 passed, 261 subtests passed in 186.08s (0:03:06)

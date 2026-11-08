@@ -60,6 +60,7 @@ def auth_security_health(database: Database) -> dict:
         return {"status": "migration_required", "enabled": False, "schema_version": None,
                 "message": "未配置项目数据库，认证 v2 未启用。"}
     try:
+        database.business_schema_state()
         with database.session() as session:
             record = session.get(SchemaMigration, AUTH_VERSION)
         if record is None:
@@ -96,11 +97,9 @@ def auth_v2_sql(database: Database | None = None) -> list[str]:
 def _migrate_auth_v2(database: Database) -> dict:
     """Call explicitly only after operator authorization; never drops/alters tables."""
     with database.write_lock:
+        database.business_schema_state()
         with database.session() as session:
-            initial = session.get(SchemaMigration, 1)
             old = session.get(SchemaMigration, AUTH_VERSION)
-        if initial is None or initial.checksum != Database._MIGRATION_CHECKSUM:
-            raise StoreError(503, "business_migration_required", "须先具备原有 v1 业务结构；认证迁移不创建业务表。")
         if old is not None and old.checksum != AUTH_CHECKSUM:
             raise StoreError(503, "auth_migration_checksum", "认证迁移校验不符，未执行 DDL。")
         before = set(inspect(database.engine).get_table_names())

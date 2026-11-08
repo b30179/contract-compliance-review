@@ -84,6 +84,8 @@ def report_generator(state: AgentState) -> ReportUpdate:
                   "抽取 confidence 为结构/关键词规则启发值，未经概率校准；未判定不能当作低风险。"])
     for warning in state.get("input_warnings", []):
         lines.append("输入边界：" + _plain(warning))
+    for warning in compliance.get("warnings", []):
+        lines.append("检索提示：" + _plain(warning))
     if state.get("errors"):
         lines.extend(["", "## 阶段故障", ""])
         for item in state["errors"]:

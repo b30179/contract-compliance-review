@@ -1,0 +1,36 @@
+....................................................................................................................... [ 16%]
+.............................................. [ 22%]
+................................................................ [ 30%]
+........................................................................ [ 40%]
+.F...................................................................................................................................... [ 58%]
+..................................... [ 63%]
+.......................................... [ 69%]
+............................................................................................... [ 82%]
+..................................................................... [ 91%]
+.............................................................       [100%]
+================================== FAILURES ===================================
+_ test_anonymous_memory_message_and_http_payload_explicitly_deny_persistence __
+
+workspace = <src.services.workspace.WorkspaceFacade object at 0x0000027A61F75490>
+
+    def test_anonymous_memory_message_and_http_payload_explicitly_deny_persistence(workspace):
+        app = create_workspace_app(workspace.service, database=Database(), with_ui=False, prepare=False)
+        result = fixture_result()
+        with patch.object(workspace.service, 'review_bytes', return_value=result), \
+                patch.object(workspace.service, 'get', return_value=result), TestClient(app) as client:
+            response = client.post('/api/review', files={'file': ('fixture.txt', b'fixture', 'text/plain')})
+            persistence = client.get('/api/workspace/status').json()['latest_persistence']
+        assert response.status_code == 200
+        body = response.json()
+        assert body == result  # Saved review bytes remain independent of mutable persistence state.
+        assert response.headers['X-Persisted'] == 'false'
+        assert persistence['persisted'] is False
+        assert response.headers['X-Persistence-Status'] == 'pending'
+        message = persistence['message']
+>       assert '会话内存' in message and '进程重启即失效' in message and '登录后再审一次' in message
+E       AssertionError: assert ('会话内存' in '未配置项目数据库；匿名离线审查仍可使用。')
+
+tests\test_w15_defects.py:106: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_w15_defects.py::test_anonymous_memory_message_and_http_payload_explicitly_deny_persistence
+1 failed, 740 passed, 261 subtests passed in 167.76s (0:02:47)

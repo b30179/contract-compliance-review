@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "apply_authorized": false,
+  "database": "contract_review",
+  "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+  "from_checksum": "295465b379598fe082e8d4e73d7f6ae22025855f58bc60a5ff18d1730a388579",
+  "schema_version": 3,
+  "requires_apply": true,
+  "original_version_1_preserved": true,
+  "ddl": [],
+  "sql": "INSERT INTO schema_migrations (version, checksum, applied_at_utc) VALUES (3, :model_checksum, :applied_at_utc); -- after exact structure verification"
+}

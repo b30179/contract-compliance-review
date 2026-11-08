@@ -80,6 +80,11 @@ def build_human_review_page(facade, store=None):
                                + '</span></span><span class="tag">已完整复核版本对 <span class="numeric">'
                                + text(counts['reviewed_pairs']) + ' / ' + text(counts['total_pairs'])
                                + '</span></span><span>' + text(agreement_label) + '</span></div>')
+                if counts.get('skipped_rows'):
+                    skipped = '；'.join('第' + str(row['line']) + '行：' + row['reason']
+                                       for row in counts['skipped_row_reasons'])
+                    progress_html += ('<p role="alert">已跳过 ' + text(counts['skipped_rows'])
+                                      + ' 条损坏记录：' + text(skipped) + '。原文件未修改。</p>')
                 if edit_id is None:
                     return '', '', {}, [], '', '', None, '', '', False, 'missing', counts, progress_html
                 v=store.view(edit_id, actor_user_id=actor_id);h=v['human'] or {}

@@ -9,6 +9,7 @@ from __future__ import annotations
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import os
 import re
 
 from src.rag.index import DEFAULT_INDEX, DEFAULT_LAWS, LawRetriever
@@ -122,6 +123,7 @@ def _scenario_focus(state: AgentState, retriever: LawRetriever,
         "extra_candidate_unique_count": 0,
         "extra_pool_count": 0,
         "basis": str(policy.get("basis") or ""),
+        "retrieval_errors": [],
         "meaning": "场景只追加检索范围与规则侧重；基础候选、法条清单、风险分与风险分布不变。",
     }
     if not label or not policy.get("retrieval_terms"):
@@ -140,7 +142,14 @@ def _scenario_focus(state: AgentState, retriever: LawRetriever,
     for term in terms:
         try:
             hits = retriever.search(term, top_k=2)
-        except Exception:
+        except Exception as error:
+            reason = str(error)
+            for key, secret in os.environ.items():
+                if secret and any(part in key.upper() for part in ("PASSWORD", "API_KEY", "JWT_SECRET", "TOKEN")):
+                    reason = reason.replace(secret, "[REDACTED]")
+            reason = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^\s/@]+(?::[^\s/@]*)?@", r"\1[REDACTED]@", reason)
+            focus["retrieval_errors"].append({"term": term, "error_type": type(error).__name__,
+                                               "reason": reason[:300]})
             hits = []
         if hits:
             used.append(term)
@@ -153,6 +162,8 @@ def _scenario_focus(state: AgentState, retriever: LawRetriever,
             pool[record_id] = item
     focus["extra_retrieval_terms"] = used
     focus["extra_pool_count"] = len(pool)
+    if focus["retrieval_errors"]:
+        focus["warning"] = "规则检索失败，已跳过失败查询的场景补充候选；基础规则命中与风险分不变。"
     if not pool:
         return focus, {}
     extras: dict[int, list[dict]] = {}
@@ -249,6 +260,9 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
     summary = (f"检查 {len(clauses)} 条抽取条款；高 {distribution['高']} / 中 {distribution['中']} / "
                f"低 {distribution['低']} / 未判定 {distribution['未判定']}。"
                "当前为规则实现，未接LLM；未检出不等于无风险，候选法条不等于已确认适用。")
+    warnings = [scenario_focus["warning"]] if scenario_focus.get("warning") else []
+    if warnings:
+        summary += " " + " ".join(warnings)
     return {
         "compliance_result": {
             "status": "success", "findings": findings,
@@ -257,6 +271,7 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
             "summary": summary, "total_clauses": len(clauses),
             "risk_distribution": dict(distribution), "rag": rag, "message": summary,
             "scenario_focus": scenario_focus,
+            "warnings": warnings,
         },
         "events": ["compliance_checker"],
     }

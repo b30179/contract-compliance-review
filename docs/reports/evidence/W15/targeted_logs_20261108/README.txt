@@ -1,0 +1,1 @@
+原定向测试stdout/stderr合并输出。耗时取原pytest摘要；未补造未记录的启动时间或命令行。各阶段完整回归另有command/head/summary/exit_code/log_sha256。

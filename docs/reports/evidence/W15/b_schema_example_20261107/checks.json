@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "apply_authorized": false,
+  "fixture": "sqlite_in_memory_not_production",
+  "before_upgrade_refusal": {
+    "code": "legacy_schema_upgrade_required",
+    "message": "已识别旧版常量迁移标记；请先备份，再运行 .venv/Scripts/python.exe -B scripts/migrate_w15_schema.py --plan；经授权后使用 --apply-authorized。未修改既有数据库。"
+  },
+  "first": {
+    "database": ":memory:",
+    "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+    "from_checksum": "295465b379598fe082e8d4e73d7f6ae22025855f58bc60a5ff18d1730a388579",
+    "schema_version": 3,
+    "requires_apply": true,
+    "original_version_1_preserved": true,
+    "ddl": [],
+    "sql": "INSERT INTO schema_migrations (version, checksum, applied_at_utc) VALUES (3, :model_checksum, :applied_at_utc); -- after exact structure verification",
+    "applied": true,
+    "destructive": false
+  },
+  "idempotent_second": {
+    "database": ":memory:",
+    "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+    "from_checksum": "295465b379598fe082e8d4e73d7f6ae22025855f58bc60a5ff18d1730a388579",
+    "schema_version": 3,
+    "requires_apply": false,
+    "original_version_1_preserved": true,
+    "ddl": [],
+    "sql": null,
+    "applied": false,
+    "destructive": false
+  },
+  "original_version_1_preserved": true,
+  "health": {
+    "status": "ready",
+    "configured": true,
+    "schema_version": 3,
+    "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+    "message": "项目数据库已就绪。",
+    "backend": "sqlite_fixture"
+  },
+  "post_upgrade_migrate": {
+    "schema_version": 3,
+    "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+    "applied": false,
+    "table_count": 8,
+    "destructive": false
+  }
+}

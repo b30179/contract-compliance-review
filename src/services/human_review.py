@@ -11,6 +11,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 import threading
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -55,7 +56,9 @@ def _spreadsheet_text(value):
 @contextmanager
 def _write_lock(path):
     # Invoked only by an explicit save, never on load/score/exit.
-    with _LOCK, path.with_suffix(path.suffix + '.lock').open('a+b') as stream:
+    lock_path = _lock_path(path)
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with _LOCK, lock_path.open('a+b') as stream:
         if stream.tell() == 0: stream.write(b'0'); stream.flush()
         stream.seek(0)
         if os.name == 'nt':
@@ -69,6 +72,11 @@ def _write_lock(path):
             stream.seek(0)
             if os.name == 'nt': msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
             else: fcntl.flock(stream, fcntl.LOCK_UN)
+
+
+def _lock_path(path):
+    identity = os.path.normcase(str(Path(path).resolve()))
+    return ROOT / '.runtime/locks/human-review' / (hashlib.sha256(identity.encode('utf-8')).hexdigest() + '.lock')
 
 
 class HumanReviewStore:
@@ -135,20 +143,48 @@ class HumanReviewStore:
         return [edit_id for edit_id in ids if edit_id in eligible], progress
 
     def read(self):
-        if not self.csv_path.exists(): return [], 'missing'
-        raw = self.csv_path.read_bytes(); reader = csv.DictReader(io.StringIO(raw.decode('utf-8'), newline=''))
-        if tuple(reader.fieldnames or ()) != FIELDS: raise ValueError('人工CSV字段不匹配，未写入任何数据。')
-        rows = list(reader)
-        for row in rows:
-            if row['dataset_sha256'] != self.dataset_sha or row['edit_id'] not in self.edits:
-                raise ValueError('人工CSV不是当前固定台账，请核对来源。')
-            case, _ = self.edits[row['edit_id']]
-            if row['case_id'] != case['id'] or row['decision'] not in DECISIONS:
-                raise ValueError('人工CSV身份或判定无效。')
-            if not all(row[k].strip() for k in ('reviewer','reviewer_role','actor_user_id','reviewed_at_utc')):
-                raise ValueError('人工CSV缺少操作者来源。')
-            self.gold(row['edit_id'], row['human_gold_json'])
-        return rows, hashlib.sha256(raw).hexdigest()
+        rows, revision, _ = self._read_with_diagnostics()
+        return rows, revision
+
+    def _read_with_diagnostics(self):
+        if not self.csv_path.exists(): return [], 'missing', []
+        raw = self.csv_path.read_bytes()
+        reader = csv.reader(io.StringIO(raw.decode('utf-8-sig'), newline=''), strict=True)
+        if tuple(next(reader, ())) != FIELDS:
+            raise ValueError('人工CSV字段不匹配，未写入任何数据。')
+        records = []
+        try:
+            while True:
+                start = reader.line_num + 1
+                cells = next(reader, None)
+                if cells is None: break
+                if cells: records.append((start, reader.line_num, cells))
+        except csv.Error:
+            raise ValueError(f'人工CSV文件结构无法解析，位置在第{reader.line_num}行附近；未写入任何数据。') from None
+        # A wholly foreign ledger is a file-provenance failure, not one damaged row.
+        digests = {cells[0] for _, _, cells in records if len(cells) == len(FIELDS)}
+        if (records and all(len(cells) == len(FIELDS) for _, _, cells in records)
+                and len(digests) == 1 and self.dataset_sha not in digests
+                and all(re.fullmatch(r'[a-f0-9]{64}', value) for value in digests)):
+            raise ValueError('人工CSV不是当前固定台账，请核对来源。')
+        rows, skipped = [], []
+        for start, end, cells in records:
+            try:
+                if len(cells) != len(FIELDS): raise ValueError('CSV列数与表头不匹配。')
+                row = dict(zip(FIELDS, cells))
+                if row['dataset_sha256'] != self.dataset_sha or row['edit_id'] not in self.edits:
+                    raise ValueError('数据集摘要或编辑ID与当前固定台账不符。')
+                case, _ = self.edits[row['edit_id']]
+                if row['case_id'] != case['id'] or row['decision'] not in DECISIONS:
+                    raise ValueError('人工CSV身份或判定无效。')
+                if not all(row[k].strip() for k in ('reviewer','reviewer_role','actor_user_id','reviewed_at_utc')):
+                    raise ValueError('人工CSV缺少操作者来源。')
+                self.gold(row['edit_id'], row['human_gold_json'])
+            except (ValueError, TypeError, KeyError) as error:
+                skipped.append({'line': start, 'end_line': end, 'reason': str(error)})
+                continue
+            rows.append(row)
+        return rows, hashlib.sha256(raw).hexdigest(), skipped
 
     def gold(self, edit_id, raw):
         if edit_id not in self.edits: raise ValueError('未知编辑ID。')
@@ -185,7 +221,7 @@ class HumanReviewStore:
                     proposal={k:edit[k] for k in KEYS}, program_positions=[{k:r[k] for k in KEYS} for r in predicted])
 
     def export_package(self, batch=None) -> tuple[bytes, bytes]:
-        rows, revision = self.read()
+        rows, revision, skipped = self._read_with_diagnostics()
         allowed = set(batch.edit_ids if batch else self.edits)
         latest = {(row['edit_id'], row['actor_user_id']): row
                   for row in rows if row['edit_id'] in allowed}
@@ -199,7 +235,7 @@ class HumanReviewStore:
             records.append(record)
         package = dict(dataset_sha256=self.dataset_sha, revision=revision,
                        batch=batch.name if batch else ALL_BATCH, line_numbering='zero_based_half_open',
-                       annotations=records)
+                       annotations=records, skipped_rows=len(skipped), skipped_row_reasons=skipped)
         stream = io.StringIO(newline='')
         writer = csv.DictWriter(stream, fieldnames=EXPORT_FIELDS, lineterminator='\n')
         writer.writeheader()
@@ -215,7 +251,9 @@ class HumanReviewStore:
         if len(reviewer)>100 or len(role)>100 or len(note)>2000: raise ValueError('人工输入过长。')
         case,_=self.edits[edit_id]
         with _write_lock(self.csv_path):
-            rows,current=self.read()
+            rows,current,skipped=self._read_with_diagnostics()
+            if skipped:
+                raise ValueError('台账含损坏行；页面与导出仍可用，请先备份并人工修复后再保存，未删除任何坏行。')
             if current != revision: raise ValueError('台账已由其他操作更新，请重新读取后再确认。')
             rows.append(dict(zip(FIELDS,[self.dataset_sha,case['id'],edit_id,reviewer.strip(),role.strip(),str(actor.id),
                         decision,note,json.dumps(gold,ensure_ascii=False,separators=(',',':')),
@@ -234,7 +272,7 @@ class HumanReviewStore:
     def summary(self):
         from scripts.w11_eval_version_diff import score
         from src.version_diff.service import compare_texts
-        rows,_=self.read();latest={r['edit_id']:r for r in rows};evaluated=[];partial=[]
+        rows,_,skipped=self._read_with_diagnostics();latest={r['edit_id']:r for r in rows};evaluated=[];partial=[]
         by_author = {(r['edit_id'], r['actor_user_id']): r for r in rows}
         authors = {r['actor_user_id']: r for r in rows}
         reviewer_counts = Counter(author for _, author in by_author)
@@ -278,4 +316,5 @@ class HumanReviewStore:
                     reviewed_pairs=len(evaluated),unreviewed_pairs=len(self.cases)-len(evaluated),
                     reviewed_edits=len(latest),unreviewed_edits=len(self.edits)-len(latest),partial_pairs=partial,
                     reviewer_distribution=reviewers, agreement=agreement, metrics=metrics,cases=evaluated,
+                    skipped_rows=len(skipped), skipped_row_reasons=skipped,
                     scope='范围指标按每条最新提交计算。判定一致率以至少两人各自完成的同一版本对为分母。')

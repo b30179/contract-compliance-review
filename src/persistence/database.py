@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 import hashlib
 import logging
+import json
 import os
 from pathlib import Path
 import re
@@ -18,6 +19,7 @@ from sqlalchemy.pool import StaticPool
 
 from src.runtime import ROOT
 from .models import Base, SchemaMigration
+from .schema import model_checksum, schema_differences
 
 logger = logging.getLogger(__name__)
 
@@ -44,15 +46,26 @@ def _local_or_container_host(host) -> bool:
     return re.fullmatch(r"[a-z][a-z0-9-]{0,30}", host) is not None
 
 
+LEGACY_MIGRATION_CHECKSUM = hashlib.sha256(b"contract-review-w4-initial-schema-v1").hexdigest()
+METADATA_VERSION = 3  # Version 2 belongs to the independent authentication migration.
+
+
+class _ModelChecksum:
+    def __get__(self, instance, owner):
+        return model_checksum(Base.metadata)
+
+
 class Database:
     """Production accepts only this project's local MySQL database."""
-    _MIGRATION_CHECKSUM = hashlib.sha256(b"contract-review-w4-initial-schema-v1").hexdigest()
+    _MIGRATION_CHECKSUM = _ModelChecksum()
 
     def __init__(self, url=None, *, fixture: bool = False):
         self._url = make_url(url) if url else None
         self.fixture = fixture
         self._engine = None
         self.write_lock = threading.RLock()
+        self._isolated_database_name = None
+        self._owns_isolated_database = False
         if self._url is not None and not fixture:
             if (self._url.drivername != "mysql+pymysql" or self._url.database != "contract_review"
                     or not _local_or_container_host(self._url.host)):
@@ -81,6 +94,27 @@ class Database:
             raise
         except Exception:
             raise StoreError(503, "database_configuration", "数据库连接配置格式无效；请检查专用环境变量。") from None
+
+    @classmethod
+    def for_mysql_isolated(cls, url):
+        """Explicit e2e injection only; ordinary environment configuration stays main-only."""
+        candidate = make_url(url)
+        if (candidate.drivername != "mysql+pymysql" or candidate.host not in {"127.0.0.1", "localhost"}
+                or not re.fullmatch(r"contract_review_e2e_[a-f0-9]{16,32}", candidate.database or "")):
+            raise StoreError(503, "isolated_database_required", "MySQL验收只允许本机独占的 contract_review_e2e_ 随机隔离库。")
+        database = cls()
+        database._url = candidate
+        database._isolated_database_name = candidate.database
+        return database
+
+    def _isolated_name(self):
+        name = self._isolated_database_name
+        if (not name or self._url is None or self._url.database != name
+                or self._url.host not in {"127.0.0.1", "localhost"}
+                or self._url.drivername != "mysql+pymysql"
+                or not re.fullmatch(r"contract_review_e2e_[a-f0-9]{16,32}", name)):
+            raise StoreError(503, "isolated_database_required", "拒绝对主库或未证明归属的数据库执行隔离库清理。")
+        return name
 
     @classmethod
     def for_sqlite_fixture(cls, path):
@@ -114,18 +148,45 @@ class Database:
             return {"database": "explicit_sqlite_test_fixture", "created_or_existing": True}
         if self._url is None:
             raise StoreError(503, "database_unconfigured", "请配置专用数据库环境变量。")
+        isolated = self._isolated_database_name is not None
+        target = self._isolated_name() if isolated else "contract_review"
+        statement = (f"CREATE DATABASE `{target}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci" if isolated else
+                     "CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci")
         server = create_engine(self._url._replace(database=None), echo=False,
                                connect_args={"connect_timeout": 2, "read_timeout": 3, "write_timeout": 3})
         try:
             with server.connect() as connection:
-                connection.execute(text("CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"))
+                connection.execute(text(statement))
+                if isolated:
+                    # No IF NOT EXISTS: an existing database is never adopted for deletion.
+                    self._owns_isolated_database = True
                 connection.commit()
         except SQLAlchemyError:
-            raise StoreError(503, "database_unavailable", "无法初始化项目数据库；请检查 MySQL 服务及专用凭据。") from None
+            raise StoreError(503, "database_unavailable", "无法初始化指定数据库；未认领任何既有隔离库，请核对本机MySQL与专用凭据。") from None
         finally:
             server.dispose()
-        return {"database": "contract_review", "created_or_existing": True,
-                "statement": "CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"}
+        return {"database": target, "created_or_existing": True, "statement": statement, "isolated": isolated}
+
+    def drop_owned_isolated_database(self) -> dict:
+        target = self._isolated_name()
+        if not self._owns_isolated_database:
+            raise StoreError(503, "isolated_database_not_owned", "未由本实例成功新建的数据库不得清理。")
+        self.dispose()
+        server = create_engine(self._url._replace(database=None), echo=False,
+                               connect_args={"connect_timeout": 2, "read_timeout": 3, "write_timeout": 3})
+        try:
+            with server.connect() as connection:
+                connection.execute(text(f"DROP DATABASE `{target}`"))
+                connection.commit()
+                exists = connection.execute(text("SELECT SCHEMA_NAME FROM information_schema.SCHEMATA WHERE SCHEMA_NAME=:name"),
+                                            {"name": target}).first() is not None
+            if not exists:
+                self._owns_isolated_database = False
+            return {"database": target, "dropped": True, "verified_absent": not exists}
+        except SQLAlchemyError:
+            raise StoreError(503, "isolated_cleanup_failed", "隔离库清理未能确认，请按记录的隔离库名人工核对；禁止改删主库。") from None
+        finally:
+            server.dispose()
 
     @contextmanager
     def session(self):
@@ -149,23 +210,74 @@ class Database:
             logger.error("Database operation failed (%s): %s", type(original).__name__, message)
             raise StoreError(503, "database_unavailable", "项目数据库暂不可用；匿名离线审查仍可使用。") from None
 
+    def _schema_state(self, session) -> dict:
+        initial = session.get(SchemaMigration, 1)
+        recorded = session.get(SchemaMigration, METADATA_VERSION)
+        checksum = self._MIGRATION_CHECKSUM
+        if initial is None:
+            raise StoreError(503, "migration_required", "尚未初始化业务结构；请运行 scripts/prepare_database.py。")
+        if recorded is not None:
+            if recorded.checksum != checksum or initial.checksum not in {LEGACY_MIGRATION_CHECKSUM, checksum}:
+                raise StoreError(503, "migration_checksum", "模型元数据与迁移标记不符；须备份并编写显式升级脚本，未重置数据库。")
+        elif initial.checksum == LEGACY_MIGRATION_CHECKSUM:
+            raise StoreError(503, "legacy_schema_upgrade_required",
+                "已识别旧版常量迁移标记；请先备份，再运行 .venv/Scripts/python.exe -B scripts/migrate_w15_schema.py --plan；经授权后使用 --apply-authorized。未修改既有数据库。")
+        elif initial.checksum != checksum:
+            raise StoreError(503, "migration_checksum", "模型元数据校验变化；须核对结构并执行显式升级脚本，不能只改 checksum。")
+        return {"schema_version": METADATA_VERSION if recorded else 1, "model_checksum": checksum}
+
+    def business_schema_state(self) -> dict:
+        with self.session() as session:
+            return self._schema_state(session)
+
+    def validate_business_schema(self) -> None:
+        differences = schema_differences(self.engine, Base.metadata)
+        if differences:
+            raise StoreError(503, "migration_required", "现有表结构与模型不符；需显式升级，未覆盖或删除表："
+                             + json.dumps(differences[:3], ensure_ascii=False, sort_keys=True))
+
+    def legacy_upgrade_plan(self) -> dict:
+        self.validate_business_schema()
+        with self.session() as session:
+            initial = session.get(SchemaMigration, 1)
+            recorded = session.get(SchemaMigration, METADATA_VERSION)
+            checksum = self._MIGRATION_CHECKSUM
+            if initial is None or initial.checksum not in {LEGACY_MIGRATION_CHECKSUM, checksum}:
+                raise StoreError(503, "unsupported_schema_version", "未识别的业务迁移来源；拒绝自动改写版本标记。")
+            if recorded is not None and recorded.checksum != checksum:
+                raise StoreError(503, "migration_checksum", "已有版本3与当前模型不符；本脚本不能覆盖它，须提供后续显式迁移。")
+            needed = recorded is None and initial.checksum == LEGACY_MIGRATION_CHECKSUM
+            return {"database": self._url.database, "model_checksum": checksum,
+                    "from_checksum": initial.checksum, "schema_version": METADATA_VERSION if needed or recorded else 1,
+                    "requires_apply": needed, "original_version_1_preserved": True, "ddl": [],
+                    "sql": ("INSERT INTO schema_migrations (version, checksum, applied_at_utc) "
+                            "VALUES (3, :model_checksum, :applied_at_utc); -- after exact structure verification") if needed else None}
+
+    def upgrade_legacy_schema(self) -> dict:
+        with self.write_lock:
+            plan = self.legacy_upgrade_plan()
+            if plan["requires_apply"]:
+                with self.session() as session:
+                    session.add(SchemaMigration(version=METADATA_VERSION, checksum=plan["model_checksum"], applied_at_utc=utc_now()))
+            return {**plan, "applied": plan["requires_apply"], "destructive": False}
+
     def migrate(self) -> dict:
         with self.write_lock:
             try:
-                Base.metadata.create_all(self.engine)
-                actual = inspect(self.engine)
-                for table in Base.metadata.sorted_tables:
-                    present = {c["name"] for c in actual.get_columns(table.name)}
-                    if not set(table.columns.keys()).issubset(present):
-                        raise StoreError(503, "migration_required", "现有表结构与项目迁移不符；未覆盖或删除任何表。")
-                with self.session() as session:
-                    old = session.get(SchemaMigration, 1)
-                    if old and old.checksum != self._MIGRATION_CHECKSUM:
-                        raise StoreError(503, "migration_checksum", "迁移校验不一致；未重置已有数据库。")
-                    if not old:
-                        session.add(SchemaMigration(version=1, checksum=self._MIGRATION_CHECKSUM,
-                                                    applied_at_utc=utc_now()))
-                return {"schema_version": 1, "applied": not bool(old),
+                names = set(inspect(self.engine).get_table_names())
+                fresh = not (set(Base.metadata.tables) & names)
+                if fresh:
+                    if any(name.startswith("auth_") for name in names):
+                        raise StoreError(503, "migration_required", "发现孤立认证表；拒绝自动重建业务结构。")
+                    Base.metadata.create_all(self.engine)
+                    self.validate_business_schema()
+                    with self.session() as session:
+                        session.add(SchemaMigration(version=1, checksum=self._MIGRATION_CHECKSUM, applied_at_utc=utc_now()))
+                else:
+                    # Read the marker before any DDL; existing schemas are never patched by create_all.
+                    self.business_schema_state()
+                    self.validate_business_schema()
+                return {**self.business_schema_state(), "applied": fresh,
                         "table_count": len(Base.metadata.tables), "destructive": False}
             except StoreError:
                 raise
@@ -179,14 +291,12 @@ class Database:
         try:
             with self.session() as session:
                 session.execute(text("SELECT 1"))
-                version = session.get(SchemaMigration, 1)
-            if version is None:
-                return {"status": "migration_required", "configured": True, "message": "数据库可达，尚未执行项目迁移。"}
-            return {"status": "ready", "configured": True, "schema_version": version.version,
+                state = self._schema_state(session)
+            return {"status": "ready", "configured": True, **state,
                     "message": "项目数据库已就绪。", "backend": "sqlite_fixture" if self.fixture else "mysql"}
-        except StoreError:
-            return {"status": "unavailable", "configured": True,
-                    "message": "项目数据库不可用；请检查服务、专用凭据及迁移。匿名离线审查仍可使用。"}
+        except StoreError as error:
+            status = "migration_required" if error.code in {"migration_required", "legacy_schema_upgrade_required", "migration_checksum"} else "unavailable"
+            return {"status": status, "configured": True, "error_code": error.code, "message": error.message}
 
     def dispose(self):
         if self._engine is not None:

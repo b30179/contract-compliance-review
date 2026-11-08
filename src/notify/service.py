@@ -121,11 +121,17 @@ class ReminderService:
                       "email_duplicate_or_changed_count": 0, "email_unverified_count": 0,
                       "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。"}
             try:
-                rows = self.repository.list_active_obligations(principal)
-                result["checked_count"] = len(rows)
+                # Explicit class capability avoids mistaking dynamic mock attributes for SQL support.
+                if callable(getattr(type(self.repository), "due_obligation_window", None)):
+                    window = self.repository.due_obligation_window(principal, today=today)
+                    rows = window["items"]
+                    result["checked_count"] = window["active_count"]
+                else:
+                    rows = self.repository.list_active_obligations(principal)
+                    result["checked_count"] = len(rows)
                 candidates = build_due_candidates(rows, today=today)
                 result["candidate_count"] = len(candidates)
-                result["outside_window_or_unconfirmed_count"] = len(rows) - len(candidates)
+                result["outside_window_or_unconfirmed_count"] = result["checked_count"] - len(candidates)
                 for candidate in candidates:
                     threshold = -1 if candidate["threshold"] == "overdue" else int(candidate["threshold"])
                     inserted = self.repository.insert_notification_if_absent(

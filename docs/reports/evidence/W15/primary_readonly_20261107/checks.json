@@ -1,0 +1,493 @@
+{
+  "server_version": "9.5.0",
+  "database": "contract_review",
+  "read_only_guard": true,
+  "row_counts": {
+    "auth_sessions": 0,
+    "auth_tokens": 0,
+    "auth_user_state": 0,
+    "contracts": 0,
+    "notifications": 0,
+    "obligation_audits": 0,
+    "obligations": 0,
+    "review_findings": 0,
+    "reviews": 0,
+    "schema_migrations": 2,
+    "users": 0
+  },
+  "migrations": [
+    {
+      "version": 1,
+      "checksum": "295465b379598fe082e8d4e73d7f6ae22025855f58bc60a5ff18d1730a388579"
+    },
+    {
+      "version": 2,
+      "checksum": "2c4af6934b578506f61b78fc3fdb5c67c254e961dcf0e9dc72be4c36b40cc5b9"
+    }
+  ],
+  "columns": {
+    "auth_sessions": [
+      {
+        "name": "id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "user_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "credentials_version",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "expires_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "revoked_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": true
+      }
+    ],
+    "auth_tokens": [
+      {
+        "name": "token_hash",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "user_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "purpose",
+        "type": "VARCHAR(24)",
+        "nullable": false
+      },
+      {
+        "name": "session_id",
+        "type": "VARCHAR(36)",
+        "nullable": true
+      },
+      {
+        "name": "email_snapshot",
+        "type": "VARCHAR(254)",
+        "nullable": true
+      },
+      {
+        "name": "credentials_version",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "expires_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "consumed_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": true
+      },
+      {
+        "name": "replacement_hash",
+        "type": "VARCHAR(64)",
+        "nullable": true
+      },
+      {
+        "name": "delivery_status",
+        "type": "VARCHAR(24)",
+        "nullable": false
+      }
+    ],
+    "auth_user_state": [
+      {
+        "name": "user_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "verified_email",
+        "type": "VARCHAR(254)",
+        "nullable": true
+      },
+      {
+        "name": "email_verified_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": true
+      },
+      {
+        "name": "credentials_version",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "updated_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      }
+    ],
+    "contracts": [
+      {
+        "name": "id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "owner_kind",
+        "type": "VARCHAR(20)",
+        "nullable": false
+      },
+      {
+        "name": "owner_id",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "title",
+        "type": "VARCHAR(255)",
+        "nullable": false
+      },
+      {
+        "name": "contract_type",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "type_method",
+        "type": "VARCHAR(100)",
+        "nullable": false
+      },
+      {
+        "name": "input_sha256",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "updated_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "archived_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": true
+      }
+    ],
+    "notifications": [
+      {
+        "name": "id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "obligation_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "revision",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "threshold",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "channel",
+        "type": "VARCHAR(20)",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(24)",
+        "nullable": false
+      },
+      {
+        "name": "message",
+        "type": "TEXT",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      }
+    ],
+    "obligation_audits": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "obligation_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "revision",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "actor_kind",
+        "type": "VARCHAR(20)",
+        "nullable": false
+      },
+      {
+        "name": "actor_id",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "changed_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "before_json",
+        "type": "JSON",
+        "nullable": true
+      },
+      {
+        "name": "after_json",
+        "type": "JSON",
+        "nullable": false
+      }
+    ],
+    "obligations": [
+      {
+        "name": "id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "contract_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "content",
+        "type": "TEXT",
+        "nullable": false
+      },
+      {
+        "name": "due_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "source_kind",
+        "type": "VARCHAR(24)",
+        "nullable": false
+      },
+      {
+        "name": "source_note",
+        "type": "TEXT",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(20)",
+        "nullable": false
+      },
+      {
+        "name": "revision",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "updated_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      }
+    ],
+    "review_findings": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "review_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "clause_index",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "origin",
+        "type": "VARCHAR(16)",
+        "nullable": false
+      },
+      {
+        "name": "clause_type",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "risk_level",
+        "type": "VARCHAR(16)",
+        "nullable": false
+      },
+      {
+        "name": "text",
+        "type": "LONGTEXT",
+        "nullable": false
+      },
+      {
+        "name": "start_offset",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "end_offset",
+        "type": "INTEGER",
+        "nullable": true
+      },
+      {
+        "name": "detail_json",
+        "type": "JSON",
+        "nullable": false
+      }
+    ],
+    "reviews": [
+      {
+        "name": "id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "contract_id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "review_sequence",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "filename",
+        "type": "VARCHAR(255)",
+        "nullable": false
+      },
+      {
+        "name": "input_sha256",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "mode",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      },
+      {
+        "name": "elapsed_seconds",
+        "type": "FLOAT",
+        "nullable": true
+      },
+      {
+        "name": "result_json",
+        "type": "JSON",
+        "nullable": false
+      },
+      {
+        "name": "result_sha256",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "source_folder",
+        "type": "VARCHAR(1024)",
+        "nullable": true
+      },
+      {
+        "name": "imported_legacy",
+        "type": "TINYINT",
+        "nullable": false
+      }
+    ],
+    "schema_migrations": [
+      {
+        "name": "version",
+        "type": "INTEGER",
+        "nullable": false
+      },
+      {
+        "name": "checksum",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "applied_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      }
+    ],
+    "users": [
+      {
+        "name": "id",
+        "type": "VARCHAR(36)",
+        "nullable": false
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(254)",
+        "nullable": false
+      },
+      {
+        "name": "password_hash",
+        "type": "TEXT",
+        "nullable": false
+      },
+      {
+        "name": "created_at_utc",
+        "type": "VARCHAR(40)",
+        "nullable": false
+      }
+    ]
+  },
+  "statement_count": 25
+}
