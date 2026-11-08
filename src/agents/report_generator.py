@@ -6,6 +6,7 @@ from html import escape
 from typing import Any
 
 from .state import AgentState, ReportUpdate
+from .template_blank import TEMPLATE_BLANK_NOTICE
 
 
 def _plain(value: Any) -> str:
@@ -37,8 +38,9 @@ def report_generator(state: AgentState) -> ReportUpdate:
                 "message": "离线骨架模式：本次未生成合规报告。"}, "events": ["report_generator"]}
     compliance = state.get("compliance_result", {})
     extraction = state.get("extraction_result", {})
+    template_blank = (extraction.get("template_blank") or {}).get("is_mostly_blank") is True
     findings = compliance.get("findings", [])
-    incomplete = bool(state.get("errors")) or compliance.get("status") not in {"success", "empty"}
+    incomplete = bool(state.get("errors")) or (not template_blank and compliance.get("status") not in {"success", "empty"})
     distribution = Counter(item.get("risk_level", "未判定") for item in findings)
     signal_count = sum(item.get("risk_level") in {"高", "中", "低"} for item in findings)
     source = state.get("source", {})
@@ -64,11 +66,15 @@ def report_generator(state: AgentState) -> ReportUpdate:
              "", "## 汇总", "",
              f"抽取条款：{len(extraction.get('clauses', []))}；完成校验条款：{len(findings)}。", "",
              "| 风险信号等级 | 条款数 |", "| --- | ---: |"]
+    if template_blank:
+        lines[4:4] = ["> **输入充分性提示：** " + TEMPLATE_BLANK_NOTICE, ""]
     lines.extend(f"| {label} | {distribution[label]} |" for label in ("高", "中", "低", "未判定"))
     score = compliance.get("risk_score")
     lines.extend(["", "规则风险指数：" + ("未判定（null）" if score is None else f"{score}/100") + "。",
                   "指数是命中规则固定优先级权重的最大值；不是违法概率，也不是 CCL 的 0–4 上游评分。", ""])
-    if incomplete:
+    if template_blank:
+        lines.append("本次只完成输入与结构检查，已跳过实体校验；风险指数保持未判定，不表示合同无风险。")
+    elif incomplete:
         lines.append("审查未完成，部分阶段失败或被跳过；不能据此作出合规结论。")
     elif not findings:
         lines.append("未抽取到可校验条款，无法形成风险判断；这不表示合同无风险。")
@@ -140,5 +146,6 @@ def report_generator(state: AgentState) -> ReportUpdate:
     lines.extend(["## 运行记录", "", "阶段：" + " → ".join(_plain(x) for x in state.get("events", [])), "",
                   "耗时明细（秒，perf_counter）：" + _plain(state.get("timings", [])), ""])
     return {"report_result": {"status": "error" if incomplete else "success",
-            "markdown": "\n".join(lines), "message": "报告含明确故障信息。" if incomplete else "规则审查报告已生成。"},
+            "markdown": "\n".join(lines), "message": ("报告含明确故障信息。" if incomplete else
+             "模板未补全，已生成输入不足说明；未进行实体审查。" if template_blank else "规则审查报告已生成。")},
             "events": ["report_generator"]}

@@ -1,0 +1,78 @@
+{
+  "source_sha256": "1759c42d6fdb393c6394461c90cc304c6d05a386d998ec184769fe1de816818c",
+  "extracted": 19,
+  "checked": 0,
+  "risk_score": null,
+  "compliance_status": "skipped",
+  "template_blank": {
+    "blank_ratio": 0.6610655737704918,
+    "substantive_characters": 668,
+    "blank_fields": 62,
+    "is_mostly_blank": true,
+    "identified_fields": 25,
+    "blank_labeled_fields": 22,
+    "blank_labeled_ratio": 0.88,
+    "blank_field_names": [
+      "买受人",
+      "传真",
+      "住所",
+      "出卖人",
+      "合同编号",
+      "委托代理人",
+      "开户银行",
+      "期限",
+      "法定代表人",
+      "电话",
+      "签订地点",
+      "营业执照号码",
+      "金额"
+    ],
+    "filled_field_names": [
+      "买受人",
+      "账号"
+    ],
+    "criterion": "critical_fields_unfilled",
+    "method": "template_blank_input_sufficiency_v1"
+  },
+  "report_notice": "本文件为未填写或未填完的合同模板，关键约定内容尚未补全，本次审查未覆盖实体条款；请补全合同后再审查。",
+  "no_entity_conclusion": true,
+  "api": {
+    "status": "success",
+    "template_blank": {
+      "blank_ratio": 0.5735849056603773,
+      "substantive_characters": 92,
+      "blank_fields": 38,
+      "is_mostly_blank": true,
+      "identified_fields": 19,
+      "blank_labeled_fields": 19,
+      "blank_labeled_ratio": 1.0,
+      "blank_field_names": [
+        "买受人",
+        "传真",
+        "住所",
+        "出卖人",
+        "单价",
+        "合同编号",
+        "地址",
+        "委托代理人",
+        "开户银行",
+        "总价",
+        "期限",
+        "法定代表人",
+        "电话",
+        "签订地点",
+        "签订日期",
+        "联系电话",
+        "营业执照号码",
+        "账号",
+        "金额"
+      ],
+      "filled_field_names": [],
+      "criterion": "critical_fields_unfilled",
+      "method": "template_blank_input_sufficiency_v1"
+    },
+    "assessment_status": "skipped_template_blank",
+    "risk_score": null,
+    "llm_attempted_calls": 0
+  }
+}

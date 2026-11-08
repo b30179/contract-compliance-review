@@ -21,6 +21,7 @@ from .compliance_checker import compliance_checker
 from .report_generator import failure_markdown, report_generator
 from .scenario import SCENARIO_UNRESOLVED, classify_scenario, policy_for
 from .state import AgentState
+from .template_blank import TEMPLATE_BLANK_NOTICE
 
 
 def supervisor(state: AgentState) -> dict:
@@ -94,6 +95,11 @@ def _guard(name: str, function: Callable) -> Callable:
                 update = {"compliance_result": {"status": "skipped", "findings": [], "risk_score": None,
                           "risk_score_scale": None, "law_ref": [], "message": "条款抽取失败，未运行合规校验。"},
                           "events": [name]}
+            elif name == "compliance_checker" and (state.get("extraction_result", {}).get("template_blank") or {}).get("is_mostly_blank"):
+                update = {"compliance_result": {"status": "skipped", "findings": [], "risk_score": None,
+                          "risk_score_scale": None, "law_ref": [], "total_clauses": 0,
+                          "risk_distribution": {}, "rag": {"queried_clause_count": 0, "candidate_count": 0},
+                          "message": TEMPLATE_BLANK_NOTICE, "summary": TEMPLATE_BLANK_NOTICE}, "events": [name]}
             else:
                 while True:
                     attempt += 1

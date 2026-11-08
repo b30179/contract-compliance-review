@@ -12,6 +12,7 @@ import threading
 from typing import Any, Iterator, TYPE_CHECKING
 
 from src.runtime import configure_runtime
+from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 configure_runtime()
 
@@ -75,6 +76,9 @@ def report_view(result: dict[str, Any]) -> ReportView:
     findings = compliance.get("findings") or []
     clauses = (rule.get("extraction_result") or {}).get("clauses", rule.get("clauses", [])) or []
     mode = "**当前审查模式：" + _markdown_text(result.get("mode_label", "模式待确认")) + "**"
+    blank = result.get('template_blank') or (rule.get('extraction_result') or {}).get('template_blank') or {}
+    if isinstance(blank, dict) and blank.get('is_mostly_blank'):
+        mode = '**未填写模板，已跳过实质审查。**\n\n' + TEMPLATE_BLANK_NOTICE + '\n\n' + mode
     if result.get("fallback_reason"):
         mode += "\n\n**降级说明：** " + _markdown_text(result["fallback_reason"])
     for warning in rule.get("input_warnings") or []:

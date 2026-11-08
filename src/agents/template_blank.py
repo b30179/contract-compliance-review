@@ -7,6 +7,7 @@ import re
 FIELD_NAMES = ('出卖人', '买受人', '合同编号', '金额', '单价', '总价', '签订日期', '期限', '地址',
                '联系电话', '法定代表人', '委托代理人', '签订地点', '住所', '电话', '传真', '开户银行', '账号', '营业执照号码')
 CORE_FIELDS = frozenset(('出卖人', '买受人', '合同编号', '金额', '单价', '总价', '签订日期', '期限'))
+TEMPLATE_BLANK_NOTICE = '本文件为未填写或未填完的合同模板，关键约定内容尚未补全，本次审查未覆盖实体条款；请补全合同后再审查。'
 PLACEHOLDER = re.compile(r' {8,}|\u3000{4,}|_{2,}|＿{2,}|□{2,}|（\s*）|\(\s*\)')
 _NAMES = '|'.join('[ \t\u3000]*'.join(map(re.escape, name)) for name in sorted(FIELD_NAMES, key=len, reverse=True))
 _LABEL = re.compile('(?P<name>' + _NAMES + r')(?:[ \t\u3000]*[（(](?:大写|小写|甲方|乙方|章|签章|盖章)[）)])?')

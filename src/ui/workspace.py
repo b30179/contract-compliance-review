@@ -12,6 +12,7 @@ import gradio as gr
 
 from src.ui.app import collaboration_view, report_layers, report_view
 from src.ui.layout import NAVIGATION, design_shell
+from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 PAGE_PATHS = {key: path for key, path, _ in NAVIGATION}
 
@@ -28,6 +29,15 @@ def empty(title="暂无数据", message="请先上传并审查一份真实合同
 
 def notice(message: Any) -> str:
     return '<p class="source-note">' + text(message) + '</p>'
+
+
+def template_blank_notice(result: dict) -> str:
+    rule = result.get('rule_result') or {}
+    blank = result.get('template_blank') or (rule.get('extraction_result') or {}).get('template_blank') or {}
+    if not isinstance(blank, dict) or blank.get('is_mostly_blank') is not True:
+        return ''
+    return ('<aside class="od-scope-note od-template-blank" role="status" aria-label="输入充分性提示">'
+            '<strong>未填写模板，已跳过实质审查</strong><p>' + text(TEMPLATE_BLANK_NOTICE) + '</p></aside>')
 
 
 def _readiness(facade, *, start_if_needed=True) -> dict:
@@ -367,6 +377,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 rule = result.get("rule_result") or {}
                 rid = result["review_id"]
                 return ('<section class="od-upload-result" aria-label="本次审查结果">'
+                        + template_blank_notice(result)
                         + '<p role="status"><strong>本次审查已返回</strong> · 请人工复核</p>'
                         + ''.join(notice(warning) for warning in rule.get('input_warnings') or [])
                         + review_actions(rid, (("report", "查看本次合规报告"), ("review", "阅读本次原文"),
@@ -408,7 +419,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return waiting, notice(message), notice("当前没有已读取的规则信号。"), {}
                 view = report_view(result)
                 rule = result.get("rule_result") or {}
-                content = ('<pre class="document-scroll" tabindex="0" aria-label="合同原文">' + text(view.preview) + '</pre>'
+                content = (template_blank_notice(result) + '<pre class="document-scroll" tabindex="0" aria-label="合同原文">' + text(view.preview) + '</pre>'
                            + review_actions(view.review_id, (("report", "打开本次报告"), ("collaboration", "查看协作结果"))))
                 phases = (("条款抽取", "extraction_result"), ("合规校验", "compliance_result"), ("报告生成", "report_result"))
                 states = table(["阶段", "状态"], [[label, (rule.get(key) or {}).get("status")] for label, key in phases],
@@ -520,6 +531,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 badges = ('<div class="od-risk-strip"><span>展示范围内</span>'
                           + ''.join(risk_badge(level, str(level) + " · " + str(count)) for level, count in view.risk_rows)
                           + '</div>') if view.risk_rows else ""
+                badges = template_blank_notice(result) + badges
                 return (view.summary + "\n\n" + view.mode,
                         table(headers, layer.raw_rows, kind="clause", risk_column=3, message="未返回原始规则条款。"), layer.raw_json,
                         layer.filter_summary, table(headers, view.clause_rows, kind="clause", risk_column=3,

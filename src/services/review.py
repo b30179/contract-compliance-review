@@ -21,6 +21,7 @@ import zipfile
 from src.agents.clause_extractor import clause_extractor
 from src.agents.report_generator import report_generator
 from src.agents.supervisor import build_graph, configured_orchestration
+from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 from src.data_loader.documents import load_contract
 from src.rag.index import LawRetriever, build_index, prepared_snapshot
 
@@ -380,8 +381,11 @@ class ReviewService:
                         # Save the graph's merged state. Parallel updates may arrive in either order.
                         result = payload
                     else:
-                        for name in payload:
-                            emit(STAGE_LABELS.get(name, "审查阶段完成：" + name))
+                        for name, update in payload.items():
+                            blank = ((update or {}).get("compliance_result") or {}).get("message") == TEMPLATE_BLANK_NOTICE
+                            emit("未填写模板，已跳过实质审查与候选法条检索" if name == "compliance_checker"
+                                 and blank
+                                 else STAGE_LABELS.get(name, "审查阶段完成：" + name))
                 return result
             for step in build_graph("rule_based").stream(state, stream_mode="updates"):
                 for name, update in step.items():
@@ -392,7 +396,9 @@ class ReviewService:
                             result[key] = result.get(key, []) + copy.deepcopy(value)
                         else:
                             result[key] = copy.deepcopy(value)
-                    emit(STAGE_LABELS.get(name, "审查阶段完成：" + name))
+                    emit("未填写模板，已跳过实质审查与候选法条检索" if name == "compliance_checker"
+                         and (result.get("extraction_result", {}).get("template_blank") or {}).get("is_mostly_blank")
+                         else STAGE_LABELS.get(name, "审查阶段完成：" + name))
         return result
 
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
@@ -466,12 +472,20 @@ class ReviewService:
 
             rule_elapsed = time.perf_counter() - started
             llm_started = time.monotonic()
-            public_config = (LLMConfig.from_environment(read_key=False) if self.adviser is None
+            template_blank = (raw_result.get("extraction_result") or {}).get("template_blank")
+            blank_input = isinstance(template_blank, dict) and template_blank.get("is_mostly_blank") is True
+            public_config = None if blank_input else (LLMConfig.from_environment(read_key=False) if self.adviser is None
                              else getattr(self.adviser, "config", None))
             deepseek = isinstance(public_config, LLMConfig) and public_config.provider == "deepseek"
             remaining = min(24.0, 28.0 - rule_elapsed)
             skip_for_time = mode == "auto" and (remaining < 1.0 if deepseek else rule_elapsed >= 19)
-            if skip_for_time:
+            if blank_input:
+                advice = {"status": "skipped", "model": None, "configured_model": None,
+                          "mode_label": "未填写模板，未进行实质审查", "fallback_reason": "模板关键信息未补全，未发起LLM辅助复核。",
+                          "failure_code": "template_blank_no_request", "attempted_calls": 0, "successful_calls": 0,
+                          "provider_response_calls": 0, "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
+                          "suggestions": [], "coverage": {}, "disclaimer": "请补全合同后再审查。"}
+            elif skip_for_time:
                 # Skip before constructing the adviser or reading its key configuration.
                 # The completed rule graph remains intact; this is not a timed-out LLM call.
                 advice = {"status": "skipped", "model": None, "configured_model": None,
@@ -499,7 +513,8 @@ class ReviewService:
                               "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
                               "suggestions": [], "coverage": {}, "disclaimer": "建议，待人工确认。"}
             llm_finished = time.monotonic()
-            emit("LLM 辅助复核完成" if advice.get("status") == "success" else "已使用真实离线规则结果；LLM 未成功启用")
+            emit("模板未补全，未发起LLM辅助复核" if blank_input else
+                 "LLM 辅助复核完成" if advice.get("status") == "success" else "已使用真实离线规则结果；LLM 未成功启用")
             markdown = displayed.get("report_result", {}).get("markdown") or "审查报告未生成，不能据此判断合同合规。\n"
             markdown += "\n\n## 服务层候选筛选\n\n"
             markdown += (f"保留 {candidate_filter['kept_candidate_count']} 条次商务法律主题候选；"
@@ -513,7 +528,9 @@ class ReviewService:
                       "fallback_reason": advice.get("fallback_reason"), "filename": name,
                       "created_at_utc": _utc_now(), "elapsed_seconds": round(time.perf_counter() - started, 6),
                       "input_sha256": hashlib.sha256(data).hexdigest(),
-                      "rule_result": raw_result, "display_rule_result": displayed,
+                       "rule_result": raw_result, "display_rule_result": displayed, "template_blank": template_blank,
+                       "assessment_status": "skipped_template_blank" if blank_input else
+                                            "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
                       "candidate_filter": candidate_filter, "llm_result": advice,
                       "report_markdown": markdown, "progress": progress}
             with (folder / "report.md").open("x", encoding="utf-8", newline="\n") as stream:
