@@ -8,7 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from uuid import UUID, uuid4
+from uuid import UUID, uuid4, uuid5, NAMESPACE_URL
 
 from sqlalchemy import and_, case, func, select
 from sqlalchemy.exc import IntegrityError
@@ -295,7 +295,7 @@ class Repository:
                 "created_at_utc": row.created_at_utc, "updated_at_utc": row.updated_at_utc}
 
     def save_obligation(self, principal, contract_id, content, due_date, source_note, *,
-                        source_kind="manual", obligation_id=None, status="open"):
+                        source_kind="manual", obligation_id=None, status="open", candidate_key=None):
         try:
             due = date.fromisoformat(due_date) if isinstance(due_date, str) else due_date
             if not isinstance(due, date):
@@ -308,16 +308,32 @@ class Repository:
             raise StoreError(422, "invalid_obligation", "请填写义务及来源说明；当前只支持有说明的人工录入。")
         with self.db.write_lock, self.db.session() as session:
             contract = self._contract(session, contract_id, principal)
+            candidate_id = str(uuid5(NAMESPACE_URL, contract_id + ':' + candidate_key)) if candidate_key else None
+            if candidate_id:
+                existing = session.get(Obligation, candidate_id)
+                if existing is not None:
+                    return {**self._obligation_dict(existing, contract), 'already_saved': True}
             row = session.get(Obligation, obligation_id) if obligation_id else None
             if obligation_id and (row is None or row.contract_id != contract_id):
                 raise _not_found()
             before = self._obligation_dict(row, contract) if row else None
             now = utc_now()
             if row is None:
-                row = Obligation(id=str(uuid4()), contract_id=contract_id, content=str(content).strip(),
+                row = Obligation(id=candidate_id or str(uuid4()), contract_id=contract_id, content=str(content).strip(),
                                  due_date=due, source_kind=source_kind, source_note=str(source_note).strip(),
                                  status=status, revision=1, created_at_utc=now, updated_at_utc=now)
-                session.add(row)
+                if candidate_id:
+                    try:
+                        with session.begin_nested():
+                            session.add(row)
+                            session.flush()
+                    except IntegrityError:
+                        existing = session.get(Obligation, candidate_id)
+                        if existing is None:
+                            raise
+                        return {**self._obligation_dict(existing, contract), 'already_saved': True}
+                else:
+                    session.add(row)
             else:
                 row.content, row.due_date = str(content).strip(), due
                 row.source_kind, row.source_note = source_kind, str(source_note).strip()

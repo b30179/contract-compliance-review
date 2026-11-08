@@ -266,6 +266,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     @app.post("/api/obligations")
     async def obligation(request: Request):
         payload = await request.json()
+        if 'selections' in payload:
+            return facade.add_obligation_candidates(request, payload.get('review_id', ''), payload['selections'])
         return facade.add_obligation(request, payload.get("contract_id", ""), payload.get("description") or payload.get("content", ""),
                                      payload.get("due_date", ""), payload.get("source_note", ""))
 

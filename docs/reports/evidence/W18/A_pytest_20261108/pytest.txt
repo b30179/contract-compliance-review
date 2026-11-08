@@ -1,0 +1,104 @@
+....................................................................................................................... [ 13%]
+.............................................. [ 18%]
+................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 41%]
+........................................................................ [ 49%]
+.......................F........................................................................ [ 60%]
+........................................................................................................................... [ 74%]
+............................................................ [ 80%]
+.................................................................................................... [ 92%]
+................................................................... [ 99%]
+...                                                                      [100%]
+================================== FAILURES ===================================
+___ test_concurrent_duplicate_selection_keeps_one_obligation_and_one_audit ____
+
+tmp_path = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/pytest-of-MrMW/pytest-52/test_concurrent_duplicate_sele0')
+
+    def test_concurrent_duplicate_selection_keeps_one_obligation_and_one_audit(tmp_path):
+        from types import SimpleNamespace
+        from sqlalchemy import func, select
+        from src.persistence.models import ObligationAudit
+        with candidate_api(tmp_path) as f:
+            result = seeded(f); facade = f['app'].state.workspace
+            request = SimpleNamespace(cookies=dict(f['client'].cookies))
+            item = facade.obligation_candidates(request, result['review_id'])['items'][0]
+            with ThreadPoolExecutor(max_workers=4) as executor:
+>               list(executor.map(lambda _: facade.add_obligation_candidates(request, result['review_id'],
+                    [{'id': item['id'], 'due_date': '2026-12-02'}]), range(4)))
+
+tests\test_w18_obligation_candidates.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python311\Lib\concurrent\futures\_base.py:619: in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\concurrent\futures\_base.py:317: in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\concurrent\futures\_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\concurrent\futures\_base.py:401: in __get_result
+    raise self._exception
+C:\Program Files\Python311\Lib\concurrent\futures\thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_w18_obligation_candidates.py:129: in <lambda>
+    list(executor.map(lambda _: facade.add_obligation_candidates(request, result['review_id'],
+src\services\workspace.py:293: in add_obligation_candidates
+    saved.append(self.repository.save_obligation(self.principal(request), candidates['contract_id'],
+src\persistence\repository.py:309: in save_obligation
+    with self.db.write_lock, self.db.session() as session:
+C:\Program Files\Python311\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(typ, value, traceback)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.persistence.database.Database object at 0x0000021A4D539CD0>
+
+    @contextmanager
+    def session(self):
+        try:
+            with Session(self.engine, expire_on_commit=False) as session:
+                with session.begin():
+                    yield session
+        except StoreError:
+            raise
+        except SQLAlchemyError as error:
+            # Keep the driver cause (e.g. MySQL 1038), without SQL parameters,
+            # connection userinfo, or credentials in operator logs.
+            original = getattr(error, "orig", None) or error
+            message = str(original)
+            secrets = [self._url.password if self._url else None]
+            secrets.extend(value for key, value in os.environ.items()
+                           if any(part in key.upper() for part in ("PASSWORD", "API_KEY", "JWT_SECRET", "TOKEN")))
+            for secret in sorted({str(value) for value in secrets if value}, key=len, reverse=True):
+                message = message.replace(secret, "[REDACTED]")
+            message = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^\s/@]+(?::[^\s/@]*)?@", r"\1[REDACTED]@", message)
+            logger.error("Database operation failed (%s): %s", type(original).__name__, message)
+>           raise StoreError(503, "database_unavailable", "项目数据库暂不可用；匿名离线审查仍可使用。") from None
+E           src.persistence.database.StoreError: 项目数据库暂不可用；匿名离线审查仍可使用。
+
+src\persistence\database.py:211: StoreError
+------------------------------ Captured log call ------------------------------
+ERROR    src.persistence.database:database.py:210 Database operation failed (OperationalError): no such savepoint: sa_savepoint_1
+============================== warnings summary ===============================
+tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build
+tests/test_w4_readiness_ui.py::W4ReadinessUiTests::test_all_nine_pages_render_actual_preparing_state_before_load
+tests/test_w4_repairs.py::test_real_nine_page_factory_mounts_upload_info_without_preparing_index
+tests/test_w7_ocr_fallback.py::W7OcrUiWarningsTests::test_real_gradio_upload_and_report_callbacks_expose_structure_loss
+tests/test_w8_adversarial.py::W8AdversarialTests::test_missing_overall_warning_reaches_actual_upload_and_report_callbacks
+  C:\Program Files\Python311\Lib\site-packages\gradio\components\dataframe.py:183: UserWarning: The `row_limits` parameter is not yet implemented.
+    warnings.warn(
+
+tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build
+tests/test_w4_readiness_ui.py::W4ReadinessUiTests::test_all_nine_pages_render_actual_preparing_state_before_load
+tests/test_w4_repairs.py::test_real_nine_page_factory_mounts_upload_info_without_preparing_index
+tests/test_w7_ocr_fallback.py::W7OcrUiWarningsTests::test_real_gradio_upload_and_report_callbacks_expose_structure_loss
+tests/test_w8_adversarial.py::W8AdversarialTests::test_missing_overall_warning_reaches_actual_upload_and_report_callbacks
+  C:\Program Files\Python311\Lib\site-packages\gradio\components\dataframe.py:197: UserWarning: The `column_limits` parameter is not yet implemented.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_w18_obligation_candidates.py::test_concurrent_duplicate_selection_keeps_one_obligation_and_one_audit
+1 failed, 893 passed, 10 warnings, 261 subtests passed in 252.75s (0:04:12)

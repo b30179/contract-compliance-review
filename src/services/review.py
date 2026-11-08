@@ -522,6 +522,7 @@ class ReviewService:
                          "原始 W2 结果完整保留于 rule_result；本筛选不代表已确认法律适用。\n")
             markdown += "\n" + render_advisory_markdown(advice)
             emit("审查结果和报告已生成，正在保存")
+            from src.agents.obligation_candidates import extract_obligation_candidates
             result = {"review_id": identifier, "status": displayed.get("report_result", {}).get("status", "error"),
                       "mode": "llm_assisted" if advice.get("status") == "success" else "rule_based",
                       "mode_label": advice.get("mode_label", "真实离线规则审查"),
@@ -532,6 +533,7 @@ class ReviewService:
                        "assessment_status": "skipped_template_blank" if blank_input else
                                             "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
                       "candidate_filter": candidate_filter, "llm_result": advice,
+                      "obligation_candidates": extract_obligation_candidates(state['text']),
                       "report_markdown": markdown, "progress": progress}
             with (folder / "report.md").open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(markdown)

@@ -1,0 +1,11 @@
+{
+  "fixture": "synthetic SQLite and local browser only",
+  "external_requests": [],
+  "initial_checkboxes": 4,
+  "initial_obligations": 0,
+  "exit_code": 1,
+  "error": {
+    "type": "AssertionError",
+    "message": "Locator expected to contain text '本次新增 1 条'\nActual value:     错误    3 条候选，默认均未勾选。\n   \nCall log:\n  - Expect \"to_contain_text\" with timeout 30000ms\n  - waiting for locator(\"#review-candidates-status\")\n    2 × locator resolved to <div dir=\"ltr\" id=\"review-candidates-status\" class=\"block  svelte-1plpy97 padded hide-container auto-margin\">…</div>\n      - unexpected value \"   0.1s     3 条候选，默认均未勾选。\n  \"\n    - locator resolved to <div dir=\"ltr\" id=\"review-candidates-status\" class=\"block  svelte-1plpy97 padded hide-container auto-margin\">…</div>\n    - unexpected value \"  processing | 0.2s     3 条候选，默认均未勾选。\n  \"\n    - locator resolved to <div dir=\"ltr\" id=\"review-candidates-status\" class=\"block  svelte-1plpy97 padded hide-container auto-margin\">…</div>\n    - unexpected value \"  processing | 0.6s     3 条候选，默认均未勾选。\n  \"\n    29 × locator resolved to <div dir=\"ltr\" id=\"review-candidates-status\" class=\"block  svelte-1plpy97 padded hide-container auto-margin\">…</div>\n       - unexpected value \"    错误    3 条候选，默认均未勾选。\n  \"\n"
+  }
+}

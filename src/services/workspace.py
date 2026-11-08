@@ -253,6 +253,56 @@ class WorkspaceFacade:
         return self.repository.save_obligation(self.principal(request), contract_id, description,
                                                due_date, source_note)
 
+    def obligation_candidates(self, request, review_id):
+        from src.agents.obligation_candidates import extract_obligation_candidates
+        result = self.get_review(request, review_id)
+        # Rebuild from owned immutable text; client fields cannot become evidence.
+        candidates = extract_obligation_candidates((result.get('rule_result') or {}).get('text') or '')
+        contracts = self.repository.list(self.principal(request))
+        contract = next((row for row in contracts if review_id in {r['review_id'] for r in row['reviews']}), None)
+        if contract is None:
+            raise StoreError(409, 'candidate_review_not_saved', '本次审查尚未入库，请先保存合同再加入履约。')
+        existing = self.repository.list_obligations(self.principal(request))
+        for item in candidates['items']:
+            marker = 'candidate:' + item['id']
+            item['saved'] = any(row['contract_id'] == contract['id'] and marker in row['source_note'] for row in existing)
+        return {**candidates, 'review_id': review_id, 'contract_id': contract['id'], 'persisted': False}
+
+    def add_obligation_candidates(self, request, review_id, selections):
+        # Serialize validation/read/write for simultaneous selection callbacks;
+        # the existing primary key additionally prevents cross-process duplicates.
+        with self.database.write_lock:
+            return self._add_obligation_candidates(request, review_id, selections)
+
+    def _add_obligation_candidates(self, request, review_id, selections):
+        from datetime import date
+        candidates = self.obligation_candidates(request, review_id)
+        if not isinstance(selections, list) or len(selections) > candidates['count']:
+            raise StoreError(422, 'invalid_candidates', '请提交勾选的候选及确认后的日期。')
+        by_id = {item['id']: item for item in candidates['items']}
+        validated = {}
+        for selection in selections:
+            if not isinstance(selection, dict) or selection.get('id') not in by_id:
+                raise StoreError(422, 'invalid_candidates', '候选不属于当前审查。')
+            try:
+                due = selection.get('due_date')
+                if not isinstance(due, str) or date.fromisoformat(due).isoformat() != due:
+                    raise ValueError()
+            except (ValueError, TypeError):
+                raise StoreError(422, 'invalid_due_date', '每条勾选候选都需人工确认 YYYY-MM-DD 日期；未填写的未入库。') from None
+            item = by_id[selection['id']]
+            if len(item['evidence']) > 4000:
+                raise StoreError(422, 'candidate_too_long', '候选原文过长，请对照原文手工拆分录入。')
+            validated[item['id']] = (item, due)
+        saved = []
+        for item, due in validated.values():
+            saved.append(self.repository.save_obligation(self.principal(request), candidates['contract_id'],
+                item['evidence'], due,
+                f"candidate:{item['id']}；review:{review_id}；原文[{item['evidence_start']},{item['evidence_end']})；人工勾选并确认日期；{item['basis']}",
+                candidate_key=item['id']))
+        return {'items': saved, 'count': len(saved), 'created': sum(not row.get('already_saved') for row in saved),
+                'message': '仅保存已勾选且日期已确认的事项；重复候选不覆盖已入库事项，请到履约页编辑。'}
+
     def due_date_candidate(self, request, contract_id, review_id=None):
         """Read a scoped review's original text; extraction never saves an obligation."""
         from src.services.due_dates import extract_due_date

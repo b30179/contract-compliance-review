@@ -1,0 +1,11 @@
+{
+  "fixture": "synthetic SQLite and local browser only",
+  "external_requests": [],
+  "initial_checkboxes": 4,
+  "initial_obligations": 0,
+  "exit_code": 1,
+  "error": {
+    "type": "TimeoutError",
+    "message": "Locator.check: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#review-obligation-candidates\").locator(\"tbody input[type=checkbox]\").first\n"
+  }
+}

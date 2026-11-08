@@ -458,6 +458,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             page.load(load_review, None, [document, state, findings, raw], api_name=False)
             refresh.click(load_review, None, [document, state, findings, raw], api_name=False)
+            from src.ui.obligation_candidates import mount_candidates
+            mount_candidates(page, facade, _current, _invoke, refresh)
     pages[PAGE_PATHS["review"]] = page
 
     with _blocks("协作审查") as page:
