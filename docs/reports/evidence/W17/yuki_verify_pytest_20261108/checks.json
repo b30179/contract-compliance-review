@@ -1,0 +1,9 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m pytest -q",
+  "head": "W17 三笔提交后（facfcbf / b555ac9 / 86c5fd5），Yuki 独立复验",
+  "summary": "874 passed, 261 subtests passed in 447.58s (0:07:27)",
+  "exit_code": 0,
+  "recorded_at": "2026-11-08T10:49:00.189190+00:00",
+  "note": "W17 独立复验：基线 841 → 874（新增 33 项＝test_w17_template_blank_types 18 + test_w17_adoption_log 15）；数字核对 43/41/0/2 PASS；RULES/requirements.txt/src/services/llm.py 未动；src/persistence 未动（采纳台账是 data/eval/w17_llm_adoptions.jsonl 文件台账、已 gitignore，未加表未加列）；无 PDF/图片入库；未 push。",
+  "log_sha256": "b455da831b742f8fb05281da4609ef440d8b260716910f319e3905cd475e78ca"
+}

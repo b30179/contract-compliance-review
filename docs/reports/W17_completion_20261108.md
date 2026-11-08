@@ -89,3 +89,12 @@ G1提交facfcbf，G2提交b555ac9；本报告与G3归入第三笔W17任务提交
 - 未完成：真实SMTP收件箱投递验收；本轮只回写既有状态、脱敏和幂等实现口径，没有实际发信。
 
 本轮三项软件／文字交付的实测与失败记录已分别归档，不把上述范围缺口改写成已完成。
+
+## Yuki 独立复验（2026-11-08 18:50）
+
+- **全量回归（我独立跑）**：`874 passed / 261 subtests passed / 0 failed in 447.58s`，高于基线 841；差额 33 项＝test_w17_template_blank_types(18)＋test_w17_adoption_log(15)。日志与校验清单：`docs/reports/evidence/W17/yuki_verify_pytest_20261108/`。
+- **数字核对**：`scripts/ci_local.py --only numbers` ⇒ PASS（0.842 秒），43 项 / 41 MATCH / 0 MISMATCH / 2 WITHDRAWN。
+- **硬约束逐条核对（只读）**：`src/agents/complause_checker.py::RULES` 五条规则、`requirements.txt`、`src/services/llm.py`、`src/persistence/` 全部**未改动**；采纳台账是文件台账 `data/eval/w17_llm_adoptions.jsonl`（已加入 .gitignore，理由写明「用户操作不是金标签，不得入库」）⇒ **未加表、未加列、未改 schema_migrations**；本次提交范围内无 PDF／图片等原件；未 push。
+- **G1 我用仓库三份真实 PDF 独立复测**（不是合成夹具）：`data/raw/chinese_contracts/` 下 北京市工业品买卖合同模板 ⇒ is_mostly_blank=true（35/39 空标签，占比 0.90）；**北京市租赁合同模板 ⇒ true（32/38，0.84；修前为 false）**；22 页已填的建设工程施工合同 ⇒ false（20/122，0.16，未误伤）。三份真实 PDF 的期望结论已写入 `tests/test_w17_template_blank_types.py` 作回归用例（定向 18 passed）。
+- **G2 我复跑了它的测试并读了实现**：采纳记录走独立 JSONL 台账，`HumanReviewStore` 只新增 `adoption_path` 参数、原方法 AST 未改（证据 `adoption_log_20261108/legacy_methods.json`）；生产只读核对仍是 28 组台账／0 组已复核（`production_readonly.json`）⇒ 采纳记录不会冒充人工复核结论；定向 33 passed（adoption_log＋template_blank_types）。
+- **G3 口径回写后我把说明书重新合稿重出**：第 6 章与答辩脚本的改动进了合稿源 markdown，我重新合并并重出 PDF（**58 页、2,240,737 字节**，段落 384／表格 25／标题 89／中文 24,026 字），10 张真实界面截图重新嵌入（图 6-1 在第 42 页），目录域已渲染；PDF 文本层核验「输入充分性提示」「未填写或未填完的合同模板」「failed_not_retried」都在，占位提示与「9 分 40 秒」「5.75」各 0 次；docx/PDF 已同步到 `D:\Yuki\projects\` 与 `D:\ZM\毕设模板与规范\说明书\`。
