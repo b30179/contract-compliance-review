@@ -1,0 +1,23 @@
+[W4] reading .env
+The system cannot find the path specified.
+Access is denied.
+The system cannot find the file C:\Users\MrMW\AppData\Local\Temp\w16-delivery-a3d0e6a4a6a012c5\fresh.
+[W4] conda base activation failed; continuing with the project .venv.
+[W4] 数据库配置来源：CONTRACT_REVIEW_DB_*。
+[W4] JWT 密钥：已配置（96 字节）
+[W4] OCR：未启用（默认）；仅支持带文字层的 PDF/TXT/DOCX。
+[W4] 监听地址：http://127.0.0.1:12873
+Database operation failed (OperationalError): (1049, "Unknown database 'contract_review'")
+[db] CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+[db] 业务结构 schema_version=1 applied=True tables=8
+[db] 认证结构 schema_version=2 applied=True created=['auth_sessions', 'auth_tokens', 'auth_user_state']
+[db] database.health=ready auth=ready
+INFO:     Started server process [21356]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:12873 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21356]
+Terminate batch job (Y/N)? 
