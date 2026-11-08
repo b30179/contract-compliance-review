@@ -14,3 +14,8 @@ docs/reports/evidence/W9/** -text whitespace=blank-at-eol,blank-at-eof,space-bef
 docs/reports/W9* -text
 docs/reports/evidence/W12/** -text
 docs/reports/W12* -text
+
+# W16 regression logs and new notification evidence retain the hashed bytes.
+docs/reports/evidence/W16/baseline_20261108/pytest.txt -text
+docs/reports/evidence/W16/*_pytest_20261108/pytest.txt -text
+docs/reports/evidence/W16/notification_status_20261108/** -text

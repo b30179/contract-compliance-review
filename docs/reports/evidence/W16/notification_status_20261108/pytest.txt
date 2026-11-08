@@ -1,0 +1,66 @@
+...............F................................. [ 87%]
+.......                                                         [100%]
+================================== FAILURES ===================================
+___ test_api_retains_existing_status_field_without_new_notification_fields ____
+
+    def test_api_retains_existing_status_field_without_new_notification_fields():
+        with notification_fixture(TimeoutError()) as fixture:
+            run(fixture)
+>           projection = api_notification_projection(fixture)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w16_notification_status.py:193: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_w16_notification_status.py:172: in api_notification_projection
+    from src.api.workspace import create_workspace_app
+src\api\workspace.py:18: in <module>
+    from src.services.review import ReviewService, ReviewError, MAX_FILE_BYTES
+src\services\review.py:23: in <module>
+    from src.agents.supervisor import build_graph, configured_orchestration
+src\agents\supervisor.py:20: in <module>
+    from .compliance_checker import compliance_checker
+src\agents\compliance_checker.py:15: in <module>
+    from src.rag.index import DEFAULT_INDEX, DEFAULT_LAWS, LawRetriever
+src\rag\index.py:21: in <module>
+    import chromadb
+C:\Program Files\Python311\Lib\site-packages\chromadb\__init__.py:6: in <module>
+    from chromadb.api.client import Client as ClientCreator
+C:\Program Files\Python311\Lib\site-packages\chromadb\api\__init__.py:2: in <module>
+    from chromadb.execution.expression import (  # noqa: F401, F403
+C:\Program Files\Python311\Lib\site-packages\chromadb\execution\expression\__init__.py:5: in <module>
+    from chromadb.execution.expression.operator import (
+C:\Program Files\Python311\Lib\site-packages\chromadb\execution\expression\operator.py:20: in <module>
+    from chromadb.types import (
+C:\Program Files\Python311\Lib\site-packages\chromadb\types.py:18: in <module>
+    from chromadb.api.collection_configuration import (
+C:\Program Files\Python311\Lib\site-packages\chromadb\api\collection_configuration.py:9: in <module>
+    from chromadb.utils.embedding_functions import (
+C:\Program Files\Python311\Lib\site-packages\chromadb\utils\embedding_functions\__init__.py:42: in <module>
+    from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
+C:\Program Files\Python311\Lib\site-packages\chromadb\utils\embedding_functions\onnx_mini_lm_l6_v2.py:37: in <module>
+    class ONNXMiniLM_L6_V2(EmbeddingFunction[Documents]):
+C:\Program Files\Python311\Lib\site-packages\chromadb\utils\embedding_functions\onnx_mini_lm_l6_v2.py:39: in ONNXMiniLM_L6_V2
+    DOWNLOAD_PATH = Path.home() / ".cache" / "chroma" / "onnx_models" / MODEL_NAME
+                    ^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:914: in home
+    return cls("~").expanduser()
+           ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('~')
+
+    def expanduser(self):
+        """ Return a new path with expanded ~ and ~user constructs
+        (as returned by os.path.expanduser)
+        """
+        if (not (self._drv or self._root) and
+            self._parts and self._parts[0][:1] == '~'):
+            homedir = os.path.expanduser(self._parts[0])
+            if homedir[:1] == "~":
+>               raise RuntimeError("Could not determine home directory.")
+E               RuntimeError: Could not determine home directory.
+
+C:\Program Files\Python311\Lib\pathlib.py:1385: RuntimeError
+=========================== short test summary info ===========================
+FAILED tests/test_w16_notification_status.py::test_api_retains_existing_status_field_without_new_notification_fields
+1 failed, 55 passed, 32 subtests passed in 22.10s

@@ -123,6 +123,21 @@ def table(headers: list[str], rows: list[list[Any]], *, message="暂无数据", 
                                    for i, value in enumerate(row)] for row in rows], message=message, kind=kind)
 
 
+def notification_table(items: list[dict], *, ready=True) -> str:
+    labels = {'created_in_app': '站内提醒', 'accepted_by_smtp': '已发送（不代表已投递到收件箱）',
+              'failed_not_retried': '发送失败', 'pending': '发送结果待确认（不自动重试）'}
+    rows = []
+    for item in items:
+        status = item.get('status')
+        label = labels.get(status, '状态未确认')
+        pill = 'status-stub' if status in {'failed_not_retried', 'pending'} else ''
+        rows.append([text(item.get('created_at_utc')), text(item.get('threshold_days', item.get('threshold'))),
+                     '<span class="status-pill ' + pill + '">' + text(label) + '</span>',
+                     text(item.get('channel')), text(item.get('message'))])
+    return _table_markup(['生成时间', '窗口天数', '状态', '渠道', '消息'], rows,
+                         message='暂无站内通知。' if ready else '站内通知暂不可读。', kind='standard')
+
+
 def metric_cards(items: list[tuple[str, Any, str]]) -> str:
     return '<div class="grid-4">' + ''.join(
         '<article class="metric-card" data-kind="business"><p class="metric-label">' + text(label)
@@ -768,14 +783,11 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 rows = [[item.get("contract_title", item.get("contract_id")), item.get("description", item.get("content")),
                          item.get("due_date"), item.get("source_kind"), item.get("source_note"), item.get("status")]
                         for item in data.get("items", [])]
-                notes = [[item.get("created_at_utc"), item.get("threshold_days", item.get("threshold")), item.get("status"),
-                          item.get("channel"), item.get("message")] for item in data.get("notifications", [])]
                 ready = (data.get("db_status") or {}).get("status") == "ready"
                 return (database_notice(data), cards, table(["合同", "履约事项", "到期日", "日期来源", "依据", "状态"], rows,
                                                             message="暂无履约事项。可在「录入履约事项」中填写已核对的日期。"
                                                             if ready else "履约记录暂不可读。"),
-                        table(["生成时间", "窗口天数", "状态", "渠道", "消息"], notes,
-                              message="暂无站内通知。" if ready else "站内通知暂不可读。"),
+                        notification_table(data.get("notifications", []), ready=ready),
                         gr.Dropdown(choices=library_choices({"items": data.get("contracts", [])}), value=None))
 
             def save_obligation(selected_contract, desc, date, source_note, candidate, request: gr.Request):

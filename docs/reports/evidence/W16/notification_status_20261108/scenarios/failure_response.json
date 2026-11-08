@@ -1,0 +1,32 @@
+{
+  "notifications": [
+    {
+      "id": "36d85aa7-1452-4a7d-a56d-94b4522362b4",
+      "obligation_id": "a3546d06-fd15-42f3-ab80-fdff6f92aaa2",
+      "contract_id": "f1fc3a0c-720e-47d2-8c42-f6552ad9f36a",
+      "contract_title": "隔离测试夹具，不是业务合同",
+      "revision": 1,
+      "threshold": 30,
+      "threshold_days": 30,
+      "channel": "email",
+      "status": "failed_not_retried",
+      "message": "隔离测试夹具，不是业务合同：合成通知验收事项，距到期12天（2026-11-20）。日期为用户录入，未由原文自动核验。（发送失败：连接超时）",
+      "due_date": "2026-11-20",
+      "created_at_utc": "2026-11-08T08:05:07.227748+00:00"
+    },
+    {
+      "id": "48567c5e-9387-45a9-8e6c-4ff247cb6a18",
+      "obligation_id": "a3546d06-fd15-42f3-ab80-fdff6f92aaa2",
+      "contract_id": "f1fc3a0c-720e-47d2-8c42-f6552ad9f36a",
+      "contract_title": "隔离测试夹具，不是业务合同",
+      "revision": 1,
+      "threshold": 30,
+      "threshold_days": 30,
+      "channel": "in_app",
+      "status": "created_in_app",
+      "message": "隔离测试夹具，不是业务合同：合成通知验收事项，距到期12天（2026-11-20）。日期为用户录入，未由原文自动核验。",
+      "due_date": "2026-11-20",
+      "created_at_utc": "2026-11-08T08:05:07.219170+00:00"
+    }
+  ]
+}

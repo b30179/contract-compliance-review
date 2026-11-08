@@ -1,0 +1,41 @@
+{
+  "recorded_at": "2026-11-08T16:05:07.023155+08:00",
+  "command": [
+    "scripts/w16_notification_probe.py",
+    "--out-dir",
+    "docs/reports/evidence/W16/notification_status_20261108/scenarios"
+  ],
+  "head": "1121ce3a779f7863d173116fdd8c88fd8e43ebb3",
+  "scope": "仅合成夹具；mailer不发网络请求；API证据为实际响应notifications字段的完整投影，省略身份字段",
+  "scenarios": [
+    {
+      "name": "failure",
+      "status": "failed_not_retried",
+      "message": "隔离测试夹具，不是业务合同：合成通知验收事项，距到期12天（2026-11-20）。日期为用户录入，未由原文自动核验。（发送失败：连接超时）",
+      "first_created_count": 1,
+      "second_created_count": 0,
+      "second_email_duplicate_or_changed_count": 1,
+      "mailer_attempts": 1,
+      "notification_count": 2,
+      "unchanged_after_repeat": true
+    },
+    {
+      "name": "success",
+      "status": "accepted_by_smtp",
+      "message": "隔离测试夹具，不是业务合同：合成通知验收事项，距到期12天（2026-11-20）。日期为用户录入，未由原文自动核验。",
+      "first_created_count": 1,
+      "second_created_count": 0,
+      "second_email_duplicate_or_changed_count": 1,
+      "mailer_attempts": 1,
+      "notification_count": 2,
+      "unchanged_after_repeat": true
+    }
+  ],
+  "exit_code": 0,
+  "finished_at": "2026-11-08T16:05:11.447966+08:00",
+  "file_sha256": {
+    "failure_response.json": "db821e9d7efd8a589dbc1c3b9cef4ba7d8df7b8c010c92c33cc9bfc1b3390d99",
+    "notifications.html": "baa385f25277306fe3c5684f2ead8ca101df91de54d84decc40674ddbf81be1f",
+    "success_response.json": "11552daa59934ab9e1067cea89c860c6f420bb067de76e4fc00bccd4c1850461"
+  }
+}

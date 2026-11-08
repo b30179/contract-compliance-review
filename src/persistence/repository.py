@@ -452,13 +452,17 @@ class Repository:
             return {"status": "reserved", "notification_id": identifier,
                     "recipient": user.email, "message": str(message)[:4000]}
 
-    def finish_email_notification(self, notification_id, *, accepted):
+    def finish_email_notification(self, notification_id, *, accepted, failure_reason=None):
         """SMTP acceptance is not inbox delivery; failed/unknown attempts never auto-retry."""
         with self.db.write_lock, self.db.session() as session:
             notice = session.scalar(select(Notification).where(Notification.id == notification_id).with_for_update())
             if notice is None or notice.channel != "email" or notice.status != "pending":
                 return False
             notice.status = "accepted_by_smtp" if accepted is True else "failed_not_retried"
+            if accepted is not True:
+                from src.notify.mail import safe_mail_failure_reason
+                reason = safe_mail_failure_reason(outcome={'message': failure_reason})
+                notice.message += '（发送失败：' + reason + '）'
             return True
 
     def list_notifications(self, principal):

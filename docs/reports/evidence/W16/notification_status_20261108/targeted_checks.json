@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-08T16:03:10.870770+08:00",
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w16_notification_status.py",
+    "tests/test_w5_reminders.py",
+    "tests/test_w5_auth_security.py",
+    "tests/test_w4_readiness_ui.py"
+  ],
+  "exit_code": 1,
+  "summary": "1 failed, 55 passed, 32 subtests passed in 22.10s",
+  "log_sha256": "f8ecb574a48fa2bf4af4a2e06e054797f554f939f23d4a61da774786c88afbad"
+}

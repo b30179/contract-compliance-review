@@ -6,6 +6,8 @@ from datetime import date, datetime, timedelta, timezone
 import threading
 from typing import Protocol
 
+from src.notify.mail import safe_mail_failure_reason
+
 
 SHANGHAI = timezone(timedelta(hours=8))
 MAIL_STATUS = {"status": "not_enabled", "reason": "本轮仅站内提醒；SMTP未配置或未获明确发送授权，未发送邮件。"}
@@ -155,9 +157,12 @@ class ReminderService:
                                 sent = self.mailer.send(reserved["recipient"], "合同履约到期提醒", reserved["message"])
                                 accepted = (isinstance(sent, dict) and sent.get("status") == "sent"
                                             and sent.get("accepted", True) is True)
-                            except Exception:
+                                failure_reason = None if accepted else safe_mail_failure_reason(outcome=sent)
+                            except Exception as error:
                                 accepted = False
-                            self.repository.finish_email_notification(reserved["notification_id"], accepted=accepted)
+                                failure_reason = safe_mail_failure_reason(error=error)
+                            self.repository.finish_email_notification(reserved["notification_id"], accepted=accepted,
+                                                                      failure_reason=failure_reason)
                             result["email_accepted_count" if accepted else "email_failed_count"] += 1
                 if result["mail_status"]["status"] != "ready":
                     mail_reason = result["mail_status"]["reason"]
