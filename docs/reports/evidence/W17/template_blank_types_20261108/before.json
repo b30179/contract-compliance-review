@@ -1,0 +1,112 @@
+{
+  "method": "pypdf.extract_text, original whitespace retained",
+  "samples": [
+    {
+      "sample": "买卖模板",
+      "path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67c0297b41ecec12898c8e99.pdf",
+      "sha256": "1759c42d6fdb393c6394461c90cc304c6d05a386d998ec184769fe1de816818c",
+      "pages": 1,
+      "characters_including_whitespace": 2440,
+      "non_whitespace_characters": 668,
+      "text_sha256": "ab91f5a087183f08ab033d5e61819e85fcb943f54214b753cb1d102d9e4f0cba",
+      "taskbook_expected": true,
+      "result": {
+        "blank_ratio": 0.6610655737704918,
+        "substantive_characters": 668,
+        "blank_fields": 62,
+        "is_mostly_blank": true,
+        "identified_fields": 25,
+        "blank_labeled_fields": 22,
+        "blank_labeled_ratio": 0.88,
+        "blank_field_names": [
+          "买受人",
+          "传真",
+          "住所",
+          "出卖人",
+          "合同编号",
+          "委托代理人",
+          "开户银行",
+          "期限",
+          "法定代表人",
+          "电话",
+          "签订地点",
+          "营业执照号码",
+          "金额"
+        ],
+        "filled_field_names": [
+          "买受人",
+          "账号"
+        ],
+        "criterion": "critical_fields_unfilled",
+        "method": "template_blank_input_sufficiency_v1"
+      }
+    },
+    {
+      "sample": "施工合同",
+      "path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67e646e941ecec12898cad9e.pdf",
+      "sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "pages": 22,
+      "characters_including_whitespace": 13671,
+      "non_whitespace_characters": 12806,
+      "text_sha256": "2c7c7d1864c5e6d96a7b16bf19bde5ccdca1a3b677e2038c7ee39bd06286fcfe",
+      "taskbook_expected": false,
+      "result": {
+        "blank_ratio": 7.31475385853266e-05,
+        "substantive_characters": 12806,
+        "blank_fields": 1,
+        "is_mostly_blank": false,
+        "identified_fields": 23,
+        "blank_labeled_fields": 1,
+        "blank_labeled_ratio": 0.043478260869565216,
+        "blank_field_names": [
+          "住所"
+        ],
+        "filled_field_names": [
+          "住所",
+          "合同编号",
+          "委托代理人",
+          "期限",
+          "金额"
+        ],
+        "criterion": "not_mostly_blank",
+        "method": "template_blank_input_sufficiency_v1"
+      }
+    },
+    {
+      "sample": "租赁模板",
+      "path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67c02aff41ecec12898c8ed3.pdf",
+      "sha256": "9b531b0ab840f01f33e9ce9f33c66188016f3ca3598b1d4425d1e7bbe5d8f940",
+      "pages": 1,
+      "characters_including_whitespace": 2357,
+      "non_whitespace_characters": 730,
+      "text_sha256": "66c7bd5eabe88acb2fb10c11f7049d96db700c0ca0e98712ac146015cecb51b1",
+      "taskbook_expected": true,
+      "result": {
+        "blank_ratio": 0.5994908782350445,
+        "substantive_characters": 730,
+        "blank_fields": 58,
+        "is_mostly_blank": false,
+        "identified_fields": 19,
+        "blank_labeled_fields": 13,
+        "blank_labeled_ratio": 0.6842105263157895,
+        "blank_field_names": [
+          "传真",
+          "住所",
+          "委托代理人",
+          "开户银行",
+          "期限",
+          "法定代表人",
+          "电话"
+        ],
+        "filled_field_names": [
+          "合同编号",
+          "签订地点",
+          "营业执照号码",
+          "账号"
+        ],
+        "criterion": "not_mostly_blank",
+        "method": "template_blank_input_sufficiency_v1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "recorded_at": "2026-11-08T17:16:40.177686+08:00",
+  "method": "pypdf.extract_text with original whitespace; code_sha256=3aecf3372ca709ed2cf6d16ca346bd4a80060315cc8a727ac746e88f5c1cd15a",
+  "samples": [
+    {
+      "sample": "买卖模板",
+      "path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67c0297b41ecec12898c8e99.pdf",
+      "sha256": "1759c42d6fdb393c6394461c90cc304c6d05a386d998ec184769fe1de816818c",
+      "pages": 1,
+      "characters_including_whitespace": 2440,
+      "non_whitespace_characters": 668,
+      "text_sha256": "ab91f5a087183f08ab033d5e61819e85fcb943f54214b753cb1d102d9e4f0cba",
+      "taskbook_expected": true,
+      "before_result": {
+        "blank_ratio": 0.6610655737704918,
+        "substantive_characters": 668,
+        "blank_fields": 62,
+        "is_mostly_blank": true,
+        "identified_fields": 25,
+        "blank_labeled_fields": 22,
+        "blank_labeled_ratio": 0.88,
+        "blank_field_names": [
+          "买受人",
+          "传真",
+          "住所",
+          "出卖人",
+          "合同编号",
+          "委托代理人",
+          "开户银行",
+          "期限",
+          "法定代表人",
+          "电话",
+          "签订地点",
+          "营业执照号码",
+          "金额"
+        ],
+        "filled_field_names": [
+          "买受人",
+          "账号"
+        ],
+        "criterion": "critical_fields_unfilled",
+        "method": "template_blank_input_sufficiency_v1"
+      },
+      "result": {
+        "blank_ratio": 0.6618852459016393,
+        "substantive_characters": 668,
+        "blank_fields": 70,
+        "is_mostly_blank": true,
+        "identified_fields": 39,
+        "blank_labeled_fields": 35,
+        "blank_labeled_ratio": 0.8974358974358975,
+        "blank_field_names": [
+          "买受人",
+          "买受人违约责任",
+          "传真",
+          "住所",
+          "出卖人",
+          "合同编号",
+          "委托代理人",
+          "开户银行",
+          "期限",
+          "法定代表人",
+          "电话",
+          "税号",
+          "第二条质量要求",
+          "第五条合理损耗标准及计算方法",
+          "第十五条出卖人违约责任",
+          "第十八条其他约定事项",
+          "第十四条本合同解除的条件",
+          "第十条成套设备的安装与调试",
+          "签订地点",
+          "签订时间",
+          "营业执照号码",
+          "账号",
+          "金额"
+        ],
+        "filled_field_names": [
+          "种方式解决",
+          "第十六条合同争议的解决方式",
+          "邮政编码"
+        ],
+        "criterion": "critical_fields_unfilled",
+        "method": "template_blank_input_sufficiency_v2/types_and_document_labels",
+        "contract_field_profiles": [
+          "销售"
+        ],
+        "matched_core_blank_fields": {
+          "销售": [
+            "买受人",
+            "出卖人",
+            "合同编号",
+            "期限",
+            "金额"
+          ]
+        },
+        "document_label_check": {
+          "identified_fields": 38,
+          "blank_labeled_fields": 34,
+          "blank_labeled_ratio": 0.8947368421052632,
+          "blank_field_names": [
+            "买受人",
+            "买受人违约责任",
+            "传真",
+            "住所",
+            "出卖人",
+            "合同编号",
+            "合计人民币金额",
+            "委托代理人",
+            "开户银行",
+            "法定代表人",
+            "电话",
+            "税号",
+            "第二条质量要求",
+            "第五条合理损耗标准及计算方法",
+            "第十一条出卖人对标的物质量负责的条件及期限",
+            "第十五条出卖人违约责任",
+            "第十八条其他约定事项",
+            "第十四条本合同解除的条件",
+            "第十条成套设备的安装与调试",
+            "签订地点",
+            "签订时间",
+            "营业执照号码",
+            "账号"
+          ]
+        },
+        "substantive_ratio": 0.27377049180327867
+      }
+    },
+    {
+      "sample": "施工合同",
+      "path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67e646e941ecec12898cad9e.pdf",
+      "sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+      "pages": 22,
+      "characters_including_whitespace": 13671,
+      "non_whitespace_characters": 12806,
+      "text_sha256": "2c7c7d1864c5e6d96a7b16bf19bde5ccdca1a3b677e2038c7ee39bd06286fcfe",
+      "taskbook_expected": false,
+      "before_result": {
+        "blank_ratio": 7.31475385853266e-05,
+        "substantive_characters": 12806,
+        "blank_fields": 1,
+        "is_mostly_blank": false,
+        "identified_fields": 23,
+        "blank_labeled_fields": 1,
+        "blank_labeled_ratio": 0.043478260869565216,
+        "blank_field_names": [
+          "住所"
+        ],
+        "filled_field_names": [
+          "住所",
+          "合同编号",
+          "委托代理人",
+          "期限",
+          "金额"
+        ],
+        "criterion": "not_mostly_blank",
+        "method": "template_blank_input_sufficiency_v1"
+      },
+      "result": {
+        "blank_ratio": 7.31475385853266e-05,
+        "substantive_characters": 12806,
+        "blank_fields": 20,
+        "is_mostly_blank": false,
+        "identified_fields": 121,
+        "blank_labeled_fields": 20,
+        "blank_labeled_ratio": 0.1652892561983471,
+        "blank_field_names": [
+          "住所",
+          "发包人代表姓名",
+          "发包人代表职务",
+          "发包人代表联系方式",
+          "工程名称",
+          "工程地点",
+          "工程规模",
+          "工程质量标准",
+          "承包人向发包人出具质量保修书的时间",
+          "承包人提交已完成的工程量报告的内容",
+          "承包人提交已完成的工程量报告的时间",
+          "承包范围",
+          "授权范围",
+          "期限",
+          "监理人",
+          "缺陷责任期起始时间",
+          "补充条款",
+          "逾期竣工违约金的标准",
+          "项目经理姓名"
+        ],
+        "filled_field_names": [
+          "不可抗力的其他情形",
+          "临时工程",
+          "书面形式",
+          "事人按以下原则承担",
+          "人民币",
+          "住所",
+          "保修期",
+          "保修期起始时间",
+          "保证金",
+          "关于图纸的其他约定",
+          "关于承包人提供文件的其他约定",
+          "关于索赔的其他约定",
+          "关于计量的其他约定",
+          "其中",
+          "其他事项",
+          "其他价格形式",
+          "具体投保内容和相关责任",
+          "列一种方式解决",
+          "协议书",
+          "单价合同",
+          "原则承担违约责任",
+          "及优先解释顺序如下",
+          "发包人",
+          "发包人代表",
+          "发包人应履行的其他义务",
+          "发包人提供的材料和工程设备的约定",
+          "变更估价的约定",
+          "合同价格",
+          "合同文件的组成及优先解释顺序如下",
+          "合同编号",
+          "图纸",
+          "委托代理人",
+          "安全绿色施工其他约定",
+          "工期",
+          "工程",
+          "工程预付款抵扣起始时间和抵扣方式",
+          "开工日期",
+          "总价合同",
+          "总监理工程师",
+          "承包人",
+          "承包人应履行其他义务",
+          "承包人编制施工进度计划和施工方案的内容",
+          "承担违约责任",
+          "技术标准和要求",
+          "授权范围",
+          "施工场地",
+          "期限",
+          "永久工程",
+          "的费用由发包人承担",
+          "监理人",
+          "移交工程的日期",
+          "竣工日期",
+          "竣工清场",
+          "竣工验收条件",
+          "签约合同价",
+          "签约地点",
+          "缺陷责任期",
+          "计量周期",
+          "选择下列第种方式解决",
+          "逾期竣工违约金最高限额",
+          "采用其他价格形式的",
+          "金额",
+          "项目经理",
+          "须经发包人批准行使的职权",
+          "风险范围以外合同价格调整方法和程序"
+        ],
+        "criterion": "not_mostly_blank",
+        "method": "template_blank_input_sufficiency_v2/types_and_document_labels",
+        "contract_field_profiles": [
+          "工程承包"
+        ],
+        "matched_core_blank_fields": {
+          "工程承包": [
+            "期限"
+          ]
+        },
+        "document_label_check": {
+          "identified_fields": 99,
+          "blank_labeled_fields": 22,
+          "blank_labeled_ratio": 0.2222222222222222,
+          "blank_field_names": [
+            "住所",
+            "发包人代表姓名",
+            "发包人代表职务",
+            "发包人代表联系方式",
+            "发包人向承包人提供图纸的数量及期限",
+            "工程名称",
+            "工程地点",
+            "工程规模",
+            "工程质量标准",
+            "承包人向发包人出具质量保修书的时间",
+            "承包人提交已完成的工程量报告的内容",
+            "承包人提交已完成的工程量报告的时间",
+            "承包人编制施工进度计划和施工方案的内容",
+            "承包范围",
+            "授权范围",
+            "监理人",
+            "监理人完成审核期限",
+            "监理人批复修订合同进度计划申请报告的期限",
+            "监理人批复承包人提供文件的期限",
+            "补充条款",
+            "逾期竣工违约金的标准",
+            "项目经理姓名"
+          ]
+        },
+        "substantive_ratio": 0.9367273791236925
+      }
+    },
+    {
+      "sample": "租赁模板",
+      "path": "data/raw/chinese_contracts/beijing-official-contracts/originals/67c02aff41ecec12898c8ed3.pdf",
+      "sha256": "9b531b0ab840f01f33e9ce9f33c66188016f3ca3598b1d4425d1e7bbe5d8f940",
+      "pages": 1,
+      "characters_including_whitespace": 2357,
+      "non_whitespace_characters": 730,
+      "text_sha256": "66c7bd5eabe88acb2fb10c11f7049d96db700c0ca0e98712ac146015cecb51b1",
+      "taskbook_expected": true,
+      "before_result": {
+        "blank_ratio": 0.5994908782350445,
+        "substantive_characters": 730,
+        "blank_fields": 58,
+        "is_mostly_blank": false,
+        "identified_fields": 19,
+        "blank_labeled_fields": 13,
+        "blank_labeled_ratio": 0.6842105263157895,
+        "blank_field_names": [
+          "传真",
+          "住所",
+          "委托代理人",
+          "开户银行",
+          "期限",
+          "法定代表人",
+          "电话"
+        ],
+        "filled_field_names": [
+          "合同编号",
+          "签订地点",
+          "营业执照号码",
+          "账号"
+        ],
+        "criterion": "not_mostly_blank",
+        "method": "template_blank_input_sufficiency_v1"
+      },
+      "result": {
+        "blank_ratio": 0.6007636826474332,
+        "substantive_characters": 730,
+        "blank_fields": 64,
+        "is_mostly_blank": true,
+        "identified_fields": 38,
+        "blank_labeled_fields": 32,
+        "blank_labeled_ratio": 0.8421052631578947,
+        "blank_field_names": [
+          "传真",
+          "住所",
+          "出租人",
+          "合同编号",
+          "委托代理人",
+          "开户银行",
+          "承租人",
+          "承租人维修范围及费用承担",
+          "承租人违约责任",
+          "期限",
+          "法定代表人",
+          "电话",
+          "税号",
+          "第十一条出租人违约责任",
+          "第十三条其他约定事项",
+          "签订地点",
+          "签订时间",
+          "营业执照号码",
+          "账号",
+          "身份证号"
+        ],
+        "filled_field_names": [
+          "出租人维修范围及时间",
+          "种方式解决",
+          "租金",
+          "第十二条合同争议的解决方式",
+          "邮政编码"
+        ],
+        "criterion": "critical_fields_unfilled",
+        "method": "template_blank_input_sufficiency_v2/types_and_document_labels",
+        "contract_field_profiles": [
+          "租赁"
+        ],
+        "matched_core_blank_fields": {
+          "租赁": [
+            "出租人",
+            "合同编号",
+            "承租人",
+            "期限"
+          ]
+        },
+        "document_label_check": {
+          "identified_fields": 38,
+          "blank_labeled_fields": 33,
+          "blank_labeled_ratio": 0.868421052631579,
+          "blank_field_names": [
+            "传真",
+            "住所",
+            "出租人",
+            "合同编号",
+            "委托代理人",
+            "开户银行",
+            "承租人",
+            "承租人维修范围及费用承担",
+            "承租人违约责任",
+            "支付方式与期限",
+            "法定代表人",
+            "电话",
+            "租金",
+            "税号",
+            "第十一条出租人违约责任",
+            "第十三条其他约定事项",
+            "签订地点",
+            "签订时间",
+            "营业执照号码",
+            "账号",
+            "身份证号"
+          ]
+        },
+        "substantive_ratio": 0.3097157403478999
+      }
+    }
+  ],
+  "type_fields": {
+    "销售": {
+      "parties": [
+        "出卖人",
+        "买受人",
+        "卖方",
+        "买方",
+        "销售方"
+      ],
+      "amounts": [
+        "金额",
+        "单价",
+        "总价",
+        "价款"
+      ],
+      "terms": [
+        "期限",
+        "交货日期"
+      ],
+      "title": "买卖|销售"
+    },
+    "采购": {
+      "parties": [
+        "采购人",
+        "供应商",
+        "采购方",
+        "供货方",
+        "供方",
+        "需方",
+        "出卖人",
+        "买受人"
+      ],
+      "amounts": [
+        "金额",
+        "单价",
+        "总价",
+        "采购价款"
+      ],
+      "terms": [
+        "期限",
+        "交货日期"
+      ],
+      "title": "采购"
+    },
+    "租赁": {
+      "parties": [
+        "出租人",
+        "承租人",
+        "出租方",
+        "承租方"
+      ],
+      "amounts": [
+        "租金",
+        "押金",
+        "保证金"
+      ],
+      "terms": [
+        "租赁期限",
+        "租期",
+        "期限"
+      ],
+      "title": "租赁|租用"
+    },
+    "服务": {
+      "parties": [
+        "委托人",
+        "受托人",
+        "服务提供方",
+        "服务接受方",
+        "服务方",
+        "客户方"
+      ],
+      "amounts": [
+        "服务费",
+        "服务费用",
+        "服务报酬",
+        "金额"
+      ],
+      "terms": [
+        "服务期限",
+        "期限"
+      ],
+      "title": "服务"
+    },
+    "雇佣": {
+      "parties": [
+        "用人单位",
+        "劳动者",
+        "聘用方",
+        "受聘人",
+        "雇主",
+        "雇员"
+      ],
+      "amounts": [
+        "工资",
+        "薪酬",
+        "劳动报酬"
+      ],
+      "terms": [
+        "劳动合同期限",
+        "聘用期限",
+        "期限"
+      ],
+      "title": "劳动合同|聘用|雇佣"
+    },
+    "合作": {
+      "parties": [
+        "合作方",
+        "合作人",
+        "甲方",
+        "乙方",
+        "丙方"
+      ],
+      "amounts": [
+        "出资额",
+        "投资额",
+        "合作费用",
+        "金额"
+      ],
+      "terms": [
+        "合作期限",
+        "期限"
+      ],
+      "title": "合作|合伙"
+    },
+    "转让": {
+      "parties": [
+        "转让人",
+        "受让人",
+        "转让方",
+        "受让方"
+      ],
+      "amounts": [
+        "转让价款",
+        "转让费",
+        "金额"
+      ],
+      "terms": [
+        "转让期限",
+        "交付日期",
+        "期限"
+      ],
+      "title": "转让"
+    },
+    "特许经营": {
+      "parties": [
+        "特许人",
+        "被特许人",
+        "特许方",
+        "被特许方"
+      ],
+      "amounts": [
+        "特许经营费",
+        "特许权使用费",
+        "加盟费"
+      ],
+      "terms": [
+        "特许经营期限",
+        "期限"
+      ],
+      "title": "特许经营|加盟"
+    },
+    "工程承包": {
+      "parties": [
+        "发包人",
+        "承包人",
+        "发包方",
+        "承包方"
+      ],
+      "amounts": [
+        "合同价款",
+        "工程价款",
+        "工程款",
+        "金额"
+      ],
+      "terms": [
+        "工期",
+        "开工日期",
+        "竣工日期",
+        "期限"
+      ],
+      "title": "工程|施工|承包"
+    },
+    "委托": {
+      "parties": [
+        "委托人",
+        "受托人",
+        "委托方",
+        "受托方"
+      ],
+      "amounts": [
+        "委托费用",
+        "委托报酬",
+        "报酬",
+        "金额"
+      ],
+      "terms": [
+        "委托期限",
+        "期限"
+      ],
+      "title": "委托"
+    },
+    "承揽": {
+      "parties": [
+        "定作人",
+        "承揽人",
+        "定作方",
+        "承揽方"
+      ],
+      "amounts": [
+        "承揽报酬",
+        "加工费",
+        "报酬",
+        "金额"
+      ],
+      "terms": [
+        "承揽期限",
+        "交付日期",
+        "期限"
+      ],
+      "title": "承揽|定作|加工"
+    }
+  }
+}
