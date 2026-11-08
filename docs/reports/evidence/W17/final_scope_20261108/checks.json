@@ -1,0 +1,330 @@
+{
+  "recorded_at": "2026-11-08T18:08:16.374965+08:00",
+  "initial_head": "6d8ce714e4fa0994830c85d368657871f46dffad",
+  "head_before_G3": "b555ac9160ce661c630905e395bdead971327a99",
+  "protected": {
+    "requirements.txt": {
+      "initial_sha256": "23b677652205832f6c8600c3c96090215bae7256d9ef4a554c39ea36a271a4b8",
+      "actual_sha256": "23b677652205832f6c8600c3c96090215bae7256d9ef4a554c39ea36a271a4b8",
+      "unchanged": true
+    },
+    "src/services/llm.py": {
+      "initial_sha256": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6",
+      "actual_sha256": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6",
+      "unchanged": true
+    },
+    "src/agents/compliance_checker.py": {
+      "initial_sha256": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9",
+      "actual_sha256": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9",
+      "unchanged": true
+    },
+    "src/persistence/models.py": {
+      "initial_sha256": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+      "actual_sha256": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+      "unchanged": true
+    },
+    "src/auth/models.py": {
+      "initial_sha256": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+      "actual_sha256": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+      "unchanged": true
+    },
+    "src/persistence/schema.py": {
+      "initial_sha256": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f",
+      "actual_sha256": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f",
+      "unchanged": true
+    },
+    "scripts/w9_degraded_bench.py": {
+      "initial_sha256": "aa6808a8378b38d91d52e5ef309dfc138e4eca0720acba4ebb6603a3a21a0835",
+      "actual_sha256": "aa6808a8378b38d91d52e5ef309dfc138e4eca0720acba4ebb6603a3a21a0835",
+      "unchanged": true
+    },
+    "scripts/w13_verify_numbers.py": {
+      "initial_sha256": "7e8cd0bfaaa81da4e6d7a94c5261c9a1914ed8d9bf8042637bfb2c11c0780a1b",
+      "actual_sha256": "7e8cd0bfaaa81da4e6d7a94c5261c9a1914ed8d9bf8042637bfb2c11c0780a1b",
+      "unchanged": true
+    },
+    "docs/plans/毕设-W17-Codex-开工指令-2026-11-08.md": {
+      "initial_sha256": "42076be31ec63bd4f7d2f98911afd5c41d28f2c9565c8cac532a06562e273348",
+      "actual_sha256": "42076be31ec63bd4f7d2f98911afd5c41d28f2c9565c8cac532a06562e273348",
+      "unchanged": true
+    }
+  },
+  "rules": [
+    {
+      "id": "R-OLD-CONTRACT-LAW",
+      "weight": 50,
+      "risk_level": "中"
+    },
+    {
+      "id": "R-ABSOLUTE-EXEMPTION",
+      "weight": 80,
+      "risk_level": "高"
+    },
+    {
+      "id": "R-UNILATERAL-DISCRETION",
+      "weight": 50,
+      "risk_level": "中"
+    },
+    {
+      "id": "R-DAILY-PENALTY",
+      "weight": 50,
+      "risk_level": "中"
+    },
+    {
+      "id": "R-TEMPLATE-BLANK",
+      "weight": 20,
+      "risk_level": "低"
+    }
+  ],
+  "draft_rules_absent": true,
+  "old_tests_reports_plans_modified": [],
+  "forbidden_changed_paths": [],
+  "g3_product_code_changed": false,
+  "production_adoption_file_exists": false,
+  "llm_enabled": false,
+  "api_key_read_or_written": false,
+  "real_model_requests": 0,
+  "dependencies_added": false,
+  "database_models_or_schema_modified": false,
+  "main_database_used": false,
+  "push_executed": false,
+  "remote_output": "",
+  "regressions": [
+    {
+      "label": "baseline_20261108",
+      "recorded_at": "2026-11-08T17:07:46.176234+08:00",
+      "head": "6d8ce714e4fa0994830c85d368657871f46dffad",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "completed": true,
+      "passed": 841,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 324.0,
+      "wall_seconds": 335.693,
+      "summary": "841 passed, 261 subtests passed in 324.00s (0:05:24)",
+      "log_sha256": "638905e7cf98d3f26d22e5ddf22c6a3cb69fbcc2305c8eb64f17433e46fca524",
+      "finished": "2026-11-08T17:07:46.178261+08:00"
+    },
+    {
+      "label": "g1_pytest_20261108",
+      "recorded_at": "2026-11-08T17:21:17.139065+08:00",
+      "head": "6d8ce714e4fa0994830c85d368657871f46dffad",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "completed": true,
+      "passed": 859,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 269.16,
+      "wall_seconds": 275.446,
+      "summary": "859 passed, 261 subtests passed in 269.16s (0:04:29)",
+      "log_sha256": "e46599bd267dadd2e365aa2a092a50095d8b888a5330411ec5b822bd931f96f1",
+      "finished": "2026-11-08T17:21:17.140065+08:00"
+    },
+    {
+      "label": "g2_pytest_20261108",
+      "recorded_at": "2026-11-08T17:55:03.944469+08:00",
+      "head": "facfcbfaf7bd3adb0461d20a68a84a707dcdfda0",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "completed": true,
+      "passed": 874,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 283.04,
+      "wall_seconds": 289.977,
+      "summary": "874 passed, 261 subtests passed in 283.04s (0:04:43)",
+      "log_sha256": "975ae06efa57089dc72de0cb835ea024df28fa85825a7b1e4d1f8822ee75ae88",
+      "finished": "2026-11-08T17:55:03.945468+08:00"
+    },
+    {
+      "label": "g3_pytest_20261108",
+      "recorded_at": "2026-11-08T18:06:01.021050+08:00",
+      "head": "b555ac9160ce661c630905e395bdead971327a99",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "completed": true,
+      "passed": 874,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 253.98,
+      "wall_seconds": 260.24,
+      "summary": "874 passed, 261 subtests passed in 253.98s (0:04:13)",
+      "log_sha256": "3e505948a6ce08951b21af75b9f1b6197b8ffea9e4a9f41b25ebeb18453a0b36",
+      "finished": "2026-11-08T18:06:01.022557+08:00"
+    }
+  ],
+  "numbers": {
+    "status": "PASS",
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2,
+    "differences": [],
+    "withdrawn": [
+      {
+        "id": "reuse-5",
+        "metric": "另一轮跨日复用秒数",
+        "claim": null,
+        "evidence_value": null,
+        "claim_path": "docs/reports/W9_答辩数字速查.md",
+        "claim_line": null,
+        "evidence_paths": [
+          "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
+          "docs/reports/evidence/W12/index_build_20261106/checks.json"
+        ],
+        "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-5",
+        "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH",
+        "status": "WITHDRAWN"
+      },
+      {
+        "id": "rebuild",
+        "metric": "约 9 分 40 秒的全量重建",
+        "claim": null,
+        "evidence_value": [
+          426.276283,
+          721.067674
+        ],
+        "claim_path": "docs/reports/W9_答辩数字速查.md",
+        "claim_line": null,
+        "evidence_paths": [
+          "docs/reports/evidence/W12/index_build_20261106/checks.json",
+          "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+          "docs/reports/evidence/W4/round3-20261029/api-latency.json"
+        ],
+        "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric rebuild",
+        "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH",
+        "status": "WITHDRAWN"
+      }
+    ],
+    "seconds": 0.509,
+    "exit_code": 0
+  },
+  "document_sync": [
+    {
+      "path": "D:/Yuki/projects/毕设-说明书-第6章-系统测试-初稿-2026-11-05.md",
+      "before_sha256": "6de1cc809b84b9e984049e653955dd276103af10bee3bcdf19b596e9ccaf22e7",
+      "after_sha256": "6e20b2215f6dca66d010757adc7189ffe0dfe7bafbc4ac010be111b64695885c",
+      "before_lines": 284,
+      "after_lines": 331,
+      "added_lines": 47,
+      "removed_lines": 0,
+      "only_insertions": true,
+      "new_sections": {
+        "## 6.12": 279,
+        "## 6.13": 308
+      }
+    },
+    {
+      "path": "D:/Yuki/projects/毕设-演示与答辩视频脚本-2026-11-06.md",
+      "before_sha256": "b3a2c0d8640d13834d405360eaac0068b5485cc7a72a9b675932bed38b0afaf7",
+      "after_sha256": "1637aba9327c799a9db3e0725fe2e6658c922c88346228b012211949e6a6fd8e",
+      "before_lines": 151,
+      "after_lines": 154,
+      "added_lines": 3,
+      "removed_lines": 0,
+      "only_insertions": true,
+      "inserted_lines": {
+        "shot4a": 35,
+        "speech": 72
+      }
+    }
+  ],
+  "changed_paths_before_final_report": [
+    ".gitattributes",
+    ".gitignore",
+    "docs/reports/W17_G1_模板类型判据_20261108.md",
+    "docs/reports/W17_G2_建议采纳台账_20261108.md",
+    "docs/reports/W17_G3_文档回写_20261108.md",
+    "docs/reports/W17_plan.md",
+    "docs/reports/W17_答辩脚本增补_20261108.md",
+    "docs/reports/W17_说明书第6章增补_20261108.md",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser/checks.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_blob/checks.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_download/checks.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_final/checks.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_native/checks.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_native/export.csv",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_native/export.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/browser_native/history.html",
+    "docs/reports/evidence/W17/adoption_log_20261108/disabled/checks.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/legacy_methods.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/production_readonly.json",
+    "docs/reports/evidence/W17/adoption_log_20261108/pytest.txt",
+    "docs/reports/evidence/W17/adoption_log_20261108/targeted_checks.json",
+    "docs/reports/evidence/W17/baseline_20261108/checks.json",
+    "docs/reports/evidence/W17/baseline_20261108/initial_scope.json",
+    "docs/reports/evidence/W17/baseline_20261108/pytest.txt",
+    "docs/reports/evidence/W17/baseline_20261108/running.json",
+    "docs/reports/evidence/W17/document_sync_20261108/checks.json",
+    "docs/reports/evidence/W17/document_sync_20261108/text_changes.patch",
+    "docs/reports/evidence/W17/document_sync_v2_20261108/checks.json",
+    "docs/reports/evidence/W17/document_sync_v2_20261108/text_changes.patch",
+    "docs/reports/evidence/W17/g1_pytest_20261108/checks.json",
+    "docs/reports/evidence/W17/g1_pytest_20261108/pytest.txt",
+    "docs/reports/evidence/W17/g1_pytest_20261108/running.json",
+    "docs/reports/evidence/W17/g1_pytest_20261108/source_snapshot.json",
+    "docs/reports/evidence/W17/g2_pytest_20261108/checks.json",
+    "docs/reports/evidence/W17/g2_pytest_20261108/pytest.txt",
+    "docs/reports/evidence/W17/g2_pytest_20261108/running.json",
+    "docs/reports/evidence/W17/g2_pytest_20261108/source_snapshot.json",
+    "docs/reports/evidence/W17/g3_pytest_20261108/checks.json",
+    "docs/reports/evidence/W17/g3_pytest_20261108/pytest.txt",
+    "docs/reports/evidence/W17/g3_pytest_20261108/running.json",
+    "docs/reports/evidence/W17/numbers_baseline_20261108/checks.json",
+    "docs/reports/evidence/W17/numbers_baseline_20261108/ci_checks.json",
+    "docs/reports/evidence/W17/numbers_baseline_20261108/output.txt",
+    "docs/reports/evidence/W17/numbers_final_20261108/checks.json",
+    "docs/reports/evidence/W17/numbers_final_20261108/ci_checks.json",
+    "docs/reports/evidence/W17/numbers_final_20261108/output.txt",
+    "docs/reports/evidence/W17/template_blank_types_20261108/after.json",
+    "docs/reports/evidence/W17/template_blank_types_20261108/before.json",
+    "docs/reports/evidence/W17/template_blank_types_20261108/final/pytest.txt",
+    "docs/reports/evidence/W17/template_blank_types_20261108/final/targeted_checks.json",
+    "docs/reports/evidence/W17/template_blank_types_20261108/initial_failure_note.json",
+    "docs/reports/evidence/W17/template_blank_types_20261108/targeted_checks.json",
+    "scripts/w17_adoption_probe.py",
+    "src/agents/template_blank.py",
+    "src/api/workspace.py",
+    "src/services/human_review.py",
+    "src/services/workspace.py",
+    "src/ui/advisory.py",
+    "src/ui/workspace.py",
+    "tests/test_w17_adoption_log.py",
+    "tests/test_w17_template_blank_types.py"
+  ],
+  "task_commits_before_G3": [
+    "b555ac9 W17: 建议采纳写入独立人审台账并支持回看与脱敏导出",
+    "facfcbf W17: 按合同类型识别空白字段并增加独立标签密度兜底"
+  ],
+  "note": "G1/G2收据记录前一HEAD加本项在制源码，source_snapshot保留精确字节；G3仅改文字，源码与G2快照一致。最终G3提交后另验3笔提交与工作区干净。"
+}
