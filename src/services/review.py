@@ -534,6 +534,8 @@ class ReviewService:
                               "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
                               "suggestions": [], "coverage": {}, "disclaimer": "建议，待人工确认。"}
             llm_finished = time.monotonic()
+            from .advisory_policy import guard_advice
+            advice = guard_advice(advice)
             emit("附件仅解析，未发起LLM请求" if context_only else "模板未补全，未发起LLM辅助复核" if blank_input else
                  "LLM 辅助复核完成" if advice.get("status") == "success" else "已使用真实离线规则结果；LLM 未成功启用")
             markdown = displayed.get("report_result", {}).get("markdown") or "审查报告未生成，不能据此判断合同合规。\n"

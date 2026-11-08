@@ -156,7 +156,8 @@ def _adoption_integer(value):
 
 def advisory_items(result, *, persistent=False):
     """Offsets are original Unicode [start,end); initial choices are unconfirmed until an explicit save."""
-    llm = result.get('llm_result') or {}
+    from src.services.advisory_policy import guard_advice
+    llm = guard_advice(result.get('llm_result') or {})
     if llm.get('status') != 'success':
         return []
     rule = result.get('rule_result') or {}

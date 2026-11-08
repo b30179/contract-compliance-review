@@ -1,0 +1,22 @@
+2026-11-08T21:00:51.520645+08:00 adviser.advise / positive: original=success, final=success, code=None
+2026-11-08T21:00:51.553205+08:00 adviser.advise / fabricated_evidence: original=failed, final=failed, code=evidence_not_exact_clause_substring
+2026-11-08T21:00:51.581834+08:00 adviser.advise / fabricated_law: original=failed, final=failed, code=law_id_not_in_clause_candidates
+2026-11-08T21:00:51.609729+08:00 adviser.advise / judgment_pattern: original=failed, final=failed, code=unsafe_or_factual_opinion
+2026-11-08T21:00:51.655140+08:00 adviser.advise / bare_judgment_illegal: original=success, final=failed, code=judgment_word_rejected
+2026-11-08T21:00:51.767067+08:00 adviser.advise / bare_judgment_invalid: original=success, final=failed, code=judgment_word_rejected
+2026-11-08T21:00:51.803696+08:00 adviser.advise / malformed_json: original=failed, final=failed, code=invalid_json
+2026-11-08T21:00:52.644475+08:00 negative adoption / fabricated_evidence: HTTP422; no ledger created
+2026-11-08T21:00:52.679549+08:00 negative adoption / fabricated_law: HTTP422; no ledger created
+2026-11-08T21:00:52.718202+08:00 negative adoption / judgment_pattern: HTTP422; no ledger created
+2026-11-08T21:00:52.751959+08:00 negative adoption / bare_judgment_illegal: HTTP422; no ledger created
+2026-11-08T21:00:52.787784+08:00 negative adoption / bare_judgment_invalid: HTTP422; no ledger created
+2026-11-08T21:00:52.822805+08:00 negative adoption / malformed_json: HTTP422; no ledger created
+2026-11-08T21:01:01.945262+08:00 browser / fabricated_evidence: no suggestion controls; empty ledger
+2026-11-08T21:01:04.451421+08:00 browser / fabricated_law: no suggestion controls; empty ledger
+2026-11-08T21:01:07.274899+08:00 browser / bare_judgment_invalid: no suggestion controls; empty ledger
+2026-11-08T21:01:10.722464+08:00 browser / malformed_json: no suggestion controls; empty ledger
+2026-11-08T21:01:13.963269+08:00 browser / adopted: appended to injected physical JSONL ledger
+2026-11-08T21:01:14.147921+08:00 browser / rejected: appended to injected physical JSONL ledger
+2026-11-08T21:01:17.005397+08:00 fresh browser context: two ledger records read from file
+2026-11-08T21:01:18.081087+08:00 native Gradio export: ZIP downloaded; JSON/CSV contain two complete non-gold records
+2026-11-08T21:01:18.785309+08:00 mock configuration removed: actual closed API HTTP403; existing ledger bytes unchanged

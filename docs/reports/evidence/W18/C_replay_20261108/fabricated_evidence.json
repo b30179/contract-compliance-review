@@ -1,0 +1,195 @@
+{
+  "case": "fabricated_evidence",
+  "expected_failure_code": "evidence_not_exact_clause_substring",
+  "original_advice": {
+    "status": "failed",
+    "configured_model": "qwen-plus-2025-12-01",
+    "configured_provider": "qwen",
+    "configured_protocol": "openai",
+    "model": "offline-fixture-not-real-call",
+    "mode_label": "真实规则版（LLM失败降级）",
+    "fallback_reason": "LLM请求失败、超时或证据协议无效；保留真实规则，未采纳该响应建议。",
+    "attempted_calls": 1,
+    "successful_calls": 0,
+    "provider_response_calls": 1,
+    "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 68,
+      "total_tokens": 210
+    },
+    "suggestions": [],
+    "coverage": {
+      "total_clauses": 1,
+      "provided_clauses": 1,
+      "provided_clause_indices": [
+        0
+      ],
+      "omitted_clause_indices": [],
+      "truncated_clause_indices": [],
+      "total_clause_characters": 9,
+      "provided_clause_characters": 9,
+      "max_clauses": 24,
+      "max_characters_per_clause": 1200,
+      "max_candidate_characters": 300,
+      "meaning": "仅提供所列条款片段及截短候选；未提供部分未接受LLM复核。"
+    },
+    "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。",
+    "failure_code": "evidence_not_exact_clause_substring",
+    "elapsed_seconds": 0.011584
+  },
+  "result": {
+    "review_id": "76561723-3511-4cf3-ae0a-f216b141fb1d",
+    "created_at_utc": "2026-11-08T13:00:51.542683+00:00",
+    "input_sha256": "d49fa8f866798a13c726a38dfe06eba648e2a2f36ec3e75ce7e13089ab66dd24",
+    "filename": "offline-replay-fabricated_evidence.txt",
+    "status": "success",
+    "mode": "rule_based",
+    "elapsed_seconds": 0.25,
+    "rule_result": {
+      "text": "甲方按约支付费用。",
+      "extraction_result": {
+        "status": "success",
+        "clauses": [
+          {
+            "clause_type": "付款",
+            "text": "甲方按约支付费用。",
+            "start_offset": 0,
+            "end_offset": 9,
+            "confidence": 0.4,
+            "segmentation_method": "sentence_fallback",
+            "confidence_basis": "结构边界启发值；不是概率、模型置信度或实测准确率。"
+          }
+        ],
+        "template_blank": {
+          "blank_ratio": 0.0,
+          "substantive_characters": 9,
+          "blank_fields": 0,
+          "is_mostly_blank": false,
+          "identified_fields": 0,
+          "blank_labeled_fields": 0,
+          "blank_labeled_ratio": 0.0,
+          "blank_field_names": [],
+          "filled_field_names": [],
+          "criterion": "not_mostly_blank",
+          "method": "template_blank_input_sufficiency_v2/types_and_document_labels",
+          "contract_field_profiles": [
+            "通用"
+          ],
+          "matched_core_blank_fields": {
+            "通用": []
+          },
+          "document_label_check": {
+            "identified_fields": 0,
+            "blank_labeled_fields": 0,
+            "blank_labeled_ratio": 0.0,
+            "blank_field_names": []
+          },
+          "substantive_ratio": 1.0
+        },
+        "message": "已按结构规则抽取 1 段；类别为关键词归类，未读取已有条款标注。当前为规则实现，未接 LLM。",
+        "method": "structural_rules_v1/sentence_fallback; Unicode字符左闭右开偏移；confidence为结构启发值，非概率；类别不覆盖CUAD全部41类。"
+      },
+      "report_result": {
+        "status": "success",
+        "markdown": "真实规则报告测试夹具"
+      },
+      "errors": [],
+      "compliance_result": {
+        "status": "success",
+        "findings": [
+          {
+            "clause_index": 0,
+            "clause_type": "付款",
+            "text": "甲方按约支付费用。",
+            "candidates": [
+              {
+                "record_id": "fixture-law-1",
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百零九条",
+                "text": "当事人应当按照约定全面履行自己的义务。"
+              }
+            ]
+          }
+        ]
+      },
+      "mode": "rule_based",
+      "title": "离线合成响应回放，非业务合同",
+      "type": "其他",
+      "type_method": "offline_fixture",
+      "clauses": [
+        {
+          "clause_type": "付款",
+          "text": "甲方按约支付费用。",
+          "start_offset": 0,
+          "end_offset": 9,
+          "confidence": 0.4,
+          "segmentation_method": "sentence_fallback",
+          "confidence_basis": "结构边界启发值；不是概率、模型置信度或实测准确率。"
+        }
+      ],
+      "events": [
+        "clause_extractor"
+      ]
+    },
+    "llm_result": {
+      "status": "failed",
+      "configured_model": "qwen-plus-2025-12-01",
+      "configured_provider": "qwen",
+      "configured_protocol": "openai",
+      "model": "offline-fixture-not-real-call",
+      "mode_label": "真实规则版（LLM失败降级）",
+      "fallback_reason": "LLM请求失败、超时或证据协议无效；保留真实规则，未采纳该响应建议。",
+      "attempted_calls": 1,
+      "successful_calls": 0,
+      "provider_response_calls": 1,
+      "call_count_meaning": "attempted_calls为本次发送预留/尝试次数；provider_response_calls为HTTP200且JSON对象响应次数；successful_calls为通过证据校验的建议响应次数。",
+      "usage": {
+        "prompt_tokens": 142,
+        "completion_tokens": 68,
+        "total_tokens": 210
+      },
+      "suggestions": [],
+      "coverage": {
+        "total_clauses": 1,
+        "provided_clauses": 1,
+        "provided_clause_indices": [
+          0
+        ],
+        "omitted_clause_indices": [],
+        "truncated_clause_indices": [],
+        "total_clause_characters": 9,
+        "provided_clause_characters": 9,
+        "max_clauses": 24,
+        "max_characters_per_clause": 1200,
+        "max_candidate_characters": 300,
+        "meaning": "仅提供所列条款片段及截短候选；未提供部分未接受LLM复核。"
+      },
+      "disclaimer": "LLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。",
+      "failure_code": "evidence_not_exact_clause_substring",
+      "elapsed_seconds": 0.011584
+    },
+    "report_markdown": "# 合成响应离线回放\n不代表业务或模型质量结论。\n## LLM辅助复核\n\n真实规则版（LLM失败降级）\n\n实际响应模型：offline\\-fixture\\-not\\-real\\-call；本次尝试/通过证据校验的建议响应：1/0。\n输入/输出/合计token：142 / 68 / 210（仅供应商实际返回；未知不估算）。\n\nLLM输出仅为建议，待人工确认；不是法律事实、违法认定或已确认适用的法条。\n\nLLM请求失败、超时或证据协议无效；保留真实规则，未采纳该响应建议。\n\n失败代码：evidence\\_not\\_exact\\_clause\\_substring\n\n提供给模型：1/1条；原文字符：9/9。超出条款数或每条片段上限的内容未覆盖。\n",
+    "mode_label": "合成响应离线回放，未调用真实模型"
+  },
+  "mock_response": {
+    "model": "offline-fixture-not-real-call",
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "{\"suggestions\": [{\"clause_index\": 0, \"suggested_type\": \"付款\", \"risk_level\": \"未判定\", \"evidence\": \"原文没有的付款条件\", \"opinion\": \"建议人工核对付款条件与履行安排。\", \"law_record_ids\": [\"fixture-law-1\"]}]}"
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 142,
+      "completion_tokens": 68,
+      "total_tokens": 210
+    }
+  },
+  "mock_transport_calls": 1,
+  "real_transport_calls": 0,
+  "fixture_only": true
+}

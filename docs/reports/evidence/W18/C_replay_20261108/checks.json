@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-11-08T21:00:15.935656+08:00",
+  "run_type": "offline_constructed_responses_sqlite_and_local_browser_not_model_quality",
+  "actual_llm_enabled_before": false,
+  "constructor_fixture_only": true,
+  "real_key_read_or_written": false,
+  "samples": [
+    {
+      "case": "positive",
+      "initial_status": "success",
+      "final_status": "success",
+      "failure_code": null,
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "positive.json"
+    },
+    {
+      "case": "fabricated_evidence",
+      "initial_status": "failed",
+      "final_status": "failed",
+      "failure_code": "evidence_not_exact_clause_substring",
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "fabricated_evidence.json"
+    },
+    {
+      "case": "fabricated_law",
+      "initial_status": "failed",
+      "final_status": "failed",
+      "failure_code": "law_id_not_in_clause_candidates",
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "fabricated_law.json"
+    },
+    {
+      "case": "judgment_pattern",
+      "initial_status": "failed",
+      "final_status": "failed",
+      "failure_code": "unsafe_or_factual_opinion",
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "judgment_pattern.json"
+    },
+    {
+      "case": "bare_judgment_illegal",
+      "initial_status": "success",
+      "final_status": "failed",
+      "failure_code": "judgment_word_rejected",
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "bare_judgment_illegal.json"
+    },
+    {
+      "case": "bare_judgment_invalid",
+      "initial_status": "success",
+      "final_status": "failed",
+      "failure_code": "judgment_word_rejected",
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "bare_judgment_invalid.json"
+    },
+    {
+      "case": "malformed_json",
+      "initial_status": "failed",
+      "final_status": "failed",
+      "failure_code": "invalid_json",
+      "mock_transport_calls": 1,
+      "real_transport_calls": 0,
+      "evidence": "malformed_json.json"
+    }
+  ],
+  "ui_negative_checks": [
+    "fabricated_evidence",
+    "fabricated_law",
+    "bare_judgment_invalid",
+    "malformed_json"
+  ],
+  "steps": [],
+  "external_requests": [],
+  "page_errors": [],
+  "exit_code": 0,
+  "screenshot": ".runtime/w18/offline-c-5d0ddadc8b6e4ef387aa0ca71adb3773/ui.png",
+  "records": 2,
+  "closed_configuration_http_status": 403,
+  "fixture_ledger": ".runtime/w18/offline-c-5d0ddadc8b6e4ef387aa0ca71adb3773/data/eval/w17_llm_adoptions.jsonl",
+  "real_transport_calls": 0,
+  "mock_transport_calls": 7,
+  "human_reviewed_pairs": 0,
+  "actual_llm_enabled_after": false,
+  "production_files_unchanged": true,
+  "human_gold_before": {
+    "reviewed_pairs": 0,
+    "reviewed_edits": 0,
+    "metrics": null
+  },
+  "human_gold_after": {
+    "reviewed_pairs": 0,
+    "reviewed_edits": 0,
+    "metrics": null
+  },
+  "finished_at": "2026-11-08T21:01:18.957501+08:00",
+  "file_sha256": {
+    "bare_judgment_illegal.json": "a8c79aca886bb1cfb92d1dfb6c8be184bf767c11720f4e44ba8b8d2e86681b53",
+    "bare_judgment_invalid.json": "1b59e96c36d1a716d51fc7c46562729921b402aaa4f315800adffc4e6831742c",
+    "export.csv": "c1626fd933d1fb695896611a3995bf69b05f514ae97101d99d3a684a51022479",
+    "export.json": "eaf4355cad3e4c01fea85aa5156f4c2a5b19415a6a403ad0c363c6df6d04f5b8",
+    "fabricated_evidence.json": "70de3f12f75725727033deb1d4a7af52bca701cc283367509039c1e9f1d69d5d",
+    "fabricated_law.json": "8568faddbc8f6fc3b3f8c0315f5f8b1cad26bdd2e3e249fa5560b6df1beeef74",
+    "fixture-adoption-log.jsonl": "b28b23c5c6681e596f2235e0babda79543c0ece56d5e68bceb321ccbaa5b1cd1",
+    "history.html": "fcfebd3014ebf4c970f43179f21b07275b4790f0b1047aa8d914da553b7ed3ad",
+    "judgment_pattern.json": "07dbb09384eae2ecac1d944e504288afd6da2b4e601c9589624ff1f4bf632e33",
+    "malformed_json.json": "20c1a32e5bedd752710560f7e799266f7db173e44fc41990d0e7826d9d09d26c",
+    "positive.json": "c8a2d3f3ba8983b03f11e588ef7ea3f4de2942a9dd6144f5bc0fd292c895615a",
+    "steps.txt": "da689c12a85784be713fe1fdf2c922ced8bdb809ec1fbffbe9f087bfd19990d4"
+  }
+}

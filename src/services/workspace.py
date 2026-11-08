@@ -146,7 +146,10 @@ class WorkspaceFacade:
         principal = self.principal(request, allow_fallback=True)
         try:
             self._flush_pending(principal)
-            return self.repository.get_review(review_id, principal)
+            result = self.repository.get_review(review_id, principal)
+            from src.agents.obligation_candidates import extract_obligation_candidates
+            result['obligation_candidates'] = extract_obligation_candidates((result.get('rule_result') or {}).get('text') or '')
+            return result
         except StoreError as error:
             # A denied/missing DB row must never be bypassed by the file fallback.
             if error.status_code != 503:

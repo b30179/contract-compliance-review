@@ -97,6 +97,10 @@ class Repository:
     def save_review(self, result, principal, contract_id=None, *, _legacy_folder=None):
         if not isinstance(result, dict):
             raise StoreError(422, "invalid_review", "审查结果必须为真实结果对象。")
+        # Candidates are transient review output, not saved business facts.
+        # Keep the original file result/caller intact; owned reads rebuild them.
+        result = copy.deepcopy(result)
+        result.pop('obligation_candidates', None)
         _canonical_uuid(result.get("review_id"))
         sha = result.get("input_sha256", "")
         if not re.fullmatch(r"[a-f0-9]{64}", str(sha)):

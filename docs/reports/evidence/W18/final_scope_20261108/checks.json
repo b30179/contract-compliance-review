@@ -1,0 +1,212 @@
+{
+  "head_before_C_commit": "ad9a891ce5f3f67504c5616a9c61d659a6e1dcbc",
+  "protected_files": {
+    "requirements.txt": {
+      "before": "23b677652205832f6c8600c3c96090215bae7256d9ef4a554c39ea36a271a4b8",
+      "after": "23b677652205832f6c8600c3c96090215bae7256d9ef4a554c39ea36a271a4b8"
+    },
+    "src/services/llm.py": {
+      "before": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6",
+      "after": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6"
+    },
+    "src/agents/compliance_checker.py": {
+      "before": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9",
+      "after": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9"
+    },
+    "src/persistence/models.py": {
+      "before": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+      "after": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c"
+    },
+    "src/auth/models.py": {
+      "before": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+      "after": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4"
+    },
+    "src/persistence/schema.py": {
+      "before": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f",
+      "after": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f"
+    },
+    "scripts/w9_degraded_bench.py": {
+      "before": "aa6808a8378b38d91d52e5ef309dfc138e4eca0720acba4ebb6603a3a21a0835",
+      "after": "aa6808a8378b38d91d52e5ef309dfc138e4eca0720acba4ebb6603a3a21a0835"
+    },
+    "scripts/w13_verify_numbers.py": {
+      "before": "7e8cd0bfaaa81da4e6d7a94c5261c9a1914ed8d9bf8042637bfb2c11c0780a1b",
+      "after": "7e8cd0bfaaa81da4e6d7a94c5261c9a1914ed8d9bf8042637bfb2c11c0780a1b"
+    },
+    "docs/plans/毕设-W18-Codex-开工指令-2026-11-08.md": {
+      "before": "a8f054ef8e04981369accb26d5e4d1300ccd7c4320ebfb1293284eb34c30a5e6",
+      "after": "a8f054ef8e04981369accb26d5e4d1300ccd7c4320ebfb1293284eb34c30a5e6"
+    }
+  },
+  "old_tests_changed": [],
+  "old_evidence_changed": [],
+  "plans_changed": [],
+  "prohibited_artifacts_changed": [],
+  "current_source_matches_C_test_snapshot": true,
+  "persistence_model_or_migration_changes": false,
+  "repository_behavior_changed_for_candidate_idempotency": true,
+  "schema_fixture": {
+    "kind": "new in-memory SQLite, not production MySQL",
+    "table_count": 11,
+    "column_count": 88,
+    "versions": [
+      1,
+      2
+    ],
+    "tables": {
+      "auth_sessions": [
+        "id",
+        "user_id",
+        "credentials_version",
+        "created_at_utc",
+        "expires_at_utc",
+        "revoked_at_utc"
+      ],
+      "auth_tokens": [
+        "token_hash",
+        "user_id",
+        "purpose",
+        "session_id",
+        "email_snapshot",
+        "credentials_version",
+        "created_at_utc",
+        "expires_at_utc",
+        "consumed_at_utc",
+        "replacement_hash",
+        "delivery_status"
+      ],
+      "auth_user_state": [
+        "user_id",
+        "verified_email",
+        "email_verified_at_utc",
+        "credentials_version",
+        "updated_at_utc"
+      ],
+      "contracts": [
+        "id",
+        "owner_kind",
+        "owner_id",
+        "title",
+        "contract_type",
+        "type_method",
+        "input_sha256",
+        "created_at_utc",
+        "updated_at_utc",
+        "archived_at_utc"
+      ],
+      "notifications": [
+        "id",
+        "obligation_id",
+        "revision",
+        "threshold",
+        "channel",
+        "status",
+        "message",
+        "created_at_utc"
+      ],
+      "obligation_audits": [
+        "id",
+        "obligation_id",
+        "revision",
+        "actor_kind",
+        "actor_id",
+        "changed_at_utc",
+        "before_json",
+        "after_json"
+      ],
+      "obligations": [
+        "id",
+        "contract_id",
+        "content",
+        "due_date",
+        "source_kind",
+        "source_note",
+        "status",
+        "revision",
+        "created_at_utc",
+        "updated_at_utc"
+      ],
+      "review_findings": [
+        "id",
+        "review_id",
+        "clause_index",
+        "origin",
+        "clause_type",
+        "risk_level",
+        "text",
+        "start_offset",
+        "end_offset",
+        "detail_json"
+      ],
+      "reviews": [
+        "id",
+        "contract_id",
+        "review_sequence",
+        "filename",
+        "input_sha256",
+        "created_at_utc",
+        "mode",
+        "status",
+        "elapsed_seconds",
+        "result_json",
+        "result_sha256",
+        "source_folder",
+        "imported_legacy"
+      ],
+      "schema_migrations": [
+        "version",
+        "checksum",
+        "applied_at_utc"
+      ],
+      "users": [
+        "id",
+        "email",
+        "password_hash",
+        "created_at_utc"
+      ]
+    }
+  },
+  "active_rules": [
+    {
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "weight": 50,
+      "risk_level": "中"
+    },
+    {
+      "rule_id": "R-ABSOLUTE-EXEMPTION",
+      "weight": 80,
+      "risk_level": "高"
+    },
+    {
+      "rule_id": "R-UNILATERAL-DISCRETION",
+      "weight": 50,
+      "risk_level": "中"
+    },
+    {
+      "rule_id": "R-DAILY-PENALTY",
+      "weight": 50,
+      "risk_level": "中"
+    },
+    {
+      "rule_id": "R-TEMPLATE-BLANK",
+      "weight": 20,
+      "risk_level": "低"
+    }
+  ],
+  "actual_llm_enabled_in_this_process": false,
+  "human_gold": {
+    "reviewed_pairs": 0,
+    "reviewed_edits": 0,
+    "metrics": null
+  },
+  "concurrent_commit": {
+    "head": "ad9a891",
+    "parent": "44a9d2a",
+    "B_included_with_external_W13_two_line_change": true,
+    "history_rewritten": false
+  },
+  "optional_D": "not executed",
+  "optional_E": "not executed",
+  "push_executed": false,
+  "requirements_installed_or_changed": false
+}
