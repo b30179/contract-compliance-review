@@ -1,0 +1,59 @@
+{
+  "built_at": "2026-11-08T17:52:09.856250+00:00",
+  "purpose": "空白模板候选模式的误报基线（条款正文为空 / 字段后为空）",
+  "note": "「条款正文为空」＝第X条标题＋冒号＋空白＋句号；「字段后为空」＝字段名＋冒号＋行尾空。候选模式未落入产品（待作者拍板）。",
+  "rows": [
+    {
+      "kind": "pdf_text_layer",
+      "file": "67c0297b41ecec12898c8e99.pdf",
+      "pages": 1,
+      "chars": 916,
+      "field_blank": 3,
+      "clause_blank": 12,
+      "clause_colon_newline": 1,
+      "samples": [
+        "第二条 质量要求： 。",
+        "第三条 包装标准、包装物的提供与回收： 。",
+        "第四条 随附必备品、配件、工具的数量及提供办法： 。",
+        "第五条 合理损耗标准及计算方法： 。",
+        "第八条 运输方式及到达站（港）和费用负担： 。"
+      ]
+    },
+    {
+      "kind": "pdf_text_layer",
+      "file": "67c02aff41ecec12898c8ed3.pdf",
+      "pages": 1,
+      "chars": 944,
+      "field_blank": 3,
+      "clause_blank": 3,
+      "clause_colon_newline": 1,
+      "samples": [
+        "第四条 租赁物交付的时间、地点、方式及验收： 。",
+        "第十条 租赁期满返还租赁物的时间、地点、方式及验收： 。",
+        "第十一条 出租人违约责任： 。"
+      ]
+    },
+    {
+      "kind": "pdf_text_layer",
+      "file": "67e646e941ecec12898cad9e.pdf",
+      "pages": 22,
+      "chars": 14184,
+      "field_blank": 1,
+      "clause_blank": 0,
+      "clause_colon_newline": 0,
+      "samples": [
+        "合同编号："
+      ]
+    },
+    {
+      "kind": "scanned_ocr_29pages",
+      "file": "hypotheses_29.json",
+      "pages": 29,
+      "field_blank": 0,
+      "clause_blank": 0,
+      "field_blank_pages": 0,
+      "clause_blank_pages": 0,
+      "samples": []
+    }
+  ]
+}
