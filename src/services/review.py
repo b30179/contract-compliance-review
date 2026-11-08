@@ -403,11 +403,15 @@ class ReviewService:
 
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
                      on_progress: Callable[[str], None] | None = None,
-                     scenario_override: str = "") -> dict:
+                     scenario_override: str = "", *, allow_ocr=True,
+                     package_role=None, role_inferred=False, _review_id=None) -> dict:
         started = time.perf_counter()
         measured_started = time.monotonic()
         if mode not in {"auto", "rule_based"}:
             raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        if package_role not in {None, 'primary', 'attachment', 'supplement'}:
+            raise ReviewError(422, 'invalid_package_role', '合同包角色不合法。')
+        context_only = package_role == 'attachment'
         if not isinstance(data, bytes):
             raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
         try:
@@ -431,15 +435,15 @@ class ReviewService:
                     pass
 
         try:
-            identifier = str(uuid4())
-            folder = self.storage / identifier
+            identifier = _review_id or str(uuid4())
+            folder = self._folder(identifier)
             folder.mkdir(parents=True, exist_ok=False)
             input_path = folder / ("input" + suffix)
             with input_path.open("xb") as stream:
                 stream.write(data)
             emit("上传文件已保存，开始读取合同正文")
             try:
-                state = load_contract(input_path)
+                state = load_contract(input_path) if allow_ocr else load_contract(input_path, allow_ocr=False)
             except Exception as error:
                 from src.data_loader.documents import DocumentOcrPreparing
                 if isinstance(error,DocumentOcrPreparing):
@@ -461,25 +465,42 @@ class ReviewService:
                 raise ReviewError(413, "too_many_clauses", "正文分段超过 150 段上限，请核对文档排版或改由人工审查。")
             emit("正文分段预检通过")
             try:
-                raw_result = self._run_rules(state, emit)
-                displayed, candidate_filter = _display_result(raw_result)
+                if context_only:
+                    raw_result = {**state, **preflight, 'compliance_result': {
+                        'status': 'skipped', 'findings': [], 'risk_score': None, 'law_ref': [],
+                        'message': '附件仅解析原文，不按主合同进行风险判断。'},
+                        'report_result': {'status': 'success', 'markdown':
+                            '# 附件原文\n\n附件仅解析原文，不按主合同进行风险判断；请结合主合同人工核对。\n\n'
+                            + '\n'.join('> ' + line for line in state['text'].splitlines())}}
+                else:
+                    raw_result = self._run_rules(state, emit)
+                if context_only:
+                    displayed = copy.deepcopy(raw_result)
+                    candidate_filter = {'policy': 'attachment_context_only', 'kept_candidate_count': 0,
+                                        'removed_candidate_count': 0, 'meaning': '附件仅解析，未执行候选法规检索。'}
+                else:
+                    displayed, candidate_filter = _display_result(raw_result)
             except ReviewError:
                 raise
             except Exception as error:
                 raise ReviewError(500, "review_failed", "审查链路异常，未完成合同审查。") from error
-            emit("商务法律主题候选筛选完成")
+            emit("附件原文解析完成，未作主合同风险判断" if context_only else "商务法律主题候选筛选完成")
             from .llm import LLMAdviser, LLMConfig, render_advisory_markdown
 
             rule_elapsed = time.perf_counter() - started
             llm_started = time.monotonic()
             template_blank = (raw_result.get("extraction_result") or {}).get("template_blank")
             blank_input = isinstance(template_blank, dict) and template_blank.get("is_mostly_blank") is True
-            public_config = None if blank_input else (LLMConfig.from_environment(read_key=False) if self.adviser is None
+            public_config = None if blank_input or context_only else (LLMConfig.from_environment(read_key=False) if self.adviser is None
                              else getattr(self.adviser, "config", None))
             deepseek = isinstance(public_config, LLMConfig) and public_config.provider == "deepseek"
             remaining = min(24.0, 28.0 - rule_elapsed)
             skip_for_time = mode == "auto" and (remaining < 1.0 if deepseek else rule_elapsed >= 19)
-            if blank_input:
+            if context_only:
+                advice = {'status': 'skipped', 'model': None, 'suggestions': [], 'attempted_calls': 0,
+                          'successful_calls': 0, 'mode_label': '附件仅解析原文',
+                          'fallback_reason': '附件不作主合同风险判断，未发起LLM请求。'}
+            elif blank_input:
                 advice = {"status": "skipped", "model": None, "configured_model": None,
                           "mode_label": "未填写模板，未进行实质审查", "fallback_reason": "模板关键信息未补全，未发起LLM辅助复核。",
                           "failure_code": "template_blank_no_request", "attempted_calls": 0, "successful_calls": 0,
@@ -513,11 +534,12 @@ class ReviewService:
                               "usage": {"prompt_tokens": None, "completion_tokens": None, "total_tokens": None},
                               "suggestions": [], "coverage": {}, "disclaimer": "建议，待人工确认。"}
             llm_finished = time.monotonic()
-            emit("模板未补全，未发起LLM辅助复核" if blank_input else
+            emit("附件仅解析，未发起LLM请求" if context_only else "模板未补全，未发起LLM辅助复核" if blank_input else
                  "LLM 辅助复核完成" if advice.get("status") == "success" else "已使用真实离线规则结果；LLM 未成功启用")
             markdown = displayed.get("report_result", {}).get("markdown") or "审查报告未生成，不能据此判断合同合规。\n"
-            markdown += "\n\n## 服务层候选筛选\n\n"
-            markdown += (f"保留 {candidate_filter['kept_candidate_count']} 条次商务法律主题候选；"
+            if not context_only:
+                markdown += "\n\n## 服务层候选筛选\n\n"
+                markdown += (f"保留 {candidate_filter['kept_candidate_count']} 条次商务法律主题候选；"
                          f"剔除 {candidate_filter['removed_candidate_count']} 条次其他法律主题候选。"
                          "原始 W2 结果完整保留于 rule_result；本筛选不代表已确认法律适用。\n")
             markdown += "\n" + render_advisory_markdown(advice)
@@ -530,11 +552,13 @@ class ReviewService:
                       "created_at_utc": _utc_now(), "elapsed_seconds": round(time.perf_counter() - started, 6),
                       "input_sha256": hashlib.sha256(data).hexdigest(),
                        "rule_result": raw_result, "display_rule_result": displayed, "template_blank": template_blank,
-                       "assessment_status": "skipped_template_blank" if blank_input else
+                       "assessment_status": "attachment_context_only" if context_only else "skipped_template_blank" if blank_input else
                                             "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
                       "candidate_filter": candidate_filter, "llm_result": advice,
                       "obligation_candidates": extract_obligation_candidates(state['text']),
                       "report_markdown": markdown, "progress": progress}
+            if package_role is not None:
+                result['package_context'] = {'role': package_role, 'inferred': bool(role_inferred), 'ocr_allowed': bool(allow_ocr)}
             with (folder / "report.md").open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(markdown)
             with (folder / "result.json").open("x", encoding="utf-8", newline="\n") as stream:

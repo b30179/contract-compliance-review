@@ -1,0 +1,15 @@
+{
+  "run_type": "generated_fixture_not_business_results",
+  "external_requests": [],
+  "cycles": [],
+  "exit_code": 1,
+  "index": {
+    "status": "ready",
+    "as_of": "2026-11-08",
+    "indexed_count": 1
+  },
+  "error": {
+    "type": "AssertionError",
+    "message": "Locator expected to have attribute '1'\nActual value: None \nCall log:\n  - Expect \"to_have_attribute\" with timeout 45000ms\n  - waiting for locator(\"#workspace-batch-review\")\n    48 × locator resolved to <div dir=\"ltr\" id=\"workspace-batch-review\" class=\"block od-html svelte-1plpy97 padded hide-container auto-margin\">…</div>\n       - unexpected value \"null\"\n"
+  }
+}

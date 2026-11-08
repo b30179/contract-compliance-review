@@ -157,6 +157,20 @@ class WorkspaceFacade:
             raise StoreError(404, "review_not_found", "未找到属于当前身份的审查记录。")
         return self.service.get(review_id)
 
+    def review_batch(self, request, files, roles=None, *, inspect_only=False):
+        from src.services.batch_review import inspect_batch, review_batch
+        principal = self.principal(request, allow_fallback=True)
+        if inspect_only:
+            items = inspect_batch(files, roles)
+            return {'items': [{key: row[key] for key in ('filename', 'role', 'inferred', 'page_count', 'error')}
+                              for row in items], 'review_started': False}
+
+        def record(result):
+            self._record(result, principal)
+            return self.persistence_metrics[result['review_id']]
+
+        return review_batch(self.service, files, roles, on_result=record)
+
     def latest_review(self, request):
         principal = self.principal(request, allow_fallback=True)
         with self._lock:

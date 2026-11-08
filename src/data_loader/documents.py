@@ -95,7 +95,7 @@ def _render_pdf_page(path: Path,number: int,target: Path):
         document.close()
 
 
-def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
+def _read_pdf(path: Path, *, allow_ocr=True) -> tuple[str, list[str], dict]:
     from pypdf import PdfReader
 
     reader = PdfReader(path)
@@ -104,7 +104,7 @@ def _read_pdf(path: Path) -> tuple[str, list[str], dict]:
     if not reader.pages:
         raise ValueError("PDF 没有页面，无法读取合同正文。")
     parts=[];empty_pages=[];warnings=[];pages=[];tables=[]
-    enabled=os.environ.get('CONTRACT_REVIEW_OCR_ENABLED')=='1'
+    enabled=allow_ocr and os.environ.get('CONTRACT_REVIEW_OCR_ENABLED')=='1'
     ocr_count=0;text_count=0;lost=False;started=time.monotonic()
     for number, page in enumerate(reader.pages, 1):
         text = page.extract_text() or ""
@@ -244,7 +244,7 @@ def _archived_match(text: str, path: Path) -> tuple[dict | None, list[str]]:
     return None, warnings
 
 
-def load_contract(path: Path) -> dict:
+def load_contract(path: Path, *, allow_ocr=True) -> dict:
     """Load UTF-8 TXT, DOCX, text PDF, or one archived JSON contract.
 
     Offsets refer to the exact returned Unicode ``text``. TXT newlines are not
@@ -270,7 +270,7 @@ def load_contract(path: Path) -> dict:
     elif suffix == ".docx":
         text, warnings = _read_docx(path)
     elif suffix == ".pdf":
-        text, warnings, input_metadata = _read_pdf(path)
+        text, warnings, input_metadata = _read_pdf(path, allow_ocr=allow_ocr)
     else:
         try:
             payload = json.loads(path.read_bytes().decode("utf-8-sig"))

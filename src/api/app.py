@@ -29,17 +29,20 @@ class UploadBodyLimit:
     async def __call__(self, scope, receive, send):
         path = scope.get("path", "")
         if scope["type"] != "http" or scope.get("method") != "POST" or not (
-                path == "/api/review" or path.endswith("/gradio_api/upload")):
+                path in {"/api/review", "/api/review/batch"} or path.endswith("/gradio_api/upload")):
             return await self.app(scope, receive, send)
         size = 0
+        limit = 106 * 1024 * 1024 if path == '/api/review/batch' else self.limit
+        message_text = ('合同包上传请求超过106 MiB，请拆分后提交。' if path == '/api/review/batch'
+                        else '上传请求超过 6 MiB；单份文件上限为 5 MiB。')
 
         async def bounded_receive():
             nonlocal size
             message = await receive()
             size += len(message.get("body", b""))
-            if size > self.limit:
+            if size > limit:
                 raise HTTPException(status_code=413, detail={
-                    "code": "upload_body_too_large", "message": "上传请求超过 6 MiB；单份文件上限为 5 MiB。"})
+                    "code": "upload_body_too_large", "message": message_text})
             return message
 
         try:
@@ -48,7 +51,7 @@ class UploadBodyLimit:
             if error.status_code != 413:
                 raise
             response = JSONResponse(status_code=413, content={"detail": {
-                "code": "upload_body_too_large", "message": "上传请求超过 6 MiB；单份文件上限为 5 MiB。"}})
+                "code": "upload_body_too_large", "message": message_text}})
             await response(scope, receive, send)
 
 

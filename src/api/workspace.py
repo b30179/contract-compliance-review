@@ -226,6 +226,29 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def get_review(request: Request, review_id: str):
         return facade.get_review(request, review_id)
 
+    @app.post('/api/review/batch')
+    def batch_review(request: Request, files: list[UploadFile] = File(...), roles: str = Form('{}'),
+                     inspect_only: bool = Form(False)):
+        from src.services.batch_review import MAX_BATCH_BYTES, MAX_BATCH_FILES
+        try:
+            if not 1 <= len(files) <= MAX_BATCH_FILES:
+                raise ReviewError(413, 'batch_file_limit', '合同包须为1至20件，请拆分后提交。')
+            try:
+                selected_roles = json.loads(roles)
+            except (ValueError, TypeError):
+                raise ReviewError(422, 'invalid_batch_roles', '角色须为文件名与角色的JSON对象。') from None
+            inputs = []
+            for file in files:
+                cap = MAX_BATCH_BYTES if Path(file.filename or '').suffix.lower() == '.zip' else MAX_FILE_BYTES
+                data = file.file.read(cap + 1)
+                if len(data) > cap and cap == MAX_BATCH_BYTES:
+                    raise ReviewError(413, 'batch_byte_limit', '上传文件超出字节上限，请拆分后提交。')
+                inputs.append((file.filename or '', data))
+            return facade.review_batch(request, inputs, selected_roles, inspect_only=inspect_only)
+        finally:
+            for file in files:
+                file.file.close()
+
     @app.get("/api/review/{review_id}/report")
     def report(request: Request, review_id: str):
         facade.get_review(request, review_id)

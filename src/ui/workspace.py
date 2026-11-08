@@ -414,6 +414,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             page.load(load_upload, None, [status, contract_id], api_name=False)
             start.click(submit_upload, [upload, mode, contract_id], [output, preview], api_name=False, concurrency_limit=1)
+            from src.ui.batch_review import mount_batch_review
+            mount_batch_review()
     pages[PAGE_PATHS["upload"]] = page
 
     with _blocks("审查原文") as page:
