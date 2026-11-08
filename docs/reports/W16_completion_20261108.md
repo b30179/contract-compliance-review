@@ -108,3 +108,15 @@ UI独立建议卡显示意见、精确证据、待人工确认及两种可点击
 - 真人完整复核0组的缺口仍在；本轮未开展新的OCR或模型质量实验，不新增扫描件效果结论。
 
 定向验证遇到的3个新夹具/探针问题已留痕并修正：D目录边界夹具、D数据库返回体断言、F清空系统环境导致Path.home失败。均未修改旧测试或产品规则来迎合验证，失败证据保留、重验使用新目录。
+
+## Yuki 独立复验（2026-11-08 16:50）
+
+- **全量回归（我独立跑，未采信自报）**：`841 passed / 261 subtests passed / 0 failed in 252.87s`，与 Codex 的 f_pytest 阶段（841/261/0，184.02 秒）**数字一致**；比 W15 归档基线 774 多 67 项。日志与校验清单：`docs/reports/evidence/W16/yuki_verify_pytest_20261108/`（pytest.txt＋checks.json，log_sha256 见 checks.json）。
+- **数字核对**：`scripts/ci_local.py --only numbers` ⇒ PASS（0.416 秒），43 项 / 41 MATCH / 0 MISMATCH / 2 WITHDRAWN。
+- **硬约束逐条核对（只读）**：`src/agents/compliance_checker.py::RULES` 五条规则的 id／weight(50/80/50/50/20)／risk_level 未改，两条草案未入库；`requirements.txt` 与 `src/services/llm.py` 字节未改；`git diff 2209134..HEAD -- src/persistence/` 只改了 `repository.py` 5 行（`finish_email_notification` 增加 `failure_reason` 参数，并把**脱敏后的失败原因追加进既有 message 列**，**未新增字段、未加列、未引入自动重试**）；本次提交范围内无 PDF／图片／第三方原件；未 push（仓库无 remote）；LLM 体检读数 `enabled=false / network_requests=0 / ledger_writes=0`。
+- **任务 A/B 我用真实合同独立复验（不是合成夹具）**：拿仓库 `data/raw/chinese_contracts/` 三份真实 PDF 跑新写的 `analyze_template_blank`：
+  - `67c0297b…`（北京市工业品买卖合同 BF—2001—0101，1 页 916 字）：`criterion=critical_fields_unfilled`、识别标签 25／空标签 22（占比 0.88）、`is_mostly_blank=true` ⇒ **空白模板被正确认出** ✔
+  - `67e646e9…`（北京市建设工程施工专业承包合同，22 页 14,205 字）：空标签 1、占比 0.04、`not_mostly_blank` ⇒ **已填合同没有被误判** ✔
+  - `67c02aff…`（北京市**租赁合同** BF—2001—0601，1 页 944 字）：识别标签 19／空标签 13（占比 0.68），但判据 `missing_core` 要求「出卖人／买受人／合同编号／金额／单价／总价／签订日期／期限」八个**售卖类**核心字段里 ≥3 个为空；租赁合同用的是**出租人／承租人**，核心字段只对上「合同编号／期限」两个 ⇒ 判据不成立，`criterion=not_mostly_blank`。⇒ **这是一处真实假阴性**：一张没填的租赁合同模板会被当成"有内容"照常出报告，报告里仍写"未检出风险信号"。
+- **据此记一条待办（留给下一轮）**：空白模板判据需要按合同类型扩词表（租赁／服务／委托／承揽／采购／雇佣／股权转让／特许经营各自的当事人与金额字段名），并补一条与词表无关的兜底判据（例如「识别标签 ≥6 且空标签占比 ≥0.6」），同时保留已填合同作反例防止误判。此项属**产品行为**（不改 RULES、不改门槛），已写进下一轮指令书。
+- **F 阶段那条定向失败的真实原因（Codex 已如实留痕，我复跑确认不是产品缺陷）**：`evidence/W16/notification_status_20261108/targeted_checks.json` 记 exit_code=1（`test_api_retains_existing_status_field_without_new_notification_fields`）——Codex 的 F 定向夹具**清空了系统环境**以验证体检在干净环境下可用，导致 `src/services/review.py` 导入时 `Path.home()` 抛 `RuntimeError: Could not determine home directory.`；同一用例我在正常环境复跑 `tests/test_w16_notification_status.py` ⇒ **16 passed in 18.72s**，全量回归亦 0 failed ⇒ 是夹具环境问题，不是产品缺陷，旧测试也未被改动迁就实现。

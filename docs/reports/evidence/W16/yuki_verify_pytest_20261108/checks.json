@@ -1,0 +1,9 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m pytest -q",
+  "head": "W16 交付后（Codex 五笔提交 6ac103f），Yuki 独立复验",
+  "summary": "841 passed, 261 subtests passed in 252.87s (0:04:12)",
+  "exit_code": 0,
+  "recorded_at": "2026-11-08T08:47:18.219958+00:00",
+  "note": "W16 独立复验：基线 774 → 841（新增 67 项）；数字核对 43/41/0/2 PASS；RULES 五条与权重等级未改、两条草案未入库；requirements.txt 与 src/services/llm.py 未改；未新增通知字段（任务 F 未加列）；无 .runtime/data/indexes/第三方原件入库；未 push。",
+  "log_sha256": "54b837e131f70d7d7bf4ddcf4454b9a91069e524a048d463b18699fff234de48"
+}
