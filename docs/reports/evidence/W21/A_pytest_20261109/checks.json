@@ -1,0 +1,73 @@
+{
+  "head": "8e0dc93b1b6f5a39a10877cf1db74187d876057a",
+  "status_at_start": [
+    "M  .gitattributes",
+    "A  docs/reports/W21_绝对免责限定落地_20261109.md",
+    "A  docs/reports/evidence/W21/baseline_20261109/checks.json",
+    "A  docs/reports/evidence/W21/baseline_20261109/numbers.json",
+    "A  docs/reports/evidence/W21/baseline_20261109/numbers.txt",
+    "A  docs/reports/evidence/W21/baseline_20261109/pytest.txt",
+    "A  docs/reports/evidence/W21/exemption_rule_20261109/metrics.json",
+    "A  docs/reports/evidence/W21/exemption_rule_20261109/recount.py",
+    "A  docs/reports/evidence/W21/exemption_rule_20261109/recount.txt",
+    "A  docs/reports/evidence/W21/exemption_rule_20261109/report.md",
+    "M  src/agents/compliance_checker.py",
+    "A  tests/test_w21_exemption_context.py"
+  ],
+  "tracked_diff_sha256": "445d48b5027a2cf2c1354037c02fabda2ad3db53721b6f0c409d33fea71e7946",
+  "started_at": "2026-11-09T17:18:46.794332+08:00",
+  "line_endings": "LF; Windows stdout newlines normalized",
+  "numbers.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.256,
+    "sha256": "97f9a321c2ca67b78ae52c8f54c0a2e6fee8da5c13ac8098208bad5e4f3cc5ad"
+  },
+  "numbers.json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.235,
+    "sha256": "b4f6ed40695bd0b0b254f7eaa1715c316d63fb3ef7580981828428de18939a14",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 209.791,
+    "sha256": "d9219ac92ddf1231c893ff637d3cd4a77b5c766ec0aed2bb96ce725b82bc9649",
+    "passed": 976,
+    "subtests": 261,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "summary": "1 failed, 976 passed, 261 subtests passed in 205.48s (0:03:25)",
+    "pytest_seconds": 205.48
+  },
+  "head_at_finish": "8e0dc93b1b6f5a39a10877cf1db74187d876057a",
+  "tracked_diff_sha256_at_finish": "445d48b5027a2cf2c1354037c02fabda2ad3db53721b6f0c409d33fea71e7946",
+  "finished_at": "2026-11-09T17:22:17.255475+08:00",
+  "accepted": false
+}

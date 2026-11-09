@@ -25,7 +25,8 @@ RULES = [
     {"rule_id": "R-ABSOLUTE-EXEMPTION", "weight": 80, "risk_level": "高",
      "description": "出现不承担任何/一切责任等绝对免责措辞，需核对责任种类和条款性质。",
      "opinion": "人工核查免责范围、过错程度及是否为格式条款；不自动宣告违法或无效。",
-     "pattern": r"(?:不承担(?:任何|一切|全部)责任|免除(?:其|自身)?(?:全部|一切|任何)责任)"},
+     "pattern": r"(?:不承担|不负责|不予承担|不赔偿|不赔付)[^。！？!?；;：:\r\n]{0,36}?"
+                r"(?:保险责任|责任|损失|赔偿|赔付|债务|义务)"},
     {"rule_id": "R-UNILATERAL-DISCRETION", "weight": 50, "risk_level": "中",
      "description": "单方最终解释或随时任意解除/变更权，需核对双方权利及法定条件。",
      "opinion": "建议明确权利边界、触发条件、通知程序及相对方救济，交人工确认。",
@@ -51,6 +52,37 @@ RISK_SCALE = {
 }
 
 
+# W20 any/benefit/explicit_or_pronoun/any: heading category and notice
+# language are not gates. Context is local, plus a recognizable section title.
+_EXEMPTION_CLAUSES = re.compile(r"[^。！？!?；;：:]+")
+_EXEMPTION_HEADING = re.compile(
+    r"(?:(?:第[一二三四五六七八九十百0-9]+条|\d{1,2}\.\d{1,2})\s*)?"
+    r"[\u3400-\u9fff]{1,26}[：:]?"
+)
+_EXEMPTION_CONTEXT = re.compile(
+    r"效力中止|合同中止|中止期间|复效|效力恢复|犹豫期|明确说明|如实告知|"
+    r"退换货|退货|换货|保险事故通知|事故通知|未及时通知|"
+    r"(?:本项|该项|这一项)(?:保险金|保险责任|保障|给付)"
+)
+_EXEMPTION_ACTOR = re.compile(
+    r"(?:保险公司|(?<!被)保险人|本公司|承保人|我们|我方|甲方|乙方|其)\s*"
+    r"(?:(?:对于?|就)[^。！？!?；;：:]{1,35}?[，,]?)?\s*\Z"
+)
+
+
+def _absolute_exemption_matches(text: str, pattern: re.Pattern[str]):
+    first_line, sep, _ = text.partition("\n")
+    heading = re.sub(r"\s+", "", first_line)
+    if sep and _EXEMPTION_HEADING.fullmatch(heading) and _EXEMPTION_CONTEXT.search(heading):
+        return
+    for clause in _EXEMPTION_CLAUSES.finditer(text):
+        start, end = clause.span()
+        for match in pattern.finditer(text, start, end):
+            if (_EXEMPTION_ACTOR.search(text, start, match.start())
+                    and not _EXEMPTION_CONTEXT.search(re.sub(r"\s+", "", clause[0]))):
+                yield match
+
+
 def _is_negated(text: str, position: int) -> bool:
     # Conservative local phrase guard, not a claim of general Chinese negation understanding.
     prefix = re.split(r"[。；;！？!?\n]", text[:position])[-1][-16:]
@@ -61,7 +93,10 @@ def evaluate_rules(text: str, start_offset: int = 0) -> list[dict]:
     """Return exact original evidence spans and public fixed weights."""
     matches = []
     for rule in RULES:
-        for match in re.finditer(rule["pattern"], text):
+        pattern = re.compile(rule["pattern"])
+        candidates = (_absolute_exemption_matches(text, pattern)
+                      if rule["rule_id"] == "R-ABSOLUTE-EXEMPTION" else pattern.finditer(text))
+        for match in candidates:
             if _is_negated(text, match.start()):
                 continue
             if rule["rule_id"] == "R-UNILATERAL-DISCRETION" and re.search(
