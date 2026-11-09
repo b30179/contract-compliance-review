@@ -1,0 +1,53 @@
+{
+  "head": "2e43401da63db1e971dfa98bf73c2d5091c16abb",
+  "started_at": "2026-11-09T16:10:56.663884+08:00",
+  "line_endings": "LF, stdout unchanged except newline encoding",
+  "numbers": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.425,
+    "log_sha256": "97f9a321c2ca67b78ae52c8f54c0a2e6fee8da5c13ac8098208bad5e4f3cc5ad"
+  },
+  "numbers_json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.561,
+    "log_sha256": "b4f6ed40695bd0b0b254f7eaa1715c316d63fb3ef7580981828428de18939a14",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 335.047,
+    "log_sha256": "16bfad1b9d5d28e4c4e1ee35e45ca6cae0a4b126178d6b47223e4bedb727565f",
+    "summary": "959 passed, 261 subtests passed in 325.87s (0:05:25)",
+    "passed": 959,
+    "subtests": 261,
+    "failed": 0,
+    "errors": 0,
+    "pytest_seconds": 325.87
+  },
+  "head_at_finish": "2e43401da63db1e971dfa98bf73c2d5091c16abb",
+  "finished_at": "2026-11-09T16:16:32.908667+08:00"
+}

@@ -1,0 +1,77 @@
+{
+  "completed": true,
+  "steps": [
+    {
+      "step": "打开空台账",
+      "status": 200,
+      "visible_progress": " 未开始 · 已复核 0 / 30",
+      "ledger_created": false
+    },
+    {
+      "step": "导入批次",
+      "edits": 30,
+      "batch_sha256": "9115073a4d583fb71669d1d5f487173cc6d036d0d5a8a14a84877c3383e5abb9"
+    },
+    {
+      "step": "打开并核对原文",
+      "edit_id": "amount-01-1",
+      "snippet_sha256": {
+        "left": "f97a5ea6161d2d585af326024349d4a2195a53721e443c7fb44a8a21282451c9",
+        "right": "c066f4843fe797070ca7bbac840ec08a2519951820319b5d9c0da138c003cd27"
+      }
+    },
+    {
+      "step": "填写并保存隔离演练标签",
+      "fixture_rows": 1,
+      "revision": "587de22976b95c5cb0547953e8761d6e21b3c09c7b9fa54e054221376e7881ab"
+    },
+    {
+      "step": "下载标注包",
+      "archive": "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w20/human_review_drill_20261109/human-review-annotations.zip",
+      "sha256": "19f3760ae9d28cd4691a2154f8ee8eb9d2bfc31b63b681500c1d34fd7f4caff5",
+      "bytes": 1592
+    },
+    {
+      "step": "复算一致率",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w12_human_review.py",
+        "--dataset",
+        "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w20/human_review_drill_20261109/dataset.json",
+        "--csv",
+        "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w20/human_review_drill_20261109/fixture_labels.csv",
+        "--batch",
+        "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w20/human_review_drill_20261109/drill_batch.json",
+        "--progress"
+      ],
+      "fixture_distinct_reviewers": 1,
+      "agreement": {
+        "rate": null,
+        "comparable_pairs": 0,
+        "agreed_pairs": 0,
+        "reason": "单人复核，无法计算一致率。"
+      },
+      "fixture_reviewed_pairs": 1
+    }
+  ],
+  "error": null,
+  "dataset_sha256": "37d208e5700da24a1fb66dce2b1f5c114c890ed1e498028dc52ff2a3bf14068c",
+  "source_pairs": 28,
+  "source_edits": 30,
+  "actual_reviewed_pairs": 0,
+  "actual_agreement": {
+    "rate": null,
+    "comparable_pairs": 0,
+    "agreed_pairs": 0,
+    "reason": "尚无人工复核，无法计算一致率。"
+  },
+  "fixture_identity": "w20-drill-fixture",
+  "temporary_root": "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w20/human_review_drill_20261109",
+  "origin": "http://127.0.0.1:13527",
+  "page_errors": [],
+  "blocked_external_domains": [],
+  "original_dataset_unchanged": true,
+  "actual_ledger_unchanged": true,
+  "actual_ledger_exists": false
+}
