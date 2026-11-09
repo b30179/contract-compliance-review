@@ -1,0 +1,695 @@
+{
+  "recorded_at": "2026-11-09T13:39:08.560227+08:00",
+  "head": "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698",
+  "command": [
+    "scripts/w19_delivery_walkthrough.py",
+    "--run",
+    "--out-dir",
+    "docs/reports/evidence/W19/delivery_walkthrough_retry_20261109"
+  ],
+  "scope": "本机新目录、新物理MySQL实例、新索引；复用现有venv与软件",
+  "base": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10",
+  "project": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/fresh project",
+  "db_port": 4772,
+  "app_port": 4773,
+  "steps": [
+    {
+      "step": "预检输入和独占端口",
+      "command": [
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:39:08.561226+08:00",
+      "status": "ok",
+      "mysql_version": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe  Ver 9.5.0 for Win64 on x86_64 (MySQL Community Server - GPL)\n",
+        "error_output": ""
+      },
+      "chrome_path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "driver_sha256": "5fd36081bc2ce85761510c5aff2fb3565313ae7fe6be3190b90efa329feb03eb",
+      "shared_driver_sha256": "73971b5503e24e0df036bee51a170d9855e8f2b146b57ed006c202c8cd985128",
+      "ended_at": "2026-11-09T13:39:08.694916+08:00",
+      "seconds": 0.134
+    },
+    {
+      "step": "准备全新源码目录",
+      "command": [
+        "git",
+        "archive",
+        "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698"
+      ],
+      "started_at": "2026-11-09T13:39:08.867895+08:00",
+      "status": "ok",
+      "archive": {
+        "command": [
+          "git",
+          "archive",
+          "--format=zip",
+          "-o",
+          "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-744e2aae1930ef10\\source.zip",
+          "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "error_output": ""
+      },
+      "laws": {
+        "bytes": 56961856,
+        "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+        "source": "仅复制公开法规JSONL，不复制已有索引或业务数据库"
+      },
+      "venv": {
+        "command": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "mklink",
+          "/J",
+          "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-744e2aae1930ef10\\fresh project\\.venv",
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv"
+        ],
+        "exit_code": 0,
+        "output": "Ϊ C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-744e2aae1930ef10\\fresh project\\.venv <<===>> D:\\ZM\\���ڶ�AgentЭ���ĺ�ͬ�Ϲ����ϵͳ\\.venv ����������\n",
+        "error_output": ""
+      },
+      "ended_at": "2026-11-09T13:39:22.262974+08:00",
+      "seconds": 13.395
+    },
+    {
+      "step": "初始化独占MySQL数据目录",
+      "command": [
+        "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+        "--no-defaults",
+        "--initialize-insecure"
+      ],
+      "started_at": "2026-11-09T13:39:22.263972+08:00",
+      "status": "ok",
+      "result": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--initialize-insecure",
+          "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+          "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-744e2aae1930ef10\\mysql-data",
+          "--console"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "error_output": "2026-11-09T05:39:22.379003Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.\n2026-11-09T05:39:22.389841Z 0 [System] [MY-013169] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe (mysqld 9.5.0) initializing of server in progress as process 8316\n2026-11-09T05:39:22.433308Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.\n2026-11-09T05:39:23.021781Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.\n2026-11-09T05:39:25.983867Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.\n2026-11-09T05:39:28.582080Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.\n"
+      },
+      "ended_at": "2026-11-09T13:39:28.611027+08:00",
+      "seconds": 6.348
+    },
+    {
+      "step": "启动独占MySQL并确认归属",
+      "command": [
+        "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+        "--no-defaults",
+        "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+        "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-744e2aae1930ef10\\mysql-data",
+        "--bind-address=127.0.0.1",
+        "--port=4772",
+        "--mysqlx=OFF",
+        "--pid-file=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-744e2aae1930ef10\\mysql.pid",
+        "--console"
+      ],
+      "started_at": "2026-11-09T13:39:28.613027+08:00",
+      "status": "ok",
+      "identity": {
+        "datadir": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql-data",
+        "port": 4772
+      },
+      "pid": 24164,
+      "ended_at": "2026-11-09T13:39:31.195538+08:00",
+      "seconds": 2.582
+    },
+    {
+      "step": "准备.env",
+      "command": [
+        "复制env.example并只设置走查专用配置；密码不回显"
+      ],
+      "started_at": "2026-11-09T13:39:31.196540+08:00",
+      "status": "ok",
+      "keys": [
+        "CONTRACT_REVIEW_DB_HOST",
+        "CONTRACT_REVIEW_DB_NAME",
+        "CONTRACT_REVIEW_DB_PASSWORD",
+        "CONTRACT_REVIEW_DB_PORT",
+        "CONTRACT_REVIEW_DB_USER",
+        "CONTRACT_REVIEW_HOST",
+        "CONTRACT_REVIEW_JWT_SECRET",
+        "CONTRACT_REVIEW_LLM_APPROVED",
+        "CONTRACT_REVIEW_LLM_ENABLED",
+        "CONTRACT_REVIEW_OCR_ENABLED",
+        "CONTRACT_REVIEW_PORT",
+        "CONTRACT_REVIEW_SMTP_APPROVED",
+        "CONTRACT_REVIEW_SMTP_ENABLED",
+        "CONTRACT_REVIEW_VERIFY_NUMBERS"
+      ],
+      "llm_enabled": false,
+      "llm_key_written": false,
+      "mysql": "本轮新建物理实例，未连接3306",
+      "ended_at": "2026-11-09T13:39:31.199046+08:00",
+      "seconds": 0.003
+    },
+    {
+      "step": "核对归档和应用连接配置",
+      "command": [
+        "inspect source.zip",
+        "validate isolated .env"
+      ],
+      "started_at": "2026-11-09T13:39:31.203059+08:00",
+      "status": "ok",
+      "archive_files": 2135,
+      "archive_excluded": [
+        ".env",
+        ".runtime",
+        "data/indexes"
+      ],
+      "mysql_listener_before_app": {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      "runtime_before_start": false,
+      "indexes_before_start": false,
+      "inherited_database_url": false,
+      "db_host": "127.0.0.1",
+      "db_port": 4772,
+      "db_name": "contract_review",
+      "app_host": "127.0.0.1",
+      "app_port": 4773,
+      "ended_at": "2026-11-09T13:39:32.079497+08:00",
+      "seconds": 0.877
+    },
+    {
+      "step": "按README启动服务",
+      "command": [
+        "C:\\WINDOWS\\system32\\cmd.exe",
+        "/d",
+        "/c",
+        ".\\start.bat"
+      ],
+      "started_at": "2026-11-09T13:39:32.082515+08:00",
+      "status": "ok",
+      "pid": 22604,
+      "first_health": {
+        "status": "preparing",
+        "message": "法规索引准备中；正在独立进程校验或更新，请稍后。",
+        "as_of": "2026-11-09",
+        "worker_pid": 19680,
+        "preparation_phase": "loading_native_libraries",
+        "resource_controls": {
+          "cpu_affinity_mask": 1,
+          "logical_cpu_limit": 1,
+          "priority": "below_normal"
+        },
+        "database": {
+          "status": "ready",
+          "configured": true,
+          "schema_version": 1,
+          "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+          "message": "项目数据库已就绪。",
+          "backend": "mysql"
+        },
+        "mode": "auto",
+        "mode_label": "模型未授权或不可用时使用真实离线规则",
+        "scheduler": {
+          "running": true,
+          "schedule": "每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
+          "last_run": {
+            "status": "success",
+            "as_of": "2026-11-09",
+            "actor": "startup_catchup",
+            "checked_count": 0,
+            "candidate_count": 0,
+            "created_count": 0,
+            "duplicate_or_changed_count": 0,
+            "outside_window_or_unconfirmed_count": 0,
+            "channel": "in_app",
+            "source": "database obligations",
+            "mail_status": {
+              "status": "not_enabled",
+              "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+            },
+            "created_obligation_ids": [],
+            "email_accepted_count": 0,
+            "email_failed_count": 0,
+            "email_duplicate_or_changed_count": 0,
+            "email_unverified_count": 0,
+            "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+            "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+            "completed_at_utc": "2026-11-09T05:40:02.479514+00:00"
+          },
+          "mail_status": {
+            "status": "not_enabled",
+            "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+          }
+        }
+      },
+      "ended_at": "2026-11-09T13:40:02.560986+08:00",
+      "seconds": 30.478
+    },
+    {
+      "step": "等待首次冷建索引就绪",
+      "command": [
+        "GET http://127.0.0.1:4773/api/health"
+      ],
+      "started_at": "2026-11-09T13:40:02.562954+08:00",
+      "status": "ok",
+      "samples": [
+        {
+          "at": "2026-11-09T13:40:02.572540+08:00",
+          "elapsed_seconds": 0.009,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:07.612678+08:00",
+          "elapsed_seconds": 5.049,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:12.627551+08:00",
+          "elapsed_seconds": 10.063,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:17.648856+08:00",
+          "elapsed_seconds": 15.085,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:22.666261+08:00",
+          "elapsed_seconds": 20.102,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:27.678525+08:00",
+          "elapsed_seconds": 25.114,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:32.691190+08:00",
+          "elapsed_seconds": 30.128,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:37.724239+08:00",
+          "elapsed_seconds": 35.161,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:42.734619+08:00",
+          "elapsed_seconds": 40.171,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:47.760026+08:00",
+          "elapsed_seconds": 45.196,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:52.770890+08:00",
+          "elapsed_seconds": 50.207,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:40:57.793759+08:00",
+          "elapsed_seconds": 55.229,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:02.806983+08:00",
+          "elapsed_seconds": 60.244,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:07.820270+08:00",
+          "elapsed_seconds": 65.257,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:12.830981+08:00",
+          "elapsed_seconds": 70.267,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:17.858778+08:00",
+          "elapsed_seconds": 75.295,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:22.887262+08:00",
+          "elapsed_seconds": 80.323,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:27.920884+08:00",
+          "elapsed_seconds": 85.357,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:32.932848+08:00",
+          "elapsed_seconds": 90.369,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:37.944355+08:00",
+          "elapsed_seconds": 95.38,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:42.978360+08:00",
+          "elapsed_seconds": 100.415,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:48.008858+08:00",
+          "elapsed_seconds": 105.445,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:53.042227+08:00",
+          "elapsed_seconds": 110.478,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:41:58.062785+08:00",
+          "elapsed_seconds": 115.499,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:42:03.073342+08:00",
+          "elapsed_seconds": 120.51,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:42:08.098100+08:00",
+          "elapsed_seconds": 125.534,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:42:13.108668+08:00",
+          "elapsed_seconds": 130.545,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:42:18.140710+08:00",
+          "elapsed_seconds": 135.577,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:42:23.151958+08:00",
+          "elapsed_seconds": 140.588,
+          "status": "preparing"
+        },
+        {
+          "at": "2026-11-09T13:42:28.176635+08:00",
+          "elapsed_seconds": 145.613,
+          "status": "ready"
+        }
+      ],
+      "final_health": {
+        "status": "ready",
+        "message": "当日法规索引已就绪，可以上传合同。",
+        "as_of": "2026-11-09",
+        "indexed_count": 23160,
+        "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+        "build_mode": "fresh",
+        "built_as_of": "2026-11-09",
+        "worker_pid": 3800,
+        "resource_controls": {
+          "cpu_affinity_mask": 1,
+          "logical_cpu_limit": 1,
+          "priority": "below_normal"
+        },
+        "preparation_seconds": 145.662496,
+        "database": {
+          "status": "ready",
+          "configured": true,
+          "schema_version": 1,
+          "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+          "message": "项目数据库已就绪。",
+          "backend": "mysql"
+        },
+        "mode": "auto",
+        "mode_label": "模型未授权或不可用时使用真实离线规则",
+        "scheduler": {
+          "running": true,
+          "schedule": "每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
+          "last_run": {
+            "status": "success",
+            "as_of": "2026-11-09",
+            "actor": "startup_catchup",
+            "checked_count": 0,
+            "candidate_count": 0,
+            "created_count": 0,
+            "duplicate_or_changed_count": 0,
+            "outside_window_or_unconfirmed_count": 0,
+            "channel": "in_app",
+            "source": "database obligations",
+            "mail_status": {
+              "status": "not_enabled",
+              "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+            },
+            "created_obligation_ids": [],
+            "email_accepted_count": 0,
+            "email_failed_count": 0,
+            "email_duplicate_or_changed_count": 0,
+            "email_unverified_count": 0,
+            "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+            "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+            "completed_at_utc": "2026-11-09T05:40:02.479514+00:00"
+          },
+          "mail_status": {
+            "status": "not_enabled",
+            "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+          }
+        }
+      },
+      "mysql_identity": {
+        "datadir": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql-data",
+        "port": 4772
+      },
+      "schema_versions": [
+        1,
+        2
+      ],
+      "ended_at": "2026-11-09T13:42:29.037043+08:00",
+      "seconds": 146.475
+    },
+    {
+      "step": "确认独占服务完成冷建",
+      "command": [
+        "GET /api/health",
+        "inspect fresh data/indexes",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:42:29.043463+08:00",
+      "status": "ok",
+      "build_mode": "fresh",
+      "indexed_count": 23160,
+      "preparation_seconds": 145.662496,
+      "listeners": [
+        {
+          "endpoint": "127.0.0.1:4773",
+          "pid": 15016
+        }
+      ],
+      "ended_at": "2026-11-09T13:42:29.064906+08:00",
+      "seconds": 0.022
+    },
+    {
+      "step": "访问上传页面",
+      "command": [
+        "GET http://127.0.0.1:4773/ui/02-upload/"
+      ],
+      "started_at": "2026-11-09T13:42:35.016320+08:00",
+      "status": "ok",
+      "status_code": 200,
+      "title": "上传审查｜合同合规审查系统",
+      "url": "http://127.0.0.1:4773/ui/02-upload/",
+      "ended_at": "2026-11-09T13:42:37.761025+08:00",
+      "seconds": 2.745
+    },
+    {
+      "step": "浏览器上传合成合同",
+      "command": [
+        "file input: w16-synthetic-contract.txt"
+      ],
+      "started_at": "2026-11-09T13:42:37.764032+08:00",
+      "status": "ok",
+      "sha256": "420c4384b8050c87d1ba7fa6c04d71e379876475216dddcddca3273b2d29f89f",
+      "bytes": 396,
+      "synthetic": true,
+      "ended_at": "2026-11-09T13:42:37.823116+08:00",
+      "seconds": 0.059
+    },
+    {
+      "step": "点击开始审查并等待真实结果",
+      "command": [
+        "click #workspace-review-submit"
+      ],
+      "started_at": "2026-11-09T13:42:37.826628+08:00",
+      "status": "ok",
+      "review_id": "7845a9e5-f2cd-4db9-883e-8d33a778b5c5",
+      "assessment_status": "completed",
+      "risk_score": 80,
+      "extracted": 3,
+      "checked": 3,
+      "llm_status": "skipped",
+      "llm_attempted_calls": 0,
+      "upload_result": "本次审查已返回 · 请人工复核\n\n查看本次合规报告\n阅读本次原文\n查看协作结果\n\n审查标识：7845a9e5-f2cd-4db9-883e-8d33a778b5c5",
+      "automatic_navigation": false,
+      "ended_at": "2026-11-09T13:42:45.970366+08:00",
+      "seconds": 8.144
+    },
+    {
+      "step": "打开并核对报告与下载",
+      "command": [
+        "click 查看本次合规报告",
+        "GET /api/review/{id}/report"
+      ],
+      "started_at": "2026-11-09T13:42:45.973366+08:00",
+      "status": "ok",
+      "status_code": 200,
+      "bytes": 12547,
+      "sha256": "cecc74bc70034ef54de16a36a4105eb53a30a81b51c43c3c7dff29f9c222e11a",
+      "disk_consistent": true,
+      "summary": "文件： w16-synthetic-contract.txt\n结果标识： 7845a9e5-f2cd-4db9-883e-8d33a778b5c5\n抽取条款： 3 · 校验条款： 3 · 服务处理至报告生成： 2.110 秒\n规则指数： 80 / 100（规则优先级指数）\n指数不是违法概率；法规检索结果仅为待核对的候选依据。\n\n当前审查模式：真实离线规则版\n\n降级说明： 已选择规则模式；未读取专用key，也未发送LLM请求。\n\n规则信号与 LLM 建议均需人工复核；未命中不表示合同无风险。",
+      "document_excerpt": "0.2s\n合同规则审查报告\n\n当前为规则实现，未接 LLM。\n\n合同：w16-synthetic-contract\n标识：local:420c4384b8050c87d1ba7fa6\n类型：其他\n场景：采购（判定方法：text_evidence_v1，置信度：0.79）\n审查日期：2026-11-09\n文档性质：未提供签署状态\n来源：data/reviews/7845a9e5-f2cd-4db9-",
+      "page_errors": [],
+      "blocked_external_domains": [],
+      "ended_at": "2026-11-09T13:42:48.336749+08:00",
+      "seconds": 2.364
+    },
+    {
+      "step": "停止本轮服务进程树",
+      "command": [
+        "CTRL_BREAK_EVENT",
+        "taskkill.exe /PID own_pid /T /F",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:42:48.660170+08:00",
+      "status": "ok",
+      "pid": 22604,
+      "method": "CTRL_BREAK_EVENT",
+      "exit_code": 3,
+      "listeners_after": [],
+      "ended_at": "2026-11-09T13:42:48.890370+08:00",
+      "seconds": 0.23
+    },
+    {
+      "step": "停止独占 MySQL",
+      "command": [
+        "SELECT @@datadir, @@port",
+        "SHUTDOWN",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:42:48.892366+08:00",
+      "status": "ok",
+      "pid": 24164,
+      "identity": {
+        "datadir": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql-data",
+        "port": 4772
+      },
+      "exit_code": 0,
+      "listeners_after": [],
+      "ended_at": "2026-11-09T13:42:51.022753+08:00",
+      "seconds": 2.13
+    }
+  ],
+  "completed": true,
+  "exit_code": 0,
+  "errors": [],
+  "isolation": {
+    "reserved_primary_port": 3306,
+    "listener_query": "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)",
+    "primary_port_observation": "Windows 监听表，只读取操作系统状态",
+    "mysql_connections_checked": [
+      {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      }
+    ],
+    "primary_listener_before": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 7280
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 7280
+      }
+    ],
+    "primary_listener_after": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 7280
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 7280
+      }
+    ]
+  },
+  "finished_at": "2026-11-09T13:42:51.031340+08:00",
+  "total_seconds": 222.47,
+  "steps_seconds": 215.986,
+  "log_sha256": {
+    "mysql.txt": "be85c40c3967a1b1e9c8f77dcd86b9352de09893265fca4b112eda4f4295cb40",
+    "service.txt": "55d5877601593346ebe38568e21517c7d0d92ae93e956e1062dad1745dcb418e"
+  }
+}

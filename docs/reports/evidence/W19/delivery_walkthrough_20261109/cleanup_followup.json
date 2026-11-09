@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-11-09T13:37:53.576126+08:00",
+  "result": "isolated worker gracefully shut down",
+  "sql_command": [
+    "SELECT @@datadir, @@port",
+    "SHUTDOWN"
+  ],
+  "process_query": [
+    "powershell.exe",
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "Get-CimInstance Win32_Process -Filter \"ProcessId=7460\" -ErrorAction Stop | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress"
+  ],
+  "parent_pid": 17276,
+  "server_pid": 7460,
+  "listener_before": [
+    {
+      "endpoint": "127.0.0.1:2639",
+      "pid": 7460
+    }
+  ],
+  "listener_after": [],
+  "server_executable": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+  "temporary_pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-c7cb09d70b556599/mysql.pid",
+  "identity": {
+    "datadir": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\mysql-data\\",
+    "port": 2639
+  },
+  "seconds": 0.245,
+  "primary_listener_before": [
+    {
+      "endpoint": "0.0.0.0:3306",
+      "pid": 7280
+    },
+    {
+      "endpoint": "[::]:3306",
+      "pid": 7280
+    }
+  ],
+  "primary_listener_after": [
+    {
+      "endpoint": "0.0.0.0:3306",
+      "pid": 7280
+    },
+    {
+      "endpoint": "[::]:3306",
+      "pid": 7280
+    }
+  ]
+}

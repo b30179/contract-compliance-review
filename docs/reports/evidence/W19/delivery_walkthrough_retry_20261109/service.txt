@@ -1,0 +1,20 @@
+[W4] reading .env
+[W4] CONDA_BAT points to a missing file; skipping activation.
+[W4] 数据库配置来源：CONTRACT_REVIEW_DB_*。
+[W4] JWT 密钥：已配置（96 字节）
+[W4] OCR：未启用（默认）；仅支持带文字层的 PDF/TXT/DOCX。
+[W4] 监听地址：http://127.0.0.1:4773
+Database operation failed (OperationalError): (1049, "Unknown database 'contract_review'")
+[db] CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci
+[db] 业务结构 schema_version=1 applied=True tables=8
+[db] 认证结构 schema_version=2 applied=True created=['auth_sessions', 'auth_tokens', 'auth_user_state']
+[db] database.health=ready auth=ready
+INFO:     Started server process [15016]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:4773 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15016]
+Terminate batch job (Y/N)? 

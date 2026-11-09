@@ -1,0 +1,209 @@
+{
+  "recorded_at": "2026-11-09T13:36:02.075140+08:00",
+  "head": "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698",
+  "command": [
+    "scripts/w19_delivery_walkthrough.py",
+    "--run",
+    "--out-dir",
+    "docs/reports/evidence/W19/delivery_walkthrough_20261109"
+  ],
+  "scope": "本机新目录、新物理MySQL实例、新索引；复用现有venv与软件",
+  "base": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-c7cb09d70b556599",
+  "project": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-c7cb09d70b556599/fresh project",
+  "db_port": 2639,
+  "app_port": 2640,
+  "steps": [
+    {
+      "step": "预检输入和独占端口",
+      "command": [
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:36:02.077144+08:00",
+      "status": "ok",
+      "mysql_version": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe  Ver 9.5.0 for Win64 on x86_64 (MySQL Community Server - GPL)\n",
+        "error_output": ""
+      },
+      "chrome_path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "driver_sha256": "baeefae216f7f9dcf7bfca87a7c3b256ed0b88e8addccb36a9e9c20ae8259034",
+      "shared_driver_sha256": "73971b5503e24e0df036bee51a170d9855e8f2b146b57ed006c202c8cd985128",
+      "ended_at": "2026-11-09T13:36:02.255723+08:00",
+      "seconds": 0.178
+    },
+    {
+      "step": "准备全新源码目录",
+      "command": [
+        "git",
+        "archive",
+        "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698"
+      ],
+      "started_at": "2026-11-09T13:36:02.838186+08:00",
+      "status": "ok",
+      "archive": {
+        "command": [
+          "git",
+          "archive",
+          "--format=zip",
+          "-o",
+          "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\source.zip",
+          "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "error_output": ""
+      },
+      "laws": {
+        "bytes": 56961856,
+        "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+        "source": "仅复制公开法规JSONL，不复制已有索引或业务数据库"
+      },
+      "venv": {
+        "command": [
+          "C:\\WINDOWS\\system32\\cmd.exe",
+          "/d",
+          "/c",
+          "mklink",
+          "/J",
+          "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\fresh project\\.venv",
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv"
+        ],
+        "exit_code": 0,
+        "output": "Ϊ C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\fresh project\\.venv <<===>> D:\\ZM\\���ڶ�AgentЭ���ĺ�ͬ�Ϲ����ϵͳ\\.venv ����������\n",
+        "error_output": ""
+      },
+      "ended_at": "2026-11-09T13:36:19.316566+08:00",
+      "seconds": 16.479
+    },
+    {
+      "step": "初始化独占MySQL数据目录",
+      "command": [
+        "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+        "--no-defaults",
+        "--initialize-insecure"
+      ],
+      "started_at": "2026-11-09T13:36:19.318566+08:00",
+      "status": "ok",
+      "result": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--initialize-insecure",
+          "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+          "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\mysql-data",
+          "--console"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "error_output": "2026-11-09T05:36:19.416881Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.\n2026-11-09T05:36:19.428114Z 0 [System] [MY-013169] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe (mysqld 9.5.0) initializing of server in progress as process 23048\n2026-11-09T05:36:19.481725Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.\n2026-11-09T05:36:19.939296Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.\n2026-11-09T05:36:22.084979Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.\n2026-11-09T05:36:24.498534Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.\n"
+      },
+      "ended_at": "2026-11-09T13:36:24.525813+08:00",
+      "seconds": 5.207
+    },
+    {
+      "step": "启动独占MySQL并确认归属",
+      "command": [
+        "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+        "--no-defaults",
+        "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+        "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\mysql-data",
+        "--bind-address=127.0.0.1",
+        "--port=2639",
+        "--mysqlx=OFF",
+        "--pid-file=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w19-delivery-c7cb09d70b556599\\mysql.pid",
+        "--console"
+      ],
+      "started_at": "2026-11-09T13:36:24.526813+08:00",
+      "status": "failed",
+      "error": {
+        "type": "RuntimeError",
+        "message": "独占端口监听归属不符，已在 SQL 连接前拒绝。[{'endpoint': '127.0.0.1:2639', 'pid': 7460}]"
+      },
+      "ended_at": "2026-11-09T13:36:26.070055+08:00",
+      "seconds": 1.544
+    },
+    {
+      "step": "停止本轮服务进程树",
+      "command": [
+        "CTRL_BREAK_EVENT",
+        "taskkill.exe /PID own_pid /T /F",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:36:26.071098+08:00",
+      "status": "ok",
+      "started": false,
+      "ended_at": "2026-11-09T13:36:26.073063+08:00",
+      "seconds": 0.002
+    },
+    {
+      "step": "停止独占 MySQL",
+      "command": [
+        "SELECT @@datadir, @@port",
+        "SHUTDOWN",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-09T13:36:26.075064+08:00",
+      "status": "failed",
+      "pid": 17276,
+      "fallback": "terminate retained Popen handle",
+      "exit_code": 1,
+      "error": {
+        "type": "RuntimeError",
+        "message": "独占端口监听归属不符，已在 SQL 连接前拒绝。[{'endpoint': '127.0.0.1:2639', 'pid': 7460}]"
+      },
+      "ended_at": "2026-11-09T13:36:26.081607+08:00",
+      "seconds": 0.007
+    }
+  ],
+  "completed": false,
+  "exit_code": 1,
+  "errors": [
+    {
+      "step": "启动独占MySQL并确认归属",
+      "type": "RuntimeError",
+      "message": "独占端口监听归属不符，已在 SQL 连接前拒绝。[{'endpoint': '127.0.0.1:2639', 'pid': 7460}]"
+    },
+    {
+      "step": "停止独占 MySQL",
+      "type": "RuntimeError",
+      "message": "独占端口监听归属不符，已在 SQL 连接前拒绝。[{'endpoint': '127.0.0.1:2639', 'pid': 7460}]"
+    }
+  ],
+  "isolation": {
+    "reserved_primary_port": 3306,
+    "listener_query": "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)",
+    "primary_port_observation": "Windows 监听表，只读取操作系统状态",
+    "mysql_connections_checked": [],
+    "primary_listener_before": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 7280
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 7280
+      }
+    ],
+    "primary_listener_after": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 7280
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 7280
+      }
+    ]
+  },
+  "finished_at": "2026-11-09T13:36:26.085599+08:00",
+  "total_seconds": 24.008,
+  "steps_seconds": 23.417,
+  "log_sha256": {
+    "mysql.txt": "a3edad1427c35124144d8297c35556fa116bfa781d8b69955dea492fb41ecb3b"
+  }
+}

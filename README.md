@@ -64,6 +64,16 @@ W16 新目录、新物理 MySQL 实例、新索引的自动化走查已完成，
 三个样本不代表任意合同均能在 30 秒内完成。[原始验证](docs/reports/evidence/W3/browser-final/results.json)包含完整进度和下载哈希。
 跨日 2026-10-22 的真正冷建准备耗时为 643.396 秒，期间同时运行回归测试，不能当作无其他负载的性能基准。
 
+### 复现首次交付走查
+
+已备好本机 MySQL、Chrome、现有虚拟环境及其中的 Playwright、公开法规源后，在仓库根目录运行以下命令。
+
+```powershell
+.venv/Scripts/python.exe -B scripts/w19_delivery_walkthrough.py --run --out-dir .runtime/w19-delivery-check
+```
+
+脚本从当前 Git 提交导出全新源码目录，在独占端口启动 MySQL 和应用，冷建索引后使用合成合同走通上传、真实规则报告与下载校验。每次运行使用新的证据目录。[交付运行手册](docs/交付运行手册.md) · [W19 实测记录](docs/reports/W19_交付走查记录_20261109.md)
+
 ## LLM 实际状态
 
 W3.1 默认提供商为 DeepSeek / `deepseek-flash`，保留 Qwen 与 MiniMax 可切换配置。

@@ -1,0 +1,179 @@
+{
+  "checked_at": "2026-11-09T13:48:59.285754+08:00",
+  "baseline_head": "b4b1d830acf8e8dc677aad92b2c1326660c93191",
+  "checked_head": "8e4d5d03cdd4a8aa0b66c6bc2b20043042501698",
+  "protected_sha256": {
+    "src/agents/compliance_checker.py": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9",
+    "requirements.txt": "23b677652205832f6c8600c3c96090215bae7256d9ef4a554c39ea36a271a4b8",
+    "src/persistence/models.py": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+    "src/persistence/schema.py": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f",
+    "src/auth/models.py": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+    "scripts/w13_verify_numbers.py": "7e8cd0bfaaa81da4e6d7a94c5261c9a1914ed8d9bf8042637bfb2c11c0780a1b",
+    "docs/reports/W9_答辩数字速查.md": "63fd7cbf3d68817c0fbc90341278f28147cb1775648cc7553ef7733ac8fc4ec7",
+    "docs/plans/毕设-W19-Codex-开工指令-2026-11-09.md": "101d61babadb33a3416245169e6e9dea61491328d7eab22b882a0b29d286820b"
+  },
+  "tracked_paths": [
+    ".gitattributes",
+    "README.md",
+    "docs/reports/W19_召回语料报告_20261109.md",
+    "docs/reports/W19_绝对免责限定条件规格_20261109.md",
+    "docs/reports/evidence/W19/A_pytest_20261109/checks.json",
+    "docs/reports/evidence/W19/A_pytest_20261109/numbers.json",
+    "docs/reports/evidence/W19/A_pytest_20261109/numbers.txt",
+    "docs/reports/evidence/W19/A_pytest_20261109/pytest.txt",
+    "docs/reports/evidence/W19/B_pytest_20261109/checks.json",
+    "docs/reports/evidence/W19/B_pytest_20261109/numbers.json",
+    "docs/reports/evidence/W19/B_pytest_20261109/numbers.txt",
+    "docs/reports/evidence/W19/B_pytest_20261109/pytest.txt",
+    "docs/reports/evidence/W19/B_retry_pytest_20261109/checks.json",
+    "docs/reports/evidence/W19/B_retry_pytest_20261109/numbers.json",
+    "docs/reports/evidence/W19/B_retry_pytest_20261109/numbers.txt",
+    "docs/reports/evidence/W19/B_retry_pytest_20261109/pytest.txt",
+    "docs/reports/evidence/W19/baseline_20261109/checks.json",
+    "docs/reports/evidence/W19/baseline_20261109/numbers.json",
+    "docs/reports/evidence/W19/baseline_20261109/numbers.txt",
+    "docs/reports/evidence/W19/baseline_20261109/pytest.txt",
+    "docs/reports/evidence/W19/baseline_20261109/scope.json",
+    "docs/reports/evidence/W19/exemption_spec_20261109/checks.json",
+    "docs/reports/evidence/W19/exemption_spec_20261109/recount.txt",
+    "docs/reports/evidence/W19/exemption_spec_20261109/regression_followup.json",
+    "docs/reports/evidence/W19/exemption_spec_20261109/regression_followup.txt",
+    "docs/reports/evidence/W19/exemption_spec_20261109/replay.py",
+    "docs/reports/evidence/W19/recall_corpus_20261109/README.md",
+    "docs/reports/evidence/W19/recall_corpus_20261109/checks.json",
+    "docs/reports/evidence/W19/recall_corpus_20261109/controls.json",
+    "docs/reports/evidence/W19/recall_corpus_20261109/samples.json",
+    "docs/交付运行手册.md"
+  ],
+  "untracked_deliverables_before_commit": [
+    "docs/reports/W19_交付走查记录_20261109.md",
+    "docs/reports/evidence/W19/C_pytest_20261109/checks.json",
+    "docs/reports/evidence/W19/C_pytest_20261109/numbers.json",
+    "docs/reports/evidence/W19/C_pytest_20261109/numbers.txt",
+    "docs/reports/evidence/W19/C_pytest_20261109/pytest.txt",
+    "docs/reports/evidence/W19/delivery_walkthrough_20261109/checks.json",
+    "docs/reports/evidence/W19/delivery_walkthrough_20261109/cleanup_followup.json",
+    "docs/reports/evidence/W19/delivery_walkthrough_20261109/cli.txt",
+    "docs/reports/evidence/W19/delivery_walkthrough_20261109/launcher.json",
+    "docs/reports/evidence/W19/delivery_walkthrough_20261109/mysql.txt",
+    "docs/reports/evidence/W19/delivery_walkthrough_retry_20261109/checks.json",
+    "docs/reports/evidence/W19/delivery_walkthrough_retry_20261109/cli.txt",
+    "docs/reports/evidence/W19/delivery_walkthrough_retry_20261109/launcher.json",
+    "docs/reports/evidence/W19/delivery_walkthrough_retry_20261109/mysql.txt",
+    "docs/reports/evidence/W19/delivery_walkthrough_retry_20261109/service.txt",
+    "scripts/w19_delivery_walkthrough.py"
+  ],
+  "numbers": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "pytest": {
+    "baseline_20261109": {
+      "passed": 937,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 295.89
+    },
+    "A_pytest_20261109": {
+      "passed": 937,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 224.42
+    },
+    "B_pytest_20261109": {
+      "passed": 936,
+      "subtests": 261,
+      "failed": 1,
+      "errors": 0,
+      "pytest_seconds": 253.22
+    },
+    "B_retry_pytest_20261109": {
+      "passed": 937,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 268.15
+    },
+    "C_pytest_20261109": {
+      "passed": 937,
+      "subtests": 261,
+      "failed": 0,
+      "errors": 0,
+      "pytest_seconds": 269.87
+    }
+  },
+  "isolation": {
+    "reserved_primary_port": 3306,
+    "listener_query": "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)",
+    "primary_port_observation": "Windows 监听表，只读取操作系统状态",
+    "mysql_connections_checked": [
+      {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:4772",
+        "pid": 14768,
+        "launch_pid": 24164,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w19-delivery-744e2aae1930ef10/mysql.pid",
+        "parent_pid": 24164,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=14768\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      }
+    ],
+    "primary_listener_before": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 7280
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 7280
+      }
+    ],
+    "primary_listener_after": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 7280
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 7280
+      }
+    ]
+  },
+  "human_review_groups": 0
+}
