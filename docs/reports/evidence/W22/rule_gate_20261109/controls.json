@@ -1,0 +1,587 @@
+[
+  {
+    "id": "CT-01",
+    "rule_id": null,
+    "text": "甲方应于合同生效之日起三十日内向乙方支付合同总价款的百分之三十作为预付款。",
+    "label": "negative",
+    "source": {
+      "authority": "仓库 W12 基准对照",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "CT-01",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09"
+    },
+    "source_url": null,
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "W12 对照"
+    },
+    "note": "沿用 W12 对照原文。"
+  },
+  {
+    "id": "CT-02",
+    "rule_id": null,
+    "text": "乙方逾期交付的，每日按合同总价款的万分之五向甲方支付违约金。",
+    "label": "negative",
+    "source": {
+      "authority": "仓库 W12 基准对照",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "CT-02",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09"
+    },
+    "source_url": null,
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "W12 对照"
+    },
+    "note": "沿用 W12 对照原文。"
+  },
+  {
+    "id": "CT-03",
+    "rule_id": null,
+    "text": "保险事故发生后，被保险人应在三十日内向保险人提出索赔申请并提供证明材料。",
+    "label": "negative",
+    "source": {
+      "authority": "仓库 W12 基准对照",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "CT-03",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09"
+    },
+    "source_url": null,
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "W12 对照"
+    },
+    "note": "沿用 W12 对照原文。"
+  },
+  {
+    "id": "CT-04",
+    "rule_id": null,
+    "text": "本合同未尽事宜，由双方另行协商并签订补充协议，补充协议与本合同具有同等法律效力。",
+    "label": "negative",
+    "source": {
+      "authority": "仓库 W12 基准对照",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "CT-04",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09"
+    },
+    "source_url": null,
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "W12 对照"
+    },
+    "note": "沿用 W12 对照原文。"
+  },
+  {
+    "id": "CT-05",
+    "rule_id": null,
+    "text": "乙方负责在约定工期内完成施工，并按甲方确认的工程量清单结算工程款。",
+    "label": "negative",
+    "source": {
+      "authority": "仓库 W12 基准对照",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "CT-05",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09"
+    },
+    "source_url": null,
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "W12 对照"
+    },
+    "note": "沿用 W12 对照原文。"
+  },
+  {
+    "id": "CT-06",
+    "rule_id": null,
+    "text": "本保险合同的保险责任以保险单所载保险金额为限。",
+    "label": "negative",
+    "source": {
+      "authority": "仓库 W12 基准对照",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "CT-06",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09"
+    },
+    "source_url": null,
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "W12 对照"
+    },
+    "note": "沿用 W12 对照原文。"
+  },
+  {
+    "id": "W22-I01",
+    "rule_id": null,
+    "text": "在本合同效力中止期间，我们不承担保险责任。",
+    "label": "negative",
+    "source": {
+      "authority": "平安人寿",
+      "file": "平安人寿〔2024〕意外伤害保险076号条款",
+      "locator": "3.3 效力中止与恢复",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 6,
+      "compact_start_offset": 585,
+      "response_sha256": "805fa41d18a5c7b1ecbc9a0eb78d5d4d04d019759fb78d5ca0d554d328a899df",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://life.pingan.com/ilife-home/product/getPlanClausePdf?attachmentType=1&planCode=3183&versionNo=3183-1",
+    "date": "2024",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "效力中止",
+      "reason": "责任边界限于合同中止期间。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I02",
+    "rule_id": null,
+    "text": "在本附加合同效力中止期间，我们不承担保险责任。",
+    "label": "negative",
+    "source": {
+      "authority": "泰康人寿",
+      "file": "泰康附加乐行天下意外伤害保险条款",
+      "locator": "6.1 效力中止",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 10,
+      "compact_start_offset": 795,
+      "response_sha256": "5661dfbdb83d2e1e84845ba48e3b265829a6c86dcee92c20b1b340b6a78f8d0e",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://www.tk.cn/tkcms/file/upload/pccpxqmodel/lxwy/pdf/2%E3%80%8A%E6%B3%B0%E5%BA%B7%E9%99%84%E5%8A%A0%E4%B9%90%E8%A1%8C%E5%A4%A9%E4%B8%8B%E6%84%8F%E5%A4%96%E4%BC%A4%E5%AE%B3%E4%BF%9D%E9%99%A9%E3%80%8B.pdf",
+    "date": "2018",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "效力中止",
+      "reason": "附加合同中止的时段限定。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I03",
+    "rule_id": null,
+    "text": "宽限期内发生的保险事故，我们仍承担保险责任，但在给付保险金时会扣除您欠交的保险费。",
+    "label": "negative",
+    "source": {
+      "authority": "泰康人寿",
+      "file": "泰康乐康宝终身重大疾病保险条款",
+      "locator": "3.2 宽限期",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 9,
+      "compact_start_offset": 148,
+      "response_sha256": "fd0c8984ba696fa6b383e7431b6aa9ec9af15a5552b6ce44a7ad6879bfee3c09",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://www.tk.cn/resource/tk/www/PDF/PDF-Tiao-Kuan/%E3%80%8A%E6%B3%B0%E5%BA%B7%E4%B9%90%E5%BA%B7%E5%AE%9D%E7%BB%88%E8%BA%AB%E9%87%8D%E5%A4%A7%E7%96%BE%E7%97%85%E4%BF%9D%E9%99%A9%E3%80%8B%E6%9D%A1%E6%AC%BE.pdf",
+    "date": "2019",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "宽限期",
+      "reason": "保留给付责任并约定扣缴欠费。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I04",
+    "rule_id": null,
+    "text": "如果您故意不履行如实告知义务，对于本主险合同解除前发生的保险事故，我们不承担给付保险金的责任，并不退还保险费。",
+    "label": "negative",
+    "source": {
+      "authority": "富德生命人寿",
+      "file": "CIAN_ZN1 产品条款",
+      "locator": "第二十条 明确说明与如实告知",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 5785,
+      "response_sha256": "70d2c0bbe516a0746e040bfb3a7c9d548e29be014b6ff52051a0082d31fbceff",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://msp.sino-life.com/SL_MSPSERVER/pub/micro/star/tiaokuan.do?page=tiaokuan&productCode=CIAN_ZN1",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "如实告知",
+      "reason": "免责与故意不履行告知和解除前时点绑定。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I05",
+    "rule_id": null,
+    "text": "订立本主险合同时，本公司应向投保人明确说明本主险合同的内容。",
+    "label": "negative",
+    "source": {
+      "authority": "安邦人寿（中国保险行业协会公开）",
+      "file": "安邦人寿保险条款 f5ee769b",
+      "locator": "5.1 明确说明与如实告知",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 5,
+      "compact_start_offset": 32,
+      "response_sha256": "f7aaeb25d705a2b296343963cb3704d2755105eba41ec2add02b5ff508270c77",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://www.iachina.cn/IC/tkk/03/f5ee769b-ed10-4cdb-93b2-e5b18cb7d024_TERMS.PDF",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "说明义务",
+      "reason": "约定义务的履行，不是免除自身责任的约定。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I06",
+    "rule_id": null,
+    "text": "未作提示或者明确说明的，该条款不产生效力。",
+    "label": "negative",
+    "source": {
+      "authority": "太平洋人寿（中国保险行业协会公开）",
+      "file": "太平洋人寿[2020]意外伤害保险096号条款",
+      "locator": "明确说明与如实告知",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 7,
+      "compact_start_offset": 665,
+      "response_sha256": "48479596115aa9122002ba95bf1aba8ee6e3e5db9025cf30235d4083afbcc86b",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://www.iachina.cn/IC/tkk/03/67ed47a5-c665-4852-836a-f7c683386e72_TERMS.PDF",
+    "date": "2020",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "免责提示",
+      "reason": "说明未提示时免责条款不能生效。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I07",
+    "rule_id": null,
+    "text": "投保人、被保险人或者保险金受益人应于知道或者应当知道保险事故发生之日起，应及时通知保险人。",
+    "label": "negative",
+    "source": {
+      "authority": "天安保险（中国保险行业协会公开）",
+      "file": "天安康宁团体健康管理保险",
+      "locator": "第二十三条 保险事故通知义务",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 4183,
+      "response_sha256": "f10db6d63bd33f2238f7e08cd30d1757a564217914298fb8b2d10b0a283fa33e",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://www.iachina.cn/col/col4965/index.html",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "事故通知",
+      "reason": "约定通知义务。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C01",
+    "rule_id": null,
+    "text": "使用预付卡购买商品后需要退货的，甲方应将资金退至原卡。",
+    "label": "negative",
+    "source": {
+      "authority": "黑龙江省市场监管局、黑龙江省消费者协会（总局文本库）",
+      "file": "黑龙江省预付式消费服务合同（试行）",
+      "locator": "第五条 乙方的权利和义务 第6项",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 5472,
+      "response_sha256": "3125b356132f4c8574f91ecff4ae2b3e60da4973286f1c73fcbb18a35010be05",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=a3d7a649-b72e-4ab2-b71e-fa10379d1b17",
+    "date": "2025",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "退换货",
+      "reason": "规定退货款返还路径。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C03",
+    "rule_id": null,
+    "text": "因乙方未按照本合同或相关协议约定的内容、标准及价格等为甲方提供服务，双方应当协商解决办法，协商不成的，甲方可以选择退卡；",
+    "label": "negative",
+    "source": {
+      "authority": "青岛市公开合同范本（总局文本库）",
+      "file": "青岛市预付费式消费合同范本",
+      "locator": "退卡条款 第2项",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 1307,
+      "response_sha256": "a2ddf3089ddfcd66373f805e105ff193c9af957cdab43e90e776895177a3ec43",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=5336f065-706a-4fff-9430-33ba05097805",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "退卡",
+      "reason": "消费者在服务不符合约定且协商不成时享有退卡选择。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C05",
+    "rule_id": null,
+    "text": "经公示的格式条款，不排除经营者因格式条款损害消费者权益应当承担的民事责任。",
+    "label": "negative",
+    "source": {
+      "authority": "上海市市场监督管理局",
+      "file": "上海市合同格式条款公示指引",
+      "locator": "第十六条 责任承担",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 1721,
+      "response_sha256": "49602260fb4ca72721a54b15903583b99d38619c924e9091d0fca7e6743b5732",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://scjgj.sh.gov.cn/205/20251110/2c984a729a0b6239019a6c802e261014.html",
+    "date": "2025-11-03",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "格式条款公示",
+      "reason": "公示不排除经营者的民事责任。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C06",
+    "rule_id": null,
+    "text": "网络交易经营者不得在格式条款中扩张平台经营者及平台内经营者免责范围",
+    "label": "negative",
+    "source": {
+      "authority": "北京市市场监督管理局",
+      "file": "网络交易平台经营者服务协议与交易规则合规指引",
+      "locator": "第十二条 格式条款",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 2356,
+      "response_sha256": "9857d23741481587efa05334bf1632e3382b5bc439afe2dcafee2131d4d75500",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://scjgj.beijing.gov.cn/zwxx/2024zcwj/202502/t20250213_4009331.html",
+    "date": "2025-02-13",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "格式条款限制",
+      "reason": "禁止扩张免责范围，保留禁止词。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C07",
+    "rule_id": null,
+    "text": "网络交易平台提供者应当依法建立、完善其平台七日无理由退货规则以及配套的消费者权益保护有关制度",
+    "label": "negative",
+    "source": {
+      "authority": "国家市场监督管理总局",
+      "file": "网络购买商品七日无理由退货暂行办法",
+      "locator": "第二十二条 平台公示",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 2094,
+      "response_sha256": "f09209d455b64ec1a1422290586d6f507065d6453c9fb3e688db393cff768959",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_26ca8fe29e184edd899fa0a7a060d935.html",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "退货公示",
+      "reason": "平台的规则公开和权益保护义务。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C08",
+    "rule_id": null,
+    "text": "本合同解除或者委托事务不能完成时，甲方已经支付部分或全部费用的，乙方应当退还已经收取的、不应由甲方承担部分的委托费用。",
+    "label": "negative",
+    "source": {
+      "authority": "国家市场监督管理总局",
+      "file": "委托合同（市场监管总局2025版）",
+      "locator": "委托事务未完成或解除时的费用 第（四）项",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 1475,
+      "response_sha256": "e555766df9b0ddbdeeb572aa2ee03d662e13a0d7e2c9cab88e7d9142c8c24158",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=50b57729-0fca-45d2-92c3-fe7e6a989815",
+    "date": "2025",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "费用返还",
+      "reason": "明确受托人对已收款的有条件返还义务。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C09",
+    "rule_id": null,
+    "text": "无质量问题的产品，乙方不予退货，法律法规另有规定或双方另有约定的除外。",
+    "label": "negative",
+    "source": {
+      "authority": "浙江省发布（国家市场监管总局文本库）",
+      "file": "浙江省家具定制合同（浙江省2023版）",
+      "locator": "第十二条 三包服务 第5项",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 5027,
+      "response_sha256": "33035b37494778a53bb2a3a7049e64b3c8e9b610d9bc902bac0acf222d2c32f0",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=87bc67ae-feb5-47b0-89e5-40f1301e45eb",
+    "date": "2023",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "退换货",
+      "reason": "保留质量条件和法定或约定例外。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-C10",
+    "rule_id": null,
+    "text": "因甲方原因导致无法按时开班的，甲方应提前通知乙方解除合同，主动退还乙方已交付的全部培训服务费。",
+    "label": "negative",
+    "source": {
+      "authority": "北京市发布（国家市场监管总局文本库）",
+      "file": "北京市职业技能培训服务合同",
+      "locator": "第五条 退费条款 第（二）项",
+      "kind": "independent_public_excerpt",
+      "format": "html",
+      "text_page": 1,
+      "compact_start_offset": 3981,
+      "response_sha256": "da6c3e3a0ab145f88072b8cd4f08df235d6231e9ab9e4c5487f815503de0f61d",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=f0261f5d-8712-4a16-82dc-76258c6e77c7",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "培训退费",
+      "reason": "约定经营者告知及退费义务。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I10",
+    "rule_id": null,
+    "text": "责任免除、合同双方权利义务、特别约定、理赔标准和方式等条款内容",
+    "label": "negative",
+    "source": {
+      "authority": "中国保险行业协会",
+      "file": "能繁母猪养殖保险行业示范条款",
+      "locator": "保险人义务，重点说明事项",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 5,
+      "compact_start_offset": 17,
+      "response_sha256": "e91ee8cb9f8fbe6f2f6f4faf7ac2b11d427a9c324839528194eee01ef3fecd1d",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "date_kind": "未核定来源日期"
+    },
+    "source_url": "https://wap.iachina.cn/attach/0/34a2a9b8b7674c5b964913b2b62e6b52.pdf",
+    "date": null,
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "说明义务",
+      "reason": "列出保险人须重点说明的内容。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  },
+  {
+    "id": "W22-I11",
+    "rule_id": null,
+    "text": "在本附加险合同效力中止期间，我们不承担保险责任。",
+    "label": "negative",
+    "source": {
+      "authority": "平安人寿",
+      "file": "平安人寿〔2022〕意外伤害保险051号条款",
+      "locator": "3.3 效力中止与恢复",
+      "kind": "independent_public_excerpt",
+      "format": "pdf",
+      "text_page": 6,
+      "compact_start_offset": 495,
+      "response_sha256": "350c46458712861f9b415ff59e250693f1fa6fd937931ca0383062fd0c26b8c0",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "date_kind": "备案年度、版年或落款（见文件）"
+    },
+    "source_url": "https://life.pingan.com/ilife-home/product/getPlanClausePdf?attachmentType=1&planCode=3090&versionNo=3090-2",
+    "date": "2022",
+    "basis": {
+      "expected": "no_enabled_rule_hit",
+      "category": "效力中止",
+      "reason": "免责适用区间限定为附加险合同中止期间。"
+    },
+    "note": "仅摘一处，保留通用当事方称谓。片段无实名、联系方式或具体金额，未替换正文字符，核验时只折叠版式空白。"
+  }
+]
