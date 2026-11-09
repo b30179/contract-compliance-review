@@ -1,0 +1,32 @@
+{
+  "targeted": {
+    "passed": 50,
+    "subtests": 3,
+    "w22_cases": 9,
+    "log": "D:/Yuki/logs/w22_codex_20261109/C_targeted.txt",
+    "log_sha256": "d92d6c86064abbee50f4f2aae22eb33be6ad02de2af68e9aa614e00d7f93ad50"
+  },
+  "storage": "SQLite isolated test, ReviewFinding.detail_json",
+  "basis_version": 1,
+  "basis_fields": [
+    "version",
+    "kind",
+    "category",
+    "source",
+    "rules"
+  ],
+  "rule_fields": [
+    "rule_id",
+    "category",
+    "definition",
+    "sample_refs"
+  ],
+  "rules_sha256_before_and_after": "cb1f599274960935303d45ccd150e6e067ad98b8e8586411384676a3d4c61d08",
+  "assertions": [
+    "五规则逐条映射到真实定义及存在的验证样本",
+    "同一条款多命中时保留每条规则依据",
+    "规则、无命中、模型建议记录各有独立口径",
+    "真实离线结果、筛选视图、JSON 持久化和报告一致",
+    "旧结果缺少命中记录时如实显示"
+  ]
+}

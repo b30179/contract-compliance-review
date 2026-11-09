@@ -14,6 +14,7 @@ from sqlalchemy import and_, case, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import defer
 
+from src.agents.rule_basis import advisory_basis, finding_basis
 from src.runtime import ROOT
 from .database import Database, StoreError, utc_now
 from .models import Contract, Notification, Obligation, ObligationAudit, Review, ReviewFinding
@@ -157,12 +158,14 @@ class Repository:
                     origin="rule", clause_type=str(finding.get("clause_type", "未判定"))[:40],
                     risk_level=str(finding.get("risk_level", "未判定"))[:16],
                     text=str(finding.get("text", "")), start_offset=finding.get("start_offset"),
-                    end_offset=finding.get("end_offset"), detail_json=copy.deepcopy(finding)))
+                    end_offset=finding.get("end_offset"),
+                    detail_json=copy.deepcopy({**finding, "basis": finding_basis(finding)})))
             for suggestion in result.get("llm_result", {}).get("suggestions", []):
                 session.add(ReviewFinding(review_id=saved.id, clause_index=int(suggestion["clause_index"]),
                     origin="llm", clause_type=str(suggestion.get("suggested_type", "未判定"))[:40],
                     risk_level=str(suggestion.get("risk_level", "未判定"))[:16],
-                    text=str(suggestion.get("evidence", "")), detail_json=copy.deepcopy(suggestion)))
+                    text=str(suggestion.get("evidence", "")),
+                    detail_json=copy.deepcopy({**suggestion, "basis": advisory_basis()})))
             session.flush()
             return {**self._contract_dict(session, contract), "review_id": saved.id,
                     "review_sequence": sequence, "already_saved": False}

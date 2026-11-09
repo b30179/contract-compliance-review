@@ -20,6 +20,7 @@ import zipfile
 
 from src.agents.clause_extractor import clause_extractor
 from src.agents.report_generator import report_generator
+from src.agents.rule_basis import advisory_basis, basis_text, finding_basis
 from src.agents.supervisor import build_graph, configured_orchestration
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 from src.data_loader.documents import load_contract
@@ -474,6 +475,8 @@ class ReviewService:
                             + '\n'.join('> ' + line for line in state['text'].splitlines())}}
                 else:
                     raw_result = self._run_rules(state, emit)
+                    for finding in (raw_result.get("compliance_result") or {}).get("findings") or []:
+                        finding["basis"] = finding_basis(finding)
                 if context_only:
                     displayed = copy.deepcopy(raw_result)
                     candidate_filter = {'policy': 'attachment_context_only', 'kept_candidate_count': 0,
@@ -545,6 +548,8 @@ class ReviewService:
                          f"剔除 {candidate_filter['removed_candidate_count']} 条次其他法律主题候选。"
                          "原始 W2 结果完整保留于 rule_result；本筛选不代表已确认法律适用。\n")
             markdown += "\n" + render_advisory_markdown(advice)
+            if advice.get("suggestions"):
+                markdown += "\n模型建议出处：" + basis_text(advisory_basis()) + "。\n"
             input_sha256 = hashlib.sha256(data).hexdigest()
             history = history_lookup(input_sha256) if history_lookup is not None and not context_only else None
             from .review_history import report_with_history, same_content_message

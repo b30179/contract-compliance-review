@@ -606,7 +606,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                             "当前未取得模型调用记录。", render_advisory({}), "", message, "",
                             gr.Checkbox(value=False, interactive=False), "", "", gr.Button(interactive=False), "")
                 view, layer = report_view(result), report_layers(result)
-                headers = ["条款", "类别", "原文", "规则信号", "命中规则", "复核意见"]
+                headers = ["条款", "类别", "原文", "规则信号", "命中规则", "复核意见", "判定依据"]
                 badges = ('<div class="od-risk-strip"><span>展示范围内</span>'
                           + ''.join(risk_badge(level, str(level) + " · " + str(count)) for level, count in view.risk_rows)
                           + '</div>') if view.risk_rows else ""

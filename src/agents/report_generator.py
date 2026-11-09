@@ -8,6 +8,7 @@ from typing import Any
 from .risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, risk_score_state, risk_score_state_label, risk_score_state_note,
 )
+from .rule_basis import basis_text, finding_basis
 from .state import AgentState, ReportUpdate
 from .template_blank import TEMPLATE_BLANK_NOTICE
 
@@ -115,6 +116,7 @@ def report_generator(state: AgentState) -> ReportUpdate:
         for rule in finding.get("matched_rules", []):
             lines.append("- 命中规则：" + _plain(rule.get("rule_id", rule.get("id", "未知")))
                          + "；原文证据：" + _plain(rule.get("matched_text", rule.get("evidence", "未提供"))))
+        lines.append("判定口径依据：" + _plain(basis_text(finding_basis(finding))))
         if not candidates:
             lines.append("依据法条：无匹配法条。候选法条缺失不代表合同没有风险。")
         else:

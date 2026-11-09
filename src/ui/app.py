@@ -15,6 +15,7 @@ from src.runtime import configure_runtime
 from src.agents.risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state, risk_score_state_label, risk_score_state_note,
 )
+from src.agents.rule_basis import advisory_basis, basis_text, finding_basis
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 configure_runtime()
@@ -119,6 +120,7 @@ def report_view(result: dict[str, Any]) -> ReportView:
             str(finding.get("risk_level", "未判定")),
             "；".join(str(item.get("rule_id", "未提供")) for item in finding.get("matched_rules", [])) or "未命中固定规则",
             str(finding.get("opinion", "待人工复核。")),
+            basis_text(finding_basis(finding)),
         ])
     llm = result.get("llm_result") or {}
     attempted, successful = _integer(llm.get("attempted_calls")), _integer(llm.get("successful_calls"))
@@ -141,6 +143,8 @@ def report_view(result: dict[str, Any]) -> ReportView:
         llm_metadata += "\n\n供应商缓存计数（已包含在输入token，不重复相加）：" + _markdown_text(llm["cache_usage"])
     if result.get("timing_breakdown"):
         llm_metadata += "\n\n实际分项用时：" + _markdown_text(result["timing_breakdown"])
+    if llm.get("suggestions"):
+        llm_metadata += "\n\n模型建议出处：" + _markdown_text(basis_text(advisory_basis())) + "。"
     llm_rows = []
     for item in llm.get("suggestions") or []:
         index = _integer(item.get("clause_index"))
@@ -372,14 +376,14 @@ def build_ui(service: ReviewService) -> gr.Blocks:
                             gr.Markdown("### 规则信号分布\n未判定不等于低风险。")
                             risk = gr.Dataframe(headers=["规则等级", "条款数"], value=[], datatype=["str", "number"], column_count=2, row_count=0, type="array", interactive=False, show_row_numbers=False)
                     gr.Markdown("## 1 规则原始输出\nW2原始结果完整保留，候选未经适用性确认。")
-                    raw_rows = gr.Dataframe(headers=["条款序号", "规则类别", "原文", "规则信号", "命中规则", "审查意见"], value=[], column_count=6, row_count=0, interactive=False, wrap=True, max_height=280, elem_id="report-rule-raw")
+                    raw_rows = gr.Dataframe(headers=["条款序号", "规则类别", "原文", "规则信号", "命中规则", "审查意见", "判定依据"], value=[], column_count=7, row_count=0, interactive=False, wrap=True, max_height=280, elem_id="report-rule-raw")
                     with gr.Accordion("原始规则 JSON", open=False):
                         raw_json = gr.JSON(value={}, elem_id="report-rule-json")
                     gr.Markdown("## 2 商务主题筛选后的展示\n原文、类别、命中规则和复核意见。规则未命中不代表没有风险。")
                     filter_summary = gr.Markdown("尚无本次筛选结果。", elem_id="report-display-filter")
                     with gr.Accordion("筛选展示 JSON", open=False):
                         display_json = gr.JSON(value={}, elem_id="report-display-json")
-                    clauses = gr.Dataframe(headers=["条款序号", "规则类别", "原文", "规则信号", "命中规则", "审查意见"], value=[], datatype=["number", "str", "str", "str", "str", "str"], column_count=6, row_count=0, type="array", interactive=False, wrap=True, max_height=460, show_row_numbers=False, elem_id="review-findings")
+                    clauses = gr.Dataframe(headers=["条款序号", "规则类别", "原文", "规则信号", "命中规则", "审查意见", "判定依据"], value=[], datatype=["number", "str", "str", "str", "str", "str", "str"], column_count=7, row_count=0, type="array", interactive=False, wrap=True, max_height=460, show_row_numbers=False, elem_id="review-findings")
                     gr.Markdown("## 3 LLM 辅助建议\n以下建议独立于规则结果，均待人工确认；不合并成一个分数。")
                     llm_metadata = gr.Markdown("尚未执行审查；模型和用量暂无数据。", elem_id="llm-usage", elem_classes="metadata-card")
                     llm_rows = gr.Dataframe(headers=["条款序号", "建议类别", "建议等级", "原文证据", "复核建议", "候选法条 ID"], value=[], datatype="str", column_count=6, row_count=0, type="array", interactive=False, wrap=True, max_height=360, show_row_numbers=False, elem_id="llm-suggestions")

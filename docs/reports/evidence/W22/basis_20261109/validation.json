@@ -1,0 +1,35 @@
+{
+  "task": "C",
+  "regression": {
+    "head": "b99295766d22648007fac8afd3aa7918a8c86ade",
+    "passed": 1023,
+    "subtests": 261,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 215.45,
+    "exit_code": 0,
+    "log_sha256": "faba5fe0bb7eba2742e3e0cabc1e4b5dc8e5d0a9c63d1662b85cb26065f93bfc",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "log": "D:/Yuki/logs/w22_codex_20261109/C/pytest.txt"
+  },
+  "checked_diff_sha256": "fbefb3bf5950dbdfe62261f5bee929b99b7b0765486eb246c03af803d4edb57f",
+  "browser_probe": {
+    "browser": "Chrome headless",
+    "basis_column_visible": true,
+    "raw_basis_column_visible": true,
+    "report_basis_visible": true,
+    "report_matches_download": true,
+    "download_sha256": "18cc0d97a08d51df39bca32005fa6a7d0bd9cfb985546c766e0cefbc79f76dfb",
+    "persisted_findings": 2,
+    "persisted_basis_kinds": [
+      "checked_no_hit",
+      "rule_match"
+    ],
+    "blocked_external_hosts": []
+  }
+}
