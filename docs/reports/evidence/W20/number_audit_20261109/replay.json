@@ -1,0 +1,22 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w20_audit_numbers_in_ui.py",
+    "--out-dir",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W20\\number_audit_20261109",
+    "--report",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\W20_数字口径巡检_20261109.md"
+  ],
+  "tests": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w20_number_audit.py"
+  ],
+  "input_sha256_verified": true,
+  "replay_matches": true,
+  "report_sha256": "4c3704edc5970c9fd5066f0b2e655e219fea7aa71484059953559875295f2f3d"
+}
