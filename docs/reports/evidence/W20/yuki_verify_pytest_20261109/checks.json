@@ -1,0 +1,15 @@
+{
+  "command": ".venv/Scripts/python.exe -B -m pytest -q",
+  "head": "671e041",
+  "scope": "W20 A/B/C/D 四项回交后，我独立复跑的全量回归（Codex 侧基线为 W20 开始前的 950/261/0）",
+  "summary": {
+    "passed": 959,
+    "subtests": 261,
+    "failed": 0,
+    "seconds": 304.28
+  },
+  "exit_code": 0,
+  "recorded_at": "2026-11-09T16:45:00+08:00",
+  "note": "959 项 = W20 950 基线 + W20 新增 9 项测试；0 failed，无回退。",
+  "log_sha256": "80df5df1000fa528a537bcf87492544d4b2748019e0b2006bf2ee1ff071e9806"
+}
