@@ -65,3 +65,10 @@ def basis_text(basis: dict) -> str:
         return " · ".join(entries)
     source = basis["source"]
     return f"{basis['category']}（{source['path']}::{source['symbol']}）"
+
+
+def context_evidence_lines(finding: dict):
+    for pair in finding.get("context_evidence") or ():
+        for key, label in (("main_clause", "拒赔主句"), ("exemption_clause", "免责列举句")):
+            span = pair[key]
+            yield f"{label} [{span['start_offset']}, {span['end_offset']}) {span['text']}"

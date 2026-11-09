@@ -14,6 +14,10 @@ from .template_blank import analyze_template_blank
 ARTICLE = re.compile(r"(?m)^[^\S\r\n]*第\s*(?:[〇零一二三四五六七八九十百千万两0-9]\s*)+条")
 CHINESE_NUMBER = re.compile(r"(?m)^[^\S\r\n]*(?:[一二三四五六七八九十百]+[、．.]|[（(][一二三四五六七八九十百]+[）)])")
 ARABIC_NUMBER = re.compile(r"(?m)^[^\S\r\n]*(?:\d{1,3}[、．.]|[（(]\d{1,3}[）)])(?=\s|[^0-9])")
+_ARTICLE_PART = re.compile(r"[^。！？!?；;：:\r\n]+[。！？!?；;：:]?")
+_LIST_ITEM = re.compile(r"^(?:[（(]([一二三四五六七八九十百0-9]+)[）)]|([一二三四五六七八九十百0-9]+)[、．.](?!\d))")
+_LIST_INTRO = re.compile(r"下列|以下|下述|如下")
+_LIST_BOUNDARY = re.compile(r"^(?:特别约定|补充约定|保险责任|责任免除|其他事项|释义)(?:如下)?[：:]?$")
 CLASSIFICATION_RULES = (
     ("法律适用", r"法律适用|适用法律|准据法|适用.{0,12}(?:法律|民法典)"),
     ("争议解决", r"争议|仲裁|管辖|纠纷解决|人民法院|诉讼"),
@@ -71,6 +75,62 @@ def _segments(text: str) -> tuple[list[tuple[int, int]], str, float]:
     return [(match.start(), match.end()) for match in sentences], "sentence_fallback", 0.40
 
 
+def _article_part_spans(fragment: str, position: int):
+    pending = None
+    for match in _ARTICLE_PART.finditer(fragment, position):
+        start, end = _trim_span(fragment, *match.span())
+        if start == end:
+            continue
+        if pending is not None:
+            left, right = pending
+            previous = fragment[left:right]
+            current = fragment[start:end]
+            if (fragment[right:start].count("\n") == 1
+                    and previous[-1] not in "。！？!?；;：:"
+                    and (_LIST_INTRO.search(previous) or _LIST_ITEM.match(previous))
+                    and not (_LIST_ITEM.match(current) or _LIST_BOUNDARY.fullmatch(current))):
+                pending = left, end
+                continue
+            yield pending
+        pending = start, end
+    if pending is not None:
+        yield pending
+
+
+def _article_parts(fragment: str, offset: int) -> list[dict]:
+    article = ARTICLE.match(fragment)
+    if article is None:
+        return []
+    parts = []
+    parent = None
+    used_markers = set()
+    previous_end = article.end()
+    for start, end in _article_part_spans(fragment, previous_end):
+        value = fragment[start:end]
+        span = {"text": value, "start_offset": offset + start, "end_offset": offset + end}
+        if fragment[previous_end:start].count("\n") > 1:
+            parent = None
+        marker = _LIST_ITEM.match(value)
+        ordinal = (marker[1] or marker[2]) if marker else None
+        first = not used_markers
+        is_item = parent is not None and not _LIST_BOUNDARY.fullmatch(value) and (
+            (ordinal is None and first and not value.endswith((":", "：")))
+            or (ordinal is not None and (ordinal in {"一", "1"} if first else ordinal not in used_markers))
+        )
+        if is_item:
+            parts.append({**span, "parent_main_clause": parent, "is_list_item": True})
+            if ordinal is not None:
+                used_markers.add(ordinal)
+            if ordinal is None or value.endswith(("。", "！", "？", "!", "?", "：", ":")):
+                parent = None
+        else:
+            parts.append({**span, "parent_main_clause": span, "is_list_item": False})
+            used_markers.clear()
+            parent = span if value.endswith(("：", ":")) and _LIST_INTRO.search(value) else None
+        previous_end = end
+    return parts
+
+
 def clause_extractor(state: AgentState) -> ExtractionUpdate:
     """Slice original Unicode text at rule-detected structural boundaries."""
     mode = state.get("mode", "offline_stub")
@@ -103,6 +163,9 @@ def clause_extractor(state: AgentState) -> ExtractionUpdate:
                         "start_offset": start, "end_offset": end,
                         "confidence": confidence, "segmentation_method": method,
                         "confidence_basis": "结构边界启发值；不是概率、模型置信度或实测准确率。"})
+        parts = _article_parts(fragment, start)
+        if parts:
+            clauses[-1]["article_parts"] = parts
     return {"clauses": clauses, "extraction_result": {
         "status": "success" if clauses else "empty", "clauses": clauses, "template_blank": analyze_template_blank(text),
         "message": f"已按结构规则抽取 {len(clauses)} 段；类别为关键词归类，未读取已有条款标注。当前为规则实现，未接 LLM。",

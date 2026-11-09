@@ -15,7 +15,7 @@ from src.runtime import configure_runtime
 from src.agents.risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state, risk_score_state_label, risk_score_state_note,
 )
-from src.agents.rule_basis import advisory_basis, basis_text, finding_basis
+from src.agents.rule_basis import advisory_basis, basis_text, context_evidence_lines, finding_basis
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 configure_runtime()
@@ -120,7 +120,7 @@ def report_view(result: dict[str, Any]) -> ReportView:
             str(finding.get("risk_level", "未判定")),
             "；".join(str(item.get("rule_id", "未提供")) for item in finding.get("matched_rules", [])) or "未命中固定规则",
             str(finding.get("opinion", "待人工复核。")),
-            basis_text(finding_basis(finding)),
+            "\n".join((basis_text(finding_basis(finding)), *context_evidence_lines(finding))),
         ])
     llm = result.get("llm_result") or {}
     attempted, successful = _integer(llm.get("attempted_calls")), _integer(llm.get("successful_calls"))

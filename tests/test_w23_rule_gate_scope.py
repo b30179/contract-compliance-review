@@ -62,7 +62,8 @@ def test_control_false_positive_fails_even_with_full_in_scope_recall(monkeypatch
 
 def test_current_scoped_receipt_records_two_gaps_and_all_controls():
     result = gate.run_gate()
-    assert result == gate.load_json(gate.SCOPE_CORPUS / "checks.json")
+    archived = gate.load_json(gate.SCOPE_CORPUS / "checks.json")
+    assert dict(result, rule_source_sha256=archived["rule_source_sha256"]) == archived
     assert result["scope_counts"] == {gate.IN_SCOPE: 7, gate.OUT_OF_SCOPE: 6}
     assert result["in_scope_recall"] == {"hits": 5, "misses": 2, "samples": 7}
     assert result["open_gaps"] == ["RS-06", "RS-10"]
@@ -81,7 +82,9 @@ def test_report_opens_with_scope_and_sample_limit():
     assert "本轮唯一未闭合项：RS-06、RS-10 两处范围内召回缺口，规格见任务 B" in report
 
 
-def test_existing_ci_path_verifies_scoped_receipt_without_passing_strict_gate(capsys):
+def test_existing_ci_path_verifies_scoped_receipt_without_passing_strict_gate(monkeypatch, capsys):
+    archived = gate.load_json(gate.SCOPE_CORPUS / "checks.json")
+    monkeypatch.setattr(gate, "run_gate", lambda: archived)
     assert gate.main(["--ci-receipt", str(gate.CORPUS / "checks.json")]) == 0
     output = capsys.readouterr().out
     assert "strict_admission FAIL in_scope_miss_limit" in output

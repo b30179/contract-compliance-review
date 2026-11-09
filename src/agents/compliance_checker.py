@@ -15,6 +15,7 @@ from unicodedata import normalize
 
 from src.rag.index import DEFAULT_INDEX, DEFAULT_LAWS, LawRetriever
 
+from .clause_extractor import ARTICLE
 from .state import AgentState, ComplianceUpdate
 
 
@@ -77,12 +78,77 @@ _EXEMPTION_CONTEXT = re.compile(
     r"(?:本项|该项|这一项)(?:保险金|保险责任|保障|给付)"
 )
 _EXEMPTION_ACTOR = re.compile(
-    r"(?:保险公司|(?<!被)保险人|本公司|承保人|我们|我方|甲方|乙方|其)\s*"
+    r"(?P<actor>保险公司|(?<!被)保险人|本公司|承保人|我们|我方|甲方|乙方|其)\s*"
     r"(?:(?:对于?|就)[^。！？!?；;：:]{1,35}?[，,]?)?\s*\Z"
+)
+_INSURER = re.compile(r"保险公司|(?<!被)保险人|承保人|本公司")
+_INSURER_ANTECEDENT = re.compile(r"(?:^|[，,]|由)(?:保险公司|保险人|承保人|本公司)")
+_OTHER_INSURANCE_ROLE = re.compile(r"被保险人|投保人|受益人")
+_INSURANCE_DENIAL = re.compile(
+    r"(?:也|亦|均)?(?:(?:不承担|不予承担|拒绝承担)(?:保险责任|赔偿责任|赔付责任|"
+    r"(?:给付|支付)[^，,。；：:]{0,24}?保险金(?:的责任)?)"
+    r"|(?:不负责|不予|拒绝|不)(?:赔偿|赔付|给付(?:各项)?保险金))(?=[：:]$)"
+)
+_EXEMPTION_DIRECTION = re.compile(
+    r"不受[^。；]{0,80}限制|(?:免责|责任免除)[^。；]{0,30}不(?:产生|发生)(?:法律)?效力"
+)
+_EXEMPTION_NOTICE = re.compile(r"提示说明义务|提示义务|说明义务|特别提示|履行[^。；]{0,12}提示")
+_NON_EXEMPTION_ITEM = re.compile(
+    r"[:：](?:是|系)?指|是指|定义为|编码|分类章|另(?:有|行)约定|特别约定如下|补充约定|补充协议"
 )
 
 
-def _absolute_exemption_matches(text: str, pattern: re.Pattern[str]):
+def _own_insurance_denial(main: str) -> bool:
+    for denial in _INSURANCE_DENIAL.finditer(main):
+        subject = _EXEMPTION_ACTOR.search(main, 0, denial.start())
+        if not subject or _is_negated(main, denial.start()):
+            continue
+        actor = subject["actor"]
+        if actor in {"保险公司", "保险人", "承保人"}:
+            return True
+        prefix = main[:subject.start()]
+        if actor in {"本公司", "我们", "我方"} and ("保险" in denial[0] or _INSURER.search(prefix)):
+            return True
+        if actor in {"甲方", "乙方"} and re.search(rf"{actor}(?:为|即|[（(])(?:保险人|保险公司|承保人)", prefix):
+            return True
+        if actor == "其":
+            antecedents = list(_INSURER_ANTECEDENT.finditer(prefix))
+            if antecedents and not _OTHER_INSURANCE_ROLE.search(prefix, antecedents[-1].end()):
+                return True
+    return False
+
+
+def _linked_exemption_spans(text: str, offset: int, parts):
+    article = ARTICLE.match(text)
+    if article is None or ARTICLE.search(text, article.end()):
+        return
+    title = text[article.end():].partition("\n")[0].strip()
+    if _EXEMPTION_HEADING.fullmatch(title) and _EXEMPTION_CONTEXT.search(title):
+        return
+    for part in parts:
+        if not part["is_list_item"]:
+            continue
+        main = part["parent_main_clause"]
+        main_start, main_end = main["start_offset"] - offset, main["end_offset"] - offset
+        item_start, item_end = part["start_offset"] - offset, part["end_offset"] - offset
+        if not article.end() <= main_start < main_end <= item_start < item_end <= len(text):
+            continue
+        if text[main_start:main_end] != main["text"] or text[item_start:item_end] != part["text"]:
+            continue
+        main_text = re.sub(r"\s+", "", main["text"])
+        item_text = re.sub(r"\s+", "", part["text"])
+        if any(guard.search(value) for guard in (_EXEMPTION_CONTEXT, _EXEMPTION_DIRECTION, _EXEMPTION_NOTICE)
+               for value in (main_text, item_text)):
+            continue
+        if (item_text.endswith(("：", ":")) or _NON_EXEMPTION_ITEM.search(item_text)
+                or not _own_insurance_denial(main_text)):
+            continue
+        yield {"main_clause": main, "exemption_clause": {
+            key: part[key] for key in ("text", "start_offset", "end_offset")
+        }}
+
+
+def _absolute_exemption_matches(text: str, pattern: re.Pattern[str], offset: int = 0, parts=()):
     first_line, sep, _ = text.partition("\n")
     heading = re.sub(r"\s+", "", first_line)
     if sep and _EXEMPTION_HEADING.fullmatch(heading) and _EXEMPTION_CONTEXT.search(heading):
@@ -92,7 +158,10 @@ def _absolute_exemption_matches(text: str, pattern: re.Pattern[str]):
         for match in pattern.finditer(text, start, end):
             if (_EXEMPTION_ACTOR.search(text, start, match.start())
                     and not _EXEMPTION_CONTEXT.search(re.sub(r"\s+", "", clause[0]))):
-                yield match
+                yield match, None
+    if parts:
+        for context in _linked_exemption_spans(text, offset, parts):
+            yield None, context
 
 
 def _is_negated(text: str, position: int) -> bool:
@@ -115,15 +184,16 @@ def _daily_percent(match: re.Match[str]) -> float:
     return float(whole + point + fraction) / 10
 
 
-def evaluate_rules(text: str, start_offset: int = 0) -> list[dict]:
+def evaluate_rules(text: str, start_offset: int = 0, *, article_parts=()) -> list[dict]:
     """Return exact original evidence spans and public fixed weights."""
     matches = []
     for rule in RULES:
         pattern = re.compile(rule["pattern"])
-        candidates = (_absolute_exemption_matches(text, pattern)
-                      if rule["rule_id"] == "R-ABSOLUTE-EXEMPTION" else pattern.finditer(text))
-        for match in candidates:
-            if _is_negated(text, match.start()):
+        candidates = (_absolute_exemption_matches(text, pattern, start_offset, article_parts)
+                      if rule["rule_id"] == "R-ABSOLUTE-EXEMPTION"
+                      else ((match, None) for match in pattern.finditer(text)))
+        for match, context in candidates:
+            if match is not None and _is_negated(text, match.start()):
                 continue
             if rule["rule_id"] == "R-UNILATERAL-DISCRETION" and re.search(
                     r"(?:不得|不能|不可|禁止|不予|无权).{0,10}(?:享有|保留|随时|任意)", match.group()):
@@ -143,9 +213,14 @@ def evaluate_rules(text: str, start_offset: int = 0) -> list[dict]:
             evidence = {
                 key: rule[key] for key in ("rule_id", "weight", "risk_level", "description", "opinion")
             }
-            evidence.update({"matched_text": match.group(),
-                             "start_offset": start_offset + match.start(),
-                             "end_offset": start_offset + match.end()})
+            if context is None:
+                evidence.update({"matched_text": match.group(),
+                                 "start_offset": start_offset + match.start(),
+                                 "end_offset": start_offset + match.end()})
+            else:
+                item = context["exemption_clause"]
+                evidence.update({"matched_text": item["text"], "start_offset": item["start_offset"],
+                                 "end_offset": item["end_offset"], "context_evidence": context})
             if rule["rule_id"] == "R-DAILY-PENALTY":
                 evidence.update({"daily_percent": daily_percent, "review_threshold_percent": 0.1,
                                  "threshold_is_legal_limit": False})
@@ -280,7 +355,7 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
             text, start, end = clause["text"], clause["start_offset"], clause["end_offset"]
             if state.get("text", "")[start:end] != text:
                 raise ValueError("条款原文偏移不匹配：clause_index=" + str(index))
-            matched_rules = evaluate_rules(text, start)
+            matched_rules = evaluate_rules(text, start, article_parts=clause.get("article_parts") or ())
             candidates = retriever.search(text, top_k=top_k)
             strongest = max(matched_rules, key=lambda item: item["weight"], default=None)
             risk_level = strongest["risk_level"] if strongest else "未判定"
@@ -298,6 +373,9 @@ def compliance_checker(state: AgentState) -> ComplianceUpdate:
                 "risk_level": risk_level, "matched_rules": matched_rules,
                 "candidates": candidates, "opinion": opinion,
             })
+            linked = [hit["context_evidence"] for hit in matched_rules if "context_evidence" in hit]
+            if linked:
+                findings[-1]["context_evidence"] = linked
         scenario_focus, scenario_extras = _scenario_focus(state, retriever, findings)
         manifest = retriever.manifest
         rag = {"indexed_count": manifest["indexed_count"], "as_of": review_date,
