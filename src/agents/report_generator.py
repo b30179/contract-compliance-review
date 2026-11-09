@@ -62,6 +62,11 @@ def report_generator(state: AgentState) -> ReportUpdate:
     source = state.get("source", {})
     policy = state.get("scenario_policy") or {}
     focus = compliance.get("scenario_focus") or {}
+    focus_rule_ids = [str(item) for item in
+                     (focus.get("focus_rule_ids") or policy.get("focus_rule_ids") or [])]
+    matched_focus_ids = [str(item) for item in (focus.get("matched_focus_rule_ids") or [])]
+    focus_rule_text = "、".join(focus_rule_ids) if focus_rule_ids else "未提供"
+    matched_focus_text = "、".join(matched_focus_ids) if matched_focus_ids else "无"
     scenario_label = str(state.get("scenario") or "未确定")
     scenario_method = str(state.get("scenario_method") or "")
     scenario_confidence = state.get("scenario_confidence", 0.0)
@@ -145,6 +150,10 @@ def report_generator(state: AgentState) -> ReportUpdate:
                   "- 审查侧重：" + _plain(policy.get("review_focus", "未提供场景审查侧重")),
                   "- 提示词侧重：" + _plain(policy.get("prompt_focus", "未提供场景提示词侧重")),
                   "- 政策依据：" + _plain(policy.get("basis", "未提供政策依据")),
+                  "- 本场景重点检查项：" + _plain(focus_rule_text)
+                  + "；本次命中其中：" + _plain(matched_focus_text),
+                  "- 重点检查项说明：场景只标注复核侧重，不改变检查项本身；五条检查项对所有合同都会执行，"
+                  "命中与否与风险分不随场景改变。",
                   "- 场景补充检索：" + _plain(("、".join(str(term) for term in extra_terms)
                                              if extra_terms else "未触发")
                                             + "；补充候选 "
