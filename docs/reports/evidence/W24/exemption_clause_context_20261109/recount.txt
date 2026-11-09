@@ -1,0 +1,43 @@
+rule_source_sha256=c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9
+strict_exit=1 ci_existing=2 ci_fresh=1
+in_scope=5/7 misses=2 false_positives=0
+open_gaps=RS-06,RS-10
+out_of_scope_ledger=6
+[frozen_positives] raw_absolute=0/2 baseline_product_absolute=0/2 product_absolute=0/2 linked=0/2
+  raw_absolute: -
+  baseline_product_absolute: -
+  product_absolute: -
+  linked: -
+[w22_controls] raw_absolute=0/23 baseline_product_absolute=0/23 product_absolute=0/23 linked=0/23
+  raw_absolute: -
+  baseline_product_absolute: -
+  product_absolute: -
+  linked: -
+[w23_controls] raw_absolute=0/8 baseline_product_absolute=0/8 product_absolute=0/8 linked=0/8
+  raw_absolute: -
+  baseline_product_absolute: -
+  product_absolute: -
+  linked: -
+[historical_w19_controls] raw_absolute=2/112 baseline_product_absolute=6/112 product_absolute=6/112 linked=0/112
+  raw_absolute: caixin::犹豫期,cpic::合同成立与生
+  baseline_product_absolute: caixin::犹豫期,caixin::明确说明与如实告知,cpic::合同成立与生,cpic::明确说明与如,tongfang::保险事故通知,tongfang::不如实告知的后果
+  product_absolute: caixin::犹豫期,caixin::明确说明与如实告知,cpic::合同成立与生,cpic::明确说明与如,tongfang::保险事故通知,tongfang::不如实告知的后果
+  linked: -
+[independent_positives] raw_absolute=3/4 baseline_product_absolute=3/4 product_absolute=4/4 linked=4/4
+  raw_absolute: W24-P01,W24-P02,W24-P03
+  baseline_product_absolute: W24-P01,W24-P02,W24-P03
+  product_absolute: W24-P01,W24-P02,W24-P03,W24-P04
+  linked: W24-P01,W24-P02,W24-P03,W24-P04
+  W24-P01 positive standalone=False linked_exact=True
+  W24-P02 positive standalone=False linked_exact=True
+  W24-P03 positive standalone=False linked_exact=True
+  W24-P04 positive standalone=False linked_exact=True
+[independent_controls] raw_absolute=0/4 baseline_product_absolute=0/4 product_absolute=0/4 linked=0/4
+  raw_absolute: -
+  baseline_product_absolute: -
+  product_absolute: -
+  linked: -
+  W24-N01 negative standalone=False linked_exact=False
+  W24-N02 negative standalone=False linked_exact=False
+  W24-N03 negative standalone=False linked_exact=False
+  W24-N04 negative standalone=False linked_exact=False
