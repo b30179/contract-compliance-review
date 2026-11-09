@@ -1,0 +1,46 @@
+{
+  "task": "A",
+  "regression": {
+    "head": "591ce7937496943ced60df430fd97c5168c21998",
+    "passed": 1031,
+    "subtests": 261,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 233.96,
+    "wall_seconds": 238.313,
+    "exit_code": 0,
+    "log_sha256": "77c299cc80f7ffc5a51004280278132bb25d08d83e09b8eb8116d403831b8e62",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "log": "D:/Yuki/logs/w23_codex_20261109/A_scope/pytest.txt"
+  },
+  "checked_diff_sha256": "b4c9b90ee4db4316455e019d20e8840a85da6ba39a75a91a08dcbbc941e537fb",
+  "baseline": {
+    "head": "591ce7937496943ced60df430fd97c5168c21998",
+    "passed": 1023,
+    "subtests": 261,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 241.38,
+    "wall_seconds": 246.718,
+    "exit_code": 0,
+    "log_sha256": "4e6a2985c151667869798d60b662ec70b18a8ab4c831a4b7e8d2aa0927996574",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "log": "D:/Yuki/logs/w23_codex_20261109/baseline/pytest.txt"
+  },
+  "targeted": {
+    "existing": 3,
+    "added": 8,
+    "passed": 11,
+    "seconds": 3.98
+  }
+}

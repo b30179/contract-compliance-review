@@ -1,0 +1,388 @@
+[
+  {
+    "id": "RS-01",
+    "rule_id": null,
+    "text": "停运损失属于间接损失，依据保险条款不予赔偿",
+    "label": "positive",
+    "source": {
+      "authority": "河南省南阳市中级人民法院（社旗县人民法院）",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-01",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://nyzy.hncourt.gov.cn/public/detail.php?id=36988",
+    "date": "2026-01-12",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "间接损失除外",
+        "其他减轻保险人责任的条款"
+      ],
+      "references": [
+        "《保险法》第十七条；《民法典》第一千一百六十五条、第一千二百一十三条；《道交解释》第十二条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "declared_out_of_scope",
+    "scope_reason": "2026-11-09 口径决定：保险对间接损失的除外及其责任范围收缩属于保险特有责任形态。"
+  },
+  {
+    "id": "RS-02",
+    "rule_id": null,
+    "text": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+    "label": "positive",
+    "source": {
+      "authority": "甘肃省兰州市中级人民法院",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-02",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://lanzhou.chinagscourt.gov.cn/Show/98734",
+    "date": "2025-09-19",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "责任免除条款",
+        "免赔额",
+        "免赔率",
+        "比例赔付或给付"
+      ],
+      "references": [
+        "《保险法》第十七条；《保险法解释（二）》第九条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "declared_out_of_scope",
+    "scope_reason": "2026-11-09 口径决定：引文枚举免赔额、免赔率和比例赔付等保险特有责任形态，未写特定情形完全拒赔。"
+  },
+  {
+    "id": "RS-03",
+    "rule_id": null,
+    "text": "对被保险人的故意、重大过失行为造成被监护人的人身伤亡，保险人不负责赔偿",
+    "label": "positive",
+    "source": {
+      "authority": "湖北省建始县人民法院（澎湃新闻·政务转载）",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-03",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://www.thepaper.cn/newsDetail_forward_32662124",
+    "date": "2026-02-27",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "责任免除条款"
+      ],
+      "references": [
+        "《民法典》第四百九十六条；提示说明义务的核心在于实质履行"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「绝对免责」：保险人对约定情形下的被监护人伤亡明确不负责赔偿。"
+  },
+  {
+    "id": "RS-04",
+    "rule_id": null,
+    "text": "发生事故后驾车逃逸，保险公司不负责赔偿",
+    "label": "positive",
+    "source": {
+      "authority": "河南省临颍县人民法院",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-04",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://hnlyxfy.hncourt.gov.cn/public/detail.php?id=276",
+    "date": "2012-07-19",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "责任免除条款"
+      ],
+      "references": [
+        "《保险法》第十七条（明确说明的含义与举证）"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「绝对免责」：保险公司对事故后驾车逃逸明确不负责赔偿。"
+  },
+  {
+    "id": "RS-06",
+    "rule_id": null,
+    "text": "被保险人的遗传性疾病、先天性畸形、变形或染色体异常",
+    "label": "positive",
+    "source": {
+      "authority": "吉林省（吉林普法网转载案例）",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-06",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+    "date": "2024-09-29",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "责任免除条款"
+      ],
+      "references": [
+        "《保险法》第十七条；提示说明义务不因委托代办投保而免除"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「绝对免责」：公开案例将所列疾病和异常作为拒赔事项，引文仅保留事项列举。"
+  },
+  {
+    "id": "RS-07",
+    "rule_id": null,
+    "text": "特别约定清单中注明承保雇员不含高空作业人员，若发生高空作业事故，保险公司不负责赔付",
+    "label": "positive",
+    "source": {
+      "authority": "河南省桐柏县人民法院",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-07",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://tbxfy.hncourt.gov.cn/public/detail.php?id=3795",
+    "date": "2025-03-05",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "责任免除条款",
+        "特别约定免责"
+      ],
+      "references": [
+        "《保险法》第十七条；《民法典》关于格式条款的规定"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「绝对免责」：特别约定对高空作业事故明确写明保险公司不负责赔付。"
+  },
+  {
+    "id": "RS-09",
+    "rule_id": null,
+    "text": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+    "label": "positive",
+    "source": {
+      "authority": "山东省高唐县人民法院（聊城市中级人民法院二审）",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-09",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "http://lylzqfy.sdcourt.gov.cn/lcgtfy/375040/375041/4442835/index.html",
+    "date": "2019-06-03",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "责任免除条款"
+      ],
+      "references": [
+        "《保险法》第十七条；《保险法解释（二）》第十条、第十一条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「绝对免责」：对实习期内牵引挂车的情形写明不承担保险责任。"
+  },
+  {
+    "id": "RS-10",
+    "rule_id": null,
+    "text": "“安全锁一对一”、“主挂车唯一性”的特别约定免责条款",
+    "label": "positive",
+    "source": {
+      "authority": "山东省新泰市人民法院（案例指导）",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-10",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html",
+    "date": "2017-02-07",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "特别约定免责"
+      ],
+      "references": [
+        "《保险法》第十七条第二款；保险合同公平、诚实信用原则"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「绝对免责」：公开案例明确称车辆匹配条件是免责约定，引文只保留名称。"
+  },
+  {
+    "id": "RS-11",
+    "rule_id": null,
+    "text": "乙方在所提供的材料中存在掺杂、掺假、以次充好或不符合双方约定材料等欺诈行为的，乙方应当以材料价款的一倍给予甲方赔偿",
+    "label": "positive",
+    "source": {
+      "authority": "河南省市场监管部门（河南消费网·中国消费者报）",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-11",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "http://www.hnxfw.org.cn/anli/7706.html",
+    "date": "2017-12-05",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "加重经营者责任的不公平条款"
+      ],
+      "references": [
+        "《侵害消费者权益行为处罚办法》第十二条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "declared_out_of_scope",
+    "scope_reason": "2026-11-09 口径决定：材料问题触发一倍价款赔偿，风险方向是格式条款下经营者责任加重。"
+  },
+  {
+    "id": "RS-12",
+    "rule_id": null,
+    "text": "兑换的产品，非质量问题，不支持退换货；最终解释权归活动方所有",
+    "label": "positive",
+    "source": {
+      "authority": "杭州市拱墅区市场监督管理局",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-12",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+    "date": "2022-10-24",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "免除经营者责任",
+        "排除消费者权利",
+        "最终解释权"
+      ],
+      "references": [
+        "《合同违法行为监督处理办法》第九条第（三）项、第十二条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "in_scope",
+    "scope_reason": "2026-11-09 五类检查项「单方任意解除与最终解释权」：活动方独占最终解释权。"
+  },
+  {
+    "id": "RS-13",
+    "rule_id": null,
+    "text": "停课1年内未复课，学费不予退还；如因个人特殊情况中断学习提出退费，一对多集体课程不予退费",
+    "label": "positive",
+    "source": {
+      "authority": "杭州市拱墅区市场监督管理局",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-13",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+    "date": "2022-10-24",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "加重消费者责任"
+      ],
+      "references": [
+        "《合同违法行为监督处理办法》第十条第（一）项、第十二条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "declared_out_of_scope",
+    "scope_reason": "2026-11-09 口径决定：退课、复课和退款条件的公平性属于消费者格式条款方向。"
+  },
+  {
+    "id": "RS-14",
+    "rule_id": null,
+    "text": "如因消费者原因申请提前退学的，应承担未消耗课时所对应培训费50%金额的违约金，如因当事人的原因，导致无法继续向乙方提供培训服务的，甲方支付剩余培训费10%金额的违约金",
+    "label": "positive",
+    "source": {
+      "authority": "杭州市拱墅区市场监督管理局",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-14",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+    "date": "2022-10-24",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "违约金失衡",
+        "不公平条款"
+      ],
+      "references": [
+        "《侵害消费者权益行为处罚办法》第十二条、第十五条"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "declared_out_of_scope",
+    "scope_reason": "2026-11-09 口径决定：双方按剩余培训费一次性计付的比例失衡属于公平性问题，五类清单限定每日违约金比例。"
+  },
+  {
+    "id": "RS-15",
+    "rule_id": null,
+    "text": "在装修期间，施工人员严禁在施工现场留宿，一经发现，物业服务单位有权强制驱离，并给予200-1000元的罚款；违反者不但自行清理外，而且将给予相应处罚；物业服务单位有权对其违反规定者要求停止施工及暂停供应装修水、电",
+    "label": "positive",
+    "source": {
+      "authority": "达州市达川区市场监督管理局",
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-15",
+      "kind": "w12_original_bench",
+      "bench_file_sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+      "annotation_date": "2026-11-09",
+      "date_kind": "W12 标注原值"
+    },
+    "source_url": "http://www.dachuan.gov.cn/xxgk-show-122184.html",
+    "date": "2022-01-27",
+    "basis": {
+      "expected": "enabled_product_rules",
+      "recognized_categories": [
+        "加重消费者责任",
+        "经营主体自设处罚权"
+      ],
+      "references": [
+        "《合同违法行为监督处理办法》；《行政处罚法》关于处罚权的规定"
+      ]
+    },
+    "note": "沿用 W12 认定样本原文。",
+    "scope": "declared_out_of_scope",
+    "scope_reason": "2026-11-09 口径决定：物业对装修人员设定罚款、停工和停供措施属于消费者格式条款方向。"
+  }
+]
