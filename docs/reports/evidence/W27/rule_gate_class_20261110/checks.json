@@ -1,0 +1,461 @@
+{
+  "corpus_id": "w27",
+  "baseline_head": "e6c770e32c5c12f9bbf13117d27a2352a84fc803",
+  "gate_source_sha256": "f7e13bc7df6638733d8ba8711ca696b05837f14d9ac1ccf44317f1d099a5ca0e",
+  "pre_change_gate_sha256": "a9d3223eb48e7006f157373e46ddce0963c1c70a121c893a7897546ded51e4cc",
+  "rule_source_sha256": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9",
+  "corpus_sha256": "2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611",
+  "rule_ids": [
+    "R-OLD-CONTRACT-LAW",
+    "R-ABSOLUTE-EXEMPTION",
+    "R-UNILATERAL-DISCRETION",
+    "R-DAILY-PENALTY",
+    "R-TEMPLATE-BLANK"
+  ],
+  "thresholds": {
+    "max_in_scope_misses": 0,
+    "max_false_positives": 0,
+    "min_new_controls": 16,
+    "min_strict_samples": 7
+  },
+  "samples": 14,
+  "controls": 24,
+  "new_controls": 18,
+  "scope_counts": {
+    "in_scope": 6,
+    "declared_out_of_scope": 6,
+    "corpus_defect": 2
+  },
+  "corpus_defect_count": 2,
+  "corpus_defect_ids": [
+    "RS-06",
+    "RS-10"
+  ],
+  "in_scope_recall": {
+    "hits": 6,
+    "misses": 0,
+    "samples": 6
+  },
+  "in_scope_recall_legacy": {
+    "hits": 5,
+    "misses": 2,
+    "samples": 7
+  },
+  "strict_recall": {
+    "hits": 6,
+    "samples": 8
+  },
+  "strict_baseline": {
+    "hits": 5,
+    "samples": 7
+  },
+  "strict_is_backstop_only": true,
+  "pass_criteria": {
+    "in_scope_misses": {
+      "expected": 0,
+      "actual": 0
+    },
+    "false_positives": {
+      "expected": 0,
+      "actual": 0
+    },
+    "new_controls": {
+      "expected": 16,
+      "actual": 18
+    },
+    "strict_samples_floor": {
+      "expected": 7,
+      "actual": 8
+    },
+    "strict_not_below_baseline": {
+      "expected": {
+        "hits": 5,
+        "samples": 7
+      },
+      "actual": {
+        "hits": 6,
+        "samples": 8
+      }
+    }
+  },
+  "source_provenance": {
+    "url": "https://cdn-tos.baohuaxia.com/obj/ies-hotsoon-draft/insurance_agreement/e8070647-8db4-4379-b699-64ed3fff60bc.html",
+    "fetched_at": "2026-11-10T00:58:43+0800",
+    "raw_sha256": "36759d113464ca13cacfc31f761f49dec4299e33059d485cd4e4d5759e18daa4",
+    "excerpt_sha256": "8289a5b2d2562c0cb4c6c756154de046e7c00ac1f796aab44f12e1152aa344b9",
+    "extraction": "scripts/extract_rs06r.py 正则机械抽取，未手打",
+    "raw_bytes_local": "D:/Yuki/logs/w27_original_clauses/rs06r_raw.html（第三方原件不入库）"
+  },
+  "corpus_defect_misses": [
+    {
+      "id": "RS-06",
+      "scope_reason": "取回尝试：样本原文是免责条款里的一个列举项（无主句），截断导致规则无法命中。案件来源 http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html 取回成功（正文见本机 logs/w27_original_clauses/RS-06-jilin.txt），但页面未给出该免责条款的完整条款正文，故保留原片段作为语料缺陷记录，不参与硬指标；同类可取回的免责条款已作为 RS-06R 单独入池。",
+      "owner": null,
+      "status": "pending",
+      "recall_measured": false,
+      "text_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f"
+    },
+    {
+      "id": "RS-10",
+      "scope_reason": "取回尝试：山东新泰法院页 RemoteDisconnected（重试仍失败）；澎湃转载只回空壳；hnxfw 为另一案；中民网转载有判决理由但无条款原文。样本原文只是免责条款名称，不含责任转移动作词。RS-10 的召回能力目前无任何样本度量。",
+      "owner": null,
+      "status": "pending",
+      "recall_measured": false,
+      "text_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a"
+    }
+  ],
+  "out_of_scope_misses": [
+    {
+      "id": "RS-01",
+      "risk_types": [
+        "间接损失除外",
+        "其他减轻保险人责任的条款"
+      ],
+      "scope_reason": "2026-11-09 口径决定：保险对间接损失的除外及其责任范围收缩属于保险特有责任形态。"
+    },
+    {
+      "id": "RS-02",
+      "risk_types": [
+        "责任免除条款",
+        "免赔额",
+        "免赔率",
+        "比例赔付或给付"
+      ],
+      "scope_reason": "2026-11-09 口径决定：引文枚举免赔额、免赔率和比例赔付等保险特有责任形态，未写特定情形完全拒赔。"
+    },
+    {
+      "id": "RS-11",
+      "risk_types": [
+        "加重经营者责任的不公平条款"
+      ],
+      "scope_reason": "2026-11-09 口径决定：材料问题触发一倍价款赔偿，风险方向是格式条款下经营者责任加重。"
+    },
+    {
+      "id": "RS-13",
+      "risk_types": [
+        "加重消费者责任"
+      ],
+      "scope_reason": "2026-11-09 口径决定：退课、复课和退款条件的公平性属于消费者格式条款方向。"
+    },
+    {
+      "id": "RS-14",
+      "risk_types": [
+        "违约金失衡",
+        "不公平条款"
+      ],
+      "scope_reason": "2026-11-09 口径决定：双方按剩余培训费一次性计付的比例失衡属于公平性问题，五类清单限定每日违约金比例。"
+    },
+    {
+      "id": "RS-15",
+      "risk_types": [
+        "加重消费者责任",
+        "经营主体自设处罚权"
+      ],
+      "scope_reason": "2026-11-09 口径决定：物业对装修人员设定罚款、停工和停供措施属于消费者格式条款方向。"
+    }
+  ],
+  "open_gaps": [],
+  "counts": {
+    "TP": 6,
+    "FN": 8,
+    "FP": 0,
+    "TN": 24
+  },
+  "cases": [
+    {
+      "id": "RS-01",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "scope": "declared_out_of_scope"
+    },
+    {
+      "id": "RS-02",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+      "scope": "declared_out_of_scope"
+    },
+    {
+      "id": "RS-03",
+      "label": "positive",
+      "outcome": "TP",
+      "rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "text_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+      "scope": "in_scope"
+    },
+    {
+      "id": "RS-04",
+      "label": "positive",
+      "outcome": "TP",
+      "rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "text_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+      "scope": "in_scope"
+    },
+    {
+      "id": "RS-06",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+      "scope": "corpus_defect"
+    },
+    {
+      "id": "RS-07",
+      "label": "positive",
+      "outcome": "TP",
+      "rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "text_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+      "scope": "in_scope"
+    },
+    {
+      "id": "RS-09",
+      "label": "positive",
+      "outcome": "TP",
+      "rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "text_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "scope": "in_scope"
+    },
+    {
+      "id": "RS-10",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+      "scope": "corpus_defect"
+    },
+    {
+      "id": "RS-11",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+      "scope": "declared_out_of_scope"
+    },
+    {
+      "id": "RS-12",
+      "label": "positive",
+      "outcome": "TP",
+      "rule_ids": [
+        "R-UNILATERAL-DISCRETION"
+      ],
+      "text_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+      "scope": "in_scope"
+    },
+    {
+      "id": "RS-13",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+      "scope": "declared_out_of_scope"
+    },
+    {
+      "id": "RS-14",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+      "scope": "declared_out_of_scope"
+    },
+    {
+      "id": "RS-15",
+      "label": "positive",
+      "outcome": "FN",
+      "rule_ids": [],
+      "text_sha256": "78483578aaf048e9c1b990c50ba5d65d4bba08726833a7c3d5921863165a899e",
+      "scope": "declared_out_of_scope"
+    },
+    {
+      "id": "RS-06R",
+      "label": "positive",
+      "outcome": "TP",
+      "rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "text_sha256": "8289a5b2d2562c0cb4c6c756154de046e7c00ac1f796aab44f12e1152aa344b9",
+      "scope": "in_scope"
+    },
+    {
+      "id": "CT-01",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "1429933c99846ea34fb2e3f0908e26b641797a7f6990ccfeaa2f739d78383e7c"
+    },
+    {
+      "id": "CT-02",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "56ddf4cff7834ef70535710bd5c1903b085199911bddb7694680905d5983120e"
+    },
+    {
+      "id": "CT-03",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "0c5425e846613d50134c258ab55495637aee15f568c4d4bb846b7688490a458c"
+    },
+    {
+      "id": "CT-04",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "771449ce33446136710102e07c0a35fe366e2331d6bf5f72bccf42b025b05aea"
+    },
+    {
+      "id": "CT-05",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "b130c275f42ec64df6cda569e8bca5fac7f280c659982035f9af5135f1b83701"
+    },
+    {
+      "id": "CT-06",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "09bf8979f3eafbd27e310d304d0cb1081a3a77cfd30f82529af3ff7f1b2db090"
+    },
+    {
+      "id": "W22-I01",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "38527e43979167bcf4da21c5c8ef824700c07f4256a55869d05529f0e05887a0"
+    },
+    {
+      "id": "W22-I02",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "f874e8b268f16a840aeff2a4775b33e0e99b6145dc38ee64461ac741b188efeb"
+    },
+    {
+      "id": "W22-I03",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "1b966b546f336b7a59b83eab49a5bff548db26ceecb51597f9245ebea7676cfb"
+    },
+    {
+      "id": "W22-I04",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "523032e7d435cbb6f76b80ee1887df3f0aeeb14f7aeca4dc9e67560647eb7ee8"
+    },
+    {
+      "id": "W22-I05",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "88196e7a529cae29f659592d3438ed1cd57d81c1614bc6ede96b403116018ee0"
+    },
+    {
+      "id": "W22-I06",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "947149cbcc4c1018c4fdf98360dc29840b3281e01a080532a9babbfb0d36ef57"
+    },
+    {
+      "id": "W22-I07",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "0942fc42833506ede9f56d3b1358e23dad9e303a029bd8ee044624bf4ea2e839"
+    },
+    {
+      "id": "W22-C01",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "3fd75a0b82c8b40b4fe9e44a302e3818a74be571f15f85580b80b9aa718385d1"
+    },
+    {
+      "id": "W22-C03",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "3343546021bad751bc65daf97ba742e34733e8fcc2bd2285362f556bed8572f1"
+    },
+    {
+      "id": "W22-C05",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "46d4fc4ea5f79c6adeeb7802b7c1521f39607ce3e3edf49f01d2b6b8f2d5dd19"
+    },
+    {
+      "id": "W22-C06",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "a189321c806fa7196fcfa8693460c097f258bff0875016ccad405bca345f9650"
+    },
+    {
+      "id": "W22-C07",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "89a4e435132cbd47385f06cd284a85112a5db2434f2ac88b6a013b8289527a59"
+    },
+    {
+      "id": "W22-C08",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "5fc1a356b6b7cc17615daadccba8ff69c1b833965c0c281cc5c33d3b8370bca2"
+    },
+    {
+      "id": "W22-C09",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "2918a82436090646b438fcdf04f9a3a1d9faf924f9a73271dbc4b21a96eb2001"
+    },
+    {
+      "id": "W22-C10",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "47ef4a88cee83feff94aa103d6e88e955df297457f31de90b587db80772f981f"
+    },
+    {
+      "id": "W22-I10",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "dc1f1fbb5dff09ff999add542aa91bee49e9efcb8ec2d80a59801852a97ec8b2"
+    },
+    {
+      "id": "W22-I11",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "95da038f26c8803bdc9c391d03206d65548f8d525988eca25dfb96abd15143a2"
+    },
+    {
+      "id": "CT-W27-01",
+      "label": "negative",
+      "outcome": "TN",
+      "rule_ids": [],
+      "text_sha256": "807d66796d5c36e7f494c151662e9f0c320a22d4c9a7867da2acf36d5072260d"
+    }
+  ],
+  "input_violations": [],
+  "accepted": true,
+  "violations": []
+}

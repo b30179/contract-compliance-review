@@ -27,7 +27,7 @@ jobs:
       - name: Install user-approved existing test runner (pytest 9.1.1)
         run: python -m pip install pytest==9.1.1
       - name: Verify rule gate evidence and reject unadmitted rule changes
-        run: python -B scripts/w22_rule_gate.py --ci-receipt docs/reports/evidence/W22/rule_gate_20261109/checks.json
+        run: python -B scripts/w22_rule_gate.py --scope-file docs/reports/evidence/W27/rule_gate_class_20261110/samples.json --ci-receipt docs/reports/evidence/W27/rule_gate_class_20261110/checks.json
       - name: Four read-only checks; skipped_requires_model is not a pass
         run: python -B scripts/ci_local.py --out-dir .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload small audit results only (no datasets, models or screenshots)

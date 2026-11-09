@@ -1,4 +1,15 @@
-"""Scoped admission uses the frozen W12 text and all W22 controls."""
+"""Scoped admission uses the frozen W12 text and all W22 controls.
+
+2026-11-10（W27 独立审稿）本文件的语义变更两处，均为主动变更：
+
+1. 凡是走 ``gate.main`` 复现**旧口径**（W23 分域门禁）的用例，一律加 ``--legacy-strict``。
+   W27 之后默认口径是 W27 语料（语料已修复、加了一条真条款样本），默认跑出来的不再是
+   旧口径，断言里的 in_scope 条数与 open_gaps 自然对不上。
+2. 收据校验的退出码：红灯收据不再返回 0（旧语义是「未变更历史收据的保管」），
+   现在返回 1；CI 实际使用的 W27 收据路径见 tests/test_w27_rule_gate_class.py。
+
+归档的 W22/W23 收据与证据字节没有被改动。
+"""
 from scripts import w22_rule_gate as gate
 
 
@@ -28,7 +39,7 @@ def test_out_of_scope_misses_do_not_fail_strict_admission(monkeypatch, tmp_path)
     samples, _ = gate.load_corpus()
     _simulate_hits(monkeypatch, {row["text"] for row in samples if row["scope"] == gate.IN_SCOPE})
     out = tmp_path / "strict.json"
-    assert gate.main(["--out", str(out)]) == 0
+    assert gate.main(["--legacy-strict", "--out", str(out)]) == 0
     result = gate.load_json(out)
     assert result["accepted"]
     assert result["in_scope_recall"] == {"hits": 7, "misses": 0, "samples": 7}
@@ -40,7 +51,7 @@ def test_one_in_scope_miss_fails_even_when_all_other_positives_hit(monkeypatch, 
     samples, _ = gate.load_corpus()
     _simulate_hits(monkeypatch, {row["text"] for row in samples if row["id"] != "RS-06"})
     out = tmp_path / "strict.json"
-    assert gate.main(["--out", str(out)]) == 1
+    assert gate.main(["--legacy-strict", "--out", str(out)]) == 1
     result = gate.load_json(out)
     assert result["open_gaps"] == ["RS-06"]
     assert result["out_of_scope_misses"] == []
@@ -53,7 +64,7 @@ def test_control_false_positive_fails_even_with_full_in_scope_recall(monkeypatch
     hits.add(controls[-1]["text"])
     _simulate_hits(monkeypatch, hits)
     out = tmp_path / "strict.json"
-    assert gate.main(["--out", str(out)]) == 1
+    assert gate.main(["--legacy-strict", "--out", str(out)]) == 1
     result = gate.load_json(out)
     assert result["counts"]["FP"] == 1
     assert result["open_gaps"] == []
@@ -82,13 +93,14 @@ def test_report_opens_with_scope_and_sample_limit():
     assert "本轮唯一未闭合项：RS-06、RS-10 两处范围内召回缺口，规格见任务 B" in report
 
 
-def test_existing_ci_path_verifies_scoped_receipt_without_passing_strict_gate(monkeypatch, capsys):
+def test_archived_ci_path_verifies_scoped_receipt_but_does_not_admit_it(monkeypatch, capsys):
     archived = gate.load_json(gate.SCOPE_CORPUS / "checks.json")
     monkeypatch.setattr(gate, "run_gate", lambda: archived)
-    assert gate.main(["--ci-receipt", str(gate.CORPUS / "checks.json")]) == 0
+    # 收据与实测一致，但门禁是红的 ⇒ 退出码 1，不再是 0（审稿 M6：恒绿入口）。
+    assert gate.main(["--legacy-strict", "--ci-receipt", str(gate.CORPUS / "checks.json")]) == 1
     output = capsys.readouterr().out
     assert "strict_admission FAIL in_scope_miss_limit" in output
-    assert "严格准入仍未达标" in output
+    assert "硬指标未达标" in output
 
 
 def test_scoped_receipt_cannot_admit_changed_rule_source_with_open_gaps():

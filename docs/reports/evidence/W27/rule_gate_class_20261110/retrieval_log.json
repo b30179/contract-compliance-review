@@ -1,0 +1,38 @@
+{
+  "fetched_at": "2026-11-10T00:58:43+0800",
+  "rs06r": {
+    "url": "https://cdn-tos.baohuaxia.com/obj/ies-hotsoon-draft/insurance_agreement/e8070647-8db4-4379-b699-64ed3fff60bc.html",
+    "result": "ok",
+    "http_status": 200,
+    "raw_sha256": "36759d113464ca13cacfc31f761f49dec4299e33059d485cd4e4d5759e18daa4",
+    "excerpt_sha256": "8289a5b2d2562c0cb4c6c756154de046e7c00ac1f796aab44f12e1152aa344b9",
+    "raw_bytes": 21521,
+    "raw_bytes_local": "D:/Yuki/logs/w27_original_clauses/rs06r_raw.html",
+    "extraction": "scripts/extract_rs06r.py"
+  },
+  "rs06_case": {
+    "url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+    "result": "ok",
+    "body_local": "D:/Yuki/logs/w27_original_clauses/RS-06-jilin.txt",
+    "note": "案件正文取回成功，但页面未给出该免责条款完整条款正文"
+  },
+  "rs10_case": {
+    "url": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html",
+    "result": "failed",
+    "error": "RemoteDisconnected: Remote end closed connection",
+    "other_attempts": [
+      {
+        "url": "https://m.thepaper.cn/newsDetail_forward_24601935",
+        "result": "shell_only"
+      },
+      {
+        "url": "http://www.hnxfw.org.cn/anli/7706.html",
+        "result": "other_case"
+      },
+      {
+        "url": "https://www.zhongmin.cn/news/detail_3764.html",
+        "result": "reasoning_only"
+      }
+    ]
+  }
+}
