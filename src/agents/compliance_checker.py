@@ -11,10 +11,19 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import os
 import re
+from unicodedata import normalize
 
 from src.rag.index import DEFAULT_INDEX, DEFAULT_LAWS, LawRetriever
 
 from .state import AgentState, ComplianceUpdate
+
+
+_DAILY_NUMBER = r"\d+(?:[.．]\d+)?"
+_DAILY_DIGITS = str.maketrans("零〇一二两三四五六七八九点", "001223456789.")
+_DAILY_HAN_RATE = r"(?:[一二两三四五六七八九]?十[一二三四五六七八九]?|[零〇一二两三四五六七八九])(?:点[零〇一二三四五六七八九]+)?"
+# Keep the rate near its daily marker. Allow a soft line wrap in the amount
+# phrase, but never consume a sentence terminator in that phrase.
+_DAILY_RATE_GAP = r"(?:[^\r\n。；;！？!?]|\r?\n(?=[^\S\r\n]*(?:总?(?:金额|价款)|\d|千分之))){0,30}?"
 
 
 RULES = [
@@ -37,7 +46,10 @@ RULES = [
     {"rule_id": "R-DAILY-PENALTY", "weight": 50, "risk_level": "中",
      "description": "每日违约金明示比例高于0.1%触发人工关注；此为工程阈值，并非法定上限。",
      "opinion": "结合实际损失、计费基数、履行情况与累计上限人工复核，不能单靠该比例认定过高。",
-     "pattern": r"(?:每日|每天|按日|日违约金).{0,30}?(?P<rate>\d+(?:\.\d+)?)\s*(?P<unit>%|％|‰|‱)"},
+     "pattern": (r"(?:每日|每天|按日|日违约金|每逾期[一1１][日天])"
+                 rf"{_DAILY_RATE_GAP}(?:(?<![\d.．])(?P<rate>{_DAILY_NUMBER})\s*(?P<unit>%|％|‰|‱)"
+                 rf"|千分之[^\S\r\n]*(?P<thousandth>{_DAILY_NUMBER}|{_DAILY_HAN_RATE})"
+                 r"(?![\d.．零〇一二两三四五六七八九十百千万亿点]))")},
     {"rule_id": "R-TEMPLATE-BLANK", "weight": 20, "risk_level": "低",
      "description": "明确字段后保留模板横线/方框，需填写核对；不虚构交易数据。",
      "opinion": "由合同双方核对并填写真实字段；公开模板本身的空白不表示已发生交易风险。",
@@ -89,6 +101,20 @@ def _is_negated(text: str, position: int) -> bool:
     return bool(re.search(r"(?:不得|不能|不可|禁止|不予|无权).{0,10}$", prefix))
 
 
+def _daily_percent(match: re.Match[str]) -> float:
+    thousandth = match["thousandth"]
+    if thousandth is None:
+        number = float(normalize("NFKC", match["rate"]))
+        return number / {"%": 1, "％": 1, "‰": 10, "‱": 100}[match["unit"]]
+
+    number = normalize("NFKC", thousandth).translate(_DAILY_DIGITS)
+    whole, point, fraction = number.partition(".")
+    if "十" in whole:
+        tens, _, ones = whole.partition("十")
+        whole = str(int(tens or "1") * 10 + int(ones or "0"))
+    return float(whole + point + fraction) / 10
+
+
 def evaluate_rules(text: str, start_offset: int = 0) -> list[dict]:
     """Return exact original evidence spans and public fixed weights."""
     matches = []
@@ -111,8 +137,7 @@ def evaluate_rules(text: str, start_offset: int = 0) -> list[dict]:
                         sentence_end = min(sentence_end, end)
                 if "违约金" not in text[sentence_start:sentence_end]:
                     continue
-                daily_percent = float(match.group("rate"))
-                daily_percent /= {"%": 1, "％": 1, "‰": 10, "‱": 100}[match.group("unit")]
+                daily_percent = _daily_percent(match)
                 if daily_percent <= 0.1:
                     continue
             evidence = {

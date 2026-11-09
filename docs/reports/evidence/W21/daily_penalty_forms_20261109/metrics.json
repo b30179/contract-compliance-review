@@ -1,0 +1,449 @@
+{
+  "rule": "R-DAILY-PENALTY",
+  "before_code": {
+    "git_ref": "2fcfde395c4bcf60ccae2e748cbe97cfb6e2069e",
+    "sha256": "8e80011784ca5799ce64bb6186cf4ace0e8a52f74b637d13891da5d72cec32ed"
+  },
+  "after_code": {
+    "git_ref": "worktree",
+    "sha256": "cb1f599274960935303d45ccd150e6e067ad98b8e8586411384676a3d4c61d08"
+  },
+  "counts": {
+    "before": {
+      "TP": 4,
+      "FN": 4,
+      "FP": 0,
+      "TN": 16
+    },
+    "after": {
+      "TP": 8,
+      "FN": 0,
+      "FP": 0,
+      "TN": 16
+    }
+  },
+  "other_rule_differences": [],
+  "rows": [
+    {
+      "id": "DP-P01",
+      "label": "positive",
+      "source_url": "https://www.jsfy.gov.cn/article/57826.html",
+      "excerpt_sha256": "819c936f6fb53bf583f6f5a1e2183c5cb5400ebc0f45584c8082a1ce9eb0a189",
+      "before": {
+        "outcome": "FN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.3,
+            "start_offset": 0,
+            "end_offset": 18,
+            "matched_text": "每逾期一天，乙方按逾期金额的千分之三"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P02",
+      "label": "positive",
+      "source_url": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047503.html",
+      "excerpt_sha256": "78094bbea274721e496bb821925202a5b51166ec6397ae68b6d67acdea91220b",
+      "before": {
+        "outcome": "FN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 0,
+            "end_offset": 16,
+            "matched_text": "每逾期一日，按合同价格的千分之五"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P03",
+      "label": "positive",
+      "source_url": "https://zzfy.hncourt.gov.cn/public/detail.php?id=29611",
+      "excerpt_sha256": "21266040e4fe35a79626e75291c4f1b4464ec211d7f39f1411aa04c25a0c5d3e",
+      "before": {
+        "outcome": "FN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.3,
+            "start_offset": 0,
+            "end_offset": 23,
+            "matched_text": "每逾期一日，应按逾期提供服务所涉金额的千分之三"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P04",
+      "label": "positive",
+      "source_url": "https://ggzyjyzx.tl.gov.cn/jyxx/003002/003002003/20261106/8426812d-2a09-458e-8908-445e79d8aa32.html",
+      "excerpt_sha256": "5edd9549ced45471998c8eb6ac93373ce3e24a9b742354bc0e6f0badf652af51",
+      "before": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 6,
+            "end_offset": 12,
+            "matched_text": "每日0.5%"
+          }
+        ]
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 6,
+            "end_offset": 12,
+            "matched_text": "每日0.5%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P05",
+      "label": "positive",
+      "source_url": "https://zfcg.quanzhou.gov.cn/freecms/site/fujian/ggxx/info/7097998.html?noticeType=001054",
+      "excerpt_sha256": "3d8fe361607e36d87b3f97c630814d45d03a7eb32eaece6c02aea594a968ad8a",
+      "before": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 0,
+            "end_offset": 13,
+            "matched_text": "每日应按合同金额的0.5%"
+          }
+        ]
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 0,
+            "end_offset": 13,
+            "matched_text": "每日应按合同金额的0.5%"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P06",
+      "label": "positive",
+      "source_url": "https://jzcg.pbc.gov.cn/gpx-bid-file/000000001/gpx-tender/2024/6/19/2c96c7948d64e14801902f637e995857.pdf",
+      "excerpt_sha256": "c27b8bc2ef3e9bc972f20fd47636fd24716f0f33b1ca1746af111092d9afa399",
+      "before": {
+        "outcome": "FN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 0,
+            "end_offset": 19,
+            "matched_text": "每日按本合同价款\n总金额的 0.5 %"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P07",
+      "label": "positive",
+      "source_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2407221812074803961.pdf",
+      "excerpt_sha256": "5b70ce59e89b92746945ee7166dbe5a164f5fc59fac8fa935610967f866e11b1",
+      "before": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.6,
+            "start_offset": 0,
+            "end_offset": 15,
+            "matched_text": "每日向甲方支付合同款项的 6‰"
+          }
+        ]
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.6,
+            "start_offset": 0,
+            "end_offset": 15,
+            "matched_text": "每日向甲方支付合同款项的 6‰"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-P08",
+      "label": "positive",
+      "source_url": "https://www.linshu.gov.cn/info/4647/239405.htm",
+      "excerpt_sha256": "2f3f3f6188c1600f6a9dd71bd6d1b1f2a20238c5828ed9b52cccb2c3ef3377ed",
+      "before": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 14,
+            "end_offset": 20,
+            "matched_text": "每日0.5％"
+          }
+        ]
+      },
+      "after": {
+        "outcome": "TP",
+        "matches": [
+          {
+            "daily_percent": 0.5,
+            "start_offset": 14,
+            "end_offset": 20,
+            "matched_text": "每日0.5％"
+          }
+        ]
+      }
+    },
+    {
+      "id": "DP-C01",
+      "label": "control",
+      "source_url": "https://rsj.beijing.gov.cn/xxgk/zfxxgk/zfcg/202507/P020250714718257115231.pdf",
+      "excerpt_sha256": "ed2ee1c8c964035eec26955a516e9364a5e56bf78c2ab1c262c02655d4344dd5",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C02",
+      "label": "control",
+      "source_url": "https://enipc.court.gov.cn/zh-cn/news/view-1830.html",
+      "excerpt_sha256": "ba8210164aef56aa6f6075d5ddf6f801ea3d3f44ccc6de128bbc5a250bd2fe93",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C03",
+      "label": "control",
+      "source_url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202512/t20251203_25841474.htm",
+      "excerpt_sha256": "24770fd97fa5008d235d683f95105e925dfd4965008816fad81c40d7fc8f5923",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C04",
+      "label": "control",
+      "source_url": "https://www.ccgp.gov.cn/cggg/zygg/xjgg/202610/t20261022_27546676.htm",
+      "excerpt_sha256": "aa95afc81f38a5153af4decdd3cbbdf8dea9e2a5f44863f2639cb876863a31dd",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C05",
+      "label": "control",
+      "source_url": "https://cgj.beijing.gov.cn/xxgk/zfcg/zbgg1/202504/P020250619583011156606.pdf",
+      "excerpt_sha256": "5b8ab2f10a77ab17473ae074a7ca58650cac87ec2230020d7561d5b7633baf32",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C06",
+      "label": "control",
+      "source_url": "https://erqi.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/xinxiang/rootfiles/2025/08/27/3823ff456cde45dabdc5fa25c7421d47.pdf",
+      "excerpt_sha256": "79d7562ec0835b092271dad86532585570b2b74784ffbff71b6617da4bcc83c6",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C07",
+      "label": "control",
+      "source_url": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiyuan/rootfiles/2025/09/30/6b77778695df4cc29dd11c06ca05e672.pdf",
+      "excerpt_sha256": "53cacd0e886ec62b6a1592fe9f12a57665672ae4275fa7eb8ee144f8c42d0749",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C08",
+      "label": "control",
+      "source_url": "https://www.jiangmen.gov.cn/bmpd/jmssthjj/pcfj/xhfj/gzdt/content/post_3412227.html",
+      "excerpt_sha256": "4da70de6d352e8215e13c0dde7c7b779e64c186422da1d94f98de9bb5aae2635",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C09",
+      "label": "control",
+      "source_url": "https://jtyst.fujian.gov.cn/zxwz/tzgg/202409/P020240925359944023213.pdf",
+      "excerpt_sha256": "217530e10712ef304d6f39df9d27e5aae675cac661aabaff94fb8dc425b18162",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C10",
+      "label": "control",
+      "source_url": "https://mzj.fuzhou.gov.cn/zwgk/zfcg/202609/t20260923_5375403.htm",
+      "excerpt_sha256": "01334bdc9152f97237acef0960fe9414662c4ce550c91c6865b59414d5674f90",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C11",
+      "label": "control",
+      "source_url": "https://jzcg.pbc.gov.cn/gpx-bid-file/ZZZZZZ/gpx-template/2025/12/17/2c96d1ac9a9ba118019b2b3378576622.pdf",
+      "excerpt_sha256": "7746ff72684561c0628835d7575a3438c4eaae5ebb8ff9aec4945b3583e24bed",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C12",
+      "label": "control",
+      "source_url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20250721/6608f3e8e6184fa8b3e170a7e1a0dee1.html",
+      "excerpt_sha256": "f5b513300e33b3bb4e8334e19dec018b2e061d5d0127d80cd71258450d7f5336",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C13",
+      "label": "control",
+      "source_url": "https://www.forestry.gov.cn/u/cms/www/202508/25111050h5xo.pdf",
+      "excerpt_sha256": "7135047575df6af0b2b3217a01312e6e37850f5abf7003e8c99c6d7b2a31eb02",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C14",
+      "label": "control",
+      "source_url": "https://zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/henan/rootfiles/2024/12/03/ae0f46db894b43ab969c6fed703b98e4.pdf",
+      "excerpt_sha256": "e1b7e5cf72db19e08256a28ba541ee3dd37076a268dbb9d55c51cb61b329fbef",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C15",
+      "label": "control",
+      "source_url": "https://guangdong.chinatax.gov.cn/yjgkml/yjgxgkml_zfcg/2025-12/26/062d818ae7b54a359932d00fafd69422/files/2f52ed2c99f948879c990aa0dd2d7a6b.pdf",
+      "excerpt_sha256": "e9a7da76994e154003f7530ea74f73fd02790f7ecf84300cd74e87fe9b386848",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    },
+    {
+      "id": "DP-C16",
+      "label": "control",
+      "source_url": "https://www.yudu.gov.cn/ydxxxgk/xczx/202603/4f76f0a9b2b54b9e9a24ce89636fe9b2.shtml",
+      "excerpt_sha256": "02b972eb796f1aaa9889dd2cb1a502244d9c5d1cd1d2d4a737753eb0bef9db71",
+      "before": {
+        "outcome": "TN",
+        "matches": []
+      },
+      "after": {
+        "outcome": "TN",
+        "matches": []
+      }
+    }
+  ],
+  "accepted": true
+}

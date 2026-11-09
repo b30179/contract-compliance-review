@@ -1,0 +1,67 @@
+{
+  "head": "2fcfde395c4bcf60ccae2e748cbe97cfb6e2069e",
+  "status_at_start": [
+    "A  docs/reports/evidence/W21/daily_penalty_forms_20261109/metrics.json",
+    "A  docs/reports/evidence/W21/daily_penalty_forms_20261109/recount.py",
+    "A  docs/reports/evidence/W21/daily_penalty_forms_20261109/recount.txt",
+    "A  docs/reports/evidence/W21/daily_penalty_forms_20261109/report.md",
+    "M  src/agents/compliance_checker.py",
+    "A  tests/test_w21_daily_penalty_forms.py"
+  ],
+  "tracked_diff_sha256": "6d124dae48ce2925839fc59c10157b93f90fe433b6ba681b7d5b2f6b234564e1",
+  "started_at": "2026-11-09T18:19:36.608949+08:00",
+  "line_endings": "LF; Windows stdout newlines normalized",
+  "numbers.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.26,
+    "sha256": "97f9a321c2ca67b78ae52c8f54c0a2e6fee8da5c13ac8098208bad5e4f3cc5ad"
+  },
+  "numbers.json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.239,
+    "sha256": "b4f6ed40695bd0b0b254f7eaa1715c316d63fb3ef7580981828428de18939a14",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 241.835,
+    "sha256": "b5f5e6fd58dfb5f6281c169087367a71b8fb5d6ef7858a6cf3c12fd27f9ff06b",
+    "passed": 995,
+    "subtests": 261,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "summary": "995 passed, 261 subtests passed in 237.18s (0:03:57)",
+    "pytest_seconds": 237.18
+  },
+  "head_at_finish": "2fcfde395c4bcf60ccae2e748cbe97cfb6e2069e",
+  "tracked_diff_sha256_at_finish": "6d124dae48ce2925839fc59c10157b93f90fe433b6ba681b7d5b2f6b234564e1",
+  "finished_at": "2026-11-09T18:23:39.150228+08:00",
+  "accepted": true
+}
