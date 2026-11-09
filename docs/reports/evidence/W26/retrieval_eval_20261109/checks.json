@@ -1,0 +1,231 @@
+{
+  "generated_at": "2026-11-09 23:06:38",
+  "as_of": "2026-11-01",
+  "index": {
+    "indexed_count": 23160,
+    "manifest_as_of": "2026-11-01",
+    "build_mode": "reused",
+    "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+  },
+  "corpus": {
+    "law_titles": 402,
+    "article_entries": 27606,
+    "unique_articles": 27606
+  },
+  "coverage": {
+    "samples": 14,
+    "expected_articles_total": 25,
+    "expected_articles_in_corpus": 11,
+    "expected_articles_missing": 14,
+    "coverage_rate": 0.44,
+    "descriptive_segments_without_article_number": 6
+  },
+  "recall": {
+    "judged_pairs": 11,
+    "hit_at_1": 0,
+    "hit_at_3": 1,
+    "hit_at_5": 1,
+    "hit_at_10": 1,
+    "recall_at_1": 0.0,
+    "recall_at_3": 0.0909,
+    "recall_at_5": 0.0909,
+    "recall_at_10": 0.0909,
+    "mrr": 0.0455,
+    "production_top_k": 3
+  },
+  "self_retrieval": {
+    "probes": 6,
+    "self_hit_at_1": 4
+  },
+  "cases": [
+    {
+      "id": "RS-01",
+      "expected_articles": 4,
+      "expected_articles_in_corpus": 3,
+      "expected_articles_missing": 1,
+      "descriptive_segments": 0,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        },
+        {
+          "basis_title": "民法典",
+          "article_number": "第一千一百六十五条",
+          "hit_position": null
+        },
+        {
+          "basis_title": "民法典",
+          "article_number": "第一千二百一十三条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-02",
+      "expected_articles": 2,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 1,
+      "descriptive_segments": 0,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": 2
+        }
+      ]
+    },
+    {
+      "id": "RS-03",
+      "expected_articles": 1,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 0,
+      "descriptive_segments": 1,
+      "hits": [
+        {
+          "basis_title": "民法典",
+          "article_number": "第四百九十六条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-04",
+      "expected_articles": 1,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 0,
+      "descriptive_segments": 0,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-06",
+      "expected_articles": 1,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 0,
+      "descriptive_segments": 1,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-07",
+      "expected_articles": 1,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 0,
+      "descriptive_segments": 1,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-08",
+      "expected_articles": 4,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 3,
+      "descriptive_segments": 0,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-09",
+      "expected_articles": 3,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 2,
+      "descriptive_segments": 0,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-10",
+      "expected_articles": 1,
+      "expected_articles_in_corpus": 1,
+      "expected_articles_missing": 0,
+      "descriptive_segments": 1,
+      "hits": [
+        {
+          "basis_title": "保险法",
+          "article_number": "第十七条",
+          "hit_position": null
+        }
+      ]
+    },
+    {
+      "id": "RS-11",
+      "expected_articles": 1,
+      "expected_articles_in_corpus": 0,
+      "expected_articles_missing": 1,
+      "descriptive_segments": 0,
+      "hits": []
+    },
+    {
+      "id": "RS-12",
+      "expected_articles": 2,
+      "expected_articles_in_corpus": 0,
+      "expected_articles_missing": 2,
+      "descriptive_segments": 0,
+      "hits": []
+    },
+    {
+      "id": "RS-13",
+      "expected_articles": 2,
+      "expected_articles_in_corpus": 0,
+      "expected_articles_missing": 2,
+      "descriptive_segments": 0,
+      "hits": []
+    },
+    {
+      "id": "RS-14",
+      "expected_articles": 2,
+      "expected_articles_in_corpus": 0,
+      "expected_articles_missing": 2,
+      "descriptive_segments": 0,
+      "hits": []
+    },
+    {
+      "id": "RS-15",
+      "expected_articles": 0,
+      "expected_articles_in_corpus": 0,
+      "expected_articles_missing": 0,
+      "descriptive_segments": 2,
+      "hits": []
+    }
+  ],
+  "method": {
+    "queries": "仓库 scripts/w12_risk_clause_bench.py 的 14 条公开司法/监管样本 clause_quote",
+    "gold": "同文件 basis 中写明的法律名称与条号；只给名称不给条号的段落记为不可判定",
+    "retriever": "生产同一条 LawRetriever.search（HashingVectorizer 字符 2-4gram + bigram 重合闸门）",
+    "top_k_probe": 10,
+    "production_top_k": 3,
+    "note": "只读评测；未重建索引；未改任何产品代码"
+  },
+  "limits": [
+    "样本仅 14 条、可判定 gold 仅 11 对，结论是有限样本下的观测，不作一般化推断",
+    "gold 来自公开文书的法条依据描述，与我们系统的检索输入形态不完全等同",
+    "语料缺失的法条（部门规章、司法解释）无法进入召回统计，只计覆盖率"
+  ]
+}
