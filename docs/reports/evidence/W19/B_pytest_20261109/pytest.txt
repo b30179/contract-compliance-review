@@ -1,0 +1,34 @@
+....................................................................................................................... [ 12%]
+.............................................. [ 17%]
+................................................................ [ 24%]
+........................................................................ [ 32%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+............F...................................................................................................................................................................................................... [ 77%]
+.......................................................... [ 83%]
+...................................... [ 87%]
+.................................................................................................................                           [100%]
+================================== FAILURES ===================================
+___ LLMTests.test_anthropic_usage_preserves_actual_counts_and_unknown_total ___
+
+self = <test_w3_llm.LLMTests testMethod=test_anthropic_usage_preserves_actual_counts_and_unknown_total>
+
+    def test_anthropic_usage_preserves_actual_counts_and_unknown_total(self):
+        config = self.anthropic_config()
+        result = self.adviser(self.anthropic_response(), config=config).advise(fixture_result())
+        self.assertEqual(result["usage"], {"prompt_tokens": 123, "completion_tokens": 456, "total_tokens": None})
+        self.assertEqual(result["provider_usage"]["cache_read_input_tokens"], 200)
+        self.assertIn("新增输入", result["usage_scope"])
+        self.assertNotIn("fixture-private-thought", json.dumps(result))
+        self.assertNotIn("private-signature", render_advisory_markdown(result))
+        record = json.loads((config.ledger_dir / "request-1.json").read_text(encoding="utf-8"))
+        self.assertEqual(record["configured_protocol"], "anthropic")
+>       self.assertEqual(record["provider_usage"]["output_tokens"], 456)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'provider_usage'
+
+tests\test_w3_llm.py:378: KeyError
+=========================== short test summary info ===========================
+FAILED tests/test_w3_llm.py::LLMTests::test_anthropic_usage_preserves_actual_counts_and_unknown_total
+1 failed, 936 passed, 261 subtests passed in 253.22s (0:04:13)

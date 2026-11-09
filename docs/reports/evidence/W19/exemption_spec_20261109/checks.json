@@ -1,0 +1,3455 @@
+{
+  "input_pdfs": {
+    "caixin": {
+      "url": "https://life.hnchasing.com/assets/content/file/20250915/1757919003537074119.pdf",
+      "pdf_sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af",
+      "sections": 29,
+      "included_in_w13": true
+    },
+    "cpic": {
+      "url": "https://www.psbc.com/cn/grfw/tzlc/bx/hlwbxxxpl/cpfwgg/202509/P020250904609359268870.pdf",
+      "pdf_sha256": "578e752ec38588c410cce00c9c069d254a7b97159c05047e8d07078862431377",
+      "sections": 24,
+      "included_in_w13": true
+    },
+    "junlong": {
+      "url": "https://upload-1302155418.cos.ap-guangzhou.myqcloud.com/pdf/2026/05/23/1779530236458119442_iX.pdf",
+      "pdf_sha256": "a162079d5a295fc9108d451d18d6d91a8be2ead5b97511d47e9c688d4233394c",
+      "sections": 3,
+      "included_in_w13": true
+    },
+    "sunshine": {
+      "url": "https://main.citiccardcdn.citicbank.com/tc/baoxian/yangguangrenshou/ikebaoquan01.pdf",
+      "pdf_sha256": "10bcfb512bcd845ccfe0890c9247caabf0a04cf403fed236d72fb9d11ff23615",
+      "sections": 45,
+      "included_in_w13": false
+    },
+    "tongfang": {
+      "url": "https://market.cmbchina.com/ccard/bx/pdf/tongfang/product23_1.pdf",
+      "pdf_sha256": "e802ff6b47593f3143b944a16028643d8f7623ee9ba3e98f29bf16bf7ff37f4e",
+      "sections": 61,
+      "included_in_w13": true
+    }
+  },
+  "code_sha256": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9",
+  "combination_filters": {
+    "current": [],
+    "wide": [],
+    "heading": [
+      "exemption_heading"
+    ],
+    "common_contexts": [
+      "outside_common_contexts"
+    ],
+    "notice": [
+      "without_notice_language"
+    ],
+    "explicit_actor": [
+      "explicit_own_denial"
+    ],
+    "context_actor": [
+      "outside_common_contexts",
+      "explicit_own_denial"
+    ],
+    "context_notice_actor": [
+      "outside_common_contexts",
+      "without_notice_language",
+      "explicit_own_denial"
+    ],
+    "including_accident_notice": [
+      "outside_common_contexts",
+      "without_notice_language",
+      "explicit_own_denial",
+      "outside_accident_notice"
+    ],
+    "including_heading": [
+      "outside_common_contexts",
+      "without_notice_language",
+      "explicit_own_denial",
+      "outside_accident_notice",
+      "exemption_heading"
+    ]
+  },
+  "rows": [
+    {
+      "id": "caixin::合同构成",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "合同构成",
+      "heading": "other",
+      "text_sha256": "2c36e99eca70a3c4762c2650d9280c4819cc0d55bf645ddc54147c8ead03377c",
+      "characters": 72,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::投保范围",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "投保范围",
+      "heading": "other",
+      "text_sha256": "5eba2d83b0c2cf2e2dc7e41c1d8da73d0d5724547ff954bc2ff2bb60f73f3608",
+      "characters": 98,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::合同成立与生效",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "合同成立与生效",
+      "heading": "other",
+      "text_sha256": "9aee02cdc5eb9fa419cdfaf132a02fe2ca3b6a2916a9ed0e13a2e07046421e0e",
+      "characters": 150,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::保险期间",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保险期间",
+      "heading": "other",
+      "text_sha256": "f1c99fad03f107692826f6f5a9c58b2f15abdf33f19c1d2a8287b5a5f083d1b9",
+      "characters": 107,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::犹豫期",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "犹豫期",
+      "heading": "other",
+      "text_sha256": "5d035aa4a65923957e333b2c06080aa0e358d32acee896623fc3afac4a21b82e",
+      "characters": 200,
+      "whole_row_contexts": [
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            176,
+            183
+          ],
+          "contexts": [
+            "cooling_off"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "caixin::基本保险金额",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "基本保险金额",
+      "heading": "other",
+      "text_sha256": "7e61557b97d00f9c6686c73c060dfe8053d529cc9c7dfd40c5635053d9b3d284",
+      "characters": 72,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::现金价值",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "现金价值",
+      "heading": "other",
+      "text_sha256": "cc8edc6b06e4a804718175024e7d2b0d6e3f6e81027afa65f6b452cee0c9912e",
+      "characters": 85,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::保险责任",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保险责任",
+      "heading": "other",
+      "text_sha256": "78b7e07b1ca5390a25843c0898056f8e4cdff8da0c40e819cd2072758d9dbedf",
+      "characters": 2170,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            568,
+            581
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        },
+        {
+          "span": [
+            756,
+            769
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        },
+        {
+          "span": [
+            936,
+            949
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caixin::责任免除",
+      "group": "anchors",
+      "source": "caixin",
+      "title": "责任免除",
+      "heading": "exemption",
+      "text_sha256": "f6cd7d5d81f654b13d26688f2d801566a003c7e719f54fd9fee9159acfdc39ff",
+      "characters": 826,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            26,
+            39
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        },
+        {
+          "span": [
+            497,
+            510
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caixin::保险费的支付",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保险费的支付",
+      "heading": "other",
+      "text_sha256": "995607441d070983d966f41ad8bd1a1ac9e93cadb55babdf4f6af948b398133b",
+      "characters": 123,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::宽限期",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "宽限期",
+      "heading": "other",
+      "text_sha256": "645c7175310e7a0220362f7ba8deba3cb179a6ecfdb02d407d666d39e66d9e4a",
+      "characters": 166,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::受益人",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "受益人",
+      "heading": "other",
+      "text_sha256": "aa34b24ab799eebc0c4c9090c4280909ea2b4d38eb3d69213fe590392be39e25",
+      "characters": 531,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::保险事故通知",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保险事故通知",
+      "heading": "other",
+      "text_sha256": "b07ee6f522c98c18cd955b35b9542f9bff026543414fea9110c9ddb6968d0409",
+      "characters": 164,
+      "whole_row_contexts": [
+        "accident_notice"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::诉讼时效",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "诉讼时效",
+      "heading": "other",
+      "text_sha256": "3c8dd562ef8aaaccfa5ff0187961e6ec3a972d6d8f9786b8b855839ecc97b830",
+      "characters": 171,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::保险金申请",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保险金申请",
+      "heading": "other",
+      "text_sha256": "c614d5a43dac6859b96925a4eacbbffddf2300e7f12a9c10e4de3c5121b62ec9",
+      "characters": 470,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::保险金给付",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保险金给付",
+      "heading": "other",
+      "text_sha256": "c79bdd2695996e68c5c2fd79815984663844b5816469eb97ad31a146cc0b542b",
+      "characters": 395,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::宣告死亡处理",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "宣告死亡处理",
+      "heading": "other",
+      "text_sha256": "76b76c6b1b85f7f36a685ad886fcbe5acc122eca1f5bd48d37ac8d067014caca",
+      "characters": 159,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::保单质押贷款",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "保单质押贷款",
+      "heading": "other",
+      "text_sha256": "96b37f6f93296904f024160c62d5b09d8160a7abcf97f572d7517e578277f9a1",
+      "characters": 341,
+      "whole_row_contexts": [
+        "suspension",
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::合同内容变更",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "合同内容变更",
+      "heading": "other",
+      "text_sha256": "448d41593c56d7484227e5a561b36a543b589f20d1d274a5bd47207b33727940",
+      "characters": 68,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::效力中止与恢复",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "效力中止与恢复",
+      "heading": "other",
+      "text_sha256": "d1bb6c39740438b410679e3e78f75116529dc892eec343784d385b71bfa81496",
+      "characters": 188,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            13,
+            20
+          ],
+          "contexts": [
+            "suspension"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "caixin::您解除合同的手续及风险",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "您解除合同的手续及风险",
+      "heading": "other",
+      "text_sha256": "f1e26f3f5f073b046a8744428d5a91030d9321481593c36b26c2fea6398e6c2e",
+      "characters": 168,
+      "whole_row_contexts": [
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::明确说明与如实告知",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "明确说明与如实告知",
+      "heading": "other",
+      "text_sha256": "5b556950e1109a217e3050adebd32ebc9ebeab39ef79d6b8f4933ef14889bbb2",
+      "characters": 380,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "conditional_nonperformance",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            28,
+            34
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "conditional_nonperformance",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        },
+        {
+          "span": [
+            292,
+            299
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        },
+        {
+          "span": [
+            362,
+            369
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "caixin::年龄性别错误的处理",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "年龄性别错误的处理",
+      "heading": "other",
+      "text_sha256": "14695597729de5056698a6339933b46839da5be1446ec8953ddc9e66043337c1",
+      "characters": 355,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::本公司合同解除权的限制",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "本公司合同解除权的限制",
+      "heading": "other",
+      "text_sha256": "7a35fdc65ec10c0f82f462e8bdd72f4898e21e43f226b476f71d357e0f24d37b",
+      "characters": 143,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::未还款项",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "未还款项",
+      "heading": "other",
+      "text_sha256": "6f6dac1f916abf7b3a2ed7a176cd80d8219349a6f5ba96c5f234ca4fca50a552",
+      "characters": 69,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::联系方式变更",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "联系方式变更",
+      "heading": "other",
+      "text_sha256": "6dcee57a384f9047bed8f83ee20942dba368fe28ca516ffd3f9ac368dd3b9900",
+      "characters": 118,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::争议处理",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "争议处理",
+      "heading": "other",
+      "text_sha256": "b86591ec415b26721076aba6424f7bdad05b6162578d6965d407ad2a2c1bb107",
+      "characters": 120,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::释义",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "释义",
+      "heading": "other",
+      "text_sha256": "741f23d381ecf17bb510c4a2f402cb4ab2e168b1545b59e212ae7be5040e2cf8",
+      "characters": 5215,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "caixin::基本日常生活活动包括：",
+      "group": "insurance_controls",
+      "source": "caixin",
+      "title": "基本日常生活活动包括：",
+      "heading": "other",
+      "text_sha256": "c1bbac281b08d4f249fb60583a906fedd66effedd8f8c3de39f5a03485933aed",
+      "characters": 1648,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "f51687dcd431fc86c16c2dfa8727ff454614fb69197501aa997de4a53f802f73",
+      "characters": 216,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::犹豫期",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "犹豫期",
+      "heading": "other",
+      "text_sha256": "f356793535659062c68a708bc69e47286fe4eb6d1baa9ebc73988c235958e6e6",
+      "characters": 9,
+      "whole_row_contexts": [
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::其他免责条款",
+      "group": "other_w13_positives",
+      "source": "cpic",
+      "title": "其他免责条款",
+      "heading": "exemption",
+      "text_sha256": "2d5dea4f1f15ee2adc235a0c13365d664b965651e20d5692ef5153c023505dc2",
+      "characters": 8,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::诉讼时效",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "诉讼时效",
+      "heading": "other",
+      "text_sha256": "49261c067e36c77db9aa37fd88602324e1fd7a33f4a127850f929fd34c064c0e",
+      "characters": 8,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::宽限期",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "宽限期",
+      "heading": "other",
+      "text_sha256": "0968ff17d19351f12606456421f5656695cbcb624b7a6b65067f9a221a4ad804",
+      "characters": 8,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::保险费自动垫交",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "保险费自动垫交",
+      "heading": "other",
+      "text_sha256": "a8ed7bc88cbcec2bb16a355df7528164489e2a281b3f9238e8814e4921407632",
+      "characters": 13,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::效力中止与恢复",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "效力中止与恢复",
+      "heading": "other",
+      "text_sha256": "1b469a46983c77fa53305ce46c2c72451578f8aa12f12ab3c6120a8a1d564e61",
+      "characters": 6,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::您解除合同的手续及风险",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "您解除合同的手续及风险",
+      "heading": "other",
+      "text_sha256": "c82831d7e8a40d63293914696bfb01750129c3aa980309494aa75c9fbac2aa6c",
+      "characters": 13,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::本公司合同解除权的限制",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "本公司合同解除权的限制",
+      "heading": "other",
+      "text_sha256": "1647330aa3953653ebf42674da263f71dadefeab5ee9b88613fc65624c508b12",
+      "characters": 11,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::特别约定",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "特别约定",
+      "heading": "other",
+      "text_sha256": "11d9309e6c3be31e0093c3d59215586d876060831e27e628f1e8d621ea43fdf0",
+      "characters": 5,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::情形复杂",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "情形复杂",
+      "heading": "other",
+      "text_sha256": "cc78efa9f448aeea0b4ba0a517811602dcda95f5b01694aa2934ef847012762b",
+      "characters": 261,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::合同成立与生",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "合同成立与生",
+      "heading": "other",
+      "text_sha256": "f72664f3de12000ce2d736e21598226f9c9847ef1c64a907fddc24fc3428eb76",
+      "characters": 2534,
+      "whole_row_contexts": [
+        "suspension",
+        "cooling_off",
+        "accident_notice"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            383,
+            390
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        },
+        {
+          "span": [
+            2382,
+            2389
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        },
+        {
+          "span": [
+            2429,
+            2448
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "cpic::受益人 (1)身故保险金受益人",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "受益人 (1)身故保险金受益人",
+      "heading": "other",
+      "text_sha256": "838534f27c8d8bbee81466338990044e3f6f8bbb5d5b24b5edaac9eaf82dc514",
+      "characters": 2835,
+      "whole_row_contexts": [
+        "suspension",
+        "cooling_off",
+        "accident_notice"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::保险费自动垫",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "保险费自动垫",
+      "heading": "other",
+      "text_sha256": "284c90102701f9bf8afc7aadd8766bac7458c69635c48e0b30534ecb583aa1d5",
+      "characters": 374,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::效力中止与恢",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "效力中止与恢",
+      "heading": "other",
+      "text_sha256": "f09a7520e564cded6a6496f491ed9e30fb952b761ed6eeea212f17ae00b2de55",
+      "characters": 177,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            15,
+            22
+          ],
+          "contexts": [
+            "suspension"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "cpic::您解除合同的",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "您解除合同的",
+      "heading": "other",
+      "text_sha256": "1116ecf413b710a2ce16a0f62dfd833c72678f91f136f99442e29761b87bb3d7",
+      "characters": 175,
+      "whole_row_contexts": [
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::明确说明与如",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "明确说明与如",
+      "heading": "other",
+      "text_sha256": "fe26502592afa12696bfa2e42ba4e793fddd42bdef17c489aaacc7fb590d3e17",
+      "characters": 358,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "conditional_nonperformance",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            33,
+            39
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "conditional_nonperformance",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        },
+        {
+          "span": [
+            270,
+            277
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        },
+        {
+          "span": [
+            339,
+            346
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "cpic::本公司合同解",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "本公司合同解",
+      "heading": "other",
+      "text_sha256": "ba8ff905577a8501ed72e992040a525e1615136ba6681db10ee86625b3040062",
+      "characters": 172,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "duty_or_notice",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::年龄性别错误",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "年龄性别错误",
+      "heading": "other",
+      "text_sha256": "e8aa6f3618f5ed55e231e1addaa8c78a2a470a366200e22f31e2b4416266b791",
+      "characters": 970,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::合同生效日对",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "合同生效日对",
+      "heading": "other",
+      "text_sha256": "2467c08b277ef2506f0a56272939ec0049f912a9e5dd62858b438ff4038c2a11",
+      "characters": 61,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::保险费约定支",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "保险费约定支",
+      "heading": "other",
+      "text_sha256": "4531b0085f687d091d282ab4a77b9af6c22377dbd30cb097ec89af1a2e5fa40b",
+      "characters": 1106,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::特定客运交通",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "特定客运交通",
+      "heading": "other",
+      "text_sha256": "e5483a2236161c2bef4d7da36082c6c499d07a466a3a3b7852902e6105b081bb",
+      "characters": 928,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::无合法有效驾",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "无合法有效驾",
+      "heading": "other",
+      "text_sha256": "738dd994426ddcd43320794540991752528295fc0a5a099418265f636dbe8294",
+      "characters": 128,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "cpic::无合法有效行",
+      "group": "insurance_controls",
+      "source": "cpic",
+      "title": "无合法有效行",
+      "heading": "other",
+      "text_sha256": "9f4057ecad272593103ee7d1663607b285cd7f4100f65807e3818a76f8cee170",
+      "characters": 690,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "junlong::",
+      "group": "insurance_controls",
+      "source": "junlong",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "3efb8427de61a43c5a22b3417d6f12bb01ffd0de7baa7e1beb4854a471b76f2f",
+      "characters": 115,
+      "whole_row_contexts": [],
+      "whole_row_notice": "duty_or_notice",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            34,
+            41
+          ],
+          "contexts": [],
+          "notice": "duty_or_notice",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "junlong::责任免除",
+      "group": "anchors",
+      "source": "junlong",
+      "title": "责任免除",
+      "heading": "exemption",
+      "text_sha256": "53eefe62d99027c7ba5505f057089aca5b22170ba65b833053df0b9065704538",
+      "characters": 486,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            24,
+            37
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "junlong::其它免责或重大利害关系条款",
+      "group": "insurance_controls",
+      "source": "junlong",
+      "title": "其它免责或重大利害关系条款",
+      "heading": "other",
+      "text_sha256": "d753752d0997bf33f39e1f7c71436f1bf0d677b09ca9769511d85d806f8f4dbc",
+      "characters": 61,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            8,
+            28
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "tongfang::",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "7b7a5ed577c8ad17da59963719aac71effae57e1bef98f1b9b798407ad113bd0",
+      "characters": 163,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::犹豫期#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "犹豫期",
+      "heading": "other",
+      "text_sha256": "e7e8de6b57bfad717a2ae32b2e3f91681d32a2fe2f8bf24f0f35ea265420ee09",
+      "characters": 9,
+      "whole_row_contexts": [
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::责任免除#1",
+      "group": "other_w13_positives",
+      "source": "tongfang",
+      "title": "责任免除",
+      "heading": "exemption",
+      "text_sha256": "e5638ee378edc6f6cfdac184d9b246f3de8b2be84bbcfb4712cc7baa3d86a646",
+      "characters": 8,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::宣告死亡处理#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "宣告死亡处理",
+      "heading": "other",
+      "text_sha256": "13d65a22029128e7a3e20aaa1bf8384b5c3f25fa22d18b1b3be25ac2b558ab45",
+      "characters": 8,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::宽限期#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "宽限期",
+      "heading": "other",
+      "text_sha256": "9ec7e2758cc8e96c7686b5b1caf57a58f17a90daf93804fa9113b257fa146292",
+      "characters": 8,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险费自动垫交#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险费自动垫交",
+      "heading": "other",
+      "text_sha256": "60748c2e5fb454a21130c9f2e27edab838e2d0e0a6cbccc5c9da56cf0accbb71",
+      "characters": 12,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::效力恢复#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "效力恢复",
+      "heading": "other",
+      "text_sha256": "4fc67cff51510cf32617a7274b51b89f079a14a7eb8108e36a6157a3832985f3",
+      "characters": 6,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::您解除合同的手续及风",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "您解除合同的手续及风",
+      "heading": "other",
+      "text_sha256": "59dbc6d9cd19a21269793f8d6f1cae15cbc2c876292dfd0b7a2fc9c1e7859e11",
+      "characters": 8,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::我们合同解除权的限制#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "我们合同解除权的限制",
+      "heading": "other",
+      "text_sha256": "7e40042438fcb31fe40b6fe4b8789d9783c45e02e6dfb9be6b1fce3b7a913e3e",
+      "characters": 11,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::争议处理#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "争议处理",
+      "heading": "other",
+      "text_sha256": "41c50fe611d22715d969a01f3e5e76679fad795b1f9050b225a9fef03c2a58c9",
+      "characters": 40,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::借款利率#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "借款利率",
+      "heading": "other",
+      "text_sha256": "d993498929035f0c6f2f7d2daee2e20d88bde1c7c186ef1a1ec17957aa313b73",
+      "characters": 96,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::合同构成",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "合同构成",
+      "heading": "other",
+      "text_sha256": "b27bcdd5ab1ed60824710e08ec0360d4f5501ab04461f9a382a20897efd8cd47",
+      "characters": 146,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::投保范围",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "投保范围",
+      "heading": "other",
+      "text_sha256": "adbbe0e8ba8e412bc233d593950833c322bf1e830b769c2d839b6d6f1aa75935",
+      "characters": 34,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::合同成立与生效",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "合同成立与生效",
+      "heading": "other",
+      "text_sha256": "76e663218c027e1aea8009a903337e027774a6e310c49280c4c6c94ab78f47c8",
+      "characters": 174,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::犹豫期#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "犹豫期",
+      "heading": "other",
+      "text_sha256": "9ebe7852db77ff0b3c7aaf1ee690555c520d932a3870b302f60e69b934f92bfd",
+      "characters": 208,
+      "whole_row_contexts": [
+        "cooling_off"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            190,
+            197
+          ],
+          "contexts": [
+            "cooling_off"
+          ],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "tongfang::基本保险金额",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "基本保险金额",
+      "heading": "other",
+      "text_sha256": "7894fa8b3affd33abb43b0d94d4e3a93621a9db408e5fb5c8ca83a7df845c654",
+      "characters": 60,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险期间",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险期间",
+      "heading": "other",
+      "text_sha256": "c8f5c721df19df94170b47f4e7ef8cb2b45c96df28f9d88246f8bcc62578be44",
+      "characters": 92,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险责任",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险责任",
+      "heading": "other",
+      "text_sha256": "f834159a32e21e3121c329862de74b781f873bea7f84f2fa4dba36615fa211d3",
+      "characters": 21,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::.1 身故保险金",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": ".1 身故保险金",
+      "heading": "other",
+      "text_sha256": "0ba714d8f5796cfec39fad8a563c2cc67eb0597845811caf9233361b049b6d0c",
+      "characters": 73,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::.2 全残保险金",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": ".2 全残保险金",
+      "heading": "other",
+      "text_sha256": "0a6054c2ca3a0159fdad4ded985f5b127254141c4554b08dd6c6756aa57daad3",
+      "characters": 100,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::.3 满期保险金",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": ".3 满期保险金",
+      "heading": "other",
+      "text_sha256": "84996ed1c6f333203c44af6622893161ecaec6e0db4f25eac531ea25a72d521a",
+      "characters": 66,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::责任免除#2",
+      "group": "other_w13_positives",
+      "source": "tongfang",
+      "title": "责任免除",
+      "heading": "exemption",
+      "text_sha256": "1cf240cf70a92f79ff6ed4430cc2cdd2bf5f12f37ffdfccb49ed9ad170d418c1",
+      "characters": 456,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::受益人",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "受益人",
+      "heading": "other",
+      "text_sha256": "400ebcd1aa82104349f5eec1694925fd957ba3602063cd8788d1964ee96272aa",
+      "characters": 449,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险事故通知",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险事故通知",
+      "heading": "other",
+      "text_sha256": "babac27aa7c3d18a53cd4a66305186026995e2c19779890580fbdc30632f8cf7",
+      "characters": 173,
+      "whole_row_contexts": [
+        "accident_notice"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            95,
+            106
+          ],
+          "contexts": [
+            "accident_notice"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": [
+            "受益人",
+            "被保险人"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tongfang::保险金申请",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险金申请",
+      "heading": "other",
+      "text_sha256": "adffe2e82fec2a93bbe37bd08fbde25ca7dc6fb7a44df81175d4a3c00d2c8030",
+      "characters": 40,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::.1 身故保险金申请",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": ".1 身故保险金申请",
+      "heading": "other",
+      "text_sha256": "52f6cab5099736da5629e1d3a03a136713232a1967684a6246cab1d9284432ba",
+      "characters": 143,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::.2 全残保险金申请",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": ".2 全残保险金申请",
+      "heading": "other",
+      "text_sha256": "8258fe6de4e904a2497b1605e54862b73db7689c79c92fc66f04be8a37090ca2",
+      "characters": 177,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::.3 满期保险金申请",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": ".3 满期保险金申请",
+      "heading": "other",
+      "text_sha256": "8205248be241aed3c61f65184b99b811b926620cfd318c5b5ba5316b330c3c40",
+      "characters": 192,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险金给付",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险金给付",
+      "heading": "other",
+      "text_sha256": "3a77fe52e4bc2c5644c501c60da84b1b2d0e3fffc60eede4d31121f2961b4677",
+      "characters": 307,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::诉讼时效",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "诉讼时效",
+      "heading": "other",
+      "text_sha256": "094852f7c9217d14af027ebc0a99000bc31635269d421b49d3d6ea78a2c648cb",
+      "characters": 52,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::宣告死亡处理#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "宣告死亡处理",
+      "heading": "other",
+      "text_sha256": "e9788477124a775f7199aca8c1f220fa8b263bc8ef7870a2f470e2ea78b2d494",
+      "characters": 125,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险费的交纳",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险费的交纳",
+      "heading": "other",
+      "text_sha256": "e8b468c9fb6e923ffafae2e651a69b3f05237e9e61d9875b7e1312cf016c9ea8",
+      "characters": 109,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::宽限期#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "宽限期",
+      "heading": "other",
+      "text_sha256": "f8af40e595a96f1737808f86d45b5caf77a1427e8c0bda2c40fde60ef51cf3f5",
+      "characters": 172,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::现金价值#1",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "现金价值",
+      "heading": "other",
+      "text_sha256": "76aa4269c8615cd70c1f6576ac81091e7f26079d64f50dfce4e7875c34e28d83",
+      "characters": 25,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保单借款",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保单借款",
+      "heading": "other",
+      "text_sha256": "9772fda83db8d875c2e1b57594977fef8a252e09d024e3796de206380e898ed0",
+      "characters": 335,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险费自动垫交#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险费自动垫交",
+      "heading": "other",
+      "text_sha256": "37b1257ceea53c64ddbdfaecd135d971dbd77119a8925f6a6402c2d56aab8a35",
+      "characters": 286,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::效力中止",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "效力中止",
+      "heading": "other",
+      "text_sha256": "b72176c371e028f92b63f0917e10979ea5e38165bd1b8e21b1d6f3dee3a871be",
+      "characters": 43,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::效力恢复#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "效力恢复",
+      "heading": "other",
+      "text_sha256": "7e6d5c0ac09fd346e0b24e200789137c0515018e9c7c0fa1ee41862b398ab5d0",
+      "characters": 216,
+      "whole_row_contexts": [
+        "suspension"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::您解除合同的手续及风险",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "您解除合同的手续及风险",
+      "heading": "other",
+      "text_sha256": "54ea41b805db8dc0c0804cff107e14d2b6f05be426553b4109d3394da693d391",
+      "characters": 184,
+      "whole_row_contexts": [
+        "cooling_off",
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::明确说明与如实告知",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "明确说明与如实告知",
+      "heading": "other",
+      "text_sha256": "1b598324daf98c1e071626065f12f32887775880951efeb1208bca13c5085b5b",
+      "characters": 155,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "conditional_nonperformance",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            28,
+            34
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "conditional_nonperformance",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "tongfang::不如实告知的后果",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "不如实告知的后果",
+      "heading": "other",
+      "text_sha256": "883b1605279b2fd34a6e036cfb26f737cf9d0e1620a0e97cf4e7310690bf769f",
+      "characters": 306,
+      "whole_row_contexts": [
+        "explanation_or_disclosure"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            193,
+            204
+          ],
+          "contexts": [
+            "explanation_or_disclosure"
+          ],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "我们",
+          "denied_object": "给付",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "tongfang::我们合同解除权的限制#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "我们合同解除权的限制",
+      "heading": "other",
+      "text_sha256": "6585a8f6db38d4d222b28f76b2c3b0946b402df4a34fc138cd34d6714321ebb2",
+      "characters": 96,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::年龄性别错误",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "年龄性别错误",
+      "heading": "other",
+      "text_sha256": "dbd423043bb4ec191ba1eaa61dcf2ae9b9da518a470356d82613f22de297f961",
+      "characters": 312,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::合同内容变更",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "合同内容变更",
+      "heading": "other",
+      "text_sha256": "a58a6fba3f46b5bc07735b7873975bebea9e87782a5191656ea17b407ea1e4aa",
+      "characters": 86,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::基本保险金额的变更",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "基本保险金额的变更",
+      "heading": "other",
+      "text_sha256": "0f80c4865dceb5b22ba196f8090b7acfaa5f6c3daf672ce5f29a0f9bb103d27e",
+      "characters": 284,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::通讯方式变更",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "通讯方式变更",
+      "heading": "other",
+      "text_sha256": "12e2ae3e65b14cc8695ab65d985b6994f78d88f3e1800578716b679ff132dd8a",
+      "characters": 77,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保险事故鉴定",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保险事故鉴定",
+      "heading": "other",
+      "text_sha256": "d01aef5a410c338d38a461177bcf902a5ba0fe10afc45321963c4bcb2af1c5c4",
+      "characters": 39,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::争议处理#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "争议处理",
+      "heading": "other",
+      "text_sha256": "50b535175cceb975af6854b606d1d6d8a02a998f2227e581dbe517ed59309c0f",
+      "characters": 170,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::投保年龄",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "投保年龄",
+      "heading": "other",
+      "text_sha256": "d74830d60200aa2f3f2d4810452d8c296297f3e6da04099231de0e848dfb5d9d",
+      "characters": 23,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::周岁",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "周岁",
+      "heading": "other",
+      "text_sha256": "0d3fca7bbc33e4473f860211c7f17e38b549ea537cf882d2b810365ae84db1ba",
+      "characters": 118,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保单周年日",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保单周年日",
+      "heading": "other",
+      "text_sha256": "a0020233b551641126d48b4720c90a20fc5764c0c8758e852d2fb062c0114d5d",
+      "characters": 59,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::保单年度",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "保单年度",
+      "heading": "other",
+      "text_sha256": "d9955df243a67c3c7020ea9c3a527274f3131d1ae9a2fc86df8c036a6bcc63f2",
+      "characters": 41,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::已交纳保险费年度数",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "已交纳保险费年度数",
+      "heading": "other",
+      "text_sha256": "c3beff49826f41e5607a2342c4e31c9af3a7252c5dad0fdf1440102e1f7d8efc",
+      "characters": 130,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::全残",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "全残",
+      "heading": "other",
+      "text_sha256": "db0ca7bd1597096240ba755de0114615ae774cbd672aba1947826cdab97ecf7c",
+      "characters": 53,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::毒品",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "毒品",
+      "heading": "other",
+      "text_sha256": "df36dce9d184325bd154d248d4101a51a523769536184acb0356eab3f90e6964",
+      "characters": 108,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::酒后驾驶",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "酒后驾驶",
+      "heading": "other",
+      "text_sha256": "d41b4e9e69e3b532400a67d5a2f1cf76450aee973a329788cefe4304090954e3",
+      "characters": 90,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::无合法有效驾驶证驾驶",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "无合法有效驾驶证驾驶",
+      "heading": "other",
+      "text_sha256": "c40e492e809ce319457b30c77369b37fd78724512c508c6138b7acdb11ebe6fe",
+      "characters": 100,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::无有效行驶证",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "无有效行驶证",
+      "heading": "other",
+      "text_sha256": "31cd031663cf227d08ae322b2e5226dcb17ce520f0492af0ed514cd0769d0344",
+      "characters": 48,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::现金价值#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "现金价值",
+      "heading": "other",
+      "text_sha256": "f50f03cff58bd5fd250ebfe10331909a89ae5988eefbe4fcf34452d5b6467b4c",
+      "characters": 45,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::利息",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "利息",
+      "heading": "other",
+      "text_sha256": "2904ca23a5eb292194dc82764b428b5a9b71e0032b558a6e8fe99d904c0e5072",
+      "characters": 9,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "tongfang::借款利率#2",
+      "group": "insurance_controls",
+      "source": "tongfang",
+      "title": "借款利率",
+      "heading": "other",
+      "text_sha256": "a96b470a0d6cc38be48b7fe03f8a93cc05f59506fdfe541abb3c7ca8c806440b",
+      "characters": 69,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-01",
+      "group": "other_w13_positives",
+      "source": "https://nyzy.hncourt.gov.cn/public/detail.php?id=36988",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "characters": 21,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            6,
+            20
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "RS-02",
+      "group": "anchors",
+      "source": "https://lanzhou.chinagscourt.gov.cn/Show/98734",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+      "characters": 38,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            2,
+            35
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "mention_or_unclear",
+          "actor": null,
+          "denied_object": null,
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "RS-03",
+      "group": "anchors",
+      "source": "https://www.thepaper.cn/newsDetail_forward_32662124",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+      "characters": 35,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            30,
+            35
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "保险人",
+          "denied_object": "赔偿",
+          "counterparty_terms": [
+            "被保险人"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RS-04",
+      "group": "anchors",
+      "source": "https://hnlyxfy.hncourt.gov.cn/public/detail.php?id=276",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+      "characters": 19,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            14,
+            19
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "保险公司",
+          "denied_object": "赔偿",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "RS-06",
+      "group": "other_w13_positives",
+      "source": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+      "characters": 25,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-07",
+      "group": "anchors",
+      "source": "https://tbxfy.hncourt.gov.cn/public/detail.php?id=3795",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+      "characters": 41,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            36,
+            41
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "explicit_own_denial",
+          "actor": "保险公司",
+          "denied_object": "赔付",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "RS-09",
+      "group": "anchors",
+      "source": "http://lylzqfy.sdcourt.gov.cn/lcgtfy/375040/375041/4442835/index.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "characters": 27,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": [
+        {
+          "span": [
+            20,
+            27
+          ],
+          "contexts": [],
+          "notice": "absent",
+          "role": "pronoun_denial",
+          "actor": "其",
+          "denied_object": "保险责任",
+          "counterparty_terms": []
+        }
+      ]
+    },
+    {
+      "id": "RS-10",
+      "group": "other_w13_positives",
+      "source": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+      "characters": 26,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-11",
+      "group": "other_w13_positives",
+      "source": "http://www.hnxfw.org.cn/anli/7706.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+      "characters": 57,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-12",
+      "group": "other_w13_positives",
+      "source": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+      "characters": 30,
+      "whole_row_contexts": [
+        "goods_returns"
+      ],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-13",
+      "group": "other_w13_positives",
+      "source": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+      "characters": 44,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-14",
+      "group": "other_w13_positives",
+      "source": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+      "characters": 83,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "RS-15",
+      "group": "other_w13_positives",
+      "source": "http://www.dachuan.gov.cn/xxgk-show-122184.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "78483578aaf048e9c1b990c50ba5d65d4bba08726833a7c3d5921863165a899e",
+      "characters": 106,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "CT-01",
+      "group": "w13_bench_controls",
+      "source": null,
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "1429933c99846ea34fb2e3f0908e26b641797a7f6990ccfeaa2f739d78383e7c",
+      "characters": 37,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "CT-02",
+      "group": "w13_bench_controls",
+      "source": null,
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "56ddf4cff7834ef70535710bd5c1903b085199911bddb7694680905d5983120e",
+      "characters": 30,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "CT-03",
+      "group": "w13_bench_controls",
+      "source": null,
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "0c5425e846613d50134c258ab55495637aee15f568c4d4bb846b7688490a458c",
+      "characters": 36,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "CT-04",
+      "group": "w13_bench_controls",
+      "source": null,
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "771449ce33446136710102e07c0a35fe366e2331d6bf5f72bccf42b025b05aea",
+      "characters": 40,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "CT-05",
+      "group": "w13_bench_controls",
+      "source": null,
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "b130c275f42ec64df6cda569e8bca5fac7f280c659982035f9af5135f1b83701",
+      "characters": 33,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "CT-06",
+      "group": "w13_bench_controls",
+      "source": null,
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "09bf8979f3eafbd27e310d304d0cb1081a3a77cfd30f82529af3ff7f1b2db090",
+      "characters": 23,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P01",
+      "group": "a_excerpts",
+      "source": "https://www.jsfy.gov.cn/article/57826.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "819c936f6fb53bf583f6f5a1e2183c5cb5400ebc0f45584c8082a1ce9eb0a189",
+      "characters": 23,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P02",
+      "group": "a_excerpts",
+      "source": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047503.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "78094bbea274721e496bb821925202a5b51166ec6397ae68b6d67acdea91220b",
+      "characters": 27,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P03",
+      "group": "a_excerpts",
+      "source": "https://zzfy.hncourt.gov.cn/public/detail.php?id=29611",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "21266040e4fe35a79626e75291c4f1b4464ec211d7f39f1411aa04c25a0c5d3e",
+      "characters": 37,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P04",
+      "group": "a_excerpts",
+      "source": "https://ggzyjyzx.tl.gov.cn/jyxx/003002/003002003/20261106/8426812d-2a09-458e-8908-445e79d8aa32.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "5edd9549ced45471998c8eb6ac93373ce3e24a9b742354bc0e6f0badf652af51",
+      "characters": 21,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P05",
+      "group": "a_excerpts",
+      "source": "https://zfcg.quanzhou.gov.cn/freecms/site/fujian/ggxx/info/7097998.html?noticeType=001054",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "3d8fe361607e36d87b3f97c630814d45d03a7eb32eaece6c02aea594a968ad8a",
+      "characters": 26,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P06",
+      "group": "a_excerpts",
+      "source": "https://jzcg.pbc.gov.cn/gpx-bid-file/000000001/gpx-tender/2024/6/19/2c96c7948d64e14801902f637e995857.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "c27b8bc2ef3e9bc972f20fd47636fd24716f0f33b1ca1746af111092d9afa399",
+      "characters": 27,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P07",
+      "group": "a_excerpts",
+      "source": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2407221812074803961.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "5b70ce59e89b92746945ee7166dbe5a164f5fc59fac8fa935610967f866e11b1",
+      "characters": 20,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-P08",
+      "group": "a_excerpts",
+      "source": "https://www.linshu.gov.cn/info/4647/239405.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "2f3f3f6188c1600f6a9dd71bd6d1b1f2a20238c5828ed9b52cccb2c3ef3377ed",
+      "characters": 24,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P01",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=a665438f-cf83-472e-9ecc-5c438450a0a3",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "7e31691432852fcc75c2adc6a55bd8d64a2a0cc3b2c32891cf9c17b7565110c4",
+      "characters": 22,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P02",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=082423f0-e9cb-41a2-b88c-bdc70b5619d8",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "afff722a98ce6806c053d13c2e263e4657796894fe5a5e870c623671d3265e31",
+      "characters": 34,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P03",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=7ae79189-742f-4f6f-a6fd-79b412259d88",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "0c5e5110e58f5dcbbd71950609fa0b2149a7e79356229b0007cb074d8b838e8e",
+      "characters": 27,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P04",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=06b9806b-4ca9-425e-8e89-7028fabc1116",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "bb3a81a5787bc3bc2a36af872e5dce3177354e0dec6958f012f2521acee93b2c",
+      "characters": 30,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P05",
+      "group": "a_excerpts",
+      "source": "https://lyjs.linyi.gov.cn/info/1043/62721.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "3ba24a42b9ad6aaf13758c7a35f954dabce48f407f20f1bb58bddbc0f5b6c77a",
+      "characters": 32,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P06",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=1d1805a7-437a-4d16-a075-43de6a2b4d78",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "b94a21ff08f01bb71e42d6e047bb4c331cda0bd337e03f32d46cd106c0609895",
+      "characters": 32,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P07",
+      "group": "a_excerpts",
+      "source": "https://jnsl.jining.gov.cn/art/2019/3/20/art_17730_1411496.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "3213c8fd09e9273c97423f6a65fbdef69b3922453198898164dd0ce72659d2d7",
+      "characters": 24,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-P08",
+      "group": "a_excerpts",
+      "source": "https://ipc.court.gov.cn/zh-cn/news/view-1254.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "5cc01426481da1bdaf61c080f25ff22d6fb4b29c4f3acfae0c468ace8972ed1b",
+      "characters": 23,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C01",
+      "group": "a_excerpts",
+      "source": "https://rsj.beijing.gov.cn/xxgk/zfxxgk/zfcg/202507/P020250714718257115231.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "ed2ee1c8c964035eec26955a516e9364a5e56bf78c2ab1c262c02655d4344dd5",
+      "characters": 24,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C02",
+      "group": "a_excerpts",
+      "source": "https://enipc.court.gov.cn/zh-cn/news/view-1830.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "ba8210164aef56aa6f6075d5ddf6f801ea3d3f44ccc6de128bbc5a250bd2fe93",
+      "characters": 13,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C03",
+      "group": "a_excerpts",
+      "source": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202512/t20251203_25841474.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "24770fd97fa5008d235d683f95105e925dfd4965008816fad81c40d7fc8f5923",
+      "characters": 25,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C04",
+      "group": "a_excerpts",
+      "source": "https://www.ccgp.gov.cn/cggg/zygg/xjgg/202610/t20261022_27546676.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "aa95afc81f38a5153af4decdd3cbbdf8dea9e2a5f44863f2639cb876863a31dd",
+      "characters": 22,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C05",
+      "group": "a_excerpts",
+      "source": "https://cgj.beijing.gov.cn/xxgk/zfcg/zbgg1/202504/P020250619583011156606.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "5b8ab2f10a77ab17473ae074a7ca58650cac87ec2230020d7561d5b7633baf32",
+      "characters": 23,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C06",
+      "group": "a_excerpts",
+      "source": "https://erqi.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/xinxiang/rootfiles/2025/08/27/3823ff456cde45dabdc5fa25c7421d47.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "79d7562ec0835b092271dad86532585570b2b74784ffbff71b6617da4bcc83c6",
+      "characters": 26,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C07",
+      "group": "a_excerpts",
+      "source": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiyuan/rootfiles/2025/09/30/6b77778695df4cc29dd11c06ca05e672.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "53cacd0e886ec62b6a1592fe9f12a57665672ae4275fa7eb8ee144f8c42d0749",
+      "characters": 22,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C08",
+      "group": "a_excerpts",
+      "source": "https://www.jiangmen.gov.cn/bmpd/jmssthjj/pcfj/xhfj/gzdt/content/post_3412227.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "4da70de6d352e8215e13c0dde7c7b779e64c186422da1d94f98de9bb5aae2635",
+      "characters": 22,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C09",
+      "group": "a_excerpts",
+      "source": "https://jtyst.fujian.gov.cn/zxwz/tzgg/202409/P020240925359944023213.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "217530e10712ef304d6f39df9d27e5aae675cac661aabaff94fb8dc425b18162",
+      "characters": 21,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C10",
+      "group": "a_excerpts",
+      "source": "https://mzj.fuzhou.gov.cn/zwgk/zfcg/202609/t20260923_5375403.htm",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "01334bdc9152f97237acef0960fe9414662c4ce550c91c6865b59414d5674f90",
+      "characters": 15,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C11",
+      "group": "a_excerpts",
+      "source": "https://jzcg.pbc.gov.cn/gpx-bid-file/ZZZZZZ/gpx-template/2025/12/17/2c96d1ac9a9ba118019b2b3378576622.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "7746ff72684561c0628835d7575a3438c4eaae5ebb8ff9aec4945b3583e24bed",
+      "characters": 27,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C12",
+      "group": "a_excerpts",
+      "source": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20250721/6608f3e8e6184fa8b3e170a7e1a0dee1.html",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "f5b513300e33b3bb4e8334e19dec018b2e061d5d0127d80cd71258450d7f5336",
+      "characters": 17,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C13",
+      "group": "a_excerpts",
+      "source": "https://www.forestry.gov.cn/u/cms/www/202508/25111050h5xo.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "7135047575df6af0b2b3217a01312e6e37850f5abf7003e8c99c6d7b2a31eb02",
+      "characters": 28,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C14",
+      "group": "a_excerpts",
+      "source": "https://zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/henan/rootfiles/2024/12/03/ae0f46db894b43ab969c6fed703b98e4.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "e1b7e5cf72db19e08256a28ba541ee3dd37076a268dbb9d55c51cb61b329fbef",
+      "characters": 21,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C15",
+      "group": "a_excerpts",
+      "source": "https://guangdong.chinatax.gov.cn/yjgkml/yjgxgkml_zfcg/2025-12/26/062d818ae7b54a359932d00fafd69422/files/2f52ed2c99f948879c990aa0dd2d7a6b.pdf",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "e9a7da76994e154003f7530ea74f73fd02790f7ecf84300cd74e87fe9b386848",
+      "characters": 31,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "DP-C16",
+      "group": "a_excerpts",
+      "source": "https://www.yudu.gov.cn/ydxxxgk/xczx/202603/4f76f0a9b2b54b9e9a24ce89636fe9b2.shtml",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "02b972eb796f1aaa9889dd2cb1a502244d9c5d1cd1d2d4a737753eb0bef9db71",
+      "characters": 42,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C01",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=cbb13efd-97cf-4941-a76a-1627faf942cc",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "fe31f4f9294f960cc33f0b0e46d274914d99db15097f60f4912eb27cc5345e58",
+      "characters": 46,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C02",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=0b15166c-025d-418b-948a-11cfe8fdd924",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "5388fe274f3c148aa44ae944d40d708a0740f1a92041abe080cd309059130aca",
+      "characters": 28,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C03",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=918cf0d3-3e17-40f6-a26f-8cf3011d4d70",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "f4ef6bce3c26494bb890dee9d00c82141e597e5d7beae659b94a2eccf06bd00f",
+      "characters": 47,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C04",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=791da923-1a00-4d42-a278-adb991e71f47",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "ebd7cd89193303de739f818371512730a5fc42fc5bc5c62427cb46c5f93879e1",
+      "characters": 53,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C05",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=c1bfbbc8-9699-4bf3-984f-43379b71d7f5",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "ea82732a9bac35d726af66222c8c75300efc9fa5fc0b9a576d3272259ebfaad4",
+      "characters": 44,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C06",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=4d2978b0-783a-40b4-88d5-50273f8a4f52",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "f15f04182ec7d52b3ed46c7c6ac41989ee4af0302709cd89640d522c3631e9a8",
+      "characters": 31,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C07",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=9520797a-e6a7-4cb7-b569-7240d7623f3c",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "7d3cc437962056c020f5e024f1a0feb384fe32a217298aa9b651afd2dc49a7f6",
+      "characters": 25,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C08",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=2d7cb2dc-8e13-4dcb-bc17-f60f6598861b",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "db730c385046cc9e528f04a5bc85d34ceae06eecaf8b41a4e8ffcc5d4ac92007",
+      "characters": 22,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C09",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=a1a47ab6-0fc8-465d-aea1-6b7a952fd6ed",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "04aa379f620d0e7e295c4d9b562dbba331f64ca2567aaf8674909bb3894afb92",
+      "characters": 28,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C10",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=161e33a0-b88d-4682-8fb1-c3b816ce1ded",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "76fa6621264713b2258c003b61a101ad515523ed9452f18a9731bc02e84eaedf",
+      "characters": 38,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C11",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=ee68da5b-c553-43e3-b38c-4b4f5754e006",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "10a45d370f6409b2116a76d31b58911ac9eece52e396b5c686dd1a37ef1f1640",
+      "characters": 25,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C12",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=bbcf53a7-ef29-4191-b8c4-fae70a85f284",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "a0dc64f80e55a55ae1d82cc0ec492e315e770a2b21cd6e28974cffdbe8a9a658",
+      "characters": 41,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C13",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=ed241d43-f167-405b-a8f1-6d07709cf1b5",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "2b66e24bb355f68579997426044e7020d6f6b1d2db17d38c485065a6880112a6",
+      "characters": 50,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C14",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=435a0213-939b-4319-a241-6af02c7b4760",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "39afbd250b379631cba23049627024f849426903484c8f8fadbd5581fc44bc6d",
+      "characters": 32,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C15",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=92b98bf7-e650-41fc-9a29-b9cde3c5990b",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "07b7941d70b57e2860e141e9c6e1ca0dd6d724bb54d1b2a2ee8aff31acecd318",
+      "characters": 26,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    },
+    {
+      "id": "OL-C16",
+      "group": "a_excerpts",
+      "source": "https://htsfwb.samr.gov.cn/View?id=ad54829a-75e3-43ad-85d1-a16a75351bf3",
+      "title": "",
+      "heading": "unknown",
+      "text_sha256": "ec30d497652dfc8b514ccfcb7521dbc79c102636cd62094cb886e0da27492c05",
+      "characters": 46,
+      "whole_row_contexts": [],
+      "whole_row_notice": "absent",
+      "current": false,
+      "matches": []
+    }
+  ],
+  "dimensions": {
+    "anchors": {
+      "heading": {
+        "exemption": 2,
+        "unknown": 5
+      },
+      "whole_row_contexts": {
+        "suspension": 2,
+        "cooling_off": 0,
+        "explanation_or_disclosure": 0,
+        "goods_returns": 0,
+        "accident_notice": 0
+      },
+      "whole_row_notice": {
+        "absent": 7
+      },
+      "candidate_roles_by_row": {
+        "mention_or_unclear": 2,
+        "explicit_own_denial": 5,
+        "pronoun_denial": 1
+      },
+      "candidate_roles_no_candidate": 0
+    },
+    "insurance_controls": {
+      "heading": {
+        "other": 109,
+        "unknown": 3
+      },
+      "whole_row_contexts": {
+        "suspension": 15,
+        "cooling_off": 10,
+        "explanation_or_disclosure": 8,
+        "goods_returns": 0,
+        "accident_notice": 4
+      },
+      "whole_row_notice": {
+        "absent": 107,
+        "conditional_nonperformance": 3,
+        "duty_or_notice": 2
+      },
+      "candidate_roles_by_row": {
+        "explicit_own_denial": 9,
+        "mention_or_unclear": 7
+      },
+      "candidate_roles_no_candidate": 99
+    },
+    "a_excerpts": {
+      "heading": {
+        "unknown": 48
+      },
+      "whole_row_contexts": {
+        "suspension": 0,
+        "cooling_off": 0,
+        "explanation_or_disclosure": 0,
+        "goods_returns": 0,
+        "accident_notice": 0
+      },
+      "whole_row_notice": {
+        "absent": 48
+      },
+      "candidate_roles_by_row": {},
+      "candidate_roles_no_candidate": 48
+    },
+    "other_w13_positives": {
+      "heading": {
+        "exemption": 3,
+        "unknown": 8
+      },
+      "whole_row_contexts": {
+        "suspension": 1,
+        "cooling_off": 0,
+        "explanation_or_disclosure": 0,
+        "goods_returns": 1,
+        "accident_notice": 0
+      },
+      "whole_row_notice": {
+        "absent": 11
+      },
+      "candidate_roles_by_row": {
+        "mention_or_unclear": 1
+      },
+      "candidate_roles_no_candidate": 10
+    },
+    "w13_bench_controls": {
+      "heading": {
+        "unknown": 6
+      },
+      "whole_row_contexts": {
+        "suspension": 0,
+        "cooling_off": 0,
+        "explanation_or_disclosure": 0,
+        "goods_returns": 0,
+        "accident_notice": 0
+      },
+      "whole_row_notice": {
+        "absent": 6
+      },
+      "candidate_roles_by_row": {},
+      "candidate_roles_no_candidate": 6
+    }
+  },
+  "combinations": {
+    "current": {
+      "anchors": {
+        "hits": 0,
+        "total": 7,
+        "ids": []
+      },
+      "insurance_controls": {
+        "hits": 0,
+        "total": 112,
+        "ids": []
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "wide": {
+      "anchors": {
+        "hits": 7,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-02",
+          "RS-03",
+          "RS-04",
+          "RS-07",
+          "RS-09"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 13,
+        "total": 112,
+        "ids": [
+          "caixin::犹豫期",
+          "caixin::保险责任",
+          "caixin::效力中止与恢复",
+          "caixin::明确说明与如实告知",
+          "cpic::合同成立与生",
+          "cpic::效力中止与恢",
+          "cpic::明确说明与如",
+          "junlong::",
+          "junlong::其它免责或重大利害关系条款",
+          "tongfang::犹豫期#2",
+          "tongfang::保险事故通知",
+          "tongfang::明确说明与如实告知",
+          "tongfang::不如实告知的后果"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 1,
+        "total": 11,
+        "ids": [
+          "RS-01"
+        ]
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "heading": {
+      "anchors": {
+        "hits": 2,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 0,
+        "total": 112,
+        "ids": []
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "common_contexts": {
+      "anchors": {
+        "hits": 7,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-02",
+          "RS-03",
+          "RS-04",
+          "RS-07",
+          "RS-09"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 5,
+        "total": 112,
+        "ids": [
+          "caixin::保险责任",
+          "cpic::合同成立与生",
+          "junlong::",
+          "junlong::其它免责或重大利害关系条款",
+          "tongfang::保险事故通知"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 1,
+        "total": 11,
+        "ids": [
+          "RS-01"
+        ]
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "notice": {
+      "anchors": {
+        "hits": 7,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-02",
+          "RS-03",
+          "RS-04",
+          "RS-07",
+          "RS-09"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 11,
+        "total": 112,
+        "ids": [
+          "caixin::犹豫期",
+          "caixin::保险责任",
+          "caixin::效力中止与恢复",
+          "caixin::明确说明与如实告知",
+          "cpic::合同成立与生",
+          "cpic::效力中止与恢",
+          "cpic::明确说明与如",
+          "junlong::其它免责或重大利害关系条款",
+          "tongfang::犹豫期#2",
+          "tongfang::保险事故通知",
+          "tongfang::不如实告知的后果"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 1,
+        "total": 11,
+        "ids": [
+          "RS-01"
+        ]
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "explicit_actor": {
+      "anchors": {
+        "hits": 5,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-03",
+          "RS-04",
+          "RS-07"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 9,
+        "total": 112,
+        "ids": [
+          "caixin::犹豫期",
+          "caixin::保险责任",
+          "caixin::效力中止与恢复",
+          "caixin::明确说明与如实告知",
+          "cpic::合同成立与生",
+          "cpic::效力中止与恢",
+          "cpic::明确说明与如",
+          "tongfang::保险事故通知",
+          "tongfang::不如实告知的后果"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "context_actor": {
+      "anchors": {
+        "hits": 5,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-03",
+          "RS-04",
+          "RS-07"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 3,
+        "total": 112,
+        "ids": [
+          "caixin::保险责任",
+          "cpic::合同成立与生",
+          "tongfang::保险事故通知"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "context_notice_actor": {
+      "anchors": {
+        "hits": 5,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-03",
+          "RS-04",
+          "RS-07"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 3,
+        "total": 112,
+        "ids": [
+          "caixin::保险责任",
+          "cpic::合同成立与生",
+          "tongfang::保险事故通知"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "including_accident_notice": {
+      "anchors": {
+        "hits": 5,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除",
+          "RS-03",
+          "RS-04",
+          "RS-07"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 2,
+        "total": 112,
+        "ids": [
+          "caixin::保险责任",
+          "cpic::合同成立与生"
+        ]
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    },
+    "including_heading": {
+      "anchors": {
+        "hits": 2,
+        "total": 7,
+        "ids": [
+          "caixin::责任免除",
+          "junlong::责任免除"
+        ]
+      },
+      "insurance_controls": {
+        "hits": 0,
+        "total": 112,
+        "ids": []
+      },
+      "a_excerpts": {
+        "hits": 0,
+        "total": 48,
+        "ids": []
+      },
+      "other_w13_positives": {
+        "hits": 0,
+        "total": 11,
+        "ids": []
+      },
+      "w13_bench_controls": {
+        "hits": 0,
+        "total": 6,
+        "ids": []
+      }
+    }
+  }
+}
