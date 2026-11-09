@@ -1,0 +1,66 @@
+{
+  "head": "d069bb1a5d0a5a71a67f53e5fc020b8b3faa88fd",
+  "status_at_start": [
+    "A  docs/reports/W21_数字口径修正_20261109.md",
+    "M  docs/reports/W9_答辩数字速查.md",
+    "A  docs/reports/evidence/W21/number_audit_20261109/changes.json",
+    "A  docs/reports/evidence/W21/number_audit_20261109/checks.json",
+    "A  docs/reports/evidence/W21/number_audit_20261109/recount.txt"
+  ],
+  "tracked_diff_sha256": "2fe7b8570dbd93952983aa5506780eec39404b320151058de51b25455feb9f0d",
+  "started_at": "2026-11-09T18:25:41.629157+08:00",
+  "line_endings": "LF; Windows stdout newlines normalized",
+  "numbers.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.302,
+    "sha256": "97f9a321c2ca67b78ae52c8f54c0a2e6fee8da5c13ac8098208bad5e4f3cc5ad"
+  },
+  "numbers.json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.279,
+    "sha256": "b4f6ed40695bd0b0b254f7eaa1715c316d63fb3ef7580981828428de18939a14",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 248.498,
+    "sha256": "f2de33fa362cc6327ef9e7cb4412e4561c213e28da02eff15636d5b6479f1f25",
+    "passed": 995,
+    "subtests": 261,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "summary": "995 passed, 261 subtests passed in 242.73s (0:04:02)",
+    "pytest_seconds": 242.73
+  },
+  "head_at_finish": "d069bb1a5d0a5a71a67f53e5fc020b8b3faa88fd",
+  "tracked_diff_sha256_at_finish": "2fe7b8570dbd93952983aa5506780eec39404b320151058de51b25455feb9f0d",
+  "finished_at": "2026-11-09T18:29:51.002617+08:00",
+  "accepted": true
+}

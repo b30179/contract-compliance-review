@@ -1,0 +1,304 @@
+{
+  "before_counts": {
+    "MATCH": 166,
+    "MISMATCH": 10,
+    "无归档": 852,
+    "WITHDRAWN": 2
+  },
+  "after_counts": {
+    "MATCH": 183,
+    "MISMATCH": 0,
+    "无归档": 854,
+    "WITHDRAWN": 2
+  },
+  "prior_mismatches": [
+    {
+      "file": "D:/Yuki/projects/毕设-演示与答辩视频脚本-2026-11-06.md",
+      "line": 15,
+      "metric": "索引合格条数",
+      "value": 23039,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 23160,
+          "path": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+          "line": 6
+        },
+        {
+          "value": 23039,
+          "path": "docs/reports/evidence/W4/round3-20261029/api-latency.json",
+          "line": 9
+        }
+      ],
+      "reason": "将各次归档耗时分别配对到同次的 indexed_count。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-演示与答辩视频脚本-2026-11-06.md",
+      "line": 68,
+      "metric": "索引合格条数",
+      "value": 23160,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 23039,
+          "path": "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
+          "line": 18
+        }
+      ],
+      "reason": "将各次归档耗时分别配对到同次的 indexed_count。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-演示与答辩视频脚本-2026-11-06.md",
+      "line": 101,
+      "metric": "索引合格条数",
+      "value": 23039,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 23160,
+          "path": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+          "line": 6
+        },
+        {
+          "value": 23039,
+          "path": "docs/reports/evidence/W4/round3-20261029/api-latency.json",
+          "line": 9
+        }
+      ],
+      "reason": "将各次归档耗时分别配对到同次的 indexed_count。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-答辩问答预案-2026-11-03.md",
+      "line": 51,
+      "metric": "索引合格条数",
+      "value": 23039,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 23160,
+          "path": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+          "line": 6
+        },
+        {
+          "value": 23039,
+          "path": "docs/reports/evidence/W4/round3-20261029/api-latency.json",
+          "line": 9
+        }
+      ],
+      "reason": "将各次归档耗时分别配对到同次的 indexed_count。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-答辩问答预案-2026-11-05.md",
+      "line": 51,
+      "metric": "索引合格条数",
+      "value": 23039,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 23160,
+          "path": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+          "line": 6
+        },
+        {
+          "value": 23039,
+          "path": "docs/reports/evidence/W4/round3-20261029/api-latency.json",
+          "line": 9
+        }
+      ],
+      "reason": "将各次归档耗时分别配对到同次的 indexed_count。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-说明书-章节骨架与写作计划-2026-11-05.md",
+      "line": 46,
+      "metric": "自定义 HTTP 端点",
+      "value": 7,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 35,
+          "path": "docs/reports/evidence/W12/doc_assets_20261105/counts.json",
+          "line": 8
+        }
+      ],
+      "reason": "采用冻结总数 35，或注明此处只列举了端点子集。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-说明书-章节骨架与写作计划-2026-11-05.md",
+      "line": 52,
+      "metric": "自定义 HTTP 端点",
+      "value": 7,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 35,
+          "path": "docs/reports/evidence/W12/doc_assets_20261105/counts.json",
+          "line": 8
+        }
+      ],
+      "reason": "采用冻结总数 35，或注明此处只列举了端点子集。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-说明书-章节骨架与写作计划-2026-11-05.md",
+      "line": 79,
+      "metric": "自定义 HTTP 端点",
+      "value": 7,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 35,
+          "path": "docs/reports/evidence/W12/doc_assets_20261105/counts.json",
+          "line": 8
+        }
+      ],
+      "reason": "采用冻结总数 35，或注明此处只列举了端点子集。"
+    },
+    {
+      "file": "D:/Yuki/projects/毕设-说明书-第3章-需求分析-初稿-2026-11-05.md",
+      "line": 81,
+      "metric": "索引合格条数",
+      "value": 23039,
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": 23160,
+          "path": "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+          "line": 6
+        },
+        {
+          "value": 23039,
+          "path": "docs/reports/evidence/W4/round3-20261029/api-latency.json",
+          "line": 9
+        }
+      ],
+      "reason": "将各次归档耗时分别配对到同次的 indexed_count。"
+    },
+    {
+      "file": "docs/reports/W9_答辩数字速查.md",
+      "line": 144,
+      "metric": "回归计数",
+      "value": [
+        950,
+        261,
+        0
+      ],
+      "status": "MISMATCH",
+      "evidence": [
+        {
+          "value": [
+            959,
+            261,
+            0
+          ],
+          "path": "docs/reports/evidence/W20/yuki_verify_pytest_20261109/pytest.txt",
+          "line": 14
+        }
+      ],
+      "reason": "以所列归档的数值和范围为准，由作者核定措辞。"
+    }
+  ],
+  "modified_files": [
+    {
+      "path": "D:/Yuki/projects/毕设-演示与答辩视频脚本-2026-11-06.md",
+      "before_sha256": "1637aba9327c799a9db3e0725fe2e6658c922c88346228b012211949e6a6fd8e",
+      "after_sha256": "1df211d3238e7adfb3c5cb1f46b608c84b49fa90e8f22d2b6c68e425c3d2ea83",
+      "lines": [
+        {
+          "line": 15,
+          "before": "| 3 | 等索引就绪。首次启动要全量重建（仓库归档：隔离根 426.276283 秒、资源受限 721.067674 秒，均 23,039 条）；之后按快照指纹复用，跨日启动也是秒级（实测 17.17 秒，已归档） | 首页显示\"就绪\"，不再转圈 |",
+          "after": "| 3 | 等索引就绪。首次启动要全量重建。隔离根重建归档为 426.276283 秒、23,160 条法条。资源受限重建归档为 721.067674 秒、23,039 条法条。跨日复用归档为 17.17 秒、23,039 条合格法条 | 首页显示\"就绪\"，不再转圈 |",
+          "summary": "冷建分开配对为 426.276283 秒／23,160 条和 721.067674 秒／23,039 条，另列同次跨日复用数据"
+        },
+        {
+          "line": 68,
+          "before": "第二是**证据可回溯**。抽取出来的每一条条款、每一个风险分，都能一路追回到原合同的某一段文字。检索用的是本地向量库，23,160 条合格法条，跨天启动直接复用快照，实测 17.17 秒（已归档原始计时）。",
+          "after": "第二是**证据可回溯**。抽取出来的每一条条款、每一个风险分，都能一路追回到原合同的某一段文字。检索用的是本地向量库，跨日复用归档为 17.17 秒、23,039 条合格法条。",
+          "summary": "跨日复用的 17.17 秒与同次 23,039 条配对"
+        },
+        {
+          "line": 101,
+          "before": "| \"跨天启动 17.17 秒\" | 前提是指纹不含审查日期；首次启动要全量重建（归档：隔离根 426.276283 秒、资源受限 721.067674 秒，均 23,039 条） |",
+          "after": "| \"跨天启动 17.17 秒\" | 前提是指纹不含审查日期；首次启动要全量重建。隔离根重建归档为 426.276283 秒、23,160 条法条。资源受限重建归档为 721.067674 秒、23,039 条法条 |",
+          "summary": "冷建分开配对为 426.276283 秒／23,160 条和 721.067674 秒／23,039 条"
+        }
+      ]
+    },
+    {
+      "path": "D:/Yuki/projects/毕设-答辩问答预案-2026-11-03.md",
+      "before_sha256": "8914fc9d328b5e0f0466e731a1fcb9aa68cbb8f1caba7e7f9fcb2852a0341946",
+      "after_sha256": "9c31136341db37a34a84caf19ad98770c90429d30cf56058b418121fc02320e1",
+      "lines": [
+        {
+          "line": 51,
+          "before": "| 首次建索引（真机） | 全量重建（归档计时：隔离根 **426.276283 秒**、资源受限 **721.067674 秒**，均 23,039 条）；只在快照登记表为空时发生 | `final-audit-v2/index_preparation.json:8`；`W4/round3-20261029/api-latency.json` |",
+          "after": "| 首次建索引（真机） | 全量重建。隔离根重建归档为 426.276283 秒、23,160 条法条。资源受限重建归档为 721.067674 秒、23,039 条法条。只在快照登记表为空时发生 | `final-audit-v2/index_preparation.json:8`；`W4/round3-20261029/api-latency.json` |",
+          "summary": "冷建分开配对为 426.276283 秒／23,160 条和 721.067674 秒／23,039 条"
+        }
+      ]
+    },
+    {
+      "path": "D:/Yuki/projects/毕设-答辩问答预案-2026-11-05.md",
+      "before_sha256": "214e3a88ee340fc9f73efb998dcecb58b56d46d6405c64b3b8b05cc0513b43d0",
+      "after_sha256": "b2b72c97fdfaa0378dc83708384ebccc4658b0aa8d47b8a818ef9efea4dff9cc",
+      "lines": [
+        {
+          "line": 51,
+          "before": "| 首次建索引（真机） | 全量重建（归档计时：隔离根 **426.276283 秒**、资源受限 **721.067674 秒**，均 23,039 条）；只在快照登记表为空时发生 | `final-audit-v2/index_preparation.json:8`；`W4/round3-20261029/api-latency.json` |",
+          "after": "| 首次建索引（真机） | 全量重建。隔离根重建归档为 426.276283 秒、23,160 条法条。资源受限重建归档为 721.067674 秒、23,039 条法条。只在快照登记表为空时发生 | `final-audit-v2/index_preparation.json:8`；`W4/round3-20261029/api-latency.json` |",
+          "summary": "冷建分开配对为 426.276283 秒／23,160 条和 721.067674 秒／23,039 条"
+        }
+      ]
+    },
+    {
+      "path": "D:/Yuki/projects/毕设-说明书-第3章-需求分析-初稿-2026-11-05.md",
+      "before_sha256": "5e09b631801fe864fa8da1fc27c733014ce0767f4b68ba37f4318f74e4367f91",
+      "after_sha256": "f2f7beba214d91ec0a6ccb3f2c4c39dccc32f19ceafd08ece924c402a0e005f0",
+      "lines": [
+        {
+          "line": 81,
+          "before": "| 索引待重建 | 首次启动或快照指纹版本变化 | 触发全量重建（隔离根归档 426.276283 秒、资源受限归档 721.067674 秒，均 23,039 条；本机空库落地验收那次的耗时为人工记录、未随仓库存档原始计时，故不作为数值引用），期间接口 503 | 仪表板显示重建进度 | `src/rag/index.py:90`、`:119`、`:135`（指纹计算）、`:141`（记录摘要与指纹不一致时拒绝增量复用）；见 4.4 节 |",
+          "after": "| 索引待重建 | 首次启动或快照指纹版本变化 | 触发全量重建，期间接口 503。隔离根重建归档为 426.276283 秒、23,160 条法条。资源受限重建归档为 721.067674 秒、23,039 条法条。本机空库落地验收的耗时为人工记录，未随仓库存档原始计时，故不作为数值引用 | 仪表板显示重建进度 | `src/rag/index.py:90`、`:119`、`:135`（指纹计算）、`:141`（记录摘要与指纹不一致时拒绝增量复用）；见 4.4 节 |",
+          "summary": "冷建分开配对为 426.276283 秒／23,160 条和 721.067674 秒／23,039 条，保留人工记录限制"
+        }
+      ]
+    },
+    {
+      "path": "D:/Yuki/projects/毕设-说明书-章节骨架与写作计划-2026-11-05.md",
+      "before_sha256": "ed103acbd3f1dddc826dd939f0fa3a25c44ba9d5e39e021c6b23f527f00b9376",
+      "after_sha256": "18cae1845985900852a2b3ecb61a9b9b479c398649606e35f2a435f735e1a605",
+      "lines": [
+        {
+          "line": 46,
+          "before": "- 4.1 总体架构：数据层（laws.jsonl / 快照索引 / MySQL 8 表）→ 检索层（ChromaDB + HNSW + 指纹复用）→ Agent 层（Supervisor + 3 Specialist，StateGraph）→ 服务层（FastAPI + 7 端点 + 定时调度）→ 界面层（Gradio 9 页面）。给一张分层图。",
+          "after": "- 4.1 总体架构：数据层（laws.jsonl / 快照索引 / MySQL 8 表）→ 检索层（ChromaDB + HNSW + 指纹复用）→ Agent 层（Supervisor + 3 Specialist，StateGraph）→ 服务层（FastAPI + 定时调度。图中只列 7 个核心接口，全系统自定义 HTTP 端点合计 35 个）→ 界面层（Gradio 9 页面）。给一张分层图。",
+          "summary": "架构图标明 7 个为选讲子集，冻结总数为 35"
+        },
+        {
+          "line": 52,
+          "before": "- 4.7 接口设计：7 个端点的请求/响应/错误语义（含 `authentication_unconfigured`、匿名作用域 200 语义）。",
+          "after": "- 4.7 接口设计：只讲 7 个核心接口的请求、响应和错误语义（含 `authentication_unconfigured`、匿名作用域 200 语义）。全系统自定义 HTTP 端点合计 35 个。",
+          "summary": "接口设计标明 7 个为选讲子集，冻结总数为 35"
+        },
+        {
+          "line": 79,
+          "before": "2. API 端点速查（7 端点 + 状态码语义 + 匿名作用域说明）",
+          "after": "2. API 端点速查（只列 7 个核心接口、状态码语义和匿名作用域）。全系统自定义 HTTP 端点合计 35 个",
+          "summary": "速查表标明 7 个为选讲子集，冻结总数为 35"
+        }
+      ]
+    },
+    {
+      "path": "D:/ZM/基于多Agent协作的合同合规审查系统/docs/reports/W9_答辩数字速查.md",
+      "before_sha256": "1ea33cd6408f9ae7fb9fcce7bb5f3b43ff28c5ee7b804a8afd11b08d2c904a7b",
+      "after_sha256": "9da5036443fdb84bb9b075799e9d4543736d29b58cffc69396027e913433e9a6",
+      "lines": [
+        {
+          "line": 144,
+          "before": "- W20 四项回交后（2026-11-09 运行，HEAD `671e041`）：**959 passed, 261 subtests passed in 304.28s (0:05:04)**，0 failed，原始日志 `docs/reports/evidence/W20/yuki_verify_pytest_20261109/pytest.txt` 与同目录 checks.json（我独立复跑；Codex 侧 W20 开始前基线为 950/261/0，差额 9 项为 W20 新增测试）。论文正文引用冻结基线 663；答辩现场以实跑数字为准。",
+          "after": "- W20 四项回交后（2026-11-09 运行，HEAD `671e041`）：**959 passed, 261 subtests passed in 304.28s (0:05:04)**，0 failed，原始日志 `docs/reports/evidence/W20/yuki_verify_pytest_20261109/pytest.txt` 与同目录 checks.json（我独立复跑；Codex 侧 W20 开始前基线为 950/261/0（原始日志 `docs/reports/evidence/W20/baseline_20261109/pytest.txt`），差额 9 项为 W20 新增测试）。论文正文引用冻结基线 663；答辩现场以实跑数字为准。",
+          "summary": "额外发现。为 950/261/0 补自己的原始日志，959/261/0 仍绑定原复跑日志"
+        }
+      ]
+    }
+  ],
+  "repo_same_named_files": []
+}

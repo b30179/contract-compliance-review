@@ -1,0 +1,50 @@
+# W13 数字复核报告
+
+共 43 项，MATCH 41，无待核断言 2，MISMATCH 0。核对 W13 指定指标与历史 CER 对照，读取现有证据。
+表与端点、Agent 节点及状态字段数字使用 W12 冻结快照。公开扫描件的参考为视觉转写，人工金标准仍待补。
+
+| 指标 | 速查表或说明书数值 | 证据数值 | 结论 | 取证命令 |
+| --- | --- | --- | --- | --- |
+| W12 E 独立全量复跑 | {"passed": 662, "subtests": 261, "failed": 0, "seconds": 203.22} | {"passed": 662, "subtests": 261, "failed": 0, "seconds": 203.22} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric pytest` |
+| 当前 clean200 raw CER | {"cer_pct": "3.8922", "gate": "PASS"} | {"cer_pct": "3.8922", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-clean200` |
+| 当前 gray raw CER | {"cer_pct": "3.8922", "gate": "PASS"} | {"cer_pct": "3.8922", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-gray` |
+| 当前 jpeg30 raw CER | {"cer_pct": "6.5868", "gate": "PASS"} | {"cer_pct": "6.5868", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-jpeg30` |
+| 当前 noise05 raw CER | {"cer_pct": "4.9401", "gate": "PASS"} | {"cer_pct": "4.9401", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-noise05` |
+| 当前 noise10 raw CER | {"cer_pct": "5.3892", "gate": "PASS"} | {"cer_pct": "5.3892", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-noise10` |
+| 当前 rot1 raw CER | {"cer_pct": "1.1976", "gate": "PASS"} | {"cer_pct": "1.1976", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot1` |
+| 当前 rot2 raw CER | {"cer_pct": "4.0419", "gate": "PASS"} | {"cer_pct": "4.0419", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot2` |
+| 当前 rot2_dskx raw CER | {"cer_pct": "4.0419", "gate": "PASS"} | {"cer_pct": "4.0419", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot2_dskx` |
+| 当前 rot2_dsk raw CER | {"cer_pct": "2.2455", "gate": "PASS"} | {"cer_pct": "2.2455", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot2_dsk` |
+| 当前 phone raw CER | {"cer_pct": "3.1437", "gate": "PASS"} | {"cer_pct": "3.1437", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-phone` |
+| 当前 phone_dsk raw CER | {"cer_pct": "3.1437", "gate": "PASS"} | {"cer_pct": "3.1437", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-phone_dsk` |
+| 当前 persp raw CER | {"cer_pct": "4.1916", "gate": "PASS"} | {"cer_pct": "4.1916", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-persp` |
+| 当前 persp_phone raw CER | {"cer_pct": "3.4431", "gate": "PASS"} | {"cer_pct": "3.4431", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-persp_phone` |
+| 当前 shadow raw CER | {"cer_pct": "4.1916", "gate": "PASS"} | {"cer_pct": "4.1916", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-shadow` |
+| 当前不同图像 SHA 数 | 14 | 14 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric variant-count` |
+| 历史 clean200 raw CER | {"cer_pct": "3.8922", "gate": "PASS"} | {"cer_pct": "3.8922", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-clean200` |
+| 历史 gray raw CER | {"cer_pct": "3.8922", "gate": "PASS"} | {"cer_pct": "3.8922", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-gray` |
+| 历史 jpeg30 raw CER | {"cer_pct": "6.5868", "gate": "PASS"} | {"cer_pct": "6.5868", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-jpeg30` |
+| 历史 noise05 raw CER | {"cer_pct": "4.9401", "gate": "PASS"} | {"cer_pct": "4.9401", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-noise05` |
+| 历史 noise10 raw CER | {"cer_pct": "5.3892", "gate": "PASS"} | {"cer_pct": "5.3892", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-noise10` |
+| 历史 rot1 raw CER | {"cer_pct": "1.1976", "gate": "PASS"} | {"cer_pct": "1.1976", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot1` |
+| 历史 rot2 raw CER | {"cer_pct": "4.0419", "gate": "PASS"} | {"cer_pct": "4.0419", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot2` |
+| 历史 rot2_dskx raw CER | {"cer_pct": "4.0419", "gate": "PASS"} | {"cer_pct": "4.0419", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot2_dskx` |
+| 历史 rot2_dsk raw CER | {"cer_pct": "4.0419", "gate": "PASS"} | {"cer_pct": "4.0419", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot2_dsk` |
+| 历史 phone raw CER | {"cer_pct": "3.1437", "gate": "PASS"} | {"cer_pct": "3.1437", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-phone` |
+| 历史 phone_dsk raw CER | {"cer_pct": "3.1437", "gate": "PASS"} | {"cer_pct": "3.1437", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-phone_dsk` |
+| 历史 persp raw CER | {"cer_pct": "4.1916", "gate": "PASS"} | {"cer_pct": "4.1916", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-persp` |
+| 历史 persp_phone raw CER | {"cer_pct": "3.4431", "gate": "PASS"} | {"cer_pct": "3.4431", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-persp_phone` |
+| 历史 shadow raw CER | {"cer_pct": "4.1916", "gate": "PASS"} | {"cer_pct": "4.1916", "gate": "PASS"} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-shadow` |
+| 公开合同扫描件与参考集 | {"reference": 10, "cer_pct": "1.480", "alnum_pct": "1.024", "pages": 29, "crashed": 0} | {"reference": 10, "cer_pct": "1.480", "alnum_pct": "1.024", "pages": 29, "crashed": 0} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric real-scan` |
+| 跨日复用秒数 | 17.17 | 17.17 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-17` |
+| 日期筛选样本法条数 | 23039 | 23039 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric index-count` |
+| 两轮归档重建的耗时及各自法条数 | [{"seconds": 426.276283, "indexed_count": 23160}, {"seconds": 721.067674, "indexed_count": 23039}] | [{"seconds": 426.276283, "indexed_count": 23160}, {"seconds": 721.067674, "indexed_count": 23039}] | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric archived-rebuilds` |
+| 另一轮跨日复用秒数 | 未列或未取证 | 未列或未取证 | WITHDRAWN | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-5` |
+| 约 9 分 40 秒的全量重建 | 未列或未取证 | [426.276283, 721.067674] | WITHDRAWN | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric rebuild` |
+| 冻结 HTTP 端点统计 | {"workspace": 31, "legacy": 4, "total": 35} | {"workspace": 31, "legacy": 4, "total": 35} | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric endpoints` |
+| 业务表 | 8 | 8 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric business_tables` |
+| 认证表 | 3 | 3 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric authentication_tables` |
+| 总表数 | 11 | 11 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric total_tables` |
+| 表字段 | 88 | 88 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric table_fields` |
+| 归档 Agent 节点 | 6 | 6 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric agent_nodes` |
+| 归档状态字段 | 47 | 47 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric state_fields` |
