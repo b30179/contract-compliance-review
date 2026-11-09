@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 RISK_SCORE_STATES = ("hit", "checked_no_hit", "no_clause", "incomplete", "template_blank")
+TEMPLATE_BLANK_NOTICE_TITLE = "未填写模板，已跳过实质审查"
 
 RISK_SCORE_STATE_LABELS = {
     "hit": "已命中规则信号",
@@ -57,6 +58,17 @@ def risk_score_state(compliance: Any = None, extraction: Any = None, errors: Any
     if not any(item.get("risk_level") in _SIGNAL_LEVELS for item in findings):
         return "checked_no_hit"
     return "hit"
+
+
+def review_risk_score_state(review: dict) -> tuple[str, Any]:
+    """Read the saved rule result for consistent presentation across views."""
+    rule = review.get("rule_result") or review.get("display_rule_result") or {}
+    compliance = rule.get("compliance_result") or {}
+    extraction = rule.get("extraction_result") or {}
+    if review.get("template_blank") and not extraction.get("template_blank"):
+        extraction = {**extraction, "template_blank": review["template_blank"]}
+    return (risk_score_state(compliance, extraction, rule.get("errors") or review.get("errors")),
+            compliance.get("risk_score"))
 
 
 def risk_score_state_label(state_id: str) -> str:

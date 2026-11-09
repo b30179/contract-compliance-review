@@ -12,7 +12,9 @@ import threading
 from typing import Any, Iterator, TYPE_CHECKING
 
 from src.runtime import configure_runtime
-from src.agents.risk_state import risk_score_state, risk_score_state_label, risk_score_state_note
+from src.agents.risk_state import (
+    TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state, risk_score_state_label, risk_score_state_note,
+)
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 configure_runtime()
@@ -70,6 +72,16 @@ class ReportView:
     preview: str
 
 
+def _risk_index_display(result: dict[str, Any]) -> str:
+    state_id, score = review_risk_score_state(result)
+    label = risk_score_state_label(state_id)
+    if score is None:
+        score_line = f"**规则风险指数：** 未判定（{label}）"
+    else:
+        score_line = f"**规则风险指数：** {_markdown_text(score)} / 100  \n**本次状态：** {label}"
+    return f"{score_line}  \n**状态说明：** {risk_score_state_note(state_id)}"
+
+
 def report_view(result: dict[str, Any]) -> ReportView:
     """Translate actual results without inventing scores, model names or usage."""
     rule = result.get("display_rule_result") or result.get("rule_result") or {}
@@ -79,36 +91,22 @@ def report_view(result: dict[str, Any]) -> ReportView:
     mode = "**当前审查模式：" + _markdown_text(result.get("mode_label", "模式待确认")) + "**"
     blank = result.get('template_blank') or (rule.get('extraction_result') or {}).get('template_blank') or {}
     if isinstance(blank, dict) and blank.get('is_mostly_blank'):
-        mode = '**未填写模板，已跳过实质审查。**\n\n' + TEMPLATE_BLANK_NOTICE + '\n\n' + mode
+        mode = '**' + TEMPLATE_BLANK_NOTICE_TITLE + '。**\n\n' + TEMPLATE_BLANK_NOTICE + '\n\n' + mode
     if result.get("fallback_reason"):
         mode += "\n\n**降级说明：** " + _markdown_text(result["fallback_reason"])
     for warning in rule.get("input_warnings") or []:
         mode += "\n\n**输入完整性提示：** " + _markdown_text(warning)
     if rule.get("errors") or result.get("status") in {"error", "failed", "partial"}:
-        mode += "\n\n**审查存在未完成阶段，请核对完整报告，不能据此作出合规结论。**"
+        mode += "\n\n**请核对报告中的未完成阶段。**"
     mode += "\n\n规则信号与 LLM 建议均需人工复核；未命中不表示合同无风险。"
     elapsed = result.get("elapsed_seconds")
     elapsed_text = f"{elapsed:.3f} 秒" if isinstance(elapsed, (float, int)) and not isinstance(elapsed, bool) else "尚未记录"
-    extraction = rule.get("extraction_result") or {}
-    blank_source = result.get("template_blank") or extraction.get("template_blank") or {}
-    if blank_source and not extraction.get("template_blank"):
-        extraction = dict(extraction, template_blank=blank_source)
-    score = compliance.get("risk_score")
-    state_id = risk_score_state(compliance, extraction, rule.get("errors") or result.get("errors"))
-    if score is None:
-        score_text = "未判定（" + risk_score_state_label(state_id) + "）"
-        score_note = risk_score_state_note(state_id)
-    else:
-        score_text = _markdown_text(score) + " / 100（规则优先级指数）"
-        score_note = ""
     summary = (
         f"**文件：** {_markdown_text(result.get('filename', '未提供'))}  \n"
         f"**结果标识：** {_markdown_text(result.get('review_id', '未提供'))}  \n"
         f"**抽取条款：** {len(clauses)} · **校验条款：** {len(findings)} · **服务处理至报告生成：** {elapsed_text}  \n"
-        f"**规则指数：** {score_text}  \n"
-        + (f"**未判定说明：** {_markdown_text(score_note)}  \n"
-        if score_note else "")
-        + "指数不是违法概率；法规检索结果仅为待核对的候选依据。"
+        f"{_risk_index_display(result)}  \n"
+        "指数不是违法概率。法规检索结果仅为待核对的候选依据。"
     )
     counts = Counter(item.get("risk_level") if item.get("risk_level") in {"高", "中", "低"} else "未判定" for item in findings)
     risk_rows = [[label, counts[label]] for label in ("高", "中", "低", "未判定")] if findings or compliance.get("status") in {"success", "empty"} else []
@@ -245,8 +243,6 @@ def collaboration_view(result: dict[str, Any] | None = None) -> CollaborationVie
     count = str(len(clauses)) if isinstance(clauses, list) else "未知"
     findings = compliance.get("findings")
     checked = str(len(findings)) if isinstance(findings, list) else "未知"
-    score = compliance.get("risk_score")
-    score_text = "未判定" if score is None else _markdown_text(score) + " / 100（规则指数）"
     generated = isinstance(report.get("markdown"), str) and bool(report["markdown"].strip())
     report_label = ("故障报告已生成，审查未完成" if report.get("status") == "error" else
                     "已有报告正文，仍需人工复核") if generated else "尚未生成"
@@ -271,7 +267,8 @@ def collaboration_view(result: dict[str, Any] | None = None) -> CollaborationVie
     return CollaborationView(
         input_summary,
         f"**状态：{status(extraction)}**  \n**实际抽取：** {count} 段\n\n{message(extraction)}",
-        f"**状态：{status(compliance)}**  \n**实际校验：** {checked} 段  \n**风险指数：** {score_text}\n\n{message(compliance)}",
+        f"**状态：{status(compliance)}**  \n**实际校验：** {checked} 段  \n"
+        f"{_risk_index_display(result)}\n\n{message(compliance)}",
         f"**状态：{status(report)}**  \n**报告：** {report_label}\n\n{message(report)}",
         deepcopy(extraction), deepcopy(compliance), deepcopy(report), event_text,
         llm_summary, deepcopy(llm))

@@ -14,6 +14,9 @@ import gradio as gr
 from src.ui.app import collaboration_view, report_layers, report_view
 from src.ui.layout import NAVIGATION, design_shell
 from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
+from src.agents.risk_state import (
+    TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state_label, risk_score_state_note,
+)
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 PAGE_PATHS = {key: path for key, path, _ in NAVIGATION}
@@ -33,13 +36,20 @@ def notice(message: Any) -> str:
     return '<p class="source-note">' + text(message) + '</p>'
 
 
+def risk_state_notice(result: dict) -> str:
+    state_id, _ = review_risk_score_state(result)
+    return ('<aside class="od-scope-note"><strong>' + text(risk_score_state_label(state_id))
+            + '</strong><p>' + text(risk_score_state_note(state_id)) + '</p></aside>')
+
+
 def template_blank_notice(result: dict) -> str:
     rule = result.get('rule_result') or {}
     blank = result.get('template_blank') or (rule.get('extraction_result') or {}).get('template_blank') or {}
     if not isinstance(blank, dict) or blank.get('is_mostly_blank') is not True:
         return ''
     return ('<aside class="od-scope-note od-template-blank" role="status" aria-label="输入充分性提示">'
-            '<strong>未填写模板，已跳过实质审查</strong><p>' + text(TEMPLATE_BLANK_NOTICE) + '</p></aside>')
+            '<strong>' + text(TEMPLATE_BLANK_NOTICE_TITLE) + '</strong><p>'
+            + text(TEMPLATE_BLANK_NOTICE) + '</p></aside>')
 
 
 def advisory_panel(facade, request, result):
@@ -273,9 +283,13 @@ def chart_html(chart: dict) -> str:
     title = chart.get("title", "统计图")
     head = '<div class="panel-head"><div><h2>' + text(title) + '</h2><p class="panel-subtitle">分母：' + text(
         denominator) + ' · 单位：' + text(chart.get("unit")) + '</p></div></div>'
+    risk_states = chart.get("risk_score_states") or []
     if chart.get("status") != "ready" or not denominator:
+        empty_title = "样本不足" if chart.get("status") == "insufficient" else "暂无数据"
+        if chart.get("id") == "risk_types" and risk_states:
+            empty_title = "暂无命中条款"
         content = '<div class="od-chart-empty">' + empty(
-            "样本不足" if chart.get("status") == "insufficient" else "暂无数据",
+            empty_title,
             str(chart.get("message") or "当前作用域没有可统计的真实记录。")) + '</div>'
     else:
         series = chart.get("series") or []
@@ -294,7 +308,13 @@ def chart_html(chart: dict) -> str:
             + '%;min-width:0"></div></div><span class="bar-value">' + text(value) + '</span></div>'
             for label, value in valid) + '</div>'
     provenance = {key: chart.get(key) for key in ("id", "denominator", "unit", "filter", "source_review_ids", "status")}
-    return '<article class="panel chart-card">' + head + content + details("查看统计口径与真实来源", provenance) + '</article>'
+    explanation = ""
+    if risk_states:
+        explanation = ('<div class="od-scope-note"><strong>合同规则指数状态</strong><ul>'
+                       + ''.join('<li><strong>' + text(item["label"]) + '</strong>：' + text(item["note"])
+                                 + '</li>' for item in risk_states) + '</ul></div>')
+    return ('<article class="panel chart-card">' + head + content + explanation
+            + details("查看统计口径与真实来源", provenance) + '</article>')
 
 
 def auth_forms() -> str:
@@ -358,8 +378,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             def load_dashboard(request: gr.Request):
                 data = _invoke(facade, "overview", request)
                 m = data.get("metrics") or {}
-                values = metric_cards([("今日已审", m.get("today_review_count"), "今日真实审查次数"),
-                                       ("已审合同", m.get("reviewed_contracts"), "按合同标识去重"),
+                values = metric_cards([("今日返回结果", m.get("today_review_count"), "今日成功返回的审查记录"),
+                                       ("有审查结果的合同", m.get("reviewed_contracts"), "按合同标识去重"),
                                        ("90天内到期", m.get("due_within_90"), "仅计有明确录入日期的合同"),
                                        ("规则高风险", m.get("high_risk_contracts"), "未判定不计为低风险")])
                 return (database_notice(data), values, contract_table(data),
@@ -455,8 +475,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 phases = (("条款抽取", "extraction_result"), ("合规校验", "compliance_result"), ("报告生成", "report_result"))
                 states = table(["阶段", "状态"], [[label, (rule.get(key) or {}).get("status")] for label, key in phases],
                                kind="risk")
-                return (content, states + notice(result.get("mode_label")),
-                        table(["等级", "条款数"], view.risk_rows, kind="risk", risk_column=0, message="尚无已判定结果。"), rule)
+                return (content, states + risk_state_notice(result) + notice(result.get("mode_label")),
+                        table(["等级", "条款数"], view.risk_rows, kind="risk", risk_column=0,
+                              message="暂无可显示的条款级规则信号分布。"), rule)
 
             page.load(load_review, None, [document, state, findings, raw], api_name=False)
             refresh.click(load_review, None, [document, state, findings, raw], api_name=False)

@@ -5,7 +5,9 @@ from collections import Counter
 from html import escape
 from typing import Any
 
-from .risk_state import risk_score_state, risk_score_state_label
+from .risk_state import (
+    TEMPLATE_BLANK_NOTICE_TITLE, risk_score_state, risk_score_state_label, risk_score_state_note,
+)
 from .state import AgentState, ReportUpdate
 from .template_blank import TEMPLATE_BLANK_NOTICE
 
@@ -21,10 +23,22 @@ def _excerpt(value: str, limit: int = 400) -> str:
     return "\n".join("> " + _plain(line) for line in result.splitlines())
 
 
+def _risk_summary(state: AgentState) -> list[str]:
+    compliance = state.get("compliance_result") or {}
+    state_id = risk_score_state(compliance, state.get("extraction_result"), state.get("errors"))
+    score = compliance.get("risk_score")
+    score_text = "未判定（null）" if score is None else f"{score}/100"
+    return [
+        "规则风险指数：" + score_text + "。",
+        "本次状态：" + risk_score_state_label(state_id) + "。",
+        risk_score_state_note(state_id),
+    ]
+
+
 def failure_markdown(state: AgentState) -> str:
     """A minimal independent fallback if the report node itself raises."""
     lines = ["# 合同规则审查故障报告", "", "当前为规则实现，未接 LLM。", "",
-             "审查未完成，不能据此作出合同合规结论。", "",
+             *_risk_summary(state), "",
              "合同标识：" + _plain(state.get("contract_id", "未提供")), "", "故障："]
     for item in state.get("errors", []):
         lines.append("- " + _plain(item.get("stage", "unknown")) + " / "
@@ -68,24 +82,12 @@ def report_generator(state: AgentState) -> ReportUpdate:
              f"抽取条款：{len(extraction.get('clauses', []))}；完成校验条款：{len(findings)}。", "",
              "| 风险信号等级 | 条款数 |", "| --- | ---: |"]
     if template_blank:
-        lines[4:4] = ["> **输入充分性提示：** " + TEMPLATE_BLANK_NOTICE, ""]
+        lines[4:4] = ["> **" + TEMPLATE_BLANK_NOTICE_TITLE + "。** " + TEMPLATE_BLANK_NOTICE, ""]
     lines.extend(f"| {label} | {distribution[label]} |" for label in ("高", "中", "低", "未判定"))
-    score = compliance.get("risk_score")
-    lines.extend(["", "规则风险指数：" + ("未判定（null）" if score is None else f"{score}/100") + "。",
+    lines.extend(["", *_risk_summary(state),
                   "指数是命中规则固定优先级权重的最大值；不是违法概率，也不是 CCL 的 0–4 上游评分。", ""])
-    if score is None:
-        state_id = risk_score_state(compliance, extraction, state.get("errors"))
-        lines.append("本次状态：" + risk_score_state_label(state_id) + "。")
-    if template_blank:
-        lines.append("本次只完成输入与结构检查，已跳过实体校验；风险指数保持未判定，不表示合同无风险。")
-    elif incomplete:
-        lines.append("审查未完成，部分阶段失败或被跳过；不能据此作出合规结论。")
-    elif not findings:
-        lines.append("未抽取到可校验条款，无法形成风险判断；这不表示合同无风险。")
-    elif not signal_count:
-        lines.append("本次规则未检出风险信号，不代表合同没有风险或审查通过，仍需人工审查。")
-    else:
-        lines.append(f"本次在 {signal_count} 条条款中检出待复核信号；应结合交易背景、完整原件和法律适用范围人工核对。")
+    if not template_blank and not incomplete and signal_count:
+        lines.append(f"本次在 {signal_count} 条条款中检出待复核信号。应结合交易背景、完整原件和法律适用范围人工核对。")
     rag = compliance.get("rag", {})
     lines.extend(["", "## 检索边界", "",
                   "候选法条仅表示词法相似，均为 candidate_only，未经适用性确认；相似度不是法律效力或风险概率。",
@@ -114,7 +116,7 @@ def report_generator(state: AgentState) -> ReportUpdate:
             lines.append("- 命中规则：" + _plain(rule.get("rule_id", rule.get("id", "未知")))
                          + "；原文证据：" + _plain(rule.get("matched_text", rule.get("evidence", "未提供"))))
         if not candidates:
-            lines.append("依据法条：无匹配法条；未凑入无关条文。")
+            lines.append("依据法条：无匹配法条。候选法条缺失不代表合同没有风险。")
         else:
             lines.extend(["依据法条：以下均为检索候选，需核对适用性。", ""])
             for candidate in candidates:

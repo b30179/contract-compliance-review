@@ -9,6 +9,10 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 
+from src.agents.risk_state import (
+    RISK_SCORE_STATES, review_risk_score_state, risk_score_state_label, risk_score_state_note,
+)
+
 
 SHANGHAI = timezone(timedelta(hours=8))
 LEVELS = ("高", "中", "低", "未判定")
@@ -37,6 +41,13 @@ def _findings(row: dict) -> list[dict]:
 def _level(row: dict) -> str:
     values = {finding.get("risk_level") for finding in _findings(row)}
     return next((level for level in LEVELS[:-1] if level in values), "未判定")
+
+
+def _risk_score_notes(rows: list[dict]) -> list[dict]:
+    observed = {review_risk_score_state(row)[0] for row in rows}
+    return [{"state": state_id, "label": risk_score_state_label(state_id),
+             "note": risk_score_state_note(state_id)}
+            for state_id in RISK_SCORE_STATES if state_id in observed]
 
 
 def build_analytics(reviews: list[dict], *, start_date: date | None = None,
@@ -98,8 +109,8 @@ review modes retain every actual successful review UUID, including re-reviews.
                      "review_count": len(daily_review_ids[day]),
                      "denominator": len(daily_review_ids[day]),
                      "source_review_ids": sorted(daily_review_ids[day])} for day in sorted(daily)]
-    daily_chart = chart("daily_contracts", "每日已审合同数", len(rows), "次成功审查",
-        rows, daily_series, policy="每个实际有审查的日期按contract_id去重；合同跨日可重复，柱值单位为份合同/日；不补虚构历史日期。")
+    daily_chart = chart("daily_contracts", "每日返回审查结果的合同数", len(rows), "次成功返回结果",
+        rows, daily_series, policy="包含仅返回输入说明的空白模板。每天按合同标识去重，合同跨日可重复。")
     daily_chart["measurement_unit"] = "份合同/日"
     flagged = Counter()
     flagged_sources = defaultdict(set)
@@ -115,9 +126,12 @@ review modes retain every actual successful review UUID, including re-reviews.
     risk_types = chart("risk_types", "规则风险条款类型", sum(flagged.values()), "条命中高/中/低信号的条款",
         latest_rows, [{"label": label, "value": value, "source_review_ids": sorted(flagged_sources[label])}
                       for label, value in sorted(flagged.items(), key=lambda pair: (-pair[1], pair[0]))],
-        message="暂无已命中规则风险信号；未判定不代表安全。" if not flagged else "按每合同最新审查的条款计数，同条多条规则不重复计数。",
+        message=("当前没有可统计的审查记录。" if not latest_rows else
+                 "当前没有命中高、中、低等级信号的条款。合同规则指数状态见下方说明。") if not flagged
+                else "按每份合同最近的审查结果统计，同一条款只计一次。",
         policy="每合同在筛选范围内的最新一次规则审查；分母不含未判定条款，非检索候选数或违法概率。")
     risk_types["unassessed_clause_count"] = unknown_clauses
+    risk_types["risk_score_states"] = _risk_score_notes(latest_rows)
     trend_series = []
     trend_sources = []
     for day in sorted(daily):
@@ -132,11 +146,12 @@ review modes retain every actual successful review UUID, including re-reviews.
         status="ready" if enough_dates else "empty" if not trend_series else "insufficient",
         message="按实际日期展示；同日每合同取最新规则审查，未判定单独列示。" if enough_dates else
                 ("暂无数据；趋势至少需要2个不同日期的真实审查。" if not trend_series else "样本不足，还需1份来自另一日期的真实审查。"),
-        policy="同日同合同最新审查；取规则中最高已命中等级，无命中为未判定；不合成LLM风险或概率。")
+        policy="同日同合同取最新结果，按条款的最高已命中等级统计。未判定的原因见状态说明。模型建议独立呈现。")
+    trend["risk_score_states"] = _risk_score_notes(trend_sources)
     trend.update(observed_date_count=len(trend_series), required_date_count=2,
                  additional_distinct_dates_required=max(0, 2 - len(trend_series)))
     contract_types = Counter(row.get("rule_result", {}).get("type") or "未分类" for row in latest_rows)
-    contract_chart = chart("contract_types", "已审合同类型", len(latest_rows), "份已审合同（合同ID去重）",
+    contract_chart = chart("contract_types", "有审查结果的合同类型", len(latest_rows), "份有审查结果的合同（合同ID去重）",
         latest_rows, [{"label": label, "value": count} for label, count in sorted(contract_types.items())],
         policy="每合同在筛选范围内最新审查的type；当前来源/弱规则分类，不冒充LLM五场景识别。")
     modes = Counter(row.get("mode") or "unknown" for row in rows)
