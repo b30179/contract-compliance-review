@@ -120,13 +120,24 @@ class WorkspaceFacade:
                                                          "message": "数据库恢复，当前会话记录已幂等补入。"}
         return {"saved_count": saved_count, "failures": failures}
 
+    def _history_lookup(self, principal, contract_id=None):
+        def lookup(input_sha256):
+            try:
+                return self.repository.previous_same_content(principal, input_sha256, contract_id=contract_id)
+            except (StoreError, SQLAlchemyError):
+                # The optional lookup never blocks this review or its normal persistence path.
+                return None
+
+        return lookup
+
     def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None,
                scenario_override=""):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)  # Check ownership before running expensive rules.
         result = self.service.review_path(path, mode=mode, on_progress=on_progress,
-                                          scenario_override=scenario_override)
+                                          scenario_override=scenario_override,
+                                          history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
         if on_progress:
             on_progress(self.persistence_metrics[result["review_id"]]["message"])
@@ -138,7 +149,8 @@ class WorkspaceFacade:
         if contract_id:
             self.repository.get(contract_id, principal)
         result = self.service.review_bytes(data, filename, mode=mode,
-                                           scenario_override=scenario_override)
+                                           scenario_override=scenario_override,
+                                           history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
         return result
 
@@ -172,7 +184,8 @@ class WorkspaceFacade:
             self._record(result, principal)
             return self.persistence_metrics[result['review_id']]
 
-        return review_batch(self.service, files, roles, on_result=record)
+        return review_batch(self.service, files, roles, on_result=record,
+                            history_lookup=self._history_lookup(principal))
 
     def latest_review(self, request):
         principal = self.principal(request, allow_fallback=True)

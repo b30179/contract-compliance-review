@@ -358,7 +358,7 @@ class ReviewService:
         return state
 
     def review_path(self, path: str | Path, mode: str = "auto", on_progress: Callable[[str], None] | None = None,
-                    scenario_override: str = "") -> dict:
+                    scenario_override: str = "", *, history_lookup=None) -> dict:
         path = Path(path).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise ReviewError(422, "invalid_upload_path", "上传文件必须存在于项目的受控目录。")
@@ -369,7 +369,7 @@ class ReviewService:
         except OSError as error:
             raise ReviewError(422, "upload_read_failed", "上传文件已失效或无法读取，请重新上传。") from error
         return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress,
-                                 scenario_override=scenario_override)
+                                 scenario_override=scenario_override, history_lookup=history_lookup)
 
     def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
         result = copy.deepcopy(state)
@@ -404,7 +404,7 @@ class ReviewService:
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
                      on_progress: Callable[[str], None] | None = None,
                      scenario_override: str = "", *, allow_ocr=True,
-                     package_role=None, role_inferred=False, _review_id=None) -> dict:
+                     package_role=None, role_inferred=False, _review_id=None, history_lookup=None) -> dict:
         started = time.perf_counter()
         measured_started = time.monotonic()
         if mode not in {"auto", "rule_based"}:
@@ -545,6 +545,13 @@ class ReviewService:
                          f"剔除 {candidate_filter['removed_candidate_count']} 条次其他法律主题候选。"
                          "原始 W2 结果完整保留于 rule_result；本筛选不代表已确认法律适用。\n")
             markdown += "\n" + render_advisory_markdown(advice)
+            input_sha256 = hashlib.sha256(data).hexdigest()
+            history = history_lookup(input_sha256) if history_lookup is not None and not context_only else None
+            from .review_history import report_with_history, same_content_message
+
+            history_message = same_content_message(history)
+            if history_message:
+                markdown = report_with_history(markdown, history_message)
             emit("审查结果和报告已生成，正在保存")
             from src.agents.obligation_candidates import extract_obligation_candidates
             result = {"review_id": identifier, "status": displayed.get("report_result", {}).get("status", "error"),
@@ -552,13 +559,15 @@ class ReviewService:
                       "mode_label": advice.get("mode_label", "真实离线规则审查"),
                       "fallback_reason": advice.get("fallback_reason"), "filename": name,
                       "created_at_utc": _utc_now(), "elapsed_seconds": round(time.perf_counter() - started, 6),
-                      "input_sha256": hashlib.sha256(data).hexdigest(),
+                      "input_sha256": input_sha256,
                        "rule_result": raw_result, "display_rule_result": displayed, "template_blank": template_blank,
                        "assessment_status": "attachment_context_only" if context_only else "skipped_template_blank" if blank_input else
                                             "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
                       "candidate_filter": candidate_filter, "llm_result": advice,
                       "obligation_candidates": extract_obligation_candidates(state['text']),
                       "report_markdown": markdown, "progress": progress}
+            if history_message:
+                result["same_content_history"] = history
             if package_role is not None:
                 result['package_context'] = {'role': package_role, 'inferred': bool(role_inferred), 'ocr_allowed': bool(allow_ocr)}
             with (folder / "report.md").open("x", encoding="utf-8", newline="\n") as stream:

@@ -1,0 +1,19 @@
+{
+  "targeted": {
+    "passed": 40,
+    "w22_cases": 7,
+    "log": "D:/Yuki/logs/w22_codex_20261109/B_targeted.txt",
+    "log_sha256": "ff3e2e2eabd1d5bbc0486910ccd014911eb25a96b244eb12f0440d0818a7ded5",
+    "command": ".venv/Scripts/python.exe -B -m pytest -q tests/test_w22_reuse_hint.py tests/test_w4_version_history.py tests/test_w18_batch_review.py"
+  },
+  "scope": "合成 TXT，隔离 SQLite 与小型 Chroma 索引，实际离线规则链路及工作台 HTTP",
+  "assertions": [
+    "同内容上传两次，两次执行规则，两条不同审查记录",
+    "旧结果的时间和实际结果哈希前 12 位与新报告一致",
+    "界面提示渲染、同身份比对入口及受保护报告下载",
+    "不同内容、不同 owner 或 owner_kind 无提示",
+    "仅解析附件与失败审查不作为历史来源",
+    "归档不可见，查询失败不阻断审查，预选只接收两个可访问 ID",
+    "统计仅计两次实际审查和一份文件实体"
+  ]
+}

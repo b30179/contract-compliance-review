@@ -7,7 +7,7 @@ from inspect import signature
 import base64
 import json
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import gradio as gr
 
@@ -18,6 +18,7 @@ from src.agents.risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state_label, risk_score_state_note,
 )
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
+from src.services.review_history import same_content_message
 
 PAGE_PATHS = {key: path for key, path, _ in NAVIGATION}
 
@@ -40,6 +41,25 @@ def risk_state_notice(result: dict) -> str:
     state_id, _ = review_risk_score_state(result)
     return ('<aside class="od-scope-note"><strong>' + text(risk_score_state_label(state_id))
             + '</strong><p>' + text(risk_score_state_note(state_id)) + '</p></aside>')
+
+
+def history_notice_html(result: dict) -> str:
+    history = result.get("same_content_history")
+    message = same_content_message(history)
+    if not message or not isinstance(history.get("review_id"), str) or not isinstance(result.get("review_id"), str):
+        return ""
+    query = urlencode({"left_id": history["review_id"], "right_id": result["review_id"]})
+    href = PAGE_PATHS["version-diff"] + "?" + query
+    return ('<aside class="od-scope-note"><p>' + text(message)
+            + '</p><a class="btn btn-secondary" href="' + text(href) + '">查看两次审查差异</a></aside>')
+
+
+def comparison_prefill(choices: list[tuple[str, str]], query: dict) -> tuple[str | None, str | None]:
+    allowed = {identifier for _, identifier in choices}
+    left, right = query.get("left_id"), query.get("right_id")
+    if left in allowed and right in allowed and left != right:
+        return left, right
+    return None, None
 
 
 def template_blank_notice(result: dict) -> str:
@@ -425,7 +445,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 rule = result.get("rule_result") or {}
                 rid = result["review_id"]
                 return ('<section class="od-upload-result" aria-label="本次审查结果">'
-                        + template_blank_notice(result)
+                        + template_blank_notice(result) + history_notice_html(result)
                         + '<p role="status"><strong>本次审查已返回</strong> · 请人工复核</p>'
                         + ''.join(notice(warning) for warning in rule.get('input_warnings') or [])
                         + review_actions(rid, (("report", "查看本次合规报告"), ("review", "阅读本次原文"),
@@ -600,7 +620,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                          + table(["条款", "原规则", "展示", "模型", "复核说明"], layer.differences))
                         if layer.differences else "", view.markdown,
                         view.review_id, gr.Checkbox(value=False, interactive=bool(view.review_id)), "", badges,
-                        gr.Button(interactive=False), review_actions(view.review_id, (
+                        gr.Button(interactive=False), history_notice_html(result) + review_actions(view.review_id, (
                             ("review", "核对本次原文"), ("collaboration", "查看本次协作")), primary=False))
 
             def export_report(selected_review, confirmed, request: gr.Request):
@@ -662,7 +682,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             def load_diff(request: gr.Request):
                 data = _invoke(facade, "library", request)
                 choices = review_choices(data)
-                return database_notice(data), gr.Dropdown(choices=choices, value=None), gr.Dropdown(choices=choices, value=None)
+                left, right = comparison_prefill(choices, request.query_params or {})
+                return (database_notice(data), gr.Dropdown(choices=choices, value=left),
+                        gr.Dropdown(choices=choices, value=right))
 
             def compare_versions(lid, rid, request: gr.Request):
                 result = _invoke(facade, "compare", request, left_id=lid or "", right_id=rid or "",

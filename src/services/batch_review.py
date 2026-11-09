@@ -146,7 +146,7 @@ def _label(value):
     return re.sub(r'([\\`*_{}\[\]()#+.!|>~-])', r'\\\1', html.escape(str(value), quote=True).replace('\n', ' ').replace('\r', ' '))
 
 
-def review_batch(service, files, roles=None, *, on_result=None):
+def review_batch(service, files, roles=None, *, on_result=None, history_lookup=None):
     items = inspect_batch(files, roles)
     rows = []
     for item in items:
@@ -156,8 +156,10 @@ def review_batch(service, files, roles=None, *, on_result=None):
             if item['error']:
                 _reject('batch_member_invalid', item['error'])
             _text_pdf_only(item)
+            history_options = {"history_lookup": history_lookup} if history_lookup is not None else {}
             result = service.review_bytes(item['data'], Path(item['filename']).name, mode='rule_based',
-                allow_ocr=False, package_role=item['role'], role_inferred=item['inferred'], _review_id=row['review_id'])
+                allow_ocr=False, package_role=item['role'], role_inferred=item['inferred'], _review_id=row['review_id'],
+                **history_options)
             if on_result:
                 row['persistence'] = on_result(result)
             compliance = (result.get('rule_result') or {}).get('compliance_result') or {}

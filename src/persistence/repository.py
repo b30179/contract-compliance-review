@@ -167,6 +167,29 @@ class Repository:
             return {**self._contract_dict(session, contract), "review_id": saved.id,
                     "review_sequence": sequence, "already_saved": False}
 
+    def previous_same_content(self, principal, input_sha256, *, contract_id=None):
+        """Read metadata from a review in the file entity a new review would use."""
+        if not re.fullmatch(r"[a-f0-9]{64}", str(input_sha256)):
+            return None
+        entity = self.scope(select(Contract.id, Contract.archived_at_utc).where(
+            Contract.input_sha256 == input_sha256), principal, include_archived=True)
+        if contract_id:
+            entity = entity.where(Contract.id == contract_id)
+        with self.db.session() as session:
+            contract = session.execute(entity.order_by(Contract.created_at_utc).limit(1)).first()
+            if contract is None or contract.archived_at_utc is not None:
+                return None
+            assessment = Review.result_json["assessment_status"].as_string()
+            row = session.execute(select(Review.id, Review.created_at_utc, Review.result_sha256).where(
+                Review.contract_id == contract.id, Review.input_sha256 == input_sha256,
+                Review.status == "success",
+                assessment.is_(None) | (assessment != "attachment_context_only"),
+            ).order_by(Review.created_at_utc.desc(), Review.review_sequence.desc()).limit(1)).first()
+            if row is None or not re.fullmatch(r"[a-f0-9]{64}", row.result_sha256 or ""):
+                return None
+            return {"review_id": row.id, "created_at_utc": row.created_at_utc,
+                    "result_sha256_prefix": row.result_sha256[:12]}
+
     def list(self, principal, title=None, contract_type=None, date_from=None, date_to=None):
         statement = self.scope(select(Contract), principal)
         if title:
