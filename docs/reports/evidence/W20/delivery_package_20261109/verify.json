@@ -1,0 +1,31 @@
+{
+  "commands": [
+    [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w20_build_delivery.py",
+      "--verify",
+      "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/delivery/w20_delivery_20261109"
+    ],
+    [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w20_build_delivery.py",
+      "--verify",
+      "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/delivery/w20_delivery_20261109.zip"
+    ]
+  ],
+  "directory": {
+    "format": 1,
+    "file_count": 192,
+    "total_bytes": 1089176,
+    "aggregate_sha256": "ee7de273ab93e95e92b68def93c7b53c95414e7ba9847b866b2d269de7e37643"
+  },
+  "zip": {
+    "format": 1,
+    "file_count": 192,
+    "total_bytes": 1089176,
+    "aggregate_sha256": "ee7de273ab93e95e92b68def93c7b53c95414e7ba9847b866b2d269de7e37643"
+  },
+  "tamper_stderr": "ValueError: file list, byte count, or SHA256 differs from receipt"
+}
