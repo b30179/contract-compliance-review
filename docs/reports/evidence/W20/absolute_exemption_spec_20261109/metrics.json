@@ -1,0 +1,5137 @@
+{
+  "denominators": {
+    "anchors": 7,
+    "insurance_controls": 112,
+    "a_excerpts": 48,
+    "other_w13_positives": 11,
+    "w13_bench_controls": 6
+  },
+  "grid_size": 108,
+  "combinations": {
+    "current": {
+      "config": null,
+      "groups": {
+        "anchors": {
+          "hits": 0,
+          "total": 7,
+          "ids": []
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/unrestricted/any/any": {
+      "config": [
+        "any",
+        "unrestricted",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 13,
+          "total": 112,
+          "ids": [
+            "caixin::犹豫期",
+            "caixin::保险责任",
+            "caixin::效力中止与恢复",
+            "caixin::明确说明与如实告知",
+            "cpic::合同成立与生",
+            "cpic::效力中止与恢",
+            "cpic::明确说明与如",
+            "junlong::",
+            "junlong::其它免责或重大利害关系条款",
+            "tongfang::犹豫期#2",
+            "tongfang::保险事故通知",
+            "tongfang::明确说明与如实告知",
+            "tongfang::不如实告知的后果"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/unrestricted/any/absent": {
+      "config": [
+        "any",
+        "unrestricted",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 11,
+          "total": 112,
+          "ids": [
+            "caixin::犹豫期",
+            "caixin::保险责任",
+            "caixin::效力中止与恢复",
+            "caixin::明确说明与如实告知",
+            "cpic::合同成立与生",
+            "cpic::效力中止与恢",
+            "cpic::明确说明与如",
+            "junlong::其它免责或重大利害关系条款",
+            "tongfang::犹豫期#2",
+            "tongfang::保险事故通知",
+            "tongfang::不如实告知的后果"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/unrestricted/explicit/any": {
+      "config": [
+        "any",
+        "unrestricted",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 9,
+          "total": 112,
+          "ids": [
+            "caixin::犹豫期",
+            "caixin::保险责任",
+            "caixin::效力中止与恢复",
+            "caixin::明确说明与如实告知",
+            "cpic::合同成立与生",
+            "cpic::效力中止与恢",
+            "cpic::明确说明与如",
+            "tongfang::保险事故通知",
+            "tongfang::不如实告知的后果"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/unrestricted/explicit/absent": {
+      "config": [
+        "any",
+        "unrestricted",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 9,
+          "total": 112,
+          "ids": [
+            "caixin::犹豫期",
+            "caixin::保险责任",
+            "caixin::效力中止与恢复",
+            "caixin::明确说明与如实告知",
+            "cpic::合同成立与生",
+            "cpic::效力中止与恢",
+            "cpic::明确说明与如",
+            "tongfang::保险事故通知",
+            "tongfang::不如实告知的后果"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/unrestricted/explicit_or_pronoun/any": {
+      "config": [
+        "any",
+        "unrestricted",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 9,
+          "total": 112,
+          "ids": [
+            "caixin::犹豫期",
+            "caixin::保险责任",
+            "caixin::效力中止与恢复",
+            "caixin::明确说明与如实告知",
+            "cpic::合同成立与生",
+            "cpic::效力中止与恢",
+            "cpic::明确说明与如",
+            "tongfang::保险事故通知",
+            "tongfang::不如实告知的后果"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/unrestricted/explicit_or_pronoun/absent": {
+      "config": [
+        "any",
+        "unrestricted",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 9,
+          "total": 112,
+          "ids": [
+            "caixin::犹豫期",
+            "caixin::保险责任",
+            "caixin::效力中止与恢复",
+            "caixin::明确说明与如实告知",
+            "cpic::合同成立与生",
+            "cpic::效力中止与恢",
+            "cpic::明确说明与如",
+            "tongfang::保险事故通知",
+            "tongfang::不如实告知的后果"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/common/any/any": {
+      "config": [
+        "any",
+        "common",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 5,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "junlong::",
+            "junlong::其它免责或重大利害关系条款",
+            "tongfang::保险事故通知"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/common/any/absent": {
+      "config": [
+        "any",
+        "common",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 4,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "junlong::其它免责或重大利害关系条款",
+            "tongfang::保险事故通知"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/common/explicit/any": {
+      "config": [
+        "any",
+        "common",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "tongfang::保险事故通知"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/common/explicit/absent": {
+      "config": [
+        "any",
+        "common",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "tongfang::保险事故通知"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/common/explicit_or_pronoun/any": {
+      "config": [
+        "any",
+        "common",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "tongfang::保险事故通知"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/common/explicit_or_pronoun/absent": {
+      "config": [
+        "any",
+        "common",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "tongfang::保险事故通知"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/accident/any/any": {
+      "config": [
+        "any",
+        "accident",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 4,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "junlong::",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/accident/any/absent": {
+      "config": [
+        "any",
+        "accident",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/accident/explicit/any": {
+      "config": [
+        "any",
+        "accident",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 2,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/accident/explicit/absent": {
+      "config": [
+        "any",
+        "accident",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 2,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/accident/explicit_or_pronoun/any": {
+      "config": [
+        "any",
+        "accident",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 2,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/accident/explicit_or_pronoun/absent": {
+      "config": [
+        "any",
+        "accident",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 2,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/benefit/any/any": {
+      "config": [
+        "any",
+        "benefit",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生",
+            "junlong::",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/benefit/any/absent": {
+      "config": [
+        "any",
+        "benefit",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 2,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/benefit/explicit/any": {
+      "config": [
+        "any",
+        "benefit",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/benefit/explicit/absent": {
+      "config": [
+        "any",
+        "benefit",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/benefit/explicit_or_pronoun/any": {
+      "config": [
+        "any",
+        "benefit",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/benefit/explicit_or_pronoun/absent": {
+      "config": [
+        "any",
+        "benefit",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/termination/any/any": {
+      "config": [
+        "any",
+        "termination",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 4,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "junlong::",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/termination/any/absent": {
+      "config": [
+        "any",
+        "termination",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任",
+            "cpic::合同成立与生",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/termination/explicit/any": {
+      "config": [
+        "any",
+        "termination",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/termination/explicit/absent": {
+      "config": [
+        "any",
+        "termination",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/termination/explicit_or_pronoun/any": {
+      "config": [
+        "any",
+        "termination",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/termination/explicit_or_pronoun/absent": {
+      "config": [
+        "any",
+        "termination",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "caixin::保险责任"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/both/any/any": {
+      "config": [
+        "any",
+        "both",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 3,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生",
+            "junlong::",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/both/any/absent": {
+      "config": [
+        "any",
+        "both",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 2,
+          "total": 112,
+          "ids": [
+            "cpic::合同成立与生",
+            "junlong::其它免责或重大利害关系条款"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/both/explicit/any": {
+      "config": [
+        "any",
+        "both",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/both/explicit/absent": {
+      "config": [
+        "any",
+        "both",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/both/explicit_or_pronoun/any": {
+      "config": [
+        "any",
+        "both",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "any/both/explicit_or_pronoun/absent": {
+      "config": [
+        "any",
+        "both",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/unrestricted/any/any": {
+      "config": [
+        "exemption",
+        "unrestricted",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/unrestricted/any/absent": {
+      "config": [
+        "exemption",
+        "unrestricted",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/unrestricted/explicit/any": {
+      "config": [
+        "exemption",
+        "unrestricted",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/unrestricted/explicit/absent": {
+      "config": [
+        "exemption",
+        "unrestricted",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/unrestricted/explicit_or_pronoun/any": {
+      "config": [
+        "exemption",
+        "unrestricted",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/unrestricted/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption",
+        "unrestricted",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/common/any/any": {
+      "config": [
+        "exemption",
+        "common",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/common/any/absent": {
+      "config": [
+        "exemption",
+        "common",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/common/explicit/any": {
+      "config": [
+        "exemption",
+        "common",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/common/explicit/absent": {
+      "config": [
+        "exemption",
+        "common",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/common/explicit_or_pronoun/any": {
+      "config": [
+        "exemption",
+        "common",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/common/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption",
+        "common",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/accident/any/any": {
+      "config": [
+        "exemption",
+        "accident",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/accident/any/absent": {
+      "config": [
+        "exemption",
+        "accident",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/accident/explicit/any": {
+      "config": [
+        "exemption",
+        "accident",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/accident/explicit/absent": {
+      "config": [
+        "exemption",
+        "accident",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/accident/explicit_or_pronoun/any": {
+      "config": [
+        "exemption",
+        "accident",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/accident/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption",
+        "accident",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/benefit/any/any": {
+      "config": [
+        "exemption",
+        "benefit",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/benefit/any/absent": {
+      "config": [
+        "exemption",
+        "benefit",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/benefit/explicit/any": {
+      "config": [
+        "exemption",
+        "benefit",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/benefit/explicit/absent": {
+      "config": [
+        "exemption",
+        "benefit",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/benefit/explicit_or_pronoun/any": {
+      "config": [
+        "exemption",
+        "benefit",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/benefit/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption",
+        "benefit",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/termination/any/any": {
+      "config": [
+        "exemption",
+        "termination",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/termination/any/absent": {
+      "config": [
+        "exemption",
+        "termination",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/termination/explicit/any": {
+      "config": [
+        "exemption",
+        "termination",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/termination/explicit/absent": {
+      "config": [
+        "exemption",
+        "termination",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/termination/explicit_or_pronoun/any": {
+      "config": [
+        "exemption",
+        "termination",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/termination/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption",
+        "termination",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/both/any/any": {
+      "config": [
+        "exemption",
+        "both",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/both/any/absent": {
+      "config": [
+        "exemption",
+        "both",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/both/explicit/any": {
+      "config": [
+        "exemption",
+        "both",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/both/explicit/absent": {
+      "config": [
+        "exemption",
+        "both",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/both/explicit_or_pronoun/any": {
+      "config": [
+        "exemption",
+        "both",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption/both/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption",
+        "both",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 2,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/unrestricted/any/any": {
+      "config": [
+        "exemption_or_unknown",
+        "unrestricted",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "junlong::"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/unrestricted/any/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "unrestricted",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/unrestricted/explicit/any": {
+      "config": [
+        "exemption_or_unknown",
+        "unrestricted",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/unrestricted/explicit/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "unrestricted",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/unrestricted/explicit_or_pronoun/any": {
+      "config": [
+        "exemption_or_unknown",
+        "unrestricted",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/unrestricted/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "unrestricted",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/common/any/any": {
+      "config": [
+        "exemption_or_unknown",
+        "common",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "junlong::"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/common/any/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "common",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/common/explicit/any": {
+      "config": [
+        "exemption_or_unknown",
+        "common",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/common/explicit/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "common",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/common/explicit_or_pronoun/any": {
+      "config": [
+        "exemption_or_unknown",
+        "common",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/common/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "common",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/accident/any/any": {
+      "config": [
+        "exemption_or_unknown",
+        "accident",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "junlong::"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/accident/any/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "accident",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/accident/explicit/any": {
+      "config": [
+        "exemption_or_unknown",
+        "accident",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/accident/explicit/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "accident",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/accident/explicit_or_pronoun/any": {
+      "config": [
+        "exemption_or_unknown",
+        "accident",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/accident/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "accident",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/benefit/any/any": {
+      "config": [
+        "exemption_or_unknown",
+        "benefit",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "junlong::"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/benefit/any/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "benefit",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/benefit/explicit/any": {
+      "config": [
+        "exemption_or_unknown",
+        "benefit",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/benefit/explicit/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "benefit",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/benefit/explicit_or_pronoun/any": {
+      "config": [
+        "exemption_or_unknown",
+        "benefit",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/benefit/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "benefit",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/termination/any/any": {
+      "config": [
+        "exemption_or_unknown",
+        "termination",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "junlong::"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/termination/any/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "termination",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/termination/explicit/any": {
+      "config": [
+        "exemption_or_unknown",
+        "termination",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/termination/explicit/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "termination",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/termination/explicit_or_pronoun/any": {
+      "config": [
+        "exemption_or_unknown",
+        "termination",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/termination/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "termination",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/both/any/any": {
+      "config": [
+        "exemption_or_unknown",
+        "both",
+        "any",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 1,
+          "total": 112,
+          "ids": [
+            "junlong::"
+          ]
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/both/any/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "both",
+        "any",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 7,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-02",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 1,
+          "total": 11,
+          "ids": [
+            "RS-01"
+          ]
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/both/explicit/any": {
+      "config": [
+        "exemption_or_unknown",
+        "both",
+        "explicit",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/both/explicit/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "both",
+        "explicit",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 5,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/both/explicit_or_pronoun/any": {
+      "config": [
+        "exemption_or_unknown",
+        "both",
+        "explicit_or_pronoun",
+        "any"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    },
+    "exemption_or_unknown/both/explicit_or_pronoun/absent": {
+      "config": [
+        "exemption_or_unknown",
+        "both",
+        "explicit_or_pronoun",
+        "absent"
+      ],
+      "groups": {
+        "anchors": {
+          "hits": 6,
+          "total": 7,
+          "ids": [
+            "caixin::责任免除",
+            "junlong::责任免除",
+            "RS-03",
+            "RS-04",
+            "RS-07",
+            "RS-09"
+          ]
+        },
+        "insurance_controls": {
+          "hits": 0,
+          "total": 112,
+          "ids": []
+        },
+        "a_excerpts": {
+          "hits": 0,
+          "total": 48,
+          "ids": []
+        },
+        "other_w13_positives": {
+          "hits": 0,
+          "total": 11,
+          "ids": []
+        },
+        "w13_bench_controls": {
+          "hits": 0,
+          "total": 6,
+          "ids": []
+        }
+      }
+    }
+  },
+  "pareto_frontier": [
+    {
+      "anchors": 7,
+      "insurance_fp": 0,
+      "combinations": [
+        "exemption_or_unknown/unrestricted/any/absent",
+        "exemption_or_unknown/common/any/absent",
+        "exemption_or_unknown/accident/any/absent",
+        "exemption_or_unknown/benefit/any/absent",
+        "exemption_or_unknown/termination/any/absent",
+        "exemption_or_unknown/both/any/absent"
+      ]
+    }
+  ],
+  "recall_baseline": {
+    "code_sha256": "c9b71b5423a9f83992f06e9261a60e2ea0ab770e9afd22154d499c5e8c855c07",
+    "counts": {
+      "R-DAILY-PENALTY": {
+        "FN": 4,
+        "TP": 4,
+        "TN": 16
+      },
+      "R-OLD-CONTRACT-LAW": {
+        "TP": 8,
+        "TN": 16
+      }
+    },
+    "rows": [
+      {
+        "id": "DP-P01",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "FN",
+        "all_rule_hits": [],
+        "source_url": "https://www.jsfy.gov.cn/article/57826.html",
+        "excerpt_sha256": "819c936f6fb53bf583f6f5a1e2183c5cb5400ebc0f45584c8082a1ce9eb0a189",
+        "missed_excerpt": "每逾期一天，乙方按逾期金额的千分之三支付违约金"
+      },
+      {
+        "id": "DP-P02",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "FN",
+        "all_rule_hits": [],
+        "source_url": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047503.html",
+        "excerpt_sha256": "78094bbea274721e496bb821925202a5b51166ec6397ae68b6d67acdea91220b",
+        "missed_excerpt": "每逾期一日，按合同价格的千分之五向某科技公司支付违约金"
+      },
+      {
+        "id": "DP-P03",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "FN",
+        "all_rule_hits": [],
+        "source_url": "https://zzfy.hncourt.gov.cn/public/detail.php?id=29611",
+        "excerpt_sha256": "21266040e4fe35a79626e75291c4f1b4464ec211d7f39f1411aa04c25a0c5d3e",
+        "missed_excerpt": "每逾期一日，应按逾期提供服务所涉金额的千分之三(3‰)按日向甲方支付违约金"
+      },
+      {
+        "id": "DP-P04",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-DAILY-PENALTY"
+        ],
+        "source_url": "https://ggzyjyzx.tl.gov.cn/jyxx/003002/003002003/20261106/8426812d-2a09-458e-8908-445e79d8aa32.html",
+        "excerpt_sha256": "5edd9549ced45471998c8eb6ac93373ce3e24a9b742354bc0e6f0badf652af51"
+      },
+      {
+        "id": "DP-P05",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-DAILY-PENALTY"
+        ],
+        "source_url": "https://zfcg.quanzhou.gov.cn/freecms/site/fujian/ggxx/info/7097998.html?noticeType=001054",
+        "excerpt_sha256": "3d8fe361607e36d87b3f97c630814d45d03a7eb32eaece6c02aea594a968ad8a"
+      },
+      {
+        "id": "DP-P06",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "FN",
+        "all_rule_hits": [],
+        "source_url": "https://jzcg.pbc.gov.cn/gpx-bid-file/000000001/gpx-tender/2024/6/19/2c96c7948d64e14801902f637e995857.pdf",
+        "excerpt_sha256": "c27b8bc2ef3e9bc972f20fd47636fd24716f0f33b1ca1746af111092d9afa399",
+        "missed_excerpt": "每日按本合同价款\n总金额的 0.5 %向甲方支付违约金"
+      },
+      {
+        "id": "DP-P07",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-DAILY-PENALTY"
+        ],
+        "source_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2407221812074803961.pdf",
+        "excerpt_sha256": "5b70ce59e89b92746945ee7166dbe5a164f5fc59fac8fa935610967f866e11b1"
+      },
+      {
+        "id": "DP-P08",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-DAILY-PENALTY"
+        ],
+        "source_url": "https://www.linshu.gov.cn/info/4647/239405.htm",
+        "excerpt_sha256": "2f3f3f6188c1600f6a9dd71bd6d1b1f2a20238c5828ed9b52cccb2c3ef3377ed"
+      },
+      {
+        "id": "OL-P01",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=a665438f-cf83-472e-9ecc-5c438450a0a3",
+        "excerpt_sha256": "7e31691432852fcc75c2adc6a55bd8d64a2a0cc3b2c32891cf9c17b7565110c4"
+      },
+      {
+        "id": "OL-P02",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=082423f0-e9cb-41a2-b88c-bdc70b5619d8",
+        "excerpt_sha256": "afff722a98ce6806c053d13c2e263e4657796894fe5a5e870c623671d3265e31"
+      },
+      {
+        "id": "OL-P03",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=7ae79189-742f-4f6f-a6fd-79b412259d88",
+        "excerpt_sha256": "0c5e5110e58f5dcbbd71950609fa0b2149a7e79356229b0007cb074d8b838e8e"
+      },
+      {
+        "id": "OL-P04",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=06b9806b-4ca9-425e-8e89-7028fabc1116",
+        "excerpt_sha256": "bb3a81a5787bc3bc2a36af872e5dce3177354e0dec6958f012f2521acee93b2c"
+      },
+      {
+        "id": "OL-P05",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://lyjs.linyi.gov.cn/info/1043/62721.htm",
+        "excerpt_sha256": "3ba24a42b9ad6aaf13758c7a35f954dabce48f407f20f1bb58bddbc0f5b6c77a"
+      },
+      {
+        "id": "OL-P06",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=1d1805a7-437a-4d16-a075-43de6a2b4d78",
+        "excerpt_sha256": "b94a21ff08f01bb71e42d6e047bb4c331cda0bd337e03f32d46cd106c0609895"
+      },
+      {
+        "id": "OL-P07",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://jnsl.jining.gov.cn/art/2019/3/20/art_17730_1411496.html",
+        "excerpt_sha256": "3213c8fd09e9273c97423f6a65fbdef69b3922453198898164dd0ce72659d2d7"
+      },
+      {
+        "id": "OL-P08",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "positive",
+        "outcome": "TP",
+        "all_rule_hits": [
+          "R-OLD-CONTRACT-LAW"
+        ],
+        "source_url": "https://ipc.court.gov.cn/zh-cn/news/view-1254.html",
+        "excerpt_sha256": "5cc01426481da1bdaf61c080f25ff22d6fb4b29c4f3acfae0c468ace8972ed1b"
+      },
+      {
+        "id": "DP-C01",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://rsj.beijing.gov.cn/xxgk/zfxxgk/zfcg/202507/P020250714718257115231.pdf",
+        "excerpt_sha256": "ed2ee1c8c964035eec26955a516e9364a5e56bf78c2ab1c262c02655d4344dd5"
+      },
+      {
+        "id": "DP-C02",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://enipc.court.gov.cn/zh-cn/news/view-1830.html",
+        "excerpt_sha256": "ba8210164aef56aa6f6075d5ddf6f801ea3d3f44ccc6de128bbc5a250bd2fe93"
+      },
+      {
+        "id": "DP-C03",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202512/t20251203_25841474.htm",
+        "excerpt_sha256": "24770fd97fa5008d235d683f95105e925dfd4965008816fad81c40d7fc8f5923"
+      },
+      {
+        "id": "DP-C04",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://www.ccgp.gov.cn/cggg/zygg/xjgg/202610/t20261022_27546676.htm",
+        "excerpt_sha256": "aa95afc81f38a5153af4decdd3cbbdf8dea9e2a5f44863f2639cb876863a31dd"
+      },
+      {
+        "id": "DP-C05",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://cgj.beijing.gov.cn/xxgk/zfcg/zbgg1/202504/P020250619583011156606.pdf",
+        "excerpt_sha256": "5b8ab2f10a77ab17473ae074a7ca58650cac87ec2230020d7561d5b7633baf32"
+      },
+      {
+        "id": "DP-C06",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://erqi.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/xinxiang/rootfiles/2025/08/27/3823ff456cde45dabdc5fa25c7421d47.pdf",
+        "excerpt_sha256": "79d7562ec0835b092271dad86532585570b2b74784ffbff71b6617da4bcc83c6"
+      },
+      {
+        "id": "DP-C07",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiyuan/rootfiles/2025/09/30/6b77778695df4cc29dd11c06ca05e672.pdf",
+        "excerpt_sha256": "53cacd0e886ec62b6a1592fe9f12a57665672ae4275fa7eb8ee144f8c42d0749"
+      },
+      {
+        "id": "DP-C08",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://www.jiangmen.gov.cn/bmpd/jmssthjj/pcfj/xhfj/gzdt/content/post_3412227.html",
+        "excerpt_sha256": "4da70de6d352e8215e13c0dde7c7b779e64c186422da1d94f98de9bb5aae2635"
+      },
+      {
+        "id": "DP-C09",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://jtyst.fujian.gov.cn/zxwz/tzgg/202409/P020240925359944023213.pdf",
+        "excerpt_sha256": "217530e10712ef304d6f39df9d27e5aae675cac661aabaff94fb8dc425b18162"
+      },
+      {
+        "id": "DP-C10",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://mzj.fuzhou.gov.cn/zwgk/zfcg/202609/t20260923_5375403.htm",
+        "excerpt_sha256": "01334bdc9152f97237acef0960fe9414662c4ce550c91c6865b59414d5674f90"
+      },
+      {
+        "id": "DP-C11",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://jzcg.pbc.gov.cn/gpx-bid-file/ZZZZZZ/gpx-template/2025/12/17/2c96d1ac9a9ba118019b2b3378576622.pdf",
+        "excerpt_sha256": "7746ff72684561c0628835d7575a3438c4eaae5ebb8ff9aec4945b3583e24bed"
+      },
+      {
+        "id": "DP-C12",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20250721/6608f3e8e6184fa8b3e170a7e1a0dee1.html",
+        "excerpt_sha256": "f5b513300e33b3bb4e8334e19dec018b2e061d5d0127d80cd71258450d7f5336"
+      },
+      {
+        "id": "DP-C13",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://www.forestry.gov.cn/u/cms/www/202508/25111050h5xo.pdf",
+        "excerpt_sha256": "7135047575df6af0b2b3217a01312e6e37850f5abf7003e8c99c6d7b2a31eb02"
+      },
+      {
+        "id": "DP-C14",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/henan/rootfiles/2024/12/03/ae0f46db894b43ab969c6fed703b98e4.pdf",
+        "excerpt_sha256": "e1b7e5cf72db19e08256a28ba541ee3dd37076a268dbb9d55c51cb61b329fbef"
+      },
+      {
+        "id": "DP-C15",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://guangdong.chinatax.gov.cn/yjgkml/yjgxgkml_zfcg/2025-12/26/062d818ae7b54a359932d00fafd69422/files/2f52ed2c99f948879c990aa0dd2d7a6b.pdf",
+        "excerpt_sha256": "e9a7da76994e154003f7530ea74f73fd02790f7ecf84300cd74e87fe9b386848"
+      },
+      {
+        "id": "DP-C16",
+        "rule_id": "R-DAILY-PENALTY",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://www.yudu.gov.cn/ydxxxgk/xczx/202603/4f76f0a9b2b54b9e9a24ce89636fe9b2.shtml",
+        "excerpt_sha256": "02b972eb796f1aaa9889dd2cb1a502244d9c5d1cd1d2d4a737753eb0bef9db71"
+      },
+      {
+        "id": "OL-C01",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=cbb13efd-97cf-4941-a76a-1627faf942cc",
+        "excerpt_sha256": "fe31f4f9294f960cc33f0b0e46d274914d99db15097f60f4912eb27cc5345e58"
+      },
+      {
+        "id": "OL-C02",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=0b15166c-025d-418b-948a-11cfe8fdd924",
+        "excerpt_sha256": "5388fe274f3c148aa44ae944d40d708a0740f1a92041abe080cd309059130aca"
+      },
+      {
+        "id": "OL-C03",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=918cf0d3-3e17-40f6-a26f-8cf3011d4d70",
+        "excerpt_sha256": "f4ef6bce3c26494bb890dee9d00c82141e597e5d7beae659b94a2eccf06bd00f"
+      },
+      {
+        "id": "OL-C04",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=791da923-1a00-4d42-a278-adb991e71f47",
+        "excerpt_sha256": "ebd7cd89193303de739f818371512730a5fc42fc5bc5c62427cb46c5f93879e1"
+      },
+      {
+        "id": "OL-C05",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=c1bfbbc8-9699-4bf3-984f-43379b71d7f5",
+        "excerpt_sha256": "ea82732a9bac35d726af66222c8c75300efc9fa5fc0b9a576d3272259ebfaad4"
+      },
+      {
+        "id": "OL-C06",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=4d2978b0-783a-40b4-88d5-50273f8a4f52",
+        "excerpt_sha256": "f15f04182ec7d52b3ed46c7c6ac41989ee4af0302709cd89640d522c3631e9a8"
+      },
+      {
+        "id": "OL-C07",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=9520797a-e6a7-4cb7-b569-7240d7623f3c",
+        "excerpt_sha256": "7d3cc437962056c020f5e024f1a0feb384fe32a217298aa9b651afd2dc49a7f6"
+      },
+      {
+        "id": "OL-C08",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=2d7cb2dc-8e13-4dcb-bc17-f60f6598861b",
+        "excerpt_sha256": "db730c385046cc9e528f04a5bc85d34ceae06eecaf8b41a4e8ffcc5d4ac92007"
+      },
+      {
+        "id": "OL-C09",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=a1a47ab6-0fc8-465d-aea1-6b7a952fd6ed",
+        "excerpt_sha256": "04aa379f620d0e7e295c4d9b562dbba331f64ca2567aaf8674909bb3894afb92"
+      },
+      {
+        "id": "OL-C10",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=161e33a0-b88d-4682-8fb1-c3b816ce1ded",
+        "excerpt_sha256": "76fa6621264713b2258c003b61a101ad515523ed9452f18a9731bc02e84eaedf"
+      },
+      {
+        "id": "OL-C11",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=ee68da5b-c553-43e3-b38c-4b4f5754e006",
+        "excerpt_sha256": "10a45d370f6409b2116a76d31b58911ac9eece52e396b5c686dd1a37ef1f1640"
+      },
+      {
+        "id": "OL-C12",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=bbcf53a7-ef29-4191-b8c4-fae70a85f284",
+        "excerpt_sha256": "a0dc64f80e55a55ae1d82cc0ec492e315e770a2b21cd6e28974cffdbe8a9a658"
+      },
+      {
+        "id": "OL-C13",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=ed241d43-f167-405b-a8f1-6d07709cf1b5",
+        "excerpt_sha256": "2b66e24bb355f68579997426044e7020d6f6b1d2db17d38c485065a6880112a6"
+      },
+      {
+        "id": "OL-C14",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=435a0213-939b-4319-a241-6af02c7b4760",
+        "excerpt_sha256": "39afbd250b379631cba23049627024f849426903484c8f8fadbd5581fc44bc6d"
+      },
+      {
+        "id": "OL-C15",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=92b98bf7-e650-41fc-9a29-b9cde3c5990b",
+        "excerpt_sha256": "07b7941d70b57e2860e141e9c6e1ca0dd6d724bb54d1b2a2ee8aff31acecd318"
+      },
+      {
+        "id": "OL-C16",
+        "rule_id": "R-OLD-CONTRACT-LAW",
+        "label": "control",
+        "outcome": "TN",
+        "all_rule_hits": [],
+        "source_url": "https://htsfwb.samr.gov.cn/View?id=ad54829a-75e3-43ad-85d1-a16a75351bf3",
+        "excerpt_sha256": "ec30d497652dfc8b514ccfcb7521dbc79c102636cd62094cb886e0da27492c05"
+      }
+    ]
+  }
+}
