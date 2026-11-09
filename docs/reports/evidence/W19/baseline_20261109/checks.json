@@ -1,0 +1,83 @@
+{
+  "started_at": "2026-11-09T12:54:29.431845+08:00",
+  "finished_at": "2026-11-09T12:59:39.386901+08:00",
+  "head": "b4b1d830acf8e8dc677aad92b2c1326660c93191",
+  "head_at_finish": "b4b1d830acf8e8dc677aad92b2c1326660c93191",
+  "numbers": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/ci_local.py",
+      "--only",
+      "numbers"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.142,
+    "log_sha256": "2657702b7df85da76f6509e07b59525a5752cd6c83d8d77d0f0fbc0816292e5a",
+    "results": {
+      "status": "PASS",
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2,
+      "differences": [],
+      "withdrawn": [
+        {
+          "id": "reuse-5",
+          "metric": "另一轮跨日复用秒数",
+          "claim": null,
+          "evidence_value": null,
+          "claim_path": "docs/reports/W9_答辩数字速查.md",
+          "claim_line": null,
+          "evidence_paths": [
+            "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
+            "docs/reports/evidence/W12/index_build_20261106/checks.json"
+          ],
+          "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-5",
+          "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH",
+          "status": "WITHDRAWN"
+        },
+        {
+          "id": "rebuild",
+          "metric": "约 9 分 40 秒的全量重建",
+          "claim": null,
+          "evidence_value": [
+            426.276283,
+            721.067674
+          ],
+          "claim_path": "docs/reports/W9_答辩数字速查.md",
+          "claim_line": null,
+          "evidence_paths": [
+            "docs/reports/evidence/W12/index_build_20261106/checks.json",
+            "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+            "docs/reports/evidence/W4/round3-20261029/api-latency.json"
+          ],
+          "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric rebuild",
+          "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH",
+          "status": "WITHDRAWN"
+        }
+      ],
+      "seconds": 0.761,
+      "exit_code": 0
+    },
+    "checks_sha256": "739b0a9c7125e55f5f269b54fe384007f02bdf1e696b02c2bf779ff73a393b0d"
+  },
+  "pytest": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 308.806,
+    "log_sha256": "ebae415edb5acc4b5c34090903eca8dc58e06bb08629c4a14a3a4cfd057f8490",
+    "summary": "937 passed, 261 subtests passed in 295.89s (0:04:55)",
+    "passed": 937,
+    "subtests": 261,
+    "failed": 0,
+    "errors": 0,
+    "pytest_seconds": 295.89
+  }
+}

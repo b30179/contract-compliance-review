@@ -1,0 +1,655 @@
+{
+  "annotation_date": "2026-11-09",
+  "engine": "src.agents.compliance_checker.evaluate_rules",
+  "rule_file_sha256": "be9d7c07d52cc5bc10ea72d98a4c563d87a265b588811ccb24cb5fff8d8890e9",
+  "command": ".venv/Scripts/python.exe -B .runtime/w19/build_recall_corpus.py",
+  "distinct_source_documents": 48,
+  "source_hosts": [
+    "cgj.beijing.gov.cn",
+    "enipc.court.gov.cn",
+    "erqi.zfcg.henan.gov.cn",
+    "ggzyjyzx.tl.gov.cn",
+    "guangdong.chinatax.gov.cn",
+    "htsfwb.samr.gov.cn",
+    "ipc.court.gov.cn",
+    "jnsl.jining.gov.cn",
+    "jsggzy.jszwfw.gov.cn",
+    "jtyst.fujian.gov.cn",
+    "jzcg.pbc.gov.cn",
+    "lyjs.linyi.gov.cn",
+    "mzj.fuzhou.gov.cn",
+    "pdsyx.zfcg.henan.gov.cn",
+    "rsj.beijing.gov.cn",
+    "www.ccgp.gov.cn",
+    "www.forestry.gov.cn",
+    "www.gdcourts.gov.cn",
+    "www.jiangmen.gov.cn",
+    "www.jsfy.gov.cn",
+    "www.linshu.gov.cn",
+    "www.yudu.gov.cn",
+    "zfcg.henan.gov.cn",
+    "zfcg.quanzhou.gov.cn",
+    "zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn",
+    "zzfy.hncourt.gov.cn"
+  ],
+  "quoted_excerpts_verified_against_origin": 48,
+  "duplicate_normalized_excerpts": 0,
+  "by_rule": {
+    "R-OLD-CONTRACT-LAW": {
+      "positive": 8,
+      "control": 16,
+      "true_positive": 8,
+      "false_negative": 0,
+      "false_positive": 0,
+      "true_negative": 16,
+      "engine_hits_across_all_excerpts": 8,
+      "distinct_source_documents": 24
+    },
+    "R-ABSOLUTE-EXEMPTION": {
+      "positive": 0,
+      "control": 0,
+      "true_positive": 0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "true_negative": 0,
+      "engine_hits_across_all_excerpts": 0,
+      "distinct_source_documents": 0
+    },
+    "R-UNILATERAL-DISCRETION": {
+      "positive": 0,
+      "control": 0,
+      "true_positive": 0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "true_negative": 0,
+      "engine_hits_across_all_excerpts": 0,
+      "distinct_source_documents": 0
+    },
+    "R-DAILY-PENALTY": {
+      "positive": 8,
+      "control": 16,
+      "true_positive": 4,
+      "false_negative": 4,
+      "false_positive": 0,
+      "true_negative": 16,
+      "engine_hits_across_all_excerpts": 4,
+      "distinct_source_documents": 24
+    },
+    "R-TEMPLATE-BLANK": {
+      "positive": 0,
+      "control": 0,
+      "true_positive": 0,
+      "false_negative": 0,
+      "false_positive": 0,
+      "true_negative": 0,
+      "engine_hits_across_all_excerpts": 0,
+      "distinct_source_documents": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "DP-P01",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "FN",
+      "excerpt_sha256": "819c936f6fb53bf583f6f5a1e2183c5cb5400ebc0f45584c8082a1ce9eb0a189",
+      "hits": [],
+      "miss_reason": "每逾期一日或一天未进入现行日频率锚点，比例用中文分数",
+      "paired_control_ids": [
+        "DP-C01",
+        "DP-C02"
+      ]
+    },
+    {
+      "id": "DP-P02",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "FN",
+      "excerpt_sha256": "78094bbea274721e496bb821925202a5b51166ec6397ae68b6d67acdea91220b",
+      "hits": [],
+      "miss_reason": "每逾期一日或一天未进入现行日频率锚点，比例用中文分数",
+      "paired_control_ids": [
+        "DP-C03",
+        "DP-C04"
+      ]
+    },
+    {
+      "id": "DP-P03",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "FN",
+      "excerpt_sha256": "21266040e4fe35a79626e75291c4f1b4464ec211d7f39f1411aa04c25a0c5d3e",
+      "hits": [],
+      "miss_reason": "比例出现在按日之前，现行匹配要求日锚点先于数字",
+      "paired_control_ids": [
+        "DP-C05",
+        "DP-C06"
+      ]
+    },
+    {
+      "id": "DP-P04",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "5edd9549ced45471998c8eb6ac93373ce3e24a9b742354bc0e6f0badf652af51",
+      "hits": [
+        {
+          "rule_id": "R-DAILY-PENALTY",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "每日0.5%",
+          "start_offset": 6,
+          "end_offset": 12,
+          "daily_percent": 0.5
+        }
+      ],
+      "paired_control_ids": [
+        "DP-C07",
+        "DP-C08"
+      ]
+    },
+    {
+      "id": "DP-P05",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "3d8fe361607e36d87b3f97c630814d45d03a7eb32eaece6c02aea594a968ad8a",
+      "hits": [
+        {
+          "rule_id": "R-DAILY-PENALTY",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "每日应按合同金额的0.5%",
+          "start_offset": 0,
+          "end_offset": 13,
+          "daily_percent": 0.5
+        }
+      ],
+      "paired_control_ids": [
+        "DP-C09",
+        "DP-C10"
+      ]
+    },
+    {
+      "id": "DP-P06",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "FN",
+      "excerpt_sha256": "c27b8bc2ef3e9bc972f20fd47636fd24716f0f33b1ca1746af111092d9afa399",
+      "hits": [],
+      "miss_reason": "PDF 保留换行，现行日比例模式无法跨行",
+      "paired_control_ids": [
+        "DP-C11",
+        "DP-C12"
+      ]
+    },
+    {
+      "id": "DP-P07",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "5b70ce59e89b92746945ee7166dbe5a164f5fc59fac8fa935610967f866e11b1",
+      "hits": [
+        {
+          "rule_id": "R-DAILY-PENALTY",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "每日向甲方支付合同款项的 6‰",
+          "start_offset": 0,
+          "end_offset": 15,
+          "daily_percent": 0.6
+        }
+      ],
+      "paired_control_ids": [
+        "DP-C13",
+        "DP-C14"
+      ]
+    },
+    {
+      "id": "DP-P08",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "2f3f3f6188c1600f6a9dd71bd6d1b1f2a20238c5828ed9b52cccb2c3ef3377ed",
+      "hits": [
+        {
+          "rule_id": "R-DAILY-PENALTY",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "每日0.5％",
+          "start_offset": 14,
+          "end_offset": 20,
+          "daily_percent": 0.5
+        }
+      ],
+      "paired_control_ids": [
+        "DP-C15",
+        "DP-C16"
+      ]
+    },
+    {
+      "id": "OL-P01",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "7e31691432852fcc75c2adc6a55bd8d64a2a0cc3b2c32891cf9c17b7565110c4",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C01",
+        "OL-C02"
+      ]
+    },
+    {
+      "id": "OL-P02",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "afff722a98ce6806c053d13c2e263e4657796894fe5a5e870c623671d3265e31",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C03",
+        "OL-C04"
+      ]
+    },
+    {
+      "id": "OL-P03",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "0c5e5110e58f5dcbbd71950609fa0b2149a7e79356229b0007cb074d8b838e8e",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C05",
+        "OL-C06"
+      ]
+    },
+    {
+      "id": "OL-P04",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "bb3a81a5787bc3bc2a36af872e5dce3177354e0dec6958f012f2521acee93b2c",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C07",
+        "OL-C08"
+      ]
+    },
+    {
+      "id": "OL-P05",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "3ba24a42b9ad6aaf13758c7a35f954dabce48f407f20f1bb58bddbc0f5b6c77a",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C09",
+        "OL-C10"
+      ]
+    },
+    {
+      "id": "OL-P06",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "b94a21ff08f01bb71e42d6e047bb4c331cda0bd337e03f32d46cd106c0609895",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C11",
+        "OL-C12"
+      ]
+    },
+    {
+      "id": "OL-P07",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "3213c8fd09e9273c97423f6a65fbdef69b3922453198898164dd0ce72659d2d7",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 3,
+          "end_offset": 15
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C13",
+        "OL-C14"
+      ]
+    },
+    {
+      "id": "OL-P08",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "positive",
+      "outcome": "TP",
+      "excerpt_sha256": "5cc01426481da1bdaf61c080f25ff22d6fb4b29c4f3acfae0c468ace8972ed1b",
+      "hits": [
+        {
+          "rule_id": "R-OLD-CONTRACT-LAW",
+          "weight": 50,
+          "risk_level": "中",
+          "matched_text": "《中华人民共和国合同法》",
+          "start_offset": 2,
+          "end_offset": 14
+        }
+      ],
+      "paired_control_ids": [
+        "OL-C15",
+        "OL-C16"
+      ]
+    },
+    {
+      "id": "DP-C01",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "ed2ee1c8c964035eec26955a516e9364a5e56bf78c2ab1c262c02655d4344dd5",
+      "hits": []
+    },
+    {
+      "id": "DP-C02",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "ba8210164aef56aa6f6075d5ddf6f801ea3d3f44ccc6de128bbc5a250bd2fe93",
+      "hits": []
+    },
+    {
+      "id": "DP-C03",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "24770fd97fa5008d235d683f95105e925dfd4965008816fad81c40d7fc8f5923",
+      "hits": []
+    },
+    {
+      "id": "DP-C04",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "aa95afc81f38a5153af4decdd3cbbdf8dea9e2a5f44863f2639cb876863a31dd",
+      "hits": []
+    },
+    {
+      "id": "DP-C05",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "5b8ab2f10a77ab17473ae074a7ca58650cac87ec2230020d7561d5b7633baf32",
+      "hits": []
+    },
+    {
+      "id": "DP-C06",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "79d7562ec0835b092271dad86532585570b2b74784ffbff71b6617da4bcc83c6",
+      "hits": []
+    },
+    {
+      "id": "DP-C07",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "53cacd0e886ec62b6a1592fe9f12a57665672ae4275fa7eb8ee144f8c42d0749",
+      "hits": []
+    },
+    {
+      "id": "DP-C08",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "4da70de6d352e8215e13c0dde7c7b779e64c186422da1d94f98de9bb5aae2635",
+      "hits": []
+    },
+    {
+      "id": "DP-C09",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "217530e10712ef304d6f39df9d27e5aae675cac661aabaff94fb8dc425b18162",
+      "hits": []
+    },
+    {
+      "id": "DP-C10",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "01334bdc9152f97237acef0960fe9414662c4ce550c91c6865b59414d5674f90",
+      "hits": []
+    },
+    {
+      "id": "DP-C11",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "7746ff72684561c0628835d7575a3438c4eaae5ebb8ff9aec4945b3583e24bed",
+      "hits": []
+    },
+    {
+      "id": "DP-C12",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "f5b513300e33b3bb4e8334e19dec018b2e061d5d0127d80cd71258450d7f5336",
+      "hits": []
+    },
+    {
+      "id": "DP-C13",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "7135047575df6af0b2b3217a01312e6e37850f5abf7003e8c99c6d7b2a31eb02",
+      "hits": []
+    },
+    {
+      "id": "DP-C14",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "e1b7e5cf72db19e08256a28ba541ee3dd37076a268dbb9d55c51cb61b329fbef",
+      "hits": []
+    },
+    {
+      "id": "DP-C15",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "e9a7da76994e154003f7530ea74f73fd02790f7ecf84300cd74e87fe9b386848",
+      "hits": []
+    },
+    {
+      "id": "DP-C16",
+      "rule_id": "R-DAILY-PENALTY",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "02b972eb796f1aaa9889dd2cb1a502244d9c5d1cd1d2d4a737753eb0bef9db71",
+      "hits": []
+    },
+    {
+      "id": "OL-C01",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "fe31f4f9294f960cc33f0b0e46d274914d99db15097f60f4912eb27cc5345e58",
+      "hits": []
+    },
+    {
+      "id": "OL-C02",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "5388fe274f3c148aa44ae944d40d708a0740f1a92041abe080cd309059130aca",
+      "hits": []
+    },
+    {
+      "id": "OL-C03",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "f4ef6bce3c26494bb890dee9d00c82141e597e5d7beae659b94a2eccf06bd00f",
+      "hits": []
+    },
+    {
+      "id": "OL-C04",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "ebd7cd89193303de739f818371512730a5fc42fc5bc5c62427cb46c5f93879e1",
+      "hits": []
+    },
+    {
+      "id": "OL-C05",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "ea82732a9bac35d726af66222c8c75300efc9fa5fc0b9a576d3272259ebfaad4",
+      "hits": []
+    },
+    {
+      "id": "OL-C06",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "f15f04182ec7d52b3ed46c7c6ac41989ee4af0302709cd89640d522c3631e9a8",
+      "hits": []
+    },
+    {
+      "id": "OL-C07",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "7d3cc437962056c020f5e024f1a0feb384fe32a217298aa9b651afd2dc49a7f6",
+      "hits": []
+    },
+    {
+      "id": "OL-C08",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "db730c385046cc9e528f04a5bc85d34ceae06eecaf8b41a4e8ffcc5d4ac92007",
+      "hits": []
+    },
+    {
+      "id": "OL-C09",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "04aa379f620d0e7e295c4d9b562dbba331f64ca2567aaf8674909bb3894afb92",
+      "hits": []
+    },
+    {
+      "id": "OL-C10",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "76fa6621264713b2258c003b61a101ad515523ed9452f18a9731bc02e84eaedf",
+      "hits": []
+    },
+    {
+      "id": "OL-C11",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "10a45d370f6409b2116a76d31b58911ac9eece52e396b5c686dd1a37ef1f1640",
+      "hits": []
+    },
+    {
+      "id": "OL-C12",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "a0dc64f80e55a55ae1d82cc0ec492e315e770a2b21cd6e28974cffdbe8a9a658",
+      "hits": []
+    },
+    {
+      "id": "OL-C13",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "2b66e24bb355f68579997426044e7020d6f6b1d2db17d38c485065a6880112a6",
+      "hits": []
+    },
+    {
+      "id": "OL-C14",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "39afbd250b379631cba23049627024f849426903484c8f8fadbd5581fc44bc6d",
+      "hits": []
+    },
+    {
+      "id": "OL-C15",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "07b7941d70b57e2860e141e9c6e1ca0dd6d724bb54d1b2a2ee8aff31acecd318",
+      "hits": []
+    },
+    {
+      "id": "OL-C16",
+      "rule_id": "R-OLD-CONTRACT-LAW",
+      "label": "control",
+      "outcome": "TN",
+      "excerpt_sha256": "ec30d497652dfc8b514ccfcb7521dbc79c102636cd62094cb886e0da27492c05",
+      "hits": []
+    }
+  ]
+}

@@ -1,0 +1,538 @@
+[
+  {
+    "id": "DP-P01",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每逾期一天，乙方按逾期金额的千分之三支付违约金",
+    "label": "positive",
+    "source": {
+      "authority": "江苏法院网",
+      "title": "江苏法院网",
+      "locator": "附解除条件与约定解除权之辨所引厂房租赁合同违约责任第1项",
+      "date_kind": "法院案例文章发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "4d346990977e78f7aecb94f65b6a481c7ec657a1b9ed0dadd07987b92f3060ac",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 297
+    },
+    "source_url": "https://www.jsfy.gov.cn/article/57826.html",
+    "date": "2014-04-01",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "原《中华人民共和国合同法》第一百一十四条",
+          "url": "https://www.audit.gov.cn/n7/n34/n58/c109664/content.html",
+          "use": "历史合同违约金的评测参照"
+        }
+      ]
+    },
+    "note": "租金每逾期一天按千分之三计算，日比例为0.3%。"
+  },
+  {
+    "id": "DP-P02",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每逾期一日，按合同价格的千分之五向某科技公司支付违约金",
+    "label": "positive",
+    "source": {
+      "authority": "广东省高级人民法院",
+      "title": "广东法院助力中小微企业发展典型案例_广东法院网",
+      "locator": "助力中小微企业典型案例中的锅炉采购合同约定",
+      "date_kind": "法院典型案例发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "5e5944b7cdb2817a0105df54674ec37854c56930fe08974edbcfd64e15f0da04",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 2264
+    },
+    "source_url": "https://www.gdcourts.gov.cn/gsxx/quanweifabu/anlihuicui/content/post_1047503.html",
+    "date": "2022-06-15",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "法院公布的合同约定为日千分之五，折合0.5%。"
+  },
+  {
+    "id": "DP-P03",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每逾期一日，应按逾期提供服务所涉金额的千分之三(3‰)按日向甲方支付违约金",
+    "label": "positive",
+    "source": {
+      "authority": "河南省郑州市中级人民法院",
+      "title": "河南省郑州市中级人民法院2025年夏季空调设备维修保养及部分管道维修项目的采购公告 - 郑州市中级人民法院",
+      "locator": "空调设备维修保养采购公告附合同第四条第1项计费子句",
+      "date_kind": "采购公告发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "67ab00735c98581bbd4b12cf4cc6bfa0bfdab68ed6dfe263308017fb74cacd83",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 9476
+    },
+    "source_url": "https://zzfy.hncourt.gov.cn/public/detail.php?id=29611",
+    "date": "2025-04-16",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "维护服务逾期按日计费3‰，折合0.3%。"
+  },
+  {
+    "id": "DP-P04",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "逾期交货总额每日0.5% 向甲方支付违约金",
+    "label": "positive",
+    "source": {
+      "authority": "铜陵市公共资源交易中心",
+      "title": "枞阳县计算机化考试标准化考场建设项目（二次）第一包第1次更正公告-铜陵市公共交易中心",
+      "locator": "TLCG2026SH118更正公告第五章合同条款第3项",
+      "date_kind": "合同条款更正发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "6c603ac1dd7ba8e80146c800eeb6387cf975520b80923553467e3552c7a917f4",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 3851
+    },
+    "source_url": "https://ggzyjyzx.tl.gov.cn/jyxx/003002/003002003/20261106/8426812d-2a09-458e-8908-445e79d8aa32.html",
+    "date": "2026-11-06",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "更正后的逾期交货日比例为0.5%。"
+  },
+  {
+    "id": "DP-P05",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日应按合同金额的0.5%向甲方支付逾期交货的违约金",
+    "label": "positive",
+    "source": {
+      "authority": "福建政府采购网",
+      "title": "福建政府采购网",
+      "locator": "公告合同第10.1条",
+      "date_kind": "政府采购网发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "0591a6ec316b0a7bf38efef18272a2fa2cb82e456833036a39899acf7e79ce11",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 2035
+    },
+    "source_url": "https://zfcg.quanzhou.gov.cn/freecms/site/fujian/ggxx/info/7097998.html?noticeType=001054",
+    "date": "2022-07-22",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "逾期交货以合同金额为基数每日计收0.5%。"
+  },
+  {
+    "id": "DP-P06",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按本合同价款\n总金额的 0.5 %向甲方支付违约金",
+    "label": "positive",
+    "source": {
+      "authority": "中国人民银行集中采购中心",
+      "title": "RH-WTGK2024023附件",
+      "locator": "RH-WTGK2024023附件第12.1条",
+      "date_kind": "公开附件路径日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "282db9246b4d3d1e502a363986ec40f91828ece72bb55c7a008e98647f8cc2be",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 30,
+      "offset_in_extracted_page": 111
+    },
+    "source_url": "https://jzcg.pbc.gov.cn/gpx-bid-file/000000001/gpx-tender/2024/6/19/2c96c7948d64e14801902f637e995857.pdf",
+    "date": "2024-06-19",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "交付或验收延迟时按日0.5%，原PDF跨行保留。"
+  },
+  {
+    "id": "DP-P07",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日向甲方支付合同款项的 6‰作为违约金",
+    "label": "positive",
+    "source": {
+      "authority": "温岭市公安局交通警察大队／浙江政务公开附件",
+      "title": "政府采购合同主要条款指引",
+      "locator": "政府采购合同主要条款指引第十一条第3项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "9e9f1a1d0792cb672542495b48a5cd55f7469e4493055d465e1fb0c45ecb3feb",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 7,
+      "offset_in_extracted_page": 167
+    },
+    "source_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web2760/site/attach/-1/2407221812074803961.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "服务迟延每日6‰，折合0.6%。"
+  },
+  {
+    "id": "DP-P08",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "逾期运达设备总额（含增值税）每日0.5％的违约金",
+    "label": "positive",
+    "source": {
+      "authority": "临沭县人民政府",
+      "title": "临沭县第一中学的职工宿舍空调采购合同-临沭县人民政府_中国临沭",
+      "locator": "临沭县第一中学职工宿舍空调采购合同第10.1条",
+      "date_kind": "政府公开页面发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "0639f82e77a85d0400ef989c4e0e71d3750c2ad9f17c6bdadf10aa5cc94a46c2",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 6815
+    },
+    "source_url": "https://www.linshu.gov.cn/info/4647/239405.htm",
+    "date": "2023-12-14",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "设备迟延运达每日0.5%，保留原文全角百分号。"
+  },
+  {
+    "id": "OL-P01",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "依照《中华人民共和国合同法》，经双方协商一致",
+    "label": "positive",
+    "source": {
+      "authority": "国家工商总局／市场监管总局合同示范文本库",
+      "title": "地质机械仪器产品买卖合同（国家工商总局2000版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "地质机械仪器产品买卖合同协议正文首句",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "28ef5985a87b8b78f39b60e540d3e7c1056f2a513c836146d942067d5d51dacf",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 31
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=a665438f-cf83-472e-9ecc-5c438450a0a3",
+    "date": "2000",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "旧法全称在买卖合同签约条款中出现，需核对适用时期。"
+  },
+  {
+    "id": "OL-P02",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国合同法》、《中华人民共和国建筑法》及有关法律规定",
+    "label": "positive",
+    "source": {
+      "authority": "住房城乡建设部、国家工商行政管理总局",
+      "title": "建设工程施工合同（住房城乡建设部、国家工商总局2017版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "GF-2017-0201第一部分合同协议书前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "48d8e0a8836350a51b22a69f7f4154e9263dc84c91f0d57b7b0b9fc3fe9f25c6",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 2850
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=082423f0-e9cb-41a2-b88c-bdc70b5619d8",
+    "date": "2017",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "施工协议正文将旧法列为订约依据。"
+  },
+  {
+    "id": "OL-P03",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国合同法》及其他有关法律、法规的规定",
+    "label": "positive",
+    "source": {
+      "authority": "江苏省家政服务合同发布方／市场监管总局合同示范文本库",
+      "title": "江苏省家政服务合同(派遣制) - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "家政服务合同（派遣制）协议正文前言",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "67bdbd4108559bd8e1446d515db077f0886492e12e193ed760472c23aae1f397",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 544
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=7ae79189-742f-4f6f-a6fd-79b412259d88",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "家政服务正文引用旧法全称，需结合合同日期核对。"
+  },
+  {
+    "id": "OL-P04",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国合同法》《中华人民共和国农村土地承包法》",
+    "label": "positive",
+    "source": {
+      "authority": "上海市农村土地经营权流转合同发布方／市场监管总局合同示范文本库",
+      "title": "上海市农村土地经营权流转合同 - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "上海市农村土地经营权流转合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "49c3df01fe21198fccee9646d8b5dde25ad5299ecdf8c229352f42cae5316329",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 385
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=06b9806b-4ca9-425e-8e89-7028fabc1116",
+    "date": "2019",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "土地流转协议并列引用旧法与专门法。"
+  },
+  {
+    "id": "OL-P05",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国合同法》、《中华人民共和国城市房地产管理法》",
+    "label": "positive",
+    "source": {
+      "authority": "临沂市住房和城乡建设局",
+      "title": "临沂市房地产项目开发建设合同书（住宅项目2020试行版）-临沂市住建局",
+      "locator": "房地产项目开发建设合同书（住宅项目2020试行版）协议前言",
+      "date_kind": "政府公开页面发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "68ece6f7efa62974a30c5b875e7283db34daad8957b42588a219a5d673c54034",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 418
+    },
+    "source_url": "https://lyjs.linyi.gov.cn/info/1043/62721.htm",
+    "date": "2020-06-19",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "开发建设合同正文引用旧法全称。"
+  },
+  {
+    "id": "OL-P06",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "依据《中华人民共和国合同法》、《中华人民共和国城市房地产管理法》",
+    "label": "positive",
+    "source": {
+      "authority": "江苏省房屋租赁居间合同发布方／市场监管总局合同示范文本库",
+      "title": "江苏省房屋租赁居间合同 - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "租赁居间合同三方协议前言",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "9d0ab60f769bea758404d3d77908531688db6117d2863abdafe0fc6fc2726c19",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 105
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=1d1805a7-437a-4d16-a075-43de6a2b4d78",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "居间合同将旧法用于订约引用。"
+  },
+  {
+    "id": "OL-P07",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "1.1《中华人民共和国合同法》及国家现行行业标准",
+    "label": "positive",
+    "source": {
+      "authority": "济宁市城乡水务局",
+      "title": "济宁市城乡水务局 公告 济宁市水利局及所属全额事业单位资产清查及财务审计项目竞争性磋商文件",
+      "locator": "资产清查及财务审计竞争性磋商文件附合同第一条第1.1项",
+      "date_kind": "政府公开页面发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "f2fc7bc2333494b526ff712fcd06dfb2a69f37806efb713bdbbc55fa25310ee4",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 12837
+    },
+    "source_url": "https://jnsl.jining.gov.cn/art/2019/3/20/art_17730_1411496.html",
+    "date": "2019-03-20",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "审计合同签订依据明示旧法。"
+  },
+  {
+    "id": "OL-P08",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "依据《中华人民共和国合同法》及我国相关法律规定",
+    "label": "positive",
+    "source": {
+      "authority": "最高人民法院知识产权法庭",
+      "title": "（2020）最高法知民终1258号 - 最高人民法院知识产权法庭",
+      "locator": "（2020）最高法知民终1258号判决引2011年4月25日咨询服务合同",
+      "date_kind": "文书发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "703a6753be93b7c3e66a628e91be890a43c7bbc64e32e30ce097d546260ffa0d",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 13153
+    },
+    "source_url": "https://ipc.court.gov.cn/zh-cn/news/view-1254.html",
+    "date": "2021-05-15",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国合同法》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第一千二百六十条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮核对旧法名称的参照"
+        },
+        {
+          "article": "《最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定》第一条",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/282051.html",
+          "use": "历史合同适用时点的评测参照"
+        }
+      ]
+    },
+    "note": "文书引述咨询合同的旧法用语，适用时点需据当事合同事实核查。"
+  }
+]

@@ -1,0 +1,994 @@
+[
+  {
+    "id": "DP-C01",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按\n迟延支付金额的 0.5‰向乙方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "北京市人力资源和社会保障局",
+      "title": "TC251309H监理服务磋商文件合同",
+      "locator": "TC251309H监理服务磋商文件合同第八条第2项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "4a5f2dbb8650c4b9ef9e9de7d467b62e12151773029d4e9080963d5bcc002dd6",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 56,
+      "offset_in_extracted_page": 535
+    },
+    "source_url": "https://rsj.beijing.gov.cn/xxgk/zfxxgk/zfcg/202507/P020250714718257115231.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "迟延付款日比例0.05%，低于工程阈值。"
+  },
+  {
+    "id": "DP-C02",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "0.1%滞纳金每日作为赔偿",
+    "label": "control",
+    "source": {
+      "authority": "最高人民法院知识产权法庭",
+      "title": "（2020）闽02民初374号 - 最高人民法院知识产权法庭",
+      "locator": "（2020）闽02民初374号引合同第4项",
+      "date_kind": "文书发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "b6b297acd1346f5606ac5cb5643f84fbb9fac9f81857ffe1976d21d69f6a2f93",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 6762
+    },
+    "source_url": "https://enipc.court.gov.cn/zh-cn/news/view-1830.html",
+    "date": "2022-03-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "按日滞纳金0.1%，达到但未超过工程阈值。"
+  },
+  {
+    "id": "DP-C03",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每逾期一天向采购人支付逾期供货金额0.5‰的违约金",
+    "label": "control",
+    "source": {
+      "authority": "中国政府采购网",
+      "title": "生物质低碳转化与分析表征系统招标公告",
+      "locator": "生物质低碳转化与分析表征系统招标公告第3项",
+      "date_kind": "采购公告发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "bac5579ee187e4086cc85f3783484caee344ab09036bba426a3a6f1926139069",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 16987
+    },
+    "source_url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202512/t20251203_25841474.htm",
+    "date": "2025-12-03",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "逾期供货日比例0.05%。"
+  },
+  {
+    "id": "DP-C04",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每逾期1日，按合同总金额的0.5‰支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "普洱边境管理支队／中国政府采购网",
+      "title": "普洱边境管理支队无人机采购项目询价公告",
+      "locator": "无人机采购项目询价公告合同履行要求",
+      "date_kind": "询价公告发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "f27da85562c5af66339e7e7ffd6fc5e13ca954fe5a064aeeab183e089d34dc09",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 968
+    },
+    "source_url": "https://www.ccgp.gov.cn/cggg/zygg/xjgg/202610/t20261022_27546676.htm",
+    "date": "2026-10-22",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "逾期交付按日0.05%。"
+  },
+  {
+    "id": "DP-C05",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按照合同总金额的【0.5】‰收取乙方违约金",
+    "label": "control",
+    "source": {
+      "authority": "北京市城市管理委员会",
+      "title": "综合执法大数据平台运行维护招标合同",
+      "locator": "综合执法大数据平台运行维护招标合同第11.2条",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "388325f324c7a776004cda99c10ab25b26c3f2f10e05c350731f075533f492d8",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 65,
+      "offset_in_extracted_page": 418
+    },
+    "source_url": "https://cgj.beijing.gov.cn/xxgk/zfcg/zbgg1/202504/P020250619583011156606.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "服务整改逾期日比例0.05%，保留括号记法。"
+  },
+  {
+    "id": "DP-C06",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按逾期的合同总金额的 0.01%向甲方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "新乡市公安局／河南政府采购网",
+      "title": "智慧交通升级三期政府购买服务合同违约责任",
+      "locator": "智慧交通升级三期政府购买服务合同违约责任第3项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "44b005a355b4bb87bf40e87ebc6f8950b06c2c234e33055bcc3d4bad16910934",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 4,
+      "offset_in_extracted_page": 613
+    },
+    "source_url": "https://erqi.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/xinxiang/rootfiles/2025/08/27/3823ff456cde45dabdc5fa25c7421d47.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "未及时提供服务或修复故障日比例0.01%。"
+  },
+  {
+    "id": "DP-C07",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按合同总额 0.05 %向甲方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "河南政府采购网",
+      "title": "济源采购附件逾期交货",
+      "locator": "济源采购附件逾期交货第2项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "e6a77dd8c42fe6ce38052ef3d0f0f86d56cd7f1d756478d2c111e1fd7900e5d0",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 65,
+      "offset_in_extracted_page": 340
+    },
+    "source_url": "https://pdsyx.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiyuan/rootfiles/2025/09/30/6b77778695df4cc29dd11c06ca05e672.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "每日交货违约金比例0.05%。"
+  },
+  {
+    "id": "DP-C08",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日应向采购人偿付合同总额千分之一作为违约金",
+    "label": "control",
+    "source": {
+      "authority": "江门市生态环境局",
+      "title": "江门市生态环境局新会分局2025年提升监测能力仪器设备（第二期）采购的公告_通知公告_江门市生态环境局",
+      "locator": "新会分局监测设备第二期采购违约责任第2项",
+      "date_kind": "采购公告发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "25c4b2a9488e7967cc24264c1d4a1dfcf0ca7fb2b925de09f1a539a2889e2915",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 2666
+    },
+    "source_url": "https://www.jiangmen.gov.cn/bmpd/jmssthjj/pcfj/xhfj/gzdt/content/post_3412227.html",
+    "date": "2025-12-17",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "文字形式千分之一等于0.1%，为阈值边界。"
+  },
+  {
+    "id": "DP-C09",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "逾期交付总额每日0.05%向甲方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "福建省交通运输厅",
+      "title": "服务类政府采购合同",
+      "locator": "服务类政府采购合同第13.2条第1项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "b65501cfbad79e5d01aedf009aaf435f0f8cad384b3e2192a5a9c7d038aa93ce",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 4,
+      "offset_in_extracted_page": 1110
+    },
+    "source_url": "https://jtyst.fujian.gov.cn/zxwz/tzgg/202409/P020240925359944023213.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "服务交付日比例0.05%。"
+  },
+  {
+    "id": "DP-C10",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日1000元向甲方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "福州市民政局",
+      "title": "福建省政府采购合同（服务类）_政府采购_福州市民政局",
+      "locator": "服务类政府采购合同第13.2条第1项",
+      "date_kind": "合同页面发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "b4cbb79829c9cba016d21058fd10ee67a7067edf3aa2f2667700d104bc738aa4",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 3948
+    },
+    "source_url": "https://mzj.fuzhou.gov.cn/zwgk/zfcg/202609/t20260923_5375403.htm",
+    "date": "2026-09-23",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "条款按日计固定金额，未约定日百分比。"
+  },
+  {
+    "id": "DP-C11",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按本合同价款总金额的 0.01 %向甲方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "中国人民银行集中采购中心",
+      "title": "RH-WTGK2025074-1",
+      "locator": "RH-WTGK2025074-1第12.1条",
+      "date_kind": "附件扉页落款日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "91e1530b10269754fe715458c7e46ba7ddbf6d50715641d0f7477ad245478004",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 40,
+      "offset_in_extracted_page": 1052
+    },
+    "source_url": "https://jzcg.pbc.gov.cn/gpx-bid-file/ZZZZZZ/gpx-template/2025/12/17/2c96d1ac9a9ba118019b2b3378576622.pdf",
+    "date": "2025-10-18",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "交付或验收延迟日比例0.01%。同附件其他条款不参与该片段评分。"
+  },
+  {
+    "id": "DP-C12",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "逾期部分的每日0.05%支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "江苏省公共资源交易网",
+      "title": "江苏省公共资源交易网",
+      "locator": "履约保证金约定第2项",
+      "date_kind": "交易公告发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "a7ae21c772a4468c95bc4acb47fb18ab714ca2298c2f8bfb003ad401ac267f7f",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1681
+    },
+    "source_url": "https://jsggzy.jszwfw.gov.cn/jyxx/003004/003004002/20250721/6608f3e8e6184fa8b3e170a7e1a0dee1.html",
+    "date": "2025-07-21",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "迟延退还履约保证金日比例0.05%。"
+  },
+  {
+    "id": "DP-C13",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按本合同总服务费 0.05 %的金额向甲方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "国家林业和草原局公开采购附件",
+      "title": "BIECC-25CG20370审计服务合同违约责任",
+      "locator": "BIECC-25CG20370审计服务合同违约责任第3项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "0034200e4de3a13c9efc2162bf90dcb30174914e661e98414e1f9dc480266c12",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 39,
+      "offset_in_extracted_page": 523
+    },
+    "source_url": "https://www.forestry.gov.cn/u/cms/www/202508/25111050h5xo.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "服务逾期日比例0.05%。"
+  },
+  {
+    "id": "DP-C14",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按逾期金额的 0.1%向乙方偿付违约金",
+    "label": "control",
+    "source": {
+      "authority": "河南经贸职业学院／河南政府采购网",
+      "title": "豫财磋商采购-2024-129合同",
+      "locator": "豫财磋商采购-2024-129合同第九条第2项",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "34fa037ae70e0598ffaf6e4bfb6263edc0f4248f8e0c829d3f9e9f5b05d216df",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 33,
+      "offset_in_extracted_page": 531
+    },
+    "source_url": "https://zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/henan/rootfiles/2024/12/03/ae0f46db894b43ab969c6fed703b98e4.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "迟延付款日比例恰为0.1%。"
+  },
+  {
+    "id": "DP-C15",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每延误一天\n误期违约金按合同总金额的万分之三（0.03%）计收",
+    "label": "control",
+    "source": {
+      "authority": "国家税务总局阳江滨海新区税务局",
+      "title": "07-13-04A-2025-D-F-E33175",
+      "locator": "07-13-04A-2025-D-F-E33175第8.2条",
+      "date_kind": "评测标注日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": false,
+      "response_sha256": "988402b2c98891cd451eecee4d78bf0913283598fea460384a4f5dfbab865498",
+      "text_extraction": "pdf_text_layer",
+      "text_page": 74,
+      "offset_in_extracted_page": 185
+    },
+    "source_url": "https://guangdong.chinatax.gov.cn/yjgkml/yjgxgkml_zfcg/2025-12/26/062d818ae7b54a359932d00fafd69422/files/2f52ed2c99f948879c990aa0dd2d7a6b.pdf",
+    "date": "2026-11-09",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "迟延履约日比例0.03%，取同附件8.2明确列示的比例。"
+  },
+  {
+    "id": "DP-C16",
+    "rule_id": "R-DAILY-PENALTY",
+    "text": "每日按应支付服务费用总额的百分之 零点壹  （小写 : 0.1 %）向乙方支付违约金",
+    "label": "control",
+    "source": {
+      "authority": "于都县人民政府",
+      "title": "关于印发《于都县农业社会化服务项目验收管理办法（试行）》等文件的通知 | 于都县信息公开",
+      "locator": "农业社会化服务项目管理办法所附服务协议第七条第1项",
+      "date_kind": "县政府公开页面发布日期",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "7a400cb6fa77d9b65ec08776daba587f3b248d62223d96f815a9def8f7e7901d",
+      "text_extraction": "html_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 10378
+    },
+    "source_url": "https://www.yudu.gov.cn/ydxxxgk/xczx/202603/4f76f0a9b2b54b9e9a24ce89636fe9b2.shtml",
+    "date": "2026-03-12",
+    "basis": {
+      "law_named_in_excerpt": null,
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》第五百八十五条",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "本轮评测参照"
+        }
+      ]
+    },
+    "note": "约定日比例0.1%，保留中文金额及原空格。"
+  },
+  {
+    "id": "OL-C01",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国城市房地产管理法》《城市房地产开发经营管理条例》",
+    "label": "control",
+    "source": {
+      "authority": "山东省／市场监管总局合同示范文本库",
+      "title": "山东省新建商品房买卖合同（预售）（山东省2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "新建商品房买卖合同（预售）协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "79c9264f6b6c21f16c2afae262de513fd5f7b30b2529d9c9fdced64ed6de4e1a",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 342
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=cbb13efd-97cf-4941-a76a-1627faf942cc",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "买卖条款引用民法典与房地产法。"
+  },
+  {
+    "id": "OL-C02",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国土地管理法》",
+    "label": "control",
+    "source": {
+      "authority": "自然资源部、市场监管总局",
+      "title": "国有建设用地使用权出让合同（自然资源部、市场监管总局2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "国有建设用地使用权出让合同第一条",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "5d15f3a94ddc63c11c6996a44b2b82d308abb4bf92ccfe911dab37ccf0054a1d",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 2502
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=0b15166c-025d-418b-948a-11cfe8fdd924",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "产权相关交易引用民法典与土地管理法。"
+  },
+  {
+    "id": "OL-C03",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国建筑法》《中华人民共和国招标投标法》及相关法律法规",
+    "label": "control",
+    "source": {
+      "authority": "住房城乡建设部、市场监管总局",
+      "title": "房屋建筑和市政基础设施项目工程建设全过程咨询服务合同（住房城乡建设部、市场监管总局2024版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "工程建设全过程咨询服务合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "781f12c0261142372d72015470f62f1de090de8b8da1a0c016f65cd6b5db7467",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 597
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=918cf0d3-3e17-40f6-a26f-8cf3011d4d70",
+    "date": "2024",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "建设服务条款明示民法典与建筑法规。"
+  },
+  {
+    "id": "OL-C04",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》《住宅室内装饰装修管理办法》等有关法律、法规",
+    "label": "control",
+    "source": {
+      "authority": "黑龙江省／市场监管总局合同示范文本库",
+      "title": "黑龙江省家居装饰装修工程施工合同 （试行）（黑龙江省2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "家居装饰装修工程施工合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "5b99ffebe45c51154c7d7780b7f67caad3b8c2b8802e57daefa06b325ee2e288",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1379
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=791da923-1a00-4d42-a278-adb991e71f47",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "装修施工文本采用民法典与装饰装修规范。"
+  },
+  {
+    "id": "OL-C05",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》《家庭服务业管理暂行办法》",
+    "label": "control",
+    "source": {
+      "authority": "黑龙江省／市场监管总局合同示范文本库",
+      "title": "黑龙江省家庭服务合同（中介制）（黑龙江省2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "家庭服务合同（中介制）协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "594f338cc824e13bb72d5c3b68fc79eb5f39b9d6105b3f5ba9d5eabe3278cd1a",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1229
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=c1bfbbc8-9699-4bf3-984f-43379b71d7f5",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "家庭服务协议使用民法典。"
+  },
+  {
+    "id": "OL-C06",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "依据《中华人民共和国民法典》《中华人民共和国老年人权益保障法》",
+    "label": "control",
+    "source": {
+      "authority": "黑龙江省／市场监管总局合同示范文本库",
+      "title": "黑龙江省养老机构服务合同（试行）（黑龙江省2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "养老机构服务合同（三方协议）前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "cb95a14903f8cbd046a44e4030cd909d83361a51dc3b0700d725672235108edb",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 3767
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=4d2978b0-783a-40b4-88d5-50273f8a4f52",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "养老服务约定引用民法典及养老专门法。"
+  },
+  {
+    "id": "OL-C07",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国水法》",
+    "label": "control",
+    "source": {
+      "authority": "水利部、市场监管总局",
+      "title": "合同节水管理项目服务合同（水利部、市场监管总局2026版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "合同节水管理项目服务合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "4a20e4bdf69eea04e5bbc949d97c75c0ec961a33dc866b5f2f060aa5451e5649",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1168
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=9520797a-e6a7-4cb7-b569-7240d7623f3c",
+    "date": "2026",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "资源服务合同引用民法典与水法。"
+  },
+  {
+    "id": "OL-C08",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《物业管理条例》",
+    "label": "control",
+    "source": {
+      "authority": "山东省／市场监管总局合同示范文本库",
+      "title": "山东省物业服务合同（山东省2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "山东省物业服务合同第一章前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "78951bdbba8648e2132c7fb6007846c882c118edf12fe2c1110a988f55298f28",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 718
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=2d7cb2dc-8e13-4dcb-bc17-f60f6598861b",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "物业管理服务约定使用民法典。"
+  },
+  {
+    "id": "OL-C09",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国政府采购法》",
+    "label": "control",
+    "source": {
+      "authority": "国家机关事务管理局、市场监管总局",
+      "title": "公共机构能源费用托管项目服务合同（国管局、市场监管总局2026版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "公共机构能源费用托管项目服务合同第1节",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "b3f16541d75b53b08539bb64df8bb95cf49f4ffe817e5d3c9d4897f61af39b57",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1436
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=a1a47ab6-0fc8-465d-aea1-6b7a952fd6ed",
+    "date": "2026",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "公共项目服务引用现行合同编和采购法。"
+  },
+  {
+    "id": "OL-C10",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "依据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》等相关法律法规",
+    "label": "control",
+    "source": {
+      "authority": "山东省／市场监管总局合同示范文本库",
+      "title": "山东省体育健身服务合同（山东省2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "体育健身服务合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "2d4b5788ef2d3314325f32fa1741986b68ffba321a3e3f7863c84054b149dc0f",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1257
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=161e33a0-b88d-4682-8fb1-c3b816ce1ded",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "健身服务正文使用民法典和消费者保护法。"
+  },
+  {
+    "id": "OL-C11",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》等有关法律、法规的规定",
+    "label": "control",
+    "source": {
+      "authority": "京津冀／市场监管总局合同示范文本库",
+      "title": "京津冀地区委托合同（京津冀2024版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "京津冀地区委托合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "e7c00b8cb959b9e6b1e910d39f89859bd3c4920618de7324eaf4cc0f87d869da",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1838
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=ee68da5b-c553-43e3-b38c-4b4f5754e006",
+    "date": "2024",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "委托合同引用民法典。"
+  },
+  {
+    "id": "OL-C12",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》《医疗机构管理条例》",
+    "label": "control",
+    "source": {
+      "authority": "市场监管总局",
+      "title": "医疗美容消费服务合同（市场监管总局2023版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "医疗美容消费服务合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "c900f9f4a956a4123cb7b878887946c60de0c8c8ca5dd3cf5a209ca1f489e393",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 2543
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=bbcf53a7-ef29-4191-b8c4-fae70a85f284",
+    "date": "2023",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "消费服务正文并列引用民法典和医疗机构管理规定。"
+  },
+  {
+    "id": "OL-C13",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国食品安全法》《学校食品安全与营养健康管理规定》等有关法律",
+    "label": "control",
+    "source": {
+      "authority": "新疆维吾尔自治区／市场监管总局合同示范文本库",
+      "title": "新疆维吾尔自治区中小学校校外供餐合同（新疆自治区2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "中小学校校外供餐合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "35ecdf97fd13df251301b40160734ec28a67c595c0b77141fd72f4510ec92850",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 803
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=ed241d43-f167-405b-a8f1-6d07709cf1b5",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "供餐合同使用民法典与食品安全依据。"
+  },
+  {
+    "id": "OL-C14",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "招标投标法》《中华人民共和国民法典》《中华人民共和国食品安全法》",
+    "label": "control",
+    "source": {
+      "authority": "新疆维吾尔自治区／市场监管总局合同示范文本库",
+      "title": "新疆维吾尔自治区学校食堂委托管理服务合同（新疆自治区2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "学校食堂委托管理服务合同协议正文适用规范",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "44ce882ed5ff8b9701bf74b58323c132a995f7633f43ac130e0e472d7863182a",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1280
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=435a0213-939b-4319-a241-6af02c7b4760",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "食堂委托合同正文并列援引招投标规则与民法典。"
+  },
+  {
+    "id": "OL-C15",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》及其他相关法律法规的规定",
+    "label": "control",
+    "source": {
+      "authority": "市场监管总局",
+      "title": "赠与合同（市场监管总局2025版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "赠与合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "397d177ae7360377e27c13bd695a08ac7e3bb71b126d0926bc61d6738fd0a70b",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1350
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=92b98bf7-e650-41fc-9a29-b9cde3c5990b",
+    "date": "2025",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "赠与协议用民法典作为签订依据。"
+  },
+  {
+    "id": "OL-C16",
+    "rule_id": "R-OLD-CONTRACT-LAW",
+    "text": "根据《中华人民共和国民法典》《中华人民共和国消费者权益保护法》《北京市单用途预付卡管理条例》",
+    "label": "control",
+    "source": {
+      "authority": "北京市／市场监管总局合同示范文本库",
+      "title": "北京市专业技术类职业资格考试培训服务合同（北京市2023版） - 合同示范文本库 - 国家市场监督管理总局",
+      "locator": "专业技术类职业资格考试培训服务合同协议前言",
+      "date_kind": "示范文本版年",
+      "annotation_date": "2026-11-09",
+      "source_date_observed": true,
+      "response_sha256": "3963bc910ae0754a0317c7416fa3fcb17697fb43fa885b0e3f08b65d2fa5b971",
+      "text_extraction": "html_contract_dom",
+      "text_page": 1,
+      "offset_in_extracted_page": 1802
+    },
+    "source_url": "https://htsfwb.samr.gov.cn/View?id=ad54829a-75e3-43ad-85d1-a16a75351bf3",
+    "date": "2023",
+    "basis": {
+      "law_named_in_excerpt": "《中华人民共和国民法典》",
+      "references": [
+        {
+          "article": "《中华人民共和国民法典》",
+          "url": "https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf",
+          "use": "片段直接引用的法律名称"
+        }
+      ]
+    },
+    "note": "培训服务条款使用民法典和预付卡规范。"
+  }
+]

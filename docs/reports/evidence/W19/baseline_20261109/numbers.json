@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "seconds": 0.762,
+  "groups": {
+    "numbers": {
+      "status": "PASS",
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2,
+      "differences": [],
+      "withdrawn": [
+        {
+          "id": "reuse-5",
+          "metric": "另一轮跨日复用秒数",
+          "claim": null,
+          "evidence_value": null,
+          "claim_path": "docs/reports/W9_答辩数字速查.md",
+          "claim_line": null,
+          "evidence_paths": [
+            "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
+            "docs/reports/evidence/W12/index_build_20261106/checks.json"
+          ],
+          "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-5",
+          "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH",
+          "status": "WITHDRAWN"
+        },
+        {
+          "id": "rebuild",
+          "metric": "约 9 分 40 秒的全量重建",
+          "claim": null,
+          "evidence_value": [
+            426.276283,
+            721.067674
+          ],
+          "claim_path": "docs/reports/W9_答辩数字速查.md",
+          "claim_line": null,
+          "evidence_paths": [
+            "docs/reports/evidence/W12/index_build_20261106/checks.json",
+            "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+            "docs/reports/evidence/W4/round3-20261029/api-latency.json"
+          ],
+          "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric rebuild",
+          "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH",
+          "status": "WITHDRAWN"
+        }
+      ],
+      "seconds": 0.761,
+      "exit_code": 0
+    }
+  },
+  "skipped_requires_model": [],
+  "limitations": [
+    "本 CI 不含 PaddleX 模型实测；模型实测以仓库归档原始日志为准",
+    "源数据/可选 SDK/平台跳过各自列出，不算通过",
+    "数字核对读取冻结证据，不代替当前机器性能实测"
+  ]
+}
