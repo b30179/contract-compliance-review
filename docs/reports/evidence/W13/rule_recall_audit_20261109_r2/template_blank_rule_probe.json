@@ -1,0 +1,48 @@
+{
+  "built_at": "2026-11-09T06:43:27.932520+00:00",
+  "method": "src.agents.compliance_checker.evaluate_rules on the shipped R-TEMPLATE-BLANK pattern",
+  "rule_id": "R-TEMPLATE-BLANK",
+  "rows": [
+    {
+      "kind": "pdf_text_layer",
+      "file": "67c0297b41ecec12898c8e99.pdf",
+      "pages": 1,
+      "chars": 916,
+      "template_blank_hits": 12,
+      "samples": [
+        "第二条 质量要求： 。",
+        "第三条 包装标准、包装物的提供与回收： 。",
+        "第四条 随附必备品、配件、工具的数量及提供办法： 。",
+        "第五条 合理损耗标准及计算方法： 。",
+        "第八条 运输方式及到达站（港）和费用负担： 。"
+      ]
+    },
+    {
+      "kind": "pdf_text_layer",
+      "file": "67c02aff41ecec12898c8ed3.pdf",
+      "pages": 1,
+      "chars": 944,
+      "template_blank_hits": 3,
+      "samples": [
+        "第四条 租赁物交付的时间、地点、方式及验收： 。",
+        "第十条 租赁期满返还租赁物的时间、地点、方式及验收： 。",
+        "第十一条 出租人违约责任： 。"
+      ]
+    },
+    {
+      "kind": "pdf_text_layer",
+      "file": "67e646e941ecec12898cad9e.pdf",
+      "pages": 22,
+      "chars": 14184,
+      "template_blank_hits": 0,
+      "samples": []
+    },
+    {
+      "kind": "scanned_ocr_29pages",
+      "file": "hypotheses_29.json",
+      "pages": 29,
+      "template_blank_hits": 0,
+      "hit_pages": []
+    }
+  ]
+}

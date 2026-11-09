@@ -5,6 +5,7 @@ from collections import Counter
 from html import escape
 from typing import Any
 
+from .risk_state import risk_score_state, risk_score_state_label
 from .state import AgentState, ReportUpdate
 from .template_blank import TEMPLATE_BLANK_NOTICE
 
@@ -72,6 +73,9 @@ def report_generator(state: AgentState) -> ReportUpdate:
     score = compliance.get("risk_score")
     lines.extend(["", "规则风险指数：" + ("未判定（null）" if score is None else f"{score}/100") + "。",
                   "指数是命中规则固定优先级权重的最大值；不是违法概率，也不是 CCL 的 0–4 上游评分。", ""])
+    if score is None:
+        state_id = risk_score_state(compliance, extraction, state.get("errors"))
+        lines.append("本次状态：" + risk_score_state_label(state_id) + "。")
     if template_blank:
         lines.append("本次只完成输入与结构检查，已跳过实体校验；风险指数保持未判定，不表示合同无风险。")
     elif incomplete:

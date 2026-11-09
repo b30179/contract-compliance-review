@@ -12,6 +12,7 @@ import threading
 from typing import Any, Iterator, TYPE_CHECKING
 
 from src.runtime import configure_runtime
+from src.agents.risk_state import risk_score_state, risk_score_state_label, risk_score_state_note
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 
 configure_runtime()
@@ -88,14 +89,26 @@ def report_view(result: dict[str, Any]) -> ReportView:
     mode += "\n\n规则信号与 LLM 建议均需人工复核；未命中不表示合同无风险。"
     elapsed = result.get("elapsed_seconds")
     elapsed_text = f"{elapsed:.3f} 秒" if isinstance(elapsed, (float, int)) and not isinstance(elapsed, bool) else "尚未记录"
+    extraction = rule.get("extraction_result") or {}
+    blank_source = result.get("template_blank") or extraction.get("template_blank") or {}
+    if blank_source and not extraction.get("template_blank"):
+        extraction = dict(extraction, template_blank=blank_source)
     score = compliance.get("risk_score")
-    score_text = "未判定" if score is None else _markdown_text(score) + " / 100（规则优先级指数）"
+    state_id = risk_score_state(compliance, extraction, rule.get("errors") or result.get("errors"))
+    if score is None:
+        score_text = "未判定（" + risk_score_state_label(state_id) + "）"
+        score_note = risk_score_state_note(state_id)
+    else:
+        score_text = _markdown_text(score) + " / 100（规则优先级指数）"
+        score_note = ""
     summary = (
         f"**文件：** {_markdown_text(result.get('filename', '未提供'))}  \n"
         f"**结果标识：** {_markdown_text(result.get('review_id', '未提供'))}  \n"
         f"**抽取条款：** {len(clauses)} · **校验条款：** {len(findings)} · **服务处理至报告生成：** {elapsed_text}  \n"
         f"**规则指数：** {score_text}  \n"
-        "指数不是违法概率；法规检索结果仅为待核对的候选依据。"
+        + (f"**未判定说明：** {_markdown_text(score_note)}  \n"
+        if score_note else "")
+        + "指数不是违法概率；法规检索结果仅为待核对的候选依据。"
     )
     counts = Counter(item.get("risk_level") if item.get("risk_level") in {"高", "中", "低"} else "未判定" for item in findings)
     risk_rows = [[label, counts[label]] for label in ("高", "中", "低", "未判定")] if findings or compliance.get("status") in {"success", "empty"} else []
@@ -327,7 +340,10 @@ def check_connectivity() -> dict[str, Any]:
             "clause_extractor": result["extraction_result"]["status"],
             "compliance_checker": result["compliance_result"]["status"],
             "report_generator": result["report_result"]["status"],
-            "risk_score": result["compliance_result"]["risk_score"], "risk_status": "unknown"}
+            "risk_score": result["compliance_result"]["risk_score"],
+            "risk_status": risk_score_state(result.get("compliance_result"),
+                                              result.get("extraction_result"),
+                                              result.get("errors"))}
 
 
 def build_ui(service: ReviewService) -> gr.Blocks:
