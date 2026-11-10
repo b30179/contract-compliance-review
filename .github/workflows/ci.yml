@@ -37,6 +37,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: read-only-checks
+          include-hidden-files: true
           path: |
             .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/checks.json
             .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/retrieval/checks.json

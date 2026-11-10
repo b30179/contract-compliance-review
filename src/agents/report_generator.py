@@ -13,15 +13,23 @@ from .state import AgentState, ReportUpdate
 from .template_blank import TEMPLATE_BLANK_NOTICE
 
 
+LAW_CURRENCY_NOTICE = "所引条文的现行有效性未经核验：可能已被修订、废止或被新规替代，引用前请人工确认。"
+CANDIDATE_LAW_NOTICE = "依据法条：以下均为检索候选，需核对适用性；时效性同样未经核验（见「检索边界」）。"
+
+
 def _plain(value: Any) -> str:
     return escape(str(value), quote=False).replace("|", "\\|").replace("\r", "")
 
 
-def _excerpt(value: str, limit: int = 400) -> str:
+def _excerpt_text(value: str, limit: int) -> str:
     result = value[:limit]
     if len(value) > limit:
         result += "\n（仅显示片段；完整原文可按偏移回溯。）"
-    return "\n".join("> " + _plain(line) for line in result.splitlines())
+    return result
+
+
+def _excerpt(value: str, limit: int = 400) -> str:
+    return "\n".join("> " + _plain(line) for line in _excerpt_text(value, limit).splitlines())
 
 
 def _risk_summary(state: AgentState) -> list[str]:
@@ -98,7 +106,7 @@ def report_generator(state: AgentState) -> ReportUpdate:
     lines.extend(["", "## 检索边界", "",
                   "候选法条仅表示词法相似，均为 candidate_only，未经适用性确认；相似度不是法律效力或风险概率。",
                   "法规状态和日期来自本地来源快照；筛选结果不等于已联网核验审查日全部现行法律。",
-                  "所引条文的现行有效性未经核验：可能已被修订、废止或被新规替代，引用前请人工确认。",
+                  LAW_CURRENCY_NOTICE,
                   "检索配置：" + _plain(rag), "",
                   "抽取 confidence 为结构/关键词规则启发值，未经概率校准；未判定不能当作低风险。"])
     for warning in state.get("input_warnings", []):
@@ -127,7 +135,7 @@ def report_generator(state: AgentState) -> ReportUpdate:
         if not candidates:
             lines.append("依据法条：无匹配法条。候选法条缺失不代表合同没有风险。")
         else:
-            lines.extend(["依据法条：以下均为检索候选，需核对适用性；时效性同样未经核验（见「检索边界」）。", ""])
+            lines.extend([CANDIDATE_LAW_NOTICE, ""])
             for candidate in candidates:
                 title = candidate.get("law_title", candidate.get("law_name", "未提供名称"))
                 article = candidate.get("article_number", candidate.get("article_no", "未提供条号"))

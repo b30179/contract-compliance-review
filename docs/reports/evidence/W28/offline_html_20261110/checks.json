@@ -1,0 +1,35 @@
+{
+  "scope": "公开司法样本 W12 RS-03，真实离线规则及本地候选检索",
+  "sample_source": {
+    "script": "scripts/w12_risk_clause_bench.py",
+    "sample_id": "RS-03",
+    "url": "https://www.thepaper.cn/newsDetail_forward_32662124"
+  },
+  "input_state": ".runtime/w28/w28-public-rs03-20261110-state.json",
+  "html": ".runtime/reports/w28-public-rs03-20261110.html",
+  "html_bytes": 6148,
+  "html_sha256": "8d009717f51428d021d55f15ae009e617cf966087070d871885d6aceea618c6e",
+  "indexed_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+  "rule_risk_score": 80,
+  "findings": 1,
+  "candidate_count": 3,
+  "human_review": {
+    "reviewed_pairs": 0,
+    "agreement": null,
+    "state": "未复核"
+  },
+  "browser": {
+    "product": "Chrome",
+    "version": "157.0.8103.39",
+    "context_offline": true,
+    "loaded_file_uri": true,
+    "remote_request_count": 0,
+    "remote_resource_count": 0
+  },
+  "markup": {
+    "resource_attribute_count": 0,
+    "active_element_count": 0,
+    "inline_css": true,
+    "csp_default_none": true
+  }
+}
