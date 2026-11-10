@@ -62,7 +62,7 @@ def eligible_law(record: dict, as_of: str) -> tuple[bool, str]:
     """Return one explicit exclusion reason without changing source metadata."""
     review_date = date.fromisoformat(as_of)
     source = record.get("source", {})
-    if source.get("dataset") != "china-law-mcp":
+    if source.get("dataset") not in {"china-law-mcp", "yuki-regulations"}:
         return False, "unknown_validity_or_unsupported_source"
     raw = record.get("raw_fields", {})
     metadata = record.get("law_metadata", {})

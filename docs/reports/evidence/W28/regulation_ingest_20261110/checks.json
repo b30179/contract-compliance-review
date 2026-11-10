@@ -1,0 +1,2026 @@
+{
+  "source_directory": "data/raw/regulations",
+  "rows": 3224,
+  "source_distribution": {
+    "flk.npc.gov.cn": 3224
+  },
+  "before": {
+    "index": {
+      "indexed_count": 23160,
+      "manifest_as_of": "2026-11-01",
+      "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+      "build_mode": "reused",
+      "built_source_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+      "vector_config": {
+        "kind": "HashingVectorizer",
+        "analyzer": "char",
+        "ngram_range": [
+          2,
+          4
+        ],
+        "n_features": 2048,
+        "alternate_sign": false,
+        "norm": "l2",
+        "lowercase": true,
+        "dtype": "float32"
+      },
+      "similarity_threshold": 0.12,
+      "min_bigram_overlap": 3
+    },
+    "corpus": {
+      "law_titles": 402,
+      "article_entries": 30523,
+      "unique_articles": 27606,
+      "unique_entity_articles": 25352,
+      "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc"
+    },
+    "coverage": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 31,
+      "expected_articles_missing": 24,
+      "coverage_rate": 0.5636363636363636
+    },
+    "recall": {
+      "judged_pairs": 31,
+      "hit_at_1": 4,
+      "hit_at_3": 5,
+      "hit_at_5": 5,
+      "hit_at_10": 5,
+      "recall_at_1": 0.12903225806451613,
+      "recall_at_3": 0.16129032258064516,
+      "recall_at_5": 0.16129032258064516,
+      "recall_at_10": 0.16129032258064516,
+      "mrr": 0.14516129032258066,
+      "production_top_k": 3,
+      "production_hit_at_3": 5,
+      "production_recall_at_3": 0.16129032258064516
+    },
+    "self_retrieval": {
+      "probes": 6,
+      "self_hit_at_1": 6,
+      "exact_title_hit_at_1": 4,
+      "details": [
+        {
+          "id": "self-1",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一条",
+          "query_sha256": "c202fb5347153f4716cfe623b5ce497885ce0c03ead0614771ab3927cdac9d7c",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:13040",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第一条",
+              "similarity": 0.999999,
+              "bigram_overlap_count": 55,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:9184",
+              "law_title": "中华人民共和国妇女权益保障法",
+              "article_number": "第一条",
+              "similarity": 0.499048,
+              "bigram_overlap_count": 25,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:2795",
+              "law_title": "中华人民共和国公司法",
+              "article_number": "第一条",
+              "similarity": 0.450238,
+              "bigram_overlap_count": 26,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            }
+          ]
+        },
+        {
+          "id": "self-2",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一百条",
+          "query_sha256": "da18263743de17e6742f38d12e15d59211eaddbc9a1015dff0de70eee7abf582",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:13139",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第一百条",
+              "similarity": 1.0,
+              "bigram_overlap_count": 34,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:13138",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第九十九条",
+              "similarity": 0.643136,
+              "bigram_overlap_count": 27,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:13135",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第九十六条",
+              "similarity": 0.409126,
+              "bigram_overlap_count": 13,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            }
+          ]
+        },
+        {
+          "id": "self-3",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "query_sha256": "9639763f08d36bc03de2913f754a9e5182d893fd521e918db6653c60e8c29880",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:1958",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十七条",
+              "similarity": 1.0,
+              "bigram_overlap_count": 105,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:16625",
+              "law_title": "中华人民共和国海商法",
+              "article_number": "第二百四十九条",
+              "similarity": 0.574368,
+              "bigram_overlap_count": 52,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:1954",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十三条",
+              "similarity": 0.480872,
+              "bigram_overlap_count": 28,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            }
+          ]
+        },
+        {
+          "id": "self-4",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第二十三条",
+          "query_sha256": "70bdcadc8127a2b611a9fa02051a297bec15ca2e49bee9ebc81a9944af400b4e",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:1964",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十三条",
+              "similarity": 1.0,
+              "bigram_overlap_count": 144,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:1968",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十七条",
+              "similarity": 0.675516,
+              "bigram_overlap_count": 26,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:1957",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十六条",
+              "similarity": 0.582073,
+              "bigram_overlap_count": 35,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            }
+          ]
+        },
+        {
+          "id": "self-5",
+          "law_title": "中华人民共和国保险法(2015修正)",
+          "article_number": "第十七条",
+          "query_sha256": "8247bae4225fa54d0d9306b97677ad90d5dd8cbb2a7fe3d0810086f0477d1b70",
+          "rank": 1,
+          "exact_title_rank": null,
+          "returned": [
+            {
+              "record_id": "china-law:1958",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十七条",
+              "similarity": 0.987835,
+              "bigram_overlap_count": 105,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:16625",
+              "law_title": "中华人民共和国海商法",
+              "article_number": "第二百四十九条",
+              "similarity": 0.575166,
+              "bigram_overlap_count": 52,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:1954",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十三条",
+              "similarity": 0.47711,
+              "bigram_overlap_count": 28,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            }
+          ]
+        },
+        {
+          "id": "self-6",
+          "law_title": "中华人民共和国保险法(2015修正)",
+          "article_number": "第二十三条",
+          "query_sha256": "5d3d4d33bbfc0acf8d84345c812d3efdb065d5adf668989b51a2af5eee208238",
+          "rank": 1,
+          "exact_title_rank": null,
+          "returned": [
+            {
+              "record_id": "china-law:1964",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十三条",
+              "similarity": 0.992734,
+              "bigram_overlap_count": 144,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:1968",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十七条",
+              "similarity": 0.674207,
+              "bigram_overlap_count": 26,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            },
+            {
+              "record_id": "china-law:1957",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十六条",
+              "similarity": 0.580185,
+              "bigram_overlap_count": 35,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "index": {
+      "indexed_count": 26266,
+      "manifest_as_of": "2026-11-01",
+      "fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1",
+      "build_mode": "reused",
+      "built_source_sha256": "673f7b84f5b36bf63f1892adb9b2924162feacc6181a2ffe854cdb51a3e09389",
+      "vector_config": {
+        "kind": "HashingVectorizer",
+        "analyzer": "char",
+        "ngram_range": [
+          2,
+          4
+        ],
+        "n_features": 2048,
+        "alternate_sign": false,
+        "norm": "l2",
+        "lowercase": true,
+        "dtype": "float32"
+      },
+      "similarity_threshold": 0.12,
+      "min_bigram_overlap": 3
+    },
+    "corpus": {
+      "law_titles": 524,
+      "article_entries": 33747,
+      "unique_articles": 30731,
+      "unique_entity_articles": 28477,
+      "sha256": "673f7b84f5b36bf63f1892adb9b2924162feacc6181a2ffe854cdb51a3e09389"
+    },
+    "coverage": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 37,
+      "expected_articles_missing": 18,
+      "coverage_rate": 0.6727272727272727
+    },
+    "recall": {
+      "judged_pairs": 37,
+      "hit_at_1": 5,
+      "hit_at_3": 6,
+      "hit_at_5": 6,
+      "hit_at_10": 6,
+      "recall_at_1": 0.13513513513513514,
+      "recall_at_3": 0.16216216216216217,
+      "recall_at_5": 0.16216216216216217,
+      "recall_at_10": 0.16216216216216217,
+      "mrr": 0.14414414414414414,
+      "production_top_k": 3,
+      "production_hit_at_3": 6,
+      "production_recall_at_3": 0.16216216216216217
+    },
+    "self_retrieval": {
+      "probes": 6,
+      "self_hit_at_1": 6,
+      "exact_title_hit_at_1": 4,
+      "details": [
+        {
+          "id": "self-1",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一条",
+          "query_sha256": "c202fb5347153f4716cfe623b5ce497885ce0c03ead0614771ab3927cdac9d7c",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:13040",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第一条",
+              "similarity": 0.999999,
+              "bigram_overlap_count": 55,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:9184",
+              "law_title": "中华人民共和国妇女权益保障法",
+              "article_number": "第一条",
+              "similarity": 0.499048,
+              "bigram_overlap_count": 25,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:2795",
+              "law_title": "中华人民共和国公司法",
+              "article_number": "第一条",
+              "similarity": 0.450238,
+              "bigram_overlap_count": 26,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            }
+          ]
+        },
+        {
+          "id": "self-2",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一百条",
+          "query_sha256": "da18263743de17e6742f38d12e15d59211eaddbc9a1015dff0de70eee7abf582",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:13139",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第一百条",
+              "similarity": 1.0,
+              "bigram_overlap_count": 34,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:13138",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第九十九条",
+              "similarity": 0.643136,
+              "bigram_overlap_count": 27,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:13135",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第九十六条",
+              "similarity": 0.409126,
+              "bigram_overlap_count": 13,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            }
+          ]
+        },
+        {
+          "id": "self-3",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "query_sha256": "9639763f08d36bc03de2913f754a9e5182d893fd521e918db6653c60e8c29880",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:1958",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十七条",
+              "similarity": 1.0,
+              "bigram_overlap_count": 105,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:16625",
+              "law_title": "中华人民共和国海商法",
+              "article_number": "第二百四十九条",
+              "similarity": 0.574368,
+              "bigram_overlap_count": 52,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "yuki-regulation:e62466ffbeb49706775c9ce0224d42c6",
+              "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+              "article_number": "第十一条",
+              "similarity": 0.569506,
+              "bigram_overlap_count": 56,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            }
+          ]
+        },
+        {
+          "id": "self-4",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第二十三条",
+          "query_sha256": "70bdcadc8127a2b611a9fa02051a297bec15ca2e49bee9ebc81a9944af400b4e",
+          "rank": 1,
+          "exact_title_rank": 1,
+          "returned": [
+            {
+              "record_id": "china-law:1964",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十三条",
+              "similarity": 1.0,
+              "bigram_overlap_count": 144,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:1968",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十七条",
+              "similarity": 0.675516,
+              "bigram_overlap_count": 26,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:1957",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十六条",
+              "similarity": 0.582073,
+              "bigram_overlap_count": 35,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            }
+          ]
+        },
+        {
+          "id": "self-5",
+          "law_title": "中华人民共和国保险法(2015修正)",
+          "article_number": "第十七条",
+          "query_sha256": "8247bae4225fa54d0d9306b97677ad90d5dd8cbb2a7fe3d0810086f0477d1b70",
+          "rank": 1,
+          "exact_title_rank": null,
+          "returned": [
+            {
+              "record_id": "china-law:1958",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十七条",
+              "similarity": 0.987835,
+              "bigram_overlap_count": 105,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:16625",
+              "law_title": "中华人民共和国海商法",
+              "article_number": "第二百四十九条",
+              "similarity": 0.575166,
+              "bigram_overlap_count": 52,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "yuki-regulation:e62466ffbeb49706775c9ce0224d42c6",
+              "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+              "article_number": "第十一条",
+              "similarity": 0.572295,
+              "bigram_overlap_count": 56,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            }
+          ]
+        },
+        {
+          "id": "self-6",
+          "law_title": "中华人民共和国保险法(2015修正)",
+          "article_number": "第二十三条",
+          "query_sha256": "5d3d4d33bbfc0acf8d84345c812d3efdb065d5adf668989b51a2af5eee208238",
+          "rank": 1,
+          "exact_title_rank": null,
+          "returned": [
+            {
+              "record_id": "china-law:1964",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十三条",
+              "similarity": 0.992734,
+              "bigram_overlap_count": 144,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:1968",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第二十七条",
+              "similarity": 0.674207,
+              "bigram_overlap_count": 26,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            },
+            {
+              "record_id": "china-law:1957",
+              "law_title": "中华人民共和国保险法",
+              "article_number": "第十六条",
+              "similarity": 0.580185,
+              "bigram_overlap_count": 35,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "index": {
+    "build_mode": "rebuilt",
+    "native_build_mode": "incremental",
+    "old_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+    "new_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1",
+    "old_indexed_count": 23160,
+    "new_indexed_count": 26266,
+    "backup_directory": ".runtime/w28/ingest-20261110-v2/backup/snapshot-77b9dca1e83dbc29765edffc",
+    "backup_verified_files": 7,
+    "rows_added": 3224,
+    "rows_already_present": 0,
+    "newly_indexed_collector_rows": 3106
+  },
+  "collector_root": ".runtime/w28/source-checkpoint-20261110-v1",
+  "inputs": [
+    {
+      "path": "data/raw/regulations/flk_20261110/articles.jsonl",
+      "sha256": "1cb76b5860ddc22a22129a7b063142851356ea23c3e2e6bf03ebc7bfc1cdd842",
+      "bytes": 10046930,
+      "records": 3224,
+      "dataset": "yuki-regulations",
+      "record_kind": "law",
+      "manifest_path": "data/raw/regulations/flk_20261110/manifest.json",
+      "manifest_sha256": "724b11de46811530cc1ee0a5ca0468997d608f369b267a8e483657e9f4e7193e",
+      "raw_fragments": 5693,
+      "accepted_documents": [
+        {
+          "source_id": "ff8081819ff54a6401a0cd82ab826446",
+          "law_title": "最高人民法院关于审理船舶油污损害赔偿纠纷案件若干问题的规定",
+          "articles": 32,
+          "preamble_fragments": 1,
+          "source_file_sha256": "6b0292e6629ddd71f447203b2edc8ae4813d6fe06e160ad0ebde36ceb20023b5"
+        },
+        {
+          "source_id": "ff808181a0bc9b0a01a0e731ac3e2817",
+          "law_title": "最高人民法院关于审理森林资源民事纠纷案件适用法律若干问题的解释",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d34bd6cffdcb3cb0ce107020f10b950a2818236af010b78e4f0097a3b7b7aacb"
+        },
+        {
+          "source_id": "ff8081819ff54ab801a0e733bb372ead",
+          "law_title": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+          "articles": 29,
+          "preamble_fragments": 1,
+          "source_file_sha256": "dfdb306e6b4b997082302062ec2205c6fea1a4828a02470bbc0e9ed911d4de5d"
+        },
+        {
+          "source_id": "ff8081819ff54a6401a0e72ebef03ce9",
+          "law_title": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "7b7f284cec1fe94c39ad2c2868cbc1778439b436615bb73ba1f8e1ea53e2d0fa"
+        },
+        {
+          "source_id": "ff8081819ff54ab801a0cd888e265cb4",
+          "law_title": "最高人民法院关于审理海洋生态环境损害赔偿案件若干问题的规定",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "1610cc0e8a2f3906c58b4622edc8bff2600a529b53b4cbd57ac712fbbaec9520"
+        },
+        {
+          "source_id": "ff808181a0bc9b0a01a0cda1104c57df",
+          "law_title": "最高人民法院关于审理生态环境损害赔偿案件的若干规定（试行）",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "daef45a603349fe6686d1e7a74852b2acbbf95f6ea0e11bea7e84a7aa12dddc7"
+        },
+        {
+          "source_id": "ff8081819ff54a6401a0cd3190f26165",
+          "law_title": "最高人民法院关于适用《中华人民共和国生态环境法典》时间效力的若干规定",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "fe9f81c1dbf6f3691830bd3c3e683bcdd5aa52a41b884c27f1e6e63e48095b2a"
+        },
+        {
+          "source_id": "ff808181a0bc9b0a01a0e73eb2092855",
+          "law_title": "最高人民法院关于生态环境侵权民事诉讼证据的若干规定",
+          "articles": 35,
+          "preamble_fragments": 1,
+          "source_file_sha256": "28405c1b49ee5552915fa94a704b6aa9bc18e26c127909460765e297456635cf"
+        },
+        {
+          "source_id": "ff8081819e48b493019e5e72927050fb",
+          "law_title": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）",
+          "articles": 12,
+          "preamble_fragments": 1,
+          "source_file_sha256": "306694305bfd635115df42d74152530b4905405f418c7977f972b7145a083705"
+        },
+        {
+          "source_id": "ff8081819e48b44c019e5e4fde1a4a49",
+          "law_title": "最高人民法院关于适用行政诉讼起诉期限若干问题的解释",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9e91dc05dd461b93452faa414197a9074e098613a7526283c49241f58a3b0ec7"
+        },
+        {
+          "source_id": "ff8081819e48b493019e5e6dc5a950e5",
+          "law_title": "最高人民法院关于适用《中华人民共和国海商法》时间效力的若干规定",
+          "articles": 10,
+          "preamble_fragments": 1,
+          "source_file_sha256": "96b823442664b83775c8922ac881179c9cd97c56e346e249120e3a821c337061"
+        },
+        {
+          "source_id": "ff8081819e48b44c019e638a4f7b7028",
+          "law_title": "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释",
+          "articles": 14,
+          "preamble_fragments": 1,
+          "source_file_sha256": "98a52c655a9e84cece91d9a69dd24d718c28982fbf503ac053133c4bf105e0ae"
+        },
+        {
+          "source_id": "ff8081819c0d2ddb019c2283c18778f7",
+          "law_title": "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ba85fc13a0753d7a7662a5314e1c02db1ea5e6809761971b704751a10bb8b200"
+        },
+        {
+          "source_id": "ff8081819998eb470199e6b3a1dd203b",
+          "law_title": "最高人民法院关于互联网法院案件管辖的规定",
+          "articles": 4,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ec25424f62f5feddacc0247f67d8f21a36c415122eab57a224b5cc53372b54de"
+        },
+        {
+          "source_id": "ff80818198a7eafa0199329bcc11687f",
+          "law_title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+          "articles": 21,
+          "preamble_fragments": 1,
+          "source_file_sha256": "435f48274f5bbf8321ad7c9d94e24a1ebb5469a1320d087b564ee87b09999621"
+        },
+        {
+          "source_id": "ff80818198a7ecd40198ac61fee71f10",
+          "law_title": "最高人民法院关于审理执行异议之诉案件适用法律问题的解释",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "69513d3b6b9a37efe9b37e2175de1414c760900ec7300c781585f0a53265955d"
+        },
+        {
+          "source_id": "ff80818197ef49f7019806db5eea4016",
+          "law_title": "最高人民法院关于审理政府信息公开行政案件适用法律若干问题的解释",
+          "articles": 15,
+          "preamble_fragments": 1,
+          "source_file_sha256": "000f9813ef7e1eece4e2e2a24ec1338fdaf7dcf78ac0481adabdcc06c9892340"
+        },
+        {
+          "source_id": "ff80818197ef49f7019806d560103fc2",
+          "law_title": "最高人民法院关于军事法院管辖民事案件若干问题的规定",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "76027a72daa14e9cc8182ec348ccc58b335941d4dc4d0b6333b97f1baaaa963e"
+        },
+        {
+          "source_id": "ff808181927f0e7b0195d1a1c52d0287",
+          "law_title": "最高人民法院关于审理预付式消费民事纠纷案件适用法律若干问题的解释",
+          "articles": 27,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d41325542d391890443061afde9b20d4a302cf4697b263a1f5116280c448a773"
+        },
+        {
+          "source_id": "ff808181981cf0ec019831790a392ff0",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f014bd85776fff8afd670ccdeb329c47131ff96923e3196a09bd24e7cf67f0a3"
+        },
+        {
+          "source_id": "ff808181927f0e7b0194489e84d768fe",
+          "law_title": "最高人民法院关于认可和执行台湾地区法院民事判决的规定",
+          "articles": 27,
+          "preamble_fragments": 1,
+          "source_file_sha256": "14d9108e80eb0294904b611704d6fc094f502e0fa5aec8665f4e8ebb44ef6a90"
+        },
+        {
+          "source_id": "ff808181923a4d0c019240cdec8b09f8",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）",
+          "articles": 26,
+          "preamble_fragments": 1,
+          "source_file_sha256": "bc6a7f24c414b4ac6dd7712cf55436bf8318252d916713d31279a91ec321b51e"
+        },
+        {
+          "source_id": "ff80818192289516019240c1c890324a",
+          "law_title": "最高人民法院关于审理食品药品惩罚性赔偿纠纷案件适用法律若干问题的解释",
+          "articles": 19,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f2b3f6c1470c2d146927051e42efe6456534fd6a072c1ab6f0c46f9579682ebb"
+        },
+        {
+          "source_id": "ff8081819150444501916e8c37764524",
+          "law_title": "最高人民法院关于适用《中华人民共和国公司法》时间效力的若干规定",
+          "articles": 8,
+          "preamble_fragments": 1,
+          "source_file_sha256": "7bf421d9d23051b21ad89423a59c4009ceefde1f30aa37a22bb6521da7db16e4"
+        },
+        {
+          "source_id": "ff8081819150415e01916e74b4e654ed",
+          "law_title": "最高人民法院关于审理垄断民事纠纷案件适用法律若干问题的解释",
+          "articles": 51,
+          "preamble_fragments": 1,
+          "source_file_sha256": "fd9d59f7691852613d034ab92e36112e037d561e91ed8643695d81183e9914b7"
+        },
+        {
+          "source_id": "ff808181900f8e9401900f9ca062007f",
+          "law_title": "最高人民法院关于办理减刑、假释案件审查财产性判项执行问题的规定",
+          "articles": 15,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9feae03cc1484543c07c8c10218d420dc345c73c86f58aa2f41b6f031bfc1d07"
+        },
+        {
+          "source_id": "ff8081818e750aac018e88ecd4826245",
+          "law_title": "最高人民法院关于内地与香港特别行政区法院相互认可和执行民商事案件判决的安排",
+          "articles": 32,
+          "preamble_fragments": 2,
+          "source_file_sha256": "4721719f898899546fe84e626a3da471fadb61f7bd16cd51030fd66cffb66e60"
+        },
+        {
+          "source_id": "ff8081818e750bc6018e88e936a263ea",
+          "law_title": "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定",
+          "articles": 7,
+          "preamble_fragments": 1,
+          "source_file_sha256": "8c855b2ba8538050cd96ac2275746b717d197ccbdc1e86bd9ade9eaa24a3f7fa"
+        },
+        {
+          "source_id": "ff8081818d170bdb018d1b9c1213139f",
+          "law_title": "最高人民法院关于审理涉外民商事案件适用国际条约和国际惯例若干问题的解释",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f98dd136f01259dd64e972ecdd6731f0134e1d9f8d043d1dbf98bce22e19b7ec"
+        },
+        {
+          "source_id": "ff8081818c24df58018c8153325020b7",
+          "law_title": "最高人民法院关于设立国际商事法庭若干问题的规定",
+          "articles": 19,
+          "preamble_fragments": 1,
+          "source_file_sha256": "8c7ac61ecb42c7631210e7db970a86cd9f1b6de8bd0e55e905b011cf34898db4"
+        },
+        {
+          "source_id": "ff8081818c24e05b018c814e6de45ab5",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+          "articles": 69,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d0ca784f5f3178633d6e3ffd91acf1e88f068f672acc3fc22ac4ef928b377bd4"
+        },
+        {
+          "source_id": "ff8081818c24e05b018c814a8bcb5a91",
+          "law_title": "最高人民法院关于适用《中华人民共和国涉外民事关系法律适用法》若干问题的解释（二）",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "640dbe3965498f56805b6411f8a7a82c8a0d407272e261d0776cd9ab0cbebe2b"
+        },
+        {
+          "source_id": "ff8081818bd27b26018bfbac49d92cda",
+          "law_title": "最高人民法院关于综合治理类司法建议工作若干问题的规定",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "49ce3e35623444b10434ac97291bfdcd3922ac181db9bf3764aad1dacc6ff8ec"
+        },
+        {
+          "source_id": "ff8081818bd2739d018bf51a7bbd0145",
+          "law_title": "最高人民法院关于知识产权法庭若干问题的规定",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f0ff55e15cfe82c34444a37e9d523a112a1268628585e93f3211035dfdc8b399"
+        },
+        {
+          "source_id": "ff8081818b288414018b4164e15676c3",
+          "law_title": "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释",
+          "articles": 29,
+          "preamble_fragments": 1,
+          "source_file_sha256": "063615fbcd58e8b532a68025477b5dc6c31badaa224c03d038eb5a95d318179e"
+        },
+        {
+          "source_id": "ff8081818a22132f018acf11fbae21f3",
+          "law_title": "最高人民法院关于生态环境侵权民事诉讼证据的若干规定",
+          "articles": 34,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d969af3d613c718af9a5ea70ea74b091f33985e4af5df3a6be1f6cc351b42fce"
+        },
+        {
+          "source_id": "ff8081818a1cb546018acf22744a1cb8",
+          "law_title": "最高人民法院关于审理破坏森林资源刑事案件适用法律若干问题的解释",
+          "articles": 20,
+          "preamble_fragments": 1,
+          "source_file_sha256": "87e7279d49d25aaf1cfbd5db87ac3af9101843f72a3a40912df8a72070413768"
+        },
+        {
+          "source_id": "ff8081818a1cb546018acf07c69e1be5",
+          "law_title": "最高人民法院关于具有专门知识的人民陪审员参加环境资源案件审理的若干规定",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "17684b095ded073f08753e4c9d9a2f2fa316cf5f0a489bae344a3b6c208f1cda"
+        },
+        {
+          "source_id": "ff80818188c8b06b01899136d1d20bbc",
+          "law_title": "最高人民法院关于审理司法赔偿案件适用请求时效制度若干问题的解释",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "cbed96272d79c8a0d4871514b7dac06402e58516cbc79a45a91317094706ab8c"
+        },
+        {
+          "source_id": "ff808181862ee02d01863a623c403c58",
+          "law_title": "最高人民法院关于成渝金融法院案件管辖的规定",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f5a41205a96dbd913a699578e6472347b3e48e9cd18d05833bed380566cefa00"
+        },
+        {
+          "source_id": "ff808181862ee02d01863a5b52143c38",
+          "law_title": "最高人民法院关于涉外民商事案件管辖若干问题的规定",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9e4ea6b1c4ae91e013c4cd43253fb8cd4942182ce777934fb0a3de4e99d89f36"
+        },
+        {
+          "source_id": "ff8081818364d90301837cd35c6538e5",
+          "law_title": "最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c53fae350200a132d40dc8179ffd5eeacc3cace007cf984ae33b80ed2cf57ff8"
+        },
+        {
+          "source_id": "ff8081818364da1401837ccf57395945",
+          "law_title": "最高人民法院关于审理森林资源民事纠纷案件适用法律若干问题的解释",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c88b9cdf94d58260d5e3b8d7f5f06f408591fdaee070b61e30c8c60cbe20fa18"
+        },
+        {
+          "source_id": "ff80818181d823c50181ffd1b39b5e54",
+          "law_title": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+          "articles": 24,
+          "preamble_fragments": 1,
+          "source_file_sha256": "038eba3a9e4a2767e87c96c8a17809f67fe60b5c1693a06a4acc528efad49cef"
+        },
+        {
+          "source_id": "ff80818181cdceb30181d80b195040af",
+          "law_title": "最高人民法院关于第一审知识产权民事、行政案件管辖的若干规定",
+          "articles": 6,
+          "preamble_fragments": 1,
+          "source_file_sha256": "207abb4847103bde66561f728236c326375fa4ba9f4a2f4f3ac3e775fe775d87"
+        },
+        {
+          "source_id": "ff80818181cdceb30181d801c31c4070",
+          "law_title": "最高人民法院关于适用《中华人民共和国民事诉讼法》的解释",
+          "articles": 550,
+          "preamble_fragments": 1,
+          "source_file_sha256": "a8dcb7894aa019b5acd3c5f8341cde6118548cd61e6149025831265fb9917698"
+        },
+        {
+          "source_id": "ff80818181cdd7a70181d7efd910420a",
+          "law_title": "最高人民法院关于审理行政赔偿案件若干问题的规定",
+          "articles": 33,
+          "preamble_fragments": 1,
+          "source_file_sha256": "e339097f5642f7ccb67800bd792f778947db1d337cf370d3cc6f5b2237657a6d"
+        },
+        {
+          "source_id": "ff80818181cdd7a70181d7e56efb41b3",
+          "law_title": "最高人民法院关于适用《中华人民共和国反不正当竞争法》若干问题的解释",
+          "articles": 29,
+          "preamble_fragments": 1,
+          "source_file_sha256": "65fa8643af3711460e3be1da29587ad0837fa631285da35958fac4c4b38b2450"
+        },
+        {
+          "source_id": "ff80818181cdd7a70181d65a7e48303f",
+          "law_title": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+          "articles": 20,
+          "preamble_fragments": 1,
+          "source_file_sha256": "41b315f466773013a753bcac032f6cdcbb70aec0f41c41223806c8e1dd7e5c60"
+        },
+        {
+          "source_id": "ff80818181cdd3520181d655c1e73066",
+          "law_title": "最高人民法院关于内地与澳门特别行政区就仲裁程序相互协助保全的安排",
+          "articles": 12,
+          "preamble_fragments": 2,
+          "source_file_sha256": "9933434b392bc78c78f4325a9510cbcd7a0cb3300e7cfc08109f4bb45d94ed3c"
+        },
+        {
+          "source_id": "ff80818181cdceb30181d2c0af9e2339",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释",
+          "articles": 39,
+          "preamble_fragments": 1,
+          "source_file_sha256": "fc5891e547f7b1fd6ed917b10daadbaf487332b4948df394f78095b192641e1f"
+        },
+        {
+          "source_id": "ff8081818364d90301837840cca7298c",
+          "law_title": "最高人民法院关于审理非法集资刑事案件具体应用法律若干问题的解释",
+          "articles": 15,
+          "preamble_fragments": 1,
+          "source_file_sha256": "4a1ccfd595e26b2bddaeb9351862cac53a849d193a4a3ef40074c2657fd7ba21"
+        },
+        {
+          "source_id": "ff80818181cdd3520181d2994779237b",
+          "law_title": "最高人民法院关于内地与香港特别行政区法院相互认可和执行婚姻家庭民事案件判决的安排",
+          "articles": 22,
+          "preamble_fragments": 2,
+          "source_file_sha256": "b66cc4201b892c9011603954654e72ab407758d3eefebfc12270a3c6cd62a3b2"
+        },
+        {
+          "source_id": "ff80818181cdd7a70181d29684da22aa",
+          "law_title": "最高人民法院关于审理涉执行司法赔偿案件适用法律若干问题的解释",
+          "articles": 20,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ad699384a25eff2aa7aeb3b45e28db411202ed7243b69b0ad8dfe15f273967e0"
+        },
+        {
+          "source_id": "ff80818181cdd7a70181d2930fd1225a",
+          "law_title": "最高人民法院关于审理证券市场虚假陈述侵权民事赔偿案件的若干规定",
+          "articles": 35,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ac4f6009b94e1546ada56b2c6abdcced3c306ea147c6c3f3d6a32f53a20042c5"
+        },
+        {
+          "source_id": "ff80818181cdceb30181d28c77f9217f",
+          "law_title": "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释",
+          "articles": 14,
+          "preamble_fragments": 1,
+          "source_file_sha256": "b7bc1c19167622791c117e4c38d7a6897009a96f9905206c9cdbddeed6d727e9"
+        },
+        {
+          "source_id": "ff8081817e9b1ec8017e9b72bfa0009a",
+          "law_title": "人民法院在线调解规则",
+          "articles": 30,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ac2945a12f5ad2712cf6110a8f88cdd9e169b16d724552d2a886668711a6c224"
+        },
+        {
+          "source_id": "ff8081817e8f9846017e9b0773e70132",
+          "law_title": "最高人民法院关于仲裁司法审查案件报核问题的有关规定",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "33cc92c3daeca0bb1ee6ece40386a18bafebc10bb39a046c5744631de4596dac"
+        },
+        {
+          "source_id": "ff8081817e8f9846017e9b04394e0115",
+          "law_title": "最高人民法院关于人民法院强制执行股权若干问题的规定",
+          "articles": 19,
+          "preamble_fragments": 1,
+          "source_file_sha256": "76a208bd45f10e2cf1ec283e3948275218081b0b58aebb76aa85a158772fd18b"
+        },
+        {
+          "source_id": "ff8081817e8f9846017e9af53ccc00d2",
+          "law_title": "最高人民法院关于人民法院司法拍卖房产竞买人资格若干问题的规定",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "833e0cc149ce1f62898cc22eb45225276283cd4e5413d05dace10ce5891e157e"
+        },
+        {
+          "source_id": "ff8081817e8f9b80017e9afb663d1f3b",
+          "law_title": "最高人民法院关于审理铁路运输人身损害赔偿纠纷案件适用法律若干问题的解释",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f9f6717cd519a1b8a6b339f2a516f76ca99738ce3b98e2cda369e76ec108a153"
+        },
+        {
+          "source_id": "ff8081817e8f99c0017e9af07ac66ce5",
+          "law_title": "最高人民法院关于审理食品药品纠纷案件适用法律若干问题的规定",
+          "articles": 19,
+          "preamble_fragments": 1,
+          "source_file_sha256": "67a13327d67e5266f2695742d58c15801e3c682846daa8c2eb4713416b800014"
+        },
+        {
+          "source_id": "ff8081817b96971c017b9bbbb82913ea",
+          "law_title": "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "46d2b63f104ff3d7c0bf470863da624b865ddd4e2585079b724cfb8abb3fccc4"
+        },
+        {
+          "source_id": "ff8081817b969375017b9bb9ca520d72",
+          "law_title": "最高人民法院关于审理侵害植物新品种权纠纷案件具体应用法律问题的若干规定（二）",
+          "articles": 25,
+          "preamble_fragments": 1,
+          "source_file_sha256": "0ad63219d84cb85fe0a90f995b2e29e34094475c7311c676868aafe60fb83aa7"
+        },
+        {
+          "source_id": "ff8081817b96971c017b9bb65eb013bb",
+          "law_title": "最高人民法院关于审理申请注册的药品相关的专利权纠纷民事案件适用法律若干问题的规定",
+          "articles": 14,
+          "preamble_fragments": 1,
+          "source_file_sha256": "3e32cb635622354eb7627de9de929715204ab29e0281d12419a1021caa135f84"
+        },
+        {
+          "source_id": "ff8081817b969375017b9bb46a9a0d4a",
+          "law_title": "人民法院在线诉讼规则",
+          "articles": 39,
+          "preamble_fragments": 1,
+          "source_file_sha256": "db55048d6ca45f59d844ed4bebee2aae658ec292c7d4a95e9e92452b23071a33"
+        },
+        {
+          "source_id": "ff8081817b96962b017b9bb009c50c6a",
+          "law_title": "最高人民法院关于审理银行卡民事纠纷案件若干问题的规定",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ffd0422c7c24170248cbd602ccbe470172bdf43dbbe476ce2f300f97c46106e3"
+        },
+        {
+          "source_id": "ff8081817b96962b017b9bad853d0c51",
+          "law_title": "最高人民法院关于上海金融法院案件管辖的规定",
+          "articles": 12,
+          "preamble_fragments": 1,
+          "source_file_sha256": "42791ebee05ec0ed570dad839cdce5f4401ecb1b5b09a1cddefad06fc819e593"
+        },
+        {
+          "source_id": "ff8081817b969375017b9ba8b49b0a4b",
+          "law_title": "最高人民法院关于审理掩饰、隐瞒犯罪所得、犯罪所得收益刑事案件适用法律若干问题的解释",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "8ba34865cd1273eb74e3edff559b2e059809dd79cd3480f4fc8c9cb43cbcb869"
+        },
+        {
+          "source_id": "ff8081817b969375017b9ba43b3d0a2f",
+          "law_title": "最高人民法院关于办理行政申请再审案件若干问题的规定",
+          "articles": 6,
+          "preamble_fragments": 1,
+          "source_file_sha256": "5e347a6a8b8c01424ef6e3387a3b1b45ad8d519459e9ecfa22d9573a5c8c0ef5"
+        },
+        {
+          "source_id": "ff8081817b96962b017b9ba2bc640a13",
+          "law_title": "最高人民法院关于正确确定县级以上地方人民政府行政诉讼被告资格若干问题的规定",
+          "articles": 8,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c7c46ebee651c625ef61306451d894f0a9256c2df6311ef3a5e20dcb81afa6a8"
+        },
+        {
+          "source_id": "ff8081817b96962b017b9b97adfd09f5",
+          "law_title": "最高人民法院关于审理国家赔偿案件确定精神损害赔偿责任适用法律若干问题的解释",
+          "articles": 14,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f42e24aadf17a44fbd868c7a7d0f4ae6437e249362f321bdaf3922bf48fd1032"
+        },
+        {
+          "source_id": "ff8081817b96971c017b9ba5934011b6",
+          "law_title": "最高人民法院关于北京金融法院案件管辖的规定",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "7c33d6422f0d942a7cf6b30561a4307dfdf4a11164a37fbde11870f51f30a953"
+        },
+        {
+          "source_id": "ff8081817b969375017b9ba10dd60a22",
+          "law_title": "最高人民法院关于审理侵害知识产权民事案件适用惩罚性赔偿的解释",
+          "articles": 7,
+          "preamble_fragments": 1,
+          "source_file_sha256": "e9744a42c02aecba203ae7c7ba170d250af39e91ff54aaab669c6c43115fbb33"
+        },
+        {
+          "source_id": "ff80808177e757ac01780077d2291b77",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释",
+          "articles": 71,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f79a3aec11091c5f0cd77fb55e82ba55d98e9910d510f3e58e196b246d66ec06"
+        },
+        {
+          "source_id": "ff80808177e75f880178006e5ae91ae3",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）",
+          "articles": 21,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9c421ed0c9029f3cc27a2093e91c0c6319a3aae6caf8e04680ef5b6d0ab34603"
+        },
+        {
+          "source_id": "ff80808177e75f880178006a30861ac3",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）",
+          "articles": 45,
+          "preamble_fragments": 1,
+          "source_file_sha256": "005f02ec92055a44a468addcd7355292f8c25d2b6f79a08ad11428f9c8bff7bc"
+        },
+        {
+          "source_id": "ff808181799df4000179ac1ef1b1115c",
+          "law_title": "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（五）",
+          "articles": 6,
+          "preamble_fragments": 1,
+          "source_file_sha256": "cb0e7d96a184fbc162a7966a511a5473da9721597973604351bf7ae99ced8b43"
+        },
+        {
+          "source_id": "ff808181799df6140179ac2131981a99",
+          "law_title": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（三）",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "2069ca38adc002665b5518b14407f59e52e94a8c1dcf9ef81edd9d5943746f59"
+        },
+        {
+          "source_id": "ff80818179f5d2480179fa51516904a9",
+          "law_title": "最高人民法院关于执行和解若干问题的规定",
+          "articles": 20,
+          "preamble_fragments": 1,
+          "source_file_sha256": "81d4a0f52aca6827cd871647bec5534698e45ec414aebf0fbf4117c068c821a8"
+        },
+        {
+          "source_id": "ff808181799df6140179ad19687b21c1",
+          "law_title": "最高人民法院关于审理侵害植物新品种权纠纷案件具体应用法律问题的若干规定",
+          "articles": 8,
+          "preamble_fragments": 1,
+          "source_file_sha256": "6009a1474b935e43725f329cf3bb5fb71e5fd53439f6213bdd0a8cedaf842cde"
+        },
+        {
+          "source_id": "ff808181799def980179ad228936148a",
+          "law_title": "最高人民法院关于审理注册商标、企业名称与在先权利冲突的民事纠纷案件若干问题的规定",
+          "articles": 4,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c2adaff0eb997fec5558b0519482fd06316b7ba270f4c914ec2ac3d1cc33f55e"
+        },
+        {
+          "source_id": "ff808181799def980179ad20e02a1488",
+          "law_title": "最高人民法院关于审理植物新品种纠纷案件若干问题的解释",
+          "articles": 6,
+          "preamble_fragments": 1,
+          "source_file_sha256": "3f0ace7d1f76d65b545f1d8e8aedb569a2c60024f171c42456f43f96d1b584e5"
+        },
+        {
+          "source_id": "ff808181799df4000179ad132b9c13ac",
+          "law_title": "最高人民法院关于人民法院对注册商标权进行财产保全的解释",
+          "articles": 3,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f99bac33c8f4c4c26dce70294b3770d3f268733b852da6af7abec042121a80e2"
+        },
+        {
+          "source_id": "ff808181799df6140179ad1d60f82220",
+          "law_title": "最高人民法院关于审理涉及驰名商标保护的民事纠纷案件应用法律若干问题的解释",
+          "articles": 14,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ad9684c8daee3ff8defdfe9e234f2a287dcce6d218f48ffaf1c12de0d893b8e3"
+        },
+        {
+          "source_id": "ff808181799df6140179ad1b6bba2206",
+          "law_title": "最高人民法院关于审理商标民事纠纷案件适用法律若干问题的解释",
+          "articles": 24,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c66de271d76e926a0d939e3f6454073254ba582ca9688a73190233286a66fdab"
+        },
+        {
+          "source_id": "ff80818179f5d3e70179fa4136fb0457",
+          "law_title": "最高人民法院关于人民法院民事执行中查封、扣押、冻结财产的规定",
+          "articles": 30,
+          "preamble_fragments": 1,
+          "source_file_sha256": "894ea73f8173c665c7659fea0e2133f8e088ad8deec1a53843c2c771705f4df7"
+        },
+        {
+          "source_id": "ff808181799def980179ad1e265c1462",
+          "law_title": "最高人民法院关于审理涉及计算机网络域名民事纠纷案件适用法律若干问题的解释",
+          "articles": 7,
+          "preamble_fragments": 1,
+          "source_file_sha256": "eec09bd8fe1af8a6f07dfd5cce048bfd8a342ca7280ebf1d8537045f82fb5d1c"
+        },
+        {
+          "source_id": "ff808181799def980179ad1863301415",
+          "law_title": "最高人民法院关于审理侵害信息网络传播权民事纠纷案件适用法律若干问题的规定",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "7c6129ed706e067ecc5f1396fd27c38deca86d0b04dc8ab758d0366a1308edaa"
+        },
+        {
+          "source_id": "ff80818179f5d2480179fa42df9c0461",
+          "law_title": "最高人民法院关于人民法院民事执行中拍卖、变卖财产的规定",
+          "articles": 33,
+          "preamble_fragments": 1,
+          "source_file_sha256": "24edc06ed9fd0699dcdc6337fa6d18da1442f208aa883cc5e0c069eb0405ad24"
+        },
+        {
+          "source_id": "ff80818179f5d2480179fa4c0ccb0492",
+          "law_title": "最高人民法院关于适用《中华人民共和国民事诉讼法》执行程序若干问题的解释",
+          "articles": 27,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ded777fe67d072b739a0425986edb6c198fdfc7b39f5018a7e486bc64a1e6a1e"
+        },
+        {
+          "source_id": "ff80818179f5d3e70179fa4da97e04c5",
+          "law_title": "最高人民法院关于委托执行若干问题的规定",
+          "articles": 15,
+          "preamble_fragments": 1,
+          "source_file_sha256": "e186a98fecf83dbf0174b3047993c40f0e9fc95519516145ad1c76e09a614043"
+        },
+        {
+          "source_id": "ff808181799df4000179ad239f441454",
+          "law_title": "最高人民法院关于审理著作权民事纠纷案件适用法律若干问题的解释",
+          "articles": 30,
+          "preamble_fragments": 1,
+          "source_file_sha256": "744e1c9eb298477f81fc573d95843906a48615f1f55d092f5e510c90b8589379"
+        },
+        {
+          "source_id": "ff808181799df4000179abe90d9f1091",
+          "law_title": "最高人民法院关于审理期货纠纷案件若干问题的规定（二）",
+          "articles": 10,
+          "preamble_fragments": 1,
+          "source_file_sha256": "246636b68c5c6fc6fa3a1fdac20c1dd289b16502f2fd5dfb1d71d48d0980657c"
+        },
+        {
+          "source_id": "ff80818179f5d2480179fa3b2d930427",
+          "law_title": "最高人民法院关于人民法院办理执行异议和复议案件若干问题的规定",
+          "articles": 32,
+          "preamble_fragments": 1,
+          "source_file_sha256": "681ee99837706ebf3acc840aa9309784bc89645ae20b4112a71ddcb15dcbedf4"
+        },
+        {
+          "source_id": "ff808181799df6140179abe49b221924",
+          "law_title": "最高人民法院关于审理海事赔偿责任限制相关纠纷案件的若干规定",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "dea515348fe711c4e7658640bd51f928c2413152d97482630f01c1c35f466139"
+        },
+        {
+          "source_id": "ff808181799df6140179abe28813190c",
+          "law_title": "最高人民法院关于审理海上货运代理纠纷案件若干问题的规定",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "edd21713c2f6be71dd213293a958f0131cab8e23f7f856f2ade99e7b9ab6f443"
+        },
+        {
+          "source_id": "ff808181799df4000179abdd151e0ffe",
+          "law_title": "最高人民法院关于审理存单纠纷案件的若干规定",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "133a707c905cb0ab6151b96d0e23cf6765c55308adbce761c6f927a1b4fcbeb7"
+        },
+        {
+          "source_id": "ff80818179f5d2480179fa3186d503e4",
+          "law_title": "最高人民法院关于民事执行中财产调查若干问题的规定",
+          "articles": 26,
+          "preamble_fragments": 1,
+          "source_file_sha256": "731e911926bca923b2118bff8bfd0d0de624caf858b96ce9472d454329b55cce"
+        },
+        {
+          "source_id": "ff808181799def980179ac02b05c115a",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "articles": 21,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d869ca18d613971c2cf8e4a3ab77fdb4fe08d5c0208d408f19bfe26e847df718"
+        },
+        {
+          "source_id": "ff808181799df6140179abe178691908",
+          "law_title": "最高人民法院关于审理海上保险纠纷案件若干问题的规定",
+          "articles": 17,
+          "preamble_fragments": 1,
+          "source_file_sha256": "76c85132e0eb32ce65c7aff9914282b58bf92e0a39d615fc75c005e204712c6e"
+        },
+        {
+          "source_id": "ff808181799df4000179ac03d7f21115",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）",
+          "articles": 26,
+          "preamble_fragments": 1,
+          "source_file_sha256": "2620d1c8fa0aa2f6d877be5c8129f00f4f426cdd7f8d042e2bac4f75c18c38a6"
+        },
+        {
+          "source_id": "ff80818179f5d3e70179fa38437303ef",
+          "law_title": "最高人民法院关于人民法院办理财产保全案件若干问题的规定",
+          "articles": 29,
+          "preamble_fragments": 1,
+          "source_file_sha256": "11f5c970f7e1eb7840fedbd50f8b1b8d6c40545383850cbe163185b5d45a9b60"
+        },
+        {
+          "source_id": "ff808181799df4000179ac1fec26115e",
+          "law_title": "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）",
+          "articles": 48,
+          "preamble_fragments": 1,
+          "source_file_sha256": "009b979a2e269760d21fd51f596de254e2284e37a34806ab56c25fc403f21306"
+        },
+        {
+          "source_id": "ff808181799def980179abf2930e1131",
+          "law_title": "最高人民法院关于审理无正本提单交付货物案件适用法律若干问题的规定",
+          "articles": 15,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9b6d1005160833fa8dcfcd9c1827daf05c3b551b2213072b1e5fa73c89653355"
+        },
+        {
+          "source_id": "ff808181799def980179abf175a81122",
+          "law_title": "最高人民法院关于审理外商投资企业纠纷案件若干问题的规定（一）",
+          "articles": 24,
+          "preamble_fragments": 1,
+          "source_file_sha256": "92a6670c7667ac8699d4be8f8e23be257d3ad7e14524913ae9cafa0b9517135c"
+        },
+        {
+          "source_id": "ff808181799df6140179abed9ceb1977",
+          "law_title": "最高人民法院关于审理期货纠纷案件若干问题的规定",
+          "articles": 63,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d3fa53c2775edbdff02a8100646546ab1ad4048ae38e5ed61ac5e7a476474b82"
+        },
+        {
+          "source_id": "ff808181799df4000179abe7d93f1081",
+          "law_title": "最高人民法院关于审理票据纠纷案件若干问题的规定",
+          "articles": 75,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d3aa48c63f839472bfa2a84bbc9aa61dcd88ae231ae9575f87d0c078f2d3b340"
+        },
+        {
+          "source_id": "ff808181799df6140179ad1612e52172",
+          "law_title": "最高人民法院关于审理技术合同纠纷案件适用法律若干问题的解释",
+          "articles": 47,
+          "preamble_fragments": 1,
+          "source_file_sha256": "82aa1cd2d0324c25933324d877a706ae490c9d8693311c5762f25834b47d953d"
+        },
+        {
+          "source_id": "ff808181799df6140179ad1751a3218f",
+          "law_title": "最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）",
+          "articles": 31,
+          "preamble_fragments": 1,
+          "source_file_sha256": "04381cae4caf640786b70e3724e0b79d672560257c121d0a7857526311ac1a29"
+        },
+        {
+          "source_id": "ff80818179f5d52f0179fa3029fe0647",
+          "law_title": "最高人民法院关于民事执行中变更、追加当事人若干问题的规定",
+          "articles": 35,
+          "preamble_fragments": 1,
+          "source_file_sha256": "1c4bef2193a1d1b8aee72ba2ad6502529769f277c31e9cd4a9b372561a8b8c97"
+        },
+        {
+          "source_id": "ff808181799df4000179abddf50b100d",
+          "law_title": "最高人民法院关于审理独立保函纠纷案件若干问题的规定",
+          "articles": 26,
+          "preamble_fragments": 1,
+          "source_file_sha256": "020d930c003ec23fb03a73261b3e76ed463c2ecdc0c74a6be863baa785c6a09f"
+        },
+        {
+          "source_id": "ff808181799df6140179ad1c561b220e",
+          "law_title": "最高人民法院关于审理商标授权确权行政案件若干问题的规定",
+          "articles": 31,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9a8afdd0c2a8e714fff9a2f91cb67e8bd71201dcf6ff3fd3370f3c3e0aa8b8cb"
+        },
+        {
+          "source_id": "ff808181799df4000179ac01d01610f3",
+          "law_title": "最高人民法院关于审理与企业改制相关的民事纠纷案件若干问题的规定",
+          "articles": 35,
+          "preamble_fragments": 1,
+          "source_file_sha256": "a3b53874596abeb83c71ec4d9f2df106e53b17f377476904d0c58413639a50ad"
+        },
+        {
+          "source_id": "ff808181799df6140179abf043c71983",
+          "law_title": "最高人民法院关于审理涉台民商事案件法律适用问题的规定",
+          "articles": 3,
+          "preamble_fragments": 1,
+          "source_file_sha256": "71a168dacdc2fa9b130aa423670e71da7310cb10e3dac115c8cd511f5e8a78b3"
+        },
+        {
+          "source_id": "ff808181799df6140179abd986f3189b",
+          "law_title": "最高人民法院关于审理船舶碰撞纠纷案件若干问题的规定",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "cc5e3b2cc5c508277e0f0d4ae94cba064bd8c2407dc9ae787ecddc0971331f89"
+        },
+        {
+          "source_id": "ff80808177e757ac017800561d541abb",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定",
+          "articles": 28,
+          "preamble_fragments": 1,
+          "source_file_sha256": "5d4094c89747612cea364b43d68c031d8fb6afa4b16e9ea86d7f7904946f03c5"
+        },
+        {
+          "source_id": "ff80808177e757ac0178006f0efe1b55",
+          "law_title": "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
+          "articles": 45,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f61aaec874aeccb708625243b3a05041c931d13e6c01a1360ab11569604bae93"
+        },
+        {
+          "source_id": "ff808181799df6140179b104dcd12d36",
+          "law_title": "最高人民法院关于涉外民事或商事案件司法文书送达问题若干规定",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "5ae712ba9c9876ea0cc43d233fe5097d2d93b2425d4c3f4e694a4084fd445bac"
+        },
+        {
+          "source_id": "ff808181799df4000179abe5546e106b",
+          "law_title": "最高人民法院关于审理军队、武警部队、政法机关移交、撤销企业和与党政机关脱钩企业相关纠纷案件若干问题的规定",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "0e06986c528b084a2d8d016b61e7cb8bf2cc15764988544d85ef86953a5dcce0"
+        },
+        {
+          "source_id": "ff808181799df4000179ac08cb701145",
+          "law_title": "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（四）",
+          "articles": 27,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d634d3b3add75a57cbb188917b97895ae068cf2da934d03a2f1f8f6c6a5847ea"
+        },
+        {
+          "source_id": "ff808181799df6140179ad144759213e",
+          "law_title": "最高人民法院关于商标法修改决定施行后商标案件管辖和法律适用问题的解释",
+          "articles": 9,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c2e0e152c0d9cde2a8ec39aa43f2d1376ecb726ae621a8e8ec19991e405d0d6b"
+        },
+        {
+          "source_id": "ff808181799def980179ac07a9ca117c",
+          "law_title": "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（三）",
+          "articles": 28,
+          "preamble_fragments": 1,
+          "source_file_sha256": "57ed683ce69fc804b3fddf20e18742fc50192474f467c960b8849bffefe05795"
+        },
+        {
+          "source_id": "ff808181799df6140179ac069a281a27",
+          "law_title": "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（二）",
+          "articles": 24,
+          "preamble_fragments": 1,
+          "source_file_sha256": "6c843b8e6a6d9dffbd0bfb8739795e9f7e6fd2add5009e0fc77ba96da59acd6b"
+        },
+        {
+          "source_id": "ff808181799df4000179abf4798310d4",
+          "law_title": "最高人民法院关于审理信用证纠纷案件若干问题的规定",
+          "articles": 18,
+          "preamble_fragments": 1,
+          "source_file_sha256": "7268ad3f2f9ce5cd1d566a9018e65d99ec2786272ec27e1ed17a6d0e24062db7"
+        },
+        {
+          "source_id": "ff808181799df6140179ad1ab03821fa",
+          "law_title": "最高人民法院关于审理商标案件有关管辖和法律适用范围问题的解释",
+          "articles": 10,
+          "preamble_fragments": 1,
+          "source_file_sha256": "6df8190c56c7e0cbc8da34d4309bf86eefbe61fab90f59e3996881a36954efe2"
+        }
+      ],
+      "rejected_documents": [
+        {
+          "source_id": "ff808181a0bc9b0a01a0cd86739c573a",
+          "law_title": "最高人民法院关于审理生态环境民事公益诉讼案件适用法律若干问题的解释",
+          "fragments": 49,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081819ff54ab801a0cd2e2c59596f",
+          "law_title": "最高人民法院关于事业单位工作人员脱产参加全日制学历教育后违反服务期约定有关问题的批复",
+          "fragments": 6,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081819c0d2f98019c227f9ccc76ae",
+          "law_title": "最高人民法院关于基本医疗保险基金先行支付申请条件法律适用问题的批复",
+          "fragments": 6,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081819c46f9bb019c9ce74bcd021c",
+          "law_title": "最高人民法院关于部分民事案件管辖适用法律有关问题的批复",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818198a7ecd40198bb1b2565523c",
+          "law_title": "最高人民法院关于审理涉专利权评价报告案件适用法律问题的批复",
+          "fragments": 2,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff808181927f12760195d19dd4682e1e",
+          "law_title": "最高人民法院关于在粤港澳大湾区内地登记设立的香港、澳门投资企业协议选择港澳法律为合同适用法律或者协议约定港澳为仲裁地效力问题的批复",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff808181927f12760195d19ab2762d99",
+          "law_title": "最高人民法院关于外币及港澳台货币逾期付款利息计算标准的批复",
+          "fragments": 2,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff808181927f1276019448a29dca7d34",
+          "law_title": "最高人民法院关于《中华人民共和国公司法》第八十八条第一款不溯及适用的批复",
+          "fragments": 4,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818192289187019240cb0c853fa4",
+          "law_title": "最高人民法院关于大型企业与中小企业约定以第三方支付款项为付款前提条款效力问题的批复",
+          "fragments": 4,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081819150458d01916e91d1784902",
+          "law_title": "最高人民法院关于正确确定强制拆除行政诉讼案件被告及起诉期限的批复",
+          "fragments": 6,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081818bd2739d018bf51548a6011d",
+          "law_title": "最高人民法院关于公司解散纠纷案件受理费收费标准的批复",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818187c296200188276f69e868fa",
+          "law_title": "最高人民法院关于商品房消费者权利保护问题的批复",
+          "fragments": 2,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081817b96962b017b9bb179d50c7e",
+          "law_title": "最高人民法院关于知识产权侵权诉讼中被告以原告滥用权利为由请求赔偿合理开支问题的批复",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff8081817b969375017b9b912cd009dc",
+          "law_title": "最高人民法院关于适用《中华人民共和国刑事诉讼法》的解释",
+          "fragments": 790,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818179f5d52f0179fa46346c06e2",
+          "law_title": "最高人民法院关于人民法院能否对信用证开证保证金采取冻结和扣划措施问题的规定",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818179f5d52f0179fa4f8c9c072d",
+          "law_title": "最高人民法院关于执行担保若干问题的规定",
+          "fragments": 19,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818179f5d52f0179fa47e5ed06ef",
+          "law_title": "最高人民法院关于人民法院执行工作若干问题的规定（试行）",
+          "fragments": 10,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff808181799df4000179abb59e1d0f70",
+          "law_title": "最高人民法院关于审理船舶碰撞和触碰案件财产损害赔偿的规定",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818179f5d3e70179fa2e402703b2",
+          "law_title": "最高人民法院关于法院冻结财产的户名与账号不符银行能否自行解冻的请示的答复",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818179f5d3e70179fa27047a0385",
+          "law_title": "最高人民法院关于对被执行人存在银行的凭证式国库券可否采取执行措施问题的批复",
+          "fragments": 2,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff808181799df6140179abb37ad417fb",
+          "law_title": "最高人民法院关于破产企业国有划拨土地使用权应否列入破产财产等问题的批复",
+          "fragments": 4,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80808177e757ac0178007509c71b64",
+          "law_title": "最高人民法院关于新民间借贷司法解释适用范围问题的批复",
+          "fragments": 1,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff80818179f5d52f0179fa2b925e062c",
+          "law_title": "最高人民法院关于对林业行政机关依法作出具体行政行为申请人民法院强制执行问题的复函",
+          "fragments": 2,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        },
+        {
+          "source_id": "ff808181799df4000179aba99ba00f43",
+          "law_title": "最高人民法院关于对因资不抵债无法继续办学被终止的民办学校如何组织清算问题的批复",
+          "fragments": 4,
+          "reason": "未能用正文排版和连续条号确认条款边界"
+        }
+      ],
+      "collector_error_count": 36,
+      "checkpoint_finished_at": "2026-11-10T18:28:21"
+    }
+  ],
+  "kind_distribution": {
+    "司法解释": 3224
+  },
+  "law_titles": {
+    "最高人民法院关于审理船舶油污损害赔偿纠纷案件若干问题的规定": 32,
+    "最高人民法院关于审理森林资源民事纠纷案件适用法律若干问题的解释": 46,
+    "最高人民法院关于审理生态环境侵权责任纠纷案件适用法律若干问题的解释": 58,
+    "最高人民法院关于审理生态环境侵权纠纷案件适用惩罚性赔偿的解释": 27,
+    "最高人民法院关于审理海洋生态环境损害赔偿案件若干问题的规定": 13,
+    "最高人民法院关于审理生态环境损害赔偿案件的若干规定（试行）": 23,
+    "最高人民法院关于适用《中华人民共和国生态环境法典》时间效力的若干规定": 13,
+    "最高人民法院关于生态环境侵权民事诉讼证据的若干规定": 69,
+    "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释（二）": 12,
+    "最高人民法院关于适用行政诉讼起诉期限若干问题的解释": 11,
+    "最高人民法院关于适用《中华人民共和国海商法》时间效力的若干规定": 10,
+    "最高人民法院关于审理侵害知识产权民事纠纷案件适用惩罚性赔偿的解释": 14,
+    "最高人民法院关于审理矿产资源纠纷案件适用法律若干问题的解释": 23,
+    "最高人民法院关于互联网法院案件管辖的规定": 4,
+    "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）": 21,
+    "最高人民法院关于审理执行异议之诉案件适用法律问题的解释": 23,
+    "最高人民法院关于审理政府信息公开行政案件适用法律若干问题的解释": 15,
+    "最高人民法院关于军事法院管辖民事案件若干问题的规定": 9,
+    "最高人民法院关于审理预付式消费民事纠纷案件适用法律若干问题的解释": 27,
+    "最高人民法院关于适用《中华人民共和国民法典》婚姻家庭编的解释（二）": 23,
+    "最高人民法院关于认可和执行台湾地区法院民事判决的规定": 27,
+    "最高人民法院关于适用《中华人民共和国民法典》侵权责任编的解释（一）": 26,
+    "最高人民法院关于审理食品药品惩罚性赔偿纠纷案件适用法律若干问题的解释": 19,
+    "最高人民法院关于适用《中华人民共和国公司法》时间效力的若干规定": 8,
+    "最高人民法院关于审理垄断民事纠纷案件适用法律若干问题的解释": 51,
+    "最高人民法院关于办理减刑、假释案件审查财产性判项执行问题的规定": 15,
+    "最高人民法院关于内地与香港特别行政区法院相互认可和执行民商事案件判决的安排": 32,
+    "最高人民法院关于审理涉彩礼纠纷案件适用法律若干问题的规定": 7,
+    "最高人民法院关于审理涉外民商事案件适用国际条约和国际惯例若干问题的解释": 9,
+    "最高人民法院关于设立国际商事法庭若干问题的规定": 19,
+    "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释": 69,
+    "最高人民法院关于适用《中华人民共和国涉外民事关系法律适用法》若干问题的解释（二）": 13,
+    "最高人民法院关于综合治理类司法建议工作若干问题的规定": 13,
+    "最高人民法院关于知识产权法庭若干问题的规定": 11,
+    "最高人民法院关于审理破坏森林资源刑事案件适用法律若干问题的解释": 20,
+    "最高人民法院关于具有专门知识的人民陪审员参加环境资源案件审理的若干规定": 16,
+    "最高人民法院关于审理司法赔偿案件适用请求时效制度若干问题的解释": 13,
+    "最高人民法院关于成渝金融法院案件管辖的规定": 11,
+    "最高人民法院关于涉外民商事案件管辖若干问题的规定": 9,
+    "最高人民法院关于办理人身安全保护令案件适用法律若干问题的规定": 13,
+    "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释": 24,
+    "最高人民法院关于第一审知识产权民事、行政案件管辖的若干规定": 6,
+    "最高人民法院关于适用《中华人民共和国民事诉讼法》的解释": 550,
+    "最高人民法院关于审理行政赔偿案件若干问题的规定": 33,
+    "最高人民法院关于适用《中华人民共和国反不正当竞争法》若干问题的解释": 29,
+    "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）": 20,
+    "最高人民法院关于内地与澳门特别行政区就仲裁程序相互协助保全的安排": 12,
+    "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释": 39,
+    "最高人民法院关于审理非法集资刑事案件具体应用法律若干问题的解释": 15,
+    "最高人民法院关于内地与香港特别行政区法院相互认可和执行婚姻家庭民事案件判决的安排": 22,
+    "最高人民法院关于审理涉执行司法赔偿案件适用法律若干问题的解释": 20,
+    "最高人民法院关于审理证券市场虚假陈述侵权民事赔偿案件的若干规定": 35,
+    "人民法院在线调解规则": 30,
+    "最高人民法院关于仲裁司法审查案件报核问题的有关规定": 9,
+    "最高人民法院关于人民法院强制执行股权若干问题的规定": 19,
+    "最高人民法院关于人民法院司法拍卖房产竞买人资格若干问题的规定": 9,
+    "最高人民法院关于审理铁路运输人身损害赔偿纠纷案件适用法律若干问题的解释": 13,
+    "最高人民法院关于审理食品药品纠纷案件适用法律若干问题的规定": 19,
+    "最高人民法院关于审理使用人脸识别技术处理个人信息相关民事案件适用法律若干问题的规定": 16,
+    "最高人民法院关于审理侵害植物新品种权纠纷案件具体应用法律问题的若干规定（二）": 25,
+    "最高人民法院关于审理申请注册的药品相关的专利权纠纷民事案件适用法律若干问题的规定": 14,
+    "人民法院在线诉讼规则": 39,
+    "最高人民法院关于审理银行卡民事纠纷案件若干问题的规定": 16,
+    "最高人民法院关于上海金融法院案件管辖的规定": 12,
+    "最高人民法院关于审理掩饰、隐瞒犯罪所得、犯罪所得收益刑事案件适用法律若干问题的解释": 11,
+    "最高人民法院关于办理行政申请再审案件若干问题的规定": 6,
+    "最高人民法院关于正确确定县级以上地方人民政府行政诉讼被告资格若干问题的规定": 8,
+    "最高人民法院关于审理国家赔偿案件确定精神损害赔偿责任适用法律若干问题的解释": 14,
+    "最高人民法院关于北京金融法院案件管辖的规定": 13,
+    "最高人民法院关于审理侵害知识产权民事案件适用惩罚性赔偿的解释": 7,
+    "最高人民法院关于适用《中华人民共和国民法典》有关担保制度的解释": 71,
+    "最高人民法院关于适用《中华人民共和国民法典》物权编的解释（一）": 21,
+    "最高人民法院关于适用《中华人民共和国民法典》继承编的解释（一）": 45,
+    "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（五）": 6,
+    "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（三）": 16,
+    "最高人民法院关于执行和解若干问题的规定": 20,
+    "最高人民法院关于审理侵害植物新品种权纠纷案件具体应用法律问题的若干规定": 8,
+    "最高人民法院关于审理注册商标、企业名称与在先权利冲突的民事纠纷案件若干问题的规定": 4,
+    "最高人民法院关于审理植物新品种纠纷案件若干问题的解释": 6,
+    "最高人民法院关于人民法院对注册商标权进行财产保全的解释": 3,
+    "最高人民法院关于审理涉及驰名商标保护的民事纠纷案件应用法律若干问题的解释": 14,
+    "最高人民法院关于审理商标民事纠纷案件适用法律若干问题的解释": 24,
+    "最高人民法院关于人民法院民事执行中查封、扣押、冻结财产的规定": 30,
+    "最高人民法院关于审理涉及计算机网络域名民事纠纷案件适用法律若干问题的解释": 7,
+    "最高人民法院关于审理侵害信息网络传播权民事纠纷案件适用法律若干问题的规定": 16,
+    "最高人民法院关于人民法院民事执行中拍卖、变卖财产的规定": 33,
+    "最高人民法院关于适用《中华人民共和国民事诉讼法》执行程序若干问题的解释": 27,
+    "最高人民法院关于委托执行若干问题的规定": 15,
+    "最高人民法院关于审理著作权民事纠纷案件适用法律若干问题的解释": 30,
+    "最高人民法院关于审理期货纠纷案件若干问题的规定（二）": 10,
+    "最高人民法院关于人民法院办理执行异议和复议案件若干问题的规定": 32,
+    "最高人民法院关于审理海事赔偿责任限制相关纠纷案件的若干规定": 23,
+    "最高人民法院关于审理海上货运代理纠纷案件若干问题的规定": 16,
+    "最高人民法院关于审理存单纠纷案件的若干规定": 9,
+    "最高人民法院关于民事执行中财产调查若干问题的规定": 26,
+    "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）": 21,
+    "最高人民法院关于审理海上保险纠纷案件若干问题的规定": 17,
+    "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）": 26,
+    "最高人民法院关于人民法院办理财产保全案件若干问题的规定": 29,
+    "最高人民法院关于适用《中华人民共和国企业破产法》若干问题的规定（二）": 48,
+    "最高人民法院关于审理无正本提单交付货物案件适用法律若干问题的规定": 15,
+    "最高人民法院关于审理外商投资企业纠纷案件若干问题的规定（一）": 24,
+    "最高人民法院关于审理期货纠纷案件若干问题的规定": 63,
+    "最高人民法院关于审理票据纠纷案件若干问题的规定": 75,
+    "最高人民法院关于审理技术合同纠纷案件适用法律若干问题的解释": 47,
+    "最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）": 31,
+    "最高人民法院关于民事执行中变更、追加当事人若干问题的规定": 35,
+    "最高人民法院关于审理独立保函纠纷案件若干问题的规定": 26,
+    "最高人民法院关于审理商标授权确权行政案件若干问题的规定": 31,
+    "最高人民法院关于审理与企业改制相关的民事纠纷案件若干问题的规定": 35,
+    "最高人民法院关于审理涉台民商事案件法律适用问题的规定": 3,
+    "最高人民法院关于审理船舶碰撞纠纷案件若干问题的规定": 11,
+    "最高人民法院关于适用《中华人民共和国民法典》时间效力的若干规定": 28,
+    "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）": 45,
+    "最高人民法院关于涉外民事或商事案件司法文书送达问题若干规定": 16,
+    "最高人民法院关于审理军队、武警部队、政法机关移交、撤销企业和与党政机关脱钩企业相关纠纷案件若干问题的规定": 11,
+    "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（四）": 27,
+    "最高人民法院关于商标法修改决定施行后商标案件管辖和法律适用问题的解释": 9,
+    "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（三）": 28,
+    "最高人民法院关于适用《中华人民共和国公司法》若干问题的规定（二）": 24,
+    "最高人民法院关于审理信用证纠纷案件若干问题的规定": 18,
+    "最高人民法院关于审理商标案件有关管辖和法律适用范围问题的解释": 10
+  },
+  "candidate_laws": ".runtime/w28/ingest-20261110-v2/data/processed/laws.jsonl",
+  "candidate_index_root": ".runtime/w28/ingest-20261110-v2/indexes",
+  "against_frozen": {
+    "sha256": "89882b888f8897ebdccd4dcaa82ac4d703804bb447819becd347afdab93752c5",
+    "frozen": {
+      "version": "w28-v1",
+      "identity": {
+        "gold_sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+        "alias_table": {
+          "version": "w28-20261110-v1",
+          "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690"
+        },
+        "as_of": "2026-11-01"
+      },
+      "metrics": {
+        "coverage": 0.5636363636363636,
+        "hit_at_1": 0.12903225806451613,
+        "hit_at_3": 0.16129032258064516,
+        "hit_at_5": 0.16129032258064516,
+        "hit_at_10": 0.16129032258064516,
+        "mrr": 0.14516129032258066,
+        "production_hit_at_3": 0.16129032258064516,
+        "self_retrieval": 1.0
+      },
+      "indexed_count": 23160,
+      "index_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+      "corpus_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 31,
+        "expected_articles_missing": 24,
+        "coverage_rate": 0.5636363636363636
+      },
+      "recall": {
+        "judged_pairs": 31,
+        "hit_at_1": 4,
+        "hit_at_3": 5,
+        "hit_at_5": 5,
+        "hit_at_10": 5,
+        "recall_at_1": 0.12903225806451613,
+        "recall_at_3": 0.16129032258064516,
+        "recall_at_5": 0.16129032258064516,
+        "recall_at_10": 0.16129032258064516,
+        "mrr": 0.14516129032258066,
+        "production_top_k": 3,
+        "production_hit_at_3": 5,
+        "production_recall_at_3": 0.16129032258064516
+      },
+      "reason": "W26 查询增加 30 对反向案例并采用显式标题别名，重新冻结 W28 分母。"
+    },
+    "comparison": {
+      "coverage": {
+        "frozen": 0.5636363636363636,
+        "observed": 0.6727272727272727,
+        "passed": true
+      },
+      "hit_at_1": {
+        "frozen": 0.12903225806451613,
+        "observed": 0.13513513513513514,
+        "passed": true
+      },
+      "hit_at_3": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "hit_at_5": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "hit_at_10": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "mrr": {
+        "frozen": 0.14516129032258066,
+        "observed": 0.14414414414414414,
+        "passed": false
+      },
+      "production_hit_at_3": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "self_retrieval": {
+        "frozen": 1.0,
+        "observed": 1.0,
+        "passed": true
+      }
+    },
+    "passed": false
+  },
+  "against_before": {
+    "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "frozen": {
+      "identity": {
+        "as_of": "2026-11-01",
+        "gold_sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+        "alias_table": {
+          "version": "w28-20261110-v1",
+          "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690"
+        }
+      },
+      "metrics": {
+        "coverage": 0.5636363636363636,
+        "hit_at_1": 0.12903225806451613,
+        "hit_at_3": 0.16129032258064516,
+        "hit_at_5": 0.16129032258064516,
+        "hit_at_10": 0.16129032258064516,
+        "mrr": 0.14516129032258066,
+        "production_hit_at_3": 0.16129032258064516,
+        "self_retrieval": 1.0
+      }
+    },
+    "comparison": {
+      "coverage": {
+        "frozen": 0.5636363636363636,
+        "observed": 0.6727272727272727,
+        "passed": true
+      },
+      "hit_at_1": {
+        "frozen": 0.12903225806451613,
+        "observed": 0.13513513513513514,
+        "passed": true
+      },
+      "hit_at_3": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "hit_at_5": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "hit_at_10": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "mrr": {
+        "frozen": 0.14516129032258066,
+        "observed": 0.14414414414414414,
+        "passed": false
+      },
+      "production_hit_at_3": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.16216216216216217,
+        "passed": true
+      },
+      "self_retrieval": {
+        "frozen": 1.0,
+        "observed": 1.0,
+        "passed": true
+      }
+    },
+    "passed": false
+  },
+  "lost_production_positions": [
+    {
+      "id": "RS-02",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "old_rank": 2,
+      "new_rank": 3,
+      "old_top3": [
+        {
+          "record_id": "china-law:16625",
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十九条",
+          "similarity": 0.258444,
+          "bigram_overlap_count": 12,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+        },
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.231012,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+        },
+        {
+          "record_id": "china-law:1968",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第二十七条",
+          "similarity": 0.226433,
+          "bigram_overlap_count": 6,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+        }
+      ],
+      "new_top3": [
+        {
+          "record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第九条",
+          "similarity": 0.583202,
+          "bigram_overlap_count": 29,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+        },
+        {
+          "record_id": "china-law:16625",
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十九条",
+          "similarity": 0.258444,
+          "bigram_overlap_count": 12,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+        },
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.231012,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "2be34865988cddcbafceedc6a230797971acc71055537603d3ba5e005cadc8a1"
+        }
+      ]
+    }
+  ],
+  "status": "regressed",
+  "activated": false
+}

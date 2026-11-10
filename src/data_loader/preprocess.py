@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from contextlib import ExitStack
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -13,6 +13,7 @@ import re
 import sqlite3
 import time
 from typing import Any
+from urllib.parse import urlsplit
 import zipfile
 
 from .chinese_contracts import CONTRACT_TYPES, CHINESE_DATASET_GROUP, load_chinese_contracts
@@ -112,6 +113,211 @@ def base_record(record_id: str, kind: str, text: str, original_type: str, proven
     }
 
 
+REGULATIONS = Path("data/raw/regulations")
+REGULATION_DATASET = "yuki-regulations"
+REGULATION_KINDS = {"部门规章", "司法解释"}
+REGULATION_ARTICLE = re.compile(r"第[〇零一二三四五六七八九十百千万两0-9]+条(?:之[〇零一二三四五六七八九十百千0-9]+)?")
+
+
+def _regulation_record(raw, path, line_number, file_sha, line):
+    source_fields = ("dataset", "upstream_url", "license", "license_url", "fetched_at")
+    provenance = raw["source"]
+    title, number, text = (raw[key] for key in ("law_title", "article_number", "text"))
+    kind, status = raw["document_kind"], raw["status"]
+    dates = {key: raw[key] for key in ("publish_date", "effective_date", "version_date")}
+    if (kind not in REGULATION_KINDS or not isinstance(title, str) or not title.strip()
+            or title != title.strip() or not REGULATION_ARTICLE.fullmatch(number)
+            or not isinstance(text, str) or not text.strip()
+            or not isinstance(status, str) or not status.strip()):
+        raise ValueError("需要文书类型、全称、规范条号、正文与原始状态")
+    if any(not isinstance(provenance.get(key), str) or not provenance[key].strip() for key in source_fields):
+        raise ValueError("缺少可核验的来源、许可或采集时间")
+    for key in ("upstream_url", "license_url"):
+        url = urlsplit(provenance[key])
+        if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.password:
+            raise ValueError("来源及许可必须是公开 HTTP(S) 网址")
+    if datetime.fromisoformat(provenance["fetched_at"]).utcoffset() is None:
+        raise ValueError("采集时间须含时区")
+    for value in dates.values():
+        if date.fromisoformat(value).isoformat() != value:
+            raise ValueError("状态日期须为 ISO YYYY-MM-DD")
+    key = "\0".join((title, number, dates["version_date"]))
+    rid = "yuki-regulation:" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:32]
+    meta = {"law_name": title, "document_kind": kind, "status": status, **dates}
+    recorded = {
+        "dataset": REGULATION_DATASET, "upstream_dataset": provenance["dataset"],
+        "path": path.as_posix(), "line": line_number,
+        **{key: provenance[key] for key in source_fields if key != "dataset"},
+        "raw_sha256": file_sha, "raw_record_sha256": hashlib.sha256(line).hexdigest(),
+        "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+    }
+    record = base_record(rid, "law", text, "", recorded)
+    record.update(law_ref=[{"law_title": title, "article_number": number, "status": status}],
+                  raw_fields=raw, law_metadata=meta)
+    return record
+
+
+FLK_STATUS = {1: "已废止", 2: "已修改", 3: "现行有效", 4: "尚未生效"}
+FLK_KINDS = REGULATION_KINDS | {"行政法规", "法律解释"}
+
+
+def _flk_article_ordinal(number):
+    digits = dict(zip("〇一二三四五六七八九", range(10))) | {"零": 0}
+    units = {"十": 10, "百": 100, "千": 1000}
+    total = digit = 0
+    for char in number[1:-1]:
+        if char in digits:
+            digit = digits[char]
+        else:
+            total += (digit or 1) * units[char]
+            digit = 0
+    return total + digit
+
+
+def _flk_batch(root, file, payload, file_sha):
+    """Accept only completed manifest documents with a defensible article sequence."""
+    manifest_file = file.with_name("manifest.json")
+    if manifest_file.resolve() != manifest_file or not manifest_file.is_file():
+        raise ValueError("FLK 批次缺少同目录 manifest.json")
+    manifest_data = manifest_file.read_bytes()
+    manifest = json.loads(manifest_data)
+    manifest_sha = hashlib.sha256(manifest_data).hexdigest()
+    if manifest["source"] != "国家法律法规数据库 flk.npc.gov.cn":
+        raise ValueError("FLK 批次来源不符")
+    fetched = manifest["finished_at"]
+    datetime.fromisoformat(fetched)
+    versions = {item["bbbs"]: item for item in manifest["titles"]}
+    groups = {key: [] for key in versions}
+    for line_number, line in enumerate(payload.splitlines(keepends=True), 1):
+        if line.strip():
+            row = json.loads(line)
+            if row["source_id"] not in groups:
+                raise ValueError("FLK 文件还有清单未覆盖的文书，请先固定采集检查点")
+            groups[row["source_id"]].append((line_number, line, row))
+    if (len(versions) != manifest["documents"]
+            or sum(len(rows) for rows in groups.values()) != manifest["articles"]
+            or any(len(rows) != versions[key]["articles"] for key, rows in groups.items())):
+        raise ValueError("FLK 文件和采集清单行数不一致，请等待完成或固定检查点")
+
+    def record_for(part, meta, source_id, ordinal, path):
+        first, last = part[0][0], part[-1][0]
+        number = part[0][2]["article_number"]
+        text = "".join(row["text"] for _, _, row in part)
+        status = FLK_STATUS[meta["sxx"]]
+        origin = f"https://flk.npc.gov.cn/law-search/download/pc?bbbs={source_id}&format=docx"
+        provenance = {
+            "dataset": REGULATION_DATASET, "upstream_dataset": "flk.npc.gov.cn",
+            "path": path.as_posix(), "line_start": first, "line_end": last,
+            "upstream_url": origin, "license": "未载明", "license_url": None,
+            "fetched_at": fetched, "fetched_at_basis": "采集清单批次完成时间（保留源时间）",
+            "raw_sha256": file_sha, "manifest_sha256": manifest_sha,
+            "raw_record_sha256": hashlib.sha256(b"".join(line for _, line, _ in part)).hexdigest(),
+            "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+            "source_file_sha256": meta["sha256"], "source_id": source_id,
+        }
+        identity = hashlib.sha256(f"{source_id}:{ordinal}".encode("utf-8")).hexdigest()[:32]
+        record = base_record(f"yuki-regulation:{identity}", "law", text, "", provenance)
+        record.update(law_ref=[{"law_title": meta["title"], "article_number": number, "status": status}],
+                      raw_fields={"status": status, "status_code": meta["sxx"], "source_id": source_id,
+                                  "source_file_sha256": meta["sha256"], "collector_fragments": len(part)},
+                      law_metadata={"law_name": meta["title"], "document_kind": meta["flxz"],
+                                    "issuing_body": meta["zdjg"], "status": status,
+                                    "publish_date": meta["gbrq"], "effective_date": meta["sxrq"],
+                                    "version_date": meta["gbrq"], "version_date_basis": "该来源版本清单公布日期"})
+        return record
+
+    records, accepted, rejected = [], [], []
+    path = file.relative_to(root)
+    for source_id, group in groups.items():
+        meta = versions[source_id]
+        title, kind = meta["title"], meta["flxz"]
+        dates = (meta["gbrq"], meta["sxrq"])
+        fields = ("law_title", "law_kind", "publish_date", "effective_date", "status_code",
+                  "issuing_body", "source_file_sha256", "source")
+        expected = (title, kind, *dates, meta["sxx"], meta["zdjg"], meta["sha256"], "flk.npc.gov.cn")
+        if (not re.fullmatch(r"[0-9a-f]{32}", source_id) or not re.fullmatch(r"[0-9a-f]{64}", meta["sha256"])
+                or not title or kind not in FLK_KINDS or meta["sxx"] not in FLK_STATUS
+                or any(tuple(row.get(key) for key in fields) != expected for _, _, row in group)):
+            raise ValueError("FLK 文书来源、身份、日期或原件摘要与清单不一致")
+        for value in dates:
+            if date.fromisoformat(value).isoformat() != value:
+                raise ValueError("FLK 文书日期须为 ISO YYYY-MM-DD")
+        headings = []
+        for position, (_, _, row) in enumerate(group):
+            number, text = row["article_number"], row["text"]
+            if (not isinstance(text, str) or not text
+                    or number is not None and (not re.fullmatch(r"第[〇零一二三四五六七八九十百千]+条", number)
+                                               or not text.startswith(number))):
+                raise ValueError("FLK 采集片段的原始条号与正文不符")
+            if number and re.match(r"[\u3000\t]| {2,}", text[len(number):]):
+                headings.append((position, _flk_article_ordinal(number)))
+        ordinals = [ordinal for _, ordinal in headings]
+        if not headings or ordinals != list(range(1, len(headings) + 1)):
+            rejected.append({"source_id": source_id, "law_title": title, "fragments": len(group),
+                             "reason": "未能用正文排版和连续条号确认条款边界"})
+            continue
+        starts = [position for position, _ in headings]
+        for ordinal, (start, end) in enumerate(zip(starts, starts[1:] + [len(group)]), 1):
+            records.append(record_for(group[start:end], meta, source_id, ordinal, path))
+        accepted.append({"source_id": source_id, "law_title": title, "articles": len(starts),
+                         "preamble_fragments": starts[0], "source_file_sha256": meta["sha256"]})
+
+    return records, {
+        "path": path.as_posix(), "sha256": file_sha, "bytes": len(payload), "records": len(records),
+        "dataset": REGULATION_DATASET, "record_kind": "law",
+        "manifest_path": manifest_file.relative_to(root).as_posix(), "manifest_sha256": manifest_sha,
+        "raw_fragments": manifest["articles"], "accepted_documents": accepted, "rejected_documents": rejected,
+        "collector_error_count": len(manifest["errors"]), "checkpoint_finished_at": fetched,
+    }
+
+
+def load_regulations(root: Path):
+    """Validate a whole local collector batch before opening processed outputs."""
+    root = Path(root).resolve()
+    directory = root / REGULATIONS
+    if not directory.exists():
+        return [], []
+    if directory.resolve() != directory or not directory.is_dir():
+        raise ValueError("规章采集目录须是本项目内的普通目录")
+    files = sorted(directory.rglob("*.jsonl"))
+    if not files:
+        raise ValueError("data/raw/regulations 内缺少带来源的 JSONL 采集产物")
+    records, inputs, ids = [], [], set()
+    for file in files:
+        if file.resolve() != file or not file.is_file():
+            raise ValueError("规章采集产物须是采集目录内的普通文件")
+        path = file.relative_to(root)
+        payload = file.read_bytes()
+        file_sha = hashlib.sha256(payload).hexdigest()
+        if file.name == "articles.jsonl" and file.with_name("manifest.json").is_file():
+            batch, summary = _flk_batch(root, file, payload, file_sha)
+            batch_ids = {row["record_id"] for row in batch}
+            if ids & batch_ids or len(batch_ids) != len(batch):
+                raise ValueError("规章采集批次重复来源版本")
+            ids.update(batch_ids)
+            records.extend(batch)
+            inputs.append(summary)
+            continue
+        count = 0
+        for line_number, line in enumerate(payload.splitlines(keepends=True), 1):
+            if not line.strip():
+                continue
+            try:
+                record = _regulation_record(json.loads(line), path, line_number, file_sha, line)
+                if record["record_id"] in ids:
+                    raise ValueError("重复法律全称、条号和版本日期")
+            except (AttributeError, KeyError, TypeError, ValueError) as error:
+                raise ValueError(f"{path.as_posix()}:{line_number} {error}") from error
+            ids.add(record["record_id"])
+            records.append(record)
+            count += 1
+        inputs.append({"path": path.as_posix(), "sha256": file_sha, "bytes": len(payload),
+                       "records": count, "dataset": REGULATION_DATASET, "record_kind": "law"})
+    if not records:
+        raise ValueError("规章采集产物没有可入库的记录")
+    return records, inputs
+
+
 def apply_chinese_classification_override(record: dict) -> dict:
     """Apply one content-reviewed taxonomy correction without changing raw rows."""
     if record.get("record_id") != "beijing-market-contracts-t20191129_740055":
@@ -202,6 +408,7 @@ def write_ccl_split_views(rows: list[dict], output_dir: Path) -> dict:
 def preprocess(root: Path = ROOT, *, require_chinese: bool = True) -> dict:
     started = time.perf_counter()
     # Validate new source evidence before opening/truncating any existing output.
+    regulation_rows, regulation_inputs = load_regulations(root)
     chinese_rows, chinese_diagnostics = load_chinese_contracts(root)
     if require_chinese is not True:
         raise ValueError("P0 requires the Chinese full-contract gate; it cannot be disabled")
@@ -393,6 +600,16 @@ def preprocess(root: Path = ROOT, *, require_chinese: bool = True) -> dict:
                                         "distinct_law_id_article_no": unique_law_article,
                                         "duplicate_database_ingested": False,
                                         "note": "All source statuses preserved; do not treat historical/repealed articles as current law."}
+
+        if regulation_rows:
+            inputs.extend(regulation_inputs)
+            for row in regulation_rows:
+                emit(row)
+            diagnostics[REGULATION_DATASET] = {
+                "articles": len(regulation_rows),
+                "titles": len({row["law_ref"][0]["law_title"] for row in regulation_rows}),
+                "source_counts": dict(Counter(row["source"]["upstream_dataset"] for row in regulation_rows)),
+            }
 
         case_path = CASES / "data/judgments.jsonl"
         case_rows = []

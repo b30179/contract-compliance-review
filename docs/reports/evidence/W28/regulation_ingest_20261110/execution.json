@@ -1,0 +1,27 @@
+{
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w28_regulation_ingest.py",
+    "--collector-root",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w28/source-checkpoint-20261110-v1",
+    "--workspace",
+    ".runtime/w28/ingest-20261110-v2",
+    "--out",
+    ".runtime/w28/ingest-20261110-v2-checks.json",
+    "--before-receipt",
+    ".runtime/w28/ingest-20261110-v2-before.json"
+  ],
+  "exit_code": 1,
+  "wall_seconds": 133.052,
+  "status_mapping_source": {
+    "path": "data/raw/flk_npc/recovery/02_app_asset.txt",
+    "sha256": "e86ba1b71303f90725a219e6c9e18fc698c25150e755e45c83cad110eca624e5",
+    "labels": {
+      "1": "已废止",
+      "2": "已修改",
+      "3": "有效",
+      "4": "尚未生效"
+    }
+  }
+}
