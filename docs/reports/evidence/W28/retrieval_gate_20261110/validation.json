@@ -1,0 +1,60 @@
+{
+  "stage": "A",
+  "regression": {
+    "head": "f74a0a93d987719ab2413c67f12ef42a31ff87a3",
+    "passed": 1086,
+    "subtests": 268,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 292.88,
+    "wall_seconds": 297.519,
+    "exit_code": 0,
+    "log": "D:/Yuki/logs/w28_codex_20261110/A/pytest.txt",
+    "log_sha256": "6a6a835d0234e7a6029b2fccf4ebe29d9a8d9defe20bf2fc68524945f3e09c0f",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "checked_diff_sha256": "838719da0a436d4daa1bcc5f0471a56938a733d5ddd44915f7e6e3e5be9915e0",
+  "baseline": {
+    "head": "f74a0a93d987719ab2413c67f12ef42a31ff87a3",
+    "passed": 1078,
+    "subtests": 268,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 287.9,
+    "wall_seconds": 299.489,
+    "exit_code": 0,
+    "log": "D:/Yuki/logs/w28_codex_20261110/baseline/pytest.txt",
+    "log_sha256": "ddfcc32f7a5b8e28f57e1de4299dfca1f683a25629556da7310f820ca43a9918",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "retrieval_execution": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w28_retrieval_gate.py",
+      "--freeze-baseline",
+      "--baseline",
+      "D:\\Yuki\\logs\\w28_codex_20261110\\A_frozen.json",
+      "--out",
+      "D:\\Yuki\\logs\\w28_codex_20261110\\A_checks.json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 20.813
+  },
+  "gate_smoke": {
+    "archived_ok": 0,
+    "archived_regression": 1,
+    "missing_snapshot": 2,
+    "targeted_pytest": 8
+  }
+}

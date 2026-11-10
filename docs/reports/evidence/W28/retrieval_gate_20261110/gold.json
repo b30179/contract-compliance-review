@@ -1,0 +1,999 @@
+{
+  "version": "w28-v1",
+  "as_of": "2026-11-01",
+  "reverse_case_count": 30,
+  "case_selection": "sha256(case record_id) ascending; first unambiguous citation per case; full containing line",
+  "case_input_sha256": "957b203a2008fefc7e85e03dbe6acc28fb308edb7fb9049445401d4a9ef7583a",
+  "samples": [
+    {
+      "id": "RS-01",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-01",
+        "url": "https://nyzy.hncourt.gov.cn/public/detail.php?id=36988"
+      },
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        },
+        {
+          "law_title": "民法典",
+          "article_number": "第一千一百六十五条"
+        },
+        {
+          "law_title": "民法典",
+          "article_number": "第一千二百一十三条"
+        },
+        {
+          "law_title": "道交解释",
+          "article_number": "第十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-02",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-02",
+        "url": "https://lanzhou.chinagscourt.gov.cn/Show/98734"
+      },
+      "query_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第九条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-03",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-03",
+        "url": "https://www.thepaper.cn/newsDetail_forward_32662124"
+      },
+      "query_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+      "expected": [
+        {
+          "law_title": "民法典",
+          "article_number": "第四百九十六条"
+        }
+      ],
+      "unresolved_segments": [
+        "提示说明义务的核心在于实质履行"
+      ]
+    },
+    {
+      "id": "RS-04",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-04",
+        "url": "https://hnlyxfy.hncourt.gov.cn/public/detail.php?id=276"
+      },
+      "query_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-06",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-06",
+        "url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html"
+      },
+      "query_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        }
+      ],
+      "unresolved_segments": [
+        "提示说明义务不因委托代办投保而免除"
+      ]
+    },
+    {
+      "id": "RS-07",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-07",
+        "url": "https://tbxfy.hncourt.gov.cn/public/detail.php?id=3795"
+      },
+      "query_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        }
+      ],
+      "unresolved_segments": [
+        "《民法典》关于格式条款的规定"
+      ]
+    },
+    {
+      "id": "RS-08",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-08",
+        "url": "https://m.thepaper.cn/newsDetail_forward_24601935"
+      },
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十三条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-09",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-09",
+        "url": "http://lylzqfy.sdcourt.gov.cn/lcgtfy/375040/375041/4442835/index.html"
+      },
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-10",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-10",
+        "url": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html"
+      },
+      "query_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条"
+        }
+      ],
+      "unresolved_segments": [
+        "保险合同公平、诚实信用原则"
+      ]
+    },
+    {
+      "id": "RS-11",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-11",
+        "url": "http://www.hnxfw.org.cn/anli/7706.html"
+      },
+      "query_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+      "expected": [
+        {
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-12",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-12",
+        "url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm"
+      },
+      "query_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+      "expected": [
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第九条"
+        },
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-13",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-13",
+        "url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm"
+      },
+      "query_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+      "expected": [
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-14",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-14",
+        "url": "https://www.cqn.com.cn/ms/content/2022-10/24/content_8872541.htm"
+      },
+      "query_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+      "expected": [
+        {
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十二条"
+        },
+        {
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十五条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "RS-15",
+      "source": {
+        "kind": "w12",
+        "path": "scripts/w12_risk_clause_bench.py",
+        "sample_id": "RS-15",
+        "url": "http://www.dachuan.gov.cn/xxgk-show-122184.html"
+      },
+      "query_sha256": "78483578aaf048e9c1b990c50ba5d65d4bba08726833a7c3d5921863165a899e",
+      "expected": [],
+      "unresolved_segments": [
+        "《合同违法行为监督处理办法》",
+        "《行政处罚法》关于处罚权的规定"
+      ]
+    },
+    {
+      "id": "reverse:case:9e070ddd0a8c0d813f729214",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:9e070ddd0a8c0d813f729214",
+        "line": 81,
+        "start": 1376,
+        "end": 1588,
+        "citation_start": 1411,
+        "citation_end": 1429,
+        "record_text_sha256": "e78946562768a1d0dcd68045c3b156f0c8ac95ef515a4567ce1385e05ea7044b"
+      },
+      "query_sha256": "eea6e9abcb48348af80bdea0b2a7223d80946e2cf3837b2761d9e3a2099cca02",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十三条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:5cf676efbd9c850e842324db",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:5cf676efbd9c850e842324db",
+        "line": 130,
+        "start": 2508,
+        "end": 3687,
+        "citation_start": 2607,
+        "citation_end": 2625,
+        "record_text_sha256": "8214db146b4ac1e86a25c9f9b7377f910145e5214d4f6081deda45c36f34e414"
+      },
+      "query_sha256": "11f163879bbd07176aa83676982ac8f00dbaac86f2a5fa5b762d17fd915c38cb",
+      "expected": [
+        {
+          "law_title": "食品药品行政处罚程序规定",
+          "article_number": "第二十条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:c32e94528d34689e3623fb5d",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:c32e94528d34689e3623fb5d",
+        "line": 93,
+        "start": 1219,
+        "end": 1269,
+        "citation_start": 1226,
+        "citation_end": 1245,
+        "record_text_sha256": "977cd9a4968232ff0da6091d0a1ecc58cfd04aac7bd7e61d216e494faaa3b329"
+      },
+      "query_sha256": "d02dfb8dc81db9feb338fc6506f149111f4ecf2438bafceb1970561a510d91ef",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第八十九条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:45dae294eb13ccf18eb825cb",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:45dae294eb13ccf18eb825cb",
+        "line": 242,
+        "start": 1356,
+        "end": 1659,
+        "citation_start": 1499,
+        "citation_end": 1517,
+        "record_text_sha256": "24ff38b8572af44e14f3f8c2099611ea005cccc1cafa991b7e7e87b15677020c"
+      },
+      "query_sha256": "cb0a243a2fe900a16ba3a685bfb737055206ec005d134ecfa62f09296eabba77",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第七十条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:2a3ae8c80ff768b660008650",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:2a3ae8c80ff768b660008650",
+        "line": 175,
+        "start": 695,
+        "end": 1340,
+        "citation_start": 1023,
+        "citation_end": 1044,
+        "record_text_sha256": "1e44efdeed4024a29d096a1c2c727ecbec0120d96a4a2c76665ee7e3100c5a34"
+      },
+      "query_sha256": "770ac79e8ca81c2a1dd35f5301c23e8cbf8b3a1d5c5e1bc369fdddb7c8c8bc30",
+      "expected": [
+        {
+          "law_title": "中华人民共和国道路交通管理条例",
+          "article_number": "第十七条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:a4983163920b3e9f18a17324",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:a4983163920b3e9f18a17324",
+        "line": 3,
+        "start": 855,
+        "end": 926,
+        "citation_start": 883,
+        "citation_end": 897,
+        "record_text_sha256": "3b29e047446cb0e183678494d8f5defc7ef05a85d5ab55947cd3eeb06df0f0ef"
+      },
+      "query_sha256": "aaff57a31eaff514ce268bbcb8b5632f2648abc5ab6ef48a178f132409ce2970",
+      "expected": [
+        {
+          "law_title": "道路交通安全法",
+          "article_number": "第四十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:809343b9fcbcc7871df16c90",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:809343b9fcbcc7871df16c90",
+        "line": 398,
+        "start": 920,
+        "end": 1488,
+        "citation_start": 1420,
+        "citation_end": 1439,
+        "record_text_sha256": "2056155bca44bbc90fdc8471029b5b5f0eff17de709f8c2623b9a96689d60f50"
+      },
+      "query_sha256": "b9832c707db4074a6d0d75b858d15a276e83e083a86a6b9b798bfd73659891cf",
+      "expected": [
+        {
+          "law_title": "建设工程安全生产管理条例",
+          "article_number": "第五十六条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:2eccc97bb732d4d5fb8f0832",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:2eccc97bb732d4d5fb8f0832",
+        "line": 90,
+        "start": 990,
+        "end": 1054,
+        "citation_start": 999,
+        "citation_end": 1016,
+        "record_text_sha256": "cf0e5dd9704ba6dc771ebc941e4735b528dd43909912caa7742dd4a1f01f1751"
+      },
+      "query_sha256": "8c99ad7ebdc785c723f301d3ad5c4228dd08ccb6a1fd0998fba5466b34f3d535",
+      "expected": [
+        {
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:4d5f4a08b85f97ebbbe778b0",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:4d5f4a08b85f97ebbbe778b0",
+        "line": 194,
+        "start": 720,
+        "end": 955,
+        "citation_start": 922,
+        "citation_end": 941,
+        "record_text_sha256": "b35f82f3ba24634325e5d4c9f0f7994c3336337b25c01a591622320a8c5b62ca"
+      },
+      "query_sha256": "b6d0c39ffde0fd2a40d6c7bbdff5e852a7fc99b64e3e93a99f73939d0057a063",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第六十一条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:5a30e554c861e2d5df9a3889",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:5a30e554c861e2d5df9a3889",
+        "line": 371,
+        "start": 2178,
+        "end": 2476,
+        "citation_start": 2428,
+        "citation_end": 2447,
+        "record_text_sha256": "8d7c28ddf721e7c0e7c93ccfbea7463313d88c3dabe6d6d9e8df83f2bbd0ec83"
+      },
+      "query_sha256": "18ee0080174a988c8b3943dffe96a62fc164e2809c7a20e4fbefbbebaf7d77e8",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:ba82dbf15c426b3a6fcd8ba9",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:ba82dbf15c426b3a6fcd8ba9",
+        "line": 84,
+        "start": 1528,
+        "end": 1593,
+        "citation_start": 1528,
+        "citation_end": 1547,
+        "record_text_sha256": "e5bce629a0bfd39346890ccaf6908351988117d0922dceca80d07be76fe50507"
+      },
+      "query_sha256": "da350f6f5559c93993084d2cc2ef02e54dc23c14b134613c8f0e04f5c8d5b440",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:3dc3abd57c7381b488226cb4",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:3dc3abd57c7381b488226cb4",
+        "line": 133,
+        "start": 664,
+        "end": 1425,
+        "citation_start": 1333,
+        "citation_end": 1346,
+        "record_text_sha256": "640bb316c9bc58a791bfd12cf1a7f542934118cf1ccefed6151cb4671f655329"
+      },
+      "query_sha256": "d2035b0a08fe0bb57b7227c27efa71c16c912caf79dba981311e318afe29f195",
+      "expected": [
+        {
+          "law_title": "行政复议条例",
+          "article_number": "第三十四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:c72b385805e2a7152c3d1767",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:c72b385805e2a7152c3d1767",
+        "line": 53,
+        "start": 1889,
+        "end": 2041,
+        "citation_start": 1943,
+        "citation_end": 1953,
+        "record_text_sha256": "fcb732a77322dfc35cd8e8c06d95f254d060afcf74e8123c98a9adb1f24ab658"
+      },
+      "query_sha256": "5742a29303693a5af9dffdf8f2c9d71d46a0013ebcd8c88cd6ce759468331046",
+      "expected": [
+        {
+          "law_title": "商标法",
+          "article_number": "第五十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:2f0e98e3f7956d9e5f9158de",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:2f0e98e3f7956d9e5f9158de",
+        "line": 2,
+        "start": 61,
+        "end": 114,
+        "citation_start": 63,
+        "citation_end": 77,
+        "record_text_sha256": "ab71d7f8f6428b4c75915753ac3a4773a833fd7476d92d3da6942ed928690f8c"
+      },
+      "query_sha256": "0e24c23178049e9a5f1bf33df4a3dd3aaaa4d32aa0175af177231812c1db9c70",
+      "expected": [
+        {
+          "law_title": "劳动教养试行办法",
+          "article_number": "第十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:eeb28f3b4a79e88e43f8e39f",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:eeb28f3b4a79e88e43f8e39f",
+        "line": 230,
+        "start": 995,
+        "end": 1338,
+        "citation_start": 1257,
+        "citation_end": 1269,
+        "record_text_sha256": "aad99224fb03277f0a15caea237ffa5d6f7af71c0b3f67ca83e51746ee9eea38"
+      },
+      "query_sha256": "8ff87bdc88e1d89fdce0375a63584b6bb52e62459614195b47036a660d75621d",
+      "expected": [
+        {
+          "law_title": "行政诉讼法",
+          "article_number": "第五十四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:87c1fb5f4d81099666fe0659",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:87c1fb5f4d81099666fe0659",
+        "line": 104,
+        "start": 3628,
+        "end": 3690,
+        "citation_start": 3645,
+        "citation_end": 3664,
+        "record_text_sha256": "e250a8b941b1062209dbb7c8eba56dfd9827bde923c74c8f8d82d17ae8bc6bf3"
+      },
+      "query_sha256": "1b8fd9e021d151980c6774a805b0bbc484981d4ed3666036e7cb15188742c101",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:93622ea54600df7216750beb",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:93622ea54600df7216750beb",
+        "line": 196,
+        "start": 1355,
+        "end": 1464,
+        "citation_start": 1361,
+        "citation_end": 1370,
+        "record_text_sha256": "cb56071c968b380ff85ddeb9a1ee08ca9bb48b1eb4c02f97168d85a003154a8a"
+      },
+      "query_sha256": "5370ceb736382629dafb8e383e7b6b8a61c61aa447e8d1e1dfa30a73eb92849a",
+      "expected": [
+        {
+          "law_title": "价格法",
+          "article_number": "第18条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:f97312af0f68cc6608b69f41",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:f97312af0f68cc6608b69f41",
+        "line": 311,
+        "start": 5065,
+        "end": 5454,
+        "citation_start": 5065,
+        "citation_end": 5083,
+        "record_text_sha256": "f516364aaa4f2418d0d0f362dfcb38675f5445fef1e6f8c923b2272104bfa8aa"
+      },
+      "query_sha256": "41fe02a8efeb318c27bb3d857e263f291a8ad2d499b94f3cc3991d27e23c464d",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:9a83556e02b63afa0f847ee9",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:9a83556e02b63afa0f847ee9",
+        "line": 321,
+        "start": 343,
+        "end": 525,
+        "citation_start": 345,
+        "citation_end": 355,
+        "record_text_sha256": "7da105019e4fec67e1c7b77e1915bbe335efc2327b9f730cca92c84ee034b7b4"
+      },
+      "query_sha256": "97f041767d3edd1f51593065803cca7b9bdccd71f3c198041e0db3021e35028b",
+      "expected": [
+        {
+          "law_title": "教育法",
+          "article_number": "第四十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:ffa72263a1df89faf77f45fb",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:ffa72263a1df89faf77f45fb",
+        "line": 167,
+        "start": 1935,
+        "end": 2168,
+        "citation_start": 2024,
+        "citation_end": 2050,
+        "record_text_sha256": "d0f489b2e93ff4dc51febd1d59142c1b114f396dc69f049cd8ee367c76770431"
+      },
+      "query_sha256": "0e6c37bb7617d0db035fc92acbb1dd123fcb5c7e33cc41363f11633803cbb22d",
+      "expected": [
+        {
+          "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+          "article_number": "第七条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:77fe234bd1d19c3f0448e7d1",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:77fe234bd1d19c3f0448e7d1",
+        "line": 12,
+        "start": 2491,
+        "end": 2646,
+        "citation_start": 2498,
+        "citation_end": 2522,
+        "record_text_sha256": "e4e49a0240c4b7b0bfcc0d2ae434acf83143d35d4bb1fc6c88f497a7a434237e"
+      },
+      "query_sha256": "e2dd8c42d6b822980493ec567ad518d14f226815dc2db0b333601a0e034e9276",
+      "expected": [
+        {
+          "law_title": "公安机关录用人民警察体检项目和标准",
+          "article_number": "第二十一条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:c4cdddeed9f9b715ef8ee4cc",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:c4cdddeed9f9b715ef8ee4cc",
+        "line": 181,
+        "start": 1209,
+        "end": 1643,
+        "citation_start": 1574,
+        "citation_end": 1605,
+        "record_text_sha256": "a0c0ab07b3177caa275e21fafac75aed7abb9a23907c78f4bd0874c53024f298"
+      },
+      "query_sha256": "a1e224a724c865fb8aa70939211690e293f6f27c6f5ba2875ced197c42bd18e5",
+      "expected": [
+        {
+          "law_title": "关于执行《中华人民共和国行政诉讼法》若干问题的解释",
+          "article_number": "第44条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:1fc1bf9b74019915aaa3e1b6",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:1fc1bf9b74019915aaa3e1b6",
+        "line": 364,
+        "start": 917,
+        "end": 1003,
+        "citation_start": 917,
+        "citation_end": 936,
+        "record_text_sha256": "966fbfb9dd26b8be1aaf30183b49d97bc396392651e241e1e15cd37879ae07ba"
+      },
+      "query_sha256": "19b2d9bd8b3526b810494657950ce4df0cdee26800c80cc89b164e5a29ee18fb",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第四十一条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:cfed5784fe853fa5165b158c",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:cfed5784fe853fa5165b158c",
+        "line": 404,
+        "start": 1297,
+        "end": 2038,
+        "citation_start": 1345,
+        "citation_end": 1357,
+        "record_text_sha256": "b13d8dbcf2dbdc2b8640bbf3055af164b19802bb8a7154b0537787587c12cc2c"
+      },
+      "query_sha256": "76ecf8c1a6ca615011d766dd78b72eb863cba5356841dea825c76b6f576a7ec1",
+      "expected": [
+        {
+          "law_title": "行政诉讼法",
+          "article_number": "第四十一条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:1af98bf7604517354d13e233",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:1af98bf7604517354d13e233",
+        "line": 208,
+        "start": 1214,
+        "end": 1309,
+        "citation_start": 1253,
+        "citation_end": 1271,
+        "record_text_sha256": "3e0b14961c501826298280e336f084d49d76412f4082e231e48f902dd4168b3a"
+      },
+      "query_sha256": "1cb9713d1a97fc62dc4caccc9e7e1e8879e1f98221416b1e7c76b00ba54c1296",
+      "expected": [
+        {
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第十六条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:fb13aad15381bdbde6e69355",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:fb13aad15381bdbde6e69355",
+        "line": 331,
+        "start": 625,
+        "end": 1154,
+        "citation_start": 833,
+        "citation_end": 847,
+        "record_text_sha256": "a767b888b8a351f953d288de0113757fa6d04cf6e04765cee012539a650b01e3"
+      },
+      "query_sha256": "c4d9848ecf09d1d7d37769b0b76542406ed8812e9e4ad1f59a8ab6a62c5c3ac1",
+      "expected": [
+        {
+          "law_title": "政府信息公开条例",
+          "article_number": "第十三条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:201a9e3ce9d32e2ca2a7ddd2",
+        "line": 406,
+        "start": 1002,
+        "end": 2209,
+        "citation_start": 1632,
+        "citation_end": 1652,
+        "record_text_sha256": "d16c70114a351eec9680d0b240e31b92714defea80fbed2ed7f8648fbed0dcf7"
+      },
+      "query_sha256": "c69f18c858a83ea3b90255bbc93bf7a144039fff86b23eaeafbea0f5d39b5c54",
+      "expected": [
+        {
+          "law_title": "中华人民共和国发票管理办法",
+          "article_number": "第二十二条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:50d189a4b0e28a77aaa5aafc",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:50d189a4b0e28a77aaa5aafc",
+        "line": 193,
+        "start": 1545,
+        "end": 1905,
+        "citation_start": 1792,
+        "citation_end": 1810,
+        "record_text_sha256": "f00728df37aba10eb7632b8062c961ccb6838f895d2f5549fe165cb8521b3233"
+      },
+      "query_sha256": "8020847c5c415e898550bb24bd16796f3a5d6c7c55d4558678d5c3b2249d15d7",
+      "expected": [
+        {
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第十三条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:1e2435f57a766d31717ff02b",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:1e2435f57a766d31717ff02b",
+        "line": 8,
+        "start": 1566,
+        "end": 1694,
+        "citation_start": 1573,
+        "citation_end": 1592,
+        "record_text_sha256": "cdf6c41b71214bb26a8e8b0f2024b5d48230afb64fed92e42214f790b6b738e7"
+      },
+      "query_sha256": "d778a8af29c0185a0351da785dfbc17c17c4a9f4fe81e01b96744f390e2270eb",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条"
+        }
+      ],
+      "unresolved_segments": []
+    },
+    {
+      "id": "reverse:case:703df92b2884141bf872c12f",
+      "source": {
+        "kind": "reverse_case",
+        "dataset": "xingzheng-susongfa-case-index",
+        "record_id": "case:703df92b2884141bf872c12f",
+        "line": 215,
+        "start": 1451,
+        "end": 1498,
+        "citation_start": 1462,
+        "citation_end": 1481,
+        "record_text_sha256": "95b012e6b4eeaced118b62df9ad9f10fdd5b5d4bdaa8d575d037bd23b2b2b1bb"
+      },
+      "query_sha256": "65cd98f0c201928f2f131240445ed2567c91df2b024f3af2c27181d943d804c0",
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条"
+        }
+      ],
+      "unresolved_segments": []
+    }
+  ],
+  "probes": [
+    {
+      "id": "self-1",
+      "law_title": "中华人民共和国民法典",
+      "article_number": "第一条",
+      "query_sha256": "c202fb5347153f4716cfe623b5ce497885ce0c03ead0614771ab3927cdac9d7c"
+    },
+    {
+      "id": "self-2",
+      "law_title": "中华人民共和国民法典",
+      "article_number": "第一百条",
+      "query_sha256": "da18263743de17e6742f38d12e15d59211eaddbc9a1015dff0de70eee7abf582"
+    },
+    {
+      "id": "self-3",
+      "law_title": "中华人民共和国保险法",
+      "article_number": "第十七条",
+      "query_sha256": "9639763f08d36bc03de2913f754a9e5182d893fd521e918db6653c60e8c29880"
+    },
+    {
+      "id": "self-4",
+      "law_title": "中华人民共和国保险法",
+      "article_number": "第二十三条",
+      "query_sha256": "70bdcadc8127a2b611a9fa02051a297bec15ca2e49bee9ebc81a9944af400b4e"
+    },
+    {
+      "id": "self-5",
+      "law_title": "中华人民共和国保险法(2015修正)",
+      "article_number": "第十七条",
+      "query_sha256": "8247bae4225fa54d0d9306b97677ad90d5dd8cbb2a7fe3d0810086f0477d1b70"
+    },
+    {
+      "id": "self-6",
+      "law_title": "中华人民共和国保险法(2015修正)",
+      "article_number": "第二十三条",
+      "query_sha256": "5d3d4d33bbfc0acf8d84345c812d3efdb065d5adf668989b51a2af5eee208238"
+    }
+  ]
+}
