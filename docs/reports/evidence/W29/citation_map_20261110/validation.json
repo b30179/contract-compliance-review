@@ -1,0 +1,53 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T00:17:24+08:00",
+  "sources": {
+    "regression": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/A/checks.json",
+      "sha256": "37f3dab00f1a8f3ccefecc03568f16d40a22b50fc4e118ab319bf684b31ce5c3"
+    },
+    "baseline": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/baseline_retry/checks.json",
+      "sha256": "fa8f042b76d6fa2365caa5af20959f4c29e0308b31aacc312689a614d78a30a6"
+    }
+  },
+  "stage": "A",
+  "regression": {
+    "head": "bd71fa25788c5e748dadcfd17342e98308b75952",
+    "passed": 1111,
+    "subtests": 268,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 302.27,
+    "wall_seconds": 307.877,
+    "exit_code": 0,
+    "log": "D:/Yuki/logs/w29_codex_20261110/A/pytest.txt",
+    "log_sha256": "f7a3f38a0d721c658067ae501c8adb6bfd7f5b423addedb6e129ff7b4bce935e",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "checked_diff_sha256": "ef6c01ea28bf3365bfcf9dea2de2b3cc85cec1310e8eee64d7285f32eb5e6ffb",
+  "baseline": {
+    "head": "bd71fa25788c5e748dadcfd17342e98308b75952",
+    "passed": 1101,
+    "subtests": 268,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 295.78,
+    "wall_seconds": 302.745,
+    "exit_code": 0,
+    "log": "D:/Yuki/logs/w29_codex_20261110/baseline_retry/pytest.txt",
+    "log_sha256": "1e849943236a1009689050e14b2a7d985837c107b4c446dfe874daf6c74e596f",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  }
+}

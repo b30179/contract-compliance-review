@@ -16,6 +16,10 @@ import tempfile
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.rag.citation import ARTICLE, BOOK, CITATION, DEFAULT_CITATION_MAP, load_citation_map
+
 EVIDENCE = ROOT / "docs/reports/evidence/W28/retrieval_gate_20261110"
 BENCH = "scripts/w12_risk_clause_bench.py"
 AS_OF = "2026-11-01"
@@ -26,17 +30,12 @@ PROBE_KEYS = (
     ("中华人民共和国保险法(2015修正)", "第十七条"),
     ("中华人民共和国保险法(2015修正)", "第二十三条"),
 )
-NUMBER = r"[〇零一二三四五六七八九十百千万两0-9０-９]+"
-ARTICLE = re.compile(rf"第({NUMBER})条(?:之({NUMBER}))?")
-BOOK = r"《(?P<title>(?:[^《》\r\n]|《[^《》\r\n]+》){1,160})》"
-CITATION = re.compile(rf"{BOOK}[^\S\r\n]*(?P<number>{ARTICLE.pattern})")
 SEGMENT = re.compile(rf"{BOOK}(?P<suffix>[^；。]*)")
 AMBIGUOUS_TITLES = frozenset({
     "法", "条例", "规定", "办法", "解释", "意见", "通知", "细则", "实施办法", "实施细则",
     "最高人民法院关于执行若干问题的解释", "最高人民法院关于适用若干问题的解释",
     "关于执行若干问题的解释", "关于适用若干问题的解释", "行政诉讼法司法解释", "13号令",
 })
-sys.path.insert(0, str(ROOT))
 
 
 def digest(path):
@@ -387,7 +386,7 @@ def run_gate(gold, aliases, laws, index_root, cases_path):
 
 
 def code_identity():
-    paths = ("src/rag/index.py", "src/data_loader/preprocess.py", "scripts/w28_retrieval_gate.py")
+    paths = ("src/rag/index.py", "src/rag/citation.py", "src/data_loader/preprocess.py", "scripts/w28_retrieval_gate.py")
     return {name: sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for name in paths}
 
 
@@ -413,10 +412,11 @@ def compare(result, baseline, identity, baseline_sha):
             "passed": all(row["passed"] for row in comparisons.values())}
 
 
-def validate_receipt(result, gold, aliases, identity, code):
+def validate_receipt(result, gold, aliases, identity, code, citation_map):
     if (result["gold_sha256"] != identity["gold_sha256"] or result["alias_table"] != identity["alias_table"]
-            or result["as_of"] != identity["as_of"] or result["code_sha256"] != code):
-        raise ValueError("收据与当前检索代码、gold、别名表或日期不符，须本机复跑")
+            or result["as_of"] != identity["as_of"] or result["code_sha256"] != code
+            or result.get("citation_map") != citation_map):
+        raise ValueError("收据与当前检索代码、gold、别名表、citation_map 或日期不符，须本机复跑")
     from src.rag import index as rag
     index, corpus = result["index"], result["corpus"]
     if (index["vector_config"] != rag.VECTOR_CONFIG or index["similarity_threshold"] != rag.SIMILARITY_THRESHOLD
@@ -473,6 +473,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gold", type=Path, default=EVIDENCE / "gold.json")
     parser.add_argument("--aliases", type=Path, default=EVIDENCE / "alias_map.json")
+    parser.add_argument("--citation-map", type=Path, default=DEFAULT_CITATION_MAP)
     parser.add_argument("--baseline", type=Path, default=EVIDENCE / "baseline.json")
     parser.add_argument("--laws", type=Path, default=ROOT / "data/processed/laws.jsonl")
     parser.add_argument("--cases", type=Path, default=ROOT / "data/processed/cases.jsonl")
@@ -485,7 +486,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.out:
         target = args.out.resolve()
-        inputs = (args.gold, args.aliases, args.baseline, args.laws, args.cases, args.ci_receipt)
+        inputs = (args.gold, args.aliases, args.citation_map, args.baseline, args.laws, args.cases, args.ci_receipt)
         if (any(path and target == path.resolve() for path in inputs)
                 or target.is_relative_to(args.index_root.resolve())
                 or any(target.is_relative_to(ROOT / part) for part in ("data/raw", "data/processed", "data/indexes"))):
@@ -498,6 +499,10 @@ def main(argv=None):
             atomic_json(args.gold, make_gold(args.laws, args.cases, aliases))
             return 0
         gold = validated_gold(args.gold)
+        citation_map, citation_info = load_citation_map(args.citation_map)
+        if citation_map.as_of != gold["as_of"]:
+            raise ValueError("citation_map 与 gold 的 as_of 不符")
+        aliases = citation_map.article_aliases(aliases)
         identity = {"gold_sha256": digest(args.gold), "alias_table": alias_info, "as_of": gold["as_of"]}
         code = code_identity()
         if args.freeze_baseline and args.baseline.exists():
@@ -507,8 +512,11 @@ def main(argv=None):
             result = json_file(args.ci_receipt)
         else:
             result = run_gate(gold, aliases, args.laws, args.index_root, args.cases)
-            result.update(identity, code_sha256=code)
-        validate_receipt(result, gold, aliases, identity, code)
+            result.update(identity, code_sha256=code, citation_map=citation_info, version=citation_info["version"],
+                          sources={"gold": identity["gold_sha256"], "aliases": alias_info["sha256"],
+                                   "citation_map": citation_info["sha256"], "laws": result["corpus"]["sha256"],
+                                   "cases": gold["case_input_sha256"]})
+        validate_receipt(result, gold, aliases, identity, code, citation_info)
         if args.freeze_baseline:
             baseline = {"version": "w28-v1", "identity": identity, "metrics": rates(result),
                         "indexed_count": result["index"]["indexed_count"], "index_fingerprint": result["index"]["fingerprint"],
