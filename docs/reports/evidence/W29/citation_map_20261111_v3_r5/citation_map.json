@@ -1,0 +1,1653 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "input_revision": "20261111-v3",
+  "corpus_scope": {
+    "kind": "candidate_only",
+    "laws": {
+      "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl",
+      "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151"
+    },
+    "activated": false
+  },
+  "generated_at": "2026-11-11T23:22:39+08:00",
+  "sources": {
+    "alias_input": {
+      "path": "D:/Yuki/projects/w29/w29_alias_table_20261111_v3.json",
+      "sha256": "aa71e066345c94a8d0db8a8b8ea7aaceee639c90840b0c9270cf799ecc356105"
+    },
+    "supersession_input": {
+      "path": "D:/Yuki/projects/w29/w29_supersession_candidates_20261111_v3.json",
+      "sha256": "88a5b09493c38a9433a97de34c677f88d409d76f812c51f9881412070aa7c620"
+    },
+    "legal_basis_input": {
+      "path": "D:/Yuki/projects/w29/w29_legal_basis_additions_20261111.json",
+      "sha256": "c13ecdccadfeef569ce2c6dbf9bee49ca915afcedc2b096f1bdc24d9e7a33006"
+    },
+    "version_input": {
+      "path": "D:/Yuki/tmp/w28_currency_fixable.json",
+      "sha256": "90a4a5c2ada378eaa8b8c6a470f3363eb368617aa7817a728692e4036744012c",
+      "generator": "D:/Yuki/scripts/_w28_currency_fixable.py"
+    },
+    "upstream_gap": {
+      "path": "D:/Yuki/tmp/w28_gap_report.json",
+      "sha256": "800280b03be4823b1de51f55c4ed57cf9c74dc831b7680a3477ce87b2c8997c7",
+      "generator": "D:/Yuki/scripts/_w28_coverage_check.py"
+    },
+    "upstream_legal_delta": {
+      "path": "D:/Yuki/tmp/w29_legal_delta.json",
+      "sha256": "a2679268a30b083341a11a5b83c84fd6cbad38b8ecd82fb0814123f7fd2c844f",
+      "generator": "D:/Yuki/scripts/_w29_legal_delta.py"
+    },
+    "upstream_title_scope": {
+      "path": "D:/Yuki/tmp/w28_coverage_eligible.json",
+      "sha256": "42a7891f2e7bcf1811346119140fb2447fd979b7754a1fdc2c732a937cebb48e",
+      "generator": "D:/Yuki/scripts/_w28_coverage_eligible.py"
+    },
+    "laws": {
+      "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl",
+      "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151"
+    },
+    "cases": {
+      "path": "data/processed/cases.jsonl",
+      "sha256": "957b203a2008fefc7e85e03dbe6acc28fb308edb7fb9049445401d4a9ef7583a"
+    },
+    "generator": {
+      "path": "scripts/w29_citation_map.py",
+      "sha256": "6298212ea8ce4722c0749b200982bb8ba2a1a30038cbcf5186f7909bad41b508"
+    },
+    "flk_20261110": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r4/data/raw/regulations/flk_20261110/manifest.json",
+      "sha256": "b7298885b0639e59751e67bcbb49827da1775982429007c0130169156ae0bd05",
+      "generator": "Yuki FLK 采集器"
+    },
+    "flk_laws_20261110": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r4/data/raw/regulations/flk_laws_20261110/manifest.json",
+      "sha256": "c943bb4715714f972e7f8e9d58f58a786cfdd69c1460efb1a638a7881aa4741c",
+      "generator": "Yuki FLK 采集器"
+    },
+    "gzk": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r4/data/raw/regulations/gzk_20261110/gzk_bm.jsonl",
+      "sha256": "3dfeee51599da37a4887312ecaee0435c6110174ed80de033673b60293cbecc7",
+      "generator": "D:/Yuki/scripts/_w28_gzk_collector.py"
+    }
+  },
+  "rules": {
+    "alias": [
+      {
+        "citation": "关于行政诉讼证据若干问题的规定",
+        "canonical": "最高人民法院关于行政诉讼证据若干问题的规定",
+        "evidence": {
+          "source": "alias_input",
+          "row": 0,
+          "method": "authority_prefix",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 18,
+        "source_reported_refs": 34,
+        "refs_recovered": 18,
+        "potential_refs": 18
+      },
+      {
+        "citation": "行政复议条例",
+        "canonical": "中华人民共和国行政复议法实施条例",
+        "evidence": {
+          "source": "alias_input",
+          "row": 2,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 9,
+        "source_reported_refs": 14,
+        "refs_recovered": 9,
+        "potential_refs": 9
+      },
+      {
+        "citation": "行政诉讼证据规定",
+        "canonical": "最高人民法院关于行政诉讼证据若干问题的规定",
+        "evidence": {
+          "source": "alias_input",
+          "row": 3,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 6,
+        "source_reported_refs": 9,
+        "refs_recovered": 6,
+        "potential_refs": 6
+      },
+      {
+        "citation": "关于审理行政赔偿案件若干问题的规定",
+        "canonical": "最高人民法院关于审理行政赔偿案件若干问题的规定",
+        "evidence": {
+          "source": "alias_input",
+          "row": 4,
+          "method": "authority_prefix",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 3,
+        "source_reported_refs": 6,
+        "refs_recovered": 3,
+        "potential_refs": 3
+      },
+      {
+        "citation": "房地产管理法",
+        "canonical": "中华人民共和国城市房地产管理法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 6,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 2,
+        "refs_recovered": 2,
+        "potential_refs": 2
+      },
+      {
+        "citation": "行政诉法",
+        "canonical": "中华人民共和国行政诉讼法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 7,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 4,
+        "refs_recovered": 2,
+        "potential_refs": 2
+      },
+      {
+        "citation": "征补条例",
+        "canonical": "国有土地上房屋征收与补偿条例",
+        "evidence": {
+          "source": "alias_input",
+          "row": 8,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 23,
+        "source_reported_refs": 37,
+        "refs_recovered": 23,
+        "potential_refs": 23
+      },
+      {
+        "citation": "税收征管法",
+        "canonical": "中华人民共和国税收征收管理法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 9,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 8,
+        "source_reported_refs": 15,
+        "refs_recovered": 8,
+        "potential_refs": 8
+      },
+      {
+        "citation": "治安处罚法",
+        "canonical": "中华人民共和国治安管理处罚法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 10,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 4,
+        "source_reported_refs": 8,
+        "refs_recovered": 4,
+        "potential_refs": 4
+      },
+      {
+        "citation": "关于办理赌博刑事案件具体应用法律若干问题的解释",
+        "canonical": "最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释",
+        "evidence": {
+          "source": "alias_input",
+          "row": 11,
+          "method": "authority_prefix",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 4,
+        "refs_recovered": 2,
+        "potential_refs": 2
+      },
+      {
+        "citation": "内幕交易司法解释",
+        "canonical": "最高人民法院、最高人民检察院关于办理内幕交易、泄露内幕信息刑事案件具体应用法律若干问题的解释",
+        "evidence": {
+          "source": "alias_input",
+          "row": 12,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 3,
+        "refs_recovered": 2,
+        "potential_refs": 2
+      },
+      {
+        "citation": "海关法行政处罚实施条例",
+        "canonical": "中华人民共和国海关行政处罚实施条例",
+        "evidence": {
+          "source": "alias_input",
+          "row": 13,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 2,
+        "refs_recovered": 0,
+        "potential_refs": 2
+      },
+      {
+        "citation": "复议法",
+        "canonical": "中华人民共和国行政复议法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 14,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 2,
+        "refs_recovered": 2,
+        "potential_refs": 2
+      },
+      {
+        "citation": "复议法实施条例",
+        "canonical": "中华人民共和国行政复议法实施条例",
+        "evidence": {
+          "source": "alias_input",
+          "row": 15,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 2,
+        "source_reported_refs": 3,
+        "refs_recovered": 2,
+        "potential_refs": 2
+      },
+      {
+        "citation": "中华人民共和国家赔偿法",
+        "canonical": "中华人民共和国国家赔偿法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 16,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 2,
+        "refs_recovered": 1,
+        "potential_refs": 1
+      },
+      {
+        "citation": "最高人民法院关于人民法院执行工作若干问题的规定",
+        "canonical": "最高人民法院关于人民法院执行工作若干问题的规定（试行）",
+        "evidence": {
+          "source": "alias_input",
+          "row": 17,
+          "method": "prefix_suffix",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 2,
+        "refs_recovered": 0,
+        "potential_refs": 1
+      },
+      {
+        "citation": "中华人民共和国赔偿法",
+        "canonical": "中华人民共和国国家赔偿法",
+        "evidence": {
+          "source": "alias_input",
+          "row": 18,
+          "method": "short_form",
+          "generated_by": "w29_alias_value_20261111.json"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 2,
+        "refs_recovered": 1,
+        "potential_refs": 1
+      },
+      {
+        "citation": "最高人民法院关于适用的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "evidence": {
+          "source": "alias_input",
+          "row": 19,
+          "method": "short_form",
+          "generated_by": "w29-gapfill-v3"
+        },
+        "observed_refs": 5,
+        "source_reported_refs": 10,
+        "refs_recovered": 5,
+        "potential_refs": 5
+      },
+      {
+        "citation": "关于审理行政协议案件若干问题的规定",
+        "canonical": "最高人民法院关于审理行政协议案件若干问题的规定",
+        "evidence": {
+          "source": "alias_input",
+          "row": 20,
+          "method": "authority_prefix",
+          "generated_by": "w29-gapfill-v3"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 2,
+        "refs_recovered": 1,
+        "potential_refs": 1
+      },
+      {
+        "citation": "关于审理人身损害赔偿案件适用法律若干问题的解释",
+        "canonical": "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释",
+        "evidence": {
+          "source": "alias_input",
+          "row": 21,
+          "method": "authority_prefix",
+          "generated_by": "w29-gapfill-v3"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 2,
+        "refs_recovered": 1,
+        "potential_refs": 1
+      },
+      {
+        "citation": "国家行政机关和企业事业单位社会团体印章管理的规定",
+        "canonical": "国务院关于国家行政机关和企业事业单位社会团体印章管理的规定",
+        "evidence": {
+          "source": "alias_input",
+          "row": 22,
+          "method": "authority_prefix",
+          "generated_by": "w29-gapfill-v3"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 2,
+        "refs_recovered": 0,
+        "potential_refs": 1
+      },
+      {
+        "citation": "关于适用行政复议法第三十条第一款有关问题的批复",
+        "canonical": "最高人民法院关于适用《行政复议法》第三十条第一款有关问题的批复",
+        "evidence": {
+          "source": "alias_input",
+          "row": 23,
+          "method": "authority_prefix",
+          "generated_by": "w29-gapfill-v3"
+        },
+        "observed_refs": 1,
+        "source_reported_refs": 1,
+        "refs_recovered": 0,
+        "potential_refs": 1
+      }
+    ],
+    "supersession": [
+      {
+        "citation": "最高人民法院关于执行中华人民共和国行政诉讼法若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 114,
+        "refs_recovered": 114,
+        "source_reported_refs": 219,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 0,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "关于执行中华人民共和国行政诉讼法若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 86,
+        "refs_recovered": 86,
+        "source_reported_refs": 167,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 1,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "最高人民法院关于执行(中华人民共和国行政诉讼法)若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 6,
+        "refs_recovered": 6,
+        "source_reported_refs": 11,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 2,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "关于执行(中华人民共和国行政诉讼法)若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 8,
+        "refs_recovered": 8,
+        "source_reported_refs": 15,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 3,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "最商人民法院关于执行中华人民共和国行政诉讼法若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 1,
+        "refs_recovered": 1,
+        "source_reported_refs": 2,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 4,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "最高人民法院关于执行若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 14,
+        "refs_recovered": 14,
+        "source_reported_refs": 27,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 5,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "关于执行若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 1,
+        "refs_recovered": 1,
+        "source_reported_refs": 2,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 6,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "关于执行行政诉讼法若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 6,
+        "refs_recovered": 6,
+        "source_reported_refs": 12,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 7,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "最高人民法院关于执行中华人民共和国行政诉讼法若干问题解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 1,
+        "refs_recovered": 1,
+        "source_reported_refs": 2,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 8,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "关于执行中华人民共和国行政诉讼法若干问题解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 1,
+        "refs_recovered": 1,
+        "source_reported_refs": 2,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 9,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "最高人民法院关于适用中华人民共和国行政诉讼法若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 25,
+        "refs_recovered": 25,
+        "source_reported_refs": 47,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 10,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "最高法人民法院关于适用中华人民共和国行政诉讼法若干问题的解释",
+        "canonical": "最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释",
+        "observed_refs": 1,
+        "refs_recovered": 1,
+        "source_reported_refs": 2,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 11,
+          "effective_date": "2018-02-08",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx",
+          "provision": "第一百六十三条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      },
+      {
+        "citation": "城市房屋拆迁管理条例",
+        "canonical": "国有土地上房屋征收与补偿条例",
+        "observed_refs": 22,
+        "refs_recovered": 22,
+        "source_reported_refs": 34,
+        "target_eligible_at_build": true,
+        "evidence": {
+          "source": "supersession_input",
+          "row": 12,
+          "effective_date": "2011-01-21",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?bbbs=ff8080816f3cbb3c016f40fa642a0f58&format=docx",
+          "provision": "第三十五条",
+          "reason": "新法施行时废止前法。仅供标题线索，条号须另核。"
+        }
+      }
+    ],
+    "version": [
+      {
+        "citation": "乡镇企业法",
+        "canonical": "中华人民共和国乡镇企业法",
+        "observed_refs": 2,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 0,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国乡镇企业法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf5ddf401d1",
+              "gbrq": "1996-10-29",
+              "sxrq": "1997-01-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "人力资源社会保障部办公厅关于发布电子劳动合同订立指引的通知",
+        "canonical": "人力资源社会保障部办公厅关于发布《电子劳动合同订立指引》的通知",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 1,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "全国人民代表大会常务委员会关于外商投资企业和外国企业适用增值税、消费税、营业税等税收暂行条例的决定",
+        "canonical": "全国人民代表大会常务委员会关于外商投资企业和外国企业适用增值税、消费税、营业税等税收暂行条例的决定",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 2,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "全国人民代表大会常务委员会关于外商投资企业和外国企业适用增值税、消费税、营业税等税收暂行条例的决定",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf5d6d1019f",
+              "gbrq": "1993-12-29",
+              "sxrq": "1993-12-29",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "全国人民代表大会常务委员会关于对中华人民共和国缔结或者参加的国际条约所规定的罪行行使刑事管辖权的决定",
+        "canonical": "全国人民代表大会常务委员会关于对中华人民共和国缔结或者参加的国际条约所规定的罪行行使刑事管辖权的决定",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 3,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "全国人民代表大会常务委员会关于对中华人民共和国缔结或者参加的国际条约所规定的罪行行使刑事管辖权的决定",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf5b4b200cd",
+              "gbrq": "1987-06-23",
+              "sxrq": "1987-06-23",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "农村土地承包法",
+        "canonical": "中华人民共和国农村土地承包法",
+        "observed_refs": 3,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 4,
+          "in_selected_corpus": true,
+          "eligible_in_selected_corpus": true,
+          "candidates": [
+            {
+              "title": "中华人民共和国农村土地承包法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf6827f0447",
+              "gbrq": "2009-08-27",
+              "sxrq": "2009-08-27",
+              "sxx": 2
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "刑法",
+        "canonical": "中华人民共和国刑法",
+        "observed_refs": 10,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 5,
+          "in_selected_corpus": true,
+          "eligible_in_selected_corpus": true,
+          "candidates": [
+            {
+              "title": "中华人民共和国刑法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "ff808181796a636a0179822a19640c92",
+              "gbrq": "2020-12-26",
+              "sxrq": "2021-03-01",
+              "sxx": 3
+            },
+            {
+              "title": "中华人民共和国刑法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf6922504bf",
+              "gbrq": "2009-08-27",
+              "sxrq": "2009-08-27",
+              "sxx": 2
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "中华人民共和国刑法",
+            "batch": "flk_laws_20261110",
+            "bbbs": "ff808181796a636a0179822a19640c92",
+            "gbrq": "2020-12-26",
+            "sxrq": "2021-03-01",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "劳动合同法实施条例",
+        "canonical": "中华人民共和国劳动合同法实施条例",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 6,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国劳动合同法实施条例",
+              "batch": "flk_20261110",
+              "bbbs": "ff8080816f3cbb3c016f40927caf049c",
+              "gbrq": "2008-09-18",
+              "sxrq": "2008-09-18",
+              "sxx": 3
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "中华人民共和国劳动合同法实施条例",
+            "batch": "flk_20261110",
+            "bbbs": "ff8080816f3cbb3c016f40927caf049c",
+            "gbrq": "2008-09-18",
+            "sxrq": "2008-09-18",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "噪声污染防治法",
+        "canonical": "中华人民共和国噪声污染防治法",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 7,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国噪声污染防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "ff8081817dea9c18017deb70ddc70131",
+              "gbrq": "2021-12-24",
+              "sxrq": "2022-06-05",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "固体废物污染环境防治法",
+        "canonical": "中华人民共和国固体废物污染环境防治法",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 8,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国固体废物污染环境防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "ff808081729c65d801729d455fad04be",
+              "gbrq": "2020-04-29",
+              "sxrq": "2020-09-01",
+              "sxx": 1
+            },
+            {
+              "title": "中华人民共和国固体废物污染环境防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf830900983",
+              "gbrq": "2016-11-07",
+              "sxrq": "2016-11-07",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "土壤污染防治法",
+        "canonical": "中华人民共和国土壤污染防治法",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 9,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国土壤污染防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf8bb110b8b",
+              "gbrq": "2018-08-31",
+              "sxrq": "2019-01-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "大气污染防治法",
+        "canonical": "中华人民共和国大气污染防治法",
+        "observed_refs": 3,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 10,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国大气污染防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "ff8080816f135f46016f1cd378361155",
+              "gbrq": "2018-10-26",
+              "sxrq": "2018-10-26",
+              "sxx": 1
+            },
+            {
+              "title": "中华人民共和国大气污染防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf7e22f0839",
+              "gbrq": "2015-08-29",
+              "sxrq": "2016-01-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "女职工劳动保护特别规定",
+        "canonical": "女职工劳动保护特别规定",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 11,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "女职工劳动保护特别规定",
+              "batch": "flk_20261110",
+              "bbbs": "ff8080816f3cbb3c016f410f1ed51451",
+              "gbrq": "2012-04-28",
+              "sxrq": "2012-04-28",
+              "sxx": 3
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "女职工劳动保护特别规定",
+            "batch": "flk_20261110",
+            "bbbs": "ff8080816f3cbb3c016f410f1ed51451",
+            "gbrq": "2012-04-28",
+            "sxrq": "2012-04-28",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "安徽省最低工资规定",
+        "canonical": "安徽省最低工资规定",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 12,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "工伤保险条例",
+        "canonical": "工伤保险条例(2010修订)",
+        "observed_refs": 121,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 13,
+          "in_selected_corpus": true,
+          "eligible_in_selected_corpus": true,
+          "candidates": [
+            {
+              "title": "工伤保险条例",
+              "batch": "flk_20261110",
+              "bbbs": "ff8080816f3cbb3c016f40d5bc0f0659",
+              "gbrq": "2010-12-20",
+              "sxrq": "2011-01-01",
+              "sxx": 3
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "工伤保险条例",
+            "batch": "flk_20261110",
+            "bbbs": "ff8080816f3cbb3c016f40d5bc0f0659",
+            "gbrq": "2010-12-20",
+            "sxrq": "2011-01-01",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "建设工程质量管理条例",
+        "canonical": "建设工程质量管理条例(2019修订)",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 14,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "建设工程质量管理条例",
+              "batch": "flk_20261110",
+              "bbbs": "ff8080816f3cbb3c016f410b40e11333",
+              "gbrq": "2019-04-23",
+              "sxrq": "2019-04-23",
+              "sxx": 3
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "建设工程质量管理条例",
+            "batch": "flk_20261110",
+            "bbbs": "ff8080816f3cbb3c016f410b40e11333",
+            "gbrq": "2019-04-23",
+            "sxrq": "2019-04-23",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "放射性污染防治法",
+        "canonical": "中华人民共和国放射性污染防治法",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 15,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国放射性污染防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf615c702b7",
+              "gbrq": "2003-06-28",
+              "sxrq": "2003-10-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "最低工资规定",
+        "canonical": "最低工资规定",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 16,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "水污染防治法",
+        "canonical": "中华人民共和国水污染防治法",
+        "observed_refs": 9,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 17,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国水污染防治法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf8504509fb",
+              "gbrq": "2017-06-27",
+              "sxrq": "2018-01-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "河南省最低工资规定",
+        "canonical": "河南省最低工资规定",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 18,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "海洋环境保护法",
+        "canonical": "中华人民共和国海洋环境保护法",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 19,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国海洋环境保护法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "ff8081818a21e8b2018b62075316188f",
+              "gbrq": "2023-10-24",
+              "sxrq": "2024-01-01",
+              "sxx": 1
+            },
+            {
+              "title": "中华人民共和国海洋环境保护法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf8781d0aaf",
+              "gbrq": "2017-11-04",
+              "sxrq": "2017-11-05",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "清洁生产促进法",
+        "canonical": "中华人民共和国清洁生产促进法",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 20,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国清洁生产促进法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf737800631",
+              "gbrq": "2012-02-29",
+              "sxrq": "2012-07-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "物业管理条例",
+        "canonical": "物业管理条例(2018修订)",
+        "observed_refs": 20,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 21,
+          "in_selected_corpus": true,
+          "eligible_in_selected_corpus": true,
+          "candidates": [
+            {
+              "title": "物业管理条例",
+              "batch": "flk_20261110",
+              "bbbs": "ff8080816f3cbb3c016f40daebf30779",
+              "gbrq": "2018-03-19",
+              "sxrq": "2018-03-19",
+              "sxx": 3
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "物业管理条例",
+            "batch": "flk_20261110",
+            "bbbs": "ff8080816f3cbb3c016f40daebf30779",
+            "gbrq": "2018-03-19",
+            "sxrq": "2018-03-19",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "环境保护法",
+        "canonical": "中华人民共和国环境保护法",
+        "observed_refs": 8,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 22,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国环境保护法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf76c1d0717",
+              "gbrq": "2014-04-24",
+              "sxrq": "2015-01-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "环境影响评价法",
+        "canonical": "中华人民共和国环境影响评价法",
+        "observed_refs": 7,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 23,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "中华人民共和国环境影响评价法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "ff8080816f135f46016f20e89eff170a",
+              "gbrq": "2018-12-29",
+              "sxrq": "2018-12-29",
+              "sxx": 1
+            },
+            {
+              "title": "中华人民共和国环境影响评价法",
+              "batch": "flk_laws_20261110",
+              "bbbs": "2c909fdd678bf17901678bf815140901",
+              "gbrq": "2016-07-02",
+              "sxrq": "2016-09-01",
+              "sxx": 1
+            }
+          ],
+          "raw_current_candidate": null,
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      },
+      {
+        "citation": "职工带薪年休假条例",
+        "canonical": "职工带薪年休假条例",
+        "observed_refs": 0,
+        "refs_recovered": 0,
+        "potential_refs": 0,
+        "evidence": {
+          "source": "version_input",
+          "row": 24,
+          "in_selected_corpus": false,
+          "eligible_in_selected_corpus": false,
+          "candidates": [
+            {
+              "title": "职工带薪年休假条例",
+              "batch": "flk_20261110",
+              "bbbs": "ff8080816f3e98bd016f420b9b460371",
+              "gbrq": "2007-12-14",
+              "sxrq": "2008-01-01",
+              "sxx": 3
+            }
+          ],
+          "raw_current_candidate": {
+            "title": "职工带薪年休假条例",
+            "batch": "flk_20261110",
+            "bbbs": "ff8080816f3e98bd016f420b9b460371",
+            "gbrq": "2007-12-14",
+            "sxrq": "2008-01-01",
+            "sxx": 3
+          },
+          "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"
+        }
+      }
+    ]
+  },
+  "rejected": [
+    {
+      "alias": "警察法",
+      "canonical": "中华人民共和国人民警察法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 7,
+      "rejected_reason": "指向不唯一：「警察法」同时是《中华人民共和国人民警察法》和《中华人民共和国人民武装警察法》的后缀，语料里两部都在，无法判定是哪一部。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "招标投标管理办法",
+      "canonical": "通信工程建设项目招标投标管理办法 / 铁路工程建设项目招标投标管理办法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 2,
+      "rejected_reason": "指向不唯一：候选多于 1 部（通信工程建设项目…、铁路工程建设项目…）。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "条例",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 38,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "意见",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 38,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "批复",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 27,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "办法",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 9,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "规定",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 1,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "解释",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 10,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "实施细则",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 11,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "公告",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 3,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "答复",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 5,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "复函",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 18,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "实施条例",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 7,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "暂行条例",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 5,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "补充规定",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 2,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "实施办法",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 1,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "暂行办法",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 1,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "处罚法",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 1,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "若干问题的解释",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 2,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "归类管理规定",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 3,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "问题解释",
+      "canonical": "（多个候选）",
+      "rule": "generic_head",
+      "from": "w29-gapfill-v3",
+      "references": 0,
+      "rejected_reason": "泛称/文书类别名，不是具体法律标题，指向不唯一；family_key 折叠后落到 noise 桶。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "行政诉讼法",
+      "canonical": "中华人民共和国行政诉讼法",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 872,
+      "rejected_reason": "只差「中华人民共和国」前缀：title_key 会剥掉开头前缀，两边落到同一个 family_key，零增量。（上一版 1886 组短形式别名就是这么废掉的。）",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "中华人民共和国城市房屋拆迁管理条例",
+      "canonical": "城市房屋拆迁管理条例",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 22,
+      "rejected_reason": "只差「中华人民共和国」前缀，同一个 family_key，零增量；该 family_key 的引用已由 supersession 行回收。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "中华人民共和国城市房地产管理法",
+      "canonical": "中华人民共和国城市房地产管理法",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 5,
+      "rejected_reason": "alias 与 canonical 同一个 title_key（只差前缀），零增量。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "最高人民法院关于适用<中华人民共和国行政诉讼法>若干问题的解释",
+      "canonical": "最高人民法院关于适用《中华人民共和国行政诉讼法》若干问题的解释",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 25,
+      "rejected_reason": "V3 alias 与 canonical 相同（title_key 一致），零增量。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "中华人民共和国中外合资经营企业法",
+      "canonical": "中华人民共和国中外合资经营企业法实施条例",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 5,
+      "rejected_reason": "canonical 是另一部文件（后缀「实施条例」）。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "中华人民共和国中外合作经营企业法",
+      "canonical": "中华人民共和国中外合作经营企业法实施细则",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 3,
+      "rejected_reason": "canonical 是另一部文件（后缀「实施细则」）。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "中外合作经营企业法",
+      "canonical": "中华人民共和国中外合作经营企业法实施细则",
+      "rule": "prefix_suffix",
+      "from": "w29-gapfill-v3",
+      "references": 3,
+      "rejected_reason": "canonical 是另一部文件（后缀「实施细则」）。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "婚姻登记办法",
+      "canonical": "中国边民与毗邻国边民婚姻登记办法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 1,
+      "rejected_reason": "语义否决：《婚姻登记办法》通常指 2003 年民政部《婚姻登记办法》，与《中国边民与毗邻国边民婚姻登记办法》是两部文件。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "执业医师法",
+      "canonical": "中华人民共和国医师法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 10,
+      "rejected_reason": "不是异名而是继受：2021 年《医师法》施行后《执业医师法》废止 ⇒ 应走 supersession 通道，且属 version/继受问题，不进 alias。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "外商投资企业和外国企业所得税法",
+      "canonical": "中华人民共和国企业所得税法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 11,
+      "rejected_reason": "不是异名而是继受：2008 年《企业所得税法》废止《外商投资企业和外国企业所得税法》⇒ 走 supersession 通道。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "行政监察法",
+      "canonical": "中华人民共和国监察法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 1,
+      "rejected_reason": "不是异名而是继受：2018 年《监察法》施行后《行政监察法》废止 ⇒ 走 supersession 通道。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "关于执行中华人民共和国行政诉讼法若干问题的解释",
+      "canonical": "中华人民共和国行政诉讼法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 86,
+      "rejected_reason": "把司法解释误当法律别名：该 family_key 是法释〔2000〕8号解释，已在 supersession 表里按继受关系处理，不能再当成《中华人民共和国行政诉讼法》的别名（否则条号会被错配）。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "alias": "关于适用中华人民共和国行政诉讼法若干问题的解释",
+      "canonical": "中华人民共和国行政诉讼法",
+      "rule": "short_form",
+      "from": "w29-gapfill-v3",
+      "references": 0,
+      "rejected_reason": "同上：法释〔2015〕9号解释的省略写法，属 supersession 通道，不进 alias。",
+      "kind": "alias",
+      "source": "alias_input"
+    },
+    {
+      "citation": "城市规划法",
+      "canonical": "中华人民共和国城乡规划法",
+      "evidence": {
+        "source": "alias_input",
+        "row": 1,
+        "method": "short_form",
+        "generated_by": "w29_alias_value_20261111.json",
+        "url": "https://www.mee.gov.cn/ywgz/fgbz/fl/201906/t20190605_705768.shtml"
+      },
+      "observed_refs": 25,
+      "source_reported_refs": 35,
+      "refs_recovered": 0,
+      "potential_refs": 25,
+      "kind": "alias",
+      "rejected_reason": "城乡规划法第七十条列明前法废止，属于两部法规"
+    },
+    {
+      "citation": "婚姻登记管理条例",
+      "canonical": "婚姻登记条例",
+      "evidence": {
+        "source": "alias_input",
+        "row": 5,
+        "method": "short_form",
+        "generated_by": "w29_alias_value_20261111.json",
+        "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1758"
+      },
+      "observed_refs": 8,
+      "source_reported_refs": 12,
+      "refs_recovered": 0,
+      "potential_refs": 8,
+      "kind": "alias",
+      "rejected_reason": "婚姻登记条例第二十二条列明前条例废止，属于两部法规"
+    }
+  ]
+}

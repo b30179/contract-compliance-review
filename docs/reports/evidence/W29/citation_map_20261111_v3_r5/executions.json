@@ -1,0 +1,59 @@
+{
+  "version": "w29-narrow-20261111-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T23:33:03+08:00",
+  "sources": {
+    "V3_generate": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/V3_generate.run.json",
+      "sha256": "c978746f6668bb70da4eaf26d48aa31b3bf009ac2df8ab5981f586feb3c09472"
+    },
+    "V3_gate": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/V3_gate.run.json",
+      "sha256": "3cbeca501c16149c72337cd1cbd0213768feb9251e7bf05017a55ea72fa3c8a2"
+    }
+  },
+  "executions": {
+    "V3_generate": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/V3_generate.run.json",
+      "sha256": "c978746f6668bb70da4eaf26d48aa31b3bf009ac2df8ab5981f586feb3c09472",
+      "result": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/w29_citation_map.py",
+          "--laws",
+          ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl",
+          "--raw-root",
+          ".runtime/w29/source-checkpoint-20261111-r4/data/raw/regulations",
+          "--out-dir",
+          "docs/reports/evidence/W29/citation_map_20261111_v3_r5"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 13.114
+      }
+    },
+    "V3_gate": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/V3_gate.run.json",
+      "sha256": "3cbeca501c16149c72337cd1cbd0213768feb9251e7bf05017a55ea72fa3c8a2",
+      "result": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/w28_retrieval_gate.py",
+          "--laws",
+          ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl",
+          "--index-root",
+          ".runtime/w29/narrow-20261111-r5/indexes",
+          "--probe-laws",
+          "data/processed/laws.jsonl",
+          "--citation-map",
+          "docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json",
+          "--out",
+          "docs/reports/evidence/W29/citation_map_20261111_v3_r5/retrieval_checks.json"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 28.412
+      }
+    }
+  }
+}

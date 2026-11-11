@@ -21,8 +21,9 @@ BOOK_TITLES = re.compile(r"《([^《》]{2,60})》")
 FLK_BATCHES = ("flk_20261110", "flk_laws_20261110")
 GZK_FILE = "gzk_20261110/gzk_bm.jsonl"
 INPUTS = {
-    "alias_input": ("projects/w29/w29_alias_table_20261110.json", "_w29_alias_merge.py"),
-    "supersession_input": ("projects/w29/w29_supersession_candidates_20261110.json", "_w29_supersession.py"),
+    "alias_input": ("projects/w29/w29_alias_table_20261111_v3.json", None),
+    "supersession_input": ("projects/w29/w29_supersession_candidates_20261111_v3.json", None),
+    "legal_basis_input": ("projects/w29/w29_legal_basis_additions_20261111.json", None),
     "version_input": ("tmp/w28_currency_fixable.json", "_w28_currency_fixable.py"),
     "upstream_gap": ("tmp/w28_gap_report.json", "_w28_coverage_check.py"),
     "upstream_legal_delta": ("tmp/w29_legal_delta.json", "_w29_legal_delta.py"),
@@ -44,6 +45,28 @@ LEGAL_BASIS = {
     "生态环境法典": ("2026-08-15", "第一千二百四十二条", "https://www.forestry.gov.cn/lyj/1/zchz/20260313/663158.html"),
     "治安管理处罚法": ("2006-03-01", "原第一百一十九条", "https://www.audit.gov.cn/n7/n34/n58/c109658/content.html"),
 }
+LEGAL_BASIS.update({
+    "最高人民法院关于适用中华人民共和国行政诉讼法的解释": (
+        "2018-02-08", "第一百六十三条",
+        "https://flk.npc.gov.cn/law-search/download/pc?bbbs=2c90e5ba65c68cf70167f29d0e604ec4&format=docx"),
+    "国有土地上房屋征收与补偿条例": (
+        "2011-01-21", "第三十五条",
+        "https://flk.npc.gov.cn/law-search/download/pc?bbbs=ff8080816f3cbb3c016f40fa642a0f58&format=docx"),
+})
+ADDED_BASIS_KEYS = frozenset({
+    "最高人民法院关于适用中华人民共和国行政诉讼法的解释", "国有土地上房屋征收与补偿条例",
+})
+
+
+def validate_basis_additions(payload):
+    """Admit only the two explicitly supplied public repeal provisions."""
+    rows = payload["legal_basis_additions"]
+    if payload["as_of"] != AS_OF or set(rows) != ADDED_BASIS_KEYS:
+        raise ValueError("废止依据补充的时点或两个许可键不符")
+    for key, value in rows.items():
+        if (key != family_key(key) or tuple(value) != LEGAL_BASIS[key]
+                or not dated(value[0]) or not value[1] or not value[2].startswith("https://")):
+            raise ValueError("废止依据的日期、条款或 URL 与许可值不符：" + key)
 
 
 def source(path, generator=None):
@@ -149,7 +172,7 @@ def build_rules(inputs, books, formal, formal_eligible, available, raw_eligible,
         if not observed or not target_eligible or not dated(effective) or noise_reason(old):
             reasons = [reason for condition, reason in (
                 (not observed, "没有精确标题引用"),
-                (not target_eligible, "新法不在正式 eligible 语料"),
+                (not target_eligible, "新法不在选定 eligible 语料"),
                 (not dated(effective), "公开施行日期晚于 as_of"),
                 (noise_reason(old), "非条文文书"),
             ) if condition]
@@ -166,8 +189,8 @@ def build_rules(inputs, books, formal, formal_eligible, available, raw_eligible,
         rule = {"citation": row["norm_title"], "canonical": canonical,
                 "observed_refs": books[key], "refs_recovered": 0,
                 "potential_refs": books[key] if current and key not in formal_eligible_keys else 0,
-                "evidence": {"source": "version_input", "row": index, "in_formal_corpus": key in formal_keys,
-                             "eligible_in_formal_corpus": key in formal_eligible_keys, "candidates": candidates,
+                "evidence": {"source": "version_input", "row": index, "in_selected_corpus": key in formal_keys,
+                             "eligible_in_selected_corpus": key in formal_eligible_keys, "candidates": candidates,
                              "raw_current_candidate": current, "status_policy": "仅 sxx=3，公布及施行日均不晚于 as_of"}}
         if not any(family_key(item["citation"]) == key for item in rules["version"]):
             rules["version"].append(rule)
@@ -205,25 +228,33 @@ def coverage(books, present_names, eligible_names, cmap):
             "alias_recovery": counts(aliases), "gaps_after_alias": {kind: counts(group) for kind, group in gaps.items()}}
 
 
-def main():
+def main(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_CITATION_MAP.parent)
     parser.add_argument("--inputs", type=Path, default=YUKI)
-    args = parser.parse_args()
-    laws, cases = (ROOT / "data/processed" / name for name in ("laws.jsonl", "cases.jsonl"))
+    parser.add_argument("--laws", type=Path, default=ROOT / "data/processed/laws.jsonl",
+                        help="只读选定语料；可指向隔离候选，不覆盖正式语料")
+    parser.add_argument("--raw-root", type=Path, default=ROOT / "data/raw/regulations",
+                        help="已固定的原料检查点")
+    args = parser.parse_args(argv)
+    laws, cases = args.laws.resolve(), ROOT / "data/processed/cases.jsonl"
     inputs = {key: json_file(args.inputs / path) for key, (path, _) in INPUTS.items()}
-    sources = {key: source(args.inputs / path, (args.inputs / "scripts" / script).as_posix())
+    validate_basis_additions(inputs["legal_basis_input"])
+    sources = {key: source(args.inputs / path, (args.inputs / "scripts" / script).as_posix() if script else None)
                for key, (path, script) in INPUTS.items()}
     formal, eligible, count = processed_catalog(laws)
-    raw, raw_eligible, versions, raw_sources = raw_catalog(ROOT / "data/raw/regulations")
+    raw, raw_eligible, versions, raw_sources = raw_catalog(args.raw_root)
     books, explicit = title_counters(cases)
     sources.update({"laws": source(laws), "cases": source(cases), "generator": source(__file__), **raw_sources})
-    meta = {"version": VERSION, "as_of": AS_OF,
+    corpus_scope = {"kind": "formal" if laws == (ROOT / "data/processed/laws.jsonl").resolve() else "candidate_only",
+                    "laws": sources["laws"], "activated": False}
+    meta = {"version": VERSION, "as_of": AS_OF, "input_revision": "20261111-v3", "corpus_scope": corpus_scope,
             "generated_at": datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds"), "sources": sources}
     rules, rejected = build_rules(inputs, books, formal, eligible, formal | raw, raw_eligible, versions)
     payload = {**meta, "rules": rules, "rejected": rejected}
     cmap = CitationMap(payload)
-    report = {**meta, **coverage(books, formal, eligible, cmap), "formal_records": count,
+    report = {**meta, **coverage(books, formal, eligible, cmap), "selected_corpus_records": count,
+              "formal_records": count if corpus_scope["kind"] == "formal" else None,
               "formal_plus_raw_preview": coverage(books, formal | raw, eligible | raw_eligible, cmap),
               "explicit_title_article": coverage(explicit, formal, eligible, cmap),
               "upstream_scope": inputs["upstream_title_scope"],
