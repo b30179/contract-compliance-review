@@ -1,0 +1,60 @@
+{
+  "version": "w29-narrow-20261111-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T23:49:32+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/finish_html_and_audit.py",
+      "sha256": "4d0aac3a1121c4762427cbc10186108069ce897421c77990b48f04a769beee19"
+    },
+    "full_regression": {
+      "path": "docs/reports/evidence/W29/citation_map_20261111_v3_r5/validation.json",
+      "sha256": "db8be58e2051b30d99a6cff2fdc51743450e7aac34ba13cae68fe245031e5bd9"
+    },
+    "browser": {
+      "path": "docs/reports/evidence/W29/offline_html_20261111_narrow_v3/checks.json",
+      "sha256": "7432971329cc76c4b9a2044ea87bcff2b33a841e361f64f197c12e0f38f251b8"
+    }
+  },
+  "mode": "same_code_full_regression_reused_plus_real_browser",
+  "full_regression_reused": true,
+  "new_pytest_execution": false,
+  "regression": {
+    "head": "2b98d000fc899809d07acfaea69ac1411586fa11",
+    "passed": 1144,
+    "subtests": 268,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 457.45,
+    "wall_seconds": 466.899,
+    "exit_code": 0,
+    "log": "D:/Yuki/logs/w29_narrow_20261111/V3_full/pytest.txt",
+    "log_sha256": "dca3a9723097996c184fa23bd28a55b8daa149cb66a034735fae7857ab268f6c",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "tested_code_diff_preserved": true,
+  "browser_execution": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:/Yuki/logs/w29_narrow_20261111/C_verify_narrow.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 39.107
+  },
+  "number_gate_after_W9_append": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "number_gate_source": {
+    "path": "D:/Yuki/logs/w29_narrow_20261111/numbers_final.json",
+    "sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912"
+  }
+}
