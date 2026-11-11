@@ -1,0 +1,29 @@
+{
+  "version": "w29-narrow-20261111-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T23:07:23+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/archive_first.py",
+      "sha256": "e054a450b7b3a45bf981e686422ed1da2b31d466e4da31f796e3b8844d7f35d9"
+    },
+    "selection": {
+      "path": ".runtime/w29/narrow-20261111-r5-evidence/selection.json",
+      "sha256": "06e75c04def2d67ad29b5d6001457c6b8a70444d8bdc31e09b75a8baca554904"
+    }
+  },
+  "baseline_head": "90d2e01",
+  "protected_retrieval_AST_unchanged": true,
+  "complete_files_unchanged": {
+    "src/rag/citation.py": true,
+    "src/data_loader/preprocess.py": true,
+    "src/agents/compliance_checker.py": true,
+    "requirements.txt": true
+  },
+  "frozen_gold_sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+  "formal_laws": {
+    "path": "data/processed/laws.jsonl",
+    "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc"
+  },
+  "candidate_activated": false
+}

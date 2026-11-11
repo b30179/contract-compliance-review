@@ -266,8 +266,10 @@ def _client(path: Path):
     )
 
 
-def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
+def build_index(laws_path: Path, index_root: Path, as_of: str, *, batch_size: int = 128) -> dict:
     """Build/reuse a fingerprinted persistent snapshot; never edit raw sources."""
+    if not isinstance(batch_size, int) or isinstance(batch_size, bool) or not 1 <= batch_size <= 128:
+        raise ValueError("索引写入批量须为 1 到 128 的整数。")
     laws_path = Path(laws_path).resolve()
     directory, spec = _snapshot(laws_path, index_root, as_of)
     manifest_path = directory / "manifest.json"
@@ -302,6 +304,7 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
         def flush() -> None:
             if not batch:
                 return
+            counts["max_embedding_batch_count"] = max(counts["max_embedding_batch_count"], len(batch))
             documents = [record["text"] for record in batch]
             metadatas = []
             for record in batch:
@@ -365,7 +368,7 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
                     first_document = record["text"]
                 if previous_hashes.get(record_id) != spec["record_hashes"][record_id]:
                     batch.append(record)
-                if len(batch) >= 128:
+                if len(batch) >= batch_size:
                     flush()
         flush()
         # Also recover an interrupted clone/build that has no complete manifest:
@@ -393,6 +396,9 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
             "build_mode": "incremental" if incremental_from else "fresh",
             "incremental_from": incremental_from,
             "updated_record_count": counts["updated_record_count"],
+            "embedding_batch_size": batch_size,
+            "max_embedding_batch_count": counts["max_embedding_batch_count"],
+            "record_read_mode": "jsonl_line_stream",
             "verified_resumed_record_count": counts["verified_resumed_record_count"],
             "removed_record_count": len(removed_ids),
             "created_at_utc": datetime.now(timezone.utc).isoformat(),

@@ -1,0 +1,32 @@
+{
+  "version": "w29-narrow-20261111-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T23:00:38+08:00",
+  "sources": {
+    "builder": {
+      "path": "src/rag/index.py",
+      "sha256": "33136b54f5bb61192cc92195a8a02ce9a18668aa5360d3ce1d2e0ef2559ea1e7"
+    },
+    "laws": {
+      "path": ".runtime/w29/narrow-20261111-r5/pilot/laws.jsonl",
+      "sha256": "d21b3490fd337bb42da6663a57d8ae4fee1380f730f9f120ea0c14f230afa012"
+    }
+  },
+  "wall_seconds": 88.709,
+  "memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 299003904,
+    "peak_commit_bytes": 1061113856
+  },
+  "index": {
+    "fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb",
+    "indexed_count": 5932,
+    "build_mode": "fresh",
+    "incremental_from": null,
+    "updated_record_count": 5932,
+    "removed_record_count": 0,
+    "embedding_batch_size": 64,
+    "max_embedding_batch_count": 64
+  }
+}

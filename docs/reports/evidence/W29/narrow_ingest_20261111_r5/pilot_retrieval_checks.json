@@ -1,0 +1,2174 @@
+{
+  "generated_at": "2026-11-11T23:00:43+08:00",
+  "as_of": "2026-11-01",
+  "index": {
+    "indexed_count": 5932,
+    "manifest_as_of": "2026-11-01",
+    "fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb",
+    "build_mode": "reused",
+    "built_source_sha256": "d21b3490fd337bb42da6663a57d8ae4fee1380f730f9f120ea0c14f230afa012",
+    "vector_config": {
+      "kind": "HashingVectorizer",
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        4
+      ],
+      "n_features": 2048,
+      "alternate_sign": false,
+      "norm": "l2",
+      "lowercase": true,
+      "dtype": "float32"
+    },
+    "similarity_threshold": 0.12,
+    "min_bigram_overlap": 3
+  },
+  "corpus": {
+    "law_titles": 387,
+    "article_entries": 5932,
+    "unique_articles": 5932,
+    "unique_entity_articles": 5932,
+    "sha256": "d21b3490fd337bb42da6663a57d8ae4fee1380f730f9f120ea0c14f230afa012"
+  },
+  "coverage": {
+    "expected_articles_total": 55,
+    "expected_articles_in_corpus": 7,
+    "expected_articles_missing": 48,
+    "coverage_rate": 0.12727272727272726
+  },
+  "recall": {
+    "judged_pairs": 7,
+    "hit_at_1": 2,
+    "hit_at_3": 2,
+    "hit_at_5": 2,
+    "hit_at_10": 3,
+    "recall_at_1": 0.2857142857142857,
+    "recall_at_3": 0.2857142857142857,
+    "recall_at_5": 0.2857142857142857,
+    "recall_at_10": 0.42857142857142855,
+    "mrr": 0.3095238095238096,
+    "production_top_k": 3,
+    "production_hit_at_3": 2,
+    "production_recall_at_3": 0.2857142857142857
+  },
+  "self_retrieval": {
+    "probes": 6,
+    "self_hit_at_1": 2,
+    "exact_title_hit_at_1": 1,
+    "details": [
+      {
+        "id": "self-1",
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一条",
+        "query_sha256": "c202fb5347153f4716cfe623b5ce497885ce0c03ead0614771ab3927cdac9d7c",
+        "rank": null,
+        "exact_title_rank": null,
+        "returned": [
+          {
+            "record_id": "china-law:7783",
+            "law_title": "中华人民共和国国徽法",
+            "article_number": "第一条",
+            "similarity": 0.402049,
+            "bigram_overlap_count": 19,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:6670",
+            "law_title": "中华人民共和国反食品浪费法",
+            "article_number": "第一条",
+            "similarity": 0.394026,
+            "bigram_overlap_count": 20,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:11616",
+            "law_title": "中华人民共和国无障碍环境建设法",
+            "article_number": "第一条",
+            "similarity": 0.375842,
+            "bigram_overlap_count": 20,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          }
+        ]
+      },
+      {
+        "id": "self-2",
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一百条",
+        "query_sha256": "da18263743de17e6742f38d12e15d59211eaddbc9a1015dff0de70eee7abf582",
+        "rank": null,
+        "exact_title_rank": null,
+        "returned": [
+          {
+            "record_id": "china-law:13926",
+            "law_title": "中华人民共和国民法典",
+            "article_number": "第八百八十七条",
+            "similarity": 0.37628,
+            "bigram_overlap_count": 13,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:24895",
+            "law_title": "中华人民共和国非物质文化遗产法",
+            "article_number": "第四十四条",
+            "similarity": 0.34829,
+            "bigram_overlap_count": 12,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:19532",
+            "law_title": "中华人民共和国生物安全法",
+            "article_number": "第八十三条",
+            "similarity": 0.334466,
+            "bigram_overlap_count": 12,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          }
+        ]
+      },
+      {
+        "id": "self-3",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第十七条",
+        "query_sha256": "9639763f08d36bc03de2913f754a9e5182d893fd521e918db6653c60e8c29880",
+        "rank": null,
+        "exact_title_rank": null,
+        "returned": [
+          {
+            "record_id": "china-law:1961",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第二十条",
+            "similarity": 0.434333,
+            "bigram_overlap_count": 21,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:16637",
+            "law_title": "中华人民共和国海商法",
+            "article_number": "第二百六十一条",
+            "similarity": 0.428577,
+            "bigram_overlap_count": 12,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:1951",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第十条",
+            "similarity": 0.428392,
+            "bigram_overlap_count": 12,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          }
+        ]
+      },
+      {
+        "id": "self-4",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第二十三条",
+        "query_sha256": "70bdcadc8127a2b611a9fa02051a297bec15ca2e49bee9ebc81a9944af400b4e",
+        "rank": 1,
+        "exact_title_rank": 1,
+        "returned": [
+          {
+            "record_id": "china-law:1964",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第二十三条",
+            "similarity": 1.0,
+            "bigram_overlap_count": 144,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:1966",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第二十五条",
+            "similarity": 0.569409,
+            "bigram_overlap_count": 20,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:1959",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第十八条",
+            "similarity": 0.505789,
+            "bigram_overlap_count": 24,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          }
+        ]
+      },
+      {
+        "id": "self-5",
+        "law_title": "中华人民共和国保险法(2015修正)",
+        "article_number": "第十七条",
+        "query_sha256": "8247bae4225fa54d0d9306b97677ad90d5dd8cbb2a7fe3d0810086f0477d1b70",
+        "rank": null,
+        "exact_title_rank": null,
+        "returned": [
+          {
+            "record_id": "china-law:1961",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第二十条",
+            "similarity": 0.426,
+            "bigram_overlap_count": 21,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:1951",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第十条",
+            "similarity": 0.425803,
+            "bigram_overlap_count": 12,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:16637",
+            "law_title": "中华人民共和国海商法",
+            "article_number": "第二百六十一条",
+            "similarity": 0.425284,
+            "bigram_overlap_count": 12,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          }
+        ]
+      },
+      {
+        "id": "self-6",
+        "law_title": "中华人民共和国保险法(2015修正)",
+        "article_number": "第二十三条",
+        "query_sha256": "5d3d4d33bbfc0acf8d84345c812d3efdb065d5adf668989b51a2af5eee208238",
+        "rank": 1,
+        "exact_title_rank": null,
+        "returned": [
+          {
+            "record_id": "china-law:1964",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第二十三条",
+            "similarity": 0.992734,
+            "bigram_overlap_count": 144,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:1966",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第二十五条",
+            "similarity": 0.57011,
+            "bigram_overlap_count": 20,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          },
+          {
+            "record_id": "china-law:1959",
+            "law_title": "中华人民共和国保险法",
+            "article_number": "第十八条",
+            "similarity": 0.504083,
+            "bigram_overlap_count": 24,
+            "candidate_only": true,
+            "as_of": "2026-11-01",
+            "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "RS-01",
+      "returned": [
+        {
+          "record_id": "china-law:16637",
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十一条",
+          "similarity": 0.170869,
+          "bigram_overlap_count": 5,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:1999",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第五十八条",
+          "similarity": 0.167025,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:22850",
+          "law_title": "中华人民共和国著作权法",
+          "article_number": "第五十四条",
+          "similarity": 0.156815,
+          "bigram_overlap_count": 4,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:16644",
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十八条",
+          "similarity": 0.127573,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:1965",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第二十四条",
+          "similarity": 0.12428,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:14252",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一千二百一十三条",
+          "similarity": 0.123257,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:16651",
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百七十五条",
+          "similarity": 0.122239,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15664",
+          "law_title": "中华人民共和国测绘法",
+          "article_number": "第六十五条",
+          "similarity": 0.122229,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:16637",
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十一条",
+          "similarity": 0.170869,
+          "bigram_overlap_count": 5,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:1999",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第五十八条",
+          "similarity": 0.167025,
+          "bigram_overlap_count": 3,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:22850",
+          "law_title": "中华人民共和国著作权法",
+          "article_number": "第五十四条",
+          "similarity": 0.156815,
+          "bigram_overlap_count": 4,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "民法典",
+          "article_number": "第一千一百六十五条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "民法典",
+          "article_number": "第一千二百一十三条",
+          "corpus_titles": [
+            "中华人民共和国民法典"
+          ],
+          "hit_position": 6,
+          "production_hit_position": null,
+          "status": "hit"
+        },
+        {
+          "law_title": "道交解释",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-02",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第九条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-03",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "民法典",
+          "article_number": "第四百九十六条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-04",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-06",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-07",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-08",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十三条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-09",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-10",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "保险法",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-11",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-12",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第九条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-13",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第十条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "合同违法行为监督处理办法",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-14",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        },
+        {
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十五条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "RS-15",
+      "returned": [],
+      "production_returned": [],
+      "expected": []
+    },
+    {
+      "id": "reverse:case:9e070ddd0a8c0d813f729214",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十三条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:5cf676efbd9c850e842324db",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "食品药品行政处罚程序规定",
+          "article_number": "第二十条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:c32e94528d34689e3623fb5d",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第八十九条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:45dae294eb13ccf18eb825cb",
+      "returned": [
+        {
+          "record_id": "china-law:10515",
+          "law_title": "中华人民共和国建筑法",
+          "article_number": "第七十九条",
+          "similarity": 0.316076,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:8598",
+          "law_title": "中华人民共和国城乡规划法",
+          "article_number": "第六十四条",
+          "similarity": 0.313982,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:18449",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第二百四十条",
+          "similarity": 0.300432,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:21383",
+          "law_title": "中华人民共和国突发事件应对法",
+          "article_number": "第七十三条",
+          "similarity": 0.290732,
+          "bigram_overlap_count": 6,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:8262",
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第四条",
+          "similarity": 0.289647,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:8137",
+          "law_title": "中华人民共和国国防法",
+          "article_number": "第二十二条",
+          "similarity": 0.286847,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:10517",
+          "law_title": "中华人民共和国建筑法",
+          "article_number": "第八十一条",
+          "similarity": 0.281669,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:17062",
+          "law_title": "中华人民共和国消费者权益保护法",
+          "article_number": "第五十六条",
+          "similarity": 0.278365,
+          "bigram_overlap_count": 6,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "yuki-regulation:5ead0c8ebc66acf3606a1ba3fd1a9050",
+          "law_title": "建设工程勘察设计管理条例",
+          "article_number": "第二十五条",
+          "similarity": 0.277499,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15784",
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百一十七条",
+          "similarity": 0.272836,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:10515",
+          "law_title": "中华人民共和国建筑法",
+          "article_number": "第七十九条",
+          "similarity": 0.316076,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:8598",
+          "law_title": "中华人民共和国城乡规划法",
+          "article_number": "第六十四条",
+          "similarity": 0.313982,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:18449",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第二百四十条",
+          "similarity": 0.300432,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第七十条",
+          "corpus_titles": [
+            "中华人民共和国行政诉讼法"
+          ],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "miss"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:2a3ae8c80ff768b660008650",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国道路交通管理条例",
+          "article_number": "第十七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:a4983163920b3e9f18a17324",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "道路交通安全法",
+          "article_number": "第四十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:809343b9fcbcc7871df16c90",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "建设工程安全生产管理条例",
+          "article_number": "第五十六条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:2eccc97bb732d4d5fb8f0832",
+      "returned": [
+        {
+          "record_id": "china-law:24531",
+          "law_title": "中华人民共和国防沙治沙法",
+          "article_number": "第四十六条",
+          "similarity": 0.357275,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:17496",
+          "law_title": "中华人民共和国湿地保护法",
+          "article_number": "第二条",
+          "similarity": 0.321233,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:4400",
+          "law_title": "中华人民共和国出境入境管理法",
+          "article_number": "第九十三条",
+          "similarity": 0.307992,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:19434",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千二百二十七条",
+          "similarity": 0.300612,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:22732",
+          "law_title": "中华人民共和国药品管理法",
+          "article_number": "第九十一条",
+          "similarity": 0.297232,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15792",
+          "law_title": "中华人民共和国海事诉讼特别程序法",
+          "article_number": "第三条",
+          "similarity": 0.296966,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:24262",
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.290682,
+          "bigram_overlap_count": 13,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:3115",
+          "law_title": "中华人民共和国公职人员政务处分法",
+          "article_number": "第二十三条",
+          "similarity": 0.290555,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:23802",
+          "law_title": "中华人民共和国车辆购置税法",
+          "article_number": "第七条",
+          "similarity": 0.28313,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:12357",
+          "law_title": "中华人民共和国森林法",
+          "article_number": "第二十一条",
+          "similarity": 0.280427,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:24531",
+          "law_title": "中华人民共和国防沙治沙法",
+          "article_number": "第四十六条",
+          "similarity": 0.357275,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:17496",
+          "law_title": "中华人民共和国湿地保护法",
+          "article_number": "第二条",
+          "similarity": 0.321233,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:4400",
+          "law_title": "中华人民共和国出境入境管理法",
+          "article_number": "第九十三条",
+          "similarity": 0.307992,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第四条",
+          "corpus_titles": [
+            "中华人民共和国土地管理法"
+          ],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "miss"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:4d5f4a08b85f97ebbbe778b0",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第六十一条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:5a30e554c861e2d5df9a3889",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:ba82dbf15c426b3a6fcd8ba9",
+      "returned": [
+        {
+          "record_id": "china-law:23227",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十四条",
+          "similarity": 0.61703,
+          "bigram_overlap_count": 36,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:24262",
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.32821,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15792",
+          "law_title": "中华人民共和国海事诉讼特别程序法",
+          "article_number": "第三条",
+          "similarity": 0.316233,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:19434",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千二百二十七条",
+          "similarity": 0.302045,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "yuki-regulation:4244b402d4c5cb1718fc5e0d0418ff00",
+          "law_title": "最高人民法院关于适用《中华人民共和国行政诉讼法》的解释",
+          "article_number": "第一百三十五条",
+          "similarity": 0.300288,
+          "bigram_overlap_count": 16,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:23219",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第二十六条",
+          "similarity": 0.29887,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:22973",
+          "law_title": "中华人民共和国行政复议法",
+          "article_number": "第二十四条",
+          "similarity": 0.296629,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:24531",
+          "law_title": "中华人民共和国防沙治沙法",
+          "article_number": "第四十六条",
+          "similarity": 0.288143,
+          "bigram_overlap_count": 7,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:22951",
+          "law_title": "中华人民共和国行政复议法",
+          "article_number": "第二条",
+          "similarity": 0.286493,
+          "bigram_overlap_count": 4,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:22968",
+          "law_title": "中华人民共和国行政复议法",
+          "article_number": "第十九条",
+          "similarity": 0.284058,
+          "bigram_overlap_count": 6,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:23227",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十四条",
+          "similarity": 0.61703,
+          "bigram_overlap_count": 36,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:24262",
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.32821,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15792",
+          "law_title": "中华人民共和国海事诉讼特别程序法",
+          "article_number": "第三条",
+          "similarity": 0.316233,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十四条",
+          "corpus_titles": [
+            "中华人民共和国行政诉讼法"
+          ],
+          "hit_position": 1,
+          "production_hit_position": 1,
+          "status": "hit"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:3dc3abd57c7381b488226cb4",
+      "returned": [
+        {
+          "record_id": "china-law:21383",
+          "law_title": "中华人民共和国突发事件应对法",
+          "article_number": "第七十三条",
+          "similarity": 0.349545,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:19373",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千一百六十五条",
+          "similarity": 0.344515,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:11992",
+          "law_title": "中华人民共和国村民委员会组织法",
+          "article_number": "第十八条",
+          "similarity": 0.342219,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:17062",
+          "law_title": "中华人民共和国消费者权益保护法",
+          "article_number": "第五十六条",
+          "similarity": 0.340614,
+          "bigram_overlap_count": 16,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15784",
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百一十七条",
+          "similarity": 0.339803,
+          "bigram_overlap_count": 5,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:847",
+          "law_title": "中华人民共和国人民警察法",
+          "article_number": "第六条",
+          "similarity": 0.339725,
+          "bigram_overlap_count": 17,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:26040",
+          "law_title": "全国人民代表大会常务委员会关于加强中央预算审查监督的决定",
+          "article_number": "条目一",
+          "similarity": 0.338469,
+          "bigram_overlap_count": 23,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:21019",
+          "law_title": "中华人民共和国种子法",
+          "article_number": "第七十二条",
+          "similarity": 0.334334,
+          "bigram_overlap_count": 21,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:26001",
+          "law_title": "全国人民代表大会常务委员会关于修改《中华人民共和国村民委员会组织法》的决定",
+          "article_number": "条目九",
+          "similarity": 0.332073,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:23564",
+          "law_title": "中华人民共和国证券法",
+          "article_number": "第八十条",
+          "similarity": 0.328083,
+          "bigram_overlap_count": 24,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:21383",
+          "law_title": "中华人民共和国突发事件应对法",
+          "article_number": "第七十三条",
+          "similarity": 0.349545,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:19373",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千一百六十五条",
+          "similarity": 0.344515,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:11992",
+          "law_title": "中华人民共和国村民委员会组织法",
+          "article_number": "第十八条",
+          "similarity": 0.342219,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "行政复议条例",
+          "article_number": "第三十四条",
+          "corpus_titles": [
+            "中华人民共和国行政复议法实施条例"
+          ],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "miss"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:c72b385805e2a7152c3d1767",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "商标法",
+          "article_number": "第五十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:2f0e98e3f7956d9e5f9158de",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "劳动教养试行办法",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:eeb28f3b4a79e88e43f8e39f",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "行政诉讼法",
+          "article_number": "第五十四条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:87c1fb5f4d81099666fe0659",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:93622ea54600df7216750beb",
+      "returned": [
+        {
+          "record_id": "china-law:1233",
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第十八条",
+          "similarity": 0.280386,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:1218",
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第三条",
+          "similarity": 0.264119,
+          "bigram_overlap_count": 12,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:5470",
+          "law_title": "中华人民共和国动物防疫法",
+          "article_number": "第三十条",
+          "similarity": 0.235123,
+          "bigram_overlap_count": 7,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:7476",
+          "law_title": "中华人民共和国国家公园法",
+          "article_number": "第六条",
+          "similarity": 0.222744,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:11772",
+          "law_title": "中华人民共和国期货和衍生品法",
+          "article_number": "第八十五条",
+          "similarity": 0.22248,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:24151",
+          "law_title": "中华人民共和国邮政法",
+          "article_number": "第三十九条",
+          "similarity": 0.222166,
+          "bigram_overlap_count": 9,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:6501",
+          "law_title": "中华人民共和国反洗钱法",
+          "article_number": "第十八条",
+          "similarity": 0.219918,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:3318",
+          "law_title": "中华人民共和国关税法",
+          "article_number": "第二十四条",
+          "similarity": 0.214208,
+          "bigram_overlap_count": 7,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:19813",
+          "law_title": "中华人民共和国畜牧法",
+          "article_number": "第十六条",
+          "similarity": 0.212841,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:24542",
+          "law_title": "中华人民共和国防洪法",
+          "article_number": "第十条",
+          "similarity": 0.210514,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:1233",
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第十八条",
+          "similarity": 0.280386,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:1218",
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第三条",
+          "similarity": 0.264119,
+          "bigram_overlap_count": 12,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:5470",
+          "law_title": "中华人民共和国动物防疫法",
+          "article_number": "第三十条",
+          "similarity": 0.235123,
+          "bigram_overlap_count": 7,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "价格法",
+          "article_number": "第18条",
+          "corpus_titles": [
+            "中华人民共和国价格法"
+          ],
+          "hit_position": 1,
+          "production_hit_position": 1,
+          "status": "hit"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:f97312af0f68cc6608b69f41",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:9a83556e02b63afa0f847ee9",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "教育法",
+          "article_number": "第四十二条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:ffa72263a1df89faf77f45fb",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+          "article_number": "第七条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:77fe234bd1d19c3f0448e7d1",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "公安机关录用人民警察体检项目和标准",
+          "article_number": "第二十一条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:c4cdddeed9f9b715ef8ee4cc",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "关于执行《中华人民共和国行政诉讼法》若干问题的解释",
+          "article_number": "第44条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:1fc1bf9b74019915aaa3e1b6",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第四十一条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:cfed5784fe853fa5165b158c",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "行政诉讼法",
+          "article_number": "第四十一条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:1af98bf7604517354d13e233",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第十六条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:fb13aad15381bdbde6e69355",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "政府信息公开条例",
+          "article_number": "第十三条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+      "returned": [
+        {
+          "record_id": "china-law:17496",
+          "law_title": "中华人民共和国湿地保护法",
+          "article_number": "第二条",
+          "similarity": 0.429822,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:23564",
+          "law_title": "中华人民共和国证券法",
+          "article_number": "第八十条",
+          "similarity": 0.420055,
+          "bigram_overlap_count": 33,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:25173",
+          "law_title": "中华人民共和国领海及毗连区法",
+          "article_number": "第十四条",
+          "similarity": 0.401427,
+          "bigram_overlap_count": 18,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:15784",
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百一十七条",
+          "similarity": 0.396325,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:17062",
+          "law_title": "中华人民共和国消费者权益保护法",
+          "article_number": "第五十六条",
+          "similarity": 0.391888,
+          "bigram_overlap_count": 35,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:14889",
+          "law_title": "中华人民共和国气象法",
+          "article_number": "第三十五条",
+          "similarity": 0.390218,
+          "bigram_overlap_count": 25,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:21383",
+          "law_title": "中华人民共和国突发事件应对法",
+          "article_number": "第七十三条",
+          "similarity": 0.386348,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:6589",
+          "law_title": "中华人民共和国反电信网络诈骗法",
+          "article_number": "第四十一条",
+          "similarity": 0.386195,
+          "bigram_overlap_count": 17,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:23578",
+          "law_title": "中华人民共和国证券法",
+          "article_number": "第九十四条",
+          "similarity": 0.385654,
+          "bigram_overlap_count": 25,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:19104",
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第八百九十五条",
+          "similarity": 0.384499,
+          "bigram_overlap_count": 19,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "production_returned": [
+        {
+          "record_id": "china-law:17496",
+          "law_title": "中华人民共和国湿地保护法",
+          "article_number": "第二条",
+          "similarity": 0.429822,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:23564",
+          "law_title": "中华人民共和国证券法",
+          "article_number": "第八十条",
+          "similarity": 0.420055,
+          "bigram_overlap_count": 33,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        },
+        {
+          "record_id": "china-law:25173",
+          "law_title": "中华人民共和国领海及毗连区法",
+          "article_number": "第十四条",
+          "similarity": 0.401427,
+          "bigram_overlap_count": 18,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "66006a345846eb24fdf8c0fd52f36bdb8f0c90a5d8d8b5430fef0ac5a0f7d7bb"
+        }
+      ],
+      "expected": [
+        {
+          "law_title": "中华人民共和国发票管理办法",
+          "article_number": "第二十二条",
+          "corpus_titles": [
+            "中华人民共和国发票管理办法"
+          ],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "miss"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:50d189a4b0e28a77aaa5aafc",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第十三条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:1e2435f57a766d31717ff02b",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    },
+    {
+      "id": "reverse:case:703df92b2884141bf872c12f",
+      "returned": [],
+      "production_returned": [],
+      "expected": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "corpus_titles": [],
+          "hit_position": null,
+          "production_hit_position": null,
+          "status": "not_in_corpus"
+        }
+      ]
+    }
+  ],
+  "citation_inventory": {
+    "cases": 417,
+    "cases_with_citations": 391,
+    "citation_occurrences": 2981,
+    "raw_cited_titles": 570,
+    "ambiguous_occurrences": 94,
+    "selection_candidates": 390,
+    "unmatched_raw_titles": 437,
+    "unmatched_occurrences": 1220,
+    "matched_occurrences": 1761,
+    "most_frequent_unmatched": [
+      [
+        "最高人民法院关于执行〈中华人民共和国行政诉讼法〉若干问题的解释",
+        62
+      ],
+      [
+        "关于执行〈中华人民共和国行政诉讼法〉若干问题的解释",
+        44
+      ],
+      [
+        "关于执行＜中华人民共和国行政诉讼法＞若干问题的解释",
+        29
+      ],
+      [
+        "最高人民法院关于执行＜中华人民共和国行政诉讼法＞若干问题的解释",
+        24
+      ],
+      [
+        "中华人民共和国学位条例",
+        18
+      ],
+      [
+        "中德议定书",
+        17
+      ],
+      [
+        "道路交通事故处理办法",
+        15
+      ],
+      [
+        "中华人民共和国治安管理处罚条例",
+        14
+      ],
+      [
+        "合同法",
+        14
+      ],
+      [
+        "最高人民法院关于执行若干问题的解释",
+        13
+      ],
+      [
+        "13号令",
+        13
+      ],
+      [
+        "城市房屋拆迁管理条例",
+        12
+      ],
+      [
+        "条例",
+        12
+      ],
+      [
+        "最高人民法院关于适用<中华人民共和国行政诉讼法>若干问题的解释",
+        12
+      ],
+      [
+        "中华人民共和国道路交通管理条例",
+        11
+      ]
+    ]
+  },
+  "method": {
+    "retriever": "LawRetriever.search; W26 top-10 ranking and separate production top-3 call",
+    "ranking_ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "case_selection": "sha256(case record_id) ascending; first unambiguous citation per case; full containing line",
+    "case_input_sha256": "957b203a2008fefc7e85e03dbe6acc28fb308edb7fb9049445401d4a9ef7583a",
+    "probe_corpus_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "index_open": "isolated copy of existing snapshot"
+  },
+  "limits": [
+    "覆盖率按期望对计，未入语料只记 not_in_corpus；召回仅对语料内期望。",
+    "案例段落保留引用，属自监督样本。候选法条不等于适用法条。"
+  ],
+  "gold_sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+  "alias_table": {
+    "version": "w28-20261110-v1",
+    "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690"
+  },
+  "code_sha256": {
+    "src/rag/index.py": "33136b54f5bb61192cc92195a8a02ce9a18668aa5360d3ce1d2e0ef2559ea1e7",
+    "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+    "src/data_loader/preprocess.py": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+    "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c"
+  },
+  "citation_map": {
+    "version": "w29-20261110-v1",
+    "as_of": "2026-11-01",
+    "sha256": "214d206a4a646a81d87e53b57a75fd34a4984543916e4ca46dccd20924f812a8"
+  },
+  "version": "w29-20261110-v1",
+  "sources": {
+    "gold": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+    "aliases": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690",
+    "citation_map": "214d206a4a646a81d87e53b57a75fd34a4984543916e4ca46dccd20924f812a8",
+    "laws": "d21b3490fd337bb42da6663a57d8ae4fee1380f730f9f120ea0c14f230afa012",
+    "cases": "957b203a2008fefc7e85e03dbe6acc28fb308edb7fb9049445401d4a9ef7583a"
+  },
+  "baseline": {
+    "sha256": "89882b888f8897ebdccd4dcaa82ac4d703804bb447819becd347afdab93752c5",
+    "frozen": {
+      "version": "w28-v1",
+      "identity": {
+        "gold_sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+        "alias_table": {
+          "version": "w28-20261110-v1",
+          "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690"
+        },
+        "as_of": "2026-11-01"
+      },
+      "metrics": {
+        "coverage": 0.5636363636363636,
+        "hit_at_1": 0.12903225806451613,
+        "hit_at_3": 0.16129032258064516,
+        "hit_at_5": 0.16129032258064516,
+        "hit_at_10": 0.16129032258064516,
+        "mrr": 0.14516129032258066,
+        "production_hit_at_3": 0.16129032258064516,
+        "self_retrieval": 1.0
+      },
+      "indexed_count": 23160,
+      "index_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+      "corpus_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 31,
+        "expected_articles_missing": 24,
+        "coverage_rate": 0.5636363636363636
+      },
+      "recall": {
+        "judged_pairs": 31,
+        "hit_at_1": 4,
+        "hit_at_3": 5,
+        "hit_at_5": 5,
+        "hit_at_10": 5,
+        "recall_at_1": 0.12903225806451613,
+        "recall_at_3": 0.16129032258064516,
+        "recall_at_5": 0.16129032258064516,
+        "recall_at_10": 0.16129032258064516,
+        "mrr": 0.14516129032258066,
+        "production_top_k": 3,
+        "production_hit_at_3": 5,
+        "production_recall_at_3": 0.16129032258064516
+      },
+      "reason": "W26 查询增加 30 对反向案例并采用显式标题别名，重新冻结 W28 分母。"
+    },
+    "comparison": {
+      "coverage": {
+        "frozen": 0.5636363636363636,
+        "observed": 0.12727272727272726,
+        "passed": false
+      },
+      "hit_at_1": {
+        "frozen": 0.12903225806451613,
+        "observed": 0.2857142857142857,
+        "passed": true
+      },
+      "hit_at_3": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.2857142857142857,
+        "passed": true
+      },
+      "hit_at_5": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.2857142857142857,
+        "passed": true
+      },
+      "hit_at_10": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.42857142857142855,
+        "passed": true
+      },
+      "mrr": {
+        "frozen": 0.14516129032258066,
+        "observed": 0.3095238095238096,
+        "passed": true
+      },
+      "production_hit_at_3": {
+        "frozen": 0.16129032258064516,
+        "observed": 0.2857142857142857,
+        "passed": true
+      },
+      "self_retrieval": {
+        "frozen": 1.0,
+        "observed": 0.3333333333333333,
+        "passed": false
+      }
+    },
+    "passed": false
+  }
+}

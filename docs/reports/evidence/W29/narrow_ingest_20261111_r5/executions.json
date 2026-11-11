@@ -1,0 +1,55 @@
+{
+  "version": "w29-narrow-20261111-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T23:07:23+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:/Yuki/logs/w29_narrow_20261111/archive_first.py",
+      "sha256": "e054a450b7b3a45bf981e686422ed1da2b31d466e4da31f796e3b8844d7f35d9"
+    },
+    "selection": {
+      "path": ".runtime/w29/narrow-20261111-r5-evidence/selection.json",
+      "sha256": "06e75c04def2d67ad29b5d6001457c6b8a70444d8bdc31e09b75a8baca554904"
+    }
+  },
+  "executions": {
+    "B_prepare": {
+      "source": {
+        "path": "D:/Yuki/logs/w29_narrow_20261111/B_prepare.run.json",
+        "sha256": "ad7348fc2ee687fcf6d0fcbfcd07e21965695b152c4c87ab4d64bc66ea16b22f"
+      },
+      "result": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/w29_narrow_ingest.py",
+          "prepare",
+          "--workspace",
+          ".runtime/w29/narrow-20261111-r5",
+          "--evidence",
+          ".runtime/w29/narrow-20261111-r5-evidence"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 29.012
+      }
+    },
+    "B_run": {
+      "source": {
+        "path": "D:/Yuki/logs/w29_narrow_20261111/B_run.run.json",
+        "sha256": "02548f6b71a5bf303f00f816c9923c7d30da1e09ee4f82cbba14eb102426d3ea"
+      },
+      "result": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/w29_narrow_ingest.py",
+          "run",
+          "--evidence",
+          ".runtime/w29/narrow-20261111-r5-evidence"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 163.926
+      }
+    }
+  }
+}

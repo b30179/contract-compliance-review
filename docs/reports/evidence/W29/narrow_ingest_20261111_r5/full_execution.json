@@ -1,0 +1,29 @@
+{
+  "version": "w29-narrow-20261111-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T23:01:18+08:00",
+  "sources": {
+    "generator": {
+      "path": "scripts/w29_narrow_ingest.py",
+      "sha256": "65298ffc0a7b97c8523fbaada7613d2ec45d43c92fda3ce302fc2e82e4651c15"
+    },
+    "log": {
+      "path": ".runtime/w29/narrow-20261111-r5-evidence/full_native.log",
+      "sha256": "04f520e95686de478f5b07e433bb2310b96683fe59bfb4afc6f04a9fa446e8c8"
+    }
+  },
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\scripts\\w29_narrow_ingest.py",
+    "build-worker",
+    "--laws",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl",
+    "--index-root",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w29/narrow-20261111-r5/indexes",
+    "--profile",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w29/narrow-20261111-r5-evidence/full_profile.json"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 26.831
+}
