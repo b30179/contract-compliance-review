@@ -1,0 +1,51 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:27:10+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/archive_b_results.py",
+      "sha256": "cfe1e2487b8a9f0e01072f2c235d5f7d1c61204882cc908b70dd0eb1f331e490"
+    },
+    "B_ingest_fresh3": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_ingest_fresh3.run.json",
+      "sha256": "534c71dd5339a355f7083cd49440c4ee05cf5a7c31d36991ae878da060648344"
+    },
+    "B_ingest_latest4": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_ingest_latest4.run.json",
+      "sha256": "0c67d2738f21b225c1608bf4df80f7e8e418e6808b25bc62ddef815d14da38f4"
+    }
+  },
+  "executions": {
+    "B_ingest_fresh3": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w29_regulation_ingest.py",
+        "--collector-root",
+        ".runtime/w29/source-checkpoint-20261111-r2",
+        "--workspace",
+        ".runtime/w29/ingest-20261111-r3",
+        "--evidence",
+        ".runtime/w29/ingest-20261111-r3-evidence"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 8407.151
+    },
+    "B_ingest_latest4": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:/Yuki/logs/w29_codex_20261110/ingest_latest_checkpoint.py",
+        "--collector-root",
+        ".runtime/w29/source-checkpoint-20261111-r4",
+        "--workspace",
+        ".runtime/w29/ingest-20261111-r4",
+        "--evidence",
+        ".runtime/w29/ingest-20261111-r4-evidence"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 542.7
+    }
+  }
+}

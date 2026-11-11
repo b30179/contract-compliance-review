@@ -1,0 +1,1627 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:27:10+08:00",
+  "sources": {
+    "initial": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_collection.json",
+      "sha256": "3ae710f8b35313f9df08c42875f047ecd9c39ebc25426eceb329ac25a0a76ffe",
+      "generator": "D:/Yuki/logs/w29_codex_20261110/collect_current.py",
+      "script_sha256": "337d780eb2be05346f3f1d6b5e97f3fd7437203563467b40d45da116627665c2"
+    },
+    "retry": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_collection_retry.json",
+      "sha256": "f8462d02d724401b57f8979380db5645200cc178898c92381d72a45ff5de9f14",
+      "generator": "D:/Yuki/logs/w29_codex_20261110/collect_current_retry.py",
+      "script_sha256": "29e19d5ee638bfe7b971a437ee15110fb6695aae66761e306f96ffec72df9e44"
+    },
+    "legacy": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_collection_legacy.json",
+      "sha256": "aea235a1bbcab8ca0597e6abc1ee7002c72f4a1bafc8ebcc4a43204b6df0df4b",
+      "generator": "D:/Yuki/logs/w29_codex_20261110/collect_current_legacy.py",
+      "script_sha256": "aa59766b60029afeae15c32ee57e3816c114f66059fa7bfaccf34a3a227678f1"
+    },
+    "flk_current_20261110": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_20261110/manifest.json",
+      "sha256": "66ce792aa7783bf8270c058ab36c8cd274b56bd3d43bb515ef068712a0da86e8"
+    },
+    "flk_current_w29_20261110": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_20261110/manifest.json",
+      "sha256": "505ca6f39358fa2033f9f94cda045740f47ae5d6a0ebbdd295674602ecc68feb"
+    },
+    "flk_current_w29_legacy_20261110": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_legacy_20261110/manifest.json",
+      "sha256": "5e622e5c5c1fc1679d961df1ad9218a1e8fb033a755eba343bf021a291e467f7"
+    },
+    "legacy_converter": {
+      "path": "C:/Program Files/Microsoft Office/root/Office16/Wordconv.exe",
+      "sha256": "95036e83d47945b36f22a51d0718ba4c1df80da0969ef7a0109f96b4b5f6c0e5"
+    },
+    "lending_query": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_collection_lending.json",
+      "sha256": "b56b008193e46603292b27049b5571678e5c7d6b2bef04a7e54307858274ea74",
+      "generator": "D:/Yuki/logs/w29_codex_20261110/collect_current_legacy.py (单标题复核)"
+    },
+    "cancelled_first_index_run": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_ingest.run.json",
+      "sha256": "f9d45d3b8273682990766286d19b5e42466e15d6db4a5e8613d945db0663d1a3"
+    },
+    "flk_current_w29_lending_20261111": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_lending_20261111/manifest.json",
+      "sha256": "0f1bcd37552fee516c291c03f39b5badb098592296b67dadca2ae4d09e093537"
+    },
+    "interrupted_r2_execution": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_ingest_r2.run.json",
+      "sha256": "42803d2a41c2e850782170cfb3f52acedea291f17026efd26be94aad89e144de"
+    },
+    "resume_validation": {
+      "path": ".runtime/w29/ingest-20261111-r2-resumed-evidence/validation.json",
+      "sha256": "3faf47f7993af0d83d39a8bf6494f9f5146b7fd9798a408ef0cd9d5a3a0e3516"
+    },
+    "interrupted_resume": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_ingest_resume.run.json",
+      "sha256": "185d7ddd9b048f52299b7194f6aa8a525d0b616e38f1325e3d4abcbc80930069"
+    },
+    "independent_launcher": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/launch_breakaway.py",
+      "sha256": "31e33502f3152dfa547f49a7eecb8af512a3d8da8bce2eeb3403b85694457133"
+    },
+    "launch_probe": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/breakaway_probe.json",
+      "sha256": "f167ee679dd886931fdfd9383cd08c4b239b070b78b1992e0a830612969e1e82"
+    },
+    "failed_native_resume": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_ingest_resume2.run.json",
+      "sha256": "3230aa9c1d62e62eddd854eb8da77d8dbc1d21541d06a593bcef4f4db7fcbcf9"
+    },
+    "ingestion_controller": {
+      "path": "scripts/w29_regulation_ingest.py",
+      "sha256": "e5ff4bdd48b45f55e1e9140eec7a971a661ba6c7e77ecb17b978ed0ed5a84572"
+    },
+    "index_stager": {
+      "path": "scripts/w28_regulation_ingest.py",
+      "sha256": "7badda01f5492d229b5db5c328ee2440677d340736ee59550e0453c5976a6e76"
+    },
+    "latest_regression": {
+      "path": ".runtime/w29/ingest-20261111-r3-evidence/validation.json",
+      "sha256": "32b11c7edddfb8c666d05dcbd4c42ceeca33f2b267df227f1c64559d1b1fb266"
+    },
+    "archiver": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/archive_b_results.py",
+      "sha256": "cfe1e2487b8a9f0e01072f2c235d5f7d1c61204882cc908b70dd0eb1f331e490"
+    },
+    "current_checkpoint": {
+      "path": ".runtime/w29/source-checkpoint-20261111-r4/checkpoint.json",
+      "sha256": "093ba4373ebecb4339e1481775a0a290fa349e23adfe5cc9b8b38f89b43776e5"
+    },
+    "completed_seed": {
+      "path": ".runtime/w29/ingest-20261111-r4-evidence/completed-seed.json",
+      "sha256": "1a7c2e01411f19d7a358a596ccdb63377496059083927800940549d83956b0d1"
+    },
+    "measured_result": {
+      "path": ".runtime/w29/ingest-20261111-r4-evidence/checks.json",
+      "sha256": "1916d713b6938df5ed23a750b47488b697efe2625d9c05cbe4cecfb169a138ab"
+    }
+  },
+  "runs": {
+    "initial": {
+      "as_of": "2026-11-01",
+      "started_at": "2026-11-11T00:20:14+08:00",
+      "endpoint": "https://flk.npc.gov.cn/law-search/search/list",
+      "targets": 54,
+      "results": [
+        {
+          "title": "中华人民共和国专利法",
+          "api_total": 2842,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808081752b7d430175e4651cbd1547",
+              "gbrq": "2020-10-17",
+              "sxrq": "2021-06-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf66c9d03e3",
+              "gbrq": "2008-12-27",
+              "sxrq": "2009-10-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808081752b7d430175e4651cbd1547",
+            "gbrq": "2020-10-17",
+            "sxrq": "2021-06-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 83,
+          "docx_sha256": "ae7a1b8c42b9b240ceec46f1a638fadc83588d4554536005c857e91e17618d3a"
+        },
+        {
+          "title": "中华人民共和国公司法",
+          "api_total": 2842,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff8081818c9108eb018cb6922f750c07",
+              "gbrq": "2023-12-29",
+              "sxrq": "2024-07-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "ff8080816f135f46016f1cc98ad81134",
+              "gbrq": "2018-10-26",
+              "sxrq": "2018-10-26",
+              "sxx": 2
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf76abb070d",
+              "gbrq": "2013-12-28",
+              "sxrq": "2014-03-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff8081818c9108eb018cb6922f750c07",
+            "gbrq": "2023-12-29",
+            "sxrq": "2024-07-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 267,
+          "docx_sha256": "a78e7a25c9469c90957d697152c2a83c47892ccde6319e86a5d6ab8f6187e5ce"
+        },
+        {
+          "title": "中华人民共和国农村土地承包法",
+          "api_total": 2864,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff8080816f135f46016f2104531f1774",
+              "gbrq": "2018-12-29",
+              "sxrq": "2019-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf6827f0447",
+              "gbrq": "2009-08-27",
+              "sxrq": "2009-08-27",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff8080816f135f46016f2104531f1774",
+            "gbrq": "2018-12-29",
+            "sxrq": "2019-01-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 71,
+          "docx_sha256": "bb4f6f741d7246f1478b10bf0c6c5ee0d9c59523552eccdd38b8fc0ec84d261b"
+        },
+        {
+          "title": "中华人民共和国商标法",
+          "api_total": 2844,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "95bb747db54e419184eff06546515826",
+              "gbrq": "2026-06-26",
+              "sxrq": "2027-01-01",
+              "sxx": 4
+            },
+            {
+              "bbbs": "ff8080816f135f46016f217645451b35",
+              "gbrq": "2019-04-23",
+              "sxrq": "2019-11-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf75eed06e5",
+              "gbrq": "2013-08-30",
+              "sxrq": "2014-05-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff8080816f135f46016f217645451b35",
+            "gbrq": "2019-04-23",
+            "sxrq": "2019-11-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 74,
+          "docx_sha256": "e23d0ed0020d3d701ea2cab730e776321d7fb9780bdcc7321312c5828b9e05b1"
+        },
+        {
+          "title": "中华人民共和国海商法",
+          "api_total": 2842,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "1349e6aadd4947fe83ff811739825d3c",
+              "gbrq": "2025-10-28",
+              "sxrq": "2026-05-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf5cb610159",
+              "gbrq": "1992-11-07",
+              "sxrq": "1993-07-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "1349e6aadd4947fe83ff811739825d3c",
+            "gbrq": "2025-10-28",
+            "sxrq": "2026-05-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 311,
+          "docx_sha256": "f217c7e2fb501dec94d67271dd3f976e1bf8d877b53f48b23a044608510072c6"
+        },
+        {
+          "title": "中华人民共和国电子签名法",
+          "api_total": 2842,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff8080816f135f46016f2163e4261aa1",
+              "gbrq": "2019-04-23",
+              "sxrq": "2019-04-23",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf7b29607d5",
+              "gbrq": "2015-04-24",
+              "sxrq": "2015-04-24",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff8080816f135f46016f2163e4261aa1",
+            "gbrq": "2019-04-23",
+            "sxrq": "2019-04-23",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 37,
+          "docx_sha256": "00ed82344eb2d0c36615c6fa82e7a9c55004735e73d328141a500c2287dda82b"
+        },
+        {
+          "title": "中华人民共和国著作权法",
+          "api_total": 2842,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808081752b7d430175e4766bab1557",
+              "gbrq": "2020-11-11",
+              "sxrq": "2021-06-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf70bc70587",
+              "gbrq": "2010-02-26",
+              "sxrq": "2010-04-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808081752b7d430175e4766bab1557",
+            "gbrq": "2020-11-11",
+            "sxrq": "2021-06-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 68,
+          "docx_sha256": "d74b1981a155b3354c78f7e2e2fa5a8d29bb41bb77410cd8aac7150cc8477ca5"
+        },
+        {
+          "title": "中华人民共和国证券法",
+          "api_total": 2842,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff80808171e9e18101727e32b94d7de6",
+              "gbrq": "2019-12-28",
+              "sxrq": "2020-03-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c909fdd678bf17901678bf77544073f",
+              "gbrq": "2014-08-31",
+              "sxrq": "2014-08-31",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff80808171e9e18101727e32b94d7de6",
+            "gbrq": "2019-12-28",
+            "sxrq": "2020-03-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 227,
+          "docx_sha256": "ca2b54b361d05f319d5fb735a611fd6ceedc0a34d401d580872bfb26ccc3e46b"
+        },
+        {
+          "title": "全国污染源普查条例",
+          "api_total": 24190,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff8081819ff54ab801a0ae8cb4462d0e",
+              "gbrq": "2026-08-08",
+              "sxrq": "2026-08-15",
+              "sxx": 3
+            },
+            {
+              "bbbs": "ff8080816f3e98bd016f4207c80f0337",
+              "gbrq": "2019-03-02",
+              "sxrq": null,
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff8081819ff54ab801a0ae8cb4462d0e",
+            "gbrq": "2026-08-08",
+            "sxrq": "2026-08-15",
+            "sxx": 3
+          },
+          "status": "already_in_input_manifest"
+        },
+        {
+          "title": "最高人民法院、最高人民检察院关于办理妨害信用卡管理刑事案件具体应用法律若干问题的解释",
+          "api_total": 12375,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffb0c10015ffb55f411032e",
+              "gbrq": "2009-12-03",
+              "sxrq": "2009-12-16",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院、最高人民检察院关于检察公益诉讼案件适用法律若干问题的解释",
+          "api_total": 4414,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b1b559001b98",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c90e5ba65c68cf70167f2e1fbaa500f",
+              "gbrq": "2018-03-01",
+              "sxrq": "2018-03-02",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b1b559001b98",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于产业工会、基层工会是否具备社团法人资格和工会经费集中户可否冻结划拨问题的批复",
+          "api_total": 6217,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffff9500160007d27fc07a1",
+              "gbrq": "1997-05-16",
+              "sxrq": "1997-05-16",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于产品侵权案件的受害人能否以产品的商标所有人为被告提起民事诉讼的批复",
+          "api_total": 4554,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0e06b071912",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160007aed85075e",
+              "gbrq": "2002-07-11",
+              "sxrq": "2002-07-28",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0e06b071912",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于人民法院受理申请承认外国法院离婚判决案件有关问题的规定",
+          "api_total": 5839,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b101e79619c9",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e46000e279016001752b790511",
+              "gbrq": "2000-02-29",
+              "sxrq": "2000-03-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b101e79619c9",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于人民法院民事调解工作若干问题的规定",
+          "api_total": 6305,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0ffcd7a1965",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e46000e2790160016b8f350446",
+              "gbrq": "2004-09-16",
+              "sxrq": "2004-11-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0ffcd7a1965",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于依据国际公约和双边司法协助条约办理民商事案件司法文书送达和调查取证司法协助请求的规定",
+          "api_total": 7162,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b1b091a01b62",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e46005230d0160054742030008",
+              "gbrq": "2013-04-07",
+              "sxrq": "2013-05-02",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b1b091a01b62",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于债务人在约定的期限届满后未履行债务而出具没有还款日期的欠款条诉讼时效期间应从何时开始计算问题的批复",
+          "api_total": 4436,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0a9a81f18c0",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffb0c10015ffb3e5fdc01c0",
+              "gbrq": "1994-03-26",
+              "sxrq": "1994-03-26",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0a9a81f18c0",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于印发《关于审理铁路运输损害赔偿案件若干问题的解释》的通知",
+          "api_total": 4416,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffb5c4c015ffb8058230341",
+              "gbrq": "1994-10-27",
+              "sxrq": "1994-10-27",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于国有土地开荒后用于农耕的土地使用权转让合同纠纷案件如何适用法律问题的批复",
+          "api_total": 4534,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df6140179aba907b0179b",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160009ea90009c0",
+              "gbrq": "2012-09-04",
+              "sxrq": "2012-11-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df6140179aba907b0179b",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于在审理经济纠纷案件中涉及经济犯罪嫌疑若干问题的规定",
+          "api_total": 6632,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df6140179b0a8a0272bec",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160006045a90558",
+              "gbrq": "1998-04-21",
+              "sxrq": "1998-04-29",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df6140179b0a8a0272bec",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+          "api_total": 6878,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0a7f8d31899",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffb5c4c015ffb6aa3850159",
+              "gbrq": "2003-06-25",
+              "sxrq": "2003-07-09",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0a7f8d31899",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+          "api_total": 4414,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b09685cf1802",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffbbe41015ffc930fda0ffd",
+              "gbrq": "2012-05-10",
+              "sxrq": "2012-07-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b09685cf1802",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理侵犯植物新品种权纠纷案件具体应用法律问题的若干规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理利用信息网络侵害人身权益民事纠纷案件适用法律若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理医疗损害责任纠纷案件适用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理商品房买卖合同纠纷案件适用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理城镇房屋租赁合同纠纷案件具体应用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理建筑物区分所有权纠纷案件具体应用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理旅游纠纷案件适用法律若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理民事级别管辖异议案件若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理海洋自然资源与生态环境损害赔偿纠纷案件若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理消费民事公益诉讼案件适用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理涉及公证活动相关民事案件的若干规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理涉及农村土地承包纠纷案件适用法律问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理涉及农村土地承包经营纠纷调解仲裁案件适用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理涉及国有土地使用权合同纠纷案件适用法律问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理物业服务纠纷案件具体应用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理环境民事公益诉讼案件适用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理融资租赁合同纠纷案件适用法律问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理非法行医刑事案件具体应用法律若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于对与证券交易所监管职能相关的诉讼案件管辖与受理问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于当事人申请承认澳大利亚法院出具的离婚证明书人民法院应否受理问题的批复",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于涉外民商事案件诉讼管辖若干问题的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于确定民事侵权精神损害赔偿责任若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于诉讼代理人查阅民事案件材料的规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于适用《中华人民共和国民事诉讼法》审判监督程序若干问题的解释",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于适用简易程序审理民事案件的若干规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院关于限制被执行人高消费的若干规定",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院印发《关于中国公民申请承认外国法院离婚判决程序问题的规定》的通知",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院印发《关于人民法院扣押铁路运输货物若干问题的规定》的通知",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        },
+        {
+          "title": "最高人民法院印发《关于审理船舶碰撞和触碰案件财产损害赔偿的规定》的通知",
+          "status": "failed",
+          "error": {
+            "type": "JSONDecodeError",
+            "stage": "query"
+          }
+        }
+      ],
+      "finished_at": "2026-11-11T00:21:57+08:00",
+      "documents": 8,
+      "articles": 1138,
+      "status_counts": {
+        "collected": 8,
+        "already_in_input_manifest": 1,
+        "no_eligible_exact_match_in_response": 3,
+        "failed": 42
+      }
+    },
+    "retry": {
+      "as_of": "2026-11-01",
+      "started_at": "2026-11-11T00:28:44+08:00",
+      "endpoint": "https://flk.npc.gov.cn/law-search/search/list",
+      "targets": 15,
+      "results": [
+        {
+          "title": "最高人民法院、最高人民检察院关于检察公益诉讼案件适用法律若干问题的解释",
+          "api_total": 4414,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b1b559001b98",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c90e5ba65c68cf70167f2e1fbaa500f",
+              "gbrq": "2018-03-01",
+              "sxrq": "2018-03-02",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b1b559001b98",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于产品侵权案件的受害人能否以产品的商标所有人为被告提起民事诉讼的批复",
+          "api_total": 4554,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0e06b071912",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160007aed85075e",
+              "gbrq": "2002-07-11",
+              "sxrq": "2002-07-28",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0e06b071912",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于人民法院受理申请承认外国法院离婚判决案件有关问题的规定",
+          "api_total": 5839,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b101e79619c9",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e46000e279016001752b790511",
+              "gbrq": "2000-02-29",
+              "sxrq": "2000-03-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b101e79619c9",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于债务人在约定的期限届满后未履行债务而出具没有还款日期的欠款条诉讼时效期间应从何时开始计算问题的批复",
+          "api_total": 4436,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0a9a81f18c0",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffb0c10015ffb3e5fdc01c0",
+              "gbrq": "1994-03-26",
+              "sxrq": "1994-03-26",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0a9a81f18c0",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于在审理经济纠纷案件中涉及经济犯罪嫌疑若干问题的规定",
+          "api_total": 6632,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df6140179b0a8a0272bec",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160006045a90558",
+              "gbrq": "1998-04-21",
+              "sxrq": "1998-04-29",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df6140179b0a8a0272bec",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "BadZipFile",
+            "stage": "download"
+          }
+        },
+        {
+          "title": "最高人民法院关于审理侵犯植物新品种权纠纷案件具体应用法律问题的若干规定",
+          "api_total": 5854,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e46000e27901600174703804fa",
+              "gbrq": "2007-01-12",
+              "sxrq": "2007-02-01",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于审理建筑物区分所有权纠纷案件具体应用法律若干问题的解释",
+          "api_total": 4575,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffff95001600018adb4004a",
+              "gbrq": "2009-05-14",
+              "sxrq": "2009-10-01",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于审理海洋自然资源与生态环境损害赔偿纠纷案件若干问题的规定",
+          "api_total": 6277,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "2c90e5bb65c68cfd0167f2e8d0464f48",
+              "gbrq": "2017-12-29",
+              "sxrq": "2018-01-15",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于审理物业服务纠纷案件具体应用法律若干问题的解释",
+          "api_total": 4589,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffbbe41015ffc5663180a5a",
+              "gbrq": "2009-05-15",
+              "sxrq": "2009-10-01",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于审理环境民事公益诉讼案件适用法律若干问题的解释",
+          "api_total": 4414,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df6140179b19c2f172ed4",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 2
+            },
+            {
+              "bbbs": "402881e45ffb0c10015ffb4ecb2502a0",
+              "gbrq": "2015-01-06",
+              "sxrq": "2015-01-07",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于审理非法行医刑事案件具体应用法律若干问题的解释",
+          "api_total": 4584,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffbbe41015ffc8c83e50f23",
+              "gbrq": "2008-04-29",
+              "sxrq": "2008-05-09",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院关于限制被执行人高消费的若干规定",
+          "api_total": 5814,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e46000e279016001cd68cf0ba1",
+              "gbrq": "2010-07-01",
+              "sxrq": "2010-10-01",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院印发《关于中国公民申请承认外国法院离婚判决程序问题的规定》的通知",
+          "api_total": 5866,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e46005230d01600571bf0003e0",
+              "gbrq": "1991-08-13",
+              "sxrq": "1991-08-13",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院印发《关于人民法院扣押铁路运输货物若干问题的规定》的通知",
+          "api_total": 5812,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e46005230d0160056ea29803ae",
+              "gbrq": "1997-04-22",
+              "sxrq": "1997-04-22",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        },
+        {
+          "title": "最高人民法院印发《关于审理船舶碰撞和触碰案件财产损害赔偿的规定》的通知",
+          "api_total": 7100,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "402881e45ffb0c10015ffb28dc700094",
+              "gbrq": "1995-08-18",
+              "sxrq": "1995-08-18",
+              "sxx": 2
+            }
+          ],
+          "status": "no_eligible_exact_match_in_response"
+        }
+      ],
+      "finished_at": "2026-11-11T00:29:20+08:00",
+      "documents": 0,
+      "articles": 0,
+      "status_counts": {
+        "failed": 5,
+        "no_eligible_exact_match_in_response": 10
+      }
+    },
+    "legacy": {
+      "as_of": "2026-11-01",
+      "started_at": "2026-11-11T00:30:44+08:00",
+      "endpoint": "https://flk.npc.gov.cn/law-search/search/list",
+      "targets": 5,
+      "results": [
+        {
+          "title": "最高人民法院、最高人民检察院关于检察公益诉讼案件适用法律若干问题的解释",
+          "api_total": 4414,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b1b559001b98",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "2c90e5ba65c68cf70167f2e1fbaa500f",
+              "gbrq": "2018-03-01",
+              "sxrq": "2018-03-02",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b1b559001b98",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 28,
+          "docx_sha256": "c435a1b2784165e52499a3d2dc7956f60f9c040d30c3f023a805faff40f6d439"
+        },
+        {
+          "title": "最高人民法院关于产品侵权案件的受害人能否以产品的商标所有人为被告提起民事诉讼的批复",
+          "api_total": 4554,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0e06b071912",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160007aed85075e",
+              "gbrq": "2002-07-11",
+              "sxrq": "2002-07-28",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0e06b071912",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "stage": "download",
+            "reason": "docx 无可定位的条文排版"
+          }
+        },
+        {
+          "title": "最高人民法院关于人民法院受理申请承认外国法院离婚判决案件有关问题的规定",
+          "api_total": 5839,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799def980179b101e79619c9",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e46000e279016001752b790511",
+              "gbrq": "2000-02-29",
+              "sxrq": "2000-03-01",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799def980179b101e79619c9",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "stage": "download",
+            "reason": "docx 无可定位的条文排版"
+          }
+        },
+        {
+          "title": "最高人民法院关于债务人在约定的期限届满后未履行债务而出具没有还款日期的欠款条诉讼时效期间应从何时开始计算问题的批复",
+          "api_total": 4436,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df4000179b0a9a81f18c0",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffb0c10015ffb3e5fdc01c0",
+              "gbrq": "1994-03-26",
+              "sxrq": "1994-03-26",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df4000179b0a9a81f18c0",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "failed",
+          "error": {
+            "type": "ValueError",
+            "stage": "download",
+            "reason": "docx 无可定位的条文排版"
+          }
+        },
+        {
+          "title": "最高人民法院关于在审理经济纠纷案件中涉及经济犯罪嫌疑若干问题的规定",
+          "api_total": 6632,
+          "returned": 50,
+          "exact_versions": [
+            {
+              "bbbs": "ff808181799df6140179b0a8a0272bec",
+              "gbrq": "2020-12-29",
+              "sxrq": "2021-01-01",
+              "sxx": 3
+            },
+            {
+              "bbbs": "402881e45ffff9500160006045a90558",
+              "gbrq": "1998-04-21",
+              "sxrq": "1998-04-29",
+              "sxx": 2
+            }
+          ],
+          "selected": {
+            "bbbs": "ff808181799df6140179b0a8a0272bec",
+            "gbrq": "2020-12-29",
+            "sxrq": "2021-01-01",
+            "sxx": 3
+          },
+          "status": "collected",
+          "articles": 13,
+          "docx_sha256": "3f527360ca0bbc43bfb9e210998cf89403f1bb30e9b9d1feaefc4a25ff3477ab"
+        }
+      ],
+      "finished_at": "2026-11-11T00:31:53+08:00",
+      "documents": 2,
+      "articles": 41,
+      "status_counts": {
+        "collected": 2,
+        "failed": 3
+      }
+    },
+    "lending": {
+      "title": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+      "versions": [
+        {
+          "bbbs": "ff808181799df4000179b0988b7717e5",
+          "sxx": 3,
+          "gbrq": "2020-12-29",
+          "sxrq": "2021-01-01"
+        },
+        {
+          "bbbs": "ff808081777d07c50177cce88baf5392",
+          "sxx": 2,
+          "gbrq": "2020-08-19",
+          "sxrq": "2020-08-20"
+        },
+        {
+          "bbbs": "402881e45ffb5c4c015ffb745f03024e",
+          "sxx": 2,
+          "gbrq": "2015-08-06",
+          "sxrq": "2015-09-01"
+        }
+      ],
+      "admitted": {
+        "title": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+        "flxz": "司法解释",
+        "gbrq": "2020-12-29",
+        "sxrq": "2021-01-01",
+        "sxx": 3,
+        "zdjg": "最高人民法院",
+        "bbbs": "ff808181799df4000179b0988b7717e5",
+        "articles": 32,
+        "sha256": "283d00c79b8adc909166ec06f926dab96177f4cbfada02d3c5b5b0fa760fd204"
+      },
+      "normalized_articles": 31,
+      "collected_at": "2026-11-11T00:38:14+08:00"
+    }
+  },
+  "legacy_conversion": [
+    {
+      "source_id": "ff808181799def980179b101e79619c9",
+      "original": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799def980179b101e79619c9.doc",
+        "sha256": "6b40a6031125c07f6dce6d3a2b1d5e1d4526e98120fc3864254c831d68f095e0"
+      },
+      "conversion": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799def980179b101e79619c9.docx",
+        "sha256": "25153bd52bc2e0a0af2ccc4bf8b23ac35bef452349cdeba0e671ec64f8604098"
+      }
+    },
+    {
+      "source_id": "ff808181799def980179b1b559001b98",
+      "original": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799def980179b1b559001b98.doc",
+        "sha256": "c435a1b2784165e52499a3d2dc7956f60f9c040d30c3f023a805faff40f6d439"
+      },
+      "conversion": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799def980179b1b559001b98.docx",
+        "sha256": "b1a2f7f6f697aa94b8cdabd90a3716643a4a5983351c29fe9f37a27b3ac4168e"
+      }
+    },
+    {
+      "source_id": "ff808181799df4000179b0a9a81f18c0",
+      "original": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df4000179b0a9a81f18c0.doc",
+        "sha256": "0e6514060b4ef7a0cac85faf225be460d1ac78da9ca7a01837613690c363409f"
+      },
+      "conversion": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df4000179b0a9a81f18c0.docx",
+        "sha256": "b5edf5817f5e6c59025ee3f6114944d23fc0baf44118e4cf5c1bdf35c53f1bdb"
+      }
+    },
+    {
+      "source_id": "ff808181799df4000179b0e06b071912",
+      "original": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df4000179b0e06b071912.doc",
+        "sha256": "3708ea0574e69f4bac1cea6caa95ccf8ef2a07ef65e2267758a0f4fea393322c"
+      },
+      "conversion": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df4000179b0e06b071912.docx",
+        "sha256": "b5108ac7aa03e2473185a65a6c54558b33144b5899f7208d2cdb0bbf386082ff"
+      }
+    },
+    {
+      "source_id": "ff808181799df6140179b0a8a0272bec",
+      "original": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df6140179b0a8a0272bec.doc",
+        "sha256": "3f527360ca0bbc43bfb9e210998cf89403f1bb30e9b9d1feaefc4a25ff3477ab"
+      },
+      "conversion": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df6140179b0a8a0272bec.docx",
+        "sha256": "0b1cc7ed65896098f0076c6743e4bbbbfe89db66104ad80d4d55c026cc6d4902"
+      }
+    },
+    {
+      "source_id": "ff808181799df4000179b0988b7717e5",
+      "original": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df4000179b0988b7717e5.doc",
+        "sha256": "283d00c79b8adc909166ec06f926dab96177f4cbfada02d3c5b5b0fa760fd204"
+      },
+      "conversion": {
+        "path": ".runtime/w29/legacy-doc-verification/ff808181799df4000179b0988b7717e5.docx",
+        "sha256": "9debd6671a34b647678048d04d090dc631d4c5ff268e809be5aba39803e6e6e5"
+      }
+    }
+  ],
+  "limits": [
+    "限定 54 个原始 FLK 清单的旧版标题。后续复查只查询仍有请求错误的标题。",
+    "no_eligible_exact_match_in_response 表示当次结果中没有符合要求的同名记录。接口错误、正文缺条号、转换失败均单列。",
+    "legacy 收据的 docx_sha256 字段按原始 OLE 文书字节计算。转换副本摘要另列。",
+    "旧文档转换完成后目录重命名被拒，已将两份批次文件复制到新目录并逐字节核对。",
+    "初次隔离构建在原料目录发生刷新且民间借贷正文边界未获确认后主动中止。第二次使用独立检查点。"
+  ],
+  "first_index_run": {
+    "status": "stopped",
+    "exit_code": 4294967295,
+    "partial_workspace": ".runtime/w29/ingest-20261111-r1"
+  },
+  "interrupted_second_index_run": {
+    "exit_code": 1073807364,
+    "reason": "重新连接后发现构建已退出，未生成完整索引清单；具体中断原因未记录",
+    "resume_policy": "候选语料逐字节核对，已落盘条目需同时匹配正文、来源元数据与向量才复用",
+    "cause_verified": false
+  },
+  "third_execution": {
+    "exit_code": 1073807364,
+    "wall_seconds": 3208.102,
+    "reason": "具体中断原因未记录；保留部分数据后续建"
+  },
+  "restart": {
+    "creation_flags": [
+      "DETACHED_PROCESS",
+      "CREATE_NEW_PROCESS_GROUP",
+      "CREATE_BREAKAWAY_FROM_JOB"
+    ],
+    "probe_started": true,
+    "tested_source_code_unchanged_since_latest_regression": true,
+    "latest_regression_counts": {
+      "passed": 1120,
+      "subtests": 268,
+      "failed": 0
+    }
+  },
+  "fourth_execution": {
+    "exit_code": 3221225477,
+    "wall_seconds": 152.369,
+    "complete_manifest": false
+  },
+  "final_build_workspace": {
+    "laws": ".runtime/w29/ingest-20261111-r4/data/processed/laws.jsonl",
+    "index_root": ".runtime/w29/ingest-20261111-r4/indexes"
+  },
+  "final_build_policy": "核验完整隔离快照后增量加入后续补采；原生工作进程正常退出，冻结门禁结果如实保留。",
+  "latest_checkpoint": ".runtime/w29/source-checkpoint-20261111-r4",
+  "latest_collector_refresh": {
+    "documents": 23,
+    "normalized_articles": 418,
+    "raw_articles": 441,
+    "preflight": {
+      "path": ".runtime/w29/current-batch-preflight-20261111.json",
+      "sha256": "048e2b35fc457166704d6b18fe9d8548ce3c2ab925164c33363b66e2995ddb7a"
+    }
+  },
+  "final_current_version_gap": {
+    "before": 54,
+    "collected_current_titles": 34,
+    "eligible_before_formal": 6,
+    "remaining_after_selection": 19
+  }
+}

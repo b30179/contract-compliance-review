@@ -350,9 +350,13 @@ def citation_coverage(titles, corpus_titles, aliases, inventory):
             "most_frequent_unmatched": Counter(missing).most_common(15)}
 
 
-def run_gate(gold, aliases, laws, index_root, cases_path):
+def run_gate(gold, aliases, laws, index_root, cases_path, *, probe_laws=None):
     queries, titles, inventory = materialize_gold(gold, cases_path)
     normalized, raw_titles, probe_texts, corpus = load_corpus(laws, aliases, gold["probes"])
+    probe_sha = corpus["sha256"]
+    if probe_laws is not None:
+        _, _, probe_texts, probe_source = load_corpus(probe_laws, aliases, gold["probes"])
+        probe_sha = probe_source["sha256"]
     rows, probes = [], []
     with read_only_retriever(laws, index_root, gold["as_of"]) as (retriever, index):
         for case in gold["samples"]:
@@ -379,7 +383,8 @@ def run_gate(gold, aliases, laws, index_root, cases_path):
         "citation_inventory": citation_coverage(titles, raw_titles, aliases, inventory),
         "method": {"retriever": "LawRetriever.search; W26 top-10 ranking and separate production top-3 call",
                    "ranking_ks": list(KS), "case_selection": gold["case_selection"],
-                   "case_input_sha256": gold["case_input_sha256"], "index_open": "isolated copy of existing snapshot"},
+                   "case_input_sha256": gold["case_input_sha256"], "probe_corpus_sha256": probe_sha,
+                   "index_open": "isolated copy of existing snapshot"},
         "limits": ["覆盖率按期望对计，未入语料只记 not_in_corpus；召回仅对语料内期望。",
                    "案例段落保留引用，属自监督样本。候选法条不等于适用法条。"],
     }
@@ -478,6 +483,7 @@ def main(argv=None):
     parser.add_argument("--laws", type=Path, default=ROOT / "data/processed/laws.jsonl")
     parser.add_argument("--cases", type=Path, default=ROOT / "data/processed/cases.jsonl")
     parser.add_argument("--index-root", type=Path, default=ROOT / "data/indexes/laws-chroma")
+    parser.add_argument("--probe-laws", type=Path, help="已冻结的原语料，只提供原自检索探针正文")
     parser.add_argument("--out", type=Path)
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--ci-receipt", type=Path, help="核验入库收据与逐项基线，不访问未入库的本机数据")
@@ -486,7 +492,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.out:
         target = args.out.resolve()
-        inputs = (args.gold, args.aliases, args.citation_map, args.baseline, args.laws, args.cases, args.ci_receipt)
+        inputs = (args.gold, args.aliases, args.citation_map, args.baseline, args.laws, args.cases,
+                  args.probe_laws, args.ci_receipt)
         if (any(path and target == path.resolve() for path in inputs)
                 or target.is_relative_to(args.index_root.resolve())
                 or any(target.is_relative_to(ROOT / part) for part in ("data/raw", "data/processed", "data/indexes"))):
@@ -508,15 +515,22 @@ def main(argv=None):
         if args.freeze_baseline and args.baseline.exists():
             raise ValueError("基线已冻结，拒绝覆盖")
         baseline = None if args.freeze_baseline else json_file(args.baseline)
+        if args.probe_laws and (baseline is None or digest(args.probe_laws) != baseline["corpus_sha256"]):
+            raise ValueError("自检索探针来源不是冻结的原法规语料")
         if args.ci_receipt:
             result = json_file(args.ci_receipt)
         else:
-            result = run_gate(gold, aliases, args.laws, args.index_root, args.cases)
+            result = run_gate(gold, aliases, args.laws, args.index_root, args.cases, probe_laws=args.probe_laws)
             result.update(identity, code_sha256=code, citation_map=citation_info, version=citation_info["version"],
                           sources={"gold": identity["gold_sha256"], "aliases": alias_info["sha256"],
                                    "citation_map": citation_info["sha256"], "laws": result["corpus"]["sha256"],
                                    "cases": gold["case_input_sha256"]})
         validate_receipt(result, gold, aliases, identity, code, citation_info)
+        valid_probe_sources = {result["corpus"]["sha256"]}
+        if baseline is not None:
+            valid_probe_sources.add(baseline["corpus_sha256"])
+        if result["method"]["probe_corpus_sha256"] not in valid_probe_sources:
+            raise ValueError("自检索探针正文来源与语料或基线不符")
         if args.freeze_baseline:
             baseline = {"version": "w28-v1", "identity": identity, "metrics": rates(result),
                         "indexed_count": result["index"]["indexed_count"], "index_fingerprint": result["index"]["fingerprint"],

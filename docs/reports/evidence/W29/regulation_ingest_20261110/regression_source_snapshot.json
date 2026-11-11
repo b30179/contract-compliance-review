@@ -1,0 +1,25 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T17:46:58+08:00",
+  "sources": {
+    "regression": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/B_final/checks.json",
+      "sha256": "74ace7af519d180b7bd98eb04840f0855da087724cf4bfa32a01dae4c5f87fac"
+    }
+  },
+  "tested_diff_sha256": "8201d371890968f5218096b221d4b3b1cc648cc8ad088d7bae83f235675d5a9a",
+  "staged_snapshot_identical": true,
+  "unstaged_docs_only": [
+    "docs/reports/W29_引用解析与覆盖率分账_20261110.md"
+  ],
+  "tested_code_sha256_lf": {
+    ".github/workflows/ci.yml": "f66255945b813cef37574530e4abd56faa5c2953393df05a8cb740d95fe35429",
+    "scripts/w28_regulation_ingest.py": "7badda01f5492d229b5db5c328ee2440677d340736ee59550e0453c5976a6e76",
+    "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c",
+    "scripts/w29_regulation_ingest.py": "e5ff4bdd48b45f55e1e9140eec7a971a661ba6c7e77ecb17b978ed0ed5a84572",
+    "src/data_loader/preprocess.py": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+    "src/rag/index.py": "61fb963d5c572d2e391f932570bdf32275afec7f911bc61fe59abd4b84dfb0b2",
+    "tests/test_w29_regulation_ingest.py": "7cdc374fcccecf2bfa7bf290686a0a254e62ff50da54eef9fa5f550ce2b0d10c"
+  }
+}

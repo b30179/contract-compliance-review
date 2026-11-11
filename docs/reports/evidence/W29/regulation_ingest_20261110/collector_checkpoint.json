@@ -1,0 +1,82 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T17:41:49+08:00",
+  "sources": {
+    "orchestrator": {
+      "path": "D:\\Yuki\\logs\\w29_codex_20261110\\freeze_latest_checkpoint.py",
+      "sha256": "385abfccac878171574d991c2bd925c9ed10da6027c2d367e18f79b65937e467"
+    }
+  },
+  "base_checkpoint": ".runtime/w29/source-checkpoint-20261111-r2",
+  "new_checkpoint": ".runtime/w29/source-checkpoint-20261111-r4",
+  "verified_files": [
+    {
+      "path": "data/raw/regulations/flk_20261110/articles.jsonl",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_20261110/articles.jsonl",
+      "sha256": "72a86e6f43235961b8b053b454de5e71ceca17b9c047dfe5741ee264f597dabe"
+    },
+    {
+      "path": "data/raw/regulations/flk_20261110/manifest.json",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_20261110/manifest.json",
+      "sha256": "b7298885b0639e59751e67bcbb49827da1775982429007c0130169156ae0bd05"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_20261110/articles.jsonl",
+      "source": "data/raw/regulations/flk_current_20261110/articles.jsonl",
+      "sha256": "1342103d2b2d752059e9e5d376fdf731f626faf4411b249e05de0a715500998f"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_20261110/manifest.json",
+      "source": "data/raw/regulations/flk_current_20261110/manifest.json",
+      "sha256": "95a4054c8f4a4a8622947764acf3b82e7490d7240d59175f0e87655fa31cd052"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_w29_20261110/articles.jsonl",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_20261110/articles.jsonl",
+      "sha256": "27c4cf7d71828b40fda86354339aab607391cc021a2633b2e53f0570171b84f1"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_w29_20261110/manifest.json",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_20261110/manifest.json",
+      "sha256": "505ca6f39358fa2033f9f94cda045740f47ae5d6a0ebbdd295674602ecc68feb"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_w29_legacy_20261110/articles.jsonl",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_legacy_20261110/articles.jsonl",
+      "sha256": "43afcadcfd846eebd4bf8ad64f73f3f6e19a3d6001e3be17bfa4e35e441e37a5"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_w29_legacy_20261110/manifest.json",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_legacy_20261110/manifest.json",
+      "sha256": "5e622e5c5c1fc1679d961df1ad9218a1e8fb033a755eba343bf021a291e467f7"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_w29_lending_20261111/articles.jsonl",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_lending_20261111/articles.jsonl",
+      "sha256": "765e1b2b4206d3319dec56388450bb15efb5ebb34de16908a51d9a5bea0e90f2"
+    },
+    {
+      "path": "data/raw/regulations/flk_current_w29_lending_20261111/manifest.json",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_current_w29_lending_20261111/manifest.json",
+      "sha256": "0f1bcd37552fee516c291c03f39b5badb098592296b67dadca2ae4d09e093537"
+    },
+    {
+      "path": "data/raw/regulations/flk_laws_20261110/articles.jsonl",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_laws_20261110/articles.jsonl",
+      "sha256": "c04a042486feff4993f9bfb35a989042af0d550b53b06d039cc2e144366a8a5a"
+    },
+    {
+      "path": "data/raw/regulations/flk_laws_20261110/manifest.json",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/flk_laws_20261110/manifest.json",
+      "sha256": "c943bb4715714f972e7f8e9d58f58a786cfdd69c1460efb1a638a7881aa4741c"
+    },
+    {
+      "path": "data/raw/regulations/gzk_20261110/gzk_bm.jsonl",
+      "source": ".runtime/w29/source-checkpoint-20261111-r2/data/raw/regulations/gzk_20261110/gzk_bm.jsonl",
+      "sha256": "3dfeee51599da37a4887312ecaee0435c6110174ed80de033673b60293cbecc7"
+    }
+  ],
+  "collector_manifest_documents": 23,
+  "collector_raw_rows": 441
+}

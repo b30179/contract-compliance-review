@@ -1,0 +1,42 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T17:26:50+08:00",
+  "sources": {
+    "baseline_head": "bd71fa2",
+    "current_rag_sha256": "61fb963d5c572d2e391f932570bdf32275afec7f911bc61fe59abd4b84dfb0b2",
+    "baseline_rag_sha256": "aaac20fbdf13228dc85256bf964115da5708db6f2c15aa271f0cf8b0d8ba312d",
+    "rules_sha256": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9"
+  },
+  "unchanged_ast": {
+    "VECTOR_CONFIG": true,
+    "SIMILARITY_THRESHOLD": true,
+    "MIN_BIGRAM_OVERLAP": true,
+    "_vectorizer": true,
+    "eligible_law": true,
+    "_bigrams": true,
+    "LawRetriever.search": true
+  },
+  "frozen_inputs": {
+    "gold.json": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/gold.json",
+      "sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+      "byte_identical": true
+    },
+    "baseline.json": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/baseline.json",
+      "sha256": "89882b888f8897ebdccd4dcaa82ac4d703804bb447819becd347afdab93752c5",
+      "byte_identical": true
+    },
+    "alias_map.json": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/alias_map.json",
+      "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690",
+      "byte_identical": true
+    }
+  },
+  "complete_rule_implementation_unchanged": true,
+  "formal_corpus": {
+    "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "matches_frozen_baseline": true
+  }
+}

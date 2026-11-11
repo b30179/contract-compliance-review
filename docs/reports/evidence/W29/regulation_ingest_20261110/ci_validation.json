@@ -1,0 +1,50 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:32:46+08:00",
+  "sources": {
+    "gate": {
+      "path": "scripts/w28_retrieval_gate.py",
+      "sha256": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c"
+    }
+  },
+  "scope": "本机 CI 收据重放；未 push、未运行托管 Actions",
+  "checks": [
+    {
+      "name": "formal",
+      "exit_code": 0,
+      "accepted": true,
+      "receipt": {
+        "path": ".runtime/w29/ci-final-B-formal.json",
+        "sha256": "5bb72ce7dfe6d919d9f2aa928453dc0a3672063dae7a782a7751c2520fd95da6"
+      },
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w28_retrieval_gate.py",
+        "--ci-receipt",
+        "docs/reports/evidence/W29/regulation_ingest_20261110/formal_retrieval_checks.json",
+        "--out",
+        ".runtime/w29/ci-final-B-formal.json"
+      ]
+    },
+    {
+      "name": "candidate",
+      "exit_code": 1,
+      "accepted": false,
+      "receipt": {
+        "path": ".runtime/w29/ci-final-B-candidate.json",
+        "sha256": "c72cfa12019ca1cdcfc927f555454ee6255072bb0b7fb7d398c0015ebd27d1ce"
+      },
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w28_retrieval_gate.py",
+        "--ci-receipt",
+        "docs/reports/evidence/W29/regulation_ingest_20261110/candidate_retrieval_checks.json",
+        "--out",
+        ".runtime/w29/ci-final-B-candidate.json"
+      ]
+    }
+  ]
+}

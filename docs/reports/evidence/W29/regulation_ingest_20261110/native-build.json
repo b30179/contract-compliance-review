@@ -1,0 +1,30 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:24:37+08:00",
+  "sources": {
+    "builder": {
+      "path": "src/rag/index.py",
+      "sha256": "61fb963d5c572d2e391f932570bdf32275afec7f911bc61fe59abd4b84dfb0b2"
+    },
+    "laws_sha256": "14ec79f6d96384665db82c5c8b6e1d72b9cde631dfc3d71ea84df986dcd1b05d"
+  },
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "src.rag.index",
+    "--laws",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w29/ingest-20261111-r4/data/processed/laws.jsonl",
+    "--index-root",
+    "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w29/ingest-20261111-r4/indexes",
+    "--as-of",
+    "2026-11-01"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 130.521,
+  "log": {
+    "path": ".runtime/w29/ingest-20261111-r4-evidence/native-build.log",
+    "sha256": "4107374844ae0b084b17dc024bbb6700ca519c7f235b5804bb40295735729a14"
+  }
+}

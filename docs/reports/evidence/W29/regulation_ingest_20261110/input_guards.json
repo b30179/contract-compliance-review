@@ -1,0 +1,53 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T13:36:13+08:00",
+  "sources": {
+    "gate": {
+      "path": "scripts/w28_retrieval_gate.py",
+      "sha256": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c"
+    }
+  },
+  "checks": [
+    {
+      "input": "index-root",
+      "exit_code": 2,
+      "input_created": false,
+      "status": "input_error",
+      "log": ".runtime/w29/input-guards-20261111/index-root.txt",
+      "log_sha256": "708fa7d148825a69fd1967b2f18a0e9b149aa8f5fcc0deb8093b2f6c3cab12b3"
+    },
+    {
+      "input": "laws",
+      "exit_code": 2,
+      "input_created": false,
+      "status": "input_error",
+      "log": ".runtime/w29/input-guards-20261111/laws.txt",
+      "log_sha256": "04f8eeafded05b109e4a03b40df1addc099facf53dc553379459b3f48743edae"
+    },
+    {
+      "input": "cases",
+      "exit_code": 2,
+      "input_created": false,
+      "status": "input_error",
+      "log": ".runtime/w29/input-guards-20261111/cases.txt",
+      "log_sha256": "c0242fa4dc9d8f623ca6ee26782bd7e1a5688f021fb57f188c7960d464aa9bde"
+    },
+    {
+      "input": "gold",
+      "exit_code": 2,
+      "input_created": false,
+      "status": "input_error",
+      "log": ".runtime/w29/input-guards-20261111/gold.txt",
+      "log_sha256": "55587dce288df2ffc84dd281599cf44d7a7390fa9145e9ed16547b42e1061436"
+    },
+    {
+      "input": "citation-map",
+      "exit_code": 2,
+      "input_created": false,
+      "status": "input_error",
+      "log": ".runtime/w29/input-guards-20261111/citation-map.txt",
+      "log_sha256": "d5ac6f7625da4c2a4bf6303f3fd411d38e2e77d837aa05c1fbcc6246ca9b315b"
+    }
+  ]
+}

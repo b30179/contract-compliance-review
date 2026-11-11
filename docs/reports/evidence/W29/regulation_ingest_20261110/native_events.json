@@ -1,0 +1,34 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T18:34:57+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:\\Yuki\\logs\\w29_codex_20261110\\capture_native_events.py",
+      "sha256": "44c0e778158127cfdb5ddad585f2d9f7876acfa0c9bf308c040be84b8a67d3b8"
+    },
+    "windows_event_log": "Application / Event ID 1000; XML hashes and record IDs below"
+  },
+  "events": [
+    {
+      "time": "2026-11-11T16:46:45.7807676+08:00",
+      "record_id": 106823,
+      "event_id": 1000,
+      "app": "python.exe",
+      "module": "chromadb_rust_bindings.pyd",
+      "exception_code": "c0000005",
+      "event_xml_sha256": "c47b38b703876253d18e07bd13a6d569cfe7ec3d7bb5c3942517ac438dd3d71b"
+    },
+    {
+      "time": "2026-11-11T16:42:20.8802418+08:00",
+      "record_id": 106819,
+      "event_id": 1000,
+      "app": "python.exe",
+      "module": "chromadb_rust_bindings.pyd",
+      "exception_code": "c0000005",
+      "event_xml_sha256": "d36898a4b26c5097a3eb8bbec290eb818e9297bb88947810ffd2f43321c15b8b"
+    }
+  ],
+  "memory_exhaustion_proven": false,
+  "interpretation": "旧部分索引重开时发生原生访问冲突；事件记录不能独立证明内存耗尽。"
+}

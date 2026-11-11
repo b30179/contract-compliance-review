@@ -1,6 +1,8 @@
 """Stage the local regulations batch, back up the active snapshot, and compare retrieval."""
 from argparse import ArgumentParser
 from collections import Counter
+from contextlib import nullcontext
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -16,11 +18,13 @@ from src.rag import index as rag
 WORK_ROOT = ROOT / ".runtime/w28"
 
 
-def stage_candidate(records, laws, index_root, as_of, workspace):
+def stage_candidate(records, laws, index_root, as_of, workspace, *, workspace_root=WORK_ROOT,
+                    excluded_existing=frozenset(), resume=False, index_builder=None):
     """Write an isolated candidate only after the active snapshot is backed up."""
     workspace = workspace.resolve()
-    if workspace == WORK_ROOT or not workspace.is_relative_to(WORK_ROOT):
-        raise ValueError("候选目录须是 .runtime/w28/ 下一个尚未使用的目录")
+    workspace_root = workspace_root.resolve()
+    if workspace == workspace_root or not workspace.is_relative_to(workspace_root):
+        raise ValueError(f"候选目录须是 {workspace_root.as_posix()} 下一个尚未使用的目录")
     previous, spec = rag._snapshot(laws, index_root, as_of)
     manifest = gate.json_file(previous / "manifest.json")
     if (manifest["fingerprint"] != spec["fingerprint"]
@@ -29,45 +33,62 @@ def stage_candidate(records, laws, index_root, as_of, workspace):
     if not (previous / "chroma/chroma.sqlite3").is_file():
         raise ValueError("现有索引文件不完整")
 
-    workspace.mkdir(parents=True, exist_ok=False)
+    if resume and not workspace.is_dir():
+        raise ValueError("续建需要已有隔离工作区")
+    workspace.mkdir(parents=True, exist_ok=resume)
     backup = workspace / "backup" / previous.name
-    shutil.copytree(previous, backup)
+    if not resume:
+        shutil.copytree(previous, backup)
     files = [path.relative_to(previous) for path in previous.rglob("*") if path.is_file()]
     if any(gate.digest(previous / path) != gate.digest(backup / path) for path in files):
         raise ValueError("索引复制期间发生变化，拒绝继续构建")
     candidate = workspace / "data/processed/laws.jsonl"
-    candidate.parent.mkdir(parents=True)
+    candidate.parent.mkdir(parents=True, exist_ok=resume)
     pending = {row["record_id"]: row for row in records}
-    with laws.open("rb") as original, candidate.open("xb") as output:
+    expected_hash = sha256()
+    with laws.open("rb") as original, (nullcontext(None) if resume else candidate.open("xb")) as output:
         previous_line = b""
         for line in original:
             if line.strip():
                 stored = json.loads(line)
+                if stored["record_id"] in excluded_existing:
+                    continue
                 row = pending.pop(stored["record_id"], None)
                 if row is not None and stored != row:
                     raise ValueError("同一版本条文已存在但内容或来源不符")
-            output.write(line)
+            expected_hash.update(line)
+            if output is not None:
+                output.write(line)
             previous_line = line
         if previous_line and not previous_line.endswith(b"\n"):
-            output.write(b"\n")
+            expected_hash.update(b"\n")
+            if output is not None:
+                output.write(b"\n")
         for row in pending.values():
-            output.write((json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
+            line = (json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+            expected_hash.update(line)
+            if output is not None:
+                output.write(line)
+    if resume and gate.digest(candidate) != expected_hash.hexdigest():
+        raise ValueError("已有候选语料与本次来源、版本选择或规范记录不一致")
     if gate.digest(laws) != spec["source_sha256"]:
         raise ValueError("原语料在复制期间变化")
     new_root = workspace / "indexes"
-    if manifest.get("fingerprint_version") == "eligible-records-v2":
+    if manifest.get("fingerprint_version") == "eligible-records-v2" and not resume:
         seed = new_root / previous.name
         shutil.copytree(backup, seed)
         gate.atomic_json(seed / "manifest.json", {**manifest, "index_directory": str(seed),
                                                    "laws_path": str(candidate)})
-    built = rag.build_index(candidate, new_root, as_of)
+    built = (index_builder or rag.build_index)(candidate, new_root, as_of)
     return candidate, new_root, {
         "build_mode": "reused" if built["fingerprint"] == manifest["fingerprint"] else "rebuilt",
         "native_build_mode": built["build_mode"],
+        "verified_resumed_record_count": built.get("verified_resumed_record_count", 0),
         "old_fingerprint": manifest["fingerprint"], "new_fingerprint": built["fingerprint"],
         "old_indexed_count": manifest["indexed_count"], "new_indexed_count": built["indexed_count"],
         "backup_directory": backup.relative_to(ROOT).as_posix(), "backup_verified_files": len(files),
         "rows_added": len(pending), "rows_already_present": len(records) - len(pending),
+        "unselected_formal_current_rows": len(excluded_existing),
         "newly_indexed_collector_rows": sum(row["record_id"] in built["record_hashes"] for row in pending.values()),
     }
 

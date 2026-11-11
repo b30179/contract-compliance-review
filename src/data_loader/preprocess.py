@@ -158,20 +158,56 @@ def _regulation_record(raw, path, line_number, file_sha, line):
 
 
 FLK_STATUS = {1: "已废止", 2: "已修改", 3: "现行有效", 4: "尚未生效"}
-FLK_KINDS = REGULATION_KINDS | {"行政法规", "法律解释"}
+# FLK 的明确类别。法律批次使用与司法解释相同的清单、状态和指纹校验。
+FLK_KINDS = frozenset({"部门规章", "司法解释", "行政法规", "法律解释", "法律"})
+FLK_LAW_MANIFEST_ALLOWLIST = "flk_laws_20261110"
+_FLK_BASE_ARTICLE = r"第[〇零一二三四五六七八九十百千]+条"
+_FLK_HEADING = re.compile(rf"(?P<number>{_FLK_BASE_ARTICLE}(?:之[〇零一二三四五六七八九十百千]+)?)(?:[\u3000\t]| {{2,}}|\r?\n)")
 
 
-def _flk_article_ordinal(number):
+def _flk_numeral(number):
     digits = dict(zip("〇一二三四五六七八九", range(10))) | {"零": 0}
     units = {"十": 10, "百": 100, "千": 1000}
     total = digit = 0
-    for char in number[1:-1]:
+    for char in number:
         if char in digits:
             digit = digits[char]
         else:
             total += (digit or 1) * units[char]
             digit = 0
     return total + digit
+
+
+def _flk_sections(group, *, allow_duplicate_headings):
+    headings, raw_numbers = [], Counter()
+    for position, (_, _, row) in enumerate(group):
+        number, text = row["article_number"], row["text"]
+        if (not isinstance(text, str) or not text or number is not None
+                and (not re.fullmatch(_FLK_BASE_ARTICLE, number) or not text.startswith(number))):
+            raise ValueError("FLK 采集片段的原始条号与正文不符")
+        if number:
+            raw_numbers[number] += 1
+            if match := _FLK_HEADING.match(text):
+                headings.append((position, match["number"]))
+    by_number = {}
+    starts = [position for position, _ in headings]
+    for (start, number), end in zip(headings, starts[1:] + [len(group)]):
+        part = group[start:end]
+        length = sum(len(row["text"]) for _, _, row in part)
+        if number in by_number and not allow_duplicate_headings:
+            return [], starts, raw_numbers
+        if number not in by_number or length > by_number[number][0]:
+            by_number[number] = length, part
+    ordinals = []
+    for number in by_number:
+        main, _, sub = number[1:].partition("条")
+        ordinals.append((_flk_numeral(main), _flk_numeral(sub[1:]) if sub else 0))
+    main = [number for number, sub in ordinals if not sub]
+    if (not main or main != list(range(1, len(main) + 1))
+            or ordinals != sorted(set(ordinals))
+            or any(number not in main for number, sub in ordinals if sub)):
+        return [], starts, raw_numbers
+    return [(number, part) for number, (_, part) in by_number.items()], starts, raw_numbers
 
 
 def _flk_batch(root, file, payload, file_sha):
@@ -188,20 +224,27 @@ def _flk_batch(root, file, payload, file_sha):
     datetime.fromisoformat(fetched)
     versions = {item["bbbs"]: item for item in manifest["titles"]}
     groups = {key: [] for key in versions}
+    reconcile = file.parent.name == FLK_LAW_MANIFEST_ALLOWLIST
+    extras = Counter()
     for line_number, line in enumerate(payload.splitlines(keepends=True), 1):
         if line.strip():
             row = json.loads(line)
-            if row["source_id"] not in groups:
-                raise ValueError("FLK 文件还有清单未覆盖的文书，请先固定采集检查点")
-            groups[row["source_id"]].append((line_number, line, row))
-    if (len(versions) != manifest["documents"]
+            source_id = row["source_id"]
+            if source_id not in groups:
+                if not reconcile or not re.fullmatch(r"[0-9a-f]{32}", source_id):
+                    raise ValueError("FLK 文件还有清单未覆盖的文书，请先固定采集检查点")
+                extras[source_id] += 1
+            else:
+                groups[source_id].append((line_number, line, row))
+    if (len(versions) != len(manifest["titles"]) or len(versions) != manifest["documents"]
             or sum(len(rows) for rows in groups.values()) != manifest["articles"]
             or any(len(rows) != versions[key]["articles"] for key, rows in groups.items())):
         raise ValueError("FLK 文件和采集清单行数不一致，请等待完成或固定检查点")
 
-    def record_for(part, meta, source_id, ordinal, path):
+    def record_for(part, meta, source_id, ordinal, number, path):
         first, last = part[0][0], part[-1][0]
-        number = part[0][2]["article_number"]
+        # Preserve inline references split by the collector in their observed order.
+        # A fragment such as “第五十八条、” is often part of the previous article.
         text = "".join(row["text"] for _, _, row in part)
         status = FLK_STATUS[meta["sxx"]]
         origin = f"https://flk.npc.gov.cn/law-search/download/pc?bbbs={source_id}&format=docx"
@@ -227,6 +270,8 @@ def _flk_batch(root, file, payload, file_sha):
         return record
 
     records, accepted, rejected = [], [], []
+    duplicate_documents = 0
+    duplicate_fragments = 0
     path = file.relative_to(root)
     for source_id, group in groups.items():
         meta = versions[source_id]
@@ -242,24 +287,17 @@ def _flk_batch(root, file, payload, file_sha):
         for value in dates:
             if date.fromisoformat(value).isoformat() != value:
                 raise ValueError("FLK 文书日期须为 ISO YYYY-MM-DD")
-        headings = []
-        for position, (_, _, row) in enumerate(group):
-            number, text = row["article_number"], row["text"]
-            if (not isinstance(text, str) or not text
-                    or number is not None and (not re.fullmatch(r"第[〇零一二三四五六七八九十百千]+条", number)
-                                               or not text.startswith(number))):
-                raise ValueError("FLK 采集片段的原始条号与正文不符")
-            if number and re.match(r"[\u3000\t]| {2,}", text[len(number):]):
-                headings.append((position, _flk_article_ordinal(number)))
-        ordinals = [ordinal for _, ordinal in headings]
-        if not headings or ordinals != list(range(1, len(headings) + 1)):
+        sections, starts, raw_numbers = _flk_sections(group, allow_duplicate_headings=reconcile)
+        duplicates = sum(count - 1 for count in raw_numbers.values())
+        duplicate_documents += bool(duplicates)
+        duplicate_fragments += duplicates
+        if not sections:
             rejected.append({"source_id": source_id, "law_title": title, "fragments": len(group),
                              "reason": "未能用正文排版和连续条号确认条款边界"})
             continue
-        starts = [position for position, _ in headings]
-        for ordinal, (start, end) in enumerate(zip(starts, starts[1:] + [len(group)]), 1):
-            records.append(record_for(group[start:end], meta, source_id, ordinal, path))
-        accepted.append({"source_id": source_id, "law_title": title, "articles": len(starts),
+        for ordinal, (number, part) in enumerate(sections, 1):
+            records.append(record_for(part, meta, source_id, ordinal, number, path))
+        accepted.append({"source_id": source_id, "law_title": title, "articles": len(sections),
                          "preamble_fragments": starts[0], "source_file_sha256": meta["sha256"]})
 
     return records, {
@@ -267,6 +305,10 @@ def _flk_batch(root, file, payload, file_sha):
         "dataset": REGULATION_DATASET, "record_kind": "law",
         "manifest_path": manifest_file.relative_to(root).as_posix(), "manifest_sha256": manifest_sha,
         "raw_fragments": manifest["articles"], "accepted_documents": accepted, "rejected_documents": rejected,
+        "manifest_policy": "bbbs_allowlist" if reconcile else "strict_exact",
+        "unlisted_documents": len(extras), "unlisted_rows": sum(extras.values()),
+        "unlisted_source_ids": sorted(extras),
+        "duplicate_number_documents": duplicate_documents, "duplicate_number_fragments": duplicate_fragments,
         "collector_error_count": len(manifest["errors"]), "checkpoint_finished_at": fetched,
     }
 

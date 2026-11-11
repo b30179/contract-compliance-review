@@ -1,0 +1,52 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:21:58+08:00",
+  "sources": {
+    "orchestrator": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/ingest_latest_checkpoint.py",
+      "sha256": "57ccaa2ce3d3d97f73933d6692306e54baca528c24b1ec4f3b09af08704633bf"
+    },
+    "manifest": {
+      "path": ".runtime/w29/ingest-20261111-r3/indexes/snapshot-e8c69a016f7843dcac1e1614/manifest.json",
+      "sha256": "cdd84063b6a5922cf76f6272a59f249f1a83f5810f2802738cf3d05ca728cf03"
+    },
+    "native_execution": {
+      "path": ".runtime/w29/ingest-20261111-r3-evidence/native-build.json",
+      "sha256": "ab9b84e706a6962d97db388fccbff17916972b9312977910e8fe274f9ca9b97a"
+    }
+  },
+  "seed_fingerprint": "e8c69a016f7843dcac1e1614b77c5b9b39d6f672958aa085377d44c1452b3c3d",
+  "copied_files": [
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/data_level0.bin",
+      "sha256": "f3493130dccdd952d8acd3863e1593d5bf9c22dbf3cfacbc90d82bbe3b4d8346"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/header.bin",
+      "sha256": "7ebe9ea048161acc0c85731ccb0f35c2199350e8c058cb9f10c5bbec77457601"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/index_metadata.pickle",
+      "sha256": "089544816ad15a6548b541eda1bdedb977b73a0b79edd51274f92da3fd3e5afa"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/length.bin",
+      "sha256": "122b43511ce16444f440bd8bce49f9e0b0b8cae2eec17a4a9da5b4668e2722ff"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/link_lists.bin",
+      "sha256": "14e515aec34acd1827e8e9e7351e4ec1f6c5b9adb7054831a781677a24669a2a"
+    },
+    {
+      "path": "chroma/chroma.sqlite3",
+      "sha256": "73ae9d33ce88d1d5558778b78b007ab1a76e86c22e365d308e4f0d360fc887c6"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "cdd84063b6a5922cf76f6272a59f249f1a83f5810f2802738cf3d05ca728cf03"
+    }
+  ],
+  "all_copies_byte_identical_before_location_rewrite": true,
+  "original_seed_unchanged": true
+}

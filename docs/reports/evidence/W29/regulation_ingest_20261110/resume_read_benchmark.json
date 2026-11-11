@@ -1,0 +1,24 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T16:39:18+08:00",
+  "sources": {
+    "formal_corpus_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "formal_index_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+  },
+  "scope": "same4096eligibleIDs; isolatedcopyofcompleteformalindex; warmnativecollection",
+  "results": [
+    {
+      "get_batch_size": 128,
+      "records": 4096,
+      "calls": 32,
+      "wall_seconds": 1.5505421000000297
+    },
+    {
+      "get_batch_size": 1024,
+      "records": 4096,
+      "calls": 4,
+      "wall_seconds": 1.481231199999911
+    }
+  ]
+}

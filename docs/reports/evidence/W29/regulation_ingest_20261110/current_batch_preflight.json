@@ -1,0 +1,203 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:27:10+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/archive_b_results.py",
+      "sha256": "cfe1e2487b8a9f0e01072f2c235d5f7d1c61204882cc908b70dd0eb1f331e490"
+    },
+    "preflight": {
+      "path": ".runtime/w29/current-batch-preflight-20261111.json",
+      "sha256": "048e2b35fc457166704d6b18fe9d8548ce3c2ab925164c33363b66e2995ddb7a"
+    }
+  },
+  "raw_preflight": {
+    "version": "w29-20261110-v1",
+    "as_of": "2026-11-01",
+    "input": {
+      "path": "data/raw/regulations/flk_current_20261110/articles.jsonl",
+      "sha256": "1342103d2b2d752059e9e5d376fdf731f626faf4411b249e05de0a715500998f",
+      "bytes": 821600,
+      "records": 418,
+      "dataset": "yuki-regulations",
+      "record_kind": "law",
+      "manifest_path": "data/raw/regulations/flk_current_20261110/manifest.json",
+      "manifest_sha256": "95a4054c8f4a4a8622947764acf3b82e7490d7240d59175f0e87655fa31cd052",
+      "raw_fragments": 441,
+      "accepted_documents": [
+        {
+          "source_id": "ff808181799df4000179b0a6f0ae1888",
+          "law_title": "最高人民法院关于审理医疗损害责任纠纷案件适用法律若干问题的解释",
+          "articles": 26,
+          "preamble_fragments": 1,
+          "source_file_sha256": "f6bba4609fde7887df1dab3c2d75d50f941d286493a5e4791c43e289d1c3d134"
+        },
+        {
+          "source_id": "ff808181799df6140179b1a8446c2f23",
+          "law_title": "最高人民法院关于审理消费民事公益诉讼案件适用法律若干问题的解释",
+          "articles": 19,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d3145999677cc480c7bd167de2ac91dae2ee28bf4896b0aa46a9bf6e57331e0e"
+        },
+        {
+          "source_id": "ff808181799df6140179b094a0622b0f",
+          "law_title": "最高人民法院关于审理利用信息网络侵害人身权益民事纠纷案件适用法律若干问题的规定",
+          "articles": 13,
+          "preamble_fragments": 1,
+          "source_file_sha256": "7f7114d3fbc0d93397292f062ad99543d357e4c3f3aeb7b2c10b2edad90b3112"
+        },
+        {
+          "source_id": "ff808181799df6140179b19faeb22f06",
+          "law_title": "最高人民法院关于审理涉及公证活动相关民事案件的若干规定",
+          "articles": 7,
+          "preamble_fragments": 1,
+          "source_file_sha256": "38775fea25de79c906dd004360de41dd39bb782148a8a7e2406a28c15953fe40"
+        },
+        {
+          "source_id": "ff808181799df6140179b09b45d92b5e",
+          "law_title": "最高人民法院关于审理融资租赁合同纠纷案件适用法律问题的解释",
+          "articles": 10,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d28bb0d1b2ee5ce55ff9aae0b93ba2266eb1a48f1b8325e219e1f4e179c4656d"
+        },
+        {
+          "source_id": "ff808181799def980179b09e4de11866",
+          "law_title": "最高人民法院关于审理涉及农村土地承包经营纠纷调解仲裁案件适用法律若干问题的解释",
+          "articles": 12,
+          "preamble_fragments": 1,
+          "source_file_sha256": "82ba6635135fbd0975b9f650c41095d32cd8a8b7c637a44a7484e7f872881569"
+        },
+        {
+          "source_id": "ff808181799def980179b1b091a01b62",
+          "law_title": "最高人民法院关于依据国际公约和双边司法协助条约办理民商事案件司法文书送达和调查取证司法协助请求的规定",
+          "articles": 12,
+          "preamble_fragments": 1,
+          "source_file_sha256": "e71e732e6c52acc72cebd658afa451973cbcf27c75c766c8348f7e93d278cc8f"
+        },
+        {
+          "source_id": "ff808181799def980179b09032ff17a9",
+          "law_title": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+          "articles": 26,
+          "preamble_fragments": 1,
+          "source_file_sha256": "1a0b2cadacd11570ebdffa52c8542f6f7d4ad3a6b5a2b4ed1dd02acbd9a2dc53"
+        },
+        {
+          "source_id": "ff808181799def980179b09685cf1802",
+          "law_title": "最高人民法院关于审理买卖合同纠纷案件适用法律问题的解释",
+          "articles": 33,
+          "preamble_fragments": 1,
+          "source_file_sha256": "12ec091b3b363cf4b18ef84d99e43cfde3be2efb36f2ab163ebda0c88e0d60ce"
+        },
+        {
+          "source_id": "ff808181799df4000179b095de1617d5",
+          "law_title": "最高人民法院关于审理旅游纠纷案件适用法律若干问题的规定",
+          "articles": 23,
+          "preamble_fragments": 1,
+          "source_file_sha256": "b9b8272f7142dccd458efe195a5d4b1b15662f287a1ed39cd4f5e891a220e475"
+        },
+        {
+          "source_id": "ff808181799df6140179b0ec79832cb7",
+          "law_title": "最高人民法院关于审理民事级别管辖异议案件若干问题的规定",
+          "articles": 10,
+          "preamble_fragments": 1,
+          "source_file_sha256": "d8bedfccdaf289b99357230b4a2a5d40541280e5b9672d870f9ae498835b8c43"
+        },
+        {
+          "source_id": "ff808181799df4000179b08eafc8176e",
+          "law_title": "最高人民法院关于审理城镇房屋租赁合同纠纷案件具体应用法律若干问题的解释",
+          "articles": 16,
+          "preamble_fragments": 1,
+          "source_file_sha256": "72a28809deaf6ac4cf0310d28cb6666e1168c2cb95abb96b873cfd522c66f6f2"
+        },
+        {
+          "source_id": "ff808181799def980179b1ab569c1b33",
+          "law_title": "最高人民法院关于适用《中华人民共和国民事诉讼法》审判监督程序若干问题的解释",
+          "articles": 30,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9a29d1fdee3e037dad0704d575efbe1e4af5c05c8fa33989f4d5f61eacdd2b11"
+        },
+        {
+          "source_id": "ff808181799def980179b09931031825",
+          "law_title": "最高人民法院关于审理民事案件适用诉讼时效制度若干问题的规定",
+          "articles": 21,
+          "preamble_fragments": 1,
+          "source_file_sha256": "9f93922e27b6efb03f1ea86094a682359a414402c1ca914c28caee06c1b4e7fb"
+        },
+        {
+          "source_id": "ff808181799df6140179b09f77092b8e",
+          "law_title": "最高人民法院关于审理涉及农村土地承包纠纷案件适用法律问题的解释",
+          "articles": 25,
+          "preamble_fragments": 1,
+          "source_file_sha256": "ab36aac0f49eb98d283ba3fe753028a7670d7a2e97e2e73f35fe3e102b84801e"
+        },
+        {
+          "source_id": "ff808181799df4000179b09d7fb4181e",
+          "law_title": "最高人民法院关于审理涉及国有土地使用权合同纠纷案件适用法律问题的解释",
+          "articles": 25,
+          "preamble_fragments": 1,
+          "source_file_sha256": "fc3e354983131e1f44e7d63cc0f30dcecb6a246041d6b19d0bcb70d66776336e"
+        },
+        {
+          "source_id": "ff808181799df4000179b0ffcd7a1965",
+          "law_title": "最高人民法院关于人民法院民事调解工作若干问题的规定",
+          "articles": 20,
+          "preamble_fragments": 1,
+          "source_file_sha256": "a169776cc9e66f2138ce8017362eea0619317aee41a9eb8f2685a31c2425ff37"
+        },
+        {
+          "source_id": "ff808181799df4000179b1ad2c591ae4",
+          "law_title": "最高人民法院关于适用简易程序审理民事案件的若干规定",
+          "articles": 34,
+          "preamble_fragments": 1,
+          "source_file_sha256": "2934b1a88f21cc4e3dcbbcdd0adc94ce4647fb47ba66e1a3bd749458ae61f443"
+        },
+        {
+          "source_id": "ff808181799df4000179b0a7f8d31899",
+          "law_title": "最高人民法院关于在民事审判工作中适用《中华人民共和国工会法》若干问题的解释",
+          "articles": 8,
+          "preamble_fragments": 1,
+          "source_file_sha256": "75376ccc03466100cc27944ec3b7e22ae44e60e556ff545e640fa718e4da705c"
+        },
+        {
+          "source_id": "ff808181799def980179b09c45801846",
+          "law_title": "最高人民法院关于审理商品房买卖合同纠纷案件适用法律若干问题的解释",
+          "articles": 24,
+          "preamble_fragments": 1,
+          "source_file_sha256": "e3be816af57343cd90c3eb7422eaf469908770e14f5b7aed8bfdce1392bb03f5"
+        },
+        {
+          "source_id": "ff808181799df6140179b1aef3202f6b",
+          "law_title": "最高人民法院关于诉讼代理人查阅民事案件材料的规定",
+          "articles": 11,
+          "preamble_fragments": 1,
+          "source_file_sha256": "043e86ed2b893841aed30c0ba4ca791c4b197fc3a8951da019c741b1c0849eaa"
+        },
+        {
+          "source_id": "ff808181799df4000179b103965d1989",
+          "law_title": "最高人民法院关于涉外民商事案件诉讼管辖若干问题的规定",
+          "articles": 7,
+          "preamble_fragments": 1,
+          "source_file_sha256": "36728566172d33ab4bd4efb2623b5ba48d5f5b9b9e197f419dc56779ce714b4b"
+        },
+        {
+          "source_id": "ff808181799df6140179abacd81117d3",
+          "law_title": "最高人民法院关于确定民事侵权精神损害赔偿责任若干问题的解释",
+          "articles": 6,
+          "preamble_fragments": 1,
+          "source_file_sha256": "c040a5bcc2db03a671c2cfbc406c92883f91ef03af74d56a1aa1f7df643f9f56"
+        }
+      ],
+      "rejected_documents": [],
+      "manifest_policy": "strict_exact",
+      "unlisted_documents": 0,
+      "unlisted_rows": 0,
+      "unlisted_source_ids": [],
+      "duplicate_number_documents": 0,
+      "duplicate_number_fragments": 0,
+      "collector_error_count": 6,
+      "checkpoint_finished_at": "2026-11-11T00:40:53"
+    },
+    "accepted_rows": 418
+  }
+}

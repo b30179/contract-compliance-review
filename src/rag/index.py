@@ -282,7 +282,8 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
 
     directory.mkdir(parents=True, exist_ok=True)
     previous_hashes, incremental_from = ({}, None)
-    if not (directory / "chroma").exists():
+    resume_partial = (directory / "chroma").exists()
+    if not resume_partial:
         previous_hashes, incremental_from = _seed_incremental(directory, Path(index_root), spec)
     counts: Counter = Counter()
     excluded: list[dict] = []
@@ -317,12 +318,30 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
                         "law_ref": record.get("law_ref", []),
                     }),
                 })
-            # All embeddings are explicit: no default embedding function/model is invoked.
-            collection.upsert(
-                ids=[str(record["record_id"]) for record in batch],
-                documents=documents, metadatas=metadatas,
-                embeddings=vectorizer.transform(documents).toarray().tolist(),
-            )
+            ids = [str(record["record_id"]) for record in batch]
+            vectors = vectorizer.transform(documents).toarray()
+            pending = list(range(len(batch)))
+            if resume_partial:
+                stored = collection.get(ids=ids, include=["documents", "metadatas", "embeddings"])
+                positions = {ident: index for index, ident in enumerate(stored["ids"])}
+                pending = []
+                for index, ident in enumerate(ids):
+                    old = positions.get(ident)
+                    if (old is not None and stored["documents"][old] == documents[index]
+                            and stored["metadatas"][old] == metadatas[index]
+                            and np.array_equal(stored["embeddings"][old], vectors[index])):
+                        counts["verified_resumed_record_count"] += 1
+                    else:
+                        pending.append(index)
+            # Verify persisted content before reusing an interrupted write.
+            if pending:
+                collection.upsert(
+                    ids=[ids[index] for index in pending],
+                    documents=[documents[index] for index in pending],
+                    metadatas=[metadatas[index] for index in pending],
+                    embeddings=vectors[pending].tolist(),
+                )
+                counts["updated_record_count"] += len(pending)
             batch.clear()
 
         with laws_path.open(encoding="utf-8") as stream:
@@ -373,8 +392,8 @@ def build_index(laws_path: Path, index_root: Path, as_of: str) -> dict:
             "built_as_of": as_of, "built_source_sha256": spec["source_sha256"],
             "build_mode": "incremental" if incremental_from else "fresh",
             "incremental_from": incremental_from,
-            "updated_record_count": sum(previous_hashes.get(key) != value
-                                        for key, value in spec["record_hashes"].items()),
+            "updated_record_count": counts["updated_record_count"],
+            "verified_resumed_record_count": counts["verified_resumed_record_count"],
             "removed_record_count": len(removed_ids),
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "input_count": counts["input_count"], "indexed_count": indexed_count,
