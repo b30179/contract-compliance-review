@@ -1,0 +1,86 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:38:07+08:00",
+  "sources": {
+    "cases": {
+      "path": "data/processed/cases.jsonl",
+      "sha256": "957b203a2008fefc7e85e03dbe6acc28fb308edb7fb9049445401d4a9ef7583a"
+    },
+    "gold": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/gold.json",
+      "sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35"
+    },
+    "sample_from": {
+      "path": "docs/reports/evidence/W29/citation_map_20261110/checks.json",
+      "sha256": "f31e64824663b74d738c40685780f3ed5cacc2161b0ddd37800e1fc248fccc63"
+    },
+    "citation_map": {
+      "path": "docs/reports/evidence/W29/citation_map_20261110/citation_map.json",
+      "sha256": "214d206a4a646a81d87e53b57a75fd34a4984543916e4ca46dccd20924f812a8"
+    },
+    "saved_public_state": {
+      "path": ".runtime/w29/w29-public-citation-state-20261111.json",
+      "sha256": "1addae1258e7f3bda157583c4a492dfe1904ad3a4038107099507920bf786510"
+    },
+    "verifier": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/C_verify.py",
+      "sha256": "aa49068c88a8148c17e9c318d646247d61193e9f6a41e0e16faf7f2156be7ab6"
+    }
+  },
+  "sample": {
+    "id": "reverse:case:a4983163920b3e9f18a17324",
+    "case_line": 3,
+    "query_sha256": "aaff57a31eaff514ce268bbcb8b5632f2648abc5ab6ef48a178f132409ce2970",
+    "origin": "公开裁判文书中的原段落",
+    "candidates": 3,
+    "risk_score": null,
+    "candidate_positions": [
+      {
+        "position": 1,
+        "title": "中华人民共和国道路交通安全法",
+        "article_number": "第四十二条",
+        "similarity": 0.32919
+      },
+      {
+        "position": 2,
+        "title": "中华人民共和国道路交通安全法",
+        "article_number": "第一百条",
+        "similarity": 0.274181
+      },
+      {
+        "position": 3,
+        "title": "中华人民共和国道路交通安全法",
+        "article_number": "第六条",
+        "similarity": 0.253668
+      }
+    ]
+  },
+  "artifact": {
+    "path": ".runtime/reports/w29-public-citation-20261111.html",
+    "sha256": "efba2c16d3e58879335e60c5e456378cfa695e37102ef95a392d3f9e7209acfb",
+    "bytes": 8056
+  },
+  "offline_check": {
+    "browser": "157.0.8103.39",
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "active_resource_markup": 0,
+    "trace_panels": 3,
+    "literal_title_article_trace": true,
+    "all_candidate_notices": true
+  },
+  "review": {
+    "groups_reviewed": 0,
+    "agreement": null
+  },
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w28_html_report.py",
+    ".runtime/w29/w29-public-citation-state-20261111.json",
+    "--out",
+    ".runtime/reports/w29-public-citation-20261111.html"
+  ]
+}

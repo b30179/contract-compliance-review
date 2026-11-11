@@ -1,0 +1,31 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:55:57+08:00",
+  "sources": {
+    "regression": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/C_final/checks.json",
+      "sha256": "84130a60a189e1fff2edf916fbcdb73ada1bff2735e3cb03599030c7c2c0669a"
+    }
+  },
+  "stage": "C_final",
+  "regression": {
+    "head": "76f374410947f02208aeff5aa29d3ef7275a035e",
+    "passed": 1129,
+    "subtests": 268,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 388.22,
+    "wall_seconds": 395.919,
+    "exit_code": 0,
+    "log": "D:/Yuki/logs/w29_codex_20261110/C_final/pytest.txt",
+    "log_sha256": "d4a71f0944775ece40467ea1c880e667c35e55dbf1579ac0e9d49e09a748da9e",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "checked_diff_sha256": "4a2d7f5489a5282056b8fb06a36b06c505b63a1e65abcb98b060516d47d83bf7"
+}

@@ -1,0 +1,176 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:46:44+08:00",
+  "sources": {
+    "generator": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/audit_final_boundaries.py",
+      "sha256": "7e9e348fd60a2c29875180e608e7f7308bde3ae3d586e346c9d89eb28e689142"
+    },
+    "B_integrity": {
+      "path": "docs/reports/evidence/W29/regulation_ingest_20261110/retrieval_integrity.json",
+      "sha256": "6ffb38461e5f3be45b9453cef2c78187fa0a450ab21762f27bc44fb7c8dbf462"
+    },
+    "B_tested_code": {
+      "path": "docs/reports/evidence/W29/regulation_ingest_20261110/regression_source_snapshot.json",
+      "sha256": "b2478b64faf63dc288ddebbb2b57deeb9cb5b7e999892006c3a8336fede9a90d"
+    },
+    "B_results": {
+      "path": "docs/reports/evidence/W29/regulation_ingest_20261110/checks.json",
+      "sha256": "1916d713b6938df5ed23a750b47488b697efe2625d9c05cbe4cecfb169a138ab"
+    },
+    "C_offline": {
+      "path": "docs/reports/evidence/W29/offline_html_20261110/checks.json",
+      "sha256": "93dd37dc7f8f3c4fbbbfeb05eb14101e655f23e9a46093fa0cc2a97af32bd302"
+    }
+  },
+  "baseline_head": "bd71fa25788c5e748dadcfd17342e98308b75952",
+  "head_during_audit": "76f374410947f02208aeff5aa29d3ef7275a035e",
+  "protected_ast_unchanged": {
+    "VECTOR_CONFIG": true,
+    "SIMILARITY_THRESHOLD": true,
+    "MIN_BIGRAM_OVERLAP": true,
+    "_vectorizer": true,
+    "eligible_law": true,
+    "_bigrams": true,
+    "LawRetriever.search": true
+  },
+  "B_tested_code_unchanged": {
+    ".github/workflows/ci.yml": "f66255945b813cef37574530e4abd56faa5c2953393df05a8cb740d95fe35429",
+    "scripts/w28_regulation_ingest.py": "7badda01f5492d229b5db5c328ee2440677d340736ee59550e0453c5976a6e76",
+    "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c",
+    "scripts/w29_regulation_ingest.py": "e5ff4bdd48b45f55e1e9140eec7a971a661ba6c7e77ecb17b978ed0ed5a84572",
+    "src/data_loader/preprocess.py": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+    "src/rag/index.py": "61fb963d5c572d2e391f932570bdf32275afec7f911bc61fe59abd4b84dfb0b2",
+    "tests/test_w29_regulation_ingest.py": "7cdc374fcccecf2bfa7bf290686a0a254e62ff50da54eef9fa5f550ce2b0d10c"
+  },
+  "entire_implementations_unchanged": {
+    "src/agents/compliance_checker.py": true,
+    "src/agents/report_generator.py": true,
+    "requirements.txt": true,
+    "tests/test_w28_html_report.py": true
+  },
+  "frozen_inputs": {
+    "gold.json": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/gold.json",
+      "sha256": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35"
+    },
+    "baseline.json": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/baseline.json",
+      "sha256": "89882b888f8897ebdccd4dcaa82ac4d703804bb447819becd347afdab93752c5"
+    },
+    "alias_map.json": {
+      "path": "docs/reports/evidence/W28/retrieval_gate_20261110/alias_map.json",
+      "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690"
+    }
+  },
+  "formal_corpus": {
+    "path": "data/processed/laws.jsonl",
+    "sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc"
+  },
+  "original_index_matches_backup": [
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/data_level0.bin",
+      "sha256": "d86274f274247c8494ab3c19a44cf4916496ace02fcf44071297f3d270473662"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/header.bin",
+      "sha256": "b1f034203d9d43e627486fc2c7a19c3c33c13985821913125ecadf8c35a2ad3d"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/index_metadata.pickle",
+      "sha256": "2707da6235b97f9cf55b42397ca2dacafb2ab5aa74a9a9aa3e26561ad2885ebb"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/length.bin",
+      "sha256": "ea210f0df34d2e6d20662ba0fd774f2b816bcdef5561d1c507408631557c4add"
+    },
+    {
+      "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/link_lists.bin",
+      "sha256": "0b933d8b91a2f16a4dddd93879b3de2afc5e6d55303ca3e4d9bf1576b3151b9d"
+    },
+    {
+      "path": "chroma/chroma.sqlite3",
+      "sha256": "ef31cceab21952b04645feb28b59a8d611f93141c87f02820bffce6bc4ebe4d7"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "27ef92c0c00672ab954e15cd6c27bf0868931b7ee7b318bac223e1c5e129b80a"
+    }
+  ],
+  "forbidden_paths_changed": [],
+  "database_schema_paths_changed": [],
+  "changed_paths": [
+    ".gitattributes",
+    ".github/workflows/ci.yml",
+    "docs/reports/W29_引用解析与覆盖率分账_20261110.md",
+    "docs/reports/W9_答辩数字速查.md",
+    "docs/reports/evidence/W29/citation_map_20261110/checks.json",
+    "docs/reports/evidence/W29/citation_map_20261110/citation_map.json",
+    "docs/reports/evidence/W29/citation_map_20261110/coverage_report.json",
+    "docs/reports/evidence/W29/citation_map_20261110/validation.json",
+    "docs/reports/evidence/W29/offline_html_20261110/checks.json",
+    "docs/reports/evidence/W29/offline_html_20261110/targeted_checks.json",
+    "docs/reports/evidence/W29/offline_html_20261110/w9_append.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/candidate_retrieval_checks.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/checks.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/ci_validation.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/collection.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/collection_history.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/collector_checkpoint.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/completed-seed.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/current_batch_preflight.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/executions.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/formal_retrieval_checks.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/input_guards.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/native-build.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/native_events.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/prior_candidate_retrieval_checks.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/prior_checks.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/prior_native_build.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/regression_source_snapshot.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/resume_read_benchmark.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/retrieval_integrity.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/title_versions.json",
+    "docs/reports/evidence/W29/regulation_ingest_20261110/validation.json",
+    "scripts/w28_html_report.py",
+    "scripts/w28_regulation_ingest.py",
+    "scripts/w28_retrieval_gate.py",
+    "scripts/w29_citation_map.py",
+    "scripts/w29_regulation_ingest.py",
+    "src/data_loader/preprocess.py",
+    "src/rag/citation.py",
+    "src/rag/index.py",
+    "tests/test_w29_citation.py",
+    "tests/test_w29_html_trace.py",
+    "tests/test_w29_regulation_ingest.py"
+  ],
+  "W9_original_prefix_unchanged": true,
+  "other_author_plan_commit_preserved": [
+    {
+      "hash": "a496f4ba32e55b779449df41754dd42f5aae1c21",
+      "subject": "W29: 增加任务B 收窄入库范围追加指令（基线全留 + 只收被引条文）",
+      "paths": [
+        "docs/plans/毕设-W29-追加指令-B收窄入库范围-2026-11-11.md"
+      ]
+    }
+  ],
+  "test_EOF_formatting_only": {
+    "before": {
+      "path": "D:/Yuki/logs/w29_codex_20261110/C_tests_before_formatting.py",
+      "sha256": "7bb051acd7b9f672011769240489ce9f6f323fc043c84b74bb598dfd8e39bcf2"
+    },
+    "after": {
+      "path": "tests/test_w29_html_trace.py",
+      "sha256": "3058dd684e333b33cdcb478229698ca6fd971aa2e13604fd9871b01c059069dd"
+    },
+    "identical_AST": true
+  },
+  "candidate_gate_passed": false,
+  "candidate_activated": false,
+  "review": {
+    "groups_reviewed": 0,
+    "agreement": null
+  },
+  "scope": "代码、输入和未激活边界核验；最终全量结果另见 validation.json。"
+}

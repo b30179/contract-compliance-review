@@ -1,0 +1,42 @@
+{
+  "version": "w29-20261110-v1",
+  "as_of": "2026-11-01",
+  "generated_at": "2026-11-11T19:42:03+08:00",
+  "sources": {
+    "offline_sample": {
+      "path": "docs/reports/evidence/W29/offline_html_20261110/checks.json",
+      "sha256": "93dd37dc7f8f3c4fbbbfeb05eb14101e655f23e9a46093fa0cc2a97af32bd302"
+    },
+    "exporter": {
+      "path": "scripts/w28_html_report.py",
+      "sha256": "ab24e66c71a62fff5e556a1a2cf439921bbc41f4c10161b42396ffc04fc243b3"
+    },
+    "new_tests": {
+      "path": "tests/test_w29_html_trace.py",
+      "sha256": "7bb051acd7b9f672011769240489ce9f6f323fc043c84b74bb598dfd8e39bcf2"
+    }
+  },
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w29_html_trace.py",
+    "tests/test_w28_html_report.py"
+  ],
+  "final": {
+    "passed": 13,
+    "subtests": 0,
+    "failed": 0,
+    "seconds": 0.72,
+    "exit_code": 0
+  },
+  "first_attempt": {
+    "passed": 11,
+    "failed": 1,
+    "seconds": 3.34,
+    "reason": "新测试误用了归档引用表中不存在的商标法版本规则"
+  },
+  "correction": "改用已归档的农村土地承包法规则；另补未知显式版本不得显示同条号直配的护栏。"
+}
