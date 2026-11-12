@@ -1,0 +1,13 @@
+from pathlib import Path
+import subprocess,sys
+root=Path.cwd()
+for mode in ('lexical','prior','prior_law'):
+    for dataset in ('gold','independent'):
+        out=root/'docs/reports/evidence/W31/ranking'/f'{dataset}_{mode}'
+        command=[sys.executable,'-B','scripts/w31_ranking_bench.py','--mode',mode,'--dataset',dataset,'--out',str(out)]
+        if dataset=='independent':command+=['--gold-receipt',str(out.parent/f'gold_{mode}'/'checks.json')]
+        print('RUN',dataset,mode,flush=True)
+        done=subprocess.run(command,cwd=root)
+        if done.returncode:raise SystemExit(done.returncode)
+print('RUN formal',flush=True)
+raise SystemExit(subprocess.run([sys.executable,'-B','scripts/w31_ranking_bench.py','--mode','lexical','--dataset','gold','--formal','--out',str(root/'docs/reports/evidence/W31/formal_readonly')],cwd=root).returncode)

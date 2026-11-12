@@ -52,7 +52,7 @@ def candidate(row, similarity, query_terms, retriever, ranking):
 
 class PriorRanking:
     """Full-corpus lexical recall plus real chapter/topic/title profiles, no gold access."""
-    def __init__(self, retriever, laws):
+    def __init__(self, retriever, laws, *, law_priority=False):
         from src.rag.index import eligible_law, ROOT
         scratch=(ROOT/'.runtime/w30').resolve();scratch.mkdir(parents=True,exist_ok=True)
         self._scratch=scratch;self._temporary=tempfile.TemporaryDirectory(prefix='prior-',dir=scratch)
@@ -85,6 +85,10 @@ class PriorRanking:
                 if batch:flush()
             if len(ids)!=count:raise ValueError('主题画像与当前合格语料条数不一致')
             self.ids=np.asarray(ids,dtype=object);self.titles=titles
+            self.law_names=None
+            if law_priority:
+                from src.rag.law_names import LiteralLawNames
+                self.law_names=LiteralLawNames(titles)
             if count and nnz:
                 values=np.memmap(directory/'data',mode='r',dtype=np.float32,shape=(nnz,))
                 indices=np.memmap(directory/'indices',mode='r',dtype=np.int32,shape=(nnz,))
@@ -98,7 +102,15 @@ class PriorRanking:
         from src.rag.index import _bigrams,MIN_BIGRAM_OVERLAP,SIMILARITY_THRESHOLD
         terms=_bigrams(text)
         if self.matrix is None or len(terms)<MIN_BIGRAM_OVERLAP:return []
-        lexical=(self.matrix@retriever.vectorizer.transform([text]).T).toarray().ravel()
+        query_vector=retriever.vectorizer.transform([text]).T
+        if self.law_names is None:
+            lexical=(self.matrix@query_vector).toarray().ravel()
+        else:
+            from src.rag.law_names import LAW_PRIORITY_PARAMETERS as limits
+            # B arithmetic is unchanged; bound each new-mode score slice to 20k rows.
+            shard=limits['score_shard_rows']
+            lexical=np.concatenate([(self.matrix[start:start+shard]@query_vector).toarray().ravel()
+                                    for start in range(0,len(self.ids),shard)])
         query_topics=sum(1<<i for i in topics(text))
         query_domains=sum(1<<i for i,x in enumerate(DOMAINS) if x in text)
         titles={self.titles.get(family_key(m)) for m in re.findall(r'《([^《》]{2,80})》',text)}
@@ -111,7 +123,17 @@ class PriorRanking:
         # Exact source-text lookups retain their natural first position.
         score[lexical>=0.999]=2.0+lexical[lexical>=0.999]
         output=[]
-        order=[i for i in np.lexsort((self.ids,-score)) if lexical[i]>=SIMILARITY_THRESHOLD]
+        law_audit=self.law_names.extract(text) if self.law_names is not None else None
+        if law_audit and law_audit['selected_family'] is not None:
+            from src.rag.law_names import LAW_PRIORITY_PARAMETERS as limits
+            tier=np.where(self.profiles[:,0]==self.titles[law_audit['selected_family']],
+                          limits['same_law_tier'],limits['other_tier'])
+            tier[lexical>=limits['exact_text_threshold']]=limits['exact_text_tier']
+            ordered=np.lexsort((self.ids,-score,-tier))
+        else:
+            tier=None
+            ordered=np.lexsort((self.ids,-score))
+        order=[i for i in ordered if lexical[i]>=SIMILARITY_THRESHOLD]
         for start in range(0,len(order),32):
             positions=order[start:start+32]
             fetched=retriever.collection.get(ids=[self.ids[i] for i in positions],include=['documents','metadatas'])
@@ -123,7 +145,10 @@ class PriorRanking:
                 if len(terms & _bigrams(row['text']))<MIN_BIGRAM_OVERLAP:continue
                 output.append(candidate(row,lexical[pos],terms,retriever,
                     {'backend':'topic-prior-v1','score':round(float(score[pos]),8),
-                     'prior_bonus':round(float(boosts[pos]),8),'recall_scope':'all_eligible_records'}))
+                     'prior_bonus':round(float(boosts[pos]),8),'recall_scope':'all_eligible_records',
+                     **({'backend':'topic-prior-law-v1','law_name':law_audit,
+                         'law_tier':int(tier[pos]) if tier is not None else None}
+                        if law_audit is not None else {})}))
                 if len(output)>=k:return output
         return output
 
@@ -137,7 +162,9 @@ class PriorRanking:
         self._temporary.cleanup()
 
     def metrics(self):
-        return {'backend':'topic-prior-v1','rows':len(self.ids),'storage':'read-only file-backed CSR + packed profiles'}
+        return {'backend':'topic-prior-law-v1' if self.law_names is not None else 'topic-prior-v1',
+                'rows':len(self.ids),'storage':'read-only file-backed CSR + packed profiles',
+                **({'score_shard_rows':20000} if self.law_names is not None else {})}
 
 
 class FusionRanking:

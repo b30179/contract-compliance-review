@@ -1,0 +1,104 @@
+{
+  "source_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+  "eligible_rows": 23784,
+  "max_shard_rows": 20000,
+  "batch_size": 64,
+  "pilot_before_full": true,
+  "profiles": [
+    {
+      "label": "pilot",
+      "slice": [
+        0,
+        5946
+      ],
+      "rows": 5946,
+      "input_sha256": "be397e3792c88b7476353270894f1f799f5238c64d1174fe91486a8a942acf87",
+      "batch_size": 64,
+      "matrix_shape": [
+        5946,
+        2048
+      ],
+      "nonzero_values": 1488939,
+      "cosine_checksum": 156.9354705810547,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 199958528,
+        "peak_commit_bytes": 923033600
+      },
+      "native_index_built": false,
+      "scope": "actual newly built topic CSR cache; existing native snapshots not rebuilt",
+      "sources": {
+        "src/rag/ranking.py": "01e2716f968c615c91242ab8ff6d51401f0ac72d0c52c6526314ccc95ea41c3f",
+        "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+        "scripts/w31_memory_profile.py": "1b53e123aa4dc935d282952cd8e86954bb811ba41c82a90f9a4035b094fd1111"
+      },
+      "accepted": true
+    },
+    {
+      "label": "shard-1",
+      "slice": [
+        0,
+        20000
+      ],
+      "rows": 20000,
+      "input_sha256": "c63d67ac9c63b33b37844c576c5af49c6bca3e2fcbd667da8d7ca19cbe3debc8",
+      "batch_size": 64,
+      "matrix_shape": [
+        20000,
+        2048
+      ],
+      "nonzero_values": 4944951,
+      "cosine_checksum": 541.58349609375,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 229371904,
+        "peak_commit_bytes": 924909568
+      },
+      "native_index_built": false,
+      "scope": "actual newly built topic CSR cache; existing native snapshots not rebuilt",
+      "sources": {
+        "src/rag/ranking.py": "01e2716f968c615c91242ab8ff6d51401f0ac72d0c52c6526314ccc95ea41c3f",
+        "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+        "scripts/w31_memory_profile.py": "1b53e123aa4dc935d282952cd8e86954bb811ba41c82a90f9a4035b094fd1111"
+      },
+      "accepted": true
+    },
+    {
+      "label": "shard-2",
+      "slice": [
+        20000,
+        23784
+      ],
+      "rows": 3784,
+      "input_sha256": "5b6658fc7e42f06826ca68dfe252fa428a63a7b8b0c182c5b085e5afa4d43b5f",
+      "batch_size": 64,
+      "matrix_shape": [
+        3784,
+        2048
+      ],
+      "nonzero_values": 1046204,
+      "cosine_checksum": 101.4774169921875,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 197062656,
+        "peak_commit_bytes": 925245440
+      },
+      "native_index_built": false,
+      "scope": "actual newly built topic CSR cache; existing native snapshots not rebuilt",
+      "sources": {
+        "src/rag/ranking.py": "01e2716f968c615c91242ab8ff6d51401f0ac72d0c52c6526314ccc95ea41c3f",
+        "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+        "scripts/w31_memory_profile.py": "1b53e123aa4dc935d282952cd8e86954bb811ba41c82a90f9a4035b094fd1111"
+      },
+      "accepted": true
+    }
+  ],
+  "accepted": true,
+  "limits": [
+    "Each worker is a fresh process; the OS lifetime peak is measured separately per actual cache shard.",
+    "No semantic model or native index construction was repeated. Retrieval later uses the same full fixed candidate set."
+  ]
+}

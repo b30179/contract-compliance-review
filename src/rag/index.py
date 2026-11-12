@@ -235,7 +235,7 @@ _ranking_policy = ContextVar("law_ranking_policy", default=None)
 @contextmanager
 def ranking_policy(mode="lexical", *, semantic_index=None, model_dir=None):
     """Select a local experimental backend without changing the active library or defaults."""
-    if mode not in {"lexical", "prior", "rrf"}:
+    if mode not in {"lexical", "prior", "prior_law", "rrf"}:
         raise ValueError("未知检索排序方案")
     if mode == "rrf" and (semantic_index is None or model_dir is None):
         raise ValueError("RRF须显式提供本地语义索引与模型目录")
@@ -477,9 +477,9 @@ class LawRetriever:
         policy = _ranking_policy.get()
         self._ranking_audit = policy[3] if policy else None
         try:
-            if policy and policy[0] == "prior":
+            if policy and policy[0] in {"prior", "prior_law"}:
                 from src.rag.ranking import PriorRanking
-                self._ranking = PriorRanking(self, laws_path)
+                self._ranking = PriorRanking(self, laws_path, law_priority=policy[0] == "prior_law")
             elif policy and policy[0] == "rrf":
                 from src.rag.ranking import FusionRanking
                 self._ranking = FusionRanking(self, policy[1], policy[2])

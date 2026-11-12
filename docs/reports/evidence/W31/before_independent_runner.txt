@@ -1,0 +1,9 @@
+from pathlib import Path
+import sys
+root=Path.cwd();sys.path.insert(0,str(root))
+code=(root/'scripts/w30_independent_eval.py').read_text('utf-8').replace("ROOT/'docs/reports/evidence/W30')", "ROOT/'docs/reports/evidence/W31')")
+scope={'__name__':'w31_before_independent','__file__':str(root/'scripts/w30_independent_eval.py')}
+exec(compile(code, scope['__file__'],'exec'),scope)
+for mode in ('lexical','prior'):
+    if scope['main'](['--mode',mode,'--out',str(root/'docs/reports/evidence/W31/before'/('independent_'+mode))]):
+        raise SystemExit(1)

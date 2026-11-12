@@ -1,0 +1,63 @@
+{
+  "head": "4189ac8684089700335402b86e123a0e455cd2cd",
+  "status_at_start": [
+    " M .github/workflows/ci.yml",
+    " M src/rag/index.py",
+    " M src/rag/ranking.py",
+    "?? docs/reports/W31_plan.md",
+    "?? docs/reports/evidence/W12/collector/2026-11-11/",
+    "?? docs/reports/evidence/W12/collector/2026-11-12/",
+    "?? docs/reports/evidence/W30_w30_ranking_failure_analysis_20261112.json",
+    "?? docs/reports/evidence/W31/",
+    "?? scripts/w31_memory_profile.py",
+    "?? scripts/w31_ranking_bench.py",
+    "?? scripts/w31_ranking_compare.py",
+    "?? src/rag/law_names.py",
+    "?? tests/test_w31_law_priority.py"
+  ],
+  "tracked_diff_sha256": "13eae5296e8d75dfd880333fc1c6ef33f84d0523ab5bbf61fd17d07456234b19",
+  "started_at": "2026-11-12T19:12:34.835516+08:00",
+  "numbers.json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.33,
+    "sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 256.276,
+    "sha256": "d976416207f3d7d7c86836f4c82849cf3c833c31a19e8a3a4c7373dc6ed78c42",
+    "passed": 1178,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "summary": "1178 passed, 268 subtests passed in 251.99s (0:04:11)",
+    "pytest_seconds": 251.99
+  },
+  "head_at_finish": "4189ac8684089700335402b86e123a0e455cd2cd",
+  "tracked_diff_sha256_at_finish": "13eae5296e8d75dfd880333fc1c6ef33f84d0523ab5bbf61fd17d07456234b19",
+  "finished_at": "2026-11-12T19:16:51.754683+08:00",
+  "accepted": true
+}

@@ -1,0 +1,17 @@
+from pathlib import Path
+import sys
+ROOT=Path.cwd();sys.path.insert(0,str(ROOT))
+from scripts.w30_ranking_bench import block_network
+from scripts import w28_retrieval_gate as gate
+from src.rag.index import ranking_policy
+out=ROOT/'docs/reports/evidence/W31/before'
+out.mkdir(parents=True,exist_ok=False)
+block_network()
+for mode in ('lexical','prior'):
+    target=out/mode;target.mkdir()
+    with ranking_policy(mode):
+        code=gate.main(['--laws',str(ROOT/'.runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl'),
+          '--index-root',str(ROOT/'.runtime/w29/narrow-20261111-r5/indexes'),
+          '--citation-map',str(ROOT/'docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json'),
+          '--probe-laws',str(ROOT/'data/processed/laws.jsonl'),'--out',str(target/'retrieval_checks.json')])
+    if code:raise SystemExit(code)
