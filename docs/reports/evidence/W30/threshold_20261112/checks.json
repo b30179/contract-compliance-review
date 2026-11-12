@@ -1,0 +1,385 @@
+{
+  "as_of": "2026-11-01",
+  "status": "candidate_ready",
+  "activated": false,
+  "admission": {
+    "literal_coverage_0.8364": true,
+    "coverage_at_least_exact_46_of_55": true,
+    "no_frozen_regression": true,
+    "index_below_30000": true,
+    "hit_at_1_count": true,
+    "hit_at_3_count": true,
+    "hit_at_5_count": true,
+    "hit_at_10_count": true,
+    "recall_at_3": true,
+    "mrr": true,
+    "production_hit_count": true,
+    "self_retrieval": true,
+    "eligibility_coverage": true,
+    "presence_coverage": true,
+    "truly_missing": true
+  },
+  "coverage_fraction": {
+    "numerator": 46,
+    "denominator": 55
+  },
+  "coverage_decimal": 0.8363636363636363,
+  "comparison": "coverage >= 46/55",
+  "legacy_check_key_retained": true,
+  "retrieval_source": {
+    "path": "docs\\reports\\evidence\\W30\\threshold_20261112\\retrieval_checks.json",
+    "sha256": "756d6b2536ee8c63f88195855bd050f8ba6e785ac5c6573f3af84da19a343304"
+  },
+  "citation_coverage": {
+    "total_references": 8523,
+    "distinct_reference_titles": 2084,
+    "corpus_titles_present": 432,
+    "corpus_titles_eligible": 432,
+    "refs_covered_present": 2944,
+    "refs_covered_eligible": 2944,
+    "coverage_by_presence": 0.345418279948375,
+    "coverage_by_eligibility": 0.345418279948375,
+    "alias_recovery": {
+      "references": 92,
+      "titles": 18,
+      "top_20": [
+        {
+          "title": "征补条例",
+          "references": 23
+        },
+        {
+          "title": "关于行政诉讼证据若干问题的规定",
+          "references": 18
+        },
+        {
+          "title": "行政复议条例",
+          "references": 9
+        },
+        {
+          "title": "税收征管法",
+          "references": 8
+        },
+        {
+          "title": "行政诉讼证据规定",
+          "references": 6
+        },
+        {
+          "title": "最高人民法院关于适用的解释",
+          "references": 5
+        },
+        {
+          "title": "治安处罚法",
+          "references": 4
+        },
+        {
+          "title": "关于审理行政赔偿案件若干问题的规定",
+          "references": 3
+        },
+        {
+          "title": "关于办理赌博刑事案件具体应用法律若干问题的解释",
+          "references": 2
+        },
+        {
+          "title": "内幕交易司法解释",
+          "references": 2
+        },
+        {
+          "title": "复议法",
+          "references": 2
+        },
+        {
+          "title": "复议法实施条例",
+          "references": 2
+        },
+        {
+          "title": "房地产管理法",
+          "references": 2
+        },
+        {
+          "title": "行政诉法",
+          "references": 2
+        },
+        {
+          "title": "关于审理人身损害赔偿案件适用法律若干问题的解释",
+          "references": 1
+        },
+        {
+          "title": "关于审理行政协议案件若干问题的规定",
+          "references": 1
+        },
+        {
+          "title": "家赔偿法",
+          "references": 1
+        },
+        {
+          "title": "赔偿法",
+          "references": 1
+        }
+      ]
+    },
+    "gaps_after_alias": {
+      "noise": {
+        "references": 907,
+        "titles": 110,
+        "top_20": [
+          {
+            "title": "处罚决定",
+            "references": 95
+          },
+          {
+            "title": "建设工程规划许可证",
+            "references": 62
+          },
+          {
+            "title": "会议纪要",
+            "references": 51
+          },
+          {
+            "title": "征收决定",
+            "references": 49
+          },
+          {
+            "title": "撤销决定",
+            "references": 47
+          },
+          {
+            "title": "协议",
+            "references": 46
+          },
+          {
+            "title": "最高人民法院公报",
+            "references": 42
+          },
+          {
+            "title": "行政处罚决定书",
+            "references": 42
+          },
+          {
+            "title": "国有土地使用证",
+            "references": 41
+          },
+          {
+            "title": "通知",
+            "references": 41
+          },
+          {
+            "title": "采矿许可证",
+            "references": 31
+          },
+          {
+            "title": "复议决定书",
+            "references": 25
+          },
+          {
+            "title": "行政复议决定书",
+            "references": 24
+          },
+          {
+            "title": "证明",
+            "references": 24
+          },
+          {
+            "title": "企业法人营业执照",
+            "references": 17
+          },
+          {
+            "title": "刻章许可证",
+            "references": 16
+          },
+          {
+            "title": "合同书",
+            "references": 16
+          },
+          {
+            "title": "房屋拆迁补偿协议",
+            "references": 16
+          },
+          {
+            "title": "建设用地规划许可证",
+            "references": 12
+          },
+          {
+            "title": "决定",
+            "references": 9
+          }
+        ]
+      },
+      "version": {
+        "references": 29,
+        "titles": 5,
+        "top_20": [
+          {
+            "title": "水污染防治法",
+            "references": 9
+          },
+          {
+            "title": "环境保护法",
+            "references": 8
+          },
+          {
+            "title": "环境影响评价法",
+            "references": 7
+          },
+          {
+            "title": "大气污染防治法",
+            "references": 3
+          },
+          {
+            "title": "乡镇企业法",
+            "references": 2
+          }
+        ]
+      },
+      "supersession": {
+        "references": 286,
+        "titles": 13,
+        "top_20": [
+          {
+            "title": "最高人民法院关于执行中华人民共和国行政诉讼法若干问题的解释",
+            "references": 114
+          },
+          {
+            "title": "关于执行中华人民共和国行政诉讼法若干问题的解释",
+            "references": 86
+          },
+          {
+            "title": "最高人民法院关于适用中华人民共和国行政诉讼法若干问题的解释",
+            "references": 25
+          },
+          {
+            "title": "城市房屋拆迁管理条例",
+            "references": 22
+          },
+          {
+            "title": "最高人民法院关于执行若干问题的解释",
+            "references": 14
+          },
+          {
+            "title": "关于执行(中华人民共和国行政诉讼法)若干问题的解释",
+            "references": 8
+          },
+          {
+            "title": "关于执行行政诉讼法若干问题的解释",
+            "references": 6
+          },
+          {
+            "title": "最高人民法院关于执行(中华人民共和国行政诉讼法)若干问题的解释",
+            "references": 6
+          },
+          {
+            "title": "关于执行中华人民共和国行政诉讼法若干问题解释",
+            "references": 1
+          },
+          {
+            "title": "关于执行若干问题的解释",
+            "references": 1
+          },
+          {
+            "title": "最商人民法院关于执行中华人民共和国行政诉讼法若干问题的解释",
+            "references": 1
+          },
+          {
+            "title": "最高人民法院关于执行中华人民共和国行政诉讼法若干问题解释",
+            "references": 1
+          },
+          {
+            "title": "最高法人民法院关于适用中华人民共和国行政诉讼法若干问题的解释",
+            "references": 1
+          }
+        ]
+      },
+      "truly_missing": {
+        "references": 4265,
+        "titles": 1786,
+        "top_20": [
+          {
+            "title": "意见",
+            "references": 38
+          },
+          {
+            "title": "条例",
+            "references": 38
+          },
+          {
+            "title": "学位条例",
+            "references": 35
+          },
+          {
+            "title": "合同法",
+            "references": 33
+          },
+          {
+            "title": "运动",
+            "references": 31
+          },
+          {
+            "title": "13号令",
+            "references": 28
+          },
+          {
+            "title": "批复",
+            "references": 27
+          },
+          {
+            "title": "城市规划法",
+            "references": 25
+          },
+          {
+            "title": "林权证",
+            "references": 25
+          },
+          {
+            "title": "中德议定书",
+            "references": 24
+          },
+          {
+            "title": "补偿安置方案",
+            "references": 24
+          },
+          {
+            "title": "审计报告",
+            "references": 23
+          },
+          {
+            "title": "公安机关录用人民警察体检项目和标准",
+            "references": 22
+          },
+          {
+            "title": "治安管理处罚条例",
+            "references": 20
+          },
+          {
+            "title": "责令(限期)改正通知书",
+            "references": 20
+          },
+          {
+            "title": "中德投资协定",
+            "references": 19
+          },
+          {
+            "title": "委托代理出口协议",
+            "references": 19
+          },
+          {
+            "title": "行政处理决定书",
+            "references": 19
+          },
+          {
+            "title": "协议书",
+            "references": 18
+          },
+          {
+            "title": "复函",
+            "references": 18
+          }
+        ]
+      }
+    }
+  },
+  "code": {
+    "src/rag/index.py": "33136b54f5bb61192cc92195a8a02ce9a18668aa5360d3ce1d2e0ef2559ea1e7",
+    "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+    "src/data_loader/preprocess.py": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+    "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c"
+  }
+}

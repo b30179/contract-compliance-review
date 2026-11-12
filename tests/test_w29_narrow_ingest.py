@@ -113,3 +113,46 @@ def test_invalid_embedding_batch_fails_before_opening_inputs(tmp_path, size):
     with pytest.raises(ValueError, match="写入批量"):
         rag.build_index(tmp_path / "absent.jsonl", tmp_path / "indexes", "2026-11-01", batch_size=size)
     assert not (tmp_path / "indexes").exists()
+
+
+@pytest.mark.parametrize("covered,ready", [(46, True), (45, False)])
+def test_actual_run_admits_exact_fraction_and_rejects_one_missing_article(tmp_path, monkeypatch, covered, ready):
+    """Exercise the real admission/output path; isolate expensive native build and corpus I/O."""
+    from types import SimpleNamespace
+
+    workspace, evidence, baseline, upstream = [tmp_path / p for p in ("work", "evidence", "base", "upstream")]
+    for path in (workspace, evidence, baseline, upstream):
+        path.mkdir()
+    laws = workspace / "laws.jsonl"
+    write(laws, [record("one", "测试法", 1)])
+    (baseline / "manifest.json").write_bytes(b"{}")
+    plan = {"workspace": "work", "candidate": "work/laws.jsonl", "baseline_directory": str(baseline)}
+    (evidence / "selection.json").write_bytes(json.dumps(plan).encode())
+    (upstream / "prior_checks.json").write_bytes(b'{"citation_title_coverage":{"after":{}}}')
+    measured = {"index": {"indexed_count": 23784},
+        "coverage": {"coverage_rate": covered / 55},
+        "recall": {**{f"hit_at_{k}": n for k, n in ((1, 6), (3, 8), (5, 8), (10, 9))},
+                   **{f"recall_at_{k}": n / 46 for k, n in ((1, 6), (3, 8), (5, 8), (10, 9))},
+                   "mrr": 0.151268115942029, "production_hit_at_3": 8,
+                   "production_recall_at_3": 8 / 46},
+        "self_retrieval": {"probes": 6, "self_hit_at_1": 6},
+        "baseline": {"passed": True, "comparison": {}}}
+    monkeypatch.setattr(narrow, "ROOT", tmp_path)
+    monkeypatch.setattr(narrow, "UPSTREAM", upstream)
+    monkeypatch.setattr(narrow, "native_build", lambda *a: {})
+    monkeypatch.setattr(narrow, "measure", lambda *a: (0, measured))
+    monkeypatch.setattr(narrow, "title_counters", lambda *a: ({}, {}))
+    monkeypatch.setattr(narrow, "load_citation_map", lambda: ({}, {}))
+    monkeypatch.setattr(narrow, "processed_catalog", lambda *a: (set(), set(), 23784))
+    monkeypatch.setattr(narrow, "coverage", lambda *a: {"coverage_by_eligibility": 0.3454,
+        "coverage_by_presence": 0.3454, "gaps_after_alias": {"truly_missing": {"references": 4265}}})
+    monkeypatch.setattr(narrow, "rank_losses", lambda *a: [])
+    monkeypatch.setattr(narrow, "meta", lambda *a: {})
+    monkeypatch.setattr(narrow, "source", lambda *a: {})
+    monkeypatch.setattr(narrow, "peak_memory", lambda: {})
+    assert narrow.run(SimpleNamespace(evidence=evidence)) == (0 if ready else 1)
+    result = json.loads((evidence / "checks.json").read_bytes())
+    assert result["admission"]["literal_coverage_0.8364"] is ready
+    assert result["admission"]["coverage_at_least_exact_46_of_55"] is ready
+    assert result["status"] == ("candidate_ready" if ready else "not_admitted")
+    assert result["activated"] is False

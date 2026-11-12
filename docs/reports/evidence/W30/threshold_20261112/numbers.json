@@ -1,0 +1,1060 @@
+{
+  "matches": 41,
+  "mismatches": 0,
+  "withdrawn_count": 2,
+  "withdrawn": [
+    {
+      "id": "reuse-5",
+      "metric": "另一轮跨日复用秒数",
+      "claim": null,
+      "evidence_value": null,
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": null,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
+        "docs/reports/evidence/W12/index_build_20261106/checks.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-5",
+      "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH"
+    },
+    {
+      "id": "rebuild",
+      "metric": "约 9 分 40 秒的全量重建",
+      "claim": null,
+      "evidence_value": [
+        426.276283,
+        721.067674
+      ],
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": null,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/index_build_20261106/checks.json",
+        "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+        "docs/reports/evidence/W4/round3-20261029/api-latency.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric rebuild",
+      "reason": "手册与速查表已不再断言该数值（无待核断言）；若重新写回该数字将恢复为 MISMATCH"
+    }
+  ],
+  "checks": [
+    {
+      "id": "pytest",
+      "metric": "W12 E 独立全量复跑",
+      "claim": {
+        "passed": 662,
+        "subtests": 261,
+        "failed": 0,
+        "seconds": 203.22
+      },
+      "evidence_value": {
+        "passed": 662,
+        "subtests": 261,
+        "failed": 0,
+        "seconds": 203.22
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 7,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/W12_final_pytest_20261106/pytest.txt",
+        "docs/reports/evidence/W12/W12_final_pytest_20261106/checks.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric pytest",
+      "reason": ""
+    },
+    {
+      "id": "cer-clean200",
+      "metric": "当前 clean200 raw CER",
+      "claim": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 23,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-clean200",
+      "reason": "",
+      "raw_cer_limit_pct": 4.5,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-gray",
+      "metric": "当前 gray raw CER",
+      "claim": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 24,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-gray",
+      "reason": "",
+      "raw_cer_limit_pct": 4.5,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-jpeg30",
+      "metric": "当前 jpeg30 raw CER",
+      "claim": {
+        "cer_pct": "6.5868",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "6.5868",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 25,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-jpeg30",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-noise05",
+      "metric": "当前 noise05 raw CER",
+      "claim": {
+        "cer_pct": "4.9401",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.9401",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 26,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-noise05",
+      "reason": "",
+      "raw_cer_limit_pct": 6,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-noise10",
+      "metric": "当前 noise10 raw CER",
+      "claim": {
+        "cer_pct": "5.3892",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "5.3892",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 27,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-noise10",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-rot1",
+      "metric": "当前 rot1 raw CER",
+      "claim": {
+        "cer_pct": "1.1976",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "1.1976",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 28,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot1",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-rot2",
+      "metric": "当前 rot2 raw CER",
+      "claim": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 29,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot2",
+      "reason": "",
+      "raw_cer_limit_pct": 12,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-rot2_dskx",
+      "metric": "当前 rot2_dskx raw CER",
+      "claim": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 30,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot2_dskx",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-rot2_dsk",
+      "metric": "当前 rot2_dsk raw CER",
+      "claim": {
+        "cer_pct": "2.2455",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "2.2455",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 31,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-rot2_dsk",
+      "reason": "",
+      "raw_cer_limit_pct": null,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-phone",
+      "metric": "当前 phone raw CER",
+      "claim": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 32,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-phone",
+      "reason": "",
+      "raw_cer_limit_pct": 12,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-phone_dsk",
+      "metric": "当前 phone_dsk raw CER",
+      "claim": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 33,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-phone_dsk",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-persp",
+      "metric": "当前 persp raw CER",
+      "claim": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 34,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-persp",
+      "reason": "",
+      "raw_cer_limit_pct": null,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-persp_phone",
+      "metric": "当前 persp_phone raw CER",
+      "claim": {
+        "cer_pct": "3.4431",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.4431",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 35,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-persp_phone",
+      "reason": "",
+      "raw_cer_limit_pct": null,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "cer-shadow",
+      "metric": "当前 shadow raw CER",
+      "claim": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 36,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric cer-shadow",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "variant-count",
+      "metric": "当前不同图像 SHA 数",
+      "claim": 14,
+      "evidence_value": 14,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 18,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/W10_latest_bench_20261105/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric variant-count",
+      "reason": ""
+    },
+    {
+      "id": "history-clean200",
+      "metric": "历史 clean200 raw CER",
+      "claim": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 74,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-clean200",
+      "reason": "",
+      "raw_cer_limit_pct": 4.5,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-gray",
+      "metric": "历史 gray raw CER",
+      "claim": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.8922",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 75,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-gray",
+      "reason": "",
+      "raw_cer_limit_pct": 4.5,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-jpeg30",
+      "metric": "历史 jpeg30 raw CER",
+      "claim": {
+        "cer_pct": "6.5868",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "6.5868",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 76,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-jpeg30",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-noise05",
+      "metric": "历史 noise05 raw CER",
+      "claim": {
+        "cer_pct": "4.9401",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.9401",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 77,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-noise05",
+      "reason": "",
+      "raw_cer_limit_pct": 6,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-noise10",
+      "metric": "历史 noise10 raw CER",
+      "claim": {
+        "cer_pct": "5.3892",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "5.3892",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 78,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-noise10",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-rot1",
+      "metric": "历史 rot1 raw CER",
+      "claim": {
+        "cer_pct": "1.1976",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "1.1976",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 79,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot1",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-rot2",
+      "metric": "历史 rot2 raw CER",
+      "claim": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 80,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot2",
+      "reason": "",
+      "raw_cer_limit_pct": 12,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-rot2_dskx",
+      "metric": "历史 rot2_dskx raw CER",
+      "claim": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 81,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot2_dskx",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-rot2_dsk",
+      "metric": "历史 rot2_dsk raw CER",
+      "claim": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.0419",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 82,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-rot2_dsk",
+      "reason": "",
+      "raw_cer_limit_pct": null,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-phone",
+      "metric": "历史 phone raw CER",
+      "claim": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 83,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-phone",
+      "reason": "",
+      "raw_cer_limit_pct": 12,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-phone_dsk",
+      "metric": "历史 phone_dsk raw CER",
+      "claim": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.1437",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 84,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-phone_dsk",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-persp",
+      "metric": "历史 persp raw CER",
+      "claim": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 85,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-persp",
+      "reason": "",
+      "raw_cer_limit_pct": null,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-persp_phone",
+      "metric": "历史 persp_phone raw CER",
+      "claim": {
+        "cer_pct": "3.4431",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "3.4431",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 86,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-persp_phone",
+      "reason": "",
+      "raw_cer_limit_pct": null,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "history-shadow",
+      "metric": "历史 shadow raw CER",
+      "claim": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "evidence_value": {
+        "cer_pct": "4.1916",
+        "gate": "PASS"
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 87,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/E_bench_20261101/degraded_scan.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric history-shadow",
+      "reason": "",
+      "raw_cer_limit_pct": 8,
+      "signature_counts": {
+        "营业执照号码": 2,
+        "开户银行": 2,
+        "账号": 2,
+        "税号": 2,
+        "邮政编码": 2
+      }
+    },
+    {
+      "id": "real-scan",
+      "metric": "公开合同扫描件与参考集",
+      "claim": {
+        "reference": 10,
+        "cer_pct": "1.480",
+        "alnum_pct": "1.024",
+        "pages": 29,
+        "crashed": 0
+      },
+      "evidence_value": {
+        "reference": 10,
+        "cer_pct": "1.480",
+        "alnum_pct": "1.024",
+        "pages": 29,
+        "crashed": 0
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 19,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/W12_F_realscan_20261105/cer_metrics.json",
+        "docs/reports/evidence/W12/W12_F_realscan_20261105/run_summary.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric real-scan",
+      "reason": ""
+    },
+    {
+      "id": "reuse-17",
+      "metric": "跨日复用秒数",
+      "claim": 17.17,
+      "evidence_value": 17.17,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 60,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/index_build_20261106/crossday_result.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric reuse-17",
+      "reason": ""
+    },
+    {
+      "id": "index-count",
+      "metric": "日期筛选样本法条数",
+      "claim": 23039,
+      "evidence_value": 23039,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 53,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/index_build_20261106/crossday_result.json",
+        "docs/reports/evidence/W9/final-audit-v2/source_numbers.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric index-count",
+      "reason": ""
+    },
+    {
+      "id": "archived-rebuilds",
+      "metric": "两轮归档重建的耗时及各自法条数",
+      "claim": [
+        {
+          "seconds": 426.276283,
+          "indexed_count": 23160
+        },
+        {
+          "seconds": 721.067674,
+          "indexed_count": 23039
+        }
+      ],
+      "evidence_value": [
+        {
+          "seconds": 426.276283,
+          "indexed_count": 23160
+        },
+        {
+          "seconds": 721.067674,
+          "indexed_count": 23039
+        }
+      ],
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 65,
+      "evidence_paths": [
+        "docs/reports/evidence/W9/final-audit-v2/index_preparation.json",
+        "docs/reports/evidence/W4/round3-20261029/api-latency.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric archived-rebuilds",
+      "reason": ""
+    },
+    {
+      "id": "endpoints",
+      "metric": "冻结 HTTP 端点统计",
+      "claim": {
+        "workspace": 31,
+        "legacy": 4,
+        "total": 35
+      },
+      "evidence_value": {
+        "workspace": 31,
+        "legacy": 4,
+        "total": 35
+      },
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 62,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/http_endpoints.csv",
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric endpoints",
+      "reason": ""
+    },
+    {
+      "id": "business_tables",
+      "metric": "业务表",
+      "claim": 8,
+      "evidence_value": 8,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 63,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric business_tables",
+      "reason": ""
+    },
+    {
+      "id": "authentication_tables",
+      "metric": "认证表",
+      "claim": 3,
+      "evidence_value": 3,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 63,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric authentication_tables",
+      "reason": ""
+    },
+    {
+      "id": "total_tables",
+      "metric": "总表数",
+      "claim": 11,
+      "evidence_value": 11,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 63,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric total_tables",
+      "reason": ""
+    },
+    {
+      "id": "table_fields",
+      "metric": "表字段",
+      "claim": 88,
+      "evidence_value": 88,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 63,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric table_fields",
+      "reason": ""
+    },
+    {
+      "id": "agent_nodes",
+      "metric": "归档 Agent 节点",
+      "claim": 6,
+      "evidence_value": 6,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 64,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric agent_nodes",
+      "reason": ""
+    },
+    {
+      "id": "state_fields",
+      "metric": "归档状态字段",
+      "claim": 47,
+      "evidence_value": 47,
+      "status": "MATCH",
+      "claim_path": "docs/reports/W9_答辩数字速查.md",
+      "claim_line": 64,
+      "evidence_paths": [
+        "docs/reports/evidence/W12/doc_assets_20261105/counts.json"
+      ],
+      "command": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric state_fields",
+      "reason": ""
+    }
+  ]
+}
