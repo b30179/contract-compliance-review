@@ -1,0 +1,1539 @@
+{
+  "version": "w30-ranking-analysis-20261112",
+  "generated_at": "2026-11-12T12:50:00+08:00",
+  "as_of": "2026-11-01",
+  "source_receipt": "docs/reports/evidence/W29/citation_map_20261111_v3_r5/retrieval_checks.json",
+  "note": "以下全部由该收据实测计算，未跑新检索；gold 用短名（保险法/民法典/保险法解释（二）），语料用全名（中华人民共和国保险法），对齐靠 corpus_titles。",
+  "expected_pairs_total": 55,
+  "status_distribution": {
+    "miss": 37,
+    "hit": 9,
+    "not_in_corpus": 9
+  },
+  "judged_pairs": 46,
+  "hit_position_distribution": {
+    "1": 6,
+    "2": 1,
+    "3": 1,
+    "8": 1,
+    "None": 46
+  },
+  "baseline_metrics": {
+    "hit_at_1": 6,
+    "hit_at_3": 8,
+    "hit_at_5": 8,
+    "hit_at_10": 9,
+    "recall_at_3": 0.17391304347826086,
+    "mrr": 0.151268115942029,
+    "production_hit_at_3": 8,
+    "self_retrieval": "6/6",
+    "regressions": []
+  },
+  "failure_taxonomy": {
+    "miss_total": 37,
+    "miss_same_law_in_top3": 10,
+    "miss_only_cross_law_in_top3": 27,
+    "interpretation": "miss 的 37 对里，只有 10 对的前 3 名含同一部法的条文（条款级混淆），27 对前 3 名全是别的法（法名/领域级混淆）。",
+    "top1_similarity_range": [
+      0.141,
+      0.617
+    ],
+    "observation": "top-1 相似度集中在 0.17~0.35，正确条文与 top-1 的差距常小于 0.02，说明纯 char 2-4 gram 打分在条款级几乎没有区分度。"
+  },
+  "recommendation": [
+    "先做全库名次扫描：在 23784 条候选上算每个期望对的正确条文相似度名次（top1/10/50/100/200/500），判定瓶颈是召回还是重排。只读，不改打分。",
+    "召回侧：字面 n-gram 召不回时，用条款主题/法名先验或本地 embedding 先召回 top-50。",
+    "重排侧：主题×法名先验加权，或语义向量与字面分 RRF 融合，再取 top-3。",
+    "两套方案必须同一 gold、同一 top_k、可横向比较；改打分单独一次提交。"
+  ],
+  "cases": [
+    {
+      "case": "RS-01",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百三十五条",
+          "similarity": 0.1927
+        },
+        {
+          "law_title": "中华人民共和国国家赔偿法",
+          "article_number": "第十三条",
+          "similarity": 0.1725
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十一条",
+          "similarity": 0.1709
+        }
+      ],
+      "top1_similarity": 0.1927
+    },
+    {
+      "case": "RS-01",
+      "expected_law": "民法典",
+      "expected_article": "第一千一百六十五条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国民法典"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百三十五条",
+          "similarity": 0.1927
+        },
+        {
+          "law_title": "中华人民共和国国家赔偿法",
+          "article_number": "第十三条",
+          "similarity": 0.1725
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十一条",
+          "similarity": 0.1709
+        }
+      ],
+      "top1_similarity": 0.1927
+    },
+    {
+      "case": "RS-01",
+      "expected_law": "民法典",
+      "expected_article": "第一千二百一十三条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国民法典"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百三十五条",
+          "similarity": 0.1927
+        },
+        {
+          "law_title": "中华人民共和国国家赔偿法",
+          "article_number": "第十三条",
+          "similarity": 0.1725
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十一条",
+          "similarity": 0.1709
+        }
+      ],
+      "top1_similarity": 0.1927
+    },
+    {
+      "case": "RS-01",
+      "expected_law": "道交解释",
+      "expected_article": "第十二条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百三十五条",
+          "similarity": 0.1927
+        },
+        {
+          "law_title": "中华人民共和国国家赔偿法",
+          "article_number": "第十三条",
+          "similarity": 0.1725
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百六十一条",
+          "similarity": 0.1709
+        }
+      ],
+      "top1_similarity": 0.1927
+    },
+    {
+      "case": "RS-02",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "hit",
+      "hit_position": 3,
+      "production_hit_position": 3,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第九条",
+          "similarity": 0.5832
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十九条",
+          "similarity": 0.2584
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.231
+        }
+      ],
+      "top1_similarity": 0.5832
+    },
+    {
+      "case": "RS-02",
+      "expected_law": "保险法解释（二）",
+      "expected_article": "第九条",
+      "status": "hit",
+      "hit_position": 1,
+      "production_hit_position": 1,
+      "corpus_titles": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第九条",
+          "similarity": 0.5832
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十九条",
+          "similarity": 0.2584
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.231
+        }
+      ],
+      "top1_similarity": 0.5832
+    },
+    {
+      "case": "RS-03",
+      "expected_law": "民法典",
+      "expected_article": "第四百九十六条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国民法典"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第六十一条",
+          "similarity": 0.3542
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十八条",
+          "similarity": 0.3448
+        },
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十九条",
+          "similarity": 0.325
+        }
+      ],
+      "top1_similarity": 0.3542
+    },
+    {
+      "case": "RS-04",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国铁路法",
+          "article_number": "第十七条",
+          "similarity": 0.221
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百条",
+          "similarity": 0.2057
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十六条",
+          "similarity": 0.1935
+        }
+      ],
+      "top1_similarity": 0.221
+    },
+    {
+      "case": "RS-06",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国海商法",
+          "article_number": "第二百四十九条",
+          "similarity": 0.2569
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第六十五条",
+          "similarity": 0.2532
+        },
+        {
+          "law_title": "中华人民共和国海事诉讼特别程序法",
+          "article_number": "第九十五条",
+          "similarity": 0.2486
+        }
+      ],
+      "top1_similarity": 0.2569
+    },
+    {
+      "case": "RS-07",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国特种设备安全法",
+          "article_number": "第七十条",
+          "similarity": 0.1789
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百五十四条",
+          "similarity": 0.1729
+        },
+        {
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第一百二十九条",
+          "similarity": 0.1706
+        }
+      ],
+      "top1_similarity": 0.1789
+    },
+    {
+      "case": "RS-08",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十条",
+          "similarity": 0.323
+        },
+        {
+          "law_title": "中华人民共和国税收征收管理法",
+          "article_number": "第二十八条",
+          "similarity": 0.3048
+        },
+        {
+          "law_title": "中华人民共和国电子商务法",
+          "article_number": "第七十九条",
+          "similarity": 0.2839
+        }
+      ],
+      "top1_similarity": 0.323
+    },
+    {
+      "case": "RS-08",
+      "expected_law": "保险法解释（二）",
+      "expected_article": "第十条",
+      "status": "hit",
+      "hit_position": 1,
+      "production_hit_position": 1,
+      "corpus_titles": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十条",
+          "similarity": 0.323
+        },
+        {
+          "law_title": "中华人民共和国税收征收管理法",
+          "article_number": "第二十八条",
+          "similarity": 0.3048
+        },
+        {
+          "law_title": "中华人民共和国电子商务法",
+          "article_number": "第七十九条",
+          "similarity": 0.2839
+        }
+      ],
+      "top1_similarity": 0.323
+    },
+    {
+      "case": "RS-08",
+      "expected_law": "保险法解释（二）",
+      "expected_article": "第十一条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十条",
+          "similarity": 0.323
+        },
+        {
+          "law_title": "中华人民共和国税收征收管理法",
+          "article_number": "第二十八条",
+          "similarity": 0.3048
+        },
+        {
+          "law_title": "中华人民共和国电子商务法",
+          "article_number": "第七十九条",
+          "similarity": 0.2839
+        }
+      ],
+      "top1_similarity": 0.323
+    },
+    {
+      "case": "RS-08",
+      "expected_law": "保险法解释（二）",
+      "expected_article": "第十三条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十条",
+          "similarity": 0.323
+        },
+        {
+          "law_title": "中华人民共和国税收征收管理法",
+          "article_number": "第二十八条",
+          "similarity": 0.3048
+        },
+        {
+          "law_title": "中华人民共和国电子商务法",
+          "article_number": "第七十九条",
+          "similarity": 0.2839
+        }
+      ],
+      "top1_similarity": 0.323
+    },
+    {
+      "case": "RS-09",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第九十一条",
+          "similarity": 0.2833
+        },
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第十九条",
+          "similarity": 0.2752
+        },
+        {
+          "law_title": "机动车驾驶证申领和使用规定",
+          "article_number": "第六十五条",
+          "similarity": 0.2714
+        }
+      ],
+      "top1_similarity": 0.2833
+    },
+    {
+      "case": "RS-09",
+      "expected_law": "保险法解释（二）",
+      "expected_article": "第十条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第九十一条",
+          "similarity": 0.2833
+        },
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第十九条",
+          "similarity": 0.2752
+        },
+        {
+          "law_title": "机动车驾驶证申领和使用规定",
+          "article_number": "第六十五条",
+          "similarity": 0.2714
+        }
+      ],
+      "top1_similarity": 0.2833
+    },
+    {
+      "case": "RS-09",
+      "expected_law": "保险法解释（二）",
+      "expected_article": "第十一条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第九十一条",
+          "similarity": 0.2833
+        },
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第十九条",
+          "similarity": 0.2752
+        },
+        {
+          "law_title": "机动车驾驶证申领和使用规定",
+          "article_number": "第六十五条",
+          "similarity": 0.2714
+        }
+      ],
+      "top1_similarity": 0.2833
+    },
+    {
+      "case": "RS-10",
+      "expected_law": "保险法",
+      "expected_article": "第十七条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国保险法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国人民警察法",
+          "article_number": "第六条",
+          "similarity": 0.141
+        },
+        {
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第五十四条",
+          "similarity": 0.1405
+        },
+        {
+          "law_title": "中华人民共和国澳门特别行政区驻军法",
+          "article_number": "第二十四条",
+          "similarity": 0.1365
+        }
+      ],
+      "top1_similarity": 0.141
+    },
+    {
+      "case": "RS-11",
+      "expected_law": "侵害消费者权益行为处罚办法",
+      "expected_article": "第十二条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "侵害消费者权益行为处罚办法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国著作权法",
+          "article_number": "第五十四条",
+          "similarity": 0.2191
+        },
+        {
+          "law_title": "中华人民共和国促进科技成果转化法",
+          "article_number": "第四十五条",
+          "similarity": 0.2071
+        },
+        {
+          "law_title": "中华人民共和国药品管理法",
+          "article_number": "第一百二十四条",
+          "similarity": 0.2043
+        }
+      ],
+      "top1_similarity": 0.2191
+    },
+    {
+      "case": "RS-12",
+      "expected_law": "合同违法行为监督处理办法",
+      "expected_article": "第九条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "RS-12",
+      "expected_law": "合同违法行为监督处理办法",
+      "expected_article": "第十二条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "RS-13",
+      "expected_law": "合同违法行为监督处理办法",
+      "expected_article": "第十条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "RS-13",
+      "expected_law": "合同违法行为监督处理办法",
+      "expected_article": "第十二条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "RS-14",
+      "expected_law": "侵害消费者权益行为处罚办法",
+      "expected_article": "第十二条",
+      "status": "hit",
+      "hit_position": 8,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "侵害消费者权益行为处罚办法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第五百八十五条",
+          "similarity": 0.2559
+        },
+        {
+          "law_title": "中华人民共和国反食品浪费法",
+          "article_number": "第七条",
+          "similarity": 0.2321
+        },
+        {
+          "law_title": "中华人民共和国劳动合同法",
+          "article_number": "第二十二条",
+          "similarity": 0.2289
+        }
+      ],
+      "top1_similarity": 0.2559
+    },
+    {
+      "case": "RS-14",
+      "expected_law": "侵害消费者权益行为处罚办法",
+      "expected_article": "第十五条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "侵害消费者权益行为处罚办法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第五百八十五条",
+          "similarity": 0.2559
+        },
+        {
+          "law_title": "中华人民共和国反食品浪费法",
+          "article_number": "第七条",
+          "similarity": 0.2321
+        },
+        {
+          "law_title": "中华人民共和国劳动合同法",
+          "article_number": "第二十二条",
+          "similarity": 0.2289
+        }
+      ],
+      "top1_similarity": 0.2559
+    },
+    {
+      "case": "reverse:case:9e070ddd0a8c0d813f729214",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第十三条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第七十六条",
+          "similarity": 0.4256
+        },
+        {
+          "law_title": "中华人民共和国中国人民银行法",
+          "article_number": "第四十七条",
+          "similarity": 0.3846
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.3834
+        }
+      ],
+      "top1_similarity": 0.4256
+    },
+    {
+      "case": "reverse:case:5cf676efbd9c850e842324db",
+      "expected_law": "食品药品行政处罚程序规定",
+      "expected_article": "第二十条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "reverse:case:c32e94528d34689e3623fb5d",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第八十九条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国中国人民银行法",
+          "article_number": "第四十七条",
+          "similarity": 0.3941
+        },
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第七十六条",
+          "similarity": 0.3908
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.385
+        }
+      ],
+      "top1_similarity": 0.3941
+    },
+    {
+      "case": "reverse:case:45dae294eb13ccf18eb825cb",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第七十条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国建筑法",
+          "article_number": "第八条",
+          "similarity": 0.3921
+        },
+        {
+          "law_title": "中华人民共和国城乡规划法",
+          "article_number": "第六十条",
+          "similarity": 0.3815
+        },
+        {
+          "law_title": "中华人民共和国石油天然气管道保护法",
+          "article_number": "第四十四条",
+          "similarity": 0.3363
+        }
+      ],
+      "top1_similarity": 0.3921
+    },
+    {
+      "case": "reverse:case:2a3ae8c80ff768b660008650",
+      "expected_law": "中华人民共和国道路交通管理条例",
+      "expected_article": "第十七条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "reverse:case:a4983163920b3e9f18a17324",
+      "expected_law": "道路交通安全法",
+      "expected_article": "第四十二条",
+      "status": "hit",
+      "hit_position": 2,
+      "production_hit_position": 2,
+      "corpus_titles": [
+        "中华人民共和国道路交通安全法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国道路交通安全法实施条例",
+          "article_number": "第四十五条",
+          "similarity": 0.3408
+        },
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第四十二条",
+          "similarity": 0.3292
+        },
+        {
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第一百条",
+          "similarity": 0.2742
+        }
+      ],
+      "top1_similarity": 0.3408
+    },
+    {
+      "case": "reverse:case:809343b9fcbcc7871df16c90",
+      "expected_law": "建设工程安全生产管理条例",
+      "expected_article": "第五十六条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "建设工程安全生产管理条例"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国国旗法",
+          "article_number": "第二十四条",
+          "similarity": 0.3913
+        },
+        {
+          "law_title": "中华人民共和国生物安全法",
+          "article_number": "第八十五条",
+          "similarity": 0.3896
+        },
+        {
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百零三条",
+          "similarity": 0.3765
+        }
+      ],
+      "top1_similarity": 0.3913
+    },
+    {
+      "case": "reverse:case:2eccc97bb732d4d5fb8f0832",
+      "expected_law": "中华人民共和国土地管理法",
+      "expected_article": "第四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国土地管理法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "招标拍卖挂牌出让国有建设用地使用权规定",
+          "article_number": "第一条",
+          "similarity": 0.3722
+        },
+        {
+          "law_title": "基本农田保护条例",
+          "article_number": "第一条",
+          "similarity": 0.3695
+        },
+        {
+          "law_title": "中华人民共和国防沙治沙法",
+          "article_number": "第四十六条",
+          "similarity": 0.3573
+        }
+      ],
+      "top1_similarity": 0.3722
+    },
+    {
+      "case": "reverse:case:4d5f4a08b85f97ebbbe778b0",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第六十一条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国行政诉讼法》的解释",
+          "article_number": "第一百六十三条",
+          "similarity": 0.3561
+        },
+        {
+          "law_title": "中华人民共和国外国国家豁免法",
+          "article_number": "第五条",
+          "similarity": 0.3427
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.3368
+        }
+      ],
+      "top1_similarity": 0.3561
+    },
+    {
+      "case": "reverse:case:5a30e554c861e2d5df9a3889",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第五十四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国生物安全法",
+          "article_number": "第八十五条",
+          "similarity": 0.352
+        },
+        {
+          "law_title": "中华人民共和国传染病防治法",
+          "article_number": "第一百零四条",
+          "similarity": 0.3403
+        },
+        {
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百零三条",
+          "similarity": 0.33
+        }
+      ],
+      "top1_similarity": 0.352
+    },
+    {
+      "case": "reverse:case:ba82dbf15c426b3a6fcd8ba9",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第三十四条",
+      "status": "hit",
+      "hit_position": 1,
+      "production_hit_position": 1,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十四条",
+          "similarity": 0.617
+        },
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第七十六条",
+          "similarity": 0.3763
+        },
+        {
+          "law_title": "中华人民共和国行政复议法",
+          "article_number": "第七十条",
+          "similarity": 0.368
+        }
+      ],
+      "top1_similarity": 0.617
+    },
+    {
+      "case": "reverse:case:3dc3abd57c7381b488226cb4",
+      "expected_law": "行政复议条例",
+      "expected_article": "第三十四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政复议法实施条例"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国城市居民委员会组织法",
+          "article_number": "第十条",
+          "similarity": 0.3791
+        },
+        {
+          "law_title": "中华人民共和国地方各级人民代表大会和地方各级人民政府组织法",
+          "article_number": "第五十条",
+          "similarity": 0.376
+        },
+        {
+          "law_title": "中华人民共和国种子法",
+          "article_number": "第九十条",
+          "similarity": 0.3745
+        }
+      ],
+      "top1_similarity": 0.3791
+    },
+    {
+      "case": "reverse:case:c72b385805e2a7152c3d1767",
+      "expected_law": "商标法",
+      "expected_article": "第五十二条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国商标法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国行政处罚法",
+          "article_number": "第五十九条",
+          "similarity": 0.3236
+        },
+        {
+          "law_title": "中华人民共和国行政处罚法",
+          "article_number": "第五十二条",
+          "similarity": 0.3134
+        },
+        {
+          "law_title": "中华人民共和国行政处罚法",
+          "article_number": "第四十八条",
+          "similarity": 0.2995
+        }
+      ],
+      "top1_similarity": 0.3236
+    },
+    {
+      "case": "reverse:case:2f0e98e3f7956d9e5f9158de",
+      "expected_law": "劳动教养试行办法",
+      "expected_article": "第十二条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "reverse:case:eeb28f3b4a79e88e43f8e39f",
+      "expected_law": "行政诉讼法",
+      "expected_article": "第五十四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百零三条",
+          "similarity": 0.3378
+        },
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第十二条",
+          "similarity": 0.3348
+        },
+        {
+          "law_title": "中华人民共和国海上交通安全法",
+          "article_number": "第一百一十七条",
+          "similarity": 0.3269
+        }
+      ],
+      "top1_similarity": 0.3378
+    },
+    {
+      "case": "reverse:case:87c1fb5f4d81099666fe0659",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第五十四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第七十六条",
+          "similarity": 0.3908
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.3884
+        },
+        {
+          "law_title": "中华人民共和国中国人民银行法",
+          "article_number": "第四十七条",
+          "similarity": 0.361
+        }
+      ],
+      "top1_similarity": 0.3908
+    },
+    {
+      "case": "reverse:case:93622ea54600df7216750beb",
+      "expected_law": "价格法",
+      "expected_article": "第18条",
+      "status": "hit",
+      "hit_position": 1,
+      "production_hit_position": 1,
+      "corpus_titles": [
+        "中华人民共和国价格法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第十八条",
+          "similarity": 0.2804
+        },
+        {
+          "law_title": "中华人民共和国能源法",
+          "article_number": "第四十五条",
+          "similarity": 0.2701
+        },
+        {
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第三条",
+          "similarity": 0.2641
+        }
+      ],
+      "top1_similarity": 0.2804
+    },
+    {
+      "case": "reverse:case:f97312af0f68cc6608b69f41",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第十二条",
+      "status": "hit",
+      "hit_position": 1,
+      "production_hit_position": 1,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十二条",
+          "similarity": 0.4828
+        },
+        {
+          "law_title": "最高人民法院关于审理行政协议案件若干问题的规定",
+          "article_number": "第二十四条",
+          "similarity": 0.4717
+        },
+        {
+          "law_title": "最高人民法院关于审理行政协议案件若干问题的规定",
+          "article_number": "第五条",
+          "similarity": 0.4688
+        }
+      ],
+      "top1_similarity": 0.4828
+    },
+    {
+      "case": "reverse:case:9a83556e02b63afa0f847ee9",
+      "expected_law": "教育法",
+      "expected_article": "第四十二条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国教育法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "中华人民共和国教育法",
+          "article_number": "第二十九条",
+          "similarity": 0.3647
+        },
+        {
+          "law_title": "中华人民共和国教育法",
+          "article_number": "第三十条",
+          "similarity": 0.3627
+        },
+        {
+          "law_title": "中华人民共和国教育法",
+          "article_number": "第六条",
+          "similarity": 0.3455
+        }
+      ],
+      "top1_similarity": 0.3647
+    },
+    {
+      "case": "reverse:case:ffa72263a1df89faf77f45fb",
+      "expected_law": "最高人民法院关于行政诉讼证据若干问题的规定",
+      "expected_article": "第七条",
+      "status": "hit",
+      "hit_position": 1,
+      "production_hit_position": 1,
+      "corpus_titles": [
+        "最高人民法院关于行政诉讼证据若干问题的规定"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+          "article_number": "第七条",
+          "similarity": 0.4039
+        },
+        {
+          "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+          "article_number": "第五十九条",
+          "similarity": 0.3569
+        },
+        {
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十七条",
+          "similarity": 0.3503
+        }
+      ],
+      "top1_similarity": 0.4039
+    },
+    {
+      "case": "reverse:case:77fe234bd1d19c3f0448e7d1",
+      "expected_law": "公安机关录用人民警察体检项目和标准",
+      "expected_article": "第二十一条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "reverse:case:c4cdddeed9f9b715ef8ee4cc",
+      "expected_law": "关于执行《中华人民共和国行政诉讼法》若干问题的解释",
+      "expected_article": "第44条",
+      "status": "not_in_corpus",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [],
+      "same_law_in_top3": false,
+      "top3": [],
+      "top1_similarity": null
+    },
+    {
+      "case": "reverse:case:1fc1bf9b74019915aaa3e1b6",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第四十一条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": true,
+      "top3": [
+        {
+          "law_title": "最高人民法院关于适用《中华人民共和国行政诉讼法》的解释",
+          "article_number": "第一百六十三条",
+          "similarity": 0.5502
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.4588
+        },
+        {
+          "law_title": "中华人民共和国防沙治沙法",
+          "article_number": "第四十六条",
+          "similarity": 0.4405
+        }
+      ],
+      "top1_similarity": 0.5502
+    },
+    {
+      "case": "reverse:case:cfed5784fe853fa5165b158c",
+      "expected_law": "行政诉讼法",
+      "expected_article": "第四十一条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千一百一十九条",
+          "similarity": 0.4099
+        },
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第十二条",
+          "similarity": 0.4016
+        },
+        {
+          "law_title": "中华人民共和国农村集体经济组织法",
+          "article_number": "第六十条",
+          "similarity": 0.3973
+        }
+      ],
+      "top1_similarity": 0.4099
+    },
+    {
+      "case": "reverse:case:1af98bf7604517354d13e233",
+      "expected_law": "中华人民共和国土地管理法",
+      "expected_article": "第十六条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国土地管理法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "招标拍卖挂牌出让国有建设用地使用权规定",
+          "article_number": "第一条",
+          "similarity": 0.3571
+        },
+        {
+          "law_title": "基本农田保护条例",
+          "article_number": "第一条",
+          "similarity": 0.3269
+        },
+        {
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千二百一十一条",
+          "similarity": 0.3152
+        }
+      ],
+      "top1_similarity": 0.3571
+    },
+    {
+      "case": "reverse:case:fb13aad15381bdbde6e69355",
+      "expected_law": "政府信息公开条例",
+      "expected_article": "第十三条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国政府信息公开条例"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国行政复议法",
+          "article_number": "第三十九条",
+          "similarity": 0.3929
+        },
+        {
+          "law_title": "中华人民共和国国旗法",
+          "article_number": "第二十四条",
+          "similarity": 0.367
+        },
+        {
+          "law_title": "全国人民代表大会常务委员会关于设立台湾光复纪念日的决定",
+          "article_number": "全文",
+          "similarity": 0.3624
+        }
+      ],
+      "top1_similarity": 0.3929
+    },
+    {
+      "case": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+      "expected_law": "中华人民共和国发票管理办法",
+      "expected_article": "第二十二条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国发票管理办法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国湿地保护法",
+          "article_number": "第二条",
+          "similarity": 0.4298
+        },
+        {
+          "law_title": "中华人民共和国行政处罚法",
+          "article_number": "第七十二条",
+          "similarity": 0.4288
+        },
+        {
+          "law_title": "中华人民共和国证券法",
+          "article_number": "第八十条",
+          "similarity": 0.4201
+        }
+      ],
+      "top1_similarity": 0.4298
+    },
+    {
+      "case": "reverse:case:50d189a4b0e28a77aaa5aafc",
+      "expected_law": "中华人民共和国土地管理法",
+      "expected_article": "第十三条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国土地管理法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国生态环境法典",
+          "article_number": "第一千二百一十一条",
+          "similarity": 0.3767
+        },
+        {
+          "law_title": "中华人民共和国食品安全法",
+          "article_number": "第一百四十条",
+          "similarity": 0.3653
+        },
+        {
+          "law_title": "中华人民共和国危险化学品安全法",
+          "article_number": "第一百零三条",
+          "similarity": 0.3644
+        }
+      ],
+      "top1_similarity": 0.3767
+    },
+    {
+      "case": "reverse:case:1e2435f57a766d31717ff02b",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第五十四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国防沙治沙法",
+          "article_number": "第四十六条",
+          "similarity": 0.4668
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.4569
+        },
+        {
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一千二百六十条",
+          "similarity": 0.4546
+        }
+      ],
+      "top1_similarity": 0.4668
+    },
+    {
+      "case": "reverse:case:703df92b2884141bf872c12f",
+      "expected_law": "中华人民共和国行政诉讼法",
+      "expected_article": "第五十四条",
+      "status": "miss",
+      "hit_position": null,
+      "production_hit_position": null,
+      "corpus_titles": [
+        "中华人民共和国行政诉讼法"
+      ],
+      "same_law_in_top3": false,
+      "top3": [
+        {
+          "law_title": "中华人民共和国中国人民银行法",
+          "article_number": "第四十七条",
+          "similarity": 0.4748
+        },
+        {
+          "law_title": "中华人民共和国野生动物保护法",
+          "article_number": "第六十三条",
+          "similarity": 0.4644
+        },
+        {
+          "law_title": "中华人民共和国海警法",
+          "article_number": "第七十六条",
+          "similarity": 0.4517
+        }
+      ],
+      "top1_similarity": 0.4748
+    }
+  ]
+}
