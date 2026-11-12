@@ -1,0 +1,1109 @@
+[
+  {
+    "source": "docs/reports/evidence/W30/threshold_20261112/checks.json",
+    "pointer": "/status",
+    "line": 3,
+    "source_sha256": "a09c4e02fbd89e929eeb119d68f930aea4df9ef22f616407165bef24366d1331",
+    "value": "candidate_ready"
+  },
+  {
+    "source": "docs/reports/evidence/W30/threshold_20261112/checks.json",
+    "pointer": "/coverage_fraction",
+    "line": 22,
+    "source_sha256": "a09c4e02fbd89e929eeb119d68f930aea4df9ef22f616407165bef24366d1331",
+    "value": {
+      "numerator": 46,
+      "denominator": 55
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/final_validation_20261112/promotion_plan_after_ranking.json",
+    "pointer": "/status",
+    "line": 3,
+    "source_sha256": "8bc09178cb69e40168fbde304fc2ec7d0653a7341f9b4df6aba830e53522e729",
+    "value": "awaiting_owner_confirmation"
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/diagnosis.json",
+    "pointer": "/counts",
+    "line": 17,
+    "source_sha256": "20811d5a332c015938c8ae39fd4797f17c0455d801b0488fdfd800e48b190b24",
+    "value": {
+      "1": 6,
+      "10": 8,
+      "50": 9,
+      "100": 11,
+      "200": 14,
+      "500": 20
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/diagnosis.json",
+    "pointer": "/misses_beyond_100",
+    "line": 58,
+    "source_sha256": "20811d5a332c015938c8ae39fd4797f17c0455d801b0488fdfd800e48b190b24",
+    "value": 35
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/diagnosis.json",
+    "pointer": "/miss_classes",
+    "line": 41,
+    "source_sha256": "20811d5a332c015938c8ae39fd4797f17c0455d801b0488fdfd800e48b190b24",
+    "value": {
+      "same_law_other_article": 7,
+      "cross_law": 30
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/lexical_final/checks.json",
+    "pointer": "/recall",
+    "line": 12,
+    "source_sha256": "3964a3b408100b1719f55f49d5160a822b1ab8a86940237d1fbf2f2947da0ae0",
+    "value": {
+      "judged_pairs": 46,
+      "hit_at_1": 6,
+      "hit_at_3": 8,
+      "hit_at_5": 8,
+      "hit_at_10": 9,
+      "recall_at_1": 0.13043478260869565,
+      "recall_at_3": 0.17391304347826086,
+      "recall_at_5": 0.17391304347826086,
+      "recall_at_10": 0.1956521739130435,
+      "mrr": 0.151268115942029,
+      "production_top_k": 3,
+      "production_hit_at_3": 8,
+      "production_recall_at_3": 0.17391304347826086
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/rrf/checks.json",
+    "pointer": "/recall",
+    "line": 12,
+    "source_sha256": "07047b22b5e68238fd467ce0ca11a7dd2d914374f74505b3f89986bb315bd324",
+    "value": {
+      "judged_pairs": 46,
+      "hit_at_1": 5,
+      "hit_at_3": 8,
+      "hit_at_5": 9,
+      "hit_at_10": 11,
+      "recall_at_1": 0.10869565217391304,
+      "recall_at_3": 0.17391304347826086,
+      "recall_at_5": 0.1956521739130435,
+      "recall_at_10": 0.2391304347826087,
+      "mrr": 0.1442287784679089,
+      "production_top_k": 3,
+      "production_hit_at_3": 8,
+      "production_recall_at_3": 0.17391304347826086
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/prior_final/checks.json",
+    "pointer": "/recall",
+    "line": 12,
+    "source_sha256": "98603a23b969ec84591f5c56fb8a08ce95e82a131e6555f5605bdf0410038d06",
+    "value": {
+      "judged_pairs": 46,
+      "hit_at_1": 8,
+      "hit_at_3": 10,
+      "hit_at_5": 10,
+      "hit_at_10": 12,
+      "recall_at_1": 0.17391304347826086,
+      "recall_at_3": 0.21739130434782608,
+      "recall_at_5": 0.21739130434782608,
+      "recall_at_10": 0.2608695652173913,
+      "mrr": 0.1983695652173913,
+      "production_top_k": 3,
+      "production_hit_at_3": 10,
+      "production_recall_at_3": 0.21739130434782608
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/threshold_20261112/checks.json",
+    "pointer": "/citation_coverage",
+    "line": 33,
+    "source_sha256": "a09c4e02fbd89e929eeb119d68f930aea4df9ef22f616407165bef24366d1331",
+    "value": {
+      "total_references": 8523,
+      "distinct_reference_titles": 2084,
+      "corpus_titles_present": 432,
+      "corpus_titles_eligible": 432,
+      "refs_covered_present": 2944,
+      "refs_covered_eligible": 2944,
+      "coverage_by_presence": 0.345418279948375,
+      "coverage_by_eligibility": 0.345418279948375,
+      "alias_recovery": {
+        "references": 92,
+        "titles": 18,
+        "top_20": [
+          {
+            "title": "征补条例",
+            "references": 23
+          },
+          {
+            "title": "关于行政诉讼证据若干问题的规定",
+            "references": 18
+          },
+          {
+            "title": "行政复议条例",
+            "references": 9
+          },
+          {
+            "title": "税收征管法",
+            "references": 8
+          },
+          {
+            "title": "行政诉讼证据规定",
+            "references": 6
+          },
+          {
+            "title": "最高人民法院关于适用的解释",
+            "references": 5
+          },
+          {
+            "title": "治安处罚法",
+            "references": 4
+          },
+          {
+            "title": "关于审理行政赔偿案件若干问题的规定",
+            "references": 3
+          },
+          {
+            "title": "关于办理赌博刑事案件具体应用法律若干问题的解释",
+            "references": 2
+          },
+          {
+            "title": "内幕交易司法解释",
+            "references": 2
+          },
+          {
+            "title": "复议法",
+            "references": 2
+          },
+          {
+            "title": "复议法实施条例",
+            "references": 2
+          },
+          {
+            "title": "房地产管理法",
+            "references": 2
+          },
+          {
+            "title": "行政诉法",
+            "references": 2
+          },
+          {
+            "title": "关于审理人身损害赔偿案件适用法律若干问题的解释",
+            "references": 1
+          },
+          {
+            "title": "关于审理行政协议案件若干问题的规定",
+            "references": 1
+          },
+          {
+            "title": "家赔偿法",
+            "references": 1
+          },
+          {
+            "title": "赔偿法",
+            "references": 1
+          }
+        ]
+      },
+      "gaps_after_alias": {
+        "noise": {
+          "references": 907,
+          "titles": 110,
+          "top_20": [
+            {
+              "title": "处罚决定",
+              "references": 95
+            },
+            {
+              "title": "建设工程规划许可证",
+              "references": 62
+            },
+            {
+              "title": "会议纪要",
+              "references": 51
+            },
+            {
+              "title": "征收决定",
+              "references": 49
+            },
+            {
+              "title": "撤销决定",
+              "references": 47
+            },
+            {
+              "title": "协议",
+              "references": 46
+            },
+            {
+              "title": "最高人民法院公报",
+              "references": 42
+            },
+            {
+              "title": "行政处罚决定书",
+              "references": 42
+            },
+            {
+              "title": "国有土地使用证",
+              "references": 41
+            },
+            {
+              "title": "通知",
+              "references": 41
+            },
+            {
+              "title": "采矿许可证",
+              "references": 31
+            },
+            {
+              "title": "复议决定书",
+              "references": 25
+            },
+            {
+              "title": "行政复议决定书",
+              "references": 24
+            },
+            {
+              "title": "证明",
+              "references": 24
+            },
+            {
+              "title": "企业法人营业执照",
+              "references": 17
+            },
+            {
+              "title": "刻章许可证",
+              "references": 16
+            },
+            {
+              "title": "合同书",
+              "references": 16
+            },
+            {
+              "title": "房屋拆迁补偿协议",
+              "references": 16
+            },
+            {
+              "title": "建设用地规划许可证",
+              "references": 12
+            },
+            {
+              "title": "决定",
+              "references": 9
+            }
+          ]
+        },
+        "version": {
+          "references": 29,
+          "titles": 5,
+          "top_20": [
+            {
+              "title": "水污染防治法",
+              "references": 9
+            },
+            {
+              "title": "环境保护法",
+              "references": 8
+            },
+            {
+              "title": "环境影响评价法",
+              "references": 7
+            },
+            {
+              "title": "大气污染防治法",
+              "references": 3
+            },
+            {
+              "title": "乡镇企业法",
+              "references": 2
+            }
+          ]
+        },
+        "supersession": {
+          "references": 286,
+          "titles": 13,
+          "top_20": [
+            {
+              "title": "最高人民法院关于执行中华人民共和国行政诉讼法若干问题的解释",
+              "references": 114
+            },
+            {
+              "title": "关于执行中华人民共和国行政诉讼法若干问题的解释",
+              "references": 86
+            },
+            {
+              "title": "最高人民法院关于适用中华人民共和国行政诉讼法若干问题的解释",
+              "references": 25
+            },
+            {
+              "title": "城市房屋拆迁管理条例",
+              "references": 22
+            },
+            {
+              "title": "最高人民法院关于执行若干问题的解释",
+              "references": 14
+            },
+            {
+              "title": "关于执行(中华人民共和国行政诉讼法)若干问题的解释",
+              "references": 8
+            },
+            {
+              "title": "关于执行行政诉讼法若干问题的解释",
+              "references": 6
+            },
+            {
+              "title": "最高人民法院关于执行(中华人民共和国行政诉讼法)若干问题的解释",
+              "references": 6
+            },
+            {
+              "title": "关于执行中华人民共和国行政诉讼法若干问题解释",
+              "references": 1
+            },
+            {
+              "title": "关于执行若干问题的解释",
+              "references": 1
+            },
+            {
+              "title": "最商人民法院关于执行中华人民共和国行政诉讼法若干问题的解释",
+              "references": 1
+            },
+            {
+              "title": "最高人民法院关于执行中华人民共和国行政诉讼法若干问题解释",
+              "references": 1
+            },
+            {
+              "title": "最高法人民法院关于适用中华人民共和国行政诉讼法若干问题的解释",
+              "references": 1
+            }
+          ]
+        },
+        "truly_missing": {
+          "references": 4265,
+          "titles": 1786,
+          "top_20": [
+            {
+              "title": "意见",
+              "references": 38
+            },
+            {
+              "title": "条例",
+              "references": 38
+            },
+            {
+              "title": "学位条例",
+              "references": 35
+            },
+            {
+              "title": "合同法",
+              "references": 33
+            },
+            {
+              "title": "运动",
+              "references": 31
+            },
+            {
+              "title": "13号令",
+              "references": 28
+            },
+            {
+              "title": "批复",
+              "references": 27
+            },
+            {
+              "title": "城市规划法",
+              "references": 25
+            },
+            {
+              "title": "林权证",
+              "references": 25
+            },
+            {
+              "title": "中德议定书",
+              "references": 24
+            },
+            {
+              "title": "补偿安置方案",
+              "references": 24
+            },
+            {
+              "title": "审计报告",
+              "references": 23
+            },
+            {
+              "title": "公安机关录用人民警察体检项目和标准",
+              "references": 22
+            },
+            {
+              "title": "治安管理处罚条例",
+              "references": 20
+            },
+            {
+              "title": "责令(限期)改正通知书",
+              "references": 20
+            },
+            {
+              "title": "中德投资协定",
+              "references": 19
+            },
+            {
+              "title": "委托代理出口协议",
+              "references": 19
+            },
+            {
+              "title": "行政处理决定书",
+              "references": 19
+            },
+            {
+              "title": "协议书",
+              "references": 18
+            },
+            {
+              "title": "复函",
+              "references": 18
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/model_manifest.json",
+    "pointer": "/files",
+    "line": 8,
+    "source_sha256": "96c5e1f580c554d7f48bfe8a0bdb602512db35c9d7d13c1aee247fc009ed62b6",
+    "value": [
+      {
+        "path": "onnx/model_quantized.onnx",
+        "bytes": 24010842,
+        "sha256": "15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc",
+        "url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/onnx/model_quantized.onnx"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 439125,
+        "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26",
+        "url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/tokenizer.json"
+      },
+      {
+        "path": "config.json",
+        "bytes": 716,
+        "sha256": "d4193ead3a810fd694fa8a31d7fc72fbaebc0668b603e398734bf2f6538ff42f",
+        "url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/config.json"
+      },
+      {
+        "path": "README.md",
+        "bytes": 1057,
+        "sha256": "cb22054df1a98f7ee9d5b281d023e67c27cc316e1733baf03fc994d95c3048ab",
+        "url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/README.md"
+      }
+    ]
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/comparison.json",
+    "pointer": "/comparisons",
+    "line": 22,
+    "source_sha256": "e43e021fa5051c1eab7cc45950333387cc975276b1e3608d4ae693f37a11df05",
+    "value": {
+      "before": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 6,
+          "hit_at_3": 8,
+          "hit_at_5": 8,
+          "hit_at_10": 9,
+          "recall_at_1": 0.13043478260869565,
+          "recall_at_3": 0.17391304347826086,
+          "recall_at_5": 0.17391304347826086,
+          "recall_at_10": 0.1956521739130435,
+          "mrr": 0.151268115942029,
+          "production_top_k": 3,
+          "production_hit_at_3": 8,
+          "production_recall_at_3": 0.17391304347826086
+        },
+        "self_retrieval": 6,
+        "regressions": [],
+        "accepted": true,
+        "seconds": 30.802,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 456282112,
+          "peak_commit_bytes": 1259720704
+        },
+        "worker_profiles": []
+      },
+      "A": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 5,
+          "hit_at_3": 8,
+          "hit_at_5": 9,
+          "hit_at_10": 11,
+          "recall_at_1": 0.10869565217391304,
+          "recall_at_3": 0.17391304347826086,
+          "recall_at_5": 0.1956521739130435,
+          "recall_at_10": 0.2391304347826087,
+          "mrr": 0.1442287784679089,
+          "production_top_k": 3,
+          "production_hit_at_3": 8,
+          "production_recall_at_3": 0.17391304347826086
+        },
+        "self_retrieval": 6,
+        "regressions": [
+          "hit_at_1",
+          "mrr",
+          "frozen_baseline"
+        ],
+        "accepted": false,
+        "seconds": 49.387,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 530722816,
+          "peak_commit_bytes": 1286053888
+        },
+        "worker_profiles": [
+          {
+            "backend": "bge-int8-rrf-v1",
+            "encoder_worker_peak": {
+              "supported": true,
+              "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+              "peak_working_set_bytes": 102981632,
+              "peak_commit_bytes": 485834752
+            },
+            "scope": "encoder child process lifetime; not added to parent lifetime peaks"
+          }
+        ]
+      },
+      "B": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 8,
+          "hit_at_3": 10,
+          "hit_at_5": 10,
+          "hit_at_10": 12,
+          "recall_at_1": 0.17391304347826086,
+          "recall_at_3": 0.21739130434782608,
+          "recall_at_5": 0.21739130434782608,
+          "recall_at_10": 0.2608695652173913,
+          "mrr": 0.1983695652173913,
+          "production_top_k": 3,
+          "production_hit_at_3": 10,
+          "production_recall_at_3": 0.21739130434782608
+        },
+        "self_retrieval": 6,
+        "regressions": [],
+        "accepted": true,
+        "seconds": 44.862,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 506925056,
+          "peak_commit_bytes": 1261563904
+        },
+        "worker_profiles": [
+          {
+            "backend": "topic-prior-v1",
+            "rows": 23784,
+            "storage": "read-only file-backed CSR + packed profiles"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/semantic_diagnostics.json",
+    "pointer": "/semantic_top50",
+    "line": 3,
+    "source_sha256": "c55055cebf329cd99609d744d07c9f0ce3b5674434d90a69c31d47302d8f34f0",
+    "value": 18
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/semantic_diagnostics.json",
+    "pointer": "/semantic_top50_surviving_original_lexical_guard",
+    "line": 4,
+    "source_sha256": "c55055cebf329cd99609d744d07c9f0ce3b5674434d90a69c31d47302d8f34f0",
+    "value": 15
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/comparison.json",
+    "pointer": "/unchanged_lexical_parameters",
+    "line": 8,
+    "source_sha256": "e43e021fa5051c1eab7cc45950333387cc975276b1e3608d4ae693f37a11df05",
+    "value": {
+      "SIMILARITY_THRESHOLD": 0.12,
+      "MIN_BIGRAM_OVERLAP": 3,
+      "n_features": 2048,
+      "ngram_range": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/comparison.json",
+    "pointer": "/parameter_changes",
+    "line": 7,
+    "source_sha256": "e43e021fa5051c1eab7cc45950333387cc975276b1e3608d4ae693f37a11df05",
+    "value": []
+  },
+  {
+    "source": "docs/reports/evidence/W30/independent_20261112/summary.json",
+    "pointer": "/pairs",
+    "line": 2,
+    "source_sha256": "c975335fded117dcb2753d0119a1f0dc516f1bb4d293d8e7c5d31a91c6a49144",
+    "value": 108
+  },
+  {
+    "source": "docs/reports/evidence/W30/independent_20261112/lexical_verified/checks.json",
+    "pointer": "/recall",
+    "line": 13,
+    "source_sha256": "28fee3d462f689f7b9b8f1c37fb36d5383c3f75e155a792b810476deb77be6a4",
+    "value": {
+      "judged_pairs": 66,
+      "hit_at_1": 24,
+      "hit_at_3": 26,
+      "hit_at_5": 26,
+      "hit_at_10": 27,
+      "recall_at_1": 0.36363636363636365,
+      "recall_at_3": 0.3939393939393939,
+      "recall_at_5": 0.3939393939393939,
+      "recall_at_10": 0.4090909090909091,
+      "mrr": 0.38131313131313127,
+      "production_top_k": 3,
+      "production_hit_at_3": 26,
+      "production_recall_at_3": 0.3939393939393939
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/independent_20261112/rrf_verified/checks.json",
+    "pointer": "/recall",
+    "line": 13,
+    "source_sha256": "eea5dfdbd20e7a1fcd505765432601e4b22c34d9fbefb2c1705af34ee1abe585",
+    "value": {
+      "judged_pairs": 66,
+      "hit_at_1": 23,
+      "hit_at_3": 28,
+      "hit_at_5": 34,
+      "hit_at_10": 40,
+      "recall_at_1": 0.3484848484848485,
+      "recall_at_3": 0.42424242424242425,
+      "recall_at_5": 0.5151515151515151,
+      "recall_at_10": 0.6060606060606061,
+      "mrr": 0.4169973544973545,
+      "production_top_k": 3,
+      "production_hit_at_3": 28,
+      "production_recall_at_3": 0.42424242424242425
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/independent_20261112/prior_verified/checks.json",
+    "pointer": "/recall",
+    "line": 13,
+    "source_sha256": "987c7929eb94afd295449513a3ab4ee597549b734351b42f257d49832f47b925",
+    "value": {
+      "judged_pairs": 66,
+      "hit_at_1": 28,
+      "hit_at_3": 36,
+      "hit_at_5": 38,
+      "hit_at_10": 40,
+      "recall_at_1": 0.42424242424242425,
+      "recall_at_3": 0.5454545454545454,
+      "recall_at_5": 0.5757575757575758,
+      "recall_at_10": 0.6060606060606061,
+      "mrr": 0.49179292929292934,
+      "production_top_k": 3,
+      "production_hit_at_3": 36,
+      "production_recall_at_3": 0.5454545454545454
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/independent_20261112/sample_checks.json",
+    "pointer": "/human_reviewed",
+    "line": 4,
+    "source_sha256": "d916d495f2ddbba242bbce84cd6e729c5ed63137a9d29a15fe31e67d455b3484",
+    "value": 0
+  },
+  {
+    "source": "docs/reports/evidence/W30/independent_20261112/sample_checks.json",
+    "pointer": "/checks",
+    "line": 7,
+    "source_sha256": "d916d495f2ddbba242bbce84cd6e729c5ed63137a9d29a15fe31e67d455b3484",
+    "value": [
+      {
+        "id": "heldout:6f0ca608553ae62e1acd50fb",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:79c92a1fcefbbbfc92c103dc",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:37ae35b77fac085ed349a60a",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:79a820638ada5ff64c3cc6ac",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:0404ea56dcdf2648a90d5f61",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:ca68476215e436c676d4d39f",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:83a0b3a8397215d6083cba29",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:8877496f3c502759ebf67fb0",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:55c74a37e17f4d6e111c81f1",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:fe4f4cc6c1fa9a192f829870",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:c351914c61767aa560e782bb",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:9f3ace491bea8db75cd6523e",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:40753ad3e9bf276cbd958000",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:7b92326e579f9956797e41e6",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:e3de6547c039b8a2b3424623",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:5e8aad59d343c7c860961df2",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:f92a7ae29aee8ed7efd902c9",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:483e6bafff3cdbbec09e8cce",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:7301861a551215c5c070bf62",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      },
+      {
+        "id": "heldout:200aeb61260e88e490ed1432",
+        "original_paragraph_location_matches": true,
+        "literal_title_and_article_present": true,
+        "legal_applicability_reviewed": false,
+        "human_verdict": null
+      }
+    ]
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/20261112T141534-e9c9dc9a/checks.json",
+    "pointer": "/clauses",
+    "line": 35,
+    "source_sha256": "e001e9f539ecac744c6ec3546c070e98a2ef4952d991422a6bba5f4b715f1bd9",
+    "value": 7
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/latest.json",
+    "pointer": "/rule_ids",
+    "line": 7,
+    "source_sha256": "8d60acb4833613f35bd88591590af999feb709a266ca2a21360898f9e39b13e1",
+    "value": [
+      "R-OLD-CONTRACT-LAW",
+      "R-OLD-CONTRACT-LAW"
+    ]
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/20261112T141534-e9c9dc9a/checks.json",
+    "pointer": "/files/report.html",
+    "line": 62,
+    "source_sha256": "e001e9f539ecac744c6ec3546c070e98a2ef4952d991422a6bba5f4b715f1bd9",
+    "value": {
+      "path": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\report.html",
+      "sha256": "654e365d5fdb8f0c3d17d075cc05415f9037bd8579b133545b2b6a88b5444d40"
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/20261112T141534-e9c9dc9a/checks.json",
+    "pointer": "/offline",
+    "line": 39,
+    "source_sha256": "e001e9f539ecac744c6ec3546c070e98a2ef4952d991422a6bba5f4b715f1bd9",
+    "value": {
+      "browser": "157.0.8103.39",
+      "navigator_online": false,
+      "external_requests": 0,
+      "resource_entries": 0,
+      "active_resource_markup": 0,
+      "trace_panels": 21
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/20261112T141534-e9c9dc9a/checks.json",
+    "pointer": "/dependencies",
+    "line": 79,
+    "source_sha256": "e001e9f539ecac744c6ec3546c070e98a2ef4952d991422a6bba5f4b715f1bd9",
+    "value": {
+      "fastapi": "0.136.0",
+      "starlette": "1.0.1",
+      "gradio": "6.19.0",
+      "langgraph": "1.2.16",
+      "chromadb": "1.5.9",
+      "scikit-learn": "1.8.0",
+      "numpy": "2.3.5",
+      "SQLAlchemy": "2.0.55",
+      "playwright": "1.58.0"
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/executions.json",
+    "pointer": "/Demo_public_signal",
+    "line": 20,
+    "source_sha256": "f37cc1d72ee7a6401bcba7fa4b914e385b1b3cb32b3a5c43002e681e7a212952",
+    "value": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w30_demo.py",
+        "--input",
+        "data/raw/chinese_contracts/beijing-market-contracts/texts/t20191129_722937.txt"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 49.665
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/semantic_pilot.json",
+    "pointer": "/peak_memory",
+    "line": 60,
+    "source_sha256": "f9a0eab0dfe57b4740d4714d2c2fcc5e44cd92200631f62c19db6964b1f31546",
+    "value": {
+      "supported": true,
+      "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+      "peak_working_set_bytes": 562245632,
+      "peak_commit_bytes": 1278152704
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/semantic_full.json",
+    "pointer": "/peak_memory",
+    "line": 66,
+    "source_sha256": "6eebab6fe4f8f392d4e893ecbc4a568a0bfc285d78d3614630302344824e9a04",
+    "value": {
+      "supported": true,
+      "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+      "peak_working_set_bytes": 549740544,
+      "peak_commit_bytes": 1301786624
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/prior_final/checks.json",
+    "pointer": "/peak_memory",
+    "line": 45,
+    "source_sha256": "98603a23b969ec84591f5c56fb8a08ce95e82a131e6555f5605bdf0410038d06",
+    "value": {
+      "supported": true,
+      "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+      "peak_working_set_bytes": 506925056,
+      "peak_commit_bytes": 1261563904
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/rrf/checks.json",
+    "pointer": "/peak_memory",
+    "line": 49,
+    "source_sha256": "07047b22b5e68238fd467ce0ca11a7dd2d914374f74505b3f89986bb315bd324",
+    "value": {
+      "supported": true,
+      "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+      "peak_working_set_bytes": 530722816,
+      "peak_commit_bytes": 1286053888
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/demo/20261112T141534-e9c9dc9a/checks.json",
+    "pointer": "/peak_memory",
+    "line": 48,
+    "source_sha256": "e001e9f539ecac744c6ec3546c070e98a2ef4952d991422a6bba5f4b715f1bd9",
+    "value": {
+      "supported": true,
+      "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+      "peak_working_set_bytes": 595075072,
+      "peak_commit_bytes": 1351585792
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/rrf/checks.json",
+    "pointer": "/worker_profiles",
+    "line": 55,
+    "source_sha256": "07047b22b5e68238fd467ce0ca11a7dd2d914374f74505b3f89986bb315bd324",
+    "value": [
+      {
+        "backend": "bge-int8-rrf-v1",
+        "encoder_worker_peak": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 102981632,
+          "peak_commit_bytes": 485834752
+        },
+        "scope": "encoder child process lifetime; not added to parent lifetime peaks"
+      }
+    ]
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/semantic_full.json",
+    "pointer": "/truncated_passages",
+    "line": 64,
+    "source_sha256": "6eebab6fe4f8f392d4e893ecbc4a568a0bfc285d78d3614630302344824e9a04",
+    "value": 127
+  },
+  {
+    "source": "docs/reports/evidence/W30/final_validation_20261112/checks.json",
+    "pointer": "/pytest.txt",
+    "line": 31,
+    "source_sha256": "d0c752df242a7e3cb3411ca1a2059db56ed9c23a6dbdfca254f40483cde7fa7e",
+    "value": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 387.827,
+      "sha256": "c6cf239d486dc3dd09a60140322e8ba025c4eea42b1f53a2243ce40407cac7bc",
+      "passed": 1168,
+      "subtests": 268,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "xfail": 0,
+      "xpass": 0,
+      "summary": "1168 passed, 268 subtests passed in 382.36s (0:06:22)",
+      "pytest_seconds": 382.36
+    }
+  },
+  {
+    "source": "docs/reports/evidence/W30/final_validation_20261112/checks.json",
+    "pointer": "/all_source_hashes_unchanged",
+    "line": 56,
+    "source_sha256": "d0c752df242a7e3cb3411ca1a2059db56ed9c23a6dbdfca254f40483cde7fa7e",
+    "value": true
+  },
+  {
+    "source": "docs/reports/evidence/W30/final_validation_20261112/boundaries.json",
+    "pointer": "/all_unchanged",
+    "line": 355,
+    "source_sha256": "b3f8da54bb509127e92a9d443f96ade732e14479b6eaa3bd534aac70837b31e8",
+    "value": true
+  },
+  {
+    "source": "docs/reports/evidence/W30/ranking_20261112/diagnosis.json",
+    "pointer": "/peak_memory",
+    "line": 868,
+    "source_sha256": "20811d5a332c015938c8ae39fd4797f17c0455d801b0488fdfd800e48b190b24",
+    "value": {
+      "supported": true,
+      "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+      "peak_working_set_bytes": 491577344,
+      "peak_commit_bytes": 1231785984
+    }
+  }
+]

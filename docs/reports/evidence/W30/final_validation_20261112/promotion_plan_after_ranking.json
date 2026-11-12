@@ -1,0 +1,59 @@
+{
+  "version": "w30-promotion-plan-v1",
+  "status": "awaiting_owner_confirmation",
+  "activated": false,
+  "formal_writes": 0,
+  "candidate": {
+    "laws": ".runtime\\w29\\narrow-20261111-r5\\data\\processed\\laws.jsonl",
+    "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762",
+    "rows": 23784,
+    "laws_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151"
+  },
+  "receipt": {
+    "path": "docs\\reports\\evidence\\W30\\ranking_20261112\\release_candidate.json",
+    "sha256": "e08e549351b8eba28a9b371a545bfe4329b237e051df25a96fd74981bc3313ad"
+  },
+  "formal": {
+    "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+    "laws_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "rows": 23160,
+    "index_files": [
+      {
+        "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/data_level0.bin",
+        "sha256": "d86274f274247c8494ab3c19a44cf4916496ace02fcf44071297f3d270473662"
+      },
+      {
+        "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/header.bin",
+        "sha256": "b1f034203d9d43e627486fc2c7a19c3c33c13985821913125ecadf8c35a2ad3d"
+      },
+      {
+        "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/index_metadata.pickle",
+        "sha256": "2707da6235b97f9cf55b42397ca2dacafb2ab5aa74a9a9aa3e26561ad2885ebb"
+      },
+      {
+        "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/length.bin",
+        "sha256": "ea210f0df34d2e6d20662ba0fd774f2b816bcdef5561d1c507408631557c4add"
+      },
+      {
+        "path": "chroma/1ce285ef-a987-4c01-abbd-7ae331dcd9a9/link_lists.bin",
+        "sha256": "0b933d8b91a2f16a4dddd93879b3de2afc5e6d55303ca3e4d9bf1576b3151b9d"
+      },
+      {
+        "path": "chroma/chroma.sqlite3",
+        "sha256": "ef31cceab21952b04645feb28b59a8d611f93141c87f02820bffce6bc4ebe4d7"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "27ef92c0c00672ab954e15cd6c27bf0868931b7ee7b318bac223e1c5e129b80a"
+      }
+    ]
+  },
+  "steps": [
+    "停止应用并备份正式laws、当前索引、引用映射及其SHA清单。",
+    "在新版本目录准备候选法律、索引和v3映射；修正副本manifest中的物理路径，不修改旧快照。",
+    "按将要启用的检索代码、固定as_of和新物理路径重跑完整门禁及回归。",
+    "取得主人对具体版本和门禁收据的确认；再另行实施有回滚步骤的正式入口切换。",
+    "检查产品就绪指纹、实际上传与报告；失败即恢复入口，保留全部原快照和新证据。"
+  ],
+  "limitation": "现有运行服务使用固定root下的laws/index；仓库没有既定promotion事务。本命令只验证并输出计划，没有apply选项。"
+}

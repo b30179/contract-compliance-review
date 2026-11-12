@@ -1,0 +1,61 @@
+{
+  "head": "6e1ab4a601eb58f8c9d32294e0780351faf779bd",
+  "status_at_start": [
+    "?? docs/reports/evidence/W12/collector/2026-11-11/",
+    "?? docs/reports/evidence/W12/collector/2026-11-12/",
+    "?? docs/reports/evidence/W30/demo/",
+    "?? docs/reports/evidence/W30_w30_ranking_failure_analysis_20261112.json",
+    "?? scripts/w30_demo.py",
+    "?? tests/test_w30_demo.py"
+  ],
+  "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "started_at": "2026-11-12T14:09:18.771785+08:00",
+  "numbers.json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1.535,
+    "sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 387.827,
+    "sha256": "c6cf239d486dc3dd09a60140322e8ba025c4eea42b1f53a2243ce40407cac7bc",
+    "passed": 1168,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "summary": "1168 passed, 268 subtests passed in 382.36s (0:06:22)",
+    "pytest_seconds": 382.36
+  },
+  "head_at_finish": "6e1ab4a601eb58f8c9d32294e0780351faf779bd",
+  "tracked_diff_sha256_at_finish": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "finished_at": "2026-11-12T14:15:48.369725+08:00",
+  "accepted": true,
+  "all_source_hashes_unchanged": true,
+  "source_files": 291,
+  "raw_log_path": "docs\\reports\\evidence\\W30\\final_validation_20261112\\pytest.txt",
+  "boundary_receipt": "docs\\reports\\evidence\\W30\\final_validation_20261112\\boundaries.json",
+  "scope": "final code including untracked demo script/tests was frozen by full source SHA list; later commits only package these bytes and evidence"
+}
