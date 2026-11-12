@@ -1,0 +1,882 @@
+{
+  "as_of": "2026-11-01",
+  "sources": {
+    "laws": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+    "gold": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+    "code": {
+      "src/rag/index.py": "33136b54f5bb61192cc92195a8a02ce9a18668aa5360d3ce1d2e0ef2559ea1e7",
+      "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+      "src/data_loader/preprocess.py": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+      "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c"
+    }
+  },
+  "scoring_changed": false,
+  "rank_method": "full exact cosine in unchanged HashingVectorizer space; tie by record_id",
+  "pairs": 55,
+  "in_corpus": 46,
+  "counts": {
+    "1": 6,
+    "10": 8,
+    "50": 9,
+    "100": 11,
+    "200": 14,
+    "500": 20
+  },
+  "rates_all_55": {
+    "1": 0.10909090909090909,
+    "10": 0.14545454545454545,
+    "50": 0.16363636363636364,
+    "100": 0.2,
+    "200": 0.2545454545454545,
+    "500": 0.36363636363636365
+  },
+  "rates_in_corpus_46": {
+    "1": 0.13043478260869565,
+    "10": 0.17391304347826086,
+    "50": 0.1956521739130435,
+    "100": 0.2391304347826087,
+    "200": 0.30434782608695654,
+    "500": 0.43478260869565216
+  },
+  "miss_classes": {
+    "same_law_other_article": 7,
+    "cross_law": 30
+  },
+  "miss_rank_bands": {
+    "same_law_other_article": {
+      "<= 100": 2,
+      "<= 200": 1,
+      "<= 500": 2,
+      "> 500": 2
+    },
+    "cross_law": {
+      "> 500": 24,
+      "<= 500": 4,
+      "<= 200": 2
+    }
+  },
+  "misses_beyond_100": 35,
+  "details": [
+    {
+      "sample_id": "RS-01",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 57,
+      "rank_band": "<= 100",
+      "similarity": 0.1446623057126999,
+      "top1_similarity": 0.21172228455543518,
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "RS-01",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千一百六十五条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 4001,
+      "rank_band": "> 500",
+      "similarity": 0.07988020032644272,
+      "top1_similarity": 0.21172228455543518,
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-01",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千二百一十三条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 222,
+      "rank_band": "<= 500",
+      "similarity": 0.12325742840766907,
+      "top1_similarity": 0.21172228455543518,
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-01",
+      "expected": {
+        "law_title": "道交解释",
+        "article_number": "第十二条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 1904,
+      "rank_band": "> 500",
+      "similarity": 0.0933583676815033,
+      "top1_similarity": 0.21172228455543518,
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-02",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 3,
+      "rank_band": "<= 10",
+      "similarity": 0.2310112863779068,
+      "top1_similarity": 0.5832011699676514,
+      "query_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf"
+    },
+    {
+      "sample_id": "RS-02",
+      "expected": {
+        "law_title": "保险法解释（二）",
+        "article_number": "第九条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 1,
+      "rank_band": "<= 1",
+      "similarity": 0.5832011699676514,
+      "top1_similarity": 0.5832011699676514,
+      "query_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf"
+    },
+    {
+      "sample_id": "RS-03",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第四百九十六条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 8565,
+      "rank_band": "> 500",
+      "similarity": 0.08051382750272751,
+      "top1_similarity": 0.3541969358921051,
+      "query_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-04",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 189,
+      "rank_band": "<= 200",
+      "similarity": 0.12267138808965683,
+      "top1_similarity": 0.2209991067647934,
+      "query_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "RS-06",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 52,
+      "rank_band": "<= 100",
+      "similarity": 0.16894733905792236,
+      "top1_similarity": 0.2569373846054077,
+      "query_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "RS-07",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 388,
+      "rank_band": "<= 500",
+      "similarity": 0.13828252255916595,
+      "top1_similarity": 0.19148685038089752,
+      "query_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "RS-08",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 495,
+      "rank_band": "<= 500",
+      "similarity": 0.16039849817752838,
+      "top1_similarity": 0.322970986366272,
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-08",
+      "expected": {
+        "law_title": "保险法解释（二）",
+        "article_number": "第十条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 1,
+      "rank_band": "<= 1",
+      "similarity": 0.322970986366272,
+      "top1_similarity": 0.322970986366272,
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd"
+    },
+    {
+      "sample_id": "RS-08",
+      "expected": {
+        "law_title": "保险法解释（二）",
+        "article_number": "第十一条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 482,
+      "rank_band": "<= 500",
+      "similarity": 0.16085879504680634,
+      "top1_similarity": 0.322970986366272,
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "RS-08",
+      "expected": {
+        "law_title": "保险法解释（二）",
+        "article_number": "第十三条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 17193,
+      "rank_band": "> 500",
+      "similarity": 0.06034171208739281,
+      "top1_similarity": 0.322970986366272,
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "RS-09",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 2702,
+      "rank_band": "> 500",
+      "similarity": 0.09086945652961731,
+      "top1_similarity": 0.2832776606082916,
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-09",
+      "expected": {
+        "law_title": "保险法解释（二）",
+        "article_number": "第十条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 5287,
+      "rank_band": "> 500",
+      "similarity": 0.07860208302736282,
+      "top1_similarity": 0.2832776606082916,
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-09",
+      "expected": {
+        "law_title": "保险法解释（二）",
+        "article_number": "第十一条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 131,
+      "rank_band": "<= 200",
+      "similarity": 0.13284756243228912,
+      "top1_similarity": 0.2832776606082916,
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-10",
+      "expected": {
+        "law_title": "保险法",
+        "article_number": "第十七条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 2128,
+      "rank_band": "> 500",
+      "similarity": 0.09512392431497574,
+      "top1_similarity": 0.18817216157913208,
+      "query_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-11",
+      "expected": {
+        "law_title": "侵害消费者权益行为处罚办法",
+        "article_number": "第十二条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 223,
+      "rank_band": "<= 500",
+      "similarity": 0.16072344779968262,
+      "top1_similarity": 0.22756315767765045,
+      "query_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "RS-12",
+      "expected": {
+        "law_title": "合同违法行为监督处理办法",
+        "article_number": "第九条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.17371653020381927,
+      "query_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7"
+    },
+    {
+      "sample_id": "RS-12",
+      "expected": {
+        "law_title": "合同违法行为监督处理办法",
+        "article_number": "第十二条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.17371653020381927,
+      "query_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7"
+    },
+    {
+      "sample_id": "RS-13",
+      "expected": {
+        "law_title": "合同违法行为监督处理办法",
+        "article_number": "第十条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.19043663144111633,
+      "query_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e"
+    },
+    {
+      "sample_id": "RS-13",
+      "expected": {
+        "law_title": "合同违法行为监督处理办法",
+        "article_number": "第十二条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.19043663144111633,
+      "query_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e"
+    },
+    {
+      "sample_id": "RS-14",
+      "expected": {
+        "law_title": "侵害消费者权益行为处罚办法",
+        "article_number": "第十二条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 13,
+      "rank_band": "<= 50",
+      "similarity": 0.20252250134944916,
+      "top1_similarity": 0.2558581531047821,
+      "query_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136"
+    },
+    {
+      "sample_id": "RS-14",
+      "expected": {
+        "law_title": "侵害消费者权益行为处罚办法",
+        "article_number": "第十五条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 9917,
+      "rank_band": "> 500",
+      "similarity": 0.10406439006328583,
+      "top1_similarity": 0.2558581531047821,
+      "query_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:9e070ddd0a8c0d813f729214",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第十三条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 3358,
+      "rank_band": "> 500",
+      "similarity": 0.1852813959121704,
+      "top1_similarity": 0.42559078335762024,
+      "query_sha256": "eea6e9abcb48348af80bdea0b2a7223d80946e2cf3837b2761d9e3a2099cca02",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:5cf676efbd9c850e842324db",
+      "expected": {
+        "law_title": "食品药品行政处罚程序规定",
+        "article_number": "第二十条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.4009622037410736,
+      "query_sha256": "11f163879bbd07176aa83676982ac8f00dbaac86f2a5fa5b762d17fd915c38cb"
+    },
+    {
+      "sample_id": "reverse:case:c32e94528d34689e3623fb5d",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第八十九条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 628,
+      "rank_band": "> 500",
+      "similarity": 0.1786593794822693,
+      "top1_similarity": 0.3940553367137909,
+      "query_sha256": "d02dfb8dc81db9feb338fc6506f149111f4ecf2438bafceb1970561a510d91ef",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:45dae294eb13ccf18eb825cb",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第七十条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 5919,
+      "rank_band": "> 500",
+      "similarity": 0.1685018539428711,
+      "top1_similarity": 0.39206627011299133,
+      "query_sha256": "cb0a243a2fe900a16ba3a685bfb737055206ec005d134ecfa62f09296eabba77",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:2a3ae8c80ff768b660008650",
+      "expected": {
+        "law_title": "中华人民共和国道路交通管理条例",
+        "article_number": "第十七条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.4091051518917084,
+      "query_sha256": "770ac79e8ca81c2a1dd35f5301c23e8cbf8b3a1d5c5e1bc369fdddb7c8c8bc30"
+    },
+    {
+      "sample_id": "reverse:case:a4983163920b3e9f18a17324",
+      "expected": {
+        "law_title": "道路交通安全法",
+        "article_number": "第四十二条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 2,
+      "rank_band": "<= 10",
+      "similarity": 0.3291901648044586,
+      "top1_similarity": 0.34080469608306885,
+      "query_sha256": "aaff57a31eaff514ce268bbcb8b5632f2648abc5ab6ef48a178f132409ce2970"
+    },
+    {
+      "sample_id": "reverse:case:809343b9fcbcc7871df16c90",
+      "expected": {
+        "law_title": "建设工程安全生产管理条例",
+        "article_number": "第五十六条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 156,
+      "rank_band": "<= 200",
+      "similarity": 0.31077155470848083,
+      "top1_similarity": 0.3912681043148041,
+      "query_sha256": "b9832c707db4074a6d0d75b858d15a276e83e083a86a6b9b798bfd73659891cf",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:2eccc97bb732d4d5fb8f0832",
+      "expected": {
+        "law_title": "中华人民共和国土地管理法",
+        "article_number": "第四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 12176,
+      "rank_band": "> 500",
+      "similarity": 0.09172316640615463,
+      "top1_similarity": 0.37217631936073303,
+      "query_sha256": "8c99ad7ebdc785c723f301d3ad5c4228dd08ccb6a1fd0998fba5466b34f3d535",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:4d5f4a08b85f97ebbbe778b0",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第六十一条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 3211,
+      "rank_band": "> 500",
+      "similarity": 0.1983553022146225,
+      "top1_similarity": 0.35612913966178894,
+      "query_sha256": "b6d0c39ffde0fd2a40d6c7bbdff5e852a7fc99b64e3e93a99f73939d0057a063",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:5a30e554c861e2d5df9a3889",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第五十四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 14394,
+      "rank_band": "> 500",
+      "similarity": 0.15415529906749725,
+      "top1_similarity": 0.35204169154167175,
+      "query_sha256": "18ee0080174a988c8b3943dffe96a62fc164e2809c7a20e4fbefbbebaf7d77e8",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:ba82dbf15c426b3a6fcd8ba9",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第三十四条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 1,
+      "rank_band": "<= 1",
+      "similarity": 0.6170290112495422,
+      "top1_similarity": 0.6170290112495422,
+      "query_sha256": "da350f6f5559c93993084d2cc2ef02e54dc23c14b134613c8f0e04f5c8d5b440"
+    },
+    {
+      "sample_id": "reverse:case:3dc3abd57c7381b488226cb4",
+      "expected": {
+        "law_title": "行政复议条例",
+        "article_number": "第三十四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 6793,
+      "rank_band": "> 500",
+      "similarity": 0.20684462785720825,
+      "top1_similarity": 0.3790665566921234,
+      "query_sha256": "d2035b0a08fe0bb57b7227c27efa71c16c912caf79dba981311e318afe29f195",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:c72b385805e2a7152c3d1767",
+      "expected": {
+        "law_title": "商标法",
+        "article_number": "第五十二条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 217,
+      "rank_band": "<= 500",
+      "similarity": 0.22500258684158325,
+      "top1_similarity": 0.32355961203575134,
+      "query_sha256": "5742a29303693a5af9dffdf8f2c9d71d46a0013ebcd8c88cd6ce759468331046",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:2f0e98e3f7956d9e5f9158de",
+      "expected": {
+        "law_title": "劳动教养试行办法",
+        "article_number": "第十二条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.22216066718101501,
+      "query_sha256": "0e24c23178049e9a5f1bf33df4a3dd3aaaa4d32aa0175af177231812c1db9c70"
+    },
+    {
+      "sample_id": "reverse:case:eeb28f3b4a79e88e43f8e39f",
+      "expected": {
+        "law_title": "行政诉讼法",
+        "article_number": "第五十四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 21133,
+      "rank_band": "> 500",
+      "similarity": 0.11077728867530823,
+      "top1_similarity": 0.3377516567707062,
+      "query_sha256": "8ff87bdc88e1d89fdce0375a63584b6bb52e62459614195b47036a660d75621d",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:87c1fb5f4d81099666fe0659",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第五十四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 9517,
+      "rank_band": "> 500",
+      "similarity": 0.10984472930431366,
+      "top1_similarity": 0.39082860946655273,
+      "query_sha256": "1b8fd9e021d151980c6774a805b0bbc484981d4ed3666036e7cb15188742c101",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:93622ea54600df7216750beb",
+      "expected": {
+        "law_title": "价格法",
+        "article_number": "第18条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 1,
+      "rank_band": "<= 1",
+      "similarity": 0.28038591146469116,
+      "top1_similarity": 0.28038591146469116,
+      "query_sha256": "5370ceb736382629dafb8e383e7b6b8a61c61aa447e8d1e1dfa30a73eb92849a"
+    },
+    {
+      "sample_id": "reverse:case:f97312af0f68cc6608b69f41",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第十二条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 1,
+      "rank_band": "<= 1",
+      "similarity": 0.48280754685401917,
+      "top1_similarity": 0.48280754685401917,
+      "query_sha256": "41fe02a8efeb318c27bb3d857e263f291a8ad2d499b94f3cc3991d27e23c464d"
+    },
+    {
+      "sample_id": "reverse:case:9a83556e02b63afa0f847ee9",
+      "expected": {
+        "law_title": "教育法",
+        "article_number": "第四十二条"
+      },
+      "previous_status": "miss",
+      "miss_class": "same_law_other_article",
+      "exact_cosine_rank": 3037,
+      "rank_band": "> 500",
+      "similarity": 0.15757574141025543,
+      "top1_similarity": 0.36466583609580994,
+      "query_sha256": "97f041767d3edd1f51593065803cca7b9bdccd71f3c198041e0db3021e35028b",
+      "production_miss_class": "same_law_other_article"
+    },
+    {
+      "sample_id": "reverse:case:ffa72263a1df89faf77f45fb",
+      "expected": {
+        "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+        "article_number": "第七条"
+      },
+      "previous_status": "hit",
+      "miss_class": null,
+      "exact_cosine_rank": 1,
+      "rank_band": "<= 1",
+      "similarity": 0.4039206802845001,
+      "top1_similarity": 0.4039206802845001,
+      "query_sha256": "0e6c37bb7617d0db035fc92acbb1dd123fcb5c7e33cc41363f11633803cbb22d"
+    },
+    {
+      "sample_id": "reverse:case:77fe234bd1d19c3f0448e7d1",
+      "expected": {
+        "law_title": "公安机关录用人民警察体检项目和标准",
+        "article_number": "第二十一条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.28818249702453613,
+      "query_sha256": "e2dd8c42d6b822980493ec567ad518d14f226815dc2db0b333601a0e034e9276"
+    },
+    {
+      "sample_id": "reverse:case:c4cdddeed9f9b715ef8ee4cc",
+      "expected": {
+        "law_title": "关于执行《中华人民共和国行政诉讼法》若干问题的解释",
+        "article_number": "第44条"
+      },
+      "previous_status": "not_in_corpus",
+      "miss_class": null,
+      "exact_cosine_rank": null,
+      "rank_band": "not_in_corpus",
+      "similarity": null,
+      "top1_similarity": 0.3823010325431824,
+      "query_sha256": "a1e224a724c865fb8aa70939211690e293f6f27c6f5ba2875ced197c42bd18e5"
+    },
+    {
+      "sample_id": "reverse:case:1fc1bf9b74019915aaa3e1b6",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第四十一条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 5494,
+      "rank_band": "> 500",
+      "similarity": 0.1350768506526947,
+      "top1_similarity": 0.5501571297645569,
+      "query_sha256": "19b2d9bd8b3526b810494657950ce4df0cdee26800c80cc89b164e5a29ee18fb",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:cfed5784fe853fa5165b158c",
+      "expected": {
+        "law_title": "行政诉讼法",
+        "article_number": "第四十一条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 5417,
+      "rank_band": "> 500",
+      "similarity": 0.23900209367275238,
+      "top1_similarity": 0.4099137485027313,
+      "query_sha256": "76ecf8c1a6ca615011d766dd78b72eb863cba5356841dea825c76b6f576a7ec1",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:1af98bf7604517354d13e233",
+      "expected": {
+        "law_title": "中华人民共和国土地管理法",
+        "article_number": "第十六条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 7005,
+      "rank_band": "> 500",
+      "similarity": 0.1386195719242096,
+      "top1_similarity": 0.35711291432380676,
+      "query_sha256": "1cb9713d1a97fc62dc4caccc9e7e1e8879e1f98221416b1e7c76b00ba54c1296",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:fb13aad15381bdbde6e69355",
+      "expected": {
+        "law_title": "政府信息公开条例",
+        "article_number": "第十三条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 2514,
+      "rank_band": "> 500",
+      "similarity": 0.24502892792224884,
+      "top1_similarity": 0.39286574721336365,
+      "query_sha256": "c4d9848ecf09d1d7d37769b0b76542406ed8812e9e4ad1f59a8ab6a62c5c3ac1",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+      "expected": {
+        "law_title": "中华人民共和国发票管理办法",
+        "article_number": "第二十二条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 3210,
+      "rank_band": "> 500",
+      "similarity": 0.27213993668556213,
+      "top1_similarity": 0.4298235774040222,
+      "query_sha256": "c69f18c858a83ea3b90255bbc93bf7a144039fff86b23eaeafbea0f5d39b5c54",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:50d189a4b0e28a77aaa5aafc",
+      "expected": {
+        "law_title": "中华人民共和国土地管理法",
+        "article_number": "第十三条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 595,
+      "rank_band": "> 500",
+      "similarity": 0.29050225019454956,
+      "top1_similarity": 0.37671926617622375,
+      "query_sha256": "8020847c5c415e898550bb24bd16796f3a5d6c7c55d4558678d5c3b2249d15d7",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:1e2435f57a766d31717ff02b",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第五十四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 16061,
+      "rank_band": "> 500",
+      "similarity": 0.09582394361495972,
+      "top1_similarity": 0.4668360650539398,
+      "query_sha256": "d778a8af29c0185a0351da785dfbc17c17c4a9f4fe81e01b96744f390e2270eb",
+      "production_miss_class": "cross_law"
+    },
+    {
+      "sample_id": "reverse:case:703df92b2884141bf872c12f",
+      "expected": {
+        "law_title": "中华人民共和国行政诉讼法",
+        "article_number": "第五十四条"
+      },
+      "previous_status": "miss",
+      "miss_class": "cross_law",
+      "exact_cosine_rank": 5686,
+      "rank_band": "> 500",
+      "similarity": 0.11679491400718689,
+      "top1_similarity": 0.4748323857784271,
+      "query_sha256": "65cd98f0c201928f2f131240445ed2567c91df2b024f3af2c27181d943d804c0",
+      "production_miss_class": "cross_law"
+    }
+  ],
+  "peak_memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 491577344,
+    "peak_commit_bytes": 1231785984
+  },
+  "seconds": 9.781,
+  "production_miss_classes": {
+    "same_law_other_article": 7,
+    "cross_law": 30
+  },
+  "classification_scope": "returned[:3] of top10 call follows task attribution; separate production_top3 call retained and differs because HNSW n_results differs",
+  "exact_vs_ann": "Exact top10 has 8 hits; original approximate top10 call has 9. This diagnostic does not replace frozen production metrics.",
+  "raw_diagnosis_sha256": "18a54128bc9ced3ba1a43f358b2bf4a0d1330c75c5671dfd479c67f50b487557"
+}

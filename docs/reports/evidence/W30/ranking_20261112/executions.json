@@ -1,0 +1,105 @@
+{
+  "Semantic_pilot": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:/Yuki/logs/w30_20261112/build_semantic.py",
+      "pilot"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 453.044
+  },
+  "Semantic_full": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:/Yuki/logs/w30_20261112/build_semantic.py",
+      "full"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 1783.467
+  },
+  "Ranking_lexical_final": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_ranking_bench.py",
+      "--mode",
+      "lexical",
+      "--out",
+      "docs/reports/evidence/W30/ranking_20261112/lexical_final"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 36.117
+  },
+  "Ranking_prior_final": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_ranking_bench.py",
+      "--mode",
+      "prior",
+      "--out",
+      "docs/reports/evidence/W30/ranking_20261112/prior_final"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 50.524
+  },
+  "Ranking_rrf": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:/Yuki/logs/w30_20261112/run_rrf_when_ready.py"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 55.474
+  },
+  "Ranking_prior": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_ranking_bench.py",
+      "--mode",
+      "prior",
+      "--out",
+      "docs/reports/evidence/W30/ranking_20261112/prior"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 57.16
+  },
+  "Ranking_prior_r2": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_ranking_bench.py",
+      "--mode",
+      "prior",
+      "--out",
+      "docs/reports/evidence/W30/ranking_20261112/prior_r2"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 36.556
+  },
+  "Ranking_prior_mmap": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_ranking_bench.py",
+      "--mode",
+      "prior",
+      "--out",
+      "docs/reports/evidence/W30/ranking_20261112/prior_mmap"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 57.273
+  },
+  "Semantic_diagnostics": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:/Yuki/logs/w30_20261112/semantic_diagnostics.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 10.558
+  }
+}

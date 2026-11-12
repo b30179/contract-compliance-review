@@ -29,7 +29,7 @@ jobs:
       - name: Verify rule gate evidence and reject unadmitted rule changes
         run: python -B scripts/w22_rule_gate.py --scope-file docs/reports/evidence/W27/rule_gate_class_20261110/samples.json --ci-receipt docs/reports/evidence/W27/rule_gate_class_20261110/checks.json
       - name: Verify frozen retrieval gate receipt
-        run: python -B scripts/w28_retrieval_gate.py --ci-receipt docs/reports/evidence/W29/narrow_ingest_20261111_r5/formal_retrieval_checks.json --out .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/retrieval/checks.json
+        run: python -B scripts/w28_retrieval_gate.py --ci-receipt docs/reports/evidence/W30/ranking_20261112/formal_final/retrieval_checks.json --out .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/retrieval/checks.json
       - name: Four read-only checks; skipped_requires_model is not a pass
         run: python -B scripts/ci_local.py --out-dir .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload small audit results only (no datasets, models or screenshots)

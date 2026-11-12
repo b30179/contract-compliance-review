@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-11-01",
+  "status": "candidate_ready",
+  "activated": false,
+  "ranking_mode": "prior",
+  "admission": {
+    "hit_at_1": true,
+    "hit_at_3": true,
+    "hit_at_5": true,
+    "hit_at_10": true,
+    "recall_at_3": true,
+    "mrr": true,
+    "production_hit_at_3": true,
+    "coverage": true,
+    "self_retrieval": true,
+    "frozen_baseline": true
+  },
+  "retrieval_source": {
+    "path": "docs\\reports\\evidence\\W30\\ranking_20261112\\prior_final\\retrieval_checks.json",
+    "sha256": "b1bdf32666fc222981421fe478974ab3318a5ef5a4cf6d12bb28c3a02d994bb0"
+  },
+  "citation_coverage_source": {
+    "path": "docs/reports/evidence/W30/threshold_20261112/checks.json",
+    "unchanged_candidate_and_map": true
+  }
+}

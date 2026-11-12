@@ -1,0 +1,83 @@
+{
+  "head": "95d1fda38348bf31a686fefb441533d9928f3d54",
+  "status_at_start": [
+    " M .github/workflows/ci.yml",
+    " M src/rag/index.py",
+    "?? docs/reports/evidence/W12/collector/2026-11-11/",
+    "?? docs/reports/evidence/W12/collector/2026-11-12/",
+    "?? docs/reports/evidence/W30/ranking_20261112/",
+    "?? docs/reports/evidence/W30_w30_ranking_failure_analysis_20261112.json",
+    "?? scripts/w30_ranking_bench.py",
+    "?? src/rag/ranking.py",
+    "?? src/rag/resources.py",
+    "?? src/rag/semantic.py",
+    "?? tests/test_w30_ranking.py"
+  ],
+  "tracked_diff_sha256": "3284c10f27537b4a64515bc995b18060ab45954a06bb15f9bfff18707dcb8b77",
+  "started_at": "2026-11-12T13:31:20.906305+08:00",
+  "numbers.json": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.536,
+    "sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "counts": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "pytest.txt": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 326.925,
+    "sha256": "eef7f8883a8af41bc4fde91ad2fc32d45b0e3c1db83da1717bfc25595e941ee9",
+    "passed": 1161,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0,
+    "summary": "1161 passed, 268 subtests passed in 320.88s (0:05:20)",
+    "pytest_seconds": 320.88
+  },
+  "head_at_finish": "95d1fda38348bf31a686fefb441533d9928f3d54",
+  "tracked_diff_sha256_at_finish": "3284c10f27537b4a64515bc995b18060ab45954a06bb15f9bfff18707dcb8b77",
+  "finished_at": "2026-11-12T13:36:48.673345+08:00",
+  "accepted": true,
+  "additional_new_source_hashes": {
+    "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+    "src/rag/index.py": "231bb5dde0cbefe52f03229b9888c0ec519706872ea4f352f4e5470830739e6d",
+    "src/rag/ranking.py": "2d5b273a2ffe446471735f65950fc3f89c978ac8ad72935c730d85d6ab461408",
+    "src/rag/resources.py": "09adefde34ba54e9ad1c5d9319b3e1a4d65cc9334f8fd451b6d3404175b2bf4f",
+    "src/rag/semantic.py": "02307fe45758395b6137e1d0d67bfcb0dab55b711a9c5ea6a0c4eef63ac53755",
+    "src/rag/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/w30_ranking_bench.py": "df2a364b68e001fdc91c1258aea6c844d399799599024da1f23a473a02364884",
+    "tests/test_w30_ranking.py": "9bc3673f2e0a938f7098fae8e2641f0d839e1870e1b436bee85099fc5816b74d",
+    ".github/workflows/ci.yml": "c9d8e3d539b93216760cc8b92c2b056a7a7cdcc8b2992793daa3a515ae658930"
+  },
+  "source_hashes_unchanged": true,
+  "builder_cli_check": {
+    "command": ".venv/Scripts/python.exe -B scripts/w30_build_semantic.py --help",
+    "exit_code": 0
+  },
+  "post_validation_whitespace_only": {
+    "path": "tests/test_w30_ranking.py",
+    "ast_unchanged": true,
+    "tested_sha256": "9bc3673f2e0a938f7098fae8e2641f0d839e1870e1b436bee85099fc5816b74d",
+    "final_sha256": "ced50f0ef87fbfae7d956caebdd1c5e8bb8c5b8f5ca4ffb5386a9ffdf9a98c25"
+  }
+}

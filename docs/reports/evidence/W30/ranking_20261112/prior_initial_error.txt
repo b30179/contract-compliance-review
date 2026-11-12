@@ -1,0 +1,9 @@
+retrieval gate input error: 候选收据违反生产检索口径
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w30_ranking_bench.py", line 67, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w30_ranking_bench.py", line 52, in main
+    if 'recall' not in result:raise ValueError('门禁未产出有效检索数据')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 门禁未产出有效检索数据

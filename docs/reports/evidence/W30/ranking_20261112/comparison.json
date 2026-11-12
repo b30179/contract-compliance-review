@@ -1,0 +1,152 @@
+{
+  "as_of": "2026-11-01",
+  "candidate_rows": 23784,
+  "chosen": "prior",
+  "default_production_mode": "lexical (unchanged; formal library not activated)",
+  "scoring_frozen_before_holdout_evaluation": true,
+  "parameter_changes": [],
+  "unchanged_lexical_parameters": {
+    "SIMILARITY_THRESHOLD": 0.12,
+    "MIN_BIGRAM_OVERLAP": 3,
+    "n_features": 2048,
+    "ngram_range": [
+      2,
+      4
+    ]
+  },
+  "unchanged_functions": [
+    "_vectorizer",
+    "_bigrams",
+    "eligible_law"
+  ],
+  "comparisons": {
+    "before": {
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 6,
+        "hit_at_3": 8,
+        "hit_at_5": 8,
+        "hit_at_10": 9,
+        "recall_at_1": 0.13043478260869565,
+        "recall_at_3": 0.17391304347826086,
+        "recall_at_5": 0.17391304347826086,
+        "recall_at_10": 0.1956521739130435,
+        "mrr": 0.151268115942029,
+        "production_top_k": 3,
+        "production_hit_at_3": 8,
+        "production_recall_at_3": 0.17391304347826086
+      },
+      "self_retrieval": 6,
+      "regressions": [],
+      "accepted": true,
+      "seconds": 30.802,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 456282112,
+        "peak_commit_bytes": 1259720704
+      },
+      "worker_profiles": []
+    },
+    "A": {
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 5,
+        "hit_at_3": 8,
+        "hit_at_5": 9,
+        "hit_at_10": 11,
+        "recall_at_1": 0.10869565217391304,
+        "recall_at_3": 0.17391304347826086,
+        "recall_at_5": 0.1956521739130435,
+        "recall_at_10": 0.2391304347826087,
+        "mrr": 0.1442287784679089,
+        "production_top_k": 3,
+        "production_hit_at_3": 8,
+        "production_recall_at_3": 0.17391304347826086
+      },
+      "self_retrieval": 6,
+      "regressions": [
+        "hit_at_1",
+        "mrr",
+        "frozen_baseline"
+      ],
+      "accepted": false,
+      "seconds": 49.387,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 530722816,
+        "peak_commit_bytes": 1286053888
+      },
+      "worker_profiles": [
+        {
+          "backend": "bge-int8-rrf-v1",
+          "encoder_worker_peak": {
+            "supported": true,
+            "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+            "peak_working_set_bytes": 102981632,
+            "peak_commit_bytes": 485834752
+          },
+          "scope": "encoder child process lifetime; not added to parent lifetime peaks"
+        }
+      ]
+    },
+    "B": {
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 8,
+        "hit_at_3": 10,
+        "hit_at_5": 10,
+        "hit_at_10": 12,
+        "recall_at_1": 0.17391304347826086,
+        "recall_at_3": 0.21739130434782608,
+        "recall_at_5": 0.21739130434782608,
+        "recall_at_10": 0.2608695652173913,
+        "mrr": 0.1983695652173913,
+        "production_top_k": 3,
+        "production_hit_at_3": 10,
+        "production_recall_at_3": 0.21739130434782608
+      },
+      "self_retrieval": 6,
+      "regressions": [],
+      "accepted": true,
+      "seconds": 44.862,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 506925056,
+        "peak_commit_bytes": 1261563904
+      },
+      "worker_profiles": [
+        {
+          "backend": "topic-prior-v1",
+          "rows": 23784,
+          "storage": "read-only file-backed CSR + packed profiles"
+        }
+      ]
+    }
+  },
+  "A_rejected_reason": "hit@1 and MRR regress; do not adopt; no threshold or gold changes",
+  "B_targets": {
+    "hit_at_3_target_12": false,
+    "mrr_target_0.25": false
+  }
+}

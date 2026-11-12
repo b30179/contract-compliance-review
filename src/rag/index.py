@@ -229,6 +229,22 @@ def _seed_incremental(directory: Path, index_root: Path, spec: dict) -> tuple[di
 
 
 _prepared_snapshot = ContextVar("prepared_law_snapshot", default=None)
+_ranking_policy = ContextVar("law_ranking_policy", default=None)
+
+
+@contextmanager
+def ranking_policy(mode="lexical", *, semantic_index=None, model_dir=None):
+    """Select a local experimental backend without changing the active library or defaults."""
+    if mode not in {"lexical", "prior", "rrf"}:
+        raise ValueError("未知检索排序方案")
+    if mode == "rrf" and (semantic_index is None or model_dir is None):
+        raise ValueError("RRF须显式提供本地语义索引与模型目录")
+    observations = []
+    token = _ranking_policy.set((mode, semantic_index, model_dir, observations))
+    try:
+        yield observations
+    finally:
+        _ranking_policy.reset(token)
 
 
 @contextmanager
@@ -457,12 +473,30 @@ class LawRetriever:
             self.client.close()
             raise
         self.vectorizer = _vectorizer()
+        self._ranking = None
+        policy = _ranking_policy.get()
+        self._ranking_audit = policy[3] if policy else None
+        try:
+            if policy and policy[0] == "prior":
+                from src.rag.ranking import PriorRanking
+                self._ranking = PriorRanking(self, laws_path)
+            elif policy and policy[0] == "rrf":
+                from src.rag.ranking import FusionRanking
+                self._ranking = FusionRanking(self, policy[1], policy[2])
+        except Exception:
+            self.close()
+            raise
 
     def search(self, text: str, top_k: int = 3) -> list[dict]:
         if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k < 1:
             raise ValueError("top_k 必须是正整数。")
         if not isinstance(text, str) or not text.strip() or self.collection.count() == 0:
             return []
+        if self._ranking is not None:
+            return self._ranking.search(self, text, top_k)
+        return self._lexical_search(text, top_k)
+
+    def _lexical_search(self, text: str, top_k: int) -> list[dict]:
         query_terms = _bigrams(text)
         if len(query_terms) < MIN_BIGRAM_OVERLAP:
             return []
@@ -494,6 +528,11 @@ class LawRetriever:
         return candidates
 
     def close(self) -> None:
+        if self._ranking is not None and self._ranking_audit is not None and hasattr(self._ranking, "metrics"):
+            self._ranking_audit.append(self._ranking.metrics())
+        if self._ranking is not None and hasattr(self._ranking, "close"):
+            self._ranking.close()
+        self._ranking = None
         if self.client is not None:
             self.client.close()
             self.client = None
