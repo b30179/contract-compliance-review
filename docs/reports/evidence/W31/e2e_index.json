@@ -1,0 +1,163 @@
+{
+  "selected": "docs/reports/evidence/W31/e2e_20261112T194054-1a2aea08",
+  "attempts": [
+    {
+      "attempt": 1,
+      "path": "docs/reports/evidence/W31/e2e_20261112T192212-c56aa372",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 11.91
+      },
+      "completed": false,
+      "errors": [
+        {
+          "step": "运行既有数据库初始化与迁移",
+          "type": "AssertionError",
+          "message": ""
+        }
+      ],
+      "checks_sha256": "ea47f02c2060cd5c957540c309ef44c1508d4af892269535b62f35cd6653a0f4",
+      "output_sha256": "19997d9dbb59979d6c601744c9d81810208b3e9701679abc74fa939eea44912c"
+    },
+    {
+      "attempt": 2,
+      "path": "docs/reports/evidence/W31/e2e_20261112T192428-4df95d72",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 40.017
+      },
+      "completed": false,
+      "errors": [
+        {
+          "step": "启动真实uvicorn与九页Gradio",
+          "type": "AssertionError",
+          "message": ""
+        }
+      ],
+      "checks_sha256": "31ca0b53d479e6f7065f79f034a6a682fed0c8872301e0e065d4eb448f127b1d",
+      "output_sha256": "cb76483a3856d6d9526c23c8b0dfe2c6dd36db22534d8f239e248e1ee4258cb6"
+    },
+    {
+      "attempt": 3,
+      "path": "docs/reports/evidence/W31/e2e_20261112T192626-8a197f68",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 94.489
+      },
+      "completed": false,
+      "errors": [
+        {
+          "step": "在真实页面注册隔离账户",
+          "type": "AssertionError",
+          "message": "Locator expected to be attached\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_attached\" with timeout 45000ms\n  - waiting for locator(\"#workspace-auth-forms\")\n"
+        }
+      ],
+      "checks_sha256": "d23726cf59b2fbda67aff8fa6315d2d7d0435a701381f7636c1f52b604b17134",
+      "output_sha256": "edff0cbe98b81ad2d37f132eb13a57653044f181a59d5a19922f78bac9990db1"
+    },
+    {
+      "attempt": 4,
+      "path": "docs/reports/evidence/W31/e2e_20261112T192843-5358875c",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 229.589
+      },
+      "completed": false,
+      "errors": [
+        {
+          "step": "点击审查并打开本次报告",
+          "type": "AssertionError",
+          "message": "Locator expected to be visible\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_be_visible\" with timeout 180000ms\n  - waiting for locator(\"#workspace-review-result a[href*=\\\"/ui/05-report/?review_id=\\\"]\")\n"
+        }
+      ],
+      "checks_sha256": "b66e548a206c9af148f7eea798b7e47c4b39a19e4d70edb6f0dbc4def0820b98",
+      "output_sha256": "df5627301bfd3b151d2243709b518ce08c9f7234a2e2de7a28b02192c135ee57"
+    },
+    {
+      "attempt": 5,
+      "path": "docs/reports/evidence/W31/e2e_20261112T193420-db5a7465",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 1,
+        "wall_seconds": 63.309
+      },
+      "completed": false,
+      "errors": [
+        {
+          "step": "browser",
+          "type": "Error",
+          "message": "It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead."
+        }
+      ],
+      "checks_sha256": "68f17c238bc7a760e72a8f850466f1e984113029732906def592210449fcb86b",
+      "output_sha256": "18ad3b9a757fee79242eb80b67801665963a67b7c1c51c44ef9c17a2c81e2773"
+    },
+    {
+      "attempt": 6,
+      "path": "docs/reports/evidence/W31/e2e_20261112T193658-9a64db84",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 84.468
+      },
+      "completed": true,
+      "errors": [],
+      "checks_sha256": "c30b83da9c3b2d16a5e9edf2fd3614b49e199aa8b0882d6a14b00338d93591ec",
+      "output_sha256": "5780f10f3ad6be06a500aae6521524ae9f03791bb68dcd293827c4ae186aa1dc"
+    },
+    {
+      "attempt": 7,
+      "path": "docs/reports/evidence/W31/e2e_20261112T194054-1a2aea08",
+      "execution": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "D:/Yuki/logs/w31_20261112/run_e2e_cmd.py"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 64.926
+      },
+      "completed": true,
+      "errors": [],
+      "checks_sha256": "aa0bf407bbd3d2c5b707e2487d43f9b8c8f9f3571317412de9ab910649598721",
+      "output_sha256": "048f7c6f732692022377eed353ae0884c47a2b96b15a2c06b71a539a992c5628"
+    }
+  ],
+  "capture": "viewport screenshots + complete logs; full HTML retained",
+  "selected_sources_match_current": true,
+  "checks_sha256": "aa0bf407bbd3d2c5b707e2487d43f9b8c8f9f3571317412de9ab910649598721",
+  "formal_database_connections": 0,
+  "main_mysql_scope": "OS listener table only; no SQL to port3306",
+  "limits": [
+    "Fresh isolated MySQL with public unexecuted template; does not attest production or business-human acceptance.",
+    "Attempt6 already passed; attempt7 replaces long stitched PNGs with viewport captures after visual QA."
+  ]
+}

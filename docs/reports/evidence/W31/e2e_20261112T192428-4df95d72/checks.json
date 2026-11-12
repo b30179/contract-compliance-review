@@ -1,0 +1,283 @@
+{
+  "recorded_at": "2026-11-12T19:24:28.317957+08:00",
+  "head": "586f77d9ea179bcf112f647196628960176c7767",
+  "command": [
+    "scripts\\w31_delivery_walkthrough.py",
+    "--run"
+  ],
+  "scope": "real exclusive MySQL + actual uvicorn/Gradio clicks + existing candidate snapshot copy; no main database connections",
+  "base": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9",
+  "project": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/fresh project",
+  "db_port": 5977,
+  "app_port": 5978,
+  "steps": [
+    {
+      "step": "预检输入和独占端口",
+      "command": [
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-12T19:24:28.348147+08:00",
+      "status": "ok",
+      "mysql_version": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--version"
+        ],
+        "exit_code": 0,
+        "output": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe  Ver 9.5.0 for Win64 on x86_64 (MySQL Community Server - GPL)\n",
+        "error_output": ""
+      },
+      "chrome_path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "driver_sha256": "5fd36081bc2ce85761510c5aff2fb3565313ae7fe6be3190b90efa329feb03eb",
+      "shared_driver_sha256": "73971b5503e24e0df036bee51a170d9855e8f2b146b57ed006c202c8cd985128",
+      "ended_at": "2026-11-12T19:24:28.465968+08:00",
+      "seconds": 0.118
+    },
+    {
+      "step": "初始化独占MySQL数据目录",
+      "command": [
+        "mysqld --no-defaults --initialize-insecure (new datadir)"
+      ],
+      "started_at": "2026-11-12T19:24:28.594507+08:00",
+      "status": "ok",
+      "result": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--initialize-insecure",
+          "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+          "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w31-mysql-d35cb0a420312d82d1b9\\mysql-data",
+          "--console"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "error_output": "2026-11-12T11:24:28.695129Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.\n2026-11-12T11:24:28.704249Z 0 [System] [MY-013169] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe (mysqld 9.5.0) initializing of server in progress as process 23808\n2026-11-12T11:24:28.740815Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.\n2026-11-12T11:24:29.277727Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.\n2026-11-12T11:24:31.385002Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.\n2026-11-12T11:24:32.917817Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.\n"
+      },
+      "ended_at": "2026-11-12T19:24:32.944388+08:00",
+      "seconds": 4.35
+    },
+    {
+      "step": "启动独占MySQL并确认归属",
+      "command": [
+        "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+        "--no-defaults",
+        "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+        "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w31-mysql-d35cb0a420312d82d1b9\\mysql-data",
+        "--bind-address=127.0.0.1",
+        "--port=5977",
+        "--mysqlx=OFF",
+        "--pid-file=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w31-mysql-d35cb0a420312d82d1b9\\mysql.pid",
+        "--console"
+      ],
+      "started_at": "2026-11-12T19:24:32.945387+08:00",
+      "status": "ok",
+      "identity": {
+        "datadir": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/mysql-data",
+        "port": 5977
+      },
+      "pid": 30004,
+      "ended_at": "2026-11-12T19:24:35.247410+08:00",
+      "seconds": 2.302
+    },
+    {
+      "step": "运行既有数据库初始化与迁移",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/prepare_database.py"
+      ],
+      "started_at": "2026-11-12T19:24:35.248959+08:00",
+      "status": "ok",
+      "result": {
+        "command": [
+          "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+          "-B",
+          "scripts/prepare_database.py"
+        ],
+        "exit_code": 0,
+        "output": "[db] CREATE DATABASE IF NOT EXISTS contract_review CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci\n[db] 业务结构 schema_version=1 applied=True tables=8\n[db] 认证结构 schema_version=2 applied=True created=['auth_sessions', 'auth_tokens', 'auth_user_state']\n[db] database.health=ready auth=ready\n",
+        "error_output": "Database operation failed (OperationalError): (1049, \"Unknown database 'contract_review'\")\n"
+      },
+      "identity": {
+        "datadir": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/mysql-data",
+        "port": 5977
+      },
+      "mysql_version": "9.5.0",
+      "account": "root@localhost",
+      "database": "contract_review",
+      "migration_versions": [
+        1,
+        2
+      ],
+      "initially_empty": true,
+      "ended_at": "2026-11-12T19:24:38.119719+08:00",
+      "seconds": 2.871
+    },
+    {
+      "step": "启动真实uvicorn与九页Gradio",
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w31_e2e_server.py",
+        "--workspace",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w31\\e2e_20261112T192428-4df95d72",
+        "--port",
+        "5978",
+        "--evidence",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W31\\e2e_20261112T192428-4df95d72"
+      ],
+      "started_at": "2026-11-12T19:24:38.124420+08:00",
+      "status": "failed",
+      "error": {
+        "type": "AssertionError",
+        "message": ""
+      },
+      "ended_at": "2026-11-12T19:25:04.620129+08:00",
+      "seconds": 26.496
+    },
+    {
+      "step": "优雅停止本轮真实服务并收集OS峰值",
+      "command": [
+        "owned workspace stop request; uvicorn should_exit"
+      ],
+      "started_at": "2026-11-12T19:25:04.621789+08:00",
+      "status": "ok",
+      "exit_code": 0,
+      "listeners_after": [],
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 583806976,
+        "peak_commit_bytes": 641327104
+      },
+      "ended_at": "2026-11-12T19:25:05.708584+08:00",
+      "seconds": 1.087
+    },
+    {
+      "step": "停止独占 MySQL",
+      "command": [
+        "SELECT @@datadir, @@port",
+        "SHUTDOWN",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-12T19:25:05.710098+08:00",
+      "status": "ok",
+      "pid": 30004,
+      "identity": {
+        "datadir": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/mysql-data",
+        "port": 5977
+      },
+      "exit_code": 0,
+      "listeners_after": [],
+      "ended_at": "2026-11-12T19:25:07.463930+08:00",
+      "seconds": 1.753
+    }
+  ],
+  "completed": false,
+  "exit_code": 1,
+  "errors": [
+    {
+      "step": "启动真实uvicorn与九页Gradio",
+      "type": "AssertionError",
+      "message": ""
+    }
+  ],
+  "isolation": {
+    "reserved_primary_port": 3306,
+    "listener_query": "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)",
+    "primary_port_observation": "Windows 监听表，只读取操作系统状态",
+    "mysql_connections_checked": [
+      {
+        "endpoint": "127.0.0.1:5977",
+        "pid": 10620,
+        "launch_pid": 30004,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/mysql.pid",
+        "parent_pid": 30004,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=10620\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:5977",
+        "pid": 10620,
+        "launch_pid": 30004,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/mysql.pid",
+        "parent_pid": 30004,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=10620\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:5977",
+        "pid": 10620,
+        "launch_pid": 30004,
+        "pid_file": "C:/Users/MrMW/AppData/Local/Temp/w31-mysql-d35cb0a420312d82d1b9/mysql.pid",
+        "parent_pid": 30004,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=10620\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      }
+    ],
+    "primary_listener_before": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 8448
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 8448
+      }
+    ],
+    "primary_listener_after": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 8448
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 8448
+      }
+    ]
+  },
+  "workspace": "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w31/e2e_20261112T192428-4df95d72",
+  "capture": "Playwright page.screenshot + complete step/service/MySQL/request logs; no video dependency",
+  "shots": [],
+  "expected_actual": [],
+  "dependencies": {
+    "PyMySQL": "1.2.3",
+    "playwright": "1.58.0",
+    "gradio": "6.19.0",
+    "fastapi": "0.136.0",
+    "uvicorn": "0.45.0",
+    "chromadb": "1.5.9"
+  },
+  "source_hashes": {
+    "scripts/w31_delivery_walkthrough.py": "9b5799462392c1db6fe0f52d637c125028f0bfab02ecddb71ea40b5fbbf5cea2",
+    "scripts/w31_e2e_server.py": "ada504d75db5ec277b52e8195526dac494e583fce6724e248217d33d92ba92b8",
+    "src/api/workspace.py": "2079e4bb50b70b9e23f2a8e4e4aa3fe2806d6b2f70566d1354e85f453a3272a6",
+    "src/ui/workspace.py": "62469fb135b42d6c62e6ee136c4b8347b446fbb02445b7d3869af34a15e3bdbd",
+    "src/rag/index.py": "5dc6fb2593320633169def6d20bc2377b615dbe807653f606150699dd890bd85",
+    "src/rag/ranking.py": "01e2716f968c615c91242ab8ff6d51401f0ac72d0c52c6526314ccc95ea41c3f",
+    "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5"
+  },
+  "finished_at": "2026-11-12T19:25:07.471466+08:00",
+  "total_seconds": 39.123,
+  "steps_seconds": 38.977,
+  "log_sha256": {
+    "mysql.txt": "5337d6af0b5f9d8d120c4e30b05ba7e958a14deda123c2e5146eb06aafb8949b",
+    "service.txt": "62cc983ac790ca1becc1c6cc0095f13c936a2293239ca8840c207ffff57c592b"
+  }
+}

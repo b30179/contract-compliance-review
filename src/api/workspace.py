@@ -19,7 +19,8 @@ from src.services.review import ReviewService, ReviewError, MAX_FILE_BYTES
 from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
 
 
-def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None):
+def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None,
+                         citation_map_path=None):
     from src.api.app import UploadBodyLimit
     service = service or ReviewService()
     database = database or Database.from_environment()
@@ -254,6 +255,18 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         facade.get_review(request, review_id)
         return FileResponse(service.report_path(review_id), media_type="text/markdown; charset=utf-8",
                             filename="review-" + review_id + ".md")
+
+    @app.get("/api/review/{review_id}/report.html")
+    def html_report(request: Request, review_id: str):
+        # Same owner check as every saved-review read; never expose a Gradio file path.
+        payload = facade.get_review(request, review_id)
+        from scripts.w28_html_report import render_html, CSP
+        from src.rag.citation import load_citation_map
+        citation_map = load_citation_map(citation_map_path)[0] if citation_map_path else None
+        return Response(render_html(payload, citation_map), media_type="text/html; charset=utf-8",
+                        headers={"Content-Disposition": 'attachment; filename="review-' + review_id + '.html"',
+                                 "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff",
+                                 "Cache-Control": "no-store"})
 
     @app.get("/api/contracts")
     def contracts(request: Request, title: str = "", contract_type: str = "", date_from: str = "", date_to: str = ""):

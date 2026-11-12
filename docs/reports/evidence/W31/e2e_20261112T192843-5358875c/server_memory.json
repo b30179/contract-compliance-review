@@ -1,0 +1,12 @@
+{
+  "peak_memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 626466816,
+    "peak_commit_bytes": 684224512
+  },
+  "worker_profiles": [],
+  "as_of": "2026-11-01",
+  "scope": "real uvicorn + Gradio + rule graph; isolated MySQL, snapshot copy; default policy unchanged",
+  "network": "loopback-only connect and DNS guard; browser separately blocks all remote resources"
+}

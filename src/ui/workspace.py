@@ -557,7 +557,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         context_links = gr.HTML(elem_classes="od-html")
                         refresh = gr.Button("读取当前结果", size="sm", scale=0, elem_id="report-refresh")
                 with gr.Column(elem_classes="od-panel", min_width=0):
-                    gr.Markdown("## 导出本次报告\n导出格式为 Markdown。")
+                    gr.Markdown("## 导出本次报告\n可下载 Markdown，或含候选溯源、可断网阅读的 HTML。")
                     review_id = gr.State("")
                     confirm = gr.Checkbox(label="我确认导出当前审查的真实报告", value=False, interactive=False,
                                           elem_id="report-export-confirm")
@@ -629,7 +629,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 if not selected_review:
                     raise gr.Error("尚未选择可导出的报告。")
                 _invoke(facade, "get_review", request, selected_review)
-                return protected_link("/api/review/" + quote(selected_review, safe="") + "/report", "下载真实 Markdown 报告")
+                prefix = "/api/review/" + quote(selected_review, safe="")
+                return ('<div class="od-actions">'
+                        + protected_link(prefix + "/report", "下载真实 Markdown 报告")
+                        + protected_link(prefix + "/report.html", "下载离线 HTML 报告") + '</div>')
 
             def export_adoption_log(selected_review, request: gr.Request):
                 from src.services.human_review import annotation_zip
