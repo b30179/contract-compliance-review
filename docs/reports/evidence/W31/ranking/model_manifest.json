@@ -1,0 +1,30 @@
+{
+  "version": "w31-literal-law-priority-v1",
+  "new_trained_models": [],
+  "new_model_weights": [],
+  "downloads": [],
+  "new_dependencies": [],
+  "encoder": "unchanged sklearn HashingVectorizer, char 2-4, 2048 dimensions, float32",
+  "name_source": "literal query strings and titles of the verified eligible candidate corpus only",
+  "prior_source": "unchanged local W30 B topic/chapter/domain vocabulary and weights",
+  "new_rule_source": "internal deterministic name recognition and lexicographic tiers, fixed before evaluation",
+  "no_model_license_added": true,
+  "license_limits": [
+    "No third-party model was introduced or redistributed.",
+    "Existing dependencies keep their original licenses; no binary was staged.",
+    "Corpus source/license attribution remains record-level; this work grants no new license to the corpus."
+  ],
+  "evaluation": {
+    "as_of": "2026-11-01",
+    "ranking_cutoff": 10,
+    "production_cutoff": 3,
+    "mrr": "same W28/W30 reciprocal rank truncated at top10, available expected pairs only",
+    "gold_expected_pairs": 55,
+    "independent_expected_pairs": 108,
+    "independent_human_reviewed": 0,
+    "independent_citation_retained": true
+  },
+  "semantic_rrf": "existing branch not rerun, not adopted and not made default",
+  "default_ranking": "lexical",
+  "activation": false
+}
