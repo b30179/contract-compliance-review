@@ -1,0 +1,9 @@
+{"stage": "snapshot_verified", "seconds_since_start": 11.648729, "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762", "indexed_count": 23784}
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w30_demo.py", line 132, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w30_demo.py", line 98, in main
+    if response.status_code!=200:raise ValueError(f'真实上传失败HTTP {response.status_code}: {response.text}')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 真实上传失败HTTP 503: {"detail":{"code":"index_not_ready","message":"审查日期已变化，正在准备当日索引。"}}

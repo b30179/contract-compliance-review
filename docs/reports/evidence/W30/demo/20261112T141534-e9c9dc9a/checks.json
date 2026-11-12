@@ -1,0 +1,93 @@
+{
+  "as_of": "2026-11-01",
+  "status": "completed",
+  "activated": false,
+  "http_path": "POST /api/review multipart + GET actual report",
+  "scope": "real current HTTP boundary and unchanged rule graph; isolated SQLite fixture, not real MySQL or UI-click acceptance",
+  "input": {
+    "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-market-contracts\\texts\\t20191129_722937.txt",
+    "sha256": "7b82532ca9ba7a16f4473a0f2dbfc64efc1cf8e804120a9a199186c7d106c77e",
+    "kind": "explicit local input"
+  },
+  "ranking": "prior",
+  "index": {
+    "indexed_count": 23784,
+    "manifest_as_of": "2026-11-01",
+    "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762",
+    "build_mode": "reused",
+    "built_source_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+    "vector_config": {
+      "kind": "HashingVectorizer",
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        4
+      ],
+      "n_features": 2048,
+      "alternate_sign": false,
+      "norm": "l2",
+      "lowercase": true,
+      "dtype": "float32"
+    },
+    "similarity_threshold": 0.12,
+    "min_bigram_overlap": 3
+  },
+  "clauses": 7,
+  "findings": 7,
+  "risk_score": 50,
+  "candidate_occurrences": 21,
+  "offline": {
+    "browser": "157.0.8103.39",
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "active_resource_markup": 0,
+    "trace_panels": 21
+  },
+  "elapsed_seconds": 32.059763,
+  "peak_memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 595075072,
+    "peak_commit_bytes": 1351585792
+  },
+  "worker_profiles": [
+    {
+      "backend": "topic-prior-v1",
+      "rows": 23784,
+      "storage": "read-only file-backed CSR + packed profiles"
+    }
+  ],
+  "files": {
+    "report.html": {
+      "path": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\report.html",
+      "sha256": "654e365d5fdb8f0c3d17d075cc05415f9037bd8579b133545b2b6a88b5444d40"
+    },
+    "report.md": {
+      "path": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\report.md",
+      "sha256": "d30f90fa6d1bbae9b0152eda9378a42fa9b14654ccf2b5a23a06adf65668c2f6"
+    },
+    "review.json": {
+      "path": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\review.json",
+      "sha256": "401b5d0aa83f1af50ca65631c40124e9ba775a864d505dd6e44c76adaf07b60c"
+    },
+    "run.log": {
+      "path": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\run.log",
+      "sha256": "32f35548138443de32ddb1f62496ece9309667cceecbaee01f25e94f7e68749e"
+    }
+  },
+  "dependencies": {
+    "fastapi": "0.136.0",
+    "starlette": "1.0.1",
+    "gradio": "6.19.0",
+    "langgraph": "1.2.16",
+    "chromadb": "1.5.9",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "SQLAlchemy": "2.0.55",
+    "playwright": "1.58.0"
+  },
+  "human_reviewed": 0,
+  "human_agreement": null,
+  "llm_called": false
+}

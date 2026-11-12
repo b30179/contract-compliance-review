@@ -1,0 +1,31 @@
+{
+  "Demo": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_demo.py"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 31.368
+  },
+  "Demo_fixed_date": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_demo.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 54.411
+  },
+  "Demo_public_signal": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w30_demo.py",
+      "--input",
+      "data/raw/chinese_contracts/beijing-market-contracts/texts/t20191129_722937.txt"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 49.665
+  }
+}

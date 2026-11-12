@@ -1,0 +1,22 @@
+{
+  "primary": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\checks.json",
+  "html": {
+    "path": "docs\\reports\\evidence\\W30\\demo\\20261112T141534-e9c9dc9a\\report.html",
+    "sha256": "654e365d5fdb8f0c3d17d075cc05415f9037bd8579b133545b2b6a88b5444d40"
+  },
+  "rule_ids": [
+    "R-OLD-CONTRACT-LAW",
+    "R-OLD-CONTRACT-LAW"
+  ],
+  "baseline_no_hit": "docs\\reports\\evidence\\W30\\demo\\20261112T140544-9ce9fcd6\\checks.json",
+  "targeted_tests": {
+    "command": ".venv/Scripts/python.exe -B -m pytest tests/test_w30_demo.py -q",
+    "passed": 3,
+    "seconds": 0.48,
+    "failed": 0,
+    "source": "captured exec tool result"
+  },
+  "activated": false,
+  "human_reviewed": 0,
+  "human_agreement": null
+}
