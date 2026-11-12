@@ -1,0 +1,14 @@
+{
+  "status": "awaiting_owner_confirmation",
+  "activated": false,
+  "formal_writes": 0,
+  "validation": {
+    "command": ".venv/Scripts/python.exe -B -m pytest tests/test_w30_promotion.py -q",
+    "passed": 8,
+    "failed": 0,
+    "seconds": 7.7,
+    "source": "captured exec tool result"
+  },
+  "preview_command": ".venv/Scripts/python.exe -B scripts/w30_candidate_promotion.py --out .runtime/w30/promotion-plan-20261112.json",
+  "plan_sha256": "9b9c3ab3610f2928359d8212a2a08fd54fbbbc3a7d5100c7c0536fc627f22d0b"
+}
