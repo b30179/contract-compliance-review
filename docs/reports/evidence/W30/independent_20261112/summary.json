@@ -1,0 +1,158 @@
+{
+  "pairs": 108,
+  "distinct_title_article_pairs": 108,
+  "source_fetch_records": 45,
+  "unique_source_documents": 44,
+  "selected_source_documents": 22,
+  "distinct_query_paragraphs": 96,
+  "machine_sample_location_checks": 20,
+  "human_reviewed": 0,
+  "human_agreement": null,
+  "not_used_for_tuning_or_ingestion": true,
+  "ranking_commit_before_final_evaluation": "f15599eae6a9e59088b1a6c7966fa2357c48412d",
+  "views": {
+    "lexical": {
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 24,
+        "hit_at_3": 26,
+        "hit_at_5": 26,
+        "hit_at_10": 27,
+        "recall_at_1": 0.36363636363636365,
+        "recall_at_3": 0.3939393939393939,
+        "recall_at_5": 0.3939393939393939,
+        "recall_at_10": 0.4090909090909091,
+        "mrr": 0.38131313131313127,
+        "production_top_k": 3,
+        "production_hit_at_3": 26,
+        "production_recall_at_3": 0.3939393939393939
+      },
+      "seconds": 20.242,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 450056192,
+        "peak_commit_bytes": 1253646336
+      }
+    },
+    "prior": {
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 28,
+        "hit_at_3": 36,
+        "hit_at_5": 38,
+        "hit_at_10": 40,
+        "recall_at_1": 0.42424242424242425,
+        "recall_at_3": 0.5454545454545454,
+        "recall_at_5": 0.5757575757575758,
+        "recall_at_10": 0.6060606060606061,
+        "mrr": 0.49179292929292934,
+        "production_top_k": 3,
+        "production_hit_at_3": 36,
+        "production_recall_at_3": 0.5454545454545454
+      },
+      "seconds": 42.354,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 500715520,
+        "peak_commit_bytes": 1258299392
+      }
+    },
+    "rrf": {
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 23,
+        "hit_at_3": 28,
+        "hit_at_5": 34,
+        "hit_at_10": 40,
+        "recall_at_1": 0.3484848484848485,
+        "recall_at_3": 0.42424242424242425,
+        "recall_at_5": 0.5151515151515151,
+        "recall_at_10": 0.6060606060606061,
+        "mrr": 0.4169973544973545,
+        "production_top_k": 3,
+        "production_hit_at_3": 28,
+        "production_recall_at_3": 0.42424242424242425
+      },
+      "seconds": 45.591,
+      "peak_memory": {
+        "supported": true,
+        "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+        "peak_working_set_bytes": 525225984,
+        "peak_commit_bytes": 1285160960
+      }
+    }
+  },
+  "guard_addition_replay_metrics_identical": true,
+  "targeted_tests": {
+    "passed": 4,
+    "seconds": 4.85,
+    "failed": 0,
+    "command": ".venv/Scripts/python.exe -B -m pytest tests/test_w30_independent.py -q",
+    "source": "captured exec tool result"
+  },
+  "executions": {
+    "lexical": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w30_independent_eval.py",
+        "--mode",
+        "lexical",
+        "--out",
+        "docs/reports/evidence/W30/independent_20261112/lexical_verified"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 25.923
+    },
+    "prior": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w30_independent_eval.py",
+        "--mode",
+        "prior",
+        "--out",
+        "docs/reports/evidence/W30/independent_20261112/prior_verified"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 48.238
+    },
+    "rrf": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w30_independent_eval.py",
+        "--mode",
+        "rrf",
+        "--semantic-index",
+        ".runtime/w30/semantic-full-20261112",
+        "--model-dir",
+        "D:/Yuki/models/w30-bge-small-zh-v1.5-int8",
+        "--out",
+        "docs/reports/evidence/W30/independent_20261112/rrf_verified"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 51.311
+    }
+  }
+}

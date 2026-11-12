@@ -1,0 +1,100 @@
+"""Acquire new public court case paragraphs; never read candidate laws or model scores."""
+from pathlib import Path
+from urllib.parse import urljoin
+from datetime import datetime,timezone,timedelta
+import hashlib,json,re,sys,time
+import httpx
+from bs4 import BeautifulSoup
+ROOT=Path.cwd().resolve();sys.path.insert(0,str(ROOT))
+from src.rag.citation import CITATION,ARTICLE,family_key,noise_reason
+from scripts.w28_retrieval_gate import article_key
+
+OUT=Path('D:/Yuki/datasets/w30-public-cases-20261112-final')
+OUT.mkdir(parents=True,exist_ok=False)
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def save(p,data):
+    with p.open('xb') as f:f.write((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
+training_path=ROOT/'data/processed/cases.jsonl'
+training=[json.loads(l)['text'] for l in training_path.read_text('utf-8').splitlines() if l.strip()]
+old_paragraphs={sha(re.sub(r'\s+','',p).encode()) for text in training for p in text.splitlines() if len(p.strip())>=60}
+allowed_title=re.compile('民法典|合同|劳动|保险|消费|民事|公司|金融|商事|海事|建设工程|房地产|人格权|涉财产权')
+# Only explicit named statutes; no candidate-corpus lookups and no date/number guessing.
+unquoted=re.compile(r'(?P<title>民法典|劳动合同法|劳动法|保险法|民事诉讼法|行政诉讼法|公司法|消费者权益保护法|合同法|海商法|著作权法|商标法|专利法)(?P<number>'+ARTICLE.pattern+')')
+started=time.perf_counter();sources=[];failures=[];urls={}
+seed=['433761','421112','419392','459191','450921']
+for ident in seed:urls[f'https://www.court.gov.cn/zixun/xiangqing/{ident}.html']='seed public case collection'
+with httpx.Client(timeout=httpx.Timeout(25,connect=10),follow_redirects=True,headers={'User-Agent':'W30 academic reproducibility / public case evidence'}) as client:
+    for page in range(0):
+        url=f'https://www.court.gov.cn/zixun/gengduo/104_{page}.html'
+        try:
+            r=client.get(url);r.raise_for_status();(OUT/f'list-{page:02d}.html').write_bytes(r.content)
+            soup=BeautifulSoup(r.content,'html.parser')
+            for a in soup.find_all('a',href=True):
+                if '/zixun/xiangqing/' in a['href'] and allowed_title.search(a.get_text()):
+                    urls[urljoin(url,a['href'])]=a.get_text(' ',strip=True)
+        except Exception as exc:failures.append({'url':url,'error':str(exc)})
+    save(OUT/'source_selection.json',{'policy':'five additional official guiding/contract-case collections; prior batch retained; fixed civil/commercial topic regex; no laws/index/gold/model access',
+        'title_filter':allowed_title.pattern,'urls':urls,'maximum_documents':100,'as_of':'2026-11-01'})
+    pool=[];dedup_count=0
+    for ordinal,(url,title_hint) in enumerate(sorted(urls.items())[:100]):
+        try:
+            r=client.get(url);r.raise_for_status()
+            soup=BeautifulSoup(r.content,'html.parser')
+            page_text=soup.get_text(' ',strip=True)
+            date=re.search(r'发布时间\s*[：:]\s*(\d{4}-\d{2}-\d{2})',page_text)
+            if not date or not '2023-01-01'<=date[1]<='2026-11-01':
+                failures.append({'url':url,'reason':'publication_date_missing_or_outside_predeclared_2023_to_asof'});continue
+            node=soup.select_one('#zoom')
+            if node is None:raise ValueError('official #zoom case body missing')
+            paragraphs=[p.get_text(' ',strip=True) for p in node.find_all('p')]
+            if not paragraphs:paragraphs=[p.strip() for p in node.get_text('\n').splitlines() if p.strip()]
+            # Canonical body keeps exact paragraph text and stable offsets.
+            body='\n'.join(paragraphs)
+            ident=sha(url.encode())[:20];html=OUT/f'{ident}.html';text_path=OUT/f'{ident}.txt'
+            html.write_bytes(r.content);text_path.write_bytes(body.encode('utf-8'))
+            source={'id':ident,'url':url,'title':title_hint,'publisher':'最高人民法院','publication_date':date[1],
+                'html_path':str(html),'html_sha256':sha(r.content),'text_path':str(text_path),'text_sha256':sha(body.encode()),
+                'retrieved_at':datetime.now(timezone(timedelta(hours=8))).isoformat(timespec='seconds'),
+                'original_document_kind':'court-published typical-case/decision excerpts; not all are full judgment documents'}
+            sources.append(source)
+            offset=0
+            for paragraph in paragraphs:
+                start=offset;offset+=len(paragraph)+1
+                if not 60<=len(paragraph)<=4000 or not re.search('本案|法院|审理|诉称|原告|被告|裁判|认为|案涉|一审|二审',paragraph):continue
+                normalized=re.sub(r'\s+','',paragraph)
+                if sha(normalized.encode()) in old_paragraphs or any(normalized in re.sub(r'\s+','',text) for text in training):
+                    dedup_count+=1;continue
+                matches=[(m['title'],m['number'],m.start(),m.end(),'existing_CITATION') for m in CITATION.finditer(paragraph)]
+                matches += [(m['title'],m['number'],m.start(),m.end(),'explicit_unquoted_statute_name') for m in unquoted.finditer(paragraph)]
+                seen=set()
+                for title,number,left,right,method in matches:
+                    pair=family_key(title),str(article_key(number))
+                    if pair in seen or noise_reason(title):continue
+                    seen.add(pair)
+                    key=sha((ident+'|'+str(start)+'|'+title+'|'+number).encode())
+                    pool.append({'id':'heldout:'+key[:24],'query':paragraph,'query_sha256':sha(paragraph.encode()),
+                        'expected':{'law_title':title,'article_number':number},'pair_key':pair,
+                        'source_id':ident,'start':start,'end':start+len(paragraph),'citation_start':start+left,
+                        'citation_end':start+right,'extraction_method':method})
+            print(f'fetched {ordinal+1}/{min(len(urls),100)}; pairs={len(pool)}',flush=True)
+        except Exception as exc:failures.append({'url':url,'error':str(exc)})
+    prior=Path('D:/Yuki/datasets/w30-public-cases-20261112')
+    prior_meta=json.loads((prior/'manifest.json').read_bytes())
+    sources.extend(prior_meta['sources'])
+    pool.extend(json.loads(l) for l in (prior/'pairs.jsonl').read_text('utf-8').splitlines() if l.strip())
+    chosen={}
+    for row in sorted(pool,key=lambda r:r['id']):chosen.setdefault(tuple(row['pair_key']),row)
+    selected=sorted(chosen.values(),key=lambda r:r['id'])[:150]
+    with (OUT/'pairs.jsonl').open('xb') as f:
+        for row in selected:f.write((json.dumps(row,ensure_ascii=False)+'\n').encode('utf-8'))
+    result={'version':'w30-heldout-public-v1','as_of':'2026-11-01','status':'frozen' if len(selected)>=100 else 'insufficient_pairs',
+        'authorized_source_exception':'User approved new public documents because original 417 case law_ref arrays are empty and S1 already scanned every body',
+        'sources':sources,'failures':failures,'pool_pairs':len(pool),'distinct_title_article_pairs':len(chosen),'selected_pairs':len(selected),
+        'selection':'lowest deterministic pair IDs; at most one query per family/article pair; no corpus-coverage or retrieval-score filtering',
+        'pairs_sha256':sha((OUT/'pairs.jsonl').read_bytes()),'training_cases_sha256':sha(training_path.read_bytes()),
+        'training_paragraph_overlaps_excluded':dedup_count,'not_used_for_ingest':True,'not_used_for_tuning':True,
+        'no_laws_or_gold_access':True,'human_reviewed':0,'human_agreement':None,
+        'label_limit':'Automatic citation extraction, not a human legal gold standard; typical-case excerpts, not claimed all full judgments',
+        'seconds':round(time.perf_counter()-started,3)}
+    save(OUT/'manifest.json',result)
+    print(json.dumps({k:result[k] for k in ('status','selected_pairs','distinct_title_article_pairs','pool_pairs','seconds')},ensure_ascii=False))

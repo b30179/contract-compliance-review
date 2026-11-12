@@ -1,0 +1,2562 @@
+{
+  "version": "w30-heldout-freeze-v1",
+  "as_of": "2026-11-01",
+  "frozen_at": "2026-11-12T13:40:31+08:00",
+  "manifest": {
+    "path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\manifest.json",
+    "sha256": "b981540fd5462a4c955b0006bec8294cecf797c9bc6cdcf7efbbba7b220c445d"
+  },
+  "pairs_sha256": "d020d39a72db64713140c779a13dbc95337cadaaa7046a58f4e0b7e91654a0a2",
+  "count": 108,
+  "distinct_title_article_pairs": 108,
+  "source_documents": 44,
+  "authorized_new_public_sources": true,
+  "selection_without_laws_gold_or_retrieval_scores": true,
+  "human_reviewed": 0,
+  "human_agreement": null,
+  "pair_overlap_is_not_filtered": "新文书/新段落独立；同一法律条文自然可能与语料或gold重合，不以是否在库筛题。",
+  "acquisition_generators": [
+    {
+      "path": "D:\\Yuki\\logs\\w30_20261112\\collect_independent.py",
+      "sha256": "111c582ec3228a19d22636e06ab5ef16e63bd4a1c86e26839835b68d6721616f"
+    },
+    {
+      "path": "D:\\Yuki\\logs\\w30_20261112\\collect_independent_final.py",
+      "sha256": "af5491de5ddb90c66af4ff8298b1c522f85015dcd293c95ca0ce5519bf75e48c"
+    }
+  ],
+  "sources": [
+    {
+      "id": "a3abf12456a0c923dd50",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/419392.html",
+      "title": "seed public case collection",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-12-05",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\a3abf12456a0c923dd50.html",
+      "html_sha256": "e72b16c68dbe62dc085e6fd02db8742ae641a5c4f65aba964eb1fa326c3574bb",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\a3abf12456a0c923dd50.txt",
+      "text_sha256": "ea4a4804bff06d8fe8b9bbf1aafc81e175bc3ab149d9c6307a4485a25668a361",
+      "retrieved_at": "2026-11-12T13:29:01+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "2a66a21601b607b99feb",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/421112.html",
+      "title": "seed public case collection",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-12-20",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\2a66a21601b607b99feb.html",
+      "html_sha256": "538d1b9c568e0bb97a4035aa1864216cdd0d8427ea18b40b9d9427d397a093c0",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\2a66a21601b607b99feb.txt",
+      "text_sha256": "63977bf5ecbb64a47c5f82d9fc183e65806054bb50ad48e9849847df7e768ba6",
+      "retrieved_at": "2026-11-12T13:29:04+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "881719960b2a0a78f957",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/433761.html",
+      "title": "seed public case collection",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-05-30",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\881719960b2a0a78f957.html",
+      "html_sha256": "1d8401ea4b3ad4bfa1dfa327189bc99c79cbf12172f49d30750185c5207eb1a6",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\881719960b2a0a78f957.txt",
+      "text_sha256": "6790bcf624e619bdf6b1e2782145b8c0b42fe98642de6ba1b9413cb9a463b418",
+      "retrieved_at": "2026-11-12T13:29:09+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "7fd111034783c1b97551",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/450921.html",
+      "title": "seed public case collection",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-12-25",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\7fd111034783c1b97551.html",
+      "html_sha256": "e3656f0edc4ed43f8e350538dc6696b6d507fc8790dacb17ad3fe6e2f790135c",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\7fd111034783c1b97551.txt",
+      "text_sha256": "c14be9aff3e2a7783bded314e714757a90beaf81919e1d0318df0a3806918ab7",
+      "retrieved_at": "2026-11-12T13:29:13+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "eff25430d2e398642184",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/459191.html",
+      "title": "seed public case collection",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-03-13",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\eff25430d2e398642184.html",
+      "html_sha256": "c70ff4775c2054a14da5019cf3d6da5b77a3c70ed013ce837ac749834ec48c04",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112-final\\eff25430d2e398642184.txt",
+      "text_sha256": "bf37cede2f3c0608ba547769d61db947f431d9824a80134cd6adecc644aa59dd",
+      "retrieved_at": "2026-11-12T13:29:16+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "fbe4f30a5aad27fde738",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/386521.html",
+      "title": "人民法院贯彻实施民法典典型案例（第二批）",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-01-12",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\fbe4f30a5aad27fde738.html",
+      "html_sha256": "22897a9b5327af32e581d303084f4637fd2a449549cb415b76b15c09ef634f1d",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\fbe4f30a5aad27fde738.txt",
+      "text_sha256": "eac3c3ad0653799e70c1c067ba39d8bb913c237f54cc6050ee2ebc469ef90ff5",
+      "retrieved_at": "2026-11-12T13:20:40+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "13044e5f86131f95ccb5",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/390531.html",
+      "title": "第三批人民法院大力弘扬社会主义核心价值观典型民事案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-03-01",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\13044e5f86131f95ccb5.html",
+      "html_sha256": "61058132df6a2456523ba13cade023456baf3f0b931bfee266f4a5a978794477",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\13044e5f86131f95ccb5.txt",
+      "text_sha256": "d1c10555a3a63b41d61ae7c9bc006f8e5197d06247ccf76525045c46435d6bb1",
+      "retrieved_at": "2026-11-12T13:20:44+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "01fd0a276200963a3ada",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/393481.html",
+      "title": "网络消费典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-03-15",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\01fd0a276200963a3ada.html",
+      "html_sha256": "179f52c670ef8c7a41f3b7b05f42a2d29759c16988a3251ba7fc91708995470d",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\01fd0a276200963a3ada.txt",
+      "text_sha256": "131c7dad78333e93a0006c32096d6dd51aafa57c611d8a382c2300362533108b",
+      "retrieved_at": "2026-11-12T13:20:46+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "0a572c5144e80f5c1db1",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/400732.html",
+      "title": "巡回区房地产及建设工程领域诉源治理典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-05-23",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0a572c5144e80f5c1db1.html",
+      "html_sha256": "ede14ca7658cb9da077cfeff3bea2769204e0978e7552d0a9b8e35f4ef7727bc",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0a572c5144e80f5c1db1.txt",
+      "text_sha256": "1563195e1aed68c859dd071c861ad7de7d0cdfd171531462b237cf3a741be598",
+      "retrieved_at": "2026-11-12T13:20:48+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "0797da0f4bb884b81fac",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/401172.html",
+      "title": "劳动人事争议典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-05-26",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0797da0f4bb884b81fac.html",
+      "html_sha256": "75e3c52d7a0d386e9faa4732e8cf7733f37a13e0f0b3e6663fd3ce443dd9869a",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0797da0f4bb884b81fac.txt",
+      "text_sha256": "e0aaa9a7081f8c5d5a89805f193ffd4bce93a61ad78cf5da5e27bc1243d98e1e",
+      "retrieved_at": "2026-11-12T13:20:50+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "a5e33a98b268e041abc3",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/404172.html",
+      "title": "涉体育纠纷民事典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-06-21",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a5e33a98b268e041abc3.html",
+      "html_sha256": "09e3fc4c0753bfe805ef47363d4620433bfc7d8b7fd14c242a30d5d0d510f836",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a5e33a98b268e041abc3.txt",
+      "text_sha256": "43a6983b1b48670d1fe0887daff021bd57f5efeb7bbec671c22a92fd92f096dd",
+      "retrieved_at": "2026-11-12T13:20:52+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "1f45f9b2c04281700b03",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/404922.html",
+      "title": "2022年全国海事审判典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-06-30",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1f45f9b2c04281700b03.html",
+      "html_sha256": "8f2bee30651e8196c2d51b67b00b21b4e605979b6335105667fb17f6525c9b44",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1f45f9b2c04281700b03.txt",
+      "text_sha256": "9ceed9aa128ddfc83bcea6f4a348d3fe5e10897c7a9e2ff57dd1f767655537bc",
+      "retrieved_at": "2026-11-12T13:20:54+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "a3abf12456a0c923dd50",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/419392.html",
+      "title": "最高人民法院发布民法典合同编通则司法解释相关典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2023-12-05",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a3abf12456a0c923dd50.html",
+      "html_sha256": "e72b16c68dbe62dc085e6fd02db8742ae641a5c4f65aba964eb1fa326c3574bb",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a3abf12456a0c923dd50.txt",
+      "text_sha256": "ea4a4804bff06d8fe8b9bbf1aafc81e175bc3ab149d9c6307a4485a25668a361",
+      "retrieved_at": "2026-11-12T13:20:56+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "c728ea37554d2517a52c",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/423762.html",
+      "title": "最高人民法院发布涉农民事典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-01-23",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\c728ea37554d2517a52c.html",
+      "html_sha256": "8768589fcbc5b2e362ebe2142e3ed67e381423535c288b26699ab8dfc87f75f8",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\c728ea37554d2517a52c.txt",
+      "text_sha256": "27d25a98f853e276da778a5bed8dd3920b01c561edf2e39bcc3e7e48b684bf49",
+      "retrieved_at": "2026-11-12T13:20:59+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "3f5de384f8f1ba142697",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/425652.html",
+      "title": "保障老年人合法权益 引导养老产业健康发展\n\n\n\t最高法发布涉养老服务民事纠纷典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-02-20",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\3f5de384f8f1ba142697.html",
+      "html_sha256": "b24f7909506add3e4a2de1057aa918585f1af0191d6b20949232a2aed324b3a6",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\3f5de384f8f1ba142697.txt",
+      "text_sha256": "9a19ae0cb33ee1b019c9731db033b461c9856cfc0fb3d3d9630337ae7233ccea",
+      "retrieved_at": "2026-11-12T13:21:01+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "5dd72eb0a380cd7a2b4d",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/431252.html",
+      "title": "最高人民法院发布劳动争议典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-04-30",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\5dd72eb0a380cd7a2b4d.html",
+      "html_sha256": "9a35378b8f1f30ae7567b1146d3d2ffb3ee3e8be5a1986e0ef72c0adcb59b433",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\5dd72eb0a380cd7a2b4d.txt",
+      "text_sha256": "b87c0a98d7f80b20b779559f683fbe42e7ab8fd86c060e1701676e1ce6a5e903",
+      "retrieved_at": "2026-11-12T13:21:03+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "1ae524b64872fcf92ba3",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/447141.html",
+      "title": "重拳惩治！最高法发布打击通过虚假诉讼逃废债典型民事案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-11-11",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1ae524b64872fcf92ba3.html",
+      "html_sha256": "2b4c37d4ae882bd2ee92a105fdb7ea9ead399bdbeb0326cff0eb4165343f9d66",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1ae524b64872fcf92ba3.txt",
+      "text_sha256": "e43133715b7baf3b29dc55c1c62238a5525c9ef9f65add8e4567349424517c55",
+      "retrieved_at": "2026-11-12T13:21:05+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "f4c7a40cdd3380fa387a",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/450391.html",
+      "title": "最高人民法院、国家金融监督管理总局联合发布金融借贷纠纷调解工作典型案例（第一批）",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-12-20",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\f4c7a40cdd3380fa387a.html",
+      "html_sha256": "15863b2f7d8ea74e64de256f12d86608b9cc96ac6b24303bd332152dfa46f0e6",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\f4c7a40cdd3380fa387a.txt",
+      "text_sha256": "55399483d3844a939ea7fb183a7ea07030c9fb59730ea55330c2bed453e71f44",
+      "retrieved_at": "2026-11-12T13:21:08+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "e1369afb1ad855a04b39",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/450871.html",
+      "title": "最高人民法院、国家金融监督管理总局联合发布金融借贷纠纷调解工作典型案例（第二批）",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-12-25",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\e1369afb1ad855a04b39.html",
+      "html_sha256": "d1e67a8cde015c3dc2b5a19fd7396b1084f3d1cc6cb682d4e6b7d56eaf74c71b",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\e1369afb1ad855a04b39.txt",
+      "text_sha256": "8a03047b24f733b2a9ff722a0024f810767c89b2cdc761bf014714fdb5df367d",
+      "retrieved_at": "2026-11-12T13:21:10+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "7825d4e38c4a0a3e70c9",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/451201.html",
+      "title": "全国总工会、最高法、最高检联合发布劳动法律监督“一函两书”典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2024-12-27",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\7825d4e38c4a0a3e70c9.html",
+      "html_sha256": "ea1f68ef26429fdcaa405351ff601d8ca1c697d5e614371df6b74d991e6455e3",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\7825d4e38c4a0a3e70c9.txt",
+      "text_sha256": "e7109311ed050fa9042337ed335c637c579bb4ec6ded5c42ce5f86acf610c790",
+      "retrieved_at": "2026-11-12T13:21:11+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "c4f81434f4db38213187",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/459331.html",
+      "title": "事关健身房、美容院、培训机构预付卡纠纷！最高法发布涉预付式消费典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-03-14",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\c4f81434f4db38213187.html",
+      "html_sha256": "92c3ca1e4079eaead2ba16251f6acceb93407e7b70650b8a8a107afe8f491889",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\c4f81434f4db38213187.txt",
+      "text_sha256": "631c2395aacfff7a159047508299d6bd534e59d1b33ad11ac0a6f682492a4b79",
+      "retrieved_at": "2026-11-12T13:21:14+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "8ffd53bc33f8979fe5d4",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/462311.html",
+      "title": "人社部、最高法联合发布第四批劳动人事争议典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-04-16",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\8ffd53bc33f8979fe5d4.html",
+      "html_sha256": "1f620ba5eed39920a1ee2d03e37e51fbcb69414da5650d1c815d62f93b22498d",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\8ffd53bc33f8979fe5d4.txt",
+      "text_sha256": "6981c069579b8f0ac83d5fd5538f323c48f699d836528ac58c64450c1cae0fda",
+      "retrieved_at": "2026-11-12T13:21:16+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "618ff396790018e99aab",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/463111.html",
+      "title": "学生受伤谁担责？教育惩戒、家长监督边界怎么定？\n\n\n\t最高法发布涉校园管理民事纠纷典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-04-23",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\618ff396790018e99aab.html",
+      "html_sha256": "ef7d2ae3ac898cc5e3057403af61141cb2abba6f9c029a89c81fc57dc185b993",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\618ff396790018e99aab.txt",
+      "text_sha256": "fd854a39ddba87c9fcec1c4401d8415f33c4212f9c09f0fe67d955a5445f5e3e",
+      "retrieved_at": "2026-11-12T13:21:17+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "a9b1ea24dbdc40fcf1c3",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/463871.html",
+      "title": "新就业形态劳动者权益保障典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-04-30",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a9b1ea24dbdc40fcf1c3.html",
+      "html_sha256": "7a17be48e2853e791f56f07b7878df0884a052480014122e8391412151ba95b6",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a9b1ea24dbdc40fcf1c3.txt",
+      "text_sha256": "f2740b0a05cf5bd73a320c521f77a3c346ec0d12c6c09791982c21dc0261b037",
+      "retrieved_at": "2026-11-12T13:21:17+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "88d311bd6f0bf819635b",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/465951.html",
+      "title": "民法典颁布五周年典型案例（“传承中华美德，弘扬社会主义核心价值观”专题）",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-05-25",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\88d311bd6f0bf819635b.html",
+      "html_sha256": "c950b1ce39713b095ce5a0347bf8483f36f955d66e40ce5048c312686d3025ee",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\88d311bd6f0bf819635b.txt",
+      "text_sha256": "0c632f6849241fa29e82d86acf47e5047daf2e56f744aa8e4a9e32f7c479044a",
+      "retrieved_at": "2026-11-12T13:21:17+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "10cb5dafd782e58ca4d8",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/466041.html",
+      "title": "坚持司法为民 保障美好生活\n最高法发布民法典颁布五周年第二批典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-05-26",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\10cb5dafd782e58ca4d8.html",
+      "html_sha256": "291961752ef6f6bf90d7172f4ae0517a555b08deb492cb3355cab43603588ae1",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\10cb5dafd782e58ca4d8.txt",
+      "text_sha256": "a081d41548bb1e5d8de78a4dfb87df8cdb6ec6a61cabc19d0e1e7da7cdae038a",
+      "retrieved_at": "2026-11-12T13:21:18+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "0b9aa87772634d50ec51",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/467081.html",
+      "title": "最高人民法院发布2024年全国海事审判典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-06-06",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0b9aa87772634d50ec51.html",
+      "html_sha256": "dd62b48f4b84d2aded6c8c9a85908c172f6db0fe80d69c731abef32d531fe1e4",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0b9aa87772634d50ec51.txt",
+      "text_sha256": "1c02dde22c69322d1a631d6e10c3623dd7a556fba8ee9d9668ca8b8db04424da",
+      "retrieved_at": "2026-11-12T13:21:19+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "40ad0b1ed25c5a0609ec",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/467631.html",
+      "title": "依法惩治人被“挂”、脸被“卖”……最高法发布利用网络、信息技术侵害人格权典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-06-12",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\40ad0b1ed25c5a0609ec.html",
+      "html_sha256": "60427ea1586761f459c6ea8eab4299dac926c7a62ca54ed2f825ef11cfb6aa7a",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\40ad0b1ed25c5a0609ec.txt",
+      "text_sha256": "634dcf130279418cca754f4511f64ad34a1ada7a44e89e298ae511fdcb4db86d",
+      "retrieved_at": "2026-11-12T13:21:19+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "7751d58e0269c4464caa",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/467931.html",
+      "title": "最高人民法院发布网络消费民事典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-06-16",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\7751d58e0269c4464caa.html",
+      "html_sha256": "460f009151eae68dca190154158d1b843bc31490a5fce8997863ae4a4b4657cd",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\7751d58e0269c4464caa.txt",
+      "text_sha256": "634dcf130279418cca754f4511f64ad34a1ada7a44e89e298ae511fdcb4db86d",
+      "retrieved_at": "2026-11-12T13:21:19+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "3b1f7506171b2aae8b55",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/470481.html",
+      "title": "最高法发布首批涉外商事海事调解典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-07-11",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\3b1f7506171b2aae8b55.html",
+      "html_sha256": "f10bc8814191164395b28be5e859eaa23bf30363424f6a81163d5fe57554cf07",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\3b1f7506171b2aae8b55.txt",
+      "text_sha256": "9e6e1eb812854b3919ad2428e740eb199fb01d1e02f83db2052b08c6fd6df5d2",
+      "retrieved_at": "2026-11-12T13:21:19+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "103ee3a88b91fe76fc18",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/471721.html",
+      "title": "涉财产权保护执行异议之诉典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-07-23",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\103ee3a88b91fe76fc18.html",
+      "html_sha256": "9e2a429fee847de41234ef3019bb8be250508b422be2a7d96325cd68241668b1",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\103ee3a88b91fe76fc18.txt",
+      "text_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "retrieved_at": "2026-11-12T13:21:20+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "695bae71eb6908bd532d",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/472681.html",
+      "title": "最高法发布劳动争议典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-08-01",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\695bae71eb6908bd532d.html",
+      "html_sha256": "211143f843da7c94179d3cb262a9bfea4be8cbe05259b04d8fc3980614282596",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\695bae71eb6908bd532d.txt",
+      "text_sha256": "fd854a39ddba87c9fcec1c4401d8415f33c4212f9c09f0fe67d955a5445f5e3e",
+      "retrieved_at": "2026-11-12T13:21:20+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "6cb178fc9a1cc0d2b64c",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/473101.html",
+      "title": "善用“东方经验”：最高法发布第二批涉外商事海事调解典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-08-07",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\6cb178fc9a1cc0d2b64c.html",
+      "html_sha256": "1d84a4204cec072dca72f80b4dd0eb9df302c73f16defa15e0d34bb366714922",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\6cb178fc9a1cc0d2b64c.txt",
+      "text_sha256": "98c127b1080828b1dc605732c60858e31829c4e76547a5e5bbd56c3ac140a5f1",
+      "retrieved_at": "2026-11-12T13:21:20+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "9db58b3916896fdf89c6",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/480471.html",
+      "title": "最高人民法院发布建设工程质量保护典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-11-03",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\9db58b3916896fdf89c6.html",
+      "html_sha256": "0d39112f27eff4200c1a46c51e1aa9233fac7f10bdee106712dd84c8cb6a2bf2",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\9db58b3916896fdf89c6.txt",
+      "text_sha256": "634dcf130279418cca754f4511f64ad34a1ada7a44e89e298ae511fdcb4db86d",
+      "retrieved_at": "2026-11-12T13:21:21+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "4d07496f1b735e967cd1",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/482671.html",
+      "title": "最高人民法院、最高人民检察院联合发布依法惩治金融领域职务犯罪典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-11-28",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\4d07496f1b735e967cd1.html",
+      "html_sha256": "4bfac9fad895c37d9810f92693fdb64869415865b7384a6bf70e44a5ac9009c1",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\4d07496f1b735e967cd1.txt",
+      "text_sha256": "2a738f528c31e58a892c09f620c8a02d05ebc630a7d619d97cb930b16cb42450",
+      "retrieved_at": "2026-11-12T13:21:21+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "1e73541430ebaa71b964",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/483521.html",
+      "title": "最高人民法院发布物业服务合同纠纷典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-12-08",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1e73541430ebaa71b964.html",
+      "html_sha256": "eb6c8ebf15920ec2999c030ac07b0eefd83c98873bf4255aa51ff5ca2169c670",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1e73541430ebaa71b964.txt",
+      "text_sha256": "fd854a39ddba87c9fcec1c4401d8415f33c4212f9c09f0fe67d955a5445f5e3e",
+      "retrieved_at": "2026-11-12T13:21:23+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "64be47139b073dad8b45",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/484101.html",
+      "title": "最高人民法院发布第四批人民法院大力弘扬社会主义核心价值观典型民事案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-12-16",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\64be47139b073dad8b45.html",
+      "html_sha256": "43a051c25f1710c93bcd36360c2699ddbdfae1cefdf31bec98d107c5c1e33edb",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\64be47139b073dad8b45.txt",
+      "text_sha256": "2eb431dccb90790ec07bea16d6eec8daabd18470964097d2e7f8a094a8397b98",
+      "retrieved_at": "2026-11-12T13:21:23+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "42bdd0c1394d79d06490",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/484571.html",
+      "title": "国家金融监督管理总局、最高人民法院联合发布金融领域纠纷多元化解典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-12-20",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\42bdd0c1394d79d06490.html",
+      "html_sha256": "adce7927361718183f10c01aa2be8537d25fed08be0c50169fdb3fc3c022a943",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\42bdd0c1394d79d06490.txt",
+      "text_sha256": "a433838c0cab83830753727199d1a4f2148aec9344cb58fa6ea10e63d3e6bffa",
+      "retrieved_at": "2026-11-12T13:21:25+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "9551a8155df290702459",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/484861.html",
+      "title": "最高法会同全国总工会、最高检联合发布 2025年劳动法律监督“一函两书”典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2025-12-25",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\9551a8155df290702459.html",
+      "html_sha256": "48e8dad33fce6ef26f1dd4d1e9e68cc25ab1297aa38026332e96048814344f43",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\9551a8155df290702459.txt",
+      "text_sha256": "cadd430bece61d88be5f7a6b6e7aaadd77f9f51b4d63f852ebb8c1e40faf4be1",
+      "retrieved_at": "2026-11-12T13:21:27+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "1fe3653e0f95495a1a7e",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/489741.html",
+      "title": "2025年度民商事典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2026-02-24",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1fe3653e0f95495a1a7e.html",
+      "html_sha256": "c64e0aea1822e74a3d3a6099d963b7241bd270d859e8a1e0a3ca5840b78fd46f",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\1fe3653e0f95495a1a7e.txt",
+      "text_sha256": "a7411bf3333f3e97d2654ca1b44eba29ef480d8169ca29ba7a7c8044c2f72144",
+      "retrieved_at": "2026-11-12T13:21:30+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "c3095ec325c045665c66",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/497661.html",
+      "title": "最高人民法院发布第三批涉外商事海事调解典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2026-04-16",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\c3095ec325c045665c66.html",
+      "html_sha256": "1727ef53d031ef70b48af528ae4735b8a3766cd00d78baec828ff944ce4449e0",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\c3095ec325c045665c66.txt",
+      "text_sha256": "c6804ab6162d7e882fc0e1ff2051fe95f8b648c2ae917e1feb07e7972c6061ed",
+      "retrieved_at": "2026-11-12T13:21:32+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "bb7860646dc4b5fcca9a",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/498691.html",
+      "title": "切实维护劳动者权益！最高人民法院发布人民法院治理欠薪典型执行案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2026-04-29",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\bb7860646dc4b5fcca9a.html",
+      "html_sha256": "421ae53575d350b1239d093f98769ac3e73b8c78c5a993eaf7c4b9f0b0c2022e",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\bb7860646dc4b5fcca9a.txt",
+      "text_sha256": "fd854a39ddba87c9fcec1c4401d8415f33c4212f9c09f0fe67d955a5445f5e3e",
+      "retrieved_at": "2026-11-12T13:21:33+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "0b81a0d7eb8af4c92266",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/500671.html",
+      "title": "最高法发布民法典遗产管理人制度典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2026-05-21",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0b81a0d7eb8af4c92266.html",
+      "html_sha256": "e254868167a7a3539654a3bb40eb371f2e133f788f5053b2e8272a2e0cc6dcf9",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\0b81a0d7eb8af4c92266.txt",
+      "text_sha256": "4ec55c0c341c5906ad63d16f9beaf8a5cd4845d56a87a3fb2933e7f90b789fb3",
+      "retrieved_at": "2026-11-12T13:21:34+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "a519d3ad122077a263b1",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/503641.html",
+      "title": "最高人民法院发布2025年全国海事审判典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2026-06-24",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a519d3ad122077a263b1.html",
+      "html_sha256": "cdcc1c877a0667a9e7616c15fdb1bd209f642e099c6b3314760a070d8bb09482",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\a519d3ad122077a263b1.txt",
+      "text_sha256": "0e65ff58868b0a5265da9a307551a7f156594da6ed85502952fc7f86ead544dd",
+      "retrieved_at": "2026-11-12T13:21:36+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    },
+    {
+      "id": "df2534cdacd13cdc210a",
+      "url": "https://www.court.gov.cn/zixun/xiangqing/504211.html",
+      "title": "最高法发布建设工程施工合同纠纷典型案例",
+      "publisher": "最高人民法院",
+      "publication_date": "2026-06-29",
+      "html_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\df2534cdacd13cdc210a.html",
+      "html_sha256": "9dfada6283f932f17931b02d4e30bb0591d857949546fd9a92911695c0245b38",
+      "text_path": "D:\\Yuki\\datasets\\w30-public-cases-20261112\\df2534cdacd13cdc210a.txt",
+      "text_sha256": "36ebaa1e4d999b0cfa7604a6799ee62dcccc317320b6cf5c1ca6484d5b7e2862",
+      "retrieved_at": "2026-11-12T13:21:36+08:00",
+      "original_document_kind": "court-published typical-case/decision excerpts; not all are full judgment documents"
+    }
+  ],
+  "pairs": [
+    {
+      "id": "heldout:0044adc3e58ef72ed8d3f93f",
+      "query_sha256": "c6020bf14247d95d21c8b2daaf97525dd39e615c39fc7348cf0fd2403fefe526",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第三十四条"
+      },
+      "pair_key": [
+        "民法典",
+        "(34, 0)"
+      ],
+      "source_id": "881719960b2a0a78f957",
+      "start": 10169,
+      "end": 10511,
+      "citation_start": 10211,
+      "citation_end": 10219,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:01f539e59a1cf333fb2d2b3c",
+      "query_sha256": "ae4a9a8b38acbcfae7f94878c9ca20a1b556f6eba995faed8abcb545432d91b3",
+      "expected": {
+        "law_title": "女职工劳动保护特别规定",
+        "article_number": "第五条"
+      },
+      "pair_key": [
+        "女职工劳动保护特别规定",
+        "(5, 0)"
+      ],
+      "source_id": "8ffd53bc33f8979fe5d4",
+      "start": 3169,
+      "end": 3411,
+      "citation_start": 3343,
+      "citation_end": 3359,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:028a8b105dbcb9e924f33574",
+      "query_sha256": "fa3fc9ff2fb4ece39256431b07c4c3c664e61dbc98b1de8fa87d46f318fee278",
+      "expected": {
+        "law_title": "中华人民共和国未成年人保护法",
+        "article_number": "第37条"
+      },
+      "pair_key": [
+        "未成年人保护法",
+        "(37, 0)"
+      ],
+      "source_id": "881719960b2a0a78f957",
+      "start": 9280,
+      "end": 9342,
+      "citation_start": 9321,
+      "citation_end": 9341,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:03fa9794e183975e677dadc2",
+      "query_sha256": "664be9b4b6d5da9ae46d16c880439535b7045d2d1bca8d6a2fbcc328216a526e",
+      "expected": {
+        "law_title": "中华人民共和国民事诉讼法",
+        "article_number": "第100条"
+      },
+      "pair_key": [
+        "民事诉讼法",
+        "(100, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 6156,
+      "end": 6219,
+      "citation_start": 6199,
+      "citation_end": 6218,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:0404ea56dcdf2648a90d5f61",
+      "query_sha256": "26bda9109a8e70a1c40b86f6a09a043e2e0d8c23674e03b315310bcd3c6b3ac6",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第三百二十二条"
+      },
+      "pair_key": [
+        "民法典",
+        "(322, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 3991,
+      "end": 4352,
+      "citation_start": 4174,
+      "citation_end": 4184,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:06d1be5a140c5b5a86d45b28",
+      "query_sha256": "dedd322effeb60baeb12b3757ea03ac889d337cf5aa5b16a6f59d57619235474",
+      "expected": {
+        "law_title": "中华人民共和国物权法",
+        "article_number": "第六十三条"
+      },
+      "pair_key": [
+        "物权法",
+        "(63, 0)"
+      ],
+      "source_id": "c728ea37554d2517a52c",
+      "start": 3512,
+      "end": 4000,
+      "citation_start": 3519,
+      "citation_end": 3536,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:06d1d48b54ce978e3eb92641",
+      "query_sha256": "0ee3a7bed0db78ef6ae58890bf1c48f986355adfe223722e4c88c977d264a38a",
+      "expected": {
+        "law_title": "中华人民共和国消费者权益保护法",
+        "article_number": "第五十三条"
+      },
+      "pair_key": [
+        "消费者权益保护法",
+        "(53, 0)"
+      ],
+      "source_id": "c4f81434f4db38213187",
+      "start": 997,
+      "end": 1253,
+      "citation_start": 1004,
+      "citation_end": 1026,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:074ee48995c7b970faad3990",
+      "query_sha256": "cd8ff8f9c84500c078e0c975a2b03df552a8af226cccf61856af2bad9a9dd4c2",
+      "expected": {
+        "law_title": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释（一）",
+        "article_number": "第十一条"
+      },
+      "pair_key": [
+        "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+        "(11, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 5209,
+      "end": 5431,
+      "citation_start": 5332,
+      "citation_end": 5372,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:09b746a7dd0f9bb6f3ab1dcf",
+      "query_sha256": "971137ca8520a56c89c6c072d97345a0104044b0970bdc6640145cdc08c22f6d",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定",
+        "article_number": "第一条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典时间效力的若干规定",
+        "(1, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 802,
+      "end": 1107,
+      "citation_start": 1061,
+      "citation_end": 1097,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:0c3a6fcb84f599e30f8cdab7",
+      "query_sha256": "2fa0ae4868da0be4fb1e5ac283161dc5777cb9dd5b15ee5ecb887cf1c279e5a5",
+      "expected": {
+        "law_title": "最高人民法院、最高人民检察院关于办理刑事赔偿案件适用法律若干问题的解释",
+        "article_number": "第六条"
+      },
+      "pair_key": [
+        "最高人民法院、最高人民检察院关于办理刑事赔偿案件适用法律若干问题的解释",
+        "(6, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 5530,
+      "end": 5699,
+      "citation_start": 5584,
+      "citation_end": 5624,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:155de84cbe816971ddf7eb4a",
+      "query_sha256": "3b0c20159e186c76bbb4ba63f010c76c13084806c61e6959e4f552d5b6f10f2a",
+      "expected": {
+        "law_title": "养老机构管理办法",
+        "article_number": "第十七条"
+      },
+      "pair_key": [
+        "养老机构管理办法",
+        "(17, 0)"
+      ],
+      "source_id": "3f5de384f8f1ba142697",
+      "start": 4571,
+      "end": 4863,
+      "citation_start": 4571,
+      "citation_end": 4585,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:1779f2318df9f219408fe085",
+      "query_sha256": "ec10c12b32d495cbd92c96ca7bf7e90a544519b26e352c340b20728c6e7006c0",
+      "expected": {
+        "law_title": "中华人民共和国体育法",
+        "article_number": "第五十二条"
+      },
+      "pair_key": [
+        "体育法",
+        "(52, 0)"
+      ],
+      "source_id": "a5e33a98b268e041abc3",
+      "start": 6113,
+      "end": 6512,
+      "citation_start": 6137,
+      "citation_end": 6154,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:186a2c957c2c5c729106c301",
+      "query_sha256": "d4ea078b276b6edad64aed6c83d41189927b98ffb0977e0e7153040f907af10f",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第五百八十条"
+      },
+      "pair_key": [
+        "民法典",
+        "(580, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 6861,
+      "end": 7606,
+      "citation_start": 7416,
+      "citation_end": 7425,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:1988a7eb5f6aec73856356a7",
+      "query_sha256": "5bd54eb894bb2628bb145ec85a35753c84566f3087f35322159a567ec1697e9a",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国合同法〉若干问题的解释(二)",
+        "article_number": "第二十一条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国合同法若干问题的解释(二)",
+        "(21, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 9986,
+      "end": 10232,
+      "citation_start": 10034,
+      "citation_end": 10073,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:1cd66fb0a3bdaafbaa0879f3",
+      "query_sha256": "2e7c72ba22b5e3b774a33cb47cd67150a2a012c63d48fbf26388c5d548055371",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千二百三十四条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1234, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 18286,
+      "end": 18536,
+      "citation_start": 18293,
+      "citation_end": 18305,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:1dd0617298284dd18c2db7ff",
+      "query_sha256": "b4e9ab72325be5cc954a7fe150263da97d615fd2af7da0f7d588673fa30fa99c",
+      "expected": {
+        "law_title": "公司法",
+        "article_number": "第五十四条"
+      },
+      "pair_key": [
+        "公司法",
+        "(54, 0)"
+      ],
+      "source_id": "9551a8155df290702459",
+      "start": 12233,
+      "end": 12457,
+      "citation_start": 12242,
+      "citation_end": 12250,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:1dd2d4010811fabfff3b3144",
+      "query_sha256": "5d0e3d2b0e19f31c85fb788d820324f7baab47363399ba376d9b1aba45990e29",
+      "expected": {
+        "law_title": "中华人民共和国反垄断法",
+        "article_number": "第50条"
+      },
+      "pair_key": [
+        "反垄断法",
+        "(50, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 22179,
+      "end": 22241,
+      "citation_start": 22223,
+      "citation_end": 22240,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:200aeb61260e88e490ed1432",
+      "query_sha256": "09bf6feb82e548e1bfbee3301380eed18e1293428cc36daa2ce8055597a9b4ba",
+      "expected": {
+        "law_title": "中华人民共和国社会保险法",
+        "article_number": "第十七条"
+      },
+      "pair_key": [
+        "社会保险法",
+        "(17, 0)"
+      ],
+      "source_id": "8ffd53bc33f8979fe5d4",
+      "start": 4133,
+      "end": 4393,
+      "citation_start": 4133,
+      "citation_end": 4151,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:21b6ee77d317f46dee245b3c",
+      "query_sha256": "f3980ac35a4d2afe3d82ecd493fc1c93c9341aa78d309b29849b8f26a2ac337b",
+      "expected": {
+        "law_title": "中华人民共和国中国人民银行法",
+        "article_number": "第十六条"
+      },
+      "pair_key": [
+        "中国人民银行法",
+        "(16, 0)"
+      ],
+      "source_id": "13044e5f86131f95ccb5",
+      "start": 6877,
+      "end": 7160,
+      "citation_start": 6919,
+      "citation_end": 6939,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:26d68ca45e7b2898f560cbbc",
+      "query_sha256": "d159a785ffbb2e607a168d7fbe057d08bbcafd5c89dc666447d43d1309ff09ea",
+      "expected": {
+        "law_title": "最高人民法院关于民事执行中变更、追加当事人若干问题的规定",
+        "article_number": "第十七条"
+      },
+      "pair_key": [
+        "最高人民法院关于民事执行中变更、追加当事人若干问题的规定",
+        "(17, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 3618,
+      "end": 3954,
+      "citation_start": 3625,
+      "citation_end": 3659,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:297fbc5965a975dfccf5e33a",
+      "query_sha256": "1923990d88696f2df21fa4103bf81c18016bf8f2d31886c4621a4ade28ae5495",
+      "expected": {
+        "law_title": "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+        "article_number": "第十九条"
+      },
+      "pair_key": [
+        "最高人民法院关于审理民间借贷案件适用法律若干问题的规定",
+        "(19, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 5682,
+      "end": 5982,
+      "citation_start": 5846,
+      "citation_end": 5879,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:2a5a81611bfc371ab136b1cb",
+      "query_sha256": "ea0e515c941ac3455d4ecb6049cca7bb7b75c78a6a6a2436595b506761ad3151",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第七条"
+      },
+      "pair_key": [
+        "民法典",
+        "(7, 0)"
+      ],
+      "source_id": "88d311bd6f0bf819635b",
+      "start": 5110,
+      "end": 5307,
+      "citation_start": 5198,
+      "citation_end": 5204,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:2b8685863260b3a1d2dd503b",
+      "query_sha256": "9fec75c92d98eef05823615fdc761c7eb6f94105cdff70c1493a1e284e40349f",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一百八十五条"
+      },
+      "pair_key": [
+        "民法典",
+        "(185, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 3074,
+      "end": 3434,
+      "citation_start": 3081,
+      "citation_end": 3091,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:2f08ae697dac6b6b87ebc629",
+      "query_sha256": "3ac2e57bf8951877123718c81d1a8f0a30135c8e82b2efbd8ef74c58df2ac911",
+      "expected": {
+        "law_title": "中华人民共和国消费者权益保护法",
+        "article_number": "第五十五条"
+      },
+      "pair_key": [
+        "消费者权益保护法",
+        "(55, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 4407,
+      "end": 4657,
+      "citation_start": 4615,
+      "citation_end": 4637,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:309279de6f6074e71dfccad3",
+      "query_sha256": "ae4a9a8b38acbcfae7f94878c9ca20a1b556f6eba995faed8abcb545432d91b3",
+      "expected": {
+        "law_title": "女职工劳动保护特别规定",
+        "article_number": "第六条"
+      },
+      "pair_key": [
+        "女职工劳动保护特别规定",
+        "(6, 0)"
+      ],
+      "source_id": "8ffd53bc33f8979fe5d4",
+      "start": 3169,
+      "end": 3411,
+      "citation_start": 3257,
+      "citation_end": 3273,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:347a400fd0779fda04ba2240",
+      "query_sha256": "192d96f2c3af1ba11d4932c6ac2f472eae6c50bfeb2cc0f98d5d7343958da67f",
+      "expected": {
+        "law_title": "中华人民共和国著作权法",
+        "article_number": "第十条"
+      },
+      "pair_key": [
+        "著作权法",
+        "(10, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 25491,
+      "end": 26055,
+      "citation_start": 25642,
+      "citation_end": 25658,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:37ae35b77fac085ed349a60a",
+      "query_sha256": "93218698d10c75a00e3f5d8cd9b0aafa13c71436fb2aa3c70d17596681905603",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉时间效力的若干规定",
+        "article_number": "第三条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典时间效力的若干规定",
+        "(3, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 5796,
+      "end": 6040,
+      "citation_start": 5939,
+      "citation_end": 5975,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:384480496160a5909a996908",
+      "query_sha256": "e5d8a96c7d7b90f42e5383a8adec994293532d9e9cba57fb681d1dea24641349",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第五百零九条"
+      },
+      "pair_key": [
+        "民法典",
+        "(509, 0)"
+      ],
+      "source_id": "3f5de384f8f1ba142697",
+      "start": 5187,
+      "end": 5480,
+      "citation_start": 5187,
+      "citation_end": 5205,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:3b0d8d5f6854491a2808e0d5",
+      "query_sha256": "f7e6b3944b5b9fa92b31fee7e5e960a0fdcbf3a7f0725cd8e3f91da4ec42c6e6",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千一百三十五条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1135, 0)"
+      ],
+      "source_id": "0b81a0d7eb8af4c92266",
+      "start": 5963,
+      "end": 6299,
+      "citation_start": 5993,
+      "citation_end": 6005,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:3b4eae1b27c7d6e053b5bcbc",
+      "query_sha256": "33d1dc7407729b32d543caac5278d7a6e57534b21514038844181a960e53fe7f",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一千零三十二条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1032, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 1505,
+      "end": 1774,
+      "citation_start": 1625,
+      "citation_end": 1645,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:3fb0b226950900475414f80a",
+      "query_sha256": "9fcabfa8d52c5da786fd97c8798b848f7fe0e183e13514dc4f6b207fec79abbd",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第十九条"
+      },
+      "pair_key": [
+        "民法典",
+        "(19, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 2365,
+      "end": 2625,
+      "citation_start": 2566,
+      "citation_end": 2582,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:403a4bcd5978a0a6380455e4",
+      "query_sha256": "e036bf3d9c3632e10170437067ac7e3ff9b64510738fc3af07d0fcda39f8c0a4",
+      "expected": {
+        "law_title": "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定（一）",
+        "article_number": "第一条"
+      },
+      "pair_key": [
+        "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定(一)",
+        "(1, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 7144,
+      "end": 7299,
+      "citation_start": 7251,
+      "citation_end": 7288,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:40753ad3e9bf276cbd958000",
+      "query_sha256": "ab6b38ada7e284bd604d74182f391df1c9131d12ef64c5314d82962c822e2e5c",
+      "expected": {
+        "law_title": "劳动合同法",
+        "article_number": "第三十九条"
+      },
+      "pair_key": [
+        "劳动合同法",
+        "(39, 0)"
+      ],
+      "source_id": "5dd72eb0a380cd7a2b4d",
+      "start": 3376,
+      "end": 3642,
+      "citation_start": 3412,
+      "citation_end": 3422,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:42b8067e34b93db692603829",
+      "query_sha256": "ff822dfee9320bb021d6e690799b84cc31a9df8850bd5489f79323ad5676f7ee",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第六十条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(60, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 10860,
+      "end": 10986,
+      "citation_start": 10860,
+      "citation_end": 10900,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:43abc9894648c91f8ebf7edd",
+      "query_sha256": "f3980ac35a4d2afe3d82ecd493fc1c93c9341aa78d309b29849b8f26a2ac337b",
+      "expected": {
+        "law_title": "工资支付暂行规定",
+        "article_number": "第五条"
+      },
+      "pair_key": [
+        "工资支付暂行规定",
+        "(5, 0)"
+      ],
+      "source_id": "13044e5f86131f95ccb5",
+      "start": 6877,
+      "end": 7160,
+      "citation_start": 6959,
+      "citation_end": 6972,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:47b96d1b5f1bf7fc04bd4f0f",
+      "query_sha256": "efb062f7d65af2b9aec44b1bd3028018946351bdcdcfa91775655a4a551c83e0",
+      "expected": {
+        "law_title": "中华人民共和国民事诉讼法",
+        "article_number": "第一百一十五条"
+      },
+      "pair_key": [
+        "民事诉讼法",
+        "(115, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 6384,
+      "end": 6823,
+      "citation_start": 6391,
+      "citation_end": 6412,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:483e6bafff3cdbbec09e8cce",
+      "query_sha256": "0e8d1ef93772f47a83e53bb826b77fc6a7e24605f1c9ee4bea45e8b26ccaef4f",
+      "expected": {
+        "law_title": "中华人民共和国侵权责任法",
+        "article_number": "第6条"
+      },
+      "pair_key": [
+        "侵权责任法",
+        "(6, 0)"
+      ],
+      "source_id": "881719960b2a0a78f957",
+      "start": 9200,
+      "end": 9279,
+      "citation_start": 9251,
+      "citation_end": 9268,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:4a9aafe605afd39524a6d00c",
+      "query_sha256": "3c044b941f9cbeb01556d14db1417b19ce899e2de53f24e689fb0ee312e5a006",
+      "expected": {
+        "law_title": "刑事赔偿解释",
+        "article_number": "第二十一条"
+      },
+      "pair_key": [
+        "刑事赔偿解释",
+        "(21, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 7438,
+      "end": 7798,
+      "citation_start": 7438,
+      "citation_end": 7451,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:4f7579e8bf42297b0e08ded5",
+      "query_sha256": "7c0021507eac3f3c60a9f22baddc3513bb2b442e48b7fbdcda27c92cecb34747",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一千一百六十五条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1165, 0)"
+      ],
+      "source_id": "3f5de384f8f1ba142697",
+      "start": 2192,
+      "end": 2493,
+      "citation_start": 2192,
+      "citation_end": 2213,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:50725a17b0a72bf6a44929ef",
+      "query_sha256": "c49c8ddd76cb6f64c1f8bd19eda8479d8fb16a88e05598979f15d42552ab342b",
+      "expected": {
+        "law_title": "信息网络传播权规定",
+        "article_number": "第十五条"
+      },
+      "pair_key": [
+        "信息网络传播权规定",
+        "(15, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 26056,
+      "end": 26209,
+      "citation_start": 26074,
+      "citation_end": 26089,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:520a119905c6ad70f5570799",
+      "query_sha256": "53891ecab2216151d19d2d24f81b578f174a06c9b371ef583d526cf44561a00d",
+      "expected": {
+        "law_title": "中华人民共和国国家赔偿法",
+        "article_number": "第十八条"
+      },
+      "pair_key": [
+        "国家赔偿法",
+        "(18, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 2202,
+      "end": 2314,
+      "citation_start": 2261,
+      "citation_end": 2279,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:547ed306d2dc904cae21ca82",
+      "query_sha256": "4533c3af4d1007a02c86fd3c8d1df74b3e8d8d17dc35691b3ad61695f072e5eb",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一百八十八条"
+      },
+      "pair_key": [
+        "民法典",
+        "(188, 0)"
+      ],
+      "source_id": "eff25430d2e398642184",
+      "start": 2802,
+      "end": 2914,
+      "citation_start": 2844,
+      "citation_end": 2863,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:55c74a37e17f4d6e111c81f1",
+      "query_sha256": "d99a54aac93461b00ff2d20f6ebbdf83d9ed2a07f9c1ecc3c319e0ee2869f96b",
+      "expected": {
+        "law_title": "中华人民共和国民法总则",
+        "article_number": "第一百五十三条"
+      },
+      "pair_key": [
+        "民法总则",
+        "(153, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 4194,
+      "end": 4780,
+      "citation_start": 4650,
+      "citation_end": 4670,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:56831f7ebc82a3d88b4220a4",
+      "query_sha256": "852ad37983e6581300829310dca92e9b7bd154eee1a15570ca8912c917bd0b3b",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国海事诉讼特别程序法〉若干问题的解释",
+        "article_number": "第十八条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国海事诉讼特别程序法若干问题的解释",
+        "(18, 0)"
+      ],
+      "source_id": "1f45f9b2c04281700b03",
+      "start": 1798,
+      "end": 2105,
+      "citation_start": 1883,
+      "citation_end": 1924,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:5725cb9d7effdeb56634ea54",
+      "query_sha256": "4a4f146c6839e403d769510b41e558c2cd49b88ac1eb4b23b7ac1776b7533fbc",
+      "expected": {
+        "law_title": "中华人民共和国劳动合同法",
+        "article_number": "第二十三条"
+      },
+      "pair_key": [
+        "劳动合同法",
+        "(23, 0)"
+      ],
+      "source_id": "8ffd53bc33f8979fe5d4",
+      "start": 6050,
+      "end": 6283,
+      "citation_start": 6190,
+      "citation_end": 6209,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:5e8aad59d343c7c860961df2",
+      "query_sha256": "288478a2e9a310f71122b2b6f4f4e3bdf52359cb2025ac088593abfe3a24c675",
+      "expected": {
+        "law_title": "中华人民共和国消费者权益保护法",
+        "article_number": "第二十六条"
+      },
+      "pair_key": [
+        "消费者权益保护法",
+        "(26, 0)"
+      ],
+      "source_id": "a5e33a98b268e041abc3",
+      "start": 1475,
+      "end": 1694,
+      "citation_start": 1515,
+      "citation_end": 1537,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:5ebed347fefc2215c82a3a5f",
+      "query_sha256": "cd8ff8f9c84500c078e0c975a2b03df552a8af226cccf61856af2bad9a9dd4c2",
+      "expected": {
+        "law_title": "中华人民共和国食品安全法",
+        "article_number": "第一百四十八条"
+      },
+      "pair_key": [
+        "食品安全法",
+        "(148, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 5209,
+      "end": 5431,
+      "citation_start": 5267,
+      "citation_end": 5288,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:5eec896b52b2aea38a8e5276",
+      "query_sha256": "f3ca117e12d011fd60cf4f2e28d0234bebf46e082003b441f910241b3b9b03c9",
+      "expected": {
+        "law_title": "劳动合同法",
+        "article_number": "第三十七条"
+      },
+      "pair_key": [
+        "劳动合同法",
+        "(37, 0)"
+      ],
+      "source_id": "5dd72eb0a380cd7a2b4d",
+      "start": 6464,
+      "end": 6711,
+      "citation_start": 6580,
+      "citation_end": 6590,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:64a09406a5a33dbf8aabc9c9",
+      "query_sha256": "45e0dfc5e60beb19dcf4fd67318b85e4531220de7198002821ebc9f0f39d48a5",
+      "expected": {
+        "law_title": "江苏省人口与计划生育条例",
+        "article_number": "第二十四条"
+      },
+      "pair_key": [
+        "江苏省人口与计划生育条例",
+        "(24, 0)"
+      ],
+      "source_id": "5dd72eb0a380cd7a2b4d",
+      "start": 7214,
+      "end": 7375,
+      "citation_start": 7223,
+      "citation_end": 7242,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:673f8863c10204327f700e80",
+      "query_sha256": "11e2de87e098b81c9eee37095ec39c1c0651d03c60ee0be3ed11f033b3e1c3b1",
+      "expected": {
+        "law_title": "中华人民共和国民事诉讼法",
+        "article_number": "第十三条"
+      },
+      "pair_key": [
+        "民事诉讼法",
+        "(13, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 0,
+      "end": 306,
+      "citation_start": 147,
+      "citation_end": 165,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:6f059082c0755d2ef60ae07c",
+      "query_sha256": "c87d56ff4f2cfea85f74f7c1545931d445038af8fb047f5fd4733f39f514bc32",
+      "expected": {
+        "law_title": "中华人民共和国食品安全法",
+        "article_number": "第一百三十一条"
+      },
+      "pair_key": [
+        "食品安全法",
+        "(131, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 5871,
+      "end": 6039,
+      "citation_start": 5904,
+      "citation_end": 5925,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:6f0ca608553ae62e1acd50fb",
+      "query_sha256": "a28d3ffff2bfe5c48ebe86671c619f48f9584cfcd465c401d25ff77ef8603be3",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第五十三条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(53, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 9295,
+      "end": 9464,
+      "citation_start": 9295,
+      "citation_end": 9336,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:712356e4bf53e54870d8929c",
+      "query_sha256": "862bc76d61229d0fa21c23d3ef3e7144ff477a1611aaedb094b1da89c662d389",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千零八十四条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1084, 0)"
+      ],
+      "source_id": "881719960b2a0a78f957",
+      "start": 10512,
+      "end": 10794,
+      "citation_start": 10709,
+      "citation_end": 10720,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:71e7cf6e78629695ce98f864",
+      "query_sha256": "6c21ba0d4782547085c74dd669096c9b8bb4bb51cb7548f948f348c31695665d",
+      "expected": {
+        "law_title": "中华人民共和国国家赔偿法",
+        "article_number": "第三十四条"
+      },
+      "pair_key": [
+        "国家赔偿法",
+        "(34, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 1235,
+      "end": 1500,
+      "citation_start": 1235,
+      "citation_end": 1254,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:72621fc9cbec92f7d3339795",
+      "query_sha256": "935dcf86329f7296d7c306ff9dac8e075d192dfc355de8a31a8ea946639aae22",
+      "expected": {
+        "law_title": "中华人民共和国工会法",
+        "article_number": "第二十二条"
+      },
+      "pair_key": [
+        "工会法",
+        "(22, 0)"
+      ],
+      "source_id": "7825d4e38c4a0a3e70c9",
+      "start": 4124,
+      "end": 4484,
+      "citation_start": 4124,
+      "citation_end": 4141,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:7301861a551215c5c070bf62",
+      "query_sha256": "9304a4c2beaf2b7a6ae124362409cb473f6e9e97746843b1f03b33846f463f84",
+      "expected": {
+        "law_title": "中华人民共和国国家赔偿法",
+        "article_number": "第十七条"
+      },
+      "pair_key": [
+        "国家赔偿法",
+        "(17, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 10779,
+      "end": 11107,
+      "citation_start": 10779,
+      "citation_end": 10797,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:73f1b5fc4bf89f8b98be059d",
+      "query_sha256": "6046ba967cfa55d90224dff1c8a8a6a1a82691ec51b2827aed88c91fbcbfd282",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一百八十三条"
+      },
+      "pair_key": [
+        "民法典",
+        "(183, 0)"
+      ],
+      "source_id": "88d311bd6f0bf819635b",
+      "start": 1009,
+      "end": 1257,
+      "citation_start": 1113,
+      "citation_end": 1123,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:7787013c3ba5dc9375226688",
+      "query_sha256": "852ad37983e6581300829310dca92e9b7bd154eee1a15570ca8912c917bd0b3b",
+      "expected": {
+        "law_title": "最高人民法院关于内地与香港特别行政区法院就仲裁程序相互协助保全的安排",
+        "article_number": "第二条"
+      },
+      "pair_key": [
+        "最高人民法院关于内地与香港特别行政区法院就仲裁程序相互协助保全的安排",
+        "(2, 0)"
+      ],
+      "source_id": "1f45f9b2c04281700b03",
+      "start": 1798,
+      "end": 2105,
+      "citation_start": 1988,
+      "citation_end": 2027,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+      "query_sha256": "7e58afd3dcfb895af20a1d49ad30b4c4177eb54c2d68b763109deec9d644cd31",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第五百六十一条"
+      },
+      "pair_key": [
+        "民法典",
+        "(561, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 10244,
+      "end": 10376,
+      "citation_start": 10360,
+      "citation_end": 10370,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:79a820638ada5ff64c3cc6ac",
+      "query_sha256": "4e0667d5ffdbbfc8104e83b2d0c5a536c20f25cb3df985692a6a8073e42f55e8",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第五百三十三条"
+      },
+      "pair_key": [
+        "民法典",
+        "(533, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 6355,
+      "end": 6460,
+      "citation_start": 6361,
+      "citation_end": 6371,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:79c92a1fcefbbbfc92c103dc",
+      "query_sha256": "338b9b379d767731a3aec65d090b6a6046cdca1df494c5402021f27895571bf1",
+      "expected": {
+        "law_title": "中华人民共和国反不正当竞争法",
+        "article_number": "第9条"
+      },
+      "pair_key": [
+        "反不正当竞争法",
+        "(9, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 19255,
+      "end": 19328,
+      "citation_start": 19303,
+      "citation_end": 19322,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:7b92326e579f9956797e41e6",
+      "query_sha256": "10d8344a97ef8c3555d06af0473a155a5064d54e441310faa35050b714ebca15",
+      "expected": {
+        "law_title": "最高人民法院关于深入开展虚假诉讼整治工作的意见",
+        "article_number": "第十六条"
+      },
+      "pair_key": [
+        "最高人民法院关于深入开展虚假诉讼整治工作的意见",
+        "(16, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 9011,
+      "end": 9341,
+      "citation_start": 9070,
+      "citation_end": 9099,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:7c8723843bb119ecb36fc229",
+      "query_sha256": "ba792464e588d4681836f30c777d4116892426613c901369dc252fa6f576e3b5",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第十五条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(15, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 4792,
+      "end": 4974,
+      "citation_start": 4792,
+      "citation_end": 4832,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:82ae55a664577d3cba8c966d",
+      "query_sha256": "1608baab93647e59332c0d59ee1d60916a5338c982c2d03870467685d71a1fe6",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千零四十五条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1045, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 12978,
+      "end": 13281,
+      "citation_start": 13137,
+      "citation_end": 13148,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:82b34e83a2c8a3608bea9ec6",
+      "query_sha256": "416446fbef42f3cebda96eeb3a9f5cc52ba27a3349eb96fdb3863656c11b6d44",
+      "expected": {
+        "law_title": "劳动合同法",
+        "article_number": "第三十条"
+      },
+      "pair_key": [
+        "劳动合同法",
+        "(30, 0)"
+      ],
+      "source_id": "9551a8155df290702459",
+      "start": 8526,
+      "end": 8700,
+      "citation_start": 8623,
+      "citation_end": 8632,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:83a0b3a8397215d6083cba29",
+      "query_sha256": "25c40c9fcfe4bffb2005023a3d5378bef87a2923cf8001498d826d65f7664ec9",
+      "expected": {
+        "law_title": "劳动合同法",
+        "article_number": "第十四条"
+      },
+      "pair_key": [
+        "劳动合同法",
+        "(14, 0)"
+      ],
+      "source_id": "5dd72eb0a380cd7a2b4d",
+      "start": 3650,
+      "end": 3958,
+      "citation_start": 3696,
+      "citation_end": 3705,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:8877496f3c502759ebf67fb0",
+      "query_sha256": "f4859d29dacb9ce7821372649cb9da1a0ff1269d236306f5324e031f15e2aab0",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第四十六条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(46, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 7827,
+      "end": 7933,
+      "citation_start": 7827,
+      "citation_end": 7868,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:8e1c763eb1f1e595674cee39",
+      "query_sha256": "025436a78ead94c5429d4193635570ccc645e221e1dbf196e2bf5e8cc30c6d9c",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第六条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(6, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 3179,
+      "end": 3313,
+      "citation_start": 3179,
+      "citation_end": 3218,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:908f4c3eb8502c2a1fef00d9",
+      "query_sha256": "78c2218001d996ca56b4a322e866fa9d1ab6cd7dd6354c2806dcc846e7a54624",
+      "expected": {
+        "law_title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+        "article_number": "第十五条"
+      },
+      "pair_key": [
+        "最高人民法院关于审理劳动争议案件适用法律问题的解释(一)",
+        "(15, 0)"
+      ],
+      "source_id": "a5e33a98b268e041abc3",
+      "start": 6802,
+      "end": 7130,
+      "citation_start": 6956,
+      "citation_end": 6990,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:909c3658f7b535de6e7d2408",
+      "query_sha256": "33d1dc7407729b32d543caac5278d7a6e57534b21514038844181a960e53fe7f",
+      "expected": {
+        "law_title": "中华人民共和国个人信息保护法",
+        "article_number": "第四条"
+      },
+      "pair_key": [
+        "个人信息保护法",
+        "(4, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 1505,
+      "end": 1774,
+      "citation_start": 1664,
+      "citation_end": 1683,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:92e62f819e5c23de561f2a46",
+      "query_sha256": "57041fb82f854e60dbf929ea321cecacf72f4f425846ec375a3f06a276c9be1d",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千一百四十五条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1145, 0)"
+      ],
+      "source_id": "0b81a0d7eb8af4c92266",
+      "start": 4128,
+      "end": 4362,
+      "citation_start": 4128,
+      "citation_end": 4140,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:93589d702500456a104314fa",
+      "query_sha256": "96ed7a0e633d943231265b3eb857a8c330b80ce977c2763ecb82d63a7f4ef455",
+      "expected": {
+        "law_title": "中华人民共和国产品质量法",
+        "article_number": "第三十九条"
+      },
+      "pair_key": [
+        "产品质量法",
+        "(39, 0)"
+      ],
+      "source_id": "c728ea37554d2517a52c",
+      "start": 8097,
+      "end": 8365,
+      "citation_start": 8104,
+      "citation_end": 8123,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:93823b6904d512e54c1eb046",
+      "query_sha256": "3040958a285c02b20877ce7b3f262388e35a05b90c369ba0cba4117f46e99b2c",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一千零五十二条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1052, 0)"
+      ],
+      "source_id": "13044e5f86131f95ccb5",
+      "start": 3723,
+      "end": 4004,
+      "citation_start": 3730,
+      "citation_end": 3750,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:97cf5c49f666736619b77394",
+      "query_sha256": "fa620e7a496c9311aae99b747687dc6afcb0b326d88d6e730e2fe9369aa3a1db",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+        "article_number": "第90条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+        "(90, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 27762,
+      "end": 27853,
+      "citation_start": 27819,
+      "citation_end": 27852,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:9acbc3be58350dd446e262b9",
+      "query_sha256": "a11f84772a551eb70ca850cd6e3f3803633baf05fd0e1e0b14eede3ba67bdeb5",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一千零八十六条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1086, 0)"
+      ],
+      "source_id": "13044e5f86131f95ccb5",
+      "start": 2901,
+      "end": 3184,
+      "citation_start": 2908,
+      "citation_end": 2928,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:9c13aa4a1edf372fcaf57c80",
+      "query_sha256": "f9eeff08a8b141a5be4ecf4547660f1af48370270f10d86b9d408fd959c0cd80",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千一百九十八条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1198, 0)"
+      ],
+      "source_id": "3f5de384f8f1ba142697",
+      "start": 0,
+      "end": 1118,
+      "citation_start": 781,
+      "citation_end": 793,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:9ed143bb9e187a05837ef31c",
+      "query_sha256": "9384d06b62e634e650046319e5b29ebdb3299692d69f7cc52e10d77d538ffe3a",
+      "expected": {
+        "law_title": "中华人民共和国无障碍环境建设法",
+        "article_number": "第四条"
+      },
+      "pair_key": [
+        "无障碍环境建设法",
+        "(4, 0)"
+      ],
+      "source_id": "3f5de384f8f1ba142697",
+      "start": 2912,
+      "end": 3292,
+      "citation_start": 3021,
+      "citation_end": 3041,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:9f3ace491bea8db75cd6523e",
+      "query_sha256": "192d96f2c3af1ba11d4932c6ac2f472eae6c50bfeb2cc0f98d5d7343958da67f",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+        "article_number": "第二十五条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+        "(25, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 25491,
+      "end": 26055,
+      "citation_start": 25500,
+      "citation_end": 25534,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:a0eab267443f7c0485a90ef2",
+      "query_sha256": "81cb289c8c8a37cb768f4668facf3f31262f1ba72c84bf6915622fae3b2d6776",
+      "expected": {
+        "law_title": "专利法",
+        "article_number": "第十一条"
+      },
+      "pair_key": [
+        "专利法",
+        "(11, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 23156,
+      "end": 23806,
+      "citation_start": 23156,
+      "citation_end": 23163,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:a1416be54160a69f7f7e5b37",
+      "query_sha256": "6e2342b0ecdcb8e15ec844cf787bc0420dca21e310ac6dfcbec6077045f43b78",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一百四十八条"
+      },
+      "pair_key": [
+        "民法典",
+        "(148, 0)"
+      ],
+      "source_id": "88d311bd6f0bf819635b",
+      "start": 3244,
+      "end": 3541,
+      "citation_start": 3425,
+      "citation_end": 3435,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:a4f99a22696c1526b433783b",
+      "query_sha256": "288478a2e9a310f71122b2b6f4f4e3bdf52359cb2025ac088593abfe3a24c675",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第五百零六条"
+      },
+      "pair_key": [
+        "民法典",
+        "(506, 0)"
+      ],
+      "source_id": "a5e33a98b268e041abc3",
+      "start": 1475,
+      "end": 1694,
+      "citation_start": 1496,
+      "citation_end": 1514,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:aad52145e9dc58fc30007c35",
+      "query_sha256": "2708fe47e2205c97043371fe8ad11af0e17377b9ffe9d224a4618e4440214790",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第一千一百七十六条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1176, 0)"
+      ],
+      "source_id": "a5e33a98b268e041abc3",
+      "start": 3440,
+      "end": 3726,
+      "citation_start": 3522,
+      "citation_end": 3543,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:abcb563f79266bad9e4fee23",
+      "query_sha256": "64b0468dfcb1c4b1d95ff23b6bdbdca51cd9a1f00e87a08ad2f90bc5100fd6d5",
+      "expected": {
+        "law_title": "中华人民共和国电子商务法",
+        "article_number": "第四十九条"
+      },
+      "pair_key": [
+        "电子商务法",
+        "(49, 0)"
+      ],
+      "source_id": "01fd0a276200963a3ada",
+      "start": 3786,
+      "end": 4002,
+      "citation_start": 3832,
+      "citation_end": 3851,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:b2c2f839038b85f50082d69d",
+      "query_sha256": "94e5e4f6d4f13a88ad475ab68cac3633b943a16d174088a72322db30d91005ac",
+      "expected": {
+        "law_title": "条例",
+        "article_number": "第四条"
+      },
+      "pair_key": [
+        "条例",
+        "(4, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 4657,
+      "end": 5138,
+      "citation_start": 4992,
+      "citation_end": 4999,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:b596163dac6e87b894699195",
+      "query_sha256": "fa3fc9ff2fb4ece39256431b07c4c3c664e61dbc98b1de8fa87d46f318fee278",
+      "expected": {
+        "law_title": "中华人民共和国未成年人保护法",
+        "article_number": "第59条"
+      },
+      "pair_key": [
+        "未成年人保护法",
+        "(59, 0)"
+      ],
+      "source_id": "881719960b2a0a78f957",
+      "start": 9280,
+      "end": 9342,
+      "citation_start": 9280,
+      "citation_end": 9300,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:bb25ea1d2bc102b201aaedd1",
+      "query_sha256": "5247f0fc1fb9a10cf10340c606fa32991913b3fb9dd78213b0f0f28bb8941699",
+      "expected": {
+        "law_title": "最高人民法院、最高人民检察院、公安部、司法部关于进一步加强虚假诉讼犯罪惩治工作的意见",
+        "article_number": "第十条"
+      },
+      "pair_key": [
+        "最高人民法院、最高人民检察院、公安部、司法部关于进一步加强虚假诉讼犯罪惩治工作的意见",
+        "(10, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 4346,
+      "end": 4604,
+      "citation_start": 4535,
+      "citation_end": 4582,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:bfdd6126df24fe6fb5524914",
+      "query_sha256": "7ce5c2249b106b940fd6e4d43772a2685a424e32aa276b5df8d2f5011fe9ef92",
+      "expected": {
+        "law_title": "中华人民共和国刑事诉讼法",
+        "article_number": "第二百三十六条"
+      },
+      "pair_key": [
+        "刑事诉讼法",
+        "(236, 0)"
+      ],
+      "source_id": "eff25430d2e398642184",
+      "start": 2271,
+      "end": 2623,
+      "citation_start": 2271,
+      "citation_end": 2292,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:c351914c61767aa560e782bb",
+      "query_sha256": "781ef46f01ac43f06b8a9c2feaead43e796ab1de6dd6b08a61a5199af87f8af4",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第十条"
+      },
+      "pair_key": [
+        "民法典",
+        "(10, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 11642,
+      "end": 11850,
+      "citation_start": 11714,
+      "citation_end": 11720,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:c912aa7ae9805ab06acc4c02",
+      "query_sha256": "fc5a48829806cd1128c4bcb2ffc90982ddb574a9ac50884dd90c7f13c6e02f90",
+      "expected": {
+        "law_title": "最高人民法院关于审理侵害信息网络传播权民事纠纷案件适用法律若干问题的规定",
+        "article_number": "第十五条"
+      },
+      "pair_key": [
+        "最高人民法院关于审理侵害信息网络传播权民事纠纷案件适用法律若干问题的规定",
+        "(15, 0)"
+      ],
+      "source_id": "2a66a21601b607b99feb",
+      "start": 24852,
+      "end": 24986,
+      "citation_start": 24919,
+      "citation_end": 24961,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:ca68476215e436c676d4d39f",
+      "query_sha256": "9ce8e8e4c76a577dd701053ae4c7f3078f765d0947c8f524d141a037c374fd41",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千一百二十五条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1125, 0)"
+      ],
+      "source_id": "88d311bd6f0bf819635b",
+      "start": 4180,
+      "end": 4396,
+      "citation_start": 4240,
+      "citation_end": 4252,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:ca7a7a119d2977e8326f66f1",
+      "query_sha256": "ae4a9a8b38acbcfae7f94878c9ca20a1b556f6eba995faed8abcb545432d91b3",
+      "expected": {
+        "law_title": "中华人民共和国妇女权益保障法",
+        "article_number": "第四十八条"
+      },
+      "pair_key": [
+        "妇女权益保障法",
+        "(48, 0)"
+      ],
+      "source_id": "8ffd53bc33f8979fe5d4",
+      "start": 3169,
+      "end": 3411,
+      "citation_start": 3318,
+      "citation_end": 3339,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:cbe4e833259f28227fa13fbb",
+      "query_sha256": "8bd976b3b7649d35b3a9986ad1f310cb488a742bae69d812250c8c419f4a7204",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第六十一条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(61, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 11853,
+      "end": 11983,
+      "citation_start": 11853,
+      "citation_end": 11894,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:cde31f879e629214d15e09e0",
+      "query_sha256": "18705be7b54383fc623f1fa2bb3989075dedcc3bf1815111859658a05c2ba766",
+      "expected": {
+        "law_title": "中华人民共和国反外国制裁法",
+        "article_number": "第十二条"
+      },
+      "pair_key": [
+        "反外国制裁法",
+        "(12, 0)"
+      ],
+      "source_id": "a519d3ad122077a263b1",
+      "start": 0,
+      "end": 286,
+      "citation_start": 163,
+      "citation_end": 182,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:d0552de59157bb4a0a6a5403",
+      "query_sha256": "8e93bf9154756921ce2a45faa99b42b3e30264ef4a7489c4a56e6dd91ed9b5b9",
+      "expected": {
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第三条"
+      },
+      "pair_key": [
+        "民法典",
+        "(3, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 8789,
+      "end": 9003,
+      "citation_start": 8796,
+      "citation_end": 8811,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:d603040d09751341e7ac7fc3",
+      "query_sha256": "eafd20152ea8d03297b32d53897568a2c24064b73849f5d137dce679e28d2fef",
+      "expected": {
+        "law_title": "中华人民共和国招标投标法",
+        "article_number": "第四十六条"
+      },
+      "pair_key": [
+        "招标投标法",
+        "(46, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 665,
+      "end": 1146,
+      "citation_start": 798,
+      "citation_end": 817,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:db6b2e9e7967708a9d936921",
+      "query_sha256": "d99a54aac93461b00ff2d20f6ebbdf83d9ed2a07f9c1ecc3c319e0ee2869f96b",
+      "expected": {
+        "law_title": "中华人民共和国合同法",
+        "article_number": "第五十二条"
+      },
+      "pair_key": [
+        "合同法",
+        "(52, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 4194,
+      "end": 4780,
+      "citation_start": 4674,
+      "citation_end": 4691,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:dc6a3abbad41eb7a228f084d",
+      "query_sha256": "7e3ede8388163c6418b1d4a4d2c8fd634aefd5eae24b7a41568f5dd7b2451b6f",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第四条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(4, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 1158,
+      "end": 1293,
+      "citation_start": 1158,
+      "citation_end": 1197,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:dc7e13236a52078b1d3e5a5f",
+      "query_sha256": "7e22bb06b1960573aedc75e43f58ccdc1934739ee9907db49ce2cc670ba00f01",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一千零五十三条"
+      },
+      "pair_key": [
+        "民法典",
+        "(1053, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 11324,
+      "end": 11507,
+      "citation_start": 11466,
+      "citation_end": 11477,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:e3de6547c039b8a2b3424623",
+      "query_sha256": "1151741f2a1af6e15174123f6091846d474ba3fe841b3f604c255b271f601e9a",
+      "expected": {
+        "law_title": "保障农民工工资支付条例",
+        "article_number": "第三十条"
+      },
+      "pair_key": [
+        "保障农民工工资支付条例",
+        "(30, 0)"
+      ],
+      "source_id": "df2534cdacd13cdc210a",
+      "start": 1497,
+      "end": 1714,
+      "citation_start": 1531,
+      "citation_end": 1548,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:e7e3f65d9f1967d695b7c02a",
+      "query_sha256": "d22d20bcbc3331463279643d5f1c4ed35de4707df613353e2a68aff2ae22c1cb",
+      "expected": {
+        "law_title": "劳动合同法",
+        "article_number": "第二十四条"
+      },
+      "pair_key": [
+        "劳动合同法",
+        "(24, 0)"
+      ],
+      "source_id": "5dd72eb0a380cd7a2b4d",
+      "start": 4297,
+      "end": 4661,
+      "citation_start": 4575,
+      "citation_end": 4585,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:e9cc48509becd27bfc1eba71",
+      "query_sha256": "7e58afd3dcfb895af20a1d49ad30b4c4177eb54c2d68b763109deec9d644cd31",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第五十六条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(56, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 10244,
+      "end": 10376,
+      "citation_start": 10244,
+      "citation_end": 10285,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:eb82947ebf1c05de5932c0b8",
+      "query_sha256": "516a04ddda5ae00a5beaad0dc15e22c189f07c661138d6ef63615ec7901f4186",
+      "expected": {
+        "law_title": "民法典",
+        "article_number": "第一百一十条"
+      },
+      "pair_key": [
+        "民法典",
+        "(110, 0)"
+      ],
+      "source_id": "fbe4f30a5aad27fde738",
+      "start": 8049,
+      "end": 8361,
+      "citation_start": 8143,
+      "citation_end": 8152,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:ebb402f8707adb7f4f3d8dd5",
+      "query_sha256": "c2a086fca2ae4c62d951dad958d4f68b37a198195bfbe6fd6e0412510efe1737",
+      "expected": {
+        "law_title": "中华人民共和国刑法",
+        "article_number": "第六十八条"
+      },
+      "pair_key": [
+        "刑法",
+        "(68, 0)"
+      ],
+      "source_id": "eff25430d2e398642184",
+      "start": 1385,
+      "end": 1520,
+      "citation_start": 1385,
+      "citation_end": 1401,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:ee022967a539ab5228531984",
+      "query_sha256": "c19d697ee111a3eabf2bef2706232e09600738852b63eea1edcc1745379572f6",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第三十二条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(32, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 6010,
+      "end": 6221,
+      "citation_start": 6010,
+      "citation_end": 6051,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:f2103fc239bd4ce9c2631011",
+      "query_sha256": "efb062f7d65af2b9aec44b1bd3028018946351bdcdcfa91775655a4a551c83e0",
+      "expected": {
+        "law_title": "民事诉讼法",
+        "article_number": "第一百一十二条"
+      },
+      "pair_key": [
+        "民事诉讼法",
+        "(112, 0)"
+      ],
+      "source_id": "1ae524b64872fcf92ba3",
+      "start": 6384,
+      "end": 6823,
+      "citation_start": 6583,
+      "citation_end": 6595,
+      "extraction_method": "explicit_unquoted_statute_name"
+    },
+    {
+      "id": "heldout:f92a7ae29aee8ed7efd902c9",
+      "query_sha256": "13057cea7427dcb2a2c21eff44981819ef367cd41d689187d6a491a58ac9d6f1",
+      "expected": {
+        "law_title": "刑事赔偿解释",
+        "article_number": "第六条"
+      },
+      "pair_key": [
+        "刑事赔偿解释",
+        "(6, 0)"
+      ],
+      "source_id": "7fd111034783c1b97551",
+      "start": 7036,
+      "end": 7437,
+      "citation_start": 7120,
+      "citation_end": 7131,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:fe4f4cc6c1fa9a192f829870",
+      "query_sha256": "ba0f2fac6ff176235944761a13eaba74e1ee4e2a4061eca2af1f00c8da6142da",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+        "article_number": "第三十六条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+        "(36, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 7236,
+      "end": 7394,
+      "citation_start": 7236,
+      "citation_end": 7277,
+      "extraction_method": "existing_CITATION"
+    },
+    {
+      "id": "heldout:fe56aca81e6ec7665943acfe",
+      "query_sha256": "8c48862904fbc6c6c27b02d7ed85edd232b794df6d117763c4fb65ac3ef65772",
+      "expected": {
+        "law_title": "最高人民法院关于适用〈中华人民共和国合同法〉若干问题的解释（一）",
+        "article_number": "第十四条"
+      },
+      "pair_key": [
+        "最高人民法院关于适用中华人民共和国合同法若干问题的解释(一)",
+        "(14, 0)"
+      ],
+      "source_id": "a3abf12456a0c923dd50",
+      "start": 6605,
+      "end": 7064,
+      "citation_start": 6999,
+      "citation_end": 7037,
+      "extraction_method": "existing_CITATION"
+    }
+  ],
+  "limitations": "Automatic citation extraction, not a human legal gold standard; typical-case excerpts, not claimed all full judgments"
+}
