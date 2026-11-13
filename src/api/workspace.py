@@ -20,12 +20,13 @@ from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
 
 
 def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None,
-                         citation_map_path=None):
+                         citation_map_path=None, direction_service=None):
     from src.api.app import UploadBodyLimit
     service = service or ReviewService()
     database = database or Database.from_environment()
     facade = WorkspaceFacade(service, database)
     facade.human_review_store = human_review_store
+    facade.direction_service = direction_service
     from src.notify.service import ReminderService
     scheduler = ReminderService(facade.repository)
 
@@ -267,6 +268,19 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                         headers={"Content-Disposition": 'attachment; filename="review-' + review_id + '.html"',
                                  "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff",
                                  "Cache-Control": "no-store"})
+
+    @app.get('/api/review/{review_id}/direction')
+    def direction_annotations(request: Request, review_id: str):
+        return facade.direction_annotations(request, review_id)
+
+    @app.get('/api/review/{review_id}/direction.html')
+    def direction_download(request: Request, review_id: str):
+        from src.ui.direction import offline_html
+        value = facade.direction_annotations(request, review_id)
+        return Response(offline_html(value), media_type='text/html; charset=utf-8',
+            headers={'Content-Disposition': 'attachment; filename="direction-' + review_id + '.html"',
+                     'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'",
+                     'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
 
     @app.get("/api/contracts")
     def contracts(request: Request, title: str = "", contract_type: str = "", date_from: str = "", date_to: str = ""):

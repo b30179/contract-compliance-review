@@ -579,6 +579,13 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         adoption_download = gr.HTML(elem_id='adoption-export-download', elem_classes='od-html',
                             js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
                         differences = gr.HTML(elem_classes="od-html")
+                with gr.Tab('方向标注', id='direction'):
+                    with gr.Column(elem_classes='od-panel'):
+                        gr.Markdown('## 候选条文方向标注\n从当前审查的已有候选读取三字段；暂无可靠依据时显示“不确定”，请人工核对。')
+                        with gr.Row(elem_classes='od-toolbar'):
+                            direction_read = gr.Button('读取本次方向标注', size='sm', elem_id='direction-read')
+                            direction_download = gr.HTML(elem_id='workspace-direction-download', elem_classes='od-html')
+                        direction_view = gr.HTML('<p>尚未读取。</p>', elem_id='workspace-direction', elem_classes='od-html')
                 with gr.Tab("报告正文", id="document"):
                     markdown = gr.Markdown(sanitize_html=True, latex_delimiters=[], elem_classes=["od-panel", "od-report-body"],
                                            elem_id="workspace-report-body")
@@ -634,6 +641,14 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + protected_link(prefix + "/report", "下载真实 Markdown 报告")
                         + protected_link(prefix + "/report.html", "下载离线 HTML 报告") + '</div>')
 
+            def read_direction(selected_review, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error('尚未选择本次审查。')
+                from src.ui.direction import panel
+                value = _invoke(facade, 'direction_annotations', request, selected_review)
+                return panel(value), protected_link('/api/review/' + quote(selected_review, safe='') + '/direction.html',
+                                                    '下载方向标注 HTML')
+
             def export_adoption_log(selected_review, request: gr.Request):
                 from src.services.human_review import annotation_zip
                 if not selected_review:
@@ -650,6 +665,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
             export.click(export_report, [review_id, confirm], download, api_name=False)
+            direction_read.click(read_direction, review_id, [direction_view, direction_download], api_name=False)
+            review_id.change(lambda: ('<p>本次审查已更新，请重新读取方向标注。</p>', ''), None,
+                             [direction_view, direction_download], queue=False, api_name=False)
             adoption_export.click(export_adoption_log, review_id, adoption_download, api_name=False)
     pages[PAGE_PATHS["report"]] = page
 

@@ -11,6 +11,8 @@
 
 W31 真实 MySQL、浏览器上传审查及离线 HTML 下载验收可在项目根运行 `.\scripts\accept_w31.cmd`；会新建独占实例和证据目录，详见[验收与截图重放说明](docs/reports/W31_e2e_README.md)。
 
+报告页的“方向标注”可读取已有候选对应的承担主体、相对效果和条件，并导出独立离线HTML。没有真实录制响应时显示“不确定”；人工基准与方向效果仍待验证。[方向接口与离线复核说明](docs/reports/W32_direction_README.md)
+
 用 LangGraph 编排 Supervisor 与三个 Specialist，辅助企业法务、初审律师和合同管理员进行合同初审。
 实际链路为结构规则抽取 → 本地 ChromaDB 词法检索与规则校验 → 汇聚 → Markdown 报告，再按配置追加独立 LLM 建议。
 

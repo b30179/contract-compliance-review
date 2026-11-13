@@ -32,6 +32,7 @@ class WorkspaceFacade:
         self._pending: dict[str, dict] = {}
         self.persistence_metrics: dict[str, dict] = {}
         self.human_review_store = None
+        self.direction_service = None
 
     @staticmethod
     def _cookies(request) -> dict:
@@ -171,6 +172,15 @@ class WorkspaceFacade:
         if not allowed:
             raise StoreError(404, "review_not_found", "未找到属于当前身份的审查记录。")
         return self.service.get(review_id)
+
+    def direction_annotations(self, request, review_id):
+        # Read the same saved, owner-scoped candidates. No retrieval or review rerun.
+        payload = self.get_review(request, review_id)
+        from .direction import DirectionAnnotator, DirectionError
+        try:
+            return (self.direction_service or DirectionAnnotator()).annotate(payload)
+        except DirectionError:
+            raise ReviewError(422, 'direction_source_unavailable', '当前候选的原文定位不完整，方向标注暂不可用。') from None
 
     def review_batch(self, request, files, roles=None, *, inspect_only=False):
         from src.services.batch_review import inspect_batch, review_batch
