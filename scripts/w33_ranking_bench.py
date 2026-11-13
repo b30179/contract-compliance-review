@@ -53,6 +53,10 @@ def main(argv=None):
                 known_rejected_control=mode=='rrf',
                 runtime_prototype='verified-alias-expansion' if a.alias_expansion else None,
                 w33_sources=source_versions)
+            if mode=='prior_law':
+                from src.rag.article_priority import ARTICLE_PRIORITY_PARAMETERS
+                row['w33_article_priority']=ARTICLE_PRIORITY_PARAMETERS
+                row['w33_article_priority_source_sha256']=gate.digest(ROOT/'src/rag/article_priority.py')
             row['accepted_frozen_gate']=row['frozen_gate_exit_code']==0
             gate.atomic_json(target/'checks.json',row)
             receipts.append({'mode':mode,'dataset':dataset,'path':(target/'checks.json').relative_to(ROOT).as_posix(),

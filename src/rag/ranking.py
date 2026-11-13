@@ -7,6 +7,7 @@ import tempfile
 import numpy as np
 from scipy.sparse import csr_matrix
 from src.rag.citation import family_key
+from src.rag.article_priority import article_key,literal_article_references,ARTICLE_PRIORITY_PARAMETERS
 
 # Fixed generic vocabulary, declared before running either evaluation set.
 TOPICS = (
@@ -57,6 +58,7 @@ class PriorRanking:
         scratch=(ROOT/'.runtime/w30').resolve();scratch.mkdir(parents=True,exist_ok=True)
         self._scratch=scratch;self._temporary=tempfile.TemporaryDirectory(prefix='prior-',dir=scratch)
         self.matrix=None;self._maps=[]
+        self.article_keys=[] if law_priority else None
         count=retriever.manifest['indexed_count']
         self.profiles=np.zeros((count,4),dtype=np.uint32)
         ids=[];titles={};indptr=np.zeros(count+1,dtype=np.int32);batch=[];processed=nnz=0
@@ -81,6 +83,7 @@ class PriorRanking:
                         self.profiles[len(ids)]=[code,sum(1<<i for i,x in enumerate(DOMAINS) if x in title),
                             sum(1<<i for i in topics(heading+' '+row['text'][:160])),sum(1<<i for i in topics(heading))]
                         ids.append(row['record_id']);batch.append(row['text'])
+                        if self.article_keys is not None:self.article_keys.append(article_key(row['law_ref'][0]['article_number']))
                         if len(batch)>=64:flush()
                 if batch:flush()
             if len(ids)!=count:raise ValueError('主题画像与当前合格语料条数不一致')
@@ -133,6 +136,15 @@ class PriorRanking:
         else:
             tier=None
             ordered=np.lexsort((self.ids,-score))
+        article_references=literal_article_references(text,self.law_names) if self.law_names is not None else []
+        article_tier=None
+        if article_references:
+            references={(self.titles[row['family']],tuple(row['article_key'])) for row in article_references}
+            article_tier=np.fromiter((1 if (int(profile[0]),key) in references else 0
+                for profile,key in zip(self.profiles,self.article_keys)),dtype=np.int8,count=len(self.ids))
+            article_tier[lexical>=0.999]=2
+            original_tier=tier if tier is not None else np.zeros(len(self.ids),dtype=np.int8)
+            ordered=np.lexsort((self.ids,-score,-original_tier,-article_tier))
         order=[i for i in ordered if lexical[i]>=SIMILARITY_THRESHOLD]
         for start in range(0,len(order),32):
             positions=order[start:start+32]
@@ -146,8 +158,11 @@ class PriorRanking:
                 output.append(candidate(row,lexical[pos],terms,retriever,
                     {'backend':'topic-prior-v1','score':round(float(score[pos]),8),
                      'prior_bonus':round(float(boosts[pos]),8),'recall_scope':'all_eligible_records',
-                     **({'backend':'topic-prior-law-v1','law_name':law_audit,
-                         'law_tier':int(tier[pos]) if tier is not None else None}
+                     **({'backend':'topic-prior-law-article-v1','law_name':law_audit,
+                         'law_tier':int(tier[pos]) if tier is not None else None,
+                         'literal_articles':article_references,
+                         'article_tier':int(article_tier[pos]) if article_tier is not None else None,
+                         'article_priority_version':ARTICLE_PRIORITY_PARAMETERS['version']}
                         if law_audit is not None else {})}))
                 if len(output)>=k:return output
         return output
@@ -162,7 +177,7 @@ class PriorRanking:
         self._temporary.cleanup()
 
     def metrics(self):
-        return {'backend':'topic-prior-law-v1' if self.law_names is not None else 'topic-prior-v1',
+        return {'backend':'topic-prior-law-article-v1' if self.law_names is not None else 'topic-prior-v1',
                 'rows':len(self.ids),'storage':'read-only file-backed CSR + packed profiles',
                 **({'score_shard_rows':20000} if self.law_names is not None else {})}
 

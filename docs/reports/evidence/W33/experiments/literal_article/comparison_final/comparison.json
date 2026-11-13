@@ -1,0 +1,101 @@
+{
+  "metrics": {
+    "gold": {
+      "before": {
+        "judged_pairs": 46,
+        "hit_at_1": 8,
+        "hit_at_3": 11,
+        "hit_at_5": 11,
+        "hit_at_10": 14,
+        "recall_at_1": 0.17391304347826086,
+        "recall_at_3": 0.2391304347826087,
+        "recall_at_5": 0.2391304347826087,
+        "recall_at_10": 0.30434782608695654,
+        "mrr": 0.21141304347826087,
+        "production_top_k": 3,
+        "production_hit_at_3": 11,
+        "production_recall_at_3": 0.2391304347826087
+      },
+      "after": {
+        "judged_pairs": 46,
+        "hit_at_1": 16,
+        "hit_at_3": 22,
+        "hit_at_5": 22,
+        "hit_at_10": 24,
+        "recall_at_1": 0.34782608695652173,
+        "recall_at_3": 0.4782608695652174,
+        "recall_at_5": 0.4782608695652174,
+        "recall_at_10": 0.5217391304347826,
+        "mrr": 0.4157608695652173,
+        "production_top_k": 3,
+        "production_hit_at_3": 22,
+        "production_recall_at_3": 0.4782608695652174
+      },
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "before_sha256": "c6cf73da2385e9c1cfd0a6b8f8171e6dae94f5f59e28afd5c038ff3d43103f96",
+      "after_sha256": "46419da848362697dcb637e363db1b164125a5ff84c502d13b860f69358ced18"
+    },
+    "independent": {
+      "before": {
+        "judged_pairs": 66,
+        "hit_at_1": 30,
+        "hit_at_3": 38,
+        "hit_at_5": 39,
+        "hit_at_10": 41,
+        "recall_at_1": 0.45454545454545453,
+        "recall_at_3": 0.5757575757575758,
+        "recall_at_5": 0.5909090909090909,
+        "recall_at_10": 0.6212121212121212,
+        "mrr": 0.5200757575757576,
+        "production_top_k": 3,
+        "production_hit_at_3": 38,
+        "production_recall_at_3": 0.5757575757575758
+      },
+      "after": {
+        "judged_pairs": 66,
+        "hit_at_1": 55,
+        "hit_at_3": 62,
+        "hit_at_5": 63,
+        "hit_at_10": 63,
+        "recall_at_1": 0.8333333333333334,
+        "recall_at_3": 0.9393939393939394,
+        "recall_at_5": 0.9545454545454546,
+        "recall_at_10": 0.9545454545454546,
+        "mrr": 0.8868686868686869,
+        "production_top_k": 3,
+        "production_hit_at_3": 62,
+        "production_recall_at_3": 0.9393939393939394
+      },
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "before_sha256": "86c38397e8a14789f4cda5326863717e5f95ef4ea423191e1fb46dbabe6758ca",
+      "after_sha256": "9df936b1e8746ae3469be556c5d25ae59ffc8a82ae44be3c34ebbcb2b8431d39"
+    }
+  },
+  "regressions": [],
+  "independent_nonregression": true,
+  "gold_goal_passed": true,
+  "frozen_gate_passed": true,
+  "decision": "adopt",
+  "change_counts": {
+    "gold": {
+      "wrong_to_correct": 11,
+      "correct_to_wrong": 0
+    },
+    "independent": {
+      "wrong_to_correct": 24,
+      "correct_to_wrong": 0
+    }
+  },
+  "external_requests": 0,
+  "provider_response_calls": 0
+}
