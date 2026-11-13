@@ -1,0 +1,2044 @@
+{
+  "performed_before_implementation": true,
+  "source_sha256": {
+    "src/rag/index.py": "5dc6fb2593320633169def6d20bc2377b615dbe807653f606150699dd890bd85",
+    "src/rag/ranking.py": "01e2716f968c615c91242ab8ff6d51401f0ac72d0c52c6526314ccc95ea41c3f",
+    "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+    "scripts/w31_ranking_bench.py": "39fb03635ea0498b8d8f731891a2d8ce0e6f48b38f96c7a03a4e5c96ad5b9ba5",
+    "scripts/w30_independent_eval.py": "53a97d42bd71b608ebe316092c12cbac8b2608468cee13e27c87a2efff43c684",
+    "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c",
+    "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757"
+  },
+  "baseline_sha256": "c6cf73da2385e9c1cfd0a6b8f8171e6dae94f5f59e28afd5c038ff3d43103f96",
+  "counts": {
+    "eligible_but_ranked_below_top3": 19,
+    "lexical_threshold_excluded": 13,
+    "already_top3": 11,
+    "bigram_overlap_excluded": 3,
+    "not_in_corpus": 9
+  },
+  "all_pairs": [
+    {
+      "sample_id": "RS-01",
+      "query": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": 6,
+      "baseline_production_rank": null,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.1446623057126999,
+          "bigram_overlap": 3,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 6,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-01",
+      "query": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "law_title": "民法典",
+      "article_number": "第一千一百六十五条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:14204",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一千一百六十五条",
+          "similarity": 0.07988020032644272,
+          "bigram_overlap": 0,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "行为人因过错侵害他人民事权益造成损害的，应当承担侵权责任。\n依照法律规定推定行为人有过错，其不能证明自己没有过错的，应当承担侵权责任。",
+          "chapter": "第一章 一般规定",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-01",
+      "query": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "law_title": "民法典",
+      "article_number": "第一千二百一十三条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:14252",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第一千二百一十三条",
+          "similarity": 0.12325742840766907,
+          "bigram_overlap": 3,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 43,
+          "original_text": "机动车发生交通事故造成损害，属于该机动车一方责任的，先由承保机动车强制保险的保险人在强制保险责任限额范围内予以赔偿；不足部分，由承保机动车商业保险的保险人按照保险合同的约定予以赔偿；仍然不足或者没有投保机动车商业保险的，由侵权人赔偿。",
+          "chapter": "第五章 机动车交通事故责任",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-01",
+      "query": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "query_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+      "law_title": "道交解释",
+      "article_number": "第十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:13ec382be14cbdc72db1b0fd48edc3eb",
+          "law_title": "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+          "article_number": "第十二条",
+          "similarity": 0.0933583676815033,
+          "bigram_overlap": 4,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "第十二条　因道路交通事故造成下列财产损失，当事人请求侵权人赔偿的，人民法院应予支持：\n（一）维修被损坏车辆所支出的费用、车辆所载物品的损失、车辆施救费用；\n（二）因车辆灭失或者无法修复，为购买交通事故发生时与被损坏车辆价值相当的车辆重置费用；\n（三）依法从事货物运输、旅客运输等经营性活动的车辆，因无法从事相应经营活动所产生的合理停运损失；\n（四）非经营性车辆因无法继续使用，所产生的通常替代性交通工具的合理费用。\n三、关于责任承担的认定",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-02",
+      "query": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+      "query_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": 8,
+      "baseline_production_rank": null,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.2310112863779068,
+          "bigram_overlap": 9,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 8,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-02",
+      "query": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+      "query_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+      "law_title": "保险法解释（二）",
+      "article_number": "第九条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第九条",
+          "similarity": 0.5832011699676514,
+          "bigram_overlap": 29,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "第九条　保险人提供的格式合同文本中的责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款，可以认定为保险法第十七条第二款规定的“免除保险人责任的条款”。\n保险人因投保人、被保险人违反法定或者约定义务，享有解除合同权利的条款，不属于保险法第十七条第二款规定的“免除保险人责任的条款”。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-03",
+      "query": "对被保险人的故意、重大过失行为造成被监护人的人身伤亡，保险人不负责赔偿",
+      "query_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+      "law_title": "民法典",
+      "article_number": "第四百九十六条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:13535",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第四百九十六条",
+          "similarity": 0.08051382750272751,
+          "bigram_overlap": 1,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。\n采用格式条款订立合同的，提供格式条款的一方应当遵循公平原则确定当事人之间的权利和义务，并采取合理的方式提示对方注意免除或者减轻其责任等与对方有重大利害关系的条款，按照对方的要求，对该条款予以说明。提供格式条款的一方未履行提示或者说明义务，致使对方没有注意或者理解与其有重大利害关系的条款的，对方可以主张该条款不成为合同的内容。",
+          "chapter": "第二章 合同的订立",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-04",
+      "query": "发生事故后驾车逃逸，保险公司不负责赔偿",
+      "query_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "bigram_overlap_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.12267138808965683,
+          "bigram_overlap": 1,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-06",
+      "query": "被保险人的遗传性疾病、先天性畸形、变形或染色体异常",
+      "query_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "bigram_overlap_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.16894733905792236,
+          "bigram_overlap": 2,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-07",
+      "query": "特别约定清单中注明承保雇员不含高空作业人员，若发生高空作业事故，保险公司不负责赔付",
+      "query_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "bigram_overlap_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.13828252255916595,
+          "bigram_overlap": 1,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-08",
+      "query": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.16039849817752838,
+          "bigram_overlap": 5,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": null,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-08",
+      "query": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "law_title": "保险法解释（二）",
+      "article_number": "第十条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:60e748ebfa4be2f77d0a7b340f541461",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十条",
+          "similarity": 0.322970986366272,
+          "bigram_overlap": 20,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "第十条　保险人将法律、行政法规中的禁止性规定情形作为保险合同免责条款的免责事由，保险人对该条款作出提示后，投保人、被保险人或者受益人以保险人未履行明确说明义务为由主张该条款不成为合同内容的，人民法院不予支持。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-08",
+      "query": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "law_title": "保险法解释（二）",
+      "article_number": "第十一条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:e62466ffbeb49706775c9ce0224d42c6",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十一条",
+          "similarity": 0.16085879504680634,
+          "bigram_overlap": 7,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": null,
+          "original_text": "第十一条　保险合同订立时，保险人在投保单或者保险单等其他保险凭证上，对保险合同中免除保险人责任的条款，以足以引起投保人注意的文字、字体、符号或者其他明显标志作出提示的，人民法院应当认定其履行了保险法第十七条第二款规定的提示义务。\n保险人对保险合同中有关免除保险人责任条款的概念、内容及其法律后果以书面或者口头形式向投保人作出常人能够理解的解释说明的，人民法院应当认定保险人履行了保险法第十七条第二款规定的明确说明义务。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-08",
+      "query": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "query_sha256": "d77a962dc153fdc65574705c16bdfd6aee9c5420b3a2ee22556163693a67dafd",
+      "law_title": "保险法解释（二）",
+      "article_number": "第十三条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:ea936b3540c8fc5117720588dc347a3b",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十三条",
+          "similarity": 0.06034171208739281,
+          "bigram_overlap": 1,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "第十三条　保险人对其履行了明确说明义务负举证责任。\n投保人对保险人履行了符合本解释第十一条第二款要求的明确说明义务在相关文书上签字、盖章或者以其他形式予以确认的，应当认定保险人履行了该项义务。但另有证据证明保险人未履行明确说明义务的除外。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-09",
+      "query": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.09086945652961731,
+          "bigram_overlap": 3,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-09",
+      "query": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "law_title": "保险法解释（二）",
+      "article_number": "第十条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:60e748ebfa4be2f77d0a7b340f541461",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十条",
+          "similarity": 0.07860208302736282,
+          "bigram_overlap": 1,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "第十条　保险人将法律、行政法规中的禁止性规定情形作为保险合同免责条款的免责事由，保险人对该条款作出提示后，投保人、被保险人或者受益人以保险人未履行明确说明义务为由主张该条款不成为合同内容的，人民法院不予支持。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-09",
+      "query": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+      "query_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+      "law_title": "保险法解释（二）",
+      "article_number": "第十一条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:e62466ffbeb49706775c9ce0224d42c6",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第十一条",
+          "similarity": 0.13284756243228912,
+          "bigram_overlap": 3,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 19,
+          "original_text": "第十一条　保险合同订立时，保险人在投保单或者保险单等其他保险凭证上，对保险合同中免除保险人责任的条款，以足以引起投保人注意的文字、字体、符号或者其他明显标志作出提示的，人民法院应当认定其履行了保险法第十七条第二款规定的提示义务。\n保险人对保险合同中有关免除保险人责任条款的概念、内容及其法律后果以书面或者口头形式向投保人作出常人能够理解的解释说明的，人民法院应当认定保险人履行了保险法第十七条第二款规定的明确说明义务。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-10",
+      "query": "“安全锁一对一”、“主挂车唯一性”的特别约定免责条款",
+      "query_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "similarity": 0.09512392431497574,
+          "bigram_overlap": 1,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。\n对保险合同中免除保险人责任的条款，保险人在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起投保人注意的提示，并对该条款的内容以书面或者口头形式向投保人作出明确说明；未作提示或者明确说明的，该条款不产生效力。",
+          "chapter": "第二章 保险合同",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-11",
+      "query": "乙方在所提供的材料中存在掺杂、掺假、以次充好或不符合双方约定材料等欺诈行为的，乙方应当以材料价款的一倍给予甲方赔偿",
+      "query_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+      "law_title": "侵害消费者权益行为处罚办法",
+      "article_number": "第十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十二条",
+          "similarity": 0.16072344779968262,
+          "bigram_overlap": 6,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 58,
+          "original_text": "第十二条 经营者向消费者提供商品或者服务使用格式条款、通知、声明、店堂告示等的，应当以显著方式提请消费者注意与消费者有重大利害关系的内容，并按照消费者的要求予以说明，不得作出含有下列内容的规定： （一）免除或者部分免除经营者对其所提供的商品或者服务应当承担的修理、重作、更换、退货、补足商品数量、退还货款和服务费用、赔偿损失等责任； （二）排除或者限制消费者提出修理、更换、退货、赔偿损失以及获得违约金和其他合理赔偿的权利； （三）排除或者限制消费者依法投诉、举报、提起诉讼的权利； （四）强制或者变相强制消费者购买和使用其提供的或者其指定的经营者提供的商品或者服务，对不接受其不合理条件的消费者拒绝提供相应商品或者服务，或者提高收费标准； （五）规定经营者有权任意变更或者解除合同，限制消费者依法变更或者解除合同权利； （六）规定经营者单方享有解释权或者最终解释权； （七）其他对消费者不公平、不合理的规定。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-12",
+      "query": "兑换的产品，非质量问题，不支持退换货；最终解释权归活动方所有",
+      "query_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第九条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "RS-12",
+      "query": "兑换的产品，非质量问题，不支持退换货；最终解释权归活动方所有",
+      "query_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "RS-13",
+      "query": "停课1年内未复课，学费不予退还；如因个人特殊情况中断学习提出退费，一对多集体课程不予退费",
+      "query_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第十条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "RS-13",
+      "query": "停课1年内未复课，学费不予退还；如因个人特殊情况中断学习提出退费，一对多集体课程不予退费",
+      "query_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "RS-14",
+      "query": "如因消费者原因申请提前退学的，应承担未消耗课时所对应培训费50%金额的违约金，如因当事人的原因，导致无法继续向乙方提供培训服务的，甲方支付剩余培训费10%金额的违约金",
+      "query_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+      "law_title": "侵害消费者权益行为处罚办法",
+      "article_number": "第十二条",
+      "baseline_top10_rank": 2,
+      "baseline_production_rank": 2,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十二条",
+          "similarity": 0.20252250134944916,
+          "bigram_overlap": 8,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 2,
+          "original_text": "第十二条 经营者向消费者提供商品或者服务使用格式条款、通知、声明、店堂告示等的，应当以显著方式提请消费者注意与消费者有重大利害关系的内容，并按照消费者的要求予以说明，不得作出含有下列内容的规定： （一）免除或者部分免除经营者对其所提供的商品或者服务应当承担的修理、重作、更换、退货、补足商品数量、退还货款和服务费用、赔偿损失等责任； （二）排除或者限制消费者提出修理、更换、退货、赔偿损失以及获得违约金和其他合理赔偿的权利； （三）排除或者限制消费者依法投诉、举报、提起诉讼的权利； （四）强制或者变相强制消费者购买和使用其提供的或者其指定的经营者提供的商品或者服务，对不接受其不合理条件的消费者拒绝提供相应商品或者服务，或者提高收费标准； （五）规定经营者有权任意变更或者解除合同，限制消费者依法变更或者解除合同权利； （六）规定经营者单方享有解释权或者最终解释权； （七）其他对消费者不公平、不合理的规定。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "RS-14",
+      "query": "如因消费者原因申请提前退学的，应承担未消耗课时所对应培训费50%金额的违约金，如因当事人的原因，导致无法继续向乙方提供培训服务的，甲方支付剩余培训费10%金额的违约金",
+      "query_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+      "law_title": "侵害消费者权益行为处罚办法",
+      "article_number": "第十五条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": false,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:1ed6e0966d735f9a4484bd3473458d01",
+          "law_title": "侵害消费者权益行为处罚办法",
+          "article_number": "第十五条",
+          "similarity": 0.10406439006328583,
+          "bigram_overlap": 0,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "第十五条 经营者违反本办法第十二条、第十三条规定，其他法律、法规有规定的，依照法律、法规的规定执行；法律、法规未作规定的，由市场监督管理部门责令改正，可以单处或者并处警告，违法所得三倍以下、但最高不超过三万元的罚款，没有违法所得的，处以一万元以下的罚款。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:9e070ddd0a8c0d813f729214",
+      "query": "其二，扬府办函[2003]7号文件在性质上属于规章以下规范性文件，依照《中华人民共和国行政诉讼法》第十三条第二项规定，郭永琴直接针对上述文件向人民法院起诉的，不属于行政诉讼的受案范围，且由于原雷塘村委会与郭永琴及陈宝林、陆志萍、陈鑫分别签订本案所涉两份协议并不属于行政行为，郭永琴在针对该两份协议向人民法院起诉时，要求一并审查上述扬府办函[2003]7号文件，亦不符合《中华人民共和国行政诉讼法》第五十三条第一款的适用条件。",
+      "query_sha256": "eea6e9abcb48348af80bdea0b2a7223d80946e2cf3837b2761d9e3a2099cca02",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第十三条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23206",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十三条",
+          "similarity": 0.1852813959121704,
+          "bigram_overlap": 9,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 29,
+          "original_text": "人民法院不受理公民、法人或者其他组织对下列事项提起的诉讼：\n（一）国防、外交等国家行为；\n（二）行政法规、规章或者行政机关制定、发布的具有普遍约束力的决定、命令；\n（三）行政机关对行政机关工作人员的奖惩、任免等决定；\n（四）法律规定由行政机关最终裁决的行政行为。",
+          "chapter": "第二章 受案范围",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:5cf676efbd9c850e842324db",
+      "query": "　　延庆区食药监局在对投诉批准立案后进行的调查过程中，根据投诉人以及上诉人各自提供的证据材料的证明力大小，依据其调查取证的相关证据材料，认定上诉人存在经营过期食品的行为并无不当。理由在于：其一，根据《食品药品行政处罚程序规定》第二十条第三款的规定，接受调查人员或有关人员应当协助调查、及时提供证据。本案中，投诉人向该局出示了过期食品及购物小票，该局留存了购物小票和过期食品的照片，可以证实投诉人购买的食品即“徽记蜜汁山核桃味瓜子”系超过保质期的食品，并且该食品系从上诉人处购买。此后投诉人通过电子邮箱向该局发送了当天购物的视频，该视频记录了其当天购物的过程，明确反映了购物地点为上诉人处以及举报人当天拿着涉案过期食品到收款台结账的过程。而且在行政调查过程中，上诉人也确认了投诉人提供的购物小票是其出具的，对于投诉人录制的视频，上诉人也承认是其经营场所和工作人员。因此以上证据材料能够充分证实上诉人存在经营过期食品的行为。虽然该局于2017年6月17日到上诉人处现场检查时，未发现销售超过保质期的同类食品，但上诉人货架上确实摆放有“徽记蜜汁山核桃味瓜子”的同类食品，同时对于投诉人举报的经营过期食品的行为，投诉人提交的购物小票和实物照片以及视频录像资料能够形成完整的证据链。根据延庆区食药监局提供的执法记录仪记录的情况显示，投诉人曾向该局出示了过期瓜子实物，提交了小票和瓜子照片，在照片上注明“以上图片均为本人提供，与实物一致”并签名，因此上诉人认为该局没有提供过期瓜子实物的意见，没有事实和法律依据，一审法院未予采信。上诉人认为被投诉的过期瓜子不是其经营的，对于该意见延庆区食药监局在现场检查当天明确要求其提供证据。在该局进行调查的行政程序中，上诉人仅提交了进货台账，该进货台账记录的最早日期是2017年4月5日，在此日期之前并没有留存资料，因其未能提供完整有效的进货记录、销售记录等资料，因此上诉人并不能证明涉案食品并非由其经营。其次，关于投诉人购买涉案食品当日的监控录像问题，在该局2017年7月12日针对车文龙的询问笔录中明确记载，“问：北京快乐三六五商店是否有监控？答：有监控。问：是否能够提供2017年6月12日的监控？答：我们的监控是十天就覆盖了，现在我调不出来了…。问：2017年6月17日我们去北京快乐三六五商店调查处理投诉时要求你提供证据，距6月12日还没有超过10天，为什么你们没有调监控？答：我重视不够。”在该局调查过程中，第一次到上诉人处现场检查之时即明确告知其应提供证据，在上诉人未能及时提供监控录像，而仅提交了2017年4月5日之后的进货台账，不能对投诉人的视频、购物小票和食品照片等证据予以反驳的情况下，上诉人应承担举证不能的后果。该局根据各方提供证据材料的证明力大小及调查的相关证据，认定上诉人存在销售过期食品的行为并无不当。",
+      "query_sha256": "11f163879bbd07176aa83676982ac8f00dbaac86f2a5fa5b762d17fd915c38cb",
+      "law_title": "食品药品行政处罚程序规定",
+      "article_number": "第二十条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "reverse:case:c32e94528d34689e3623fb5d",
+      "query": "综上，该院依照《中华人民共和国行政诉讼法》第八十九条第一款第一项之规定，裁定驳回上诉、维持一审裁定。",
+      "query_sha256": "d02dfb8dc81db9feb338fc6506f149111f4ecf2438bafceb1970561a510d91ef",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第八十九条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23282",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第八十九条",
+          "similarity": 0.1786593794822693,
+          "bigram_overlap": 9,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 14,
+          "original_text": "人民法院审理上诉案件，按照下列情形，分别处理：\n（一）原判决、裁定认定事实清楚，适用法律、法规正确的，判决或者裁定驳回上诉，维持原判决、裁定；\n（二）原判决、裁定认定事实错误或者适用法律、法规错误的，依法改判、撤销或者变更；\n（三）原判决认定基本事实不清、证据不足的，发回原审人民法院重审，或者查清事实后改判；\n（四）原判决遗漏当事人或者违法缺席判决等严重违反法定程序的，裁定撤销原判决，发回原审人民法院重审。\n原审人民法院对发回重审的案件作出判决后，当事人提起上诉的，第二审人民法院不得再次发回重审。\n人民法院审理上诉案件，需要改变原审判决的，应当同时对被诉行政行为作出判决。",
+          "chapter": "第七章 审理和判决",
+          "section": "第四节 第二审程序"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:45dae294eb13ccf18eb825cb",
+      "query": "　　原审认为，本案中被告在向第三人颁发的建设用地、建设工程规划许可代理证，建筑工程施工许可证时依据的日照分析报告中适用了废止的条款，故该日照分析报告不能作为颁发建设用地、建设工程规划许可代理证、建筑工程施工许可证的依据，被告作出该行政许可主要证据不足，其行政行为违法，依法应予撤销。依照《中华人民共和国行政诉讼法》第七十条第一款第（一）项之规定，判决：撤销被告崇阳县住房和城乡建设局于2016年12月15日向第三人崇阳县气象局颁发的第2016000387号建设用地、建设工程规划许可代理证及于2017年3月27日向第三人崇阳县气象局颁发的4223251703070101-SX-001号建筑工程施工许可证。",
+      "query_sha256": "cb0a243a2fe900a16ba3a685bfb737055206ec005d134ecfa62f09296eabba77",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第七十条",
+      "baseline_top10_rank": 3,
+      "baseline_production_rank": 3,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23263",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第七十条",
+          "similarity": 0.1685018539428711,
+          "bigram_overlap": 15,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 3,
+          "original_text": "行政行为有下列情形之一的，人民法院判决撤销或者部分撤销，并可以判决被告重新作出行政行为：\n（一）主要证据不足的；\n（二）适用法律、法规错误的；\n（三）违反法定程序的；\n（四）超越职权的；\n（五）滥用职权的；\n（六）明显不当的。",
+          "chapter": "第七章 审理和判决",
+          "section": "第二节 第一审普通程序"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:2a3ae8c80ff768b660008650",
+      "query": "　　2000年9月5日，罗伦富之子康忠华驾驶川E06349号农用车由隆昌向泸州方向行驶，21时约25分，车辆行至泸隆公路41km处的松滩桥面时，因顺向桥面上堆放了大量修路用的炭渣，将11.9m宽的桥石占了6.45m。该堆放物的周围无任何防围设施和安全警示标志。驾驶员康忠华为了躲避堆放物，向左打方向，右车轮仍驶上堆放物，方向继续向左偏离，撞断桥栏、驶出桥面，翻于十余米深的桥下。造成乘车人康忠华妻子的弟弟李贵华当场死亡，康忠华经他人送往医院抢救无效当日死亡的重大交通事故。泸州市公安局交通警察支队三大队（以下简称交警三大队）经现场勘查，对车辆的鉴定和对有关证人的询问等调查取证后，认为该事故的发生的原因是因驾驶员康忠华措施处置不当所造成，康忠华的行为违反了《中华人民共和国道路交通管理条例》第十七条第二款的规定，（该条规定“遇到本条例没有规定的情况，车辆、行人必须在确保安全的原则下通行。”）。依据国务院《道路交通事故处理办法》第十九条规定，于2000年10月19日作了第2000-279号道路交通事故责任认定，认定：康忠华负此次事故全部责任；乘车人李忠华不负此次事故责任。尔后组织罗伦富与李贵华的父母双方进行事故损害赔偿调解，认定尸检费、车辆施救费、车辆停放费、修理费、桥栏杆修理费、事故处理费等19项费用共计55，709.10元，全部由罗伦富一方承担。双方在调解笔录上签了字。尔后，罗伦富认为交警三大队对此次事故责任认定不公正，于2001年1月8日向泸州市龙马潭区人民法院提起行政诉讼。",
+      "query_sha256": "770ac79e8ca81c2a1dd35f5301c23e8cbf8b3a1d5c5e1bc369fdddb7c8c8bc30",
+      "law_title": "中华人民共和国道路交通管理条例",
+      "article_number": "第十七条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "reverse:case:a4983163920b3e9f18a17324",
+      "query": "该路段限速50公里，而该车当时行驶速度为59公里，违反了《道路交通安全法》第四十二条“机动车上道路行驶不能超过限速标志标明的最高时速”的规定。",
+      "query_sha256": "aaff57a31eaff514ce268bbcb8b5632f2648abc5ab6ef48a178f132409ce2970",
+      "law_title": "道路交通安全法",
+      "article_number": "第四十二条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "道路交通安全法",
+        "families": [
+          "道路交通安全法"
+        ],
+        "matches": [
+          {
+            "surface": "道路交通安全法",
+            "pattern": "book_title",
+            "families": [
+              "道路交通安全法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:24030",
+          "law_title": "中华人民共和国道路交通安全法",
+          "article_number": "第四十二条",
+          "similarity": 0.3291901648044586,
+          "bigram_overlap": 24,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "机动车上道路行驶，不得超过限速标志标明的最高时速。在没有限速标志的路段，应当保持安全车速。\n夜间行驶或者在容易发生危险的路段行驶，以及遇有沙尘、冰雹、雨、雪、雾、结冰等气象条件时，应当降低行驶速度。",
+          "chapter": "第四章 道路通行规定",
+          "section": "第二节 机动车通行规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:809343b9fcbcc7871df16c90",
+      "query": "　　2020年4月28日，住建部作出建督罚字〔2020〕51号《住房和城乡建设部行政处罚决定书》(以下简称被诉处罚决定)，主要内容为：2017年12月9日，连云港聚鑫生物科技有限公司(以下简称连云港聚鑫公司)间二氯苯装置发生爆炸事故(以下简称涉案事故)，造成10人死亡、1人轻伤，直接经济损失4875万元。根据江苏省人民政府《关于同意连云港聚鑫生物科技有限公司“129”重大爆炸事故结案的批复》(苏政复〔2018〕57号，以下简称57号批复)，江苏中建工程设计研究院有限公司(以下简称江苏中建公司)在建设单位未取得规划许可情况下，明知四车间已经建成，违规出具正式施工图。出具的安全设施设计专篇，没有对建设项目选用的工艺技术安全可靠性进行充分说明，没有对间二硝基苯脱水、保温釜储存及压料、残液回收使用等工艺过程中的危险有害因素进行充分辨识，造成事故隐患。住建部于2019年3月15日向江苏中建公司发出《住房和城乡建设部行政处罚意见告知书》(建督罚告字﹝2019﹞5号，以下简称5号告知书)，江苏中建公司提出了听证申请，住建部于2019年6月14日组织召开了听证会。经研究，决定不予采纳听证申辩意见。依据《建设工程安全生产管理条例》第五十六条的规定，住建部决定给予江苏中建公司工程设计化工石化医药行业化工工程专业甲级资质降为乙级的行政处罚。",
+      "query_sha256": "b9832c707db4074a6d0d75b858d15a276e83e083a86a6b9b798bfd73659891cf",
+      "law_title": "建设工程安全生产管理条例",
+      "article_number": "第五十六条",
+      "baseline_top10_rank": 2,
+      "baseline_production_rank": 2,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "建设工程安全生产管理条例",
+        "families": [
+          "建设工程安全生产管理条例"
+        ],
+        "matches": [
+          {
+            "surface": "建设工程安全生产管理条例",
+            "pattern": "book_title",
+            "families": [
+              "建设工程安全生产管理条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:ca3ea9d106e4b63982e58d9048c43b23",
+          "law_title": "建设工程安全生产管理条例",
+          "article_number": "第五十六条",
+          "similarity": 0.31077155470848083,
+          "bigram_overlap": 29,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 2,
+          "original_text": "第五十六条　违反本条例的规定，勘察单位、设计单位有下列行为之一的，责令限期改正，处10万元以上30万元以下的罚款；情节严重的，责令停业整顿，降低资质等级，直至吊销资质证书；造成重大安全事故，构成犯罪的，对直接责任人员，依照刑法有关规定追究刑事责任；造成损失的，依法承担赔偿责任：\n(一)未按照法律、法规和工程建设强制性标准进行勘察、设计的；\n(二)采用新结构、新材料、新工艺的建设工程和特殊结构的建设工程，设计单位未在设计中提出保障施工作业人员安全和预防生产安全事故的措施建议的。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:2eccc97bb732d4d5fb8f0832",
+      "query": "韩美畴的行为违反了《中华人民共和国土地管理法》第四条、第三十六条和《基本农田保护条例》第十七条的规定，属破坏基本农田的违法行为。",
+      "query_sha256": "8c99ad7ebdc785c723f301d3ad5c4228dd08ccb6a1fd0998fba5466b34f3d535",
+      "law_title": "中华人民共和国土地管理法",
+      "article_number": "第四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [
+          "土地管理法",
+          "基本农田保护条例"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国土地管理法",
+            "pattern": "book_title",
+            "families": [
+              "土地管理法"
+            ]
+          },
+          {
+            "surface": "基本农田保护条例",
+            "pattern": "book_title",
+            "families": [
+              "基本农田保护条例"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:8262",
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第四条",
+          "similarity": 0.09172316640615463,
+          "bigram_overlap": 4,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "国家实行土地用途管制制度。\n国家编制土地利用总体规划，规定土地用途，将土地分为农用地、建设用地和未利用地。严格限制农用地转为建设用地，控制建设用地总量，对耕地实行特殊保护。\n前款所称农用地是指直接用于农业生产的土地，包括耕地、林地、草地、农田水利用地、养殖水面等；建设用地是指建造建筑物、构筑物的土地，包括城乡住宅和公共设施用地、工矿用地、交通水利设施用地、旅游用地、军事设施用地等；未利用地是指农用地和建设用地以外的土地。\n使用土地的单位和个人必须严格按照土地利用总体规划确定的用途使用土地。",
+          "chapter": "第一章 总则",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:4d5f4a08b85f97ebbbe778b0",
+      "query": "执行〈中华人民共和国行政诉讼法〉若干问题的解释》第四十四条第一款规定：“有下列情形之一的，应当裁定不予受理；已经受理的，裁定驳回起诉;.......（八）起诉人重复起诉的；”乔风礼曾以同样的事由向法院起诉安阳市人事局、安阳市劳动和社会保障局。一审裁定驳回乔风礼的起诉，二审裁定维持原审裁定，故乔风礼再次起诉安阳市人事局，属重复起诉，原审裁定予以驳回，并无不妥，乔风礼上诉理由，证据不足，本院不予支持。依照《中华人民共和国行政诉讼法》第六十一条第（一）项之规定，裁定如下：",
+      "query_sha256": "b6d0c39ffde0fd2a40d6c7bbdff5e852a7fc99b64e3e93a99f73939d0057a063",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第六十一条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23254",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第六十一条",
+          "similarity": 0.1983553022146225,
+          "bigram_overlap": 7,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 13,
+          "original_text": "在涉及行政许可、登记、征收、征用和行政机关对民事争议所作的裁决的行政诉讼中，当事人申请一并解决相关民事争议的，人民法院可以一并审理。\n在行政诉讼中，人民法院认为行政案件的审理需以民事诉讼的裁判为依据的，可以裁定中止行政诉讼。",
+          "chapter": "第七章 审理和判决",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:5a30e554c861e2d5df9a3889",
+      "query": "　　被告任丘市民政局认为原告丈夫卢克忠回原籍安置前就已经去世并无证据证明、以武装部移交民政部门过程中即把原告按牺牲、病故干部的随军遗属对待而推卸责任是错误的，对此原告并无任何责任。被告曾按原告的要求，自1999年纠正了按随军遗属发放补助费的标准，并按（1997）政干字第223号通知的标准给原告发放补助费直到2001年3月，被告的这种行为是对职权的依法合理行使。后被告无故停发原告所有生活补助费，无疑是对原告合法权益的侵犯，是与法律相违背的。现原告按相应生效文件规定主张自己的权益应受到法律保护。依据《中华人民共和国行政诉讼法》第五十四条第（三）项之规定，该院于2001年11月6日作出判决如下：",
+      "query_sha256": "18ee0080174a988c8b3943dffe96a62fc164e2809c7a20e4fbefbbebaf7d77e8",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第五十四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23247",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "similarity": 0.15415529906749725,
+          "bigram_overlap": 5,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 59,
+          "original_text": "人民法院公开审理行政案件，但涉及国家秘密、个人隐私和法律另有规定的除外。\n涉及商业秘密的案件，当事人申请不公开审理的，可以不公开审理。",
+          "chapter": "第七章 审理和判决",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:ba82dbf15c426b3a6fcd8ba9",
+      "query": "《中华人民共和国行政诉讼法》第三十四条规定：“被告对作出的行政行为负有举证责任，应当提供作出该行政行为的证据和所依据的规范性文件。",
+      "query_sha256": "da350f6f5559c93993084d2cc2ef02e54dc23c14b134613c8f0e04f5c8d5b440",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第三十四条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23227",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第三十四条",
+          "similarity": 0.6170290112495422,
+          "bigram_overlap": 36,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "被告对作出的行政行为负有举证责任，应当提供作出该行政行为的证据和所依据的规范性文件。\n被告不提供或者无正当理由逾期提供证据，视为没有相应证据。但是，被诉行政行为涉及第三人合法权益，第三人提供证据的除外。",
+          "chapter": "第五章 证据",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:3dc3abd57c7381b488226cb4",
+      "query": "　　原审法院根据被告举证并经庭审质证认定：赖恒安原系重庆二机校教员，其在二机校工作期间，因一九七七年、一九七九年学校两次未给其调整工资问题，与学校发生人事纠纷。一九八一年，重庆二机校与渝州大学合并后，赖恒安成为渝州大学教职工。其在渝州大学工作期间，又因工资和职称问题与渝州大学产生纠纷。一九九三年十二月，渝州大学对赖恒安的工资和职称问题提出五点处理意见，并于一九九六年元月赖恒安退休时执行完毕。赖恒安不服渝州大学关于其工资和职称问题的处理，多次到中央、四川省、重庆市有关部门上访。一九九六年十月五日，渝州大学根据重庆市教育委员会的要求，对赖恒安反映的问题再次进行调查研究，将“关于赖恒安同志反映的问题及处理情况”材料报给重庆市教育委员会。同月二十三日，重庆市教育委员会拟写了重教函（１９９６）２１号“关于赖恒安同志反映的问题及处理情况”报告（以下简称重教函〈１９９６〉２１号报告），将渝州大学上报的材料呈报给国家教育委员会、四川省教育委员会，并抄送了赖恒安。该报告载明：“关于渝州大学赖恒安同志反映的问题，我委对此非常重视，及时与渝州大学取得了联系，渝州大学再次进行了认真调查研究，并形成了（关于赖恒安同志反映问题及处理情况）材料，我委原则上同意该校对赖恒安同志反映问题的处理意见，现特将此材料报请你委阅示”。赖恒安不服，就重庆市教育委员会的重教函（１９９６）２１号报告向重庆市人民政府申请复议。重庆市人民政府以赖恒安“要求复议的事项属于教育行政机关或教育机构对教职工的内部管理行为，不属于《行政复议条例》规定的申请复议的范围”为由，根据《行政复议条例》第三十四条第二项之规定，于一九九八年七月六日作出渝府复裁（１９９８）３号不予受理的复议裁定。赖恒安不服复议裁定，于一九九八年七月二十日向重庆市高级人民法院提起行政诉讼。",
+      "query_sha256": "d2035b0a08fe0bb57b7227c27efa71c16c912caf79dba981311e318afe29f195",
+      "law_title": "行政复议条例",
+      "article_number": "第三十四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:cfee50c11af58f1e9b8f149e844a9806",
+          "law_title": "中华人民共和国行政复议法实施条例",
+          "article_number": "第三十四条",
+          "similarity": 0.20684462785720825,
+          "bigram_overlap": 18,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": null,
+          "original_text": "第三十四条\n公民、法人或者其他组织认为行政机关的行政行为侵犯其合法权益提出行政复议申请，除不符合行政复议法和本条例规定的受理条件的，行政复议机关必须受理。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:c72b385805e2a7152c3d1767",
+      "query": "2010年6月11日，苏州工商局作出苏工商案字(2010)第00053号行政处罚决定，认定鼎盛公司的行为属于《商标法》第五十二条第(一)项所规定的侵犯注册商标专用权的行为，依据《商标法》第五十三条以及《商标法实施条例》第五十二条的规定，对鼎盛公司作出了责令停止侵权行为并罚款人民币50万元的行政处罚决定。",
+      "query_sha256": "5742a29303693a5af9dffdf8f2c9d71d46a0013ebcd8c88cd6ce759468331046",
+      "law_title": "商标法",
+      "article_number": "第五十二条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [
+          "商标法",
+          "商标法实施条例"
+        ],
+        "matches": [
+          {
+            "surface": "商标法",
+            "pattern": "book_title",
+            "families": [
+              "商标法"
+            ]
+          },
+          {
+            "surface": "商标法",
+            "pattern": "book_title",
+            "families": [
+              "商标法"
+            ]
+          },
+          {
+            "surface": "商标法实施条例",
+            "pattern": "book_title",
+            "families": [
+              "商标法实施条例"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:d53f4cdaa340d37f6d44b1bc77ba94dd",
+          "law_title": "中华人民共和国商标法",
+          "article_number": "第五十二条",
+          "similarity": 0.22500258684158325,
+          "bigram_overlap": 15,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "第五十二条　将未注册商标冒充注册商标使用的，或者使用未注册商标违反本法第十条规定的，由地方工商行政管理部门予以制止，限期改正，并可以予以通报，违法经营额五万元以上的，可以处违法经营额百分之二十以下的罚款，没有违法经营额或者违法经营额不足五万元的，可以处一万元以下的罚款。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:2f0e98e3f7956d9e5f9158de",
+      "query": "　　《劳动教养试行办法》第十二条第二款规定：“被决定劳动教养的人，对主要事实不服的，由审批机关组织复查”。",
+      "query_sha256": "0e24c23178049e9a5f1bf33df4a3dd3aaaa4d32aa0175af177231812c1db9c70",
+      "law_title": "劳动教养试行办法",
+      "article_number": "第十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "reverse:case:eeb28f3b4a79e88e43f8e39f",
+      "query": "　　一审法院经审理认为，被告认定原告在所驾驶的出租车计价器上安装小马达的事实，有检定结果、现场记录，原告的询问笔录等证据证实，证据确凿；市客管处将原告这种故意造成出租车计价器加快运转，以利随心所欲地侵犯乘客合法权益的行为认定为情节严重予以处罚，符合《条例》的立法精神，且事后《条例》授权的解释部门上海市公用事业管理局在对《条例》具体应用问题的说明中也明确规定，故意造成计价器失准或损坏的，由市客管处吊销其准营证。被告市客管处对原告宋兰娣作出的吊销准营证的处罚决定证据充分，适用法律正确，符合法定职权和程序。据此，一审法院根据《行政诉讼法》第五十四条第（一）项判决：维持上海市公共客运管理处1996年7月19日作出的沪客管稽（96042）号处罚决定。案件受理费100元，由原告宋兰娣负担。",
+      "query_sha256": "8ff87bdc88e1d89fdce0375a63584b6bb52e62459614195b47036a660d75621d",
+      "law_title": "行政诉讼法",
+      "article_number": "第五十四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23247",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "similarity": 0.11077728867530823,
+          "bigram_overlap": 6,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "人民法院公开审理行政案件，但涉及国家秘密、个人隐私和法律另有规定的除外。\n涉及商业秘密的案件，当事人申请不公开审理的，可以不公开审理。",
+          "chapter": "第七章 审理和判决",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:87c1fb5f4d81099666fe0659",
+      "query": "　　据此，天津市和平区人民法院依照《中华人民共和国行政诉讼法》第五十四条第 (二)项第三目规定，于2005年3月30日判决：",
+      "query_sha256": "1b8fd9e021d151980c6774a805b0bbc484981d4ed3666036e7cb15188742c101",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第五十四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23247",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "similarity": 0.10984472930431366,
+          "bigram_overlap": 5,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "人民法院公开审理行政案件，但涉及国家秘密、个人隐私和法律另有规定的除外。\n涉及商业秘密的案件，当事人申请不公开审理的，可以不公开审理。",
+          "chapter": "第七章 审理和判决",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:93622ea54600df7216750beb",
+      "query": "　　2．依照《价格法》第18条的规定，火车票价是重要的公用事业价格和重要的公益服务价格，属于政府定价的范围。依据《价格法》第20条的规定，火车票价应当按照规定经国务院批准。未经国务院批准，被申请人擅自上浮票价是违法的；",
+      "query_sha256": "5370ceb736382629dafb8e383e7b6b8a61c61aa447e8d1e1dfa30a73eb92849a",
+      "law_title": "价格法",
+      "article_number": "第18条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "价格法",
+        "families": [
+          "价格法"
+        ],
+        "matches": [
+          {
+            "surface": "价格法",
+            "pattern": "book_title",
+            "families": [
+              "价格法"
+            ]
+          },
+          {
+            "surface": "价格法",
+            "pattern": "book_title",
+            "families": [
+              "价格法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:1233",
+          "law_title": "中华人民共和国价格法",
+          "article_number": "第十八条",
+          "similarity": 0.28038591146469116,
+          "bigram_overlap": 14,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "下列商品和服务价格，政府在必要时可以实行政府指导价或者政府定价：\n（一）与国民经济发展和人民生活关系重大的极少数商品价格；\n（二）资源稀缺的少数商品价格；\n（三）自然垄断经营的商品价格；\n（四）重要的公用事业价格；\n（五）重要的公益性服务价格。",
+          "chapter": "第三章 政府的定价行为",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:f97312af0f68cc6608b69f41",
+      "query": "《中华人民共和国行政诉讼法》第十二条第一款规定：“人民法院受理公民、法人或者其他组织提起的下列诉讼：……（十一）认为行政机关不依法履行、未按照约定履行或者违法变更、解除政府特许经营协议、土地房屋征收补偿协议等协议的。”一般认为，行政机关为实现公共利益或者行政管理目标，在法定职责范围内，与公民、法人或者其他组织协商订立的具有行政法上权利义务内容的协议，属于行政诉讼法第十二条第一款第十一项规定的行政协议。据此，行政协议包括以下要素：一是协议有一方当事人必须是行政主体；二是该行政主体行使的是行政职权；三是协议目的是为实现社会公共利益或者行政管理目标；四是协议的主要内容约定的是行政法上的权利义务关系。本案中，安丘市王五里-瑞贝轻机片区建设工程指挥部与原告徐建勋订立的《产权调换补偿协议书》符合上述要素特征，属于行政协议。原告针对该协议的履行问题提起诉讼，属于行政诉讼的受案范围。",
+      "query_sha256": "41fe02a8efeb318c27bb3d857e263f291a8ad2d499b94f3cc3991d27e23c464d",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第十二条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          },
+          {
+            "surface": "行政诉讼法",
+            "pattern": "name_adjacent_article",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23205",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第十二条",
+          "similarity": 0.48280754685401917,
+          "bigram_overlap": 78,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "人民法院受理公民、法人或者其他组织提起的下列诉讼：\n（一）对行政拘留、暂扣或者吊销许可证和执照、责令停产停业、没收违法所得、没收非法财物、罚款、警告等行政处罚不服的；\n（二）对限制人身自由或者对财产的查封、扣押、冻结等行政强制措施和行政强制执行不服的；\n（三）申请行政许可，行政机关拒绝或者在法定期限内不予答复，或者对行政机关作出的有关行政许可的其他决定不服的；\n（四）对行政机关作出的关于确认土地、矿藏、水流、森林、山岭、草原、荒地、滩涂、海域等自然资源的所有权或者使用权的决定不服的；\n（五）对征收、征用决定及其补偿决定不服的；\n（六）申请行政机关履行保护人身权、财产权等合法权益的法定职责，行政机关拒绝履行或者不予答复的；\n（七）认为行政机关侵犯其经营自主权或者农村土地承包经营权、农村土地经营权的；\n（八）认为行政机关滥用行政权力排除或者限制竞争的；\n（九）认为行政机关违法集资、摊派费用或者违法要求履行其他义务的；\n（十）认为行政机关没有依法支付抚恤金、最低生活保障待遇或者社会保险待遇的；\n（十一）认为行政机关不依法履行、未按照约定履行或者违法变更、解除政府特许经营协议、土地房屋征收补偿协议等协议的；\n（十二）认为行政机关侵犯其他人身权、财产权等合法权益的。\n除前款规定外，人民法院受理法律、法规规定可以提起诉讼的其他行政案件。",
+          "chapter": "第二章 受案范围",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:9a83556e02b63afa0f847ee9",
+      "query": "根据《教育法》第四十二条第一款第（三）项之规定，受教育者完成规定的学业后有获得相应的学业证书、学位证书的权利。教育机构向接受教育且完成规定学业的受教育者颁发学业证书是教育机构的法定职责，教育机构不直接向受教育者颁发毕业证书的行为，以受教育者的毕业证书已经交上级主管机关为由，不履行法定职责，缺乏法律依据，侵犯了受教育者的受教育权，其行为构成违法。 （北大法宝编写）",
+      "query_sha256": "97f041767d3edd1f51593065803cca7b9bdccd71f3c198041e0db3021e35028b",
+      "law_title": "教育法",
+      "article_number": "第四十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "教育法",
+        "families": [
+          "教育法"
+        ],
+        "matches": [
+          {
+            "surface": "教育法",
+            "pattern": "book_title",
+            "families": [
+              "教育法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:11303",
+          "law_title": "中华人民共和国教育法",
+          "article_number": "第四十二条",
+          "similarity": 0.15757574141025543,
+          "bigram_overlap": 4,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 46,
+          "original_text": "国家鼓励学校及其他教育机构、社会组织采取措施，为公民接受终身教育创造条件。",
+          "chapter": "第五章 受教育者",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:ffa72263a1df89faf77f45fb",
+      "query": "　　经庭审质证，对原告、被告提供的上述证据，本院作如下确认：对原告在举证期限内提供的1-4号证据的真实性，本院予以确认。原告作为协议的一方当事人，有权起诉要求确认协议违法、无效。《最高人民法院关于行政诉讼证据若干问题的规定》第七条规定，原告应当在开庭审理前提供证据，逾期提供证据的，视为放弃举证权利。本案原告在开庭审理时提供的证据，已超过举证期限，且提供的证据系复印件，故本院不予接纳。被告在举证期限内提供的协议书内容与原告提供的证据相一致，本院对其真实性予以认定。",
+      "query_sha256": "0e6c37bb7617d0db035fc92acbb1dd123fcb5c7e33cc41363f11633803cbb22d",
+      "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+      "article_number": "第七条",
+      "baseline_top10_rank": 1,
+      "baseline_production_rank": 1,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "最高人民法院关于行政诉讼证据若干问题的规定",
+        "families": [
+          "最高人民法院关于行政诉讼证据若干问题的规定"
+        ],
+        "matches": [
+          {
+            "surface": "最高人民法院关于行政诉讼证据若干问题的规定",
+            "pattern": "book_title",
+            "families": [
+              "最高人民法院关于行政诉讼证据若干问题的规定"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "already_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:e4fa1894efbc50ac2bc9ccebf2be38d0",
+          "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+          "article_number": "第七条",
+          "similarity": 0.4039206802845001,
+          "bigram_overlap": 34,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 1,
+          "original_text": "第七条　原告或者第三人应当在开庭审理前或者人民法院指定的交换证据之日提供证据。因正当事由申请延期提供证据的，经人民法院准许，可以在法庭调查中提供。逾期提供证据的，视为放弃举证权利。\n原告或者第三人在第一审程序中无正当事由未提供而在第二审程序中提供的证据，人民法院不予接纳。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:77fe234bd1d19c3f0448e7d1",
+      "query": "人事部、公安部《公安机关录用人民警察体检项目和标准》第二十一条规定：“肝功能和乙型肝炎表面抗原检查，具有下列情况之一者不能录用：（一）丙氨酸氨基转移酶（A、L、T）酶法检验40单位以上者……”海南省公安厅《2004年上半年全省统一招警体检工作方案》规定，体检工作由海南省公安厅政治部统一组织，体检后不进行复检。",
+      "query_sha256": "e2dd8c42d6b822980493ec567ad518d14f226815dc2db0b333601a0e034e9276",
+      "law_title": "公安机关录用人民警察体检项目和标准",
+      "article_number": "第二十一条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "reverse:case:c4cdddeed9f9b715ef8ee4cc",
+      "query": "　　至于原告在本案提出的第2、3项诉讼请求，虽然从诉的构成看独立于第1项诉讼请求，属于两个不同的诉，但第2、3项诉讼请求的实现必须依赖于第1项诉讼请求的成立，即必须以第1项诉讼请求得到法院的支持为前提条件，在本案第1项诉讼请求属于重复起诉应予驳回的情况下，第2、3项诉讼请求自然也不应单独审理。另方面，本院先前作出的（2004）海中法行初字第50号行政判决已经认定被告不能将＂南国山庄＂项目征用的土地交付给本案原告开发建设属于其拖延履行职责的违法行为，但同时也判决被告限期履行职责将出让给原告＂南国山庄＂项目用地1347．505亩交付给原告开发。现原告又提出第2、3项诉讼请求，要求退还征地所交各种费用、赔偿损失及银行利息，该诉讼请求与生效判决的判项相矛盾，其诉讼标的为生效判决的效力所羁束，亦应予以驳回。　据此，依照最高人民法院《关于执行《中华人民共和国行政诉讼法》若干问题的解释》第44条第1款第8项、第10项之规定，裁定如下：驳回原告海口南国置业有限公司的起诉。",
+      "query_sha256": "a1e224a724c865fb8aa70939211690e293f6f27c6f5ba2875ced197c42bd18e5",
+      "law_title": "关于执行《中华人民共和国行政诉讼法》若干问题的解释",
+      "article_number": "第44条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "not_in_corpus",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [],
+        "matches": [],
+        "fallback": "no_known_literal"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "not_in_corpus",
+      "candidate_records": []
+    },
+    {
+      "sample_id": "reverse:case:1fc1bf9b74019915aaa3e1b6",
+      "query": "《中华人民共和国行政诉讼法》第四十一条第（四）项、最高人民法院《关于执行〈中华人民共和国行政诉讼法〉若干问题的解释》第三十二条、第四十四条第一款第（一）项之规定，裁定如下：",
+      "query_sha256": "19b2d9bd8b3526b810494657950ce4df0cdee26800c80cc89b164e5a29ee18fb",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第四十一条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23234",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第四十一条",
+          "similarity": 0.1350768506526947,
+          "bigram_overlap": 4,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 74,
+          "original_text": "与本案有关的下列证据，原告或者第三人不能自行收集的，可以申请人民法院调取：\n（一）由国家机关保存而须由人民法院调取的证据；\n（二）涉及国家秘密、商业秘密和个人隐私的证据；\n（三）确因客观原因不能自行收集的其他证据。",
+          "chapter": "第五章 证据",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:cfed5784fe853fa5165b158c",
+      "query": "　　被告重庆市永川区国土资源和房屋管理局辩称，一、原告的起诉不符合行政诉讼法规定的起诉条件。1、《行政诉讼法》第四十一条规定“提起诉讼应当符合下列条件：（一）原告是认为具体行政行为侵犯其合法权益的公民、法人或者其它组织；……（三）有具体的诉讼请求和事实根据；……”而本案，原告的请求事项未明确被诉的具体行政行为是什么，并且，其诉讼请求也不具体。2、如果原告认为被告在对涉及对农村集体土地征地过程中的具体行政行为不服的，根据《最高人民法院关于审理涉及农村集体土地行政案件若干问题的规定》第三条之规定，具有诉权的是农村集体经济组织或者过半数的原集体经济组织成员，而原告在本案以个人名义提起诉讼，显然，原告的起诉不符合起诉的条件。二、本案所涉原告在诉状中所述的柑桔林地已被依法征收，征地实施单位已按国家规定的标准全额支付了青苗补偿费和附着物补偿费，不存在原告在诉状中所陈述的“不做赔偿”。三、原告的起诉超过起诉期限，本案所涉林地系原永川区中山路办事处双龙村谢家沟村民小组所有，包括本案涉案林地在内的原永川区中山路办事处双龙村谢家沟村民小组所有的全部集体土地已于2010年12月30日前征地程序已终结，根据《最高人民法院关于执行中华人民共和国行政诉讼法若干问题的解释》第四十一条第一款关于“……起诉期限从公民、法人或者其它组织知道或者应当知道诉权或者起诉期限之日起计算，但从知道或者应当知道具体行政行为内容之日起最长不得超过2年”的规定，在本案，原告起诉的时间为2013年11月14日，原告的起诉显然已超过起诉期限。综上，被告认为原告的请求事项不符合起诉的条件，且本案所涉土地及土地上的附着物在征收过程中已按国家规定的标准予以了补偿，并且原告的起诉超过起诉期限，请求法院驳回原告的诉讼请求。",
+      "query_sha256": "76ecf8c1a6ca615011d766dd78b72eb863cba5356841dea825c76b6f576a7ec1",
+      "law_title": "行政诉讼法",
+      "article_number": "第四十一条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [
+          "最高人民法院关于审理涉及农村集体土地行政案件若干问题的规定",
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          },
+          {
+            "surface": "最高人民法院关于审理涉及农村集体土地行政案件若干问题的规定",
+            "pattern": "book_title",
+            "families": [
+              "最高人民法院关于审理涉及农村集体土地行政案件若干问题的规定"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23234",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第四十一条",
+          "similarity": 0.23900209367275238,
+          "bigram_overlap": 11,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 84,
+          "original_text": "与本案有关的下列证据，原告或者第三人不能自行收集的，可以申请人民法院调取：\n（一）由国家机关保存而须由人民法院调取的证据；\n（二）涉及国家秘密、商业秘密和个人隐私的证据；\n（三）确因客观原因不能自行收集的其他证据。",
+          "chapter": "第五章 证据",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:1af98bf7604517354d13e233",
+      "query": "　　三道沟村不服一审判决，向本院提出上诉。主要理由是：（一）柳河县政府并未依据《中华人民共和国土地管理法》第十六条规定的程序对争议作出行政处理决定；（二）《说明》存在认定事实不清等违法之处。",
+      "query_sha256": "1cb9713d1a97fc62dc4caccc9e7e1e8879e1f98221416b1e7c76b00ba54c1296",
+      "law_title": "中华人民共和国土地管理法",
+      "article_number": "第十六条",
+      "baseline_top10_rank": 10,
+      "baseline_production_rank": null,
+      "status": "hit",
+      "literal_law_audit": {
+        "selected_family": "土地管理法",
+        "families": [
+          "土地管理法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国土地管理法",
+            "pattern": "book_title",
+            "families": [
+              "土地管理法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:8274",
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第十六条",
+          "similarity": 0.1386195719242096,
+          "bigram_overlap": 6,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 10,
+          "original_text": "下级土地利用总体规划应当依据上一级土地利用总体规划编制。\n地方各级人民政府编制的土地利用总体规划中的建设用地总量不得超过上一级土地利用总体规划确定的控制指标，耕地保有量不得低于上一级土地利用总体规划确定的控制指标。\n省、自治区、直辖市人民政府编制的土地利用总体规划，应当确保本行政区域内耕地总量不减少。",
+          "chapter": "第三章 土地利用总体规划",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:fb13aad15381bdbde6e69355",
+      "query": "　　一审法院经庭审质证确认以下案件事实：2007年5月10日，张小兵等4人向安徽省人民政府提出行政复议申请，请求撤销宣城市人民政府作出的《关于同意设立市级绩溪县城区生态工业园区的批复》。2007年8月15日，安徽省人民政府以“因本案的相关设立开发区、工业园区的法律政策规定需要进一步向有关机关请示”为由，作出《行政复议中止通知书》。原告袁裕来系复议申请人张小兵等4人的委托代理人。2008年6月11日，袁裕来个人根据《政府信息公开条例》第十三条、第二十条、第二十四条规定，向被告安徽省人民政府申请公开下列信息：1、被告已经提出请示的“相关设立开发区、工业园区的法律政策规定”是哪些法律政策规定；2、被告向什么机关提出了请示、该机关有无答复。并要求被告以书面形式向其提供上述信息。被告于2008年6月16日收到原告申请后，认为行政复议案件的相关材料不属于《政府信息公开条例》所指的政府信息，原告作为行政复议案件的代理人可以查阅复议案件的相关材料、了解复议案件办理情况。被告工作人员将上述意见电话告知原告。2008年10月9日，原告的委托代理人徐利平律师到被告处查阅并复印了该复议案件的相关材料。原告认为被告没有按照其要求的书面形式对其作出答复，构成行政不作为。",
+      "query_sha256": "c4d9848ecf09d1d7d37769b0b76542406ed8812e9e4ad1f59a8ab6a62c5c3ac1",
+      "law_title": "政府信息公开条例",
+      "article_number": "第十三条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "政府信息公开条例",
+        "families": [
+          "政府信息公开条例"
+        ],
+        "matches": [
+          {
+            "surface": "政府信息公开条例",
+            "pattern": "book_title",
+            "families": [
+              "政府信息公开条例"
+            ]
+          },
+          {
+            "surface": "政府信息公开条例",
+            "pattern": "book_title",
+            "families": [
+              "政府信息公开条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:8916f5f5ea47a9a19d628b7e1755a996",
+          "law_title": "中华人民共和国政府信息公开条例",
+          "article_number": "第十三条",
+          "similarity": 0.24502892792224884,
+          "bigram_overlap": 19,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": 12,
+          "original_text": "第十三条　除本条例第十四条、第十五条、第十六条规定的政府信息外，政府信息应当公开。\n行政机关公开政府信息，采取主动公开和依申请公开的方式。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+      "query": "　　2013年7月15日，被告对原告作出了顺国罚〔2013〕212号《税务行政处罚决定书》，主要内容是：原告在2010年12月至2011年2月经营期间，取得济宁市泓源化工经贸有限公司（以下简称泓源公司）开具的山东省增值税专用发票186份，金额合计183583119.74元，税额合计31209130.26元，价税合计214792250元。经山东省济宁市国家税务局稽查局出具的“已证实虚开通知单”证实属于虚开增值税专用发票。其进项税31209130.26元分别在2010年12月、2011年1月、2011年2月申报抵扣。根据《国家税务总局关于纳税人取得虚开的增值税专用发票处理问题的通知》（国税发〔1997〕134号，以下简称134号文）第一条、《中华人民共和国税收征收管理法》（以下简称《税收征管法》）第六十三条之规定，原告取得虚开的增值税专用发票用于抵扣税款的行为是偷税，偷税金额合计31209130.26元。原告在2010年12月至2011年2月期间，为图们市五道沟胜利矿业有限公司（以下简称五道沟公司）、图们市高家梁矿业有限公司（以下简称高家梁公司）和东宁恒安矿业有限公司（以下简称东宁公司）等三个公司共开具193份北京增值税专用发票，开具金额合计188719286.43元，税额合计32082278.45元，价税合计220801564.88元。经查，原告与上述三家公司没有真实的货物交易，以上开具的发票均为虚开发票，原告从中收取费用601100元。根据《中华人民共和国发票管理办法》第二十二条之规定，原告在没有真实货物交易的情况下为五道沟公司、高家梁公司和东宁公司开具增值税专用发票并收取费用的行为是虚开发票行为。（一）根据《税收征管法》第六十三条的规定，现决定对原告偷税行为处以偷税数额一倍的罚款，罚款金额为31209130.26元。（二）根据《中华人民共和国发票管理办法》（财政部1993年第6号令发布）第三十六条、《中华人民共和国发票管理办法实施细则》（国税发〔1993〕157号）第四十八条和《中华人民共和国发票管理办法》（根据2010年12月20日《国务院关于修改〈中华人民共和国发票管理办法〉的决定》修订）第三十七条第一款的规定，决定对原告虚开增值税专用发票行为没收违法所得601100元，并处50万元罚款。以上应缴款项共计32310230.26元。限原告自该处罚决定送达之日起15日内到开户银行缴纳入库。到期不缴纳罚款，被告将依照《中华人民共和国行政处罚法》第五十一条第（一）项规定，可每日按罚款数额的百分之三加处罚款。如对本决定不服，可以自收到本决定书之日起六十日内依法向北京市国家税务局申请行政复议，或者自收到本决定书之日起三个月内依法向人民法院起诉。如对处罚决定逾期不申请复议也不向人民法院起诉、又不履行的，被告将采取《税收征管法》第四十条规定的强制执行措施，或者申请人民法院强制执行。",
+      "query_sha256": "c69f18c858a83ea3b90255bbc93bf7a144039fff86b23eaeafbea0f5d39b5c54",
+      "law_title": "中华人民共和国发票管理办法",
+      "article_number": "第二十二条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [
+          "发票管理办法",
+          "税收征收管理法",
+          "行政处罚法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国税收征收管理法",
+            "pattern": "book_title",
+            "families": [
+              "税收征收管理法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国发票管理办法",
+            "pattern": "book_title",
+            "families": [
+              "发票管理办法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国发票管理办法",
+            "pattern": "book_title",
+            "families": [
+              "发票管理办法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国发票管理办法",
+            "pattern": "book_title",
+            "families": [
+              "发票管理办法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国行政处罚法",
+            "pattern": "book_title",
+            "families": [
+              "行政处罚法"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "yuki-regulation:8dd7a93d2ba61829022f01f1cc09da83",
+          "law_title": "中华人民共和国发票管理办法",
+          "article_number": "第二十二条",
+          "similarity": 0.27213993668556213,
+          "bigram_overlap": 15,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": null,
+          "original_text": "第二十二条　安装税控装置的单位和个人，应当按照规定使用税控装置开具发票，并按期向主管税务机关报送开具发票的数据。\n使用非税控电子器具开具发票的，应当将非税控电子器具使用的软件程序说明资料报主管税务机关备案，并按照规定保存、报送开具发票的数据。\n单位和个人开发电子发票信息系统自用或者为他人提供电子发票服务的，应当遵守国务院税务主管部门的规定。",
+          "chapter": null,
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:50d189a4b0e28a77aaa5aafc",
+      "query": "　　一审判决认为：原告提供的一九五三年土改时政府发给坡巷村农民的《土地房产所有证》存根上，记载有旱地五里子土的地名的土地面积共9．51亩在争议地范围内。争议地内原有的坟墓、灌木杂草地，农民在一九五九年《六十条》公布前已经进行平整开发使用，因原生产队是以总面积交纳征购任务的，难以单独提供担负征购任务的证据。该争议地原有土地性质至今未经有关部门依法改变过。被告根据一九五九年航摄地图及调查笔录确认争议地为荒地、坟地，属国家所有证据不足，认定事实不清，适用法律、法规错误。被告对土地权属争议未依照原《中华人民共和国土地管理法》第十三条的规定处理，违反法定程序。遂依照《中华人民共和国行政诉讼法》第五十四条第（二）项第1、2、3、目的规定，判决撤销被告一九九六年六月十八日作出的《复函》，由被告对土地权属重新作出行政处理决定。",
+      "query_sha256": "8020847c5c415e898550bb24bd16796f3a5d6c7c55d4558678d5c3b2249d15d7",
+      "law_title": "中华人民共和国土地管理法",
+      "article_number": "第十三条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [
+          "土地管理法",
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国土地管理法",
+            "pattern": "book_title",
+            "families": [
+              "土地管理法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "eligible_but_ranked_below_top3",
+      "candidate_records": [
+        {
+          "record_id": "china-law:8271",
+          "law_title": "中华人民共和国土地管理法",
+          "article_number": "第十三条",
+          "similarity": 0.29050225019454956,
+          "bigram_overlap": 12,
+          "eligible_lexical": true,
+          "diagnostic_top100_rank": null,
+          "original_text": "农民集体所有和国家所有依法由农民集体使用的耕地、林地、草地，以及其他依法用于农业的土地，采取农村集体经济组织内部的家庭承包方式承包，不宜采取家庭承包方式的荒山、荒沟、荒丘、荒滩等，可以采取招标、拍卖、公开协商等方式承包，从事种植业、林业、畜牧业、渔业生产。家庭承包的耕地的承包期为三十年，草地的承包期为三十年至五十年，林地的承包期为三十年至七十年；耕地承包期届满后再延长三十年，草地、林地承包期届满后依法相应延长。\n国家所有依法用于农业的土地可以由单位或者个人承包经营，从事种植业、林业、畜牧业、渔业生产。\n发包方和承包方应当依法订立承包合同，约定双方的权利和义务。承包经营土地的单位和个人，有保护和按照承包合同约定的用途合理利用土地的义务。",
+          "chapter": "第二章 土地的所有权和使用权",
+          "section": null
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:1e2435f57a766d31717ff02b",
+      "query": "综上所述，依据《中华人民共和国行政诉讼法》第五十四条第（二）项第二目、第（三）项，《中华人民共和国行政复议法》第二条、第六条第（十一）项、第二十八条的规定，判决如下：一、撤销被告中华人民共和国卫生部卫法监复发[2001]29号《卫生部行政复议办公室通知》；",
+      "query_sha256": "d778a8af29c0185a0351da785dfbc17c17c4a9f4fe81e01b96744f390e2270eb",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第五十四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": null,
+        "families": [
+          "行政复议法",
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          },
+          {
+            "surface": "中华人民共和国行政复议法",
+            "pattern": "book_title",
+            "families": [
+              "行政复议法"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23247",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "similarity": 0.09582394361495972,
+          "bigram_overlap": 3,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "人民法院公开审理行政案件，但涉及国家秘密、个人隐私和法律另有规定的除外。\n涉及商业秘密的案件，当事人申请不公开审理的，可以不公开审理。",
+          "chapter": "第七章 审理和判决",
+          "section": "第一节 一般规定"
+        }
+      ]
+    },
+    {
+      "sample_id": "reverse:case:703df92b2884141bf872c12f",
+      "query": "　　祁阳县人民法院依照《中华人民共和国行政诉讼法》第五十四条第（二）项第三目的规定，判决如下：",
+      "query_sha256": "65cd98f0c201928f2f131240445ed2567c91df2b024f3af2c27181d943d804c0",
+      "law_title": "中华人民共和国行政诉讼法",
+      "article_number": "第五十四条",
+      "baseline_top10_rank": null,
+      "baseline_production_rank": null,
+      "status": "miss",
+      "literal_law_audit": {
+        "selected_family": "行政诉讼法",
+        "families": [
+          "行政诉讼法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国行政诉讼法",
+            "pattern": "book_title",
+            "families": [
+              "行政诉讼法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "query_explicitly_cites_expected_article": true,
+      "reason": "lexical_threshold_excluded",
+      "candidate_records": [
+        {
+          "record_id": "china-law:23247",
+          "law_title": "中华人民共和国行政诉讼法",
+          "article_number": "第五十四条",
+          "similarity": 0.11679491400718689,
+          "bigram_overlap": 5,
+          "eligible_lexical": false,
+          "diagnostic_top100_rank": null,
+          "original_text": "人民法院公开审理行政案件，但涉及国家秘密、个人隐私和法律另有规定的除外。\n涉及商业秘密的案件，当事人申请不公开审理的，可以不公开审理。",
+          "chapter": "第七章 审理和判决",
+          "section": "第一节 一般规定"
+        }
+      ]
+    }
+  ],
+  "top3_misses": 35,
+  "five_representatives": [
+    {
+      "sample_id": "RS-01",
+      "law_title": "保险法",
+      "article_number": "第十七条"
+    },
+    {
+      "sample_id": "RS-01",
+      "law_title": "民法典",
+      "article_number": "第一千一百六十五条"
+    },
+    {
+      "sample_id": "RS-04",
+      "law_title": "保险法",
+      "article_number": "第十七条"
+    },
+    {
+      "sample_id": "RS-01",
+      "law_title": "民法典",
+      "article_number": "第一千二百一十三条"
+    },
+    {
+      "sample_id": "RS-01",
+      "law_title": "道交解释",
+      "article_number": "第十二条"
+    }
+  ],
+  "limits": [
+    "Diagnostic top100 does not change frozen evaluation top10 or production top3.",
+    "Expected labels are used only in this diagnostic, never loaded by production ranking."
+  ],
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

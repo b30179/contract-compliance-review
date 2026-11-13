@@ -1,0 +1,18 @@
+{
+  "pid": 35896,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\scripts\\w33_runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W33\\diagnosis_r2_job",
+    "job",
+    "--",
+    "scripts/w33_diagnose.py",
+    "--out",
+    "docs/reports/evidence/W33/diagnosis_r2"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

@@ -1,0 +1,21 @@
+{
+  "pid": 26756,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w33_ranking_bench.py",
+    "--out",
+    "docs/reports/evidence/W33/rechecks/rrf",
+    "--modes",
+    "rrf",
+    "--semantic-index",
+    ".runtime/w30/semantic-full-20261112",
+    "--model-dir",
+    "D:/Yuki/models/w30-bge-small-zh-v1.5-int8"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 6670086144,
+    "load_percent": 60
+  }
+}
