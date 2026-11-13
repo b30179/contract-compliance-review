@@ -1,0 +1,2286 @@
+[
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-01",
+    "items": [
+      {
+        "article_number": "第一百三十五条",
+        "basis": "china-law:2076 @ clause[0,21); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2076",
+        "version": 1
+      },
+      {
+        "article_number": "第五十八条",
+        "basis": "china-law:1999 @ clause[0,21); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1999",
+        "version": 1
+      },
+      {
+        "article_number": "第一百三十六条",
+        "basis": "china-law:2077 @ clause[0,21); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "d34fd70acc4d96c25d1939cf3c280bbc411c4eded91ce1ff9aff05aeea34bf13",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2077",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "0d37d1f3eb53f96c35695b2b9a12ed4cd82b6586ae4f909a2c487d33a3435354",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "6625dbe88202889acd3546ce1e21be9346a04f391a90faa2639fd454ca82ca0f",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "77d1787876c205df1cdf7f91e06ad116687f29bfe6defd558666126c117566d7",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-01",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-01",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-02",
+    "items": [
+      {
+        "article_number": "第九条",
+        "basis": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50 @ clause[0,38); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "obligor": "不确定",
+        "record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+        "version": 1
+      },
+      {
+        "article_number": "第十八条",
+        "basis": "china-law:1959 @ clause[0,38); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1959",
+        "version": 1
+      },
+      {
+        "article_number": "第二十七条",
+        "basis": "china-law:1968 @ clause[0,38); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "7e2e8828116837a23a70b931d05993c3fe4b354e54a17006153be304458a71bf",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1968",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "8a0bd2cb1ba59da0fa8485ba35be0fedb6d5c53faa409a5f84c0466b3c5223c4",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "f4ca042c3928cfa6473fe095abf7d26211837227de86c122ca225acd809090b0",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "b20ff946b3267c0d774ae40945de4fb2bb62592cd39bb0a19a209c2a4688f4d5",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-02",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-02",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-03",
+    "items": [
+      {
+        "article_number": "第四十五条",
+        "basis": "china-law:1986 @ clause[0,35); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1986",
+        "version": 1
+      },
+      {
+        "article_number": "第四十三条",
+        "basis": "china-law:1984 @ clause[0,35); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1984",
+        "version": 1
+      },
+      {
+        "article_number": "第四十六条",
+        "basis": "china-law:1987 @ clause[0,35); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "19775dff4843afb7cd6454a20cec2f9eebe28be8807b7a8927df411541e9d7a2",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1987",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "333412a35b136153d2dc36b9f41b4d7a194b5df1d87e7683733a83567f28b78d",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "c015fa78caf8bd08381737b536485d1f42a56820e03aea683b65c96b9dff012a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "d1a90da8d58a305f2347595acdd524fd972624ced6fd29428d0775617673509d",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-03",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-03",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-04",
+    "items": [
+      {
+        "article_number": "第一百条",
+        "basis": "china-law:2041 @ clause[0,19); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2041",
+        "version": 1
+      },
+      {
+        "article_number": "第十六条",
+        "basis": "china-law:1957 @ clause[0,19); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1957",
+        "version": 1
+      },
+      {
+        "article_number": "第七十四条",
+        "basis": "china-law:2015 @ clause[0,19); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6bbf6bdf1500a82b6968999e8970acee1afc39a00c80d73ac0997a2d1d28a3ab",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2015",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "6ee41a40e33db76864e9713741f1c6fc73e4e85f394b3f41f1093e7f91d8c4d6",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "96aeecf5ce74c3320354f6724f6b68b98ad82966713011cfb4400a24a0f41d3e",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "b811c199c023a6abe8231508da507232791b35fa157ecf85e6cdc991f8714053",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-04",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-04",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-06",
+    "items": [
+      {
+        "article_number": "第六十五条",
+        "basis": "china-law:2006 @ clause[0,25); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2006",
+        "version": 1
+      },
+      {
+        "article_number": "第四十九条",
+        "basis": "china-law:1990 @ clause[0,25); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1990",
+        "version": 1
+      },
+      {
+        "article_number": "第六十条",
+        "basis": "china-law:2001 @ clause[0,25); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2001",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "e699b6a0e201fa26141764c6782a57ae5d75dc21141896ddd5829f907f8a21b2",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "36c8da624a86899f50c02e1d52fb13c0f38db1b7e39f9494571260a07ff28352",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "43ed9b1134090f81bb8abecea57ec910a69709d696bf86df2f1ec80d110e528a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-06",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-06",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-07",
+    "items": [
+      {
+        "article_number": "第一百二十九条",
+        "basis": "china-law:2070 @ clause[0,41); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2070",
+        "version": 1
+      },
+      {
+        "article_number": "第一百零三条",
+        "basis": "china-law:2044 @ clause[0,41); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2044",
+        "version": 1
+      },
+      {
+        "article_number": "第一百一十四条",
+        "basis": "china-law:2055 @ clause[0,41); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "39dadbb0d5553b422a62ea249d4377a7d6a60f7afea4d1c02adf75de613629f7",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2055",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "6647b334656b364d0c551898af5bae69cd001d80a581d45dda33445d2a1da6d1",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "d2994426ff3e27f3d054e213473d71b6bcb5e5cdff361e6949ca70f9fa0d3df6",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "fda01dc3acf25ef2726405ea337e08c7f5d07a06f39e822f7f46b906d9c8f8b8",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-07",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-07",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-09",
+    "items": [
+      {
+        "article_number": "第十四条",
+        "basis": "china-law:1955 @ clause[0,27); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1955",
+        "version": 1
+      },
+      {
+        "article_number": "第五十四条",
+        "basis": "china-law:1995 @ clause[0,27); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1995",
+        "version": 1
+      },
+      {
+        "article_number": "第十八条",
+        "basis": "china-law:1959 @ clause[0,27); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "0cf5f0278f4d6ddd577c38c8b19755abf9139da96be24c99ae46da4da23e33a3",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1959",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "cbb533e237e96a2718330a1b68511eb06b3545095ec49f0e088ffe7536fdb9a0",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "05b7c68ab8e01ab5b7426a9f936c39789382877962f6160625fa43277e7a2194",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "3ec39af1831671e9d1ea2da414e3a99d7f57eca310c0bc5ff51d582d2c9d5101",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-09",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-09",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-10",
+    "items": [
+      {
+        "article_number": "第十条",
+        "basis": "yuki-regulation:60e748ebfa4be2f77d0a7b340f541461 @ clause[0,26); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "obligor": "不确定",
+        "record_id": "yuki-regulation:60e748ebfa4be2f77d0a7b340f541461",
+        "version": 1
+      },
+      {
+        "article_number": "第六条",
+        "basis": "china-law:847 @ clause[0,26); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国人民警察法",
+        "obligor": "不确定",
+        "record_id": "china-law:847",
+        "version": 1
+      },
+      {
+        "article_number": "第五十四条",
+        "basis": "china-law:15721 @ clause[0,26); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国海上交通安全法",
+        "obligor": "不确定",
+        "record_id": "china-law:15721",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "ab221461005e516d9b36148461618157f586ab003d65e71dd4e0887c34ecc36a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "423a8711841f305943348b39d6578f4771e3be725b3bca4063ecb69315eddc3e",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "6bc3472bb3a9f366c6afc0a870538164b140cff7ed92e150d3406bbf86916625",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-10",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-10",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-11",
+    "items": [
+      {
+        "article_number": "第十七条",
+        "basis": "china-law:6565 @ clause[0,57); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国反电信网络诈骗法",
+        "obligor": "不确定",
+        "record_id": "china-law:6565",
+        "version": 1
+      },
+      {
+        "article_number": "第五十七条",
+        "basis": "china-law:10419 @ clause[0,57); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国广告法",
+        "obligor": "不确定",
+        "record_id": "china-law:10419",
+        "version": 1
+      },
+      {
+        "article_number": "第二十四条",
+        "basis": "china-law:23508 @ clause[0,57); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6858391096467c564505635f88e86c2c281c54b494755d47646c468ab2f5de30",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国证券法",
+        "obligor": "不确定",
+        "record_id": "china-law:23508",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "bed325d5cfb4a813998b3f85594b0721f4c16cde811f2dbe3a0df15dfa6543b9",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "73cf167a8b717451a4f9c786cd9b388f7de50ecaa0960a0c35666a5ff8d5d586",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "a4ecb04657c2e0691fec29f2cda1f7b281b4850b79166a087f45ab297a7f7a8d",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-11",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-11",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-12",
+    "items": [
+      {
+        "article_number": "第二十七条",
+        "basis": "china-law:583 @ clause[0,30); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国产品质量法",
+        "obligor": "不确定",
+        "record_id": "china-law:583",
+        "version": 1
+      },
+      {
+        "article_number": "第十八条",
+        "basis": "china-law:574 @ clause[0,30); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国产品质量法",
+        "obligor": "不确定",
+        "record_id": "china-law:574",
+        "version": 1
+      },
+      {
+        "article_number": "第二十二条",
+        "basis": "china-law:578 @ clause[0,30); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "6d342c339759ced94def5f1ff6ba79403bf854c95625f10ab1f699a0c7f1f5c7",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国产品质量法",
+        "obligor": "不确定",
+        "record_id": "china-law:578",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "ecc924a556313925afab91507723c2adc2a044dcb6e4265ca684304ee0b48e17",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "5be82b1f27b1093ed5d90efbe5fba48d4c5611410f5ebcc8ed17a14b9f6132a8",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "f7864a24be392b3fe136796d84a8703ae592d26010dffab5fc2ea2eb414c5eb8",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-12",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-12",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-13",
+    "items": [
+      {
+        "article_number": "第五十二条",
+        "basis": "china-law:3346 @ clause[0,44); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国关税法",
+        "obligor": "不确定",
+        "record_id": "china-law:3346",
+        "version": 1
+      },
+      {
+        "article_number": "第一百一十一条",
+        "basis": "china-law:10835 @ clause[0,44); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国慈善法",
+        "obligor": "不确定",
+        "record_id": "china-law:10835",
+        "version": 1
+      },
+      {
+        "article_number": "第一百一十七条",
+        "basis": "china-law:4517 @ clause[0,44); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "37110948d631252293bd9155f883bc5167ffb7a0fd2bc3ed866aea17a63b1f5e",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国刑事诉讼法",
+        "obligor": "不确定",
+        "record_id": "china-law:4517",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "e3188a553a47ad6da9c60026d7cfaa4c4059766c214f5e7cae8fc3355a6ed2e8",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "57b5ae04c47e679b1d70865bbbe75d79ac41b3401c7627bf8164a31e01481bc9",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "600c2cea5b94c7023054c0c8c127b59811624f60e980a9677d36c6ec29d22ade",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-13",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-13",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-14",
+    "items": [
+      {
+        "article_number": "第五百八十五条",
+        "basis": "china-law:13624 @ clause[0,83); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国民法典",
+        "obligor": "不确定",
+        "record_id": "china-law:13624",
+        "version": 1
+      },
+      {
+        "article_number": "第十二条",
+        "basis": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356 @ clause[0,83); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "侵害消费者权益行为处罚办法",
+        "obligor": "不确定",
+        "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+        "version": 1
+      },
+      {
+        "article_number": "第五百八十二条",
+        "basis": "china-law:13621 @ clause[0,83); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "59fdd077a6dbb92955689d22582acb398d1bacc514b803b60b35be6f283ed136",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国民法典",
+        "obligor": "不确定",
+        "record_id": "china-law:13621",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "c8ba029d9f69467f67ca7c39c149781549d0c16b82b76c7b32010f48ad552220",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "57570b774618ba0f2b1665df9211e618cad9c37d2ebd246573335b227b0b4c95",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "93ea1d47c666e080b19c1de321c47a2a0fd506a5e3b63b8af086f344f1eb9d6a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-14",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-14",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "B",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "B-RS-15",
+    "items": [
+      {
+        "article_number": "第一千一百零八条",
+        "basis": "china-law:19317 @ clause[0,106); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "78483578aaf048e9c1b990c50ba5d65d4bba08726833a7c3d5921863165a899e",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国生态环境法典",
+        "obligor": "不确定",
+        "record_id": "china-law:19317",
+        "version": 1
+      },
+      {
+        "article_number": "第一百八十条",
+        "basis": "china-law:18389 @ clause[0,106); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "78483578aaf048e9c1b990c50ba5d65d4bba08726833a7c3d5921863165a899e",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国生态环境法典",
+        "obligor": "不确定",
+        "record_id": "china-law:18389",
+        "version": 1
+      },
+      {
+        "article_number": "第七十四条",
+        "basis": "china-law:22937 @ clause[0,106); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "78483578aaf048e9c1b990c50ba5d65d4bba08726833a7c3d5921863165a899e",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国行政处罚法",
+        "obligor": "不确定",
+        "record_id": "china-law:22937",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "bef30658da78d88e98e69f111d07476cbf75bee4a6f6a4c939221cbf706aafe5",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "1da16c340a7af303cf7192693365d535d029c3dc38cd5bc78843270ce2b484bb",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "12b760113236af76b9b5d55413e2c5fd4a0e416366f2888a1b25bc435de9e9d6",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:B-RS-15",
+    "source": {
+      "file": "scripts/w12_risk_clause_bench.py",
+      "locator": "RS-15",
+      "sha256": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+    },
+    "uncovered_clauses": [],
+    "unit": "v2_clause",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "C",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "C-01",
+    "items": [
+      {
+        "article_number": "第三十七条",
+        "basis": "china-law:1978 @ clause[0,21); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "38527e43979167bcf4da21c5c8ef824700c07f4256a55869d05529f0e05887a0",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1978",
+        "version": 1
+      },
+      {
+        "article_number": "第三十六条",
+        "basis": "china-law:1977 @ clause[0,21); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "38527e43979167bcf4da21c5c8ef824700c07f4256a55869d05529f0e05887a0",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1977",
+        "version": 1
+      },
+      {
+        "article_number": "第六十一条",
+        "basis": "china-law:2002 @ clause[0,21); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "38527e43979167bcf4da21c5c8ef824700c07f4256a55869d05529f0e05887a0",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:2002",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "6a0365358937cbc2f0a1ad2b38ad9a783060c4959c6ac964ba649fa88c41ef8a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "3c2058d9228810139551a0d683b2202e747f7faa878393478e04584a9c352c4a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "05328bfe0f363b66517e211495223977746e4261cc3cb2c6a517b17c43bfd43b",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:C-01",
+    "source": {
+      "end": 7199,
+      "file": "D:\\Yuki\\logs\\policyterms\\caixin.pdf",
+      "section_title": "效力中止与恢复",
+      "sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af",
+      "start": 7178,
+      "text_frame": "v5_stripped_lines_lf",
+      "text_frame_sha256": "c6e68607a3856be4e3d338e7e8a63b63f453698c618274a0b3dc0d7a5511fc82"
+    },
+    "uncovered_clauses": [],
+    "unit": "false_positive_pin",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "C",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "C-02",
+    "items": [
+      {
+        "article_number": "第十七条",
+        "basis": "china-law:1958 @ clause[0,106); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "cbc1e3f067e5df65135665c4a5c9ec9a8a19862fc90bccc73107d78f05ac25d4",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国保险法",
+        "obligor": "不确定",
+        "record_id": "china-law:1958",
+        "version": 1
+      },
+      {
+        "article_number": "第十一条",
+        "basis": "yuki-regulation:e62466ffbeb49706775c9ce0224d42c6 @ clause[0,106); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "cbc1e3f067e5df65135665c4a5c9ec9a8a19862fc90bccc73107d78f05ac25d4",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "obligor": "不确定",
+        "record_id": "yuki-regulation:e62466ffbeb49706775c9ce0224d42c6",
+        "version": 1
+      },
+      {
+        "article_number": "第二百四十九条",
+        "basis": "china-law:16625 @ clause[0,106); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "cbc1e3f067e5df65135665c4a5c9ec9a8a19862fc90bccc73107d78f05ac25d4",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国海商法",
+        "obligor": "不确定",
+        "record_id": "china-law:16625",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "7d780fa27924731b2c9cb4ed3c976b319cef5241e098e8a367604d93c4de5e2a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "d632e7305cf0a8b0179168b7672be938094cec2d91ed5189b30a4cd48b94314c",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "05250ab85e839d2669410cff6b9bb2fbd5b384af7b0736be633f397e921ee460",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:C-02",
+    "source": {
+      "end": 7446,
+      "file": "D:\\Yuki\\logs\\policyterms\\caixin.pdf",
+      "section_title": "明确说明与如实告知",
+      "sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af",
+      "start": 7340,
+      "text_frame": "v5_compact_lines",
+      "text_frame_sha256": "a51ad78ee117d02ffdae76e347834e539aee81348fdb3d18c4e0163b531a4dbd"
+    },
+    "uncovered_clauses": [],
+    "unit": "false_positive_pin",
+    "version": 1
+  },
+  {
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": null
+    },
+    "dataset": "C",
+    "external_requests": 0,
+    "failed_calls": 3,
+    "fallback_count": 3,
+    "field_coverage": {
+      "condition": {
+        "determinate": 0,
+        "total": 3
+      },
+      "direction": {
+        "determinate": 0,
+        "total": 3
+      },
+      "obligor": {
+        "determinate": 0,
+        "total": 3
+      }
+    },
+    "human_review_status": "pending",
+    "id": "C-03",
+    "items": [
+      {
+        "article_number": "第五百六十条",
+        "basis": "china-law:13599 @ clause[0,39); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "56f156369092de0c5dd2ca226440c4a6032fdb7c90201be563f36e709f8c7165",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国民法典",
+        "obligor": "不确定",
+        "record_id": "china-law:13599",
+        "version": 1
+      },
+      {
+        "article_number": "第一百六十八条",
+        "basis": "china-law:16544 @ clause[0,39); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "56f156369092de0c5dd2ca226440c4a6032fdb7c90201be563f36e709f8c7165",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "中华人民共和国海商法",
+        "obligor": "不确定",
+        "record_id": "china-law:16544",
+        "version": 1
+      },
+      {
+        "article_number": "第十九条",
+        "basis": "yuki-regulation:b9272c945da491d6d79a0804147f3e7f @ clause[0,39); evidenceunavailable",
+        "clause_index": 0,
+        "clause_sha256": "56f156369092de0c5dd2ca226440c4a6032fdb7c90201be563f36e709f8c7165",
+        "condition": "不确定",
+        "direction": "不确定",
+        "evidence": "",
+        "law_title": "市政公用事业特许经营管理办法",
+        "obligor": "不确定",
+        "record_id": "yuki-regulation:b9272c945da491d6d79a0804147f3e7f",
+        "version": 1
+      }
+    ],
+    "notice": "方向标注相对承担主体，需人工核对；没有依据时保持不确定。",
+    "pair_count": 3,
+    "provenance": [
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "aa18b2c23cc99b85df618127c5b87f610449fb8864eb1f3e190bcbf08a3c751a",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "30ef28fffeb044a409045e3b98dc49cc81b116106d4067c8f1746f38a14bc426",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      },
+      {
+        "configured_actual_model": null,
+        "external_requests": 0,
+        "failed_calls": 1,
+        "fallback_count": 1,
+        "is_real_model_response": false,
+        "model": null,
+        "model_alias": "deepseek-flash",
+        "model_alias_is_mutable": true,
+        "origin": null,
+        "prompt_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "prompt_version": "W32-direction-1",
+        "provider_response_calls": 0,
+        "reason": "actual_model_pending",
+        "request_body_sha256": "a5fa719f4920639485f8dec40688828497da3f6fa3ec8bee358d004598a1a7ca",
+        "status": "fallback",
+        "synthetic_transport_calls": 0,
+        "system_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+        "temperature": 0.0
+      }
+    ],
+    "provider_response_calls": 0,
+    "review_id": "w32:C-03",
+    "source": {
+      "end": 5044,
+      "file": "docs\\reports\\W12_G_风险条款评测.md",
+      "original_scan_span": "pending; this is the preserved W12 source quotation",
+      "section_title": "真实扫描件交叉验证",
+      "sha256": "355bbf13b599a1573cc26d3a9030c6a74130dc21a0394468501d70a377cbb142",
+      "start": 5005,
+      "text_frame": "UTF8 report text"
+    },
+    "uncovered_clauses": [],
+    "unit": "false_positive_pin",
+    "version": 1
+  }
+]
