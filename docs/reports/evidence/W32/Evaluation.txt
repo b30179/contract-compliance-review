@@ -1,0 +1,11 @@
+RUN cache_replay
+{"phase": "replay", "out": "docs\\reports\\evidence\\W32\\cache_replay"}
+RUN faults
+{"phase": "faults", "out": "docs\\reports\\evidence\\W32\\faults"}
+RUN memory_slice_1
+{"phase": "slice", "out": "docs\\reports\\evidence\\W32\\memory_slice_1"}
+RUN memory_slice_2
+{"phase": "slice", "out": "docs\\reports\\evidence\\W32\\memory_slice_2"}
+RUN memory_slice_3
+{"phase": "slice", "out": "docs\\reports\\evidence\\W32\\memory_slice_3"}
+DONE

@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,sys,json
+root=Path.cwd();base=root/'docs/reports/evidence/W32';script='scripts/w32_direction_bench.py'
+inputs=str(base/'retrieved_pairs/paired_inputs.json')
+tasks=[('replay','cache_replay',[]),('faults','faults',[])]
+tasks += [('slice',f'memory_slice_{i//64+1}',['--offset',str(i),'--limit','64']) for i in range(0,192,64)]
+for phase,label,extra in tasks:
+    command=[sys.executable,'-B',script,'--phase',phase,'--inputs',inputs,'--out',str(base/label),*extra]
+    print('RUN',label,flush=True)
+    done=subprocess.run(command,cwd=root)
+    if done.returncode:raise SystemExit(done.returncode)
+print('DONE',flush=True)

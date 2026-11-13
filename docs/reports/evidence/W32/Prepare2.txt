@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w32_prepare_direction.py", line 180, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w32_prepare_direction.py", line 87, in main
+    with page.get_textpage() as textpage:raw.extend(l.replace('\r','').rstrip() for l in textpage.get_text_range().splitlines())
+TypeError: 'PdfTextPage' object does not support the context manager protocol

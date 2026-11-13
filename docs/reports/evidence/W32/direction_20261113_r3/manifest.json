@@ -1,0 +1,84 @@
+{
+  "as_of": "2026-11-01",
+  "input_files": [
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\caixin.pdf",
+      "sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af",
+      "pages": 15,
+      "included_in_v5": true
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\cpic.pdf",
+      "sha256": "578e752ec38588c410cce00c9c069d254a7b97159c05047e8d07078862431377",
+      "pages": 11,
+      "included_in_v5": true
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\junlong.pdf",
+      "sha256": "a162079d5a295fc9108d451d18d6d91a8be2ead5b97511d47e9c688d4233394c",
+      "pages": 1,
+      "included_in_v5": true
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\sunshine.pdf",
+      "sha256": "10bcfb512bcd845ccfe0890c9247caabf0a04cf403fed236d72fb9d11ff23615",
+      "pages": 15,
+      "included_in_v5": false
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\tongfang.pdf",
+      "sha256": "e802ff6b47593f3143b944a16028643d8f7623ee9ba3e98f29bf16bf7ff37f4e",
+      "pages": 12,
+      "included_in_v5": true
+    }
+  ],
+  "input_pages": 54,
+  "included_pages": 39,
+  "v5_summary": {
+    "documents": 4,
+    "exempt_sections": 5,
+    "exempt_blocks": 34,
+    "current_hit_exempt_sections": 2,
+    "v2_hit_exempt_sections": 0,
+    "v4_hit_exempt_sections": 3,
+    "control_sections": 112,
+    "current_hit_control_sections": 2,
+    "v2_hit_control_sections": 9,
+    "v4_hit_control_sections": 12,
+    "section_recall_current": 0.4,
+    "section_recall_v4": 0.6,
+    "section_fp_rate_v4": 0.1071
+  },
+  "counts": {
+    "A": 146,
+    "B": 13,
+    "C": 3,
+    "D": 30
+  },
+  "D_sources": {
+    "v2": 10,
+    "v3_exemption": 10,
+    "v3_control": 10
+  },
+  "samples_sha256": "bfa72e997c13d68f8a98c036e3601706b03eea388b42e63ffe3a82fe75cfcc08",
+  "location_sha256": "6161a135e535f6aeac4f66a9dc6e35e94de695ca4cc53336af2f4a43fb69133c",
+  "human_reviewed": 0,
+  "human_accuracy": null,
+  "human_baseline_status": "pending",
+  "original_v2_samples_unchanged": true,
+  "C_current_rule_hits": {
+    "C-01": [],
+    "C-02": [],
+    "C-03": []
+  },
+  "sources": {
+    "D:\\Yuki\\scripts\\_policy_terms_eval5_20261106.py": "b0b26a357cfd30cf214e6c3d27e3acd0550ae9d58bf383bc50818a46e91a7b0a",
+    "docs\\reports\\evidence\\W12\\policy_terms_20261106\\policy_terms_eval_v5.json": "1dc398dd9629b43e440f3b5f7a08b0443f1b50842d81a31984bb5900c7802721",
+    "scripts/w12_risk_clause_bench.py": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9"
+  },
+  "limits": [
+    "No human fields populated; authority labels retained only as upstream source fields, not direction labels.",
+    "D overlaps the allowed existing A/B source pools and is not an independent holdout.",
+    "C-03 is anchored to the W12 report quote; original scan-coordinate validation remains pending."
+  ]
+}

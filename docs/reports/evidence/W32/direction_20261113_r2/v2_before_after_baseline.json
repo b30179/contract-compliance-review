@@ -1,0 +1,23 @@
+{
+  "historical_zero_line_satisfied": false,
+  "current_rules": {
+    "rule_ids": [
+      "R-OLD-CONTRACT-LAW",
+      "R-ABSOLUTE-EXEMPTION",
+      "R-UNILATERAL-DISCRETION",
+      "R-DAILY-PENALTY",
+      "R-TEMPLATE-BLANK"
+    ],
+    "A": {
+      "detected": 4,
+      "total": 8
+    },
+    "B": {
+      "detected": 1,
+      "total": 5
+    },
+    "note": "只报检出率：样本全部为被认定有问题的条款，缺足量负样本，不报精确率。",
+    "recall_all": 0.3846
+  },
+  "source_scope": "existing W21/W24 rule implementation, unchanged by W32"
+}

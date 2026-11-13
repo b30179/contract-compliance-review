@@ -1,0 +1,111 @@
+{
+  "Prepare2": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_prepare_direction.py",
+      "--out",
+      "docs/reports/evidence/W32/direction_20261113_r2"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 6.562
+  },
+  "Prepare3": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_prepare_direction.py",
+      "--out",
+      "docs/reports/evidence/W32/direction_20261113_r3"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 7.35
+  },
+  "Pilot": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_direction_bench.py",
+      "--phase",
+      "retrieve",
+      "--samples",
+      "docs/reports/evidence/W32/direction_20261113_r3/samples.json",
+      "--limit",
+      "48",
+      "--out",
+      "docs/reports/evidence/W32/retrieval_pilot"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 37.874
+  },
+  "Full_pairs": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_direction_bench.py",
+      "--phase",
+      "retrieve",
+      "--samples",
+      "docs/reports/evidence/W32/direction_20261113_r3/samples.json",
+      "--out",
+      "docs/reports/evidence/W32/retrieved_pairs"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 39.04
+  },
+  "Evaluation": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "D:/Yuki/logs/w32_20261113/run_evaluation.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 32.392
+  },
+  "Retrieval_gates": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_retrieval_gate.py",
+      "--out",
+      "docs/reports/evidence/W32/retrieval_gates"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 64.351
+  },
+  "Product": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_product_probe.py"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 104.74
+  },
+  "Interface_audit": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_audit_direction.py",
+      "--baseline",
+      "D:/Yuki/logs/w32_20261113/start.json",
+      "--out",
+      "docs/reports/evidence/W32/interface_audit"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 49.072
+  },
+  "Strict_audit": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w32_audit_direction.py",
+      "--baseline",
+      "D:/Yuki/logs/w32_20261113/start.json",
+      "--out",
+      "docs/reports/evidence/W32/interface_audit_final"
+    ],
+    "exit_code": 1,
+    "wall_seconds": 26.042
+  }
+}
