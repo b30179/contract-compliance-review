@@ -1,0 +1,17 @@
+现行规则：A 0/8，B 1/5，合计 1/13
+拟新增规则：A 6/8，B 4/5
+对照样本拟新增误报： 无
+  RS-01[A] 现=False 拟=['R-INSURANCE-EXEMPTION'] 
+  RS-02[A] 现=False 拟=['R-INSURANCE-EXEMPTION'] 
+  RS-03[A] 现=False 拟=['R-INSURANCE-EXEMPTION'] 
+  RS-04[A] 现=False 拟=['R-INSURANCE-EXEMPTION'] 
+  RS-06[A] 现=False 拟=[] 
+  RS-07[A] 现=False 拟=['R-INSURANCE-EXEMPTION'] 
+  RS-08[A] 现=False 拟=[] (不计入统计)
+  RS-09[A] 现=False 拟=['R-INSURANCE-EXEMPTION'] 
+  RS-10[A] 现=False 拟=[] 
+  RS-11[B] 现=False 拟=[] 
+  RS-12[B] 现=True 拟=['R-UNFAIR-FORMAT-TERM'] 
+  RS-13[B] 现=False 拟=['R-UNFAIR-FORMAT-TERM'] 
+  RS-14[B] 现=False 拟=['R-UNFAIR-FORMAT-TERM'] 
+  RS-15[B] 现=False 拟=['R-UNFAIR-FORMAT-TERM'] 

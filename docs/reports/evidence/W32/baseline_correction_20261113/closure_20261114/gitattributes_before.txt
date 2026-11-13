@@ -1,0 +1,45 @@
+# Preserve locked upstream font/license/manifest bytes across Windows checkouts.
+docs/design/components/fonts/* -text
+# These W5 artifacts carry byte-level hashes and must survive checkout verbatim.
+docs/reports/evidence/W5/** -text
+docs/reports/W5* -text
+scripts/w5_family_split.py -text
+scripts/w5_gold_tools.py -text
+docs/reports/evidence/W7/** -text
+docs/reports/W7* -text
+scripts/w7_ocr_benchmark.py -text
+docs/reports/evidence/W8/** -text
+docs/reports/W8* -text
+docs/reports/evidence/W9/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/reports/W9* -text
+docs/reports/evidence/W12/** -text
+docs/reports/W12* -text
+
+# W16 regression logs and new notification evidence retain the hashed bytes.
+docs/reports/evidence/W16/baseline_20261108/pytest.txt -text
+docs/reports/evidence/W16/*_pytest_20261108/pytest.txt -text
+docs/reports/evidence/W16/notification_status_20261108/** -text
+
+# Preserve W17 receipts and their raw-output hashes.
+docs/reports/evidence/W17/** -text
+
+# Preserve W18 raw receipts.
+docs/reports/evidence/W18/** -text -whitespace
+
+# Preserve W19 hashed receipts and raw validation logs.
+docs/reports/evidence/W19/** -text -whitespace
+
+# Preserve W20 evidence and validation receipts as written.
+docs/reports/evidence/W20/** -text -whitespace
+
+# Preserve W21 validation receipts as written.
+docs/reports/evidence/W21/** -text
+
+# Preserve W27 gate corpus fingerprints and receipts as written.
+docs/reports/evidence/W27/** -text -whitespace
+
+# Preserve W28 retrieval and ingest evidence as recorded.
+docs/reports/evidence/W28/** -text -whitespace
+
+# Preserve W29 evidence and the byte hashes used by the retrieval gate.
+docs/reports/evidence/W29/** -text -whitespace

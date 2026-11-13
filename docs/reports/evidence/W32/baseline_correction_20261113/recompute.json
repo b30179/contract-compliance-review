@@ -1,0 +1,153 @@
+{
+  "as_of": "2026-11-01",
+  "versions": {
+    "archived": {
+      "source_commit": "82ddbcd8cb7fff2cf2e282ef07a58fd4ec8b46e4",
+      "rule_git_blob_sha256": "f9495c1f669f21727a9538237ee4b9595080f319f91ec0d38fe67fd27fa4cedf",
+      "v2": {
+        "rule_ids": [
+          "R-OLD-CONTRACT-LAW",
+          "R-ABSOLUTE-EXEMPTION",
+          "R-UNILATERAL-DISCRETION",
+          "R-DAILY-PENALTY",
+          "R-TEMPLATE-BLANK"
+        ],
+        "A": {
+          "detected": 0,
+          "total": 8
+        },
+        "B": {
+          "detected": 0,
+          "total": 5
+        },
+        "note": "只报检出率：样本全部为被认定有问题的条款，缺足量负样本，不报精确率。",
+        "recall_all": 0.0
+      },
+      "contrast_hits": {
+        "CT-01": [],
+        "CT-02": [],
+        "CT-03": [],
+        "CT-04": [],
+        "CT-05": [],
+        "CT-06": []
+      },
+      "v5": {
+        "documents": 4,
+        "exempt_sections": 5,
+        "exempt_blocks": 34,
+        "current_hit_exempt_sections": 0,
+        "v2_hit_exempt_sections": 0,
+        "v4_hit_exempt_sections": 3,
+        "control_sections": 112,
+        "current_hit_control_sections": 0,
+        "v2_hit_control_sections": 9,
+        "v4_hit_control_sections": 12,
+        "section_recall_current": 0.0,
+        "section_recall_v4": 0.6,
+        "section_fp_rate_v4": 0.1071
+      }
+    },
+    "w20": {
+      "source_commit": "7038fc97fd7e1fce23c9c1c4cc99ac5b8651dea5",
+      "rule_git_blob_sha256": "c9b71b5423a9f83992f06e9261a60e2ea0ab770e9afd22154d499c5e8c855c07",
+      "v2": {
+        "rule_ids": [
+          "R-OLD-CONTRACT-LAW",
+          "R-ABSOLUTE-EXEMPTION",
+          "R-UNILATERAL-DISCRETION",
+          "R-DAILY-PENALTY",
+          "R-TEMPLATE-BLANK"
+        ],
+        "A": {
+          "detected": 0,
+          "total": 8
+        },
+        "B": {
+          "detected": 1,
+          "total": 5
+        },
+        "note": "只报检出率：样本全部为被认定有问题的条款，缺足量负样本，不报精确率。",
+        "recall_all": 0.0769
+      },
+      "contrast_hits": {
+        "CT-01": [],
+        "CT-02": [],
+        "CT-03": [],
+        "CT-04": [],
+        "CT-05": [],
+        "CT-06": []
+      }
+    },
+    "current": {
+      "source_commit": "92e059b6e07a477f8f241eaae53cd255db14f82a",
+      "rule_git_blob_sha256": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9",
+      "v2": {
+        "rule_ids": [
+          "R-OLD-CONTRACT-LAW",
+          "R-ABSOLUTE-EXEMPTION",
+          "R-UNILATERAL-DISCRETION",
+          "R-DAILY-PENALTY",
+          "R-TEMPLATE-BLANK"
+        ],
+        "A": {
+          "detected": 4,
+          "total": 8
+        },
+        "B": {
+          "detected": 1,
+          "total": 5
+        },
+        "note": "只报检出率：样本全部为被认定有问题的条款，缺足量负样本，不报精确率。",
+        "recall_all": 0.3846
+      },
+      "contrast_hits": {
+        "CT-01": [],
+        "CT-02": [],
+        "CT-03": [],
+        "CT-04": [],
+        "CT-05": [],
+        "CT-06": []
+      },
+      "v5": {
+        "documents": 4,
+        "exempt_sections": 5,
+        "exempt_blocks": 34,
+        "current_hit_exempt_sections": 2,
+        "v2_hit_exempt_sections": 0,
+        "v4_hit_exempt_sections": 3,
+        "control_sections": 112,
+        "current_hit_control_sections": 2,
+        "v2_hit_control_sections": 9,
+        "v4_hit_control_sections": 12,
+        "section_recall_current": 0.4,
+        "section_recall_v4": 0.6,
+        "section_fp_rate_v4": 0.1071
+      }
+    }
+  },
+  "checks": {
+    "archived_v2_matches_original": true,
+    "archived_v5_matches_original": true,
+    "current_v2_matches_w32_r3": true,
+    "current_v5_matches_w32_r3": true,
+    "w20_bridge_matches": true,
+    "contrasts_all_zero": true
+  },
+  "current_rule_source_sha256": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9",
+  "sources": {
+    "scripts/w12_risk_clause_bench.py": "2b3c566762508451736df7a290f6016de3523218054b6571c961e07c25e428a9",
+    "docs/reports/evidence/W12/risk_clauses_20261106/risk_clause_bench_v2.json": "2bcad0448190f7fd3d2e035d4bd31b0e5bf23adb35295ab8cf1a292f28ea9d34",
+    "docs/reports/evidence/W12/policy_terms_20261106/policy_terms_eval_v5.json": "1dc398dd9629b43e440f3b5f7a08b0443f1b50842d81a31984bb5900c7802721"
+  },
+  "legacy_v5_script": "D:\\Yuki\\scripts\\_policy_terms_eval5_20261106.py",
+  "legacy_v5_script_sha256": "b0b26a357cfd30cf214e6c3d27e3acd0550ae9d58bf383bc50818a46e91a7b0a",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "index_builds": 0,
+  "peak_memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 268455936,
+    "peak_commit_bytes": 1004175360
+  }
+}

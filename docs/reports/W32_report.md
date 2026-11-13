@@ -1,6 +1,8 @@
 # W32 按§7十二项回报（2026-11-13）
 
-方向接口、产品落点与离线验证已交付；**不宣称全部硬门禁通过**。任务书的历史零命中线与开工前现行规则不一致，严格审计退出码1。真实方向缓存与双人标注均缺失，按主人明确回复保留pending；未调用provider，未push。
+2026-11-14收尾：最新审计的`current_baseline_passed=true`、`historical_zero_reproduced=true`，退出码0；方向效果仍pending。两个键独立判定，旧收据与归档栏均保留。
+
+方向接口、产品落点与离线验证已交付。2026-11-13补充指令已授权改正基线参照版本：**现行基线与接口严格审计均通过，退出码0**；历史零线及首轮退出码1的证据仍保留。真实方向缓存与双人标注均缺失，按主人明确回复保留pending；未调用provider，未push。
 
 ## 1. HEAD、提交、diff与任务书摘要
 
@@ -8,6 +10,7 @@
 - 评测提交 `41ecdedf79c81ff6ecce5d5906ce228fb5e24c46`：72文件，36858插入；四组素材、真实候选、回放、故障、严格基线差异、浏览器/内存证据。
 - 最终受测HEAD `41ecdedf79c81ff6ecce5d5906ce228fb5e24c46`；测试前后HEAD/源码相同。随后只提交本报告及最终审计清单，最终归档HEAD见交付回复和Git日志，避免伪造报告自身提交hash。
 - 实际起点为1f71c906（W32指令新增提交），代码基线为9ec5f84；不是任务书中的648ba314。
+- 基线补充起点 `92e059b6e07a477f8f241eaae53cd255db14f82a`；11-13补充当时只调整审计参照版本、说明与证据，未另作提交；11-14收尾将这批改动一并提交。原W32三笔提交记录保留。
 [docs/plans/毕设-W32-Codex-开工指令-2026-11-13.md](../plans/毕设-W32-Codex-开工指令-2026-11-13.md) — SHA256 `418c3c19569cc7f7a97829dcb5493f4aa136006ee23d712b742ccd95f0059348`
 
 [docs/reports/evidence/W32/final_validation/checks.json](evidence/W32/final_validation/checks.json) — SHA256 `8c9c13fa0dc4bf5ff2a033773426064f750ec7c41f04cece1bcbb718bb89e67d`
@@ -19,7 +22,7 @@
 | README.md | `42ac152127cd93b31b493ea0f3fdf85991c731f13cc073d686c9fc79f4182128` | 说明产品入口与真实方向效果仍待核验。 |
 | docs/reports/W32_direction_README.md | `60d96f849c1118b2f5b7ee11f49eea63d01ee98ef36af56bdaadcb64f61c6afd` | 复跑、缓存导入、坐标系、人工双人流程与边界说明。 |
 | docs/reports/W32_plan.md | `c49a6da71ebad765297c3f2d0a7d0384bbf12b2bf44c0d6048382e820688ff26` | 记录开工约束、主人澄清与缺失事实的pending处理。 |
-| scripts/w32_audit_direction.py | `4d338fe129a7857100e3faa1991507c9e448c110ecf5ab64e1b7cd75f8607a02` | 独立schema/原文/空人工列/保护字节审计，历史硬线未达返回1。 |
+| scripts/w32_audit_direction.py | `5de976398ae52f7c98bf7c540267378cf662b7927cf32b67bf9e5423df1f6e8b` | 独立核验现行基线、归档零线复现及整份原件相等，继续审计schema、原文、人工空列和保护字节。 |
 | scripts/w32_direction_bench.py | `f611c84d650013cc8b81fcd99481a362a47172d3004f206aee42b1baab646248` | 现有候选物化、两遍缓存回放、故障注入、CSV和逐片测量。 |
 | scripts/w32_direction_cache.py | `4c3bb813a583ebf5b9906f113da56707d126a6206cb36b853aef88786a606463` | 只导入已录制且与模板/候选绑定的响应，不发provider请求。 |
 | scripts/w32_prepare_direction.py | `520f5b667cd4003181f89a850e828b06b424dcc2577c5a07364a44af3681b69e` | 复用既有v5抽取，定位A/B/C/D原文，保留历史差异与空人工基准。 |
@@ -110,7 +113,7 @@ prompt_version=`W32-direction-1`；prompt_sha256/system_sha256=`bf4e97eea1d832da
 合计fallback_count=4、failed_calls=4；4种全部回退。MockTransport只是进程内协议测试，provider_response_calls=0、external_requests=0。拒答/schema/非JSON不洗白继续使用。批量回放中的561次failed_calls是缺少可用缓存的候选对数，不是561次HTTP调用。
 [docs/reports/evidence/W32/faults/faults.json](evidence/W32/faults/faults.json) — SHA256 `17be0f14e2c09a0269ac7a79e082766132b1b264594f4cc395ef648df082df11`
 
-[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+[docs/reports/evidence/W32/baseline_correction_20261113/strict_audit/checks.json](evidence/W32/baseline_correction_20261113/strict_audit/checks.json) — SHA256 `5790a4c7e0dde421d0f977ac5247497beb6812299e8bc6f306bca34ebe44ddd2`
 
 ## 7. A组：块级与章节级分开报
 
@@ -121,7 +124,7 @@ prompt_version=`W32-direction-1`；prompt_sha256/system_sha256=`bf4e97eea1d832da
 
 无候选单元：["A-junlong-001-08", "A-cpic-007-00", "A-cpic-009-00"]。它们未输出方向，不计作中性。计入4份39页，完整输入5份54页，sunshine未参与v5章节分母。每块/章节的原文、章节标题、声明坐标系与偏移在samples中；人工基准null。
 
-当前v5原规则章节命中2/5、对照命中2/112；历史W12归档是0/5、0/112。本轮规则源未改，前后输出相同；历史零线仍判未达。草案v4仍3/5、12/112，所有12个对照命中都完整保留。
+当前v5原规则章节命中2/5、对照命中2/112；历史W12归档是0/5、0/112。本轮规则源未改，前后输出相同；首轮按历史零线记录未达；本次补充已改为现行等值基线验收，两栏数字均保留。草案v4仍3/5、12/112，所有12个对照命中都完整保留。
 [docs/reports/evidence/W32/direction_20261113_r3/samples.json](evidence/W32/direction_20261113_r3/samples.json) — SHA256 `bfa72e997c13d68f8a98c036e3601706b03eea388b42e63ffe3a82fe75cfcc08`
 
 [docs/reports/evidence/W32/direction_20261113_r3/manifest.json](evidence/W32/direction_20261113_r3/manifest.json) — SHA256 `0c6e6aa601bb46ff49c1d05936b41ae799c614db3d371905846e681da90822fb`
@@ -148,7 +151,7 @@ B保留原13条及clause_quote/risk_types/verdict/basis，RS-08继续不计。39
 C-01/02是原PDF声明文本坐标系的精确片段；C-03精确锚定W12报告引文，原始扫描坐标仍pending。三句现行规则0命中由当前evaluate_rules实跑证明。另一方面完整v2当前为A4/8、B1/5，recall_all=0.3846；不能把W12的历史0/13写成当前结果。
 [docs/reports/evidence/W32/direction_20261113_r3/v2_before_after_baseline.json](evidence/W32/direction_20261113_r3/v2_before_after_baseline.json) — SHA256 `33638aef3ed309bdffea2a5c6de4fa11ecedea9baf146bed5d1fbc6f77e63290`
 
-[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+[docs/reports/evidence/W32/baseline_correction_20261113/strict_audit/checks.json](evidence/W32/baseline_correction_20261113/strict_audit/checks.json) — SHA256 `5790a4c7e0dde421d0f977ac5247497beb6812299e8bc6f306bca34ebe44ddd2`
 
 ## 9. D组、人工流程与空白抽检表
 
@@ -179,7 +182,7 @@ D=30条，来源分布{"v2": 10, "v3_exemption": 10, "v3_control": 10}；方向�
 
 独立集frozen退出码关联同模式/同源码gold收据；独立108对另外核验冻结身份和自己的精确下限。55/108期望、缺失9/42均保留；未改阈值、top_k、as_of或默认lexical。
 
-最终回归：**1210 passed, 268 subtests passed in 428.01s (0:07:08)**，failed/errors/skipped/xfail/xpass均0。number_gate={"total": 43, "matches": 41, "mismatches": 0, "withdrawn": 2}。开工前为1180/268；本轮新增30项测试。
+W32首轮最终回归（受测41ecded）：**1210 passed, 268 subtests passed in 428.01s (0:07:08)**，failed/errors/skipped/xfail/xpass均0。number_gate={"total": 43, "matches": 41, "mismatches": 0, "withdrawn": 2}。开工前为1180/268；本轮新增30项测试。
 [docs/reports/evidence/W32/final_validation/checks.json](evidence/W32/final_validation/checks.json) — SHA256 `8c9c13fa0dc4bf5ff2a033773426064f750ec7c41f04cece1bcbb718bb89e67d`
 
 [docs/reports/evidence/W32/final_validation/pytest.txt](evidence/W32/final_validation/pytest.txt) — SHA256 `04bd7924d52719b5f7c6158e3580f9f66bfd2b74a21c28bb9da210d2201f6409`
@@ -187,7 +190,7 @@ D=30条，来源分布{"v2": 10, "v3_exemption": 10, "v3_control": 10}；方向�
 [docs/reports/evidence/W32/final_validation/numbers.json](evidence/W32/final_validation/numbers.json) — SHA256 `7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912`
 
 307份受测源码前后完全相同，240份保护文件和外部PDF/脚本原件前后相同；RULES、RISK_SCALE、evaluate_rules、TRIGGERS、extract_obligation_candidates段落摘要及192单元定位输出逐字段相等。旧账本原文件和目录文件集合均不变，没有创建第5槽或重置额度。
-[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+[docs/reports/evidence/W32/baseline_correction_20261113/strict_audit/checks.json](evidence/W32/baseline_correction_20261113/strict_audit/checks.json) — SHA256 `5790a4c7e0dde421d0f977ac5247497beb6812299e8bc6f306bca34ebe44ddd2`
 
 [docs/reports/evidence/W32/final_validation/boundaries.json](evidence/W32/final_validation/boundaries.json) — SHA256 `063dc2f54e5239e1937fe4d939ec0c03988c7ab14236fd1388d5e0ee18cb7e7a`
 
@@ -220,15 +223,93 @@ D=30条，来源分布{"v2": 10, "v3_exemption": 10, "v3_control": 10}；方向�
 
 ## 12. 未达、pending、任务书新增差异与下一步
 
-**硬门禁未达**：任务书引用的历史v2 0/13及v3 0/5、0/112已经在开工前不成立。当前源码是在W21/W24已有授权改动后的版本，实跑A4/8、B1/5和v3 2/5、对照2/112；本轮未改规则且前后相等。严格审计如实退出1，没有放宽零线或隐藏这些命中。
+**首轮门禁记录（保留历史）**：原任务书把11月6日归档v2 0/13及v3 0/5、0/112用作现行零线，首轮严格审计因此如实退出1。补充指令现已确认参照版本错误，授权以现行A4/8、B1/5和v3 2/5、对照2/112精确验收；更正后退出0。本轮未改任何规则、检索或排序实现，也没有隐藏2/112的现行对照误报。
 
 **待验/目标未完成**：实际模型名、真实方向录制缓存、人工三字段基准、双人抽检与仲裁均pending（主人确认暂无）；不能证明C组三句的模型方向已判对，也不能计算方向准确率。当前561/561最终输出符合schema且无新增定性字段，只证明接口/绑定/回退，不证明模型有效性。没有自设事后准确率目标。
 
 §0.3新增不一致：实际HEAD还多了W32指令提交1f71c906；v2/v5“现行零命中”把W12历史和W21/W24现行版本混用；题面对“我们不承担保险责任”的受益方向解释不能替代人工标注，direction严格相对obligor；C-03只有W12报告引文坐标已核，原扫描坐标待核。其余54/39页、34块/112章节、12个草案v4对照命中等分母已复核并分开报告。
 
-下一步先由任务书维护方确认历史零线与现行规则版本的关系；再提供新prompt的真实录制响应，或另行单独授权并使用独立账本录制，完成真实双人标注后评价方向。当前接口支持只读缓存导入，但不自动发调用。旧规则/检索/报告与预算保持，本轮不启动下一阶段、不push。
-[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+基线版本关系已由本次补充指令确认。后续仍需提供新prompt的真实录制响应，或另行单独授权并使用独立账本录制，完成真实双人标注后评价方向。当前接口支持只读缓存导入，但不自动发调用。旧规则/检索/业务报告与预算保持，本轮不启动下一阶段、不push。
+[docs/reports/evidence/W32/baseline_correction_20261113/strict_audit/checks.json](evidence/W32/baseline_correction_20261113/strict_audit/checks.json) — SHA256 `5790a4c7e0dde421d0f977ac5247497beb6812299e8bc6f306bca34ebe44ddd2`
 
 [docs/reports/evidence/W32/executions.json](evidence/W32/executions.json) — SHA256 `f8b99dcb2de29d17db627fc0e6dcbdaeccc0657a6fa396375e14b6cef7212440`
 
 [docs/reports/evidence/W32/start.json](evidence/W32/start.json) — SHA256 `44ca15a577a5be4e74d72000034487fca3aa8e9fa1882daaaece29aef7963ce8`
+
+
+### §0.3 差异表追加：基线参照版本更正
+
+| 原任务书 §0 / §4.4 | 新增确认的不一致 | 本次处理 |
+| --- | --- | --- |
+| 将v2 0/8＋0/5、v3 0/5、对照0/112作为“现行”基线 | 这些数来自2026-11-06的82ddbcd归档；规则已于11-09的W20/W21及11-10的W24合法改宽。现行v2为4/8＋1/5、recall 0.3846；v3为2/5，对照误报2/112 | 按主人本次补充授权，两栏并列保留；审计精确核对现行计数及分母，不改规则、不改样本、不降低检索或回归门槛 |
+| 严格审计的基线判据 | 从“等于2026-11-06归档零线”改为“等于owner-approved现行口径” | 历史归档数字保留在baseline_comparison.archived_20261106；11-14将current_baseline_passed与historical_zero_reproduced拆开独立核验，方向效果仍pending |
+
+| 指标 | 11-06归档（82ddbcd） | 现行（W21＋W24） |
+| --- | --- | --- |
+| v2 A / B / recall_all | 0/8；0/5；0.0 | 4/8；1/5；0.3846 |
+| v3 / v5免责章节命中 | 0/5 | 2/5 |
+| v3 / v5对照章节误报 | 0/112 | 2/112 |
+
+11-13补充阶段曾沿用`historical_zero_lines_passed`表示现行基线，存在键名与语义不一致；该旧收据按日期保留。11-14收尾已取消这个复用键，改为`current_baseline_passed`与`historical_zero_reproduced`两个独立结果，后者同时要求归档零线计数正确且完整JSON与W12原件逐项相同。`baseline_comparison`持续保留归档和现行两栏。此前10个计数/分母反例及本次19项拆键检查均留证，不把基线通过当作方向效果验证。
+
+首轮`final_validation/`与`delivery_manifest.json`继续记录41ecded及原交付版本；当前补充证据单列在`baseline_correction_20261113/`。首轮完整报告也已复制保留，防止混淆版本。
+
+[docs/reports/evidence/W32/baseline_correction_20261113.md](evidence/W32/baseline_correction_20261113.md) — SHA256 `8fd1c28e4c3a320677af93091d79baf15bf270dbceab34fc2718ba821c7144be`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/recompute.json](evidence/W32/baseline_correction_20261113/recompute.json) — SHA256 `42ca0126ff7f7ddb9cb6e17d95d19f59609eb244a77c9c41cb212ce496ef5ba1`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/gate_contract_checks.json](evidence/W32/baseline_correction_20261113/gate_contract_checks.json) — SHA256 `4a076d04ad8c2ef7ca8266cf63cce4d189ce5dae4d3b28edbdecc655a632ad4f`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/Strict_audit.txt](evidence/W32/baseline_correction_20261113/Strict_audit.txt) — SHA256 `1495582c71f4e4d9e0d94f16fb09be3e2e1308591b3b25a56d2a0f723ce4a629`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/strict_audit/checks.json](evidence/W32/baseline_correction_20261113/strict_audit/checks.json) — SHA256 `5790a4c7e0dde421d0f977ac5247497beb6812299e8bc6f306bca34ebe44ddd2`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/Strict_audit_before.txt](evidence/W32/baseline_correction_20261113/Strict_audit_before.txt) — SHA256 `c31843188edccb3042bf87a3ef4126a6e3571b2df2cd517fe7d17a6943358080`
+
+[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/W32_report_before.md](evidence/W32/baseline_correction_20261113/W32_report_before.md) — SHA256 `c4d4fd68a766b7b8c35ce6102f9bcc19b4e8603ba2831695ff42b01e1f8f55d0`
+
+### 补充口径后的四行复跑结果
+
+| 项目 | 本次实跑 |
+| --- | --- |
+| pytest | 1210 passed, 268 subtests passed in 318.55s (0:05:18)；failed/errors/skipped/xfail/xpass均0 |
+| number_gate | total 43 / matches 41 / mismatches 0 / withdrawn 2 |
+| gold（prior_law） | coverage 46/55；hit@1/3/5/10 8/11/11/14；recall 8/46；11/46；11/46；14/46；MRR 0.21141304347826087；production hit@3 11；self 6/6；regressions []；frozen exit 0 |
+| independent（prior_law） | coverage 66/108；hit@1/3/5/10 30/38/39/41；recall 30/66；38/66；39/66；41/66；MRR 0.5200757575757576；production hit@3 38；self 6/6；regressions []；frozen exit 0 |
+
+240份保护文件逐字节相同，保护索引、旧账本及W31证据目录的文件集合也完全相同；307份应用/脚本/测试源码中仅审计脚本按本补充要求修改，各次验证期间所有源码不变。除明确要求更新并已另存旧原文的Strict_audit.txt外，既有W32证据逐字节保留。四项验证的外部连接、DNS拒绝记录均0，provider调用0；实际模型、人工准确率与方向效果仍pending。截至11-13复跑时没有新增依赖、修改正式库或启动下一阶段，当时未提交、未push；本次收尾按11-14指令提交。
+
+[docs/reports/evidence/W32/baseline_correction_20261113/validation_checks.json](evidence/W32/baseline_correction_20261113/validation_checks.json) — SHA256 `d0e981245b514ec3e9a0b2a6f36fba52ca9e6d6b7af0af2bcd4906d960fe9bec`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/boundaries.json](evidence/W32/baseline_correction_20261113/boundaries.json) — SHA256 `a93bb6b8d6a768c7f0f07c033ef43efc52ff638fd49055540ec56ee2d70702da`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/Full_pytest.txt](evidence/W32/baseline_correction_20261113/Full_pytest.txt) — SHA256 `ccf07bb22f2bb9c2516aa86daee7d89e6e1e1381ee5a120cf90c01c233826b84`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/Numbers.txt](evidence/W32/baseline_correction_20261113/Numbers.txt) — SHA256 `7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/retrieval_gates/gold/checks.json](evidence/W32/baseline_correction_20261113/retrieval_gates/gold/checks.json) — SHA256 `f30b3f8f43ace3ea2c89530307a7e301f495a7ab7a799fd4b64fff2500551d12`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/retrieval_gates/independent/checks.json](evidence/W32/baseline_correction_20261113/retrieval_gates/independent/checks.json) — SHA256 `57d7b65ed6c5f297e01fa0176ab49ba3678da6d55e53d65e485a79bf4574df7c`
+
+
+### 2026-11-14 收尾：拆键、独立复现及提交
+
+新增目录`baseline_correction_20261113/closure_20261114/strict_audit/`，不是覆盖旧审计。现行口径精确核对4/8、1/5、0.3846及2/5、34块、2/112；历史口径独立核对0/8、0/5、0.0及0/5、34块、0/112，并比较两份完整JSON。19项检查包括“仅现行漂移”和“仅归档元数据/文档改变”，确认两个键不会互相代替。
+
+240份保护文件的逐件前后摘要完整存放在同目录`protected_files.json`，`checks.json`给出该证明文件的路径与SHA256；只是避免在主收据重复展开清单，核验范围和数字未变。561项schema仍全部核验；actual_model=null、human_reviewed=0、model_direction_correctness=pending，模型效果未验证。旧账本、正式库、样本、标注及排序保持不变，无外联或真实模型调用。
+
+本次与11-13未提交成果一并提交，提交号以交付回复及Git日志为准，避免报告自引用自己的提交号；提交后停手，不push、不开始W33。
+
+[docs/reports/evidence/W32/baseline_correction_20261113/closure_20261114/strict_audit/checks.json](evidence/W32/baseline_correction_20261113/closure_20261114/strict_audit/checks.json) — SHA256 `896fd0588c826e5a0e58577a4087c404f18923a0ee95d37e0ee054d158c78c17`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/closure_20261114/strict_audit/protected_files.json](evidence/W32/baseline_correction_20261113/closure_20261114/strict_audit/protected_files.json) — SHA256 `3e1378cc507ea1c6f4dbae71959efd56ba86226bd05dc3a7df9dc1ef045ef931`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/closure_20261114/Strict_audit_before.txt](evidence/W32/baseline_correction_20261113/closure_20261114/Strict_audit_before.txt) — SHA256 `1495582c71f4e4d9e0d94f16fb09be3e2e1308591b3b25a56d2a0f723ce4a629`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/closure_20261114/Strict_audit_after.txt](evidence/W32/baseline_correction_20261113/closure_20261114/Strict_audit_after.txt) — SHA256 `90404218fe6c5682b45773b54da5ad5b5baeaf7287181217b88ff7d55b247dbc`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/closure_20261114/key_split_cases.json](evidence/W32/baseline_correction_20261113/closure_20261114/key_split_cases.json) — SHA256 `98a335ffbaaa08e678820c7fe5ce87d647c4d2b4288ee280d9da9b4ab4a9bcb7`
+
+[docs/reports/evidence/W32/baseline_correction_20261113/closure_20261114/audit_command.json](evidence/W32/baseline_correction_20261113/closure_20261114/audit_command.json) — SHA256 `c8dd06add814c8e71a84847c9e6977ff51bd81ebf602af67f08bd8284149c271`

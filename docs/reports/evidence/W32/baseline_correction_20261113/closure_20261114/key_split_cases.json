@@ -1,0 +1,252 @@
+{
+  "cases": [
+    {
+      "case": "unchanged_real_reruns",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "existing_recorded_evidence"
+    },
+    {
+      "case": "current_A_count",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_B_count",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_recall",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_A_denominator",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_B_denominator",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_exempt_hits",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_control_hits",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_exempt_denominator",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_control_denominator",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "current_blocks_denominator",
+      "actual": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "expected": {
+        "current_baseline_passed": false,
+        "historical_zero_reproduced": true
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_A_count",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_B_count",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_recall",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_exempt_hits",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_control_hits",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_blocks_denominator",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_full_v2_metadata",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    },
+    {
+      "case": "archived_full_v5_document",
+      "actual": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "expected": {
+        "current_baseline_passed": true,
+        "historical_zero_reproduced": false
+      },
+      "passed": true,
+      "fixture_kind": "in_memory_negative_input"
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "source_files_modified": false,
+  "provider_response_calls": 0,
+  "external_requests": 0
+}

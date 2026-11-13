@@ -43,3 +43,13 @@ docs/reports/evidence/W28/** -text -whitespace
 
 # Preserve W29 evidence and the byte hashes used by the retrieval gate.
 docs/reports/evidence/W29/** -text -whitespace
+
+# W32 baseline and closure receipts preserve bytes used in SHA256 evidence.
+docs/reports/evidence/W32/baseline_correction_20261113/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/reports/evidence/W32/baseline_correction_20261113.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/reports/evidence/W32/Strict_audit.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/reports/W32_report.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/w32_audit_direction.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Raw v2 stdout preserves the original printed padding.
+docs/reports/evidence/W32/baseline_correction_20261113/*/v2_stdout.txt -whitespace

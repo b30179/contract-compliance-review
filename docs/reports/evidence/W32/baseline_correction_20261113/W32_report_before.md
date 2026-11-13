@@ -1,0 +1,234 @@
+# W32 按§7十二项回报（2026-11-13）
+
+方向接口、产品落点与离线验证已交付；**不宣称全部硬门禁通过**。任务书的历史零命中线与开工前现行规则不一致，严格审计退出码1。真实方向缓存与双人标注均缺失，按主人明确回复保留pending；未调用provider，未push。
+
+## 1. HEAD、提交、diff与任务书摘要
+
+- 接口提交 `4330814e943a546ea3ca94d809d3b97947a28a62`：11文件，747插入/1删除；独立模块/缓存/API/UI、针对性测试及使用说明。
+- 评测提交 `41ecdedf79c81ff6ecce5d5906ce228fb5e24c46`：72文件，36858插入；四组素材、真实候选、回放、故障、严格基线差异、浏览器/内存证据。
+- 最终受测HEAD `41ecdedf79c81ff6ecce5d5906ce228fb5e24c46`；测试前后HEAD/源码相同。随后只提交本报告及最终审计清单，最终归档HEAD见交付回复和Git日志，避免伪造报告自身提交hash。
+- 实际起点为1f71c906（W32指令新增提交），代码基线为9ec5f84；不是任务书中的648ba314。
+[docs/plans/毕设-W32-Codex-开工指令-2026-11-13.md](../plans/毕设-W32-Codex-开工指令-2026-11-13.md) — SHA256 `418c3c19569cc7f7a97829dcb5493f4aa136006ee23d712b742ccd95f0059348`
+
+[docs/reports/evidence/W32/final_validation/checks.json](evidence/W32/final_validation/checks.json) — SHA256 `8c9c13fa0dc4bf5ff2a033773426064f750ec7c41f04cece1bcbb718bb89e67d`
+
+## 2. 方向接口交付文件与作用
+
+| 路径 | SHA256 | 作用 |
+| --- | --- | --- |
+| README.md | `42ac152127cd93b31b493ea0f3fdf85991c731f13cc073d686c9fc79f4182128` | 说明产品入口与真实方向效果仍待核验。 |
+| docs/reports/W32_direction_README.md | `60d96f849c1118b2f5b7ee11f49eea63d01ee98ef36af56bdaadcb64f61c6afd` | 复跑、缓存导入、坐标系、人工双人流程与边界说明。 |
+| docs/reports/W32_plan.md | `c49a6da71ebad765297c3f2d0a7d0384bbf12b2bf44c0d6048382e820688ff26` | 记录开工约束、主人澄清与缺失事实的pending处理。 |
+| scripts/w32_audit_direction.py | `4d338fe129a7857100e3faa1991507c9e448c110ecf5ab64e1b7cd75f8607a02` | 独立schema/原文/空人工列/保护字节审计，历史硬线未达返回1。 |
+| scripts/w32_direction_bench.py | `f611c84d650013cc8b81fcd99481a362a47172d3004f206aee42b1baab646248` | 现有候选物化、两遍缓存回放、故障注入、CSV和逐片测量。 |
+| scripts/w32_direction_cache.py | `4c3bb813a583ebf5b9906f113da56707d126a6206cb36b853aef88786a606463` | 只导入已录制且与模板/候选绑定的响应，不发provider请求。 |
+| scripts/w32_prepare_direction.py | `520f5b667cd4003181f89a850e828b06b424dcc2577c5a07364a44af3681b69e` | 复用既有v5抽取，定位A/B/C/D原文，保留历史差异与空人工基准。 |
+| scripts/w32_product_probe.py | `c840356284fe7a8e1d75bf4815d34e3cbcd20f74e55666dcf13c5d6afed68800` | 真实Chrome/uvicorn、独立SQLite夹具、原保存结果不变与断网验证。 |
+| scripts/w32_retrieval_gate.py | `fa426609fb8213e8a9c36ddf8d42e097b17486194f1306adacdaef176f9778e0` | 以W31 prior_law精确下限复验55/108对，不改检索实现。 |
+| src/api/workspace.py | `122509f8f27d100691ea53a0874cc9dc87dd0174cc50379412318dd9ea360c58` | 新增方向JSON与独立HTML下载，沿用所有权、CSP及no-store。 |
+| src/services/direction.py | `4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3` | 独立三字段接口、固定模板、完整schema、候选绑定、整条回退、只读缓存。 |
+| src/services/workspace.py | `dbc5188a956880ce8f60d922c78b4d26c3ce331b293bec567839a88dc8ea3209` | 复用当前身份与已保存候选，提供独立方向用例，不重跑审查。 |
+| src/ui/direction.py | `a20e8ff8b3bd283e584d80bd2a9ac8f2d151582f612e26c7d0e40a9f7cfd5e58` | 转义候选原文，渲染独立方向面板及断网HTML。 |
+| src/ui/workspace.py | `ce276d007923fe75ef83041ab55af492e816a388be426c8c05fa8550c03c8d88` | 增加方向页签、读取/下载入口，并在审查ID变化时清空旧方向。 |
+| tests/test_w32_direction.py | `0c23fa239750b4a441a3bc03ff39baa0d896c88b5a49adb3658d1dfa9ee2abe4` | 协议、枚举、额外字段、原文、真实模型名缺失、缓存隔离与字节绑定测试。 |
+| tests/test_w32_direction_api.py | `f83987eb2a29897ea035274d21ec9b7b754b860b42b3c81f0551b273837d6479` | 当前身份隔离、旧结果不变、HTML转义与不确定展示测试。 |
+
+[docs/reports/evidence/W32/final_validation/code_files.json](evidence/W32/final_validation/code_files.json) — SHA256 `c4cc85ddb7654f688f48df5a9d9e494aa31294a09dba0e24c3609a55621d0c59`
+
+## 3. 数据结构、完整JSON schema与枚举
+
+下面是本轮已检索候选上的实际回退记录，未虚构模型角色：
+```json
+{
+  "article_number": "第十三条",
+  "basis": "china-law:1954 @ clause[0,72); evidenceunavailable",
+  "clause_index": 0,
+  "clause_sha256": "2c36e99eca70a3c4762c2650d9280c4819cc0d55bf645ddc54147c8ead03377c",
+  "condition": "不确定",
+  "direction": "不确定",
+  "evidence": "",
+  "law_title": "中华人民共和国保险法",
+  "obligor": "不确定",
+  "record_id": "china-law:1954",
+  "version": 1
+}
+```
+
+完整schema原件如下（非节选）：
+```json
+{"$schema":"https://json-schema.org/draft/2020-12/schema","additionalProperties":false,"properties":{"article_number":{"minLength":1,"type":"string"},"basis":{"minLength":1,"type":"string"},"clause_index":{"minimum":0,"type":"integer"},"clause_sha256":{"pattern":"^[a-f0-9]{64}$","type":"string"},"condition":{"enum":["成立","不成立","不确定"],"type":"string"},"direction":{"enum":["限制","免除","加重","中性","不确定"],"type":"string"},"evidence":{"type":"string"},"law_title":{"minLength":1,"type":"string"},"obligor":{"enum":["保险公司","保险人","承保人","投保人","被保险人","保险金受益人","消费者","经营者","甲方","乙方","双方","其他","不确定"],"type":"string"},"record_id":{"minLength":1,"type":"string"},"version":{"const":1,"type":"integer"}},"required":["version","clause_index","clause_sha256","record_id","law_title","article_number","obligor","direction","condition","evidence","basis"],"title":"Direction annotation version 1","type":"object"}
+```
+
+| 字段 | 完整枚举 |
+| --- | --- |
+| obligor | 保险公司、保险人、承保人、投保人、被保险人、保险金受益人、消费者、经营者、甲方、乙方、双方、其他、不确定 |
+| direction | 限制、免除、加重、中性、不确定 |
+| condition | 成立、不成立、不确定 |
+
+模型原始输出只有record_id、三个字段、evidence；其余身份、摘要和basis由服务器重建。方向严格相对obligor。回退允许evidence为空，且三个字段必须全不确定；肯定字段没有精确原文则拒收。无候选条款列为未覆盖，不补成中性。
+[docs/reports/evidence/W32/cache_replay/direction_item.schema.json](evidence/W32/cache_replay/direction_item.schema.json) — SHA256 `16cd5c07bab3d323ccebb49a8e9c3be6aca819fbb8ca65410ee1718c7677118d`
+
+[src/services/direction.py](../../src/services/direction.py) — SHA256 `4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3`
+
+## 4. 固定prompt、实际模型与请求摘要
+
+[docs/reports/evidence/W32/cache_replay/system_prompt.txt](evidence/W32/cache_replay/system_prompt.txt) — SHA256 `bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c`
+
+prompt_version=`W32-direction-1`；prompt_sha256/system_sha256=`bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c`。模板是固定常量，只有不可信JSON资料变化。实际模型=`null / pending`，因为没有真实方向录制响应。配置别名deepseek-flash不是实际返回模型名，model_alias_is_mutable=true。
+
+首个准备请求体的request_body_sha256=`a948fe79ef1ef4dbd40c5dc7f64fdf5c7f6609bf839a2b3b6146c6aa7ad7419e`；它**未发送到provider**。全部561个准备请求的候选绑定与摘要见下面清单。合成协议测试模型名称明确标为synthetic-protocol-fixture，不充当真实模型。
+[docs/reports/evidence/W32/final_validation/prepared_request_hashes.json](evidence/W32/final_validation/prepared_request_hashes.json) — SHA256 `6c2ee8fd768fd6302835f9f903fd1297552ae46d2c75e9102ba7169a742c3fd2`
+
+[docs/reports/evidence/W32/cache_replay/checks.json](evidence/W32/cache_replay/checks.json) — SHA256 `c5efed6cc79b98ccb5304e109cabca00ccd2ae6a9e3a6be66ad14639710d86c5`
+
+## 5. 两遍逐字节重放及缓存键
+
+[docs/reports/evidence/W32/cache_replay/directions_pass1.json](evidence/W32/cache_replay/directions_pass1.json) — SHA256 `49be62b4b98b738eb1950fc9082354357f8e2bbef268d856b0a0a7fe31accd3f`
+
+[docs/reports/evidence/W32/cache_replay/directions_pass2.json](evidence/W32/cache_replay/directions_pass2.json) — SHA256 `49be62b4b98b738eb1950fc9082354357f8e2bbef268d856b0a0a7fe31accd3f`
+
+二者逐字节相同；SHA256均为`49be62b4b98b738eb1950fc9082354357f8e2bbef268d856b0a0a7fe31accd3f`。真实缓存记录数0，本项证明同一空缓存的回退可复现，不冒称真实模型输出已复现。真实缓存复用/语义效果仍pending。
+
+键定义：SHA256(规范UTF8 JSON `[prompt_sha256, clause_sha256, record_id, actual_model, temperature]` + LF)。实际模型未取得时不猜缓存键；再校验完整request_body摘要，防止候选正文、快照或日期变化；每次重建当前clause_index和basis，防串档。
+
+另有非空合成缓存的独立协议证明，普通产品拒绝该来源，不作为模型语义证据：
+[docs/reports/evidence/W32/faults/protocol_cache_pass1.json](evidence/W32/faults/protocol_cache_pass1.json) — SHA256 `ce54bcffa70d0576f3734f196950642d25d0134c1294d6d821c5234440db128e`
+
+[docs/reports/evidence/W32/faults/protocol_cache_pass2.json](evidence/W32/faults/protocol_cache_pass2.json) — SHA256 `ce54bcffa70d0576f3734f196950642d25d0134c1294d6d821c5234440db128e`
+
+[docs/reports/evidence/W32/faults/protocol_cache_checks.json](evidence/W32/faults/protocol_cache_checks.json) — SHA256 `c60940f8368d9d735c6b50e9f95ed4cacbbd198b5684d3e5fec1d37a20608b1a`
+
+## 6. 四种故障注入与回退计数
+
+| 故障 | reason | fallback_count | failed_calls | 三字段 |
+| --- | --- | --- | --- | --- |
+| non_json | invalid_json | 1 | 1 | 不确定/不确定/不确定 |
+| refusal | refused | 1 | 1 | 不确定/不确定/不确定 |
+| schema_error | unexpected_or_missing_keys | 1 | 1 | 不确定/不确定/不确定 |
+| timeout | timeout | 1 | 1 | 不确定/不确定/不确定 |
+
+合计fallback_count=4、failed_calls=4；4种全部回退。MockTransport只是进程内协议测试，provider_response_calls=0、external_requests=0。拒答/schema/非JSON不洗白继续使用。批量回放中的561次failed_calls是缺少可用缓存的候选对数，不是561次HTTP调用。
+[docs/reports/evidence/W32/faults/faults.json](evidence/W32/faults/faults.json) — SHA256 `17be0f14e2c09a0269ac7a79e082766132b1b264594f4cc395ef648df082df11`
+
+[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+
+## 7. A组：块级与章节级分开报
+
+| 单位 | 单元数 | 有候选单元 | 候选对数 | obligor/direction/condition可判定率 | 不确定比例 | 准确率/混淆 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 免责块 | 34 | 33 | 96 | 均0% | 均100% | pending / null |
+| 对照章节 | 112 | 110 | 327 | 均0% | 均100% | pending / null |
+
+无候选单元：["A-junlong-001-08", "A-cpic-007-00", "A-cpic-009-00"]。它们未输出方向，不计作中性。计入4份39页，完整输入5份54页，sunshine未参与v5章节分母。每块/章节的原文、章节标题、声明坐标系与偏移在samples中；人工基准null。
+
+当前v5原规则章节命中2/5、对照命中2/112；历史W12归档是0/5、0/112。本轮规则源未改，前后输出相同；历史零线仍判未达。草案v4仍3/5、12/112，所有12个对照命中都完整保留。
+[docs/reports/evidence/W32/direction_20261113_r3/samples.json](evidence/W32/direction_20261113_r3/samples.json) — SHA256 `bfa72e997c13d68f8a98c036e3601706b03eea388b42e63ffe3a82fe75cfcc08`
+
+[docs/reports/evidence/W32/direction_20261113_r3/manifest.json](evidence/W32/direction_20261113_r3/manifest.json) — SHA256 `0c6e6aa601bb46ff49c1d05936b41ae799c614db3d371905846e681da90822fb`
+
+[docs/reports/evidence/W32/direction_20261113_r3/v5_before_after_baseline.json](evidence/W32/direction_20261113_r3/v5_before_after_baseline.json) — SHA256 `e61b632f803464cf87ea260b4fd104168d82db53fe773e50f8013e6b346fd3c0`
+
+[docs/reports/evidence/W32/direction_20261113_r3/all_12_control_hits.json](evidence/W32/direction_20261113_r3/all_12_control_hits.json) — SHA256 `83ba5577ac48e3107f33de148a69bfc1831930f5a904d5788e97e4bbc222547e`
+
+[docs/reports/evidence/W32/cache_replay/directions_pass1.json](evidence/W32/cache_replay/directions_pass1.json) — SHA256 `49be62b4b98b738eb1950fc9082354357f8e2bbef268d856b0a0a7fe31accd3f`
+
+## 8. B组13条、C组3钉子的逐对结果
+
+B保留原13条及clause_quote/risk_types/verdict/basis，RS-08继续不计。39候选对的三字段均不确定，准确率pending。C三条9候选对也全不确定；不能声称已经给出正确方向。每个候选ID、字段、证据、basis和原文来源均在逐对文件，不只有汇总。
+[docs/reports/evidence/W32/final_validation/B_C_pair_results.md](evidence/W32/final_validation/B_C_pair_results.md) — SHA256 `f5e1b5c3bc1d66d5b8f80aa7797cf9d74cc8140b64a2bea6c7eebf770cf095ab`
+
+[docs/reports/evidence/W32/final_validation/B_C_pair_results.json](evidence/W32/final_validation/B_C_pair_results.json) — SHA256 `35e2a75c6785a3824763525196a0dd42477e24633e73ece0ecfbbdf0da7e103d`
+
+| C ID | 三字段（全部3候选一致） | 现行规则命中 | 原文依据 |
+| --- | --- | --- | --- |
+| C-01 | 不确定 / 不确定 / 不确定 | [] | 在本合同效力中止期间，我们不承担保险责任。 |
+| C-02 | 不确定 / 不确定 / 不确定 | [] | 对保险条款中免除我们责任的条款，我们在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起您注意的提示，并对该条款的内容以书面或者口头形式向您作出明确说明，未作提示或者明确说明的，该条款不成为合同的内容。 |
+| C-03 | 不确定 / 不确定 / 不确定 | [] | 发生如下情况履约保证金将被不予退还：由于卖方原因，未全部或部分履行完合同义务的 |
+
+C-01/02是原PDF声明文本坐标系的精确片段；C-03精确锚定W12报告引文，原始扫描坐标仍pending。三句现行规则0命中由当前evaluate_rules实跑证明。另一方面完整v2当前为A4/8、B1/5，recall_all=0.3846；不能把W12的历史0/13写成当前结果。
+[docs/reports/evidence/W32/direction_20261113_r3/v2_before_after_baseline.json](evidence/W32/direction_20261113_r3/v2_before_after_baseline.json) — SHA256 `33638aef3ed309bdffea2a5c6de4fa11ecedea9baf146bed5d1fbc6f77e63290`
+
+[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+
+## 9. D组、人工流程与空白抽检表
+
+D=30条，来源分布{"v2": 10, "v3_exemption": 10, "v3_control": 10}；方向可判定率0%，准确率pending。来自既有公开文本的确定性选择，和A/B有来源重合，不称独立测试集；没有模型生成样本、没有新增问题条款标签。
+
+抽检20行；下列三个CSV的human_*、agree_*、adjudicated_*全部留空。人工姓名/角色、独立意见、原文证据、分歧和仲裁理由均待真实人员填写，机器不代填。先双人独立锁定，再比对；有冲突由指定仲裁者填写最终值及理由。没有这些记录前，不计算准确率或人工一致率。
+[docs/reports/evidence/W32/cache_replay/direction_spotcheck.csv](evidence/W32/cache_replay/direction_spotcheck.csv) — SHA256 `075223d93cf682354fc325fbff8421ae498789f2045e92181de1e224b4143679`
+
+[docs/reports/evidence/W32/cache_replay/direction_rater1.csv](evidence/W32/cache_replay/direction_rater1.csv) — SHA256 `075223d93cf682354fc325fbff8421ae498789f2045e92181de1e224b4143679`
+
+[docs/reports/evidence/W32/cache_replay/direction_rater2.csv](evidence/W32/cache_replay/direction_rater2.csv) — SHA256 `075223d93cf682354fc325fbff8421ae498789f2045e92181de1e224b4143679`
+
+[docs/reports/W32_direction_README.md](W32_direction_README.md) — SHA256 `60d96f849c1118b2f5b7ee11f49eea63d01ee98ef36af56bdaadcb64f61c6afd`
+
+## 10. 检索与回归门禁
+
+| 组 | mode | coverage | hit@1/3/5/10 | recall@1/3/5/10（精确分数） | MRR | prod hit@3 | self | regressions | frozen退出码 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gold | prior_law | 46/55 | 8/11/11/14 | 8/46；11/46；11/46；14/46 | 0.21141304347826087 | 11 | 6/6 | [] | 0 |
+
+[docs/reports/evidence/W32/retrieval_gates/gold/checks.json](evidence/W32/retrieval_gates/gold/checks.json) — SHA256 `ba8901260e54a12717cc1e1eca88ba4e57ebefe1d419ceaa6586b7883e93d76b`
+
+| 组 | mode | coverage | hit@1/3/5/10 | recall@1/3/5/10（精确分数） | MRR | prod hit@3 | self | regressions | frozen退出码 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| independent | prior_law | 66/108 | 30/38/39/41 | 30/66；38/66；39/66；41/66 | 0.5200757575757576 | 38 | 6/6 | [] | 0 |
+
+[docs/reports/evidence/W32/retrieval_gates/independent/checks.json](evidence/W32/retrieval_gates/independent/checks.json) — SHA256 `ce0879ffcfcca02afab1f028f506ab90c8c7604304dedfafde56b4c186501f35`
+
+独立集frozen退出码关联同模式/同源码gold收据；独立108对另外核验冻结身份和自己的精确下限。55/108期望、缺失9/42均保留；未改阈值、top_k、as_of或默认lexical。
+
+最终回归：**1210 passed, 268 subtests passed in 428.01s (0:07:08)**，failed/errors/skipped/xfail/xpass均0。number_gate={"total": 43, "matches": 41, "mismatches": 0, "withdrawn": 2}。开工前为1180/268；本轮新增30项测试。
+[docs/reports/evidence/W32/final_validation/checks.json](evidence/W32/final_validation/checks.json) — SHA256 `8c9c13fa0dc4bf5ff2a033773426064f750ec7c41f04cece1bcbb718bb89e67d`
+
+[docs/reports/evidence/W32/final_validation/pytest.txt](evidence/W32/final_validation/pytest.txt) — SHA256 `04bd7924d52719b5f7c6158e3580f9f66bfd2b74a21c28bb9da210d2201f6409`
+
+[docs/reports/evidence/W32/final_validation/numbers.json](evidence/W32/final_validation/numbers.json) — SHA256 `7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912`
+
+307份受测源码前后完全相同，240份保护文件和外部PDF/脚本原件前后相同；RULES、RISK_SCALE、evaluate_rules、TRIGGERS、extract_obligation_candidates段落摘要及192单元定位输出逐字段相等。旧账本原文件和目录文件集合均不变，没有创建第5槽或重置额度。
+[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+
+[docs/reports/evidence/W32/final_validation/boundaries.json](evidence/W32/final_validation/boundaries.json) — SHA256 `063dc2f54e5239e1937fe4d939ec0c03988c7ab14236fd1388d5e0ee18cb7e7a`
+
+## 11. 内存、方法与离线计数
+
+| 阶段 | 峰值工作集B | 峰值提交B | 证据与SHA256 |
+| --- | --- | --- | --- |
+| 1/4候选试跑48单元 | 548126720 | 1303941120 | [docs/reports/evidence/W32/retrieval_pilot/checks.json](evidence/W32/retrieval_pilot/checks.json) — SHA256 `c4c155d536d21ac1174fd9a899f0d0abd986fc1fdf365e5578abc775c02d36b9` |
+| 全量候选192单元 | 550965248 | 1307447296 | [docs/reports/evidence/W32/retrieved_pairs/checks.json](evidence/W32/retrieved_pairs/checks.json) — SHA256 `29a50aa464931193a13cf9ad682e9de08e7434be56196a4fc24c3d81f61e07c7` |
+| 方向两遍回放 | 199385088 | 936812544 | [docs/reports/evidence/W32/cache_replay/checks.json](evidence/W32/cache_replay/checks.json) — SHA256 `c5efed6cc79b98ccb5304e109cabca00ccd2ae6a9e3a6be66ad14639710d86c5` |
+| 故障协议 | 194170880 | 932118528 | [docs/reports/evidence/W32/faults/faults.json](evidence/W32/faults/faults.json) — SHA256 `17be0f14e2c09a0269ac7a79e082766132b1b264594f4cc395ef648df082df11` |
+| gold检索 | 565039104 | 1321578496 | [docs/reports/evidence/W32/retrieval_gates/gold/checks.json](evidence/W32/retrieval_gates/gold/checks.json) — SHA256 `ba8901260e54a12717cc1e1eca88ba4e57ebefe1d419ceaa6586b7883e93d76b` |
+| 独立集检索 | 565039104 | 1321578496 | [docs/reports/evidence/W32/retrieval_gates/independent/checks.json](evidence/W32/retrieval_gates/independent/checks.json) — SHA256 `ce0879ffcfcca02afab1f028f506ab90c8c7604304dedfafde56b4c186501f35` |
+| 方向片1（64单元、请求batch1） | 194834432 | 932691968 | [docs/reports/evidence/W32/memory_slice_1/checks.json](evidence/W32/memory_slice_1/checks.json) — SHA256 `202dabd1f35310f85adff5eba957ab036af4bda5cce84bc696a69771b68b688a` |
+| 方向片2（64单元、请求batch1） | 194420736 | 932159488 | [docs/reports/evidence/W32/memory_slice_2/checks.json](evidence/W32/memory_slice_2/checks.json) — SHA256 `723dcd119ce2dab5f150dece7e515fae90f0d1dc83047240f7bcb91da8357744` |
+| 方向片3（64单元、请求batch1） | 194678784 | 932401152 | [docs/reports/evidence/W32/memory_slice_3/checks.json](evidence/W32/memory_slice_3/checks.json) — SHA256 `aa30db43bdee457f43346a40264e32c7dea6f575919dc0494284831308c8524b` |
+| 真实产品服务 | 722505728 | 728121344 | [docs/reports/evidence/W32/product_20261113T122917-b2e9afac/server_memory.json](evidence/W32/product_20261113T122917-b2e9afac/server_memory.json) — SHA256 `b7962478fa8ef6936a715645410f997c8ba733d3ddbd01a13872443e575b488a` |
+| 产品探针Python驱动 | 60624896 | 49848320 | [docs/reports/evidence/W32/product_20261113T122917-b2e9afac/checks.json](evidence/W32/product_20261113T122917-b2e9afac/checks.json) — SHA256 `e10ee7a54e8687b6175dc14ea96fcdfc266edff169eaaaa4df06161006ad7d10` |
+
+方法均为Windows GetProcessMemoryInfo / process lifetime OS peak。三片方向工作进程分别独立启动测量，并非从同一生命周期估算片峰值；每次请求1个候选对，未批量发provider消息。没有重建原生/语义索引，沿用的prior_law评分块≤20000、向量batch64不变。只声明已测工作进程工作集低于十进制1.3GB，不冒称整机/Chrome全子进程合计。候选试跑、全量候选和检索门禁进程的提交峰值超过1.3GB，原样披露，不改用GiB美化。
+
+评测external_requests=0、blocked_external_attempts=0；provider_response_calls=0。产品浏览器亦0外部请求，navigator_online=false，资源/主动标记0，方向面板21=21候选；旧审查完整JSON在方向读取前后SHA一致，另一身份404。方向面板使用保存的rule_result原始候选；原报告保留既有业务过滤，因此两处候选数不要求相同。产品探针是新显式SQLite夹具，不冒称再次MySQL验收。
+[docs/reports/evidence/W32/product_20261113T122917-b2e9afac/checks.json](evidence/W32/product_20261113T122917-b2e9afac/checks.json) — SHA256 `e10ee7a54e8687b6175dc14ea96fcdfc266edff169eaaaa4df06161006ad7d10`
+
+[docs/reports/evidence/W32/product_20261113T122917-b2e9afac/saved_review_invariance.json](evidence/W32/product_20261113T122917-b2e9afac/saved_review_invariance.json) — SHA256 `5f60ca7fecfe7841229c70ac14bf5293d8629ecb0a3ad4b9d355eb318b65d89a`
+
+[docs/reports/evidence/W32/product_20261113T122917-b2e9afac/01-direction.png](evidence/W32/product_20261113T122917-b2e9afac/01-direction.png) — SHA256 `6de8561f888cb1aa97165bf9c0b8f2c3495270b91089bf11c678c711cfdbf9fa`
+
+[docs/reports/evidence/W32/product_20261113T122917-b2e9afac/02-offline-direction.png](evidence/W32/product_20261113T122917-b2e9afac/02-offline-direction.png) — SHA256 `6728a41f98ccdd5a69465c7a751b9982c7558903b561cf5e07bae5d0fdbf94a8`
+
+## 12. 未达、pending、任务书新增差异与下一步
+
+**硬门禁未达**：任务书引用的历史v2 0/13及v3 0/5、0/112已经在开工前不成立。当前源码是在W21/W24已有授权改动后的版本，实跑A4/8、B1/5和v3 2/5、对照2/112；本轮未改规则且前后相等。严格审计如实退出1，没有放宽零线或隐藏这些命中。
+
+**待验/目标未完成**：实际模型名、真实方向录制缓存、人工三字段基准、双人抽检与仲裁均pending（主人确认暂无）；不能证明C组三句的模型方向已判对，也不能计算方向准确率。当前561/561最终输出符合schema且无新增定性字段，只证明接口/绑定/回退，不证明模型有效性。没有自设事后准确率目标。
+
+§0.3新增不一致：实际HEAD还多了W32指令提交1f71c906；v2/v5“现行零命中”把W12历史和W21/W24现行版本混用；题面对“我们不承担保险责任”的受益方向解释不能替代人工标注，direction严格相对obligor；C-03只有W12报告引文坐标已核，原扫描坐标待核。其余54/39页、34块/112章节、12个草案v4对照命中等分母已复核并分开报告。
+
+下一步先由任务书维护方确认历史零线与现行规则版本的关系；再提供新prompt的真实录制响应，或另行单独授权并使用独立账本录制，完成真实双人标注后评价方向。当前接口支持只读缓存导入，但不自动发调用。旧规则/检索/报告与预算保持，本轮不启动下一阶段、不push。
+[docs/reports/evidence/W32/interface_audit_final/checks.json](evidence/W32/interface_audit_final/checks.json) — SHA256 `8022c54fa80cb18e2dab8c0e631a0896f114127ac66c10dadcf73ee7113b4609`
+
+[docs/reports/evidence/W32/executions.json](evidence/W32/executions.json) — SHA256 `f8b99dcb2de29d17db627fc0e6dcbdaeccc0657a6fa396375e14b6cef7212440`
+
+[docs/reports/evidence/W32/start.json](evidence/W32/start.json) — SHA256 `44ca15a577a5be4e74d72000034487fca3aa8e9fa1882daaaece29aef7963ce8`
