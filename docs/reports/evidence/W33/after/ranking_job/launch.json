@@ -1,0 +1,22 @@
+{
+  "pid": 12804,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\scripts\\w33_runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W33\\after\\ranking_job",
+    "job",
+    "--",
+    "scripts/w33_ranking_bench.py",
+    "--out",
+    "docs/reports/evidence/W33/after/ranking",
+    "--modes",
+    "prior_law",
+    "lexical",
+    "prior"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

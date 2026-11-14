@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w33_diagnose.py", line 101, in <module>
+    lines.extend(['','不归因为标注错误，不改期望或删除缺失样本；未假定所有未命中都可仅靠重排解决。',''])
+                                    ^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w33_diagnose.py", line 36, in main
+    with gate.read_only_retriever(bench.LAWS,bench.INDEXES,gate.AS_OF) as (retriever,_):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: diagnostic order differs from before receipt

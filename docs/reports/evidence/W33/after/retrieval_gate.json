@@ -1,0 +1,187 @@
+{
+  "receipts": [
+    {
+      "mode": "prior_law",
+      "dataset": "gold",
+      "path": "docs/reports/evidence/W33/after/ranking/prior_law/gold/checks.json",
+      "sha256": "2064724e86295f21581421f01e9ef9078c77224444e442f744b372c65e066de1",
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 16,
+        "hit_at_3": 22,
+        "hit_at_5": 22,
+        "hit_at_10": 24,
+        "recall_at_1": 0.34782608695652173,
+        "recall_at_3": 0.4782608695652174,
+        "recall_at_5": 0.4782608695652174,
+        "recall_at_10": 0.5217391304347826,
+        "mrr": 0.4157608695652173,
+        "production_top_k": 3,
+        "production_hit_at_3": 22,
+        "production_recall_at_3": 0.4782608695652174
+      },
+      "frozen_gate_exit_code": 0,
+      "self_hit_at_1": 6
+    },
+    {
+      "mode": "prior_law",
+      "dataset": "independent",
+      "path": "docs/reports/evidence/W33/after/ranking/prior_law/independent/checks.json",
+      "sha256": "f6f725db237bdc57daeb3a2ab3bbfc836fbfc2a92634f713bedf17772bad3a7f",
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 55,
+        "hit_at_3": 62,
+        "hit_at_5": 63,
+        "hit_at_10": 63,
+        "recall_at_1": 0.8333333333333334,
+        "recall_at_3": 0.9393939393939394,
+        "recall_at_5": 0.9545454545454546,
+        "recall_at_10": 0.9545454545454546,
+        "mrr": 0.8868686868686869,
+        "production_top_k": 3,
+        "production_hit_at_3": 62,
+        "production_recall_at_3": 0.9393939393939394
+      },
+      "frozen_gate_exit_code": 0,
+      "self_hit_at_1": 6
+    },
+    {
+      "mode": "lexical",
+      "dataset": "gold",
+      "path": "docs/reports/evidence/W33/after/ranking/lexical/gold/checks.json",
+      "sha256": "74e83effbe7872b179ef12f25000e0baab71c1ba880ddc3852545fdcb39f694a",
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 6,
+        "hit_at_3": 8,
+        "hit_at_5": 8,
+        "hit_at_10": 9,
+        "recall_at_1": 0.13043478260869565,
+        "recall_at_3": 0.17391304347826086,
+        "recall_at_5": 0.17391304347826086,
+        "recall_at_10": 0.1956521739130435,
+        "mrr": 0.151268115942029,
+        "production_top_k": 3,
+        "production_hit_at_3": 8,
+        "production_recall_at_3": 0.17391304347826086
+      },
+      "frozen_gate_exit_code": 0,
+      "self_hit_at_1": 6
+    },
+    {
+      "mode": "lexical",
+      "dataset": "independent",
+      "path": "docs/reports/evidence/W33/after/ranking/lexical/independent/checks.json",
+      "sha256": "9972d43068567bdf0a4705ee5b3a434f887a2a52119823a85dc62af41e263db1",
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 24,
+        "hit_at_3": 26,
+        "hit_at_5": 26,
+        "hit_at_10": 27,
+        "recall_at_1": 0.36363636363636365,
+        "recall_at_3": 0.3939393939393939,
+        "recall_at_5": 0.3939393939393939,
+        "recall_at_10": 0.4090909090909091,
+        "mrr": 0.38131313131313127,
+        "production_top_k": 3,
+        "production_hit_at_3": 26,
+        "production_recall_at_3": 0.3939393939393939
+      },
+      "frozen_gate_exit_code": 0,
+      "self_hit_at_1": 6
+    },
+    {
+      "mode": "prior",
+      "dataset": "gold",
+      "path": "docs/reports/evidence/W33/after/ranking/prior/gold/checks.json",
+      "sha256": "0f3bef7ca882d0b9ce8f6c6ddefe884246be4bf871c4e96734e6905a0214f1e9",
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 8,
+        "hit_at_3": 10,
+        "hit_at_5": 10,
+        "hit_at_10": 12,
+        "recall_at_1": 0.17391304347826086,
+        "recall_at_3": 0.21739130434782608,
+        "recall_at_5": 0.21739130434782608,
+        "recall_at_10": 0.2608695652173913,
+        "mrr": 0.1983695652173913,
+        "production_top_k": 3,
+        "production_hit_at_3": 10,
+        "production_recall_at_3": 0.21739130434782608
+      },
+      "frozen_gate_exit_code": 0,
+      "self_hit_at_1": 6
+    },
+    {
+      "mode": "prior",
+      "dataset": "independent",
+      "path": "docs/reports/evidence/W33/after/ranking/prior/independent/checks.json",
+      "sha256": "a4e20c1ffd3436ac21613468d4fde12424070991b0324ff58dc4a6901881d064",
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 28,
+        "hit_at_3": 36,
+        "hit_at_5": 38,
+        "hit_at_10": 40,
+        "recall_at_1": 0.42424242424242425,
+        "recall_at_3": 0.5454545454545454,
+        "recall_at_5": 0.5757575757575758,
+        "recall_at_10": 0.6060606060606061,
+        "mrr": 0.49179292929292934,
+        "production_top_k": 3,
+        "production_hit_at_3": 36,
+        "production_recall_at_3": 0.5454545454545454
+      },
+      "frozen_gate_exit_code": 0,
+      "self_hit_at_1": 6
+    }
+  ],
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_writes": 0,
+  "new_index_builds": 0,
+  "evaluation_sources": {
+    "scripts/w33_ranking_bench.py": "0dede416f407069c59aba97144c2bbde2c54ad8625b0ccd077b220c21acf0c4e",
+    "scripts/w33_runner.py": "3c8ef5e95506d751b7db30c39fdbfe856f17f35a927776537c04628ad62ea33a"
+  },
+  "evaluation_sources_unchanged": true
+}

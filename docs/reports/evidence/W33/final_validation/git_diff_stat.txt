@@ -1,0 +1,126 @@
+docs/reports/W33_report.md                         |    43 +
+ docs/reports/evidence/W33/.gitattributes           |     1 +
+ docs/reports/evidence/W33/before/baseline.md       |    38 +
+ docs/reports/evidence/W33/before/gold_ranking.json |  6149 ++++++++++
+ .../evidence/W33/before/independent_ranking.json   | 11087 ++++++++++++++++++
+ docs/reports/evidence/W33/before/measurements.json |   248 +
+ docs/reports/evidence/W33/before/number_gate.json  |  1060 ++
+ .../evidence/W33/before/numbers/command.json       |   183 +
+ .../evidence/W33/before/numbers/launch.json        |    18 +
+ .../evidence/W33/before/numbers/network.jsonl      |     0
+ .../evidence/W33/before/numbers/running.json       |    15 +
+ .../evidence/W33/before/pytest/command.json        |   628 ++
+ .../reports/evidence/W33/before/pytest/launch.json |    18 +
+ .../evidence/W33/before/pytest/network.jsonl       |     0
+ .../evidence/W33/before/pytest/running.json        |    15 +
+ .../W33/before/ranking/lexical/gold/checks.json    |  6053 ++++++++++
+ .../ranking/lexical/gold/retrieval_checks.json     |  5999 ++++++++++
+ .../before/ranking/lexical/independent/checks.json | 11052 ++++++++++++++++++
+ .../W33/before/ranking/prior/gold/checks.json      |  6120 ++++++++++
+ .../ranking/prior/gold/retrieval_checks.json       |  6060 ++++++++++
+ .../before/ranking/prior/independent/checks.json   | 11058 ++++++++++++++++++
+ .../W33/before/ranking/prior_law/gold/checks.json  |  6149 ++++++++++
+ .../ranking/prior_law/gold/retrieval_checks.json   |  6060 ++++++++++
+ .../ranking/prior_law/independent/checks.json      | 11087 ++++++++++++++++++
+ .../W33/before/ranking/retrieval_gate.json         |   182 +
+ .../evidence/W33/before/ranking_job/command.json   |   187 +
+ .../evidence/W33/before/ranking_job/launch.json    |    22 +
+ .../evidence/W33/before/ranking_job/network.jsonl  |     0
+ .../evidence/W33/before/ranking_job/running.json   |    19 +
+ .../evidence/W33/before/retrieval_gate.json        |   182 +
+ .../evidence/W33/diagnosis_job/command.json        |   181 +
+ .../reports/evidence/W33/diagnosis_job/launch.json |    16 +
+ .../evidence/W33/diagnosis_job/network.jsonl       |     0
+ .../evidence/W33/diagnosis_job/running.json        |    13 +
+ .../evidence/W33/diagnosis_r2/attribution.json     |  2044 ++++
+ .../evidence/W33/diagnosis_r2/attribution.md       |    61 +
+ .../evidence/W33/diagnosis_r2_job/command.json     |   183 +
+ .../evidence/W33/diagnosis_r2_job/launch.json      |    18 +
+ .../evidence/W33/diagnosis_r2_job/network.jsonl    |     0
+ .../evidence/W33/diagnosis_r2_job/running.json     |    15 +
+ .../literal_article/comparison/comparison.json     |   101 +
+ .../literal_article/comparison/comparison.md       |    53 +
+ .../literal_article/comparison/gold_changes.json   |   793 ++
+ .../comparison/independent_changes.json            |  1614 +++
+ .../comparison_final/comparison.json               |   101 +
+ .../literal_article/comparison_final/comparison.md |    53 +
+ .../comparison_final/gold_changes.json             |   793 ++
+ .../comparison_final/independent_changes.json      |  1614 +++
+ .../ranking/evaluation_source/w33_ranking_bench.py |    73 +
+ .../ranking/evaluation_source/w33_runner.py        |   206 +
+ .../ranking/prior_law/gold/checks.json             |  6161 ++++++++++
+ .../ranking/prior_law/gold/retrieval_checks.json   |  6060 ++++++++++
+ .../ranking/prior_law/independent/checks.json      | 11099 +++++++++++++++++++
+ .../literal_article/ranking/retrieval_gate.json    |    71 +
+ .../evaluation_source/w33_ranking_bench.py         |    73 +
+ .../ranking_final/evaluation_source/w33_runner.py  |   206 +
+ .../ranking_final/prior_law/gold/checks.json       |  6161 ++++++++++
+ .../prior_law/gold/retrieval_checks.json           |  6060 ++++++++++
+ .../prior_law/independent/checks.json              | 11099 +++++++++++++++++++
+ .../ranking_final/retrieval_gate.json              |    71 +
+ .../literal_article/ranking_final_job/command.json |   187 +
+ .../literal_article/ranking_final_job/launch.json  |    20 +
+ .../ranking_final_job/network.jsonl                |     0
+ .../literal_article/ranking_final_job/running.json |    17 +
+ .../literal_article/ranking_job/command.json       |   187 +
+ .../literal_article/ranking_job/launch.json        |    20 +
+ .../literal_article/ranking_job/network.jsonl      |     0
+ .../literal_article/ranking_job/running.json       |    17 +
+ .../targeted_final_job/command.json                |   198 +
+ .../literal_article/targeted_final_job/launch.json |    21 +
+ .../targeted_final_job/network.jsonl               |     0
+ .../targeted_final_job/running.json                |    18 +
+ .../literal_article/targeted_job/command.json      |   198 +
+ .../literal_article/targeted_job/launch.json       |    21 +
+ .../literal_article/targeted_job/network.jsonl     |     0
+ .../literal_article/targeted_job/running.json      |    18 +
+ .../W33/network_bootstrap/sitecustomize.py         |    12 +
+ docs/reports/evidence/W33/plan.md                  |    36 +
+ .../alias/evaluation_source/w33_ranking_bench.py   |    69 +
+ .../rechecks/alias/evaluation_source/w33_runner.py |   206 +
+ .../W33/rechecks/alias/prior_law/gold/checks.json  |  6151 ++++++++++
+ .../alias/prior_law/gold/retrieval_checks.json     |  6060 ++++++++++
+ .../alias/prior_law/independent/checks.json        | 11089 ++++++++++++++++++
+ .../W33/rechecks/alias/retrieval_gate.json         |    71 +
+ .../evidence/W33/rechecks/alias_audit/checks.json  |   579 +
+ .../W33/rechecks/alias_comparison/comparison.json  |   101 +
+ .../W33/rechecks/alias_comparison/comparison.md    |    18 +
+ .../rechecks/alias_comparison/gold_changes.json    |   773 ++
+ .../alias_comparison/independent_changes.json      |  1570 +++
+ .../evidence/W33/rechecks/alias_job/command.json   |   186 +
+ .../evidence/W33/rechecks/alias_job/launch.json    |    21 +
+ .../evidence/W33/rechecks/alias_job/network.jsonl  |     0
+ .../evidence/W33/rechecks/alias_job/running.json   |    18 +
+ .../evidence/W33/rechecks/rrf/retrieval_gate.json  |    66 +
+ .../evidence/W33/rechecks/rrf/rrf/gold/checks.json |  6106 ++++++++++
+ .../rechecks/rrf/rrf/gold/retrieval_checks.json    |  6040 ++++++++++
+ .../W33/rechecks/rrf/rrf/independent/checks.json   | 11064 ++++++++++++++++++
+ .../W33/rechecks/rrf_comparison/comparison.json    |   116 +
+ .../W33/rechecks/rrf_comparison/comparison.md      |    39 +
+ .../W33/rechecks/rrf_comparison/gold_changes.json  |   767 ++
+ .../rrf_comparison/independent_changes.json        |  1568 +++
+ .../evidence/W33/rechecks/rrf_job/command.json     |   219 +
+ .../evidence/W33/rechecks/rrf_job/launch.json      |    24 +
+ .../evidence/W33/rechecks/rrf_job/network.jsonl    |     0
+ .../evidence/W33/rechecks/rrf_job/running.json     |    21 +
+ .../rrf_r2/evaluation_source/w33_ranking_bench.py  |    69 +
+ .../rrf_r2/evaluation_source/w33_runner.py         |   206 +
+ .../W33/rechecks/rrf_r2/retrieval_gate.json        |    71 +
+ .../W33/rechecks/rrf_r2/rrf/gold/checks.json       |  6107 ++++++++++
+ .../rechecks/rrf_r2/rrf/gold/retrieval_checks.json |  6040 ++++++++++
+ .../rechecks/rrf_r2/rrf/independent/checks.json    | 11065 ++++++++++++++++++
+ .../evidence/W33/rechecks/rrf_r2_job/command.json  |   219 +
+ .../evidence/W33/rechecks/rrf_r2_job/launch.json   |    24 +
+ .../evidence/W33/rechecks/rrf_r2_job/network.jsonl |     0
+ .../evidence/W33/rechecks/rrf_r2_job/running.json  |    21 +
+ docs/reports/evidence/W33/start.json               |   795 ++
+ scripts/w33_alias_audit.py                         |    39 +
+ scripts/w33_baseline.py                            |    86 +
+ scripts/w33_compare.py                             |    77 +
+ scripts/w33_diagnose.py                            |   106 +
+ scripts/w33_ranking_bench.py                       |    73 +
+ scripts/w33_runner.py                              |   206 +
+ src/rag/article_priority.py                        |    67 +
+ src/rag/ranking.py                                 |    21 +-
+ tests/test_w33_article_priority.py                 |    56 +
+ 125 files changed, 223983 insertions(+), 3 deletions(-)

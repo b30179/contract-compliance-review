@@ -1,0 +1,98 @@
+{
+  "reverse_case": {
+    "before": {
+      "coverage": {
+        "expected_articles_total": 30,
+        "expected_articles_in_corpus": 25,
+        "expected_articles_missing": 5,
+        "coverage_rate": 0.8333333333333334
+      },
+      "recall": {
+        "judged_pairs": 25,
+        "hit_at_1": 6,
+        "hit_at_3": 8,
+        "hit_at_5": 8,
+        "hit_at_10": 9,
+        "recall_at_1": 0.24,
+        "recall_at_3": 0.32,
+        "recall_at_5": 0.32,
+        "recall_at_10": 0.36,
+        "mrr": 0.2773333333333333,
+        "production_top_k": 3,
+        "production_hit_at_3": 8,
+        "production_recall_at_3": 0.32
+      }
+    },
+    "after": {
+      "coverage": {
+        "expected_articles_total": 30,
+        "expected_articles_in_corpus": 25,
+        "expected_articles_missing": 5,
+        "coverage_rate": 0.8333333333333334
+      },
+      "recall": {
+        "judged_pairs": 25,
+        "hit_at_1": 14,
+        "hit_at_3": 19,
+        "hit_at_5": 19,
+        "hit_at_10": 19,
+        "recall_at_1": 0.56,
+        "recall_at_3": 0.76,
+        "recall_at_5": 0.76,
+        "recall_at_10": 0.76,
+        "mrr": 0.6533333333333334,
+        "production_top_k": 3,
+        "production_hit_at_3": 19,
+        "production_recall_at_3": 0.76
+      }
+    }
+  },
+  "w12": {
+    "before": {
+      "coverage": {
+        "expected_articles_total": 25,
+        "expected_articles_in_corpus": 21,
+        "expected_articles_missing": 4,
+        "coverage_rate": 0.84
+      },
+      "recall": {
+        "judged_pairs": 21,
+        "hit_at_1": 2,
+        "hit_at_3": 3,
+        "hit_at_5": 3,
+        "hit_at_10": 5,
+        "recall_at_1": 0.09523809523809523,
+        "recall_at_3": 0.14285714285714285,
+        "recall_at_5": 0.14285714285714285,
+        "recall_at_10": 0.23809523809523808,
+        "mrr": 0.13293650793650794,
+        "production_top_k": 3,
+        "production_hit_at_3": 3,
+        "production_recall_at_3": 0.14285714285714285
+      }
+    },
+    "after": {
+      "coverage": {
+        "expected_articles_total": 25,
+        "expected_articles_in_corpus": 21,
+        "expected_articles_missing": 4,
+        "coverage_rate": 0.84
+      },
+      "recall": {
+        "judged_pairs": 21,
+        "hit_at_1": 2,
+        "hit_at_3": 3,
+        "hit_at_5": 3,
+        "hit_at_10": 5,
+        "recall_at_1": 0.09523809523809523,
+        "recall_at_3": 0.14285714285714285,
+        "recall_at_5": 0.14285714285714285,
+        "recall_at_10": 0.23809523809523808,
+        "mrr": 0.13293650793650794,
+        "production_top_k": 3,
+        "production_hit_at_3": 3,
+        "production_recall_at_3": 0.14285714285714285
+      }
+    }
+  }
+}
