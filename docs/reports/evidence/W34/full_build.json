@@ -1,0 +1,54 @@
+{
+  "version": "w34-narrow-20261114-v1",
+  "phase": "full",
+  "rows": 43905,
+  "laws": {
+    "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl",
+    "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+  },
+  "index_root": ".runtime/w34/narrow-20261114-v1/indexes",
+  "wall_seconds": 2121.617,
+  "index": {
+    "fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+    "indexed_count": 43905,
+    "build_mode": "fresh",
+    "incremental_from": null,
+    "updated_record_count": 43905,
+    "removed_record_count": 0,
+    "embedding_batch_size": 64,
+    "max_embedding_batch_count": 64
+  },
+  "memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 897843200,
+    "peak_commit_bytes": 1898467328
+  },
+  "batch_size": 64,
+  "shard_limit": 20000,
+  "threshold_changes": [
+    {
+      "location": "prepare candidate_rows upper bound",
+      "old": 30000,
+      "new": 50000,
+      "predicate": "candidate_rows >= limit rejects",
+      "reason": "Owner-approved domain S4 expansion; no silent sampling.",
+      "approval": "docs/plans/毕设-W34-Codex-开工指令-2026-11-14.md §3.3"
+    },
+    {
+      "location": "admission index_below_30000 -> index_below_50000",
+      "old": 30000,
+      "new": 50000,
+      "predicate": "indexed_count < limit",
+      "reason": "Same owner-approved S4 corpus size limit only.",
+      "approval": "docs/plans/毕设-W34-Codex-开工指令-2026-11-14.md §3.3"
+    }
+  ],
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "generator": {
+    "path": "scripts/w34_narrow_ingest.py",
+    "sha256": "d9a2c84ab22e37236adf7221ce20259e7602266faa674aead67f5d2e95b573a9"
+  },
+  "accepted": true
+}

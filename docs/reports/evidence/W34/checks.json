@@ -1,0 +1,449 @@
+{
+  "hard_gates": {
+    "literal_coverage_0.8364": true,
+    "coverage_at_least_exact_46_of_55": true,
+    "no_frozen_regression": false,
+    "index_below_50000": true,
+    "hit_at_1_count": true,
+    "hit_at_3_count": true,
+    "hit_at_5_count": true,
+    "hit_at_10_count": true,
+    "recall_at_3": false,
+    "mrr": false,
+    "production_hit_count": true,
+    "self_retrieval": true,
+    "eligibility_coverage": true,
+    "presence_coverage": true,
+    "truly_missing": true,
+    "G1_gold_hit_at_3": false,
+    "G1_gold_mrr": false,
+    "G1_independent_hit_at_3": true,
+    "G1_independent_mrr": false,
+    "gold_coverage_unchanged": true,
+    "independent_self_retrieval": true,
+    "pytest": true,
+    "pytest_no_failures_or_skips": true,
+    "number_gate": true,
+    "pilot": true,
+    "full_build": true,
+    "protected_and_frozen": true,
+    "no_external_attempts": true,
+    "all_jobs_accepted": true,
+    "leak_grep_zero": true,
+    "S0_S3_preserved": true,
+    "all_S4_rule_compliant": true,
+    "selection_unchanged_after_diagnostics": true,
+    "aliases_unchanged_after_diagnostics": true,
+    "alias_deterministic_reproduction": true,
+    "coverage_matrix_matches_fresh_gate": true,
+    "peak_working_set_below_1_3GB": true
+  },
+  "accepted": false,
+  "status": "not_admitted",
+  "pair_change_summary": {
+    "lexical": {
+      "gold": {
+        "summary": {
+          "newly_covered": 0,
+          "lost_coverage": 0,
+          "old_pair_top3_gained": 0,
+          "old_pair_top3_lost": 1,
+          "newly_covered_top3_hit": 0
+        },
+        "fixed_before_denominator": 46,
+        "fixed_before_MRR": 0.151268115942029,
+        "fixed_after_MRR": 0.12391304347826088,
+        "metric_declines": {
+          "hit_at_1": {
+            "before": 6,
+            "after": 4
+          },
+          "hit_at_3": {
+            "before": 8,
+            "after": 7
+          },
+          "hit_at_10": {
+            "before": 9,
+            "after": 8
+          },
+          "recall_at_1": {
+            "before": 0.13043478260869565,
+            "after": 0.08695652173913043
+          },
+          "recall_at_3": {
+            "before": 0.17391304347826086,
+            "after": 0.15217391304347827
+          },
+          "recall_at_10": {
+            "before": 0.1956521739130435,
+            "after": 0.17391304347826086
+          },
+          "mrr": {
+            "before": 0.151268115942029,
+            "after": 0.12391304347826088
+          },
+          "production_hit_at_3": {
+            "before": 8,
+            "after": 7
+          },
+          "production_recall_at_3": {
+            "before": 0.17391304347826086,
+            "after": 0.15217391304347827
+          }
+        }
+      },
+      "independent": {
+        "summary": {
+          "newly_covered": 22,
+          "lost_coverage": 0,
+          "old_pair_top3_gained": 1,
+          "old_pair_top3_lost": 7,
+          "newly_covered_top3_hit": 17
+        },
+        "fixed_before_denominator": 66,
+        "fixed_before_MRR": 0.38131313131313127,
+        "fixed_after_MRR": 0.2415824915824916,
+        "metric_declines": {
+          "recall_at_1": {
+            "before": 0.36363636363636365,
+            "after": 0.3181818181818182
+          },
+          "mrr": {
+            "before": 0.38131313131313127,
+            "after": 0.3696338383838383
+          }
+        }
+      }
+    },
+    "prior_law": {
+      "gold": {
+        "summary": {
+          "newly_covered": 0,
+          "lost_coverage": 0,
+          "old_pair_top3_gained": 0,
+          "old_pair_top3_lost": 1,
+          "newly_covered_top3_hit": 0
+        },
+        "fixed_before_denominator": 46,
+        "fixed_before_MRR": 0.4157608695652173,
+        "fixed_after_MRR": 0.39855072463768115,
+        "metric_declines": {
+          "hit_at_3": {
+            "before": 22,
+            "after": 21
+          },
+          "hit_at_5": {
+            "before": 22,
+            "after": 21
+          },
+          "hit_at_10": {
+            "before": 24,
+            "after": 21
+          },
+          "recall_at_3": {
+            "before": 0.4782608695652174,
+            "after": 0.45652173913043476
+          },
+          "recall_at_5": {
+            "before": 0.4782608695652174,
+            "after": 0.45652173913043476
+          },
+          "recall_at_10": {
+            "before": 0.5217391304347826,
+            "after": 0.45652173913043476
+          },
+          "mrr": {
+            "before": 0.4157608695652173,
+            "after": 0.39855072463768115
+          },
+          "production_hit_at_3": {
+            "before": 22,
+            "after": 21
+          },
+          "production_recall_at_3": {
+            "before": 0.4782608695652174,
+            "after": 0.45652173913043476
+          }
+        }
+      },
+      "independent": {
+        "summary": {
+          "newly_covered": 22,
+          "lost_coverage": 0,
+          "old_pair_top3_gained": 0,
+          "old_pair_top3_lost": 0,
+          "newly_covered_top3_hit": 21
+        },
+        "fixed_before_denominator": 66,
+        "fixed_before_MRR": 0.8868686868686869,
+        "fixed_after_MRR": 0.8565656565656566,
+        "metric_declines": {
+          "recall_at_1": {
+            "before": 0.8333333333333334,
+            "after": 0.8068181818181818
+          },
+          "mrr": {
+            "before": 0.8868686868686869,
+            "after": 0.8753787878787879
+          }
+        }
+      }
+    }
+  },
+  "G2_target_met": true,
+  "G2_target_is_not_veto": true,
+  "failures": [
+    "no_frozen_regression",
+    "recall_at_3",
+    "mrr",
+    "G1_gold_hit_at_3",
+    "G1_gold_mrr",
+    "G1_independent_mrr"
+  ],
+  "before": {
+    "lexical": {
+      "gold": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 6,
+          "hit_at_3": 8,
+          "hit_at_5": 8,
+          "hit_at_10": 9,
+          "recall_at_1": 0.13043478260869565,
+          "recall_at_3": 0.17391304347826086,
+          "recall_at_5": 0.17391304347826086,
+          "recall_at_10": 0.1956521739130435,
+          "mrr": 0.151268115942029,
+          "production_top_k": 3,
+          "production_hit_at_3": 8,
+          "production_recall_at_3": 0.17391304347826086
+        }
+      },
+      "independent": {
+        "coverage": {
+          "expected_articles_total": 108,
+          "expected_articles_in_corpus": 66,
+          "expected_articles_missing": 42,
+          "coverage_rate": 0.6111111111111112
+        },
+        "recall": {
+          "judged_pairs": 66,
+          "hit_at_1": 24,
+          "hit_at_3": 26,
+          "hit_at_5": 26,
+          "hit_at_10": 27,
+          "recall_at_1": 0.36363636363636365,
+          "recall_at_3": 0.3939393939393939,
+          "recall_at_5": 0.3939393939393939,
+          "recall_at_10": 0.4090909090909091,
+          "mrr": 0.38131313131313127,
+          "production_top_k": 3,
+          "production_hit_at_3": 26,
+          "production_recall_at_3": 0.3939393939393939
+        }
+      }
+    },
+    "prior_law": {
+      "gold": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 16,
+          "hit_at_3": 22,
+          "hit_at_5": 22,
+          "hit_at_10": 24,
+          "recall_at_1": 0.34782608695652173,
+          "recall_at_3": 0.4782608695652174,
+          "recall_at_5": 0.4782608695652174,
+          "recall_at_10": 0.5217391304347826,
+          "mrr": 0.4157608695652173,
+          "production_top_k": 3,
+          "production_hit_at_3": 22,
+          "production_recall_at_3": 0.4782608695652174
+        }
+      },
+      "independent": {
+        "coverage": {
+          "expected_articles_total": 108,
+          "expected_articles_in_corpus": 66,
+          "expected_articles_missing": 42,
+          "coverage_rate": 0.6111111111111112
+        },
+        "recall": {
+          "judged_pairs": 66,
+          "hit_at_1": 55,
+          "hit_at_3": 62,
+          "hit_at_5": 63,
+          "hit_at_10": 63,
+          "recall_at_1": 0.8333333333333334,
+          "recall_at_3": 0.9393939393939394,
+          "recall_at_5": 0.9545454545454546,
+          "recall_at_10": 0.9545454545454546,
+          "mrr": 0.8868686868686869,
+          "production_top_k": 3,
+          "production_hit_at_3": 62,
+          "production_recall_at_3": 0.9393939393939394
+        }
+      }
+    }
+  },
+  "after": {
+    "lexical": {
+      "gold": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 4,
+          "hit_at_3": 7,
+          "hit_at_5": 8,
+          "hit_at_10": 8,
+          "recall_at_1": 0.08695652173913043,
+          "recall_at_3": 0.15217391304347827,
+          "recall_at_5": 0.17391304347826086,
+          "recall_at_10": 0.17391304347826086,
+          "mrr": 0.12391304347826088,
+          "production_top_k": 3,
+          "production_hit_at_3": 7,
+          "production_recall_at_3": 0.15217391304347827
+        }
+      },
+      "independent": {
+        "coverage": {
+          "expected_articles_total": 108,
+          "expected_articles_in_corpus": 88,
+          "expected_articles_missing": 20,
+          "coverage_rate": 0.8148148148148148
+        },
+        "recall": {
+          "judged_pairs": 88,
+          "hit_at_1": 28,
+          "hit_at_3": 37,
+          "hit_at_5": 38,
+          "hit_at_10": 39,
+          "recall_at_1": 0.3181818181818182,
+          "recall_at_3": 0.42045454545454547,
+          "recall_at_5": 0.4318181818181818,
+          "recall_at_10": 0.4431818181818182,
+          "mrr": 0.3696338383838383,
+          "production_top_k": 3,
+          "production_hit_at_3": 37,
+          "production_recall_at_3": 0.42045454545454547
+        }
+      }
+    },
+    "prior_law": {
+      "gold": {
+        "coverage": {
+          "expected_articles_total": 55,
+          "expected_articles_in_corpus": 46,
+          "expected_articles_missing": 9,
+          "coverage_rate": 0.8363636363636363
+        },
+        "recall": {
+          "judged_pairs": 46,
+          "hit_at_1": 16,
+          "hit_at_3": 21,
+          "hit_at_5": 21,
+          "hit_at_10": 21,
+          "recall_at_1": 0.34782608695652173,
+          "recall_at_3": 0.45652173913043476,
+          "recall_at_5": 0.45652173913043476,
+          "recall_at_10": 0.45652173913043476,
+          "mrr": 0.39855072463768115,
+          "production_top_k": 3,
+          "production_hit_at_3": 21,
+          "production_recall_at_3": 0.45652173913043476
+        }
+      },
+      "independent": {
+        "coverage": {
+          "expected_articles_total": 108,
+          "expected_articles_in_corpus": 88,
+          "expected_articles_missing": 20,
+          "coverage_rate": 0.8148148148148148
+        },
+        "recall": {
+          "judged_pairs": 88,
+          "hit_at_1": 71,
+          "hit_at_3": 83,
+          "hit_at_5": 84,
+          "hit_at_10": 84,
+          "recall_at_1": 0.8068181818181818,
+          "recall_at_3": 0.9431818181818182,
+          "recall_at_5": 0.9545454545454546,
+          "recall_at_10": 0.9545454545454546,
+          "mrr": 0.8753787878787879,
+          "production_top_k": 3,
+          "production_hit_at_3": 83,
+          "production_recall_at_3": 0.9431818181818182
+        }
+      }
+    }
+  },
+  "pytest": {
+    "passed": 1243,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0
+  },
+  "pytest_summary": "1243 passed, 268 subtests passed in 450.43s (0:07:30)",
+  "number_gate": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null,
+  "human_reviewed": 0,
+  "formal_writes": 0,
+  "activated": false,
+  "memory": {
+    "maximum_observed_working_set_bytes": 897843200,
+    "maximum_observed_commit_bytes": 1898467328,
+    "method": "Windows per-process OS lifetime peaks; sampled descendants, not summed."
+  },
+  "tested_generation_sources": {
+    "scripts/w34_narrow_ingest.py": "d9a2c84ab22e37236adf7221ce20259e7602266faa674aead67f5d2e95b573a9",
+    "scripts/w34_alias_variants.py": "4ee987497a8a49423e4a8b6aeca97634deffe0db7fde4855083769b1e97f59cc"
+  },
+  "existing_numerical_gates_unchanged": true,
+  "threshold_changes": [
+    {
+      "location": "prepare candidate_rows upper bound",
+      "old": 30000,
+      "new": 50000,
+      "predicate": "candidate_rows >= limit rejects",
+      "reason": "Owner-approved domain S4 expansion; no silent sampling.",
+      "approval": "docs/plans/毕设-W34-Codex-开工指令-2026-11-14.md §3.3"
+    },
+    {
+      "location": "admission index_below_30000 -> index_below_50000",
+      "old": 30000,
+      "new": 50000,
+      "predicate": "indexed_count < limit",
+      "reason": "Same owner-approved S4 corpus size limit only.",
+      "approval": "docs/plans/毕设-W34-Codex-开工指令-2026-11-14.md §3.3"
+    }
+  ]
+}

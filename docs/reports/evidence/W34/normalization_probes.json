@@ -1,0 +1,89 @@
+{
+  "experiments": {
+    "strict": {
+      "total": 55,
+      "in_corpus": 46,
+      "lost_from_strict": []
+    },
+    "prefix_only": {
+      "total": 55,
+      "in_corpus": 45,
+      "lost_from_strict": [
+        {
+          "law_title": "行政复议条例",
+          "article_number": "第三十四条"
+        }
+      ]
+    },
+    "remove_brackets_only": {
+      "total": 55,
+      "in_corpus": 40,
+      "lost_from_strict": [
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第九条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十三条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条"
+        }
+      ]
+    },
+    "citation_title_key_loose": {
+      "total": 55,
+      "in_corpus": 39,
+      "lost_from_strict": [
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第九条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十三条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十条"
+        },
+        {
+          "law_title": "保险法解释（二）",
+          "article_number": "第十一条"
+        },
+        {
+          "law_title": "行政复议条例",
+          "article_number": "第三十四条"
+        }
+      ]
+    }
+  },
+  "fixed_alias_sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690",
+  "citation_map_sha256": "cf13edc018ba8c7e81e361c865342461e5f69400360df24ac2b1e12ee06a81a8",
+  "loose_definition": "Existing citation.title_key removes book marks/whitespace AND the leading national prefix before lookup in the unchanged alias table.",
+  "no_production_change": true,
+  "no_W34_alias_change": true,
+  "warning": "Do not attribute the composite loose result to prefix stripping alone; both experiments are separately measured."
+}

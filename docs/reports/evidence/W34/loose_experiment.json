@@ -1,0 +1,23 @@
+{
+  "method": "Strip only the leading 中华人民共和国 before looking up the otherwise unchanged W28/citation alias map.",
+  "strict": {
+    "expected_articles_total": 55,
+    "expected_articles_in_corpus": 46,
+    "expected_articles_missing": 9,
+    "coverage_rate": 0.8363636363636363
+  },
+  "loose": {
+    "expected_articles_total": 55,
+    "expected_articles_in_corpus": 45,
+    "expected_articles_missing": 10,
+    "coverage_rate": 0.8181818181818182
+  },
+  "lost": [
+    {
+      "law_title": "行政复议条例",
+      "article_number": "第三十四条"
+    }
+  ],
+  "applied_to_production": false,
+  "applied_to_W34_aliases": false
+}

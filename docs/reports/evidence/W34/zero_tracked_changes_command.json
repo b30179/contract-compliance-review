@@ -1,0 +1,27 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--name-only",
+    "ad282ca3c9a716de802027e2b83f3d1b4429c189",
+    "--",
+    "src",
+    "tests",
+    "README.md",
+    "docs/runtime.md",
+    "requirements.txt",
+    "scripts/w28_retrieval_gate.py",
+    "scripts/w29_narrow_ingest.py",
+    "scripts/w31_ranking_bench.py",
+    "scripts/w33_ranking_bench.py",
+    "docs/reports/evidence/W28",
+    "docs/reports/evidence/W29",
+    "docs/reports/evidence/W30",
+    "docs/reports/evidence/W31",
+    "docs/reports/evidence/W32",
+    "docs/reports/evidence/W33"
+  ],
+  "exit_code": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "matched_paths": 0
+}

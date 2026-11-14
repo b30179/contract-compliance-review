@@ -1,0 +1,24 @@
+{
+  "pid": 13804,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34\\after\\evaluation_job",
+    "job",
+    "--",
+    "docs/reports/evidence/W34/evaluate.py",
+    "--out",
+    "docs/reports/evidence/W34/after/evaluation",
+    "--laws",
+    ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl",
+    "--index-root",
+    ".runtime/w34/narrow-20261114-v1/indexes",
+    "--aliases",
+    "docs/reports/evidence/W34/alias_map_w34.json"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

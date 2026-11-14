@@ -1,0 +1,21 @@
+{
+  "pid": 6884,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "docs/reports/evidence/W34/evaluate.py",
+    "--out",
+    "docs/reports/evidence/W34/after/evaluation",
+    "--laws",
+    ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl",
+    "--index-root",
+    ".runtime/w34/narrow-20261114-v1/indexes",
+    "--aliases",
+    "docs/reports/evidence/W34/alias_map_w34.json"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 7375953920,
+    "load_percent": 56
+  }
+}

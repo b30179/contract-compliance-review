@@ -1,0 +1,58 @@
+{
+  "before_strict": {
+    "gold": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 46,
+      "expected_articles_missing": 9,
+      "coverage_rate": 0.8363636363636363
+    },
+    "independent": {
+      "expected_articles_total": 108,
+      "expected_articles_in_corpus": 66,
+      "expected_articles_missing": 42,
+      "coverage_rate": 0.6111111111111112
+    }
+  },
+  "before_bracket": {
+    "gold": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 46,
+      "expected_articles_missing": 9,
+      "coverage_rate": 0.8363636363636363
+    },
+    "independent": {
+      "expected_articles_total": 108,
+      "expected_articles_in_corpus": 66,
+      "expected_articles_missing": 42,
+      "coverage_rate": 0.6111111111111112
+    }
+  },
+  "after_strict": {
+    "gold": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 46,
+      "expected_articles_missing": 9,
+      "coverage_rate": 0.8363636363636363
+    },
+    "independent": {
+      "expected_articles_total": 108,
+      "expected_articles_in_corpus": 75,
+      "expected_articles_missing": 33,
+      "coverage_rate": 0.6944444444444444
+    }
+  },
+  "after_bracket": {
+    "gold": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 46,
+      "expected_articles_missing": 9,
+      "coverage_rate": 0.8363636363636363
+    },
+    "independent": {
+      "expected_articles_total": 108,
+      "expected_articles_in_corpus": 88,
+      "expected_articles_missing": 20,
+      "coverage_rate": 0.8148148148148148
+    }
+  }
+}

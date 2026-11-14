@@ -1,0 +1,29 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "--no-heading",
+    "-e",
+    "gold\\.json|freeze\\.json|[\\x22\\x27]expected[\\x22\\x27]",
+    "scripts/w34_narrow_ingest.py",
+    "scripts/w34_alias_variants.py",
+    "docs/plans/w34_s4_domain_rule_20261114.json"
+  ],
+  "exit_code": 1,
+  "reference_count": 0,
+  "inputs": {
+    "scripts/w34_narrow_ingest.py": "d9a2c84ab22e37236adf7221ce20259e7602266faa674aead67f5d2e95b573a9",
+    "scripts/w34_alias_variants.py": "4ee987497a8a49423e4a8b6aeca97634deffe0db7fde4855083769b1e97f59cc",
+    "docs/plans/w34_s4_domain_rule_20261114.json": "195cfc161206229e2059306fe6a80f39384935bed6976753f432d6ab686885ed"
+  },
+  "selector_inputs": [
+    "candidate title",
+    "approved rule fields",
+    "eligible_law(row, AS_OF)"
+  ],
+  "historic_scope_input": "Frozen r5 bytes; historic S2 used W28 expectations and remains disclosed.",
+  "independent_expected_used_for_admission": false,
+  "rule_entries_used_for_selection": false,
+  "admission_frozen_before_posthoc_diagnostics": true,
+  "aliases_frozen_sha256": "528435d2d16bd91c10c5651aadf422ad5f668d0dcf15c2f7419674bffa275bba"
+}
