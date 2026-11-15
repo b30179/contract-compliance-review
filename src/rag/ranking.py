@@ -8,6 +8,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from src.rag.citation import family_key
 from src.rag.article_priority import article_key,literal_article_references,ARTICLE_PRIORITY_PARAMETERS
+from src.rag.domain_tier import domain_order,domain_trace
 
 # Fixed generic vocabulary, declared before running either evaluation set.
 TOPICS = (
@@ -145,6 +146,7 @@ class PriorRanking:
             article_tier[lexical>=0.999]=2
             original_tier=tier if tier is not None else np.zeros(len(self.ids),dtype=np.int8)
             ordered=np.lexsort((self.ids,-score,-original_tier,-article_tier))
+        ordered,domain_audit=domain_order(ordered,self.ids,text,law_audit,article_references,lexical)
         order=[i for i in ordered if lexical[i]>=SIMILARITY_THRESHOLD]
         for start in range(0,len(order),32):
             positions=order[start:start+32]
@@ -164,6 +166,7 @@ class PriorRanking:
                          'article_tier':int(article_tier[pos]) if article_tier is not None else None,
                          'article_priority_version':ARTICLE_PRIORITY_PARAMETERS['version']}
                         if law_audit is not None else {})}))
+                output[-1]['ranking'].update(domain_trace(pos,domain_audit))
                 if len(output)>=k:return output
         return output
 
