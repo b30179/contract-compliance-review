@@ -1,0 +1,985 @@
+{
+  "maximum_observed_working_set_bytes": 837267456,
+  "maximum_observed_commit_bytes": 1667268608,
+  "method": "Windows per-process lifetime peaks; sampled descendants, not summed.",
+  "job_peaks": {
+    "after/numbers": [
+      {
+        "pid": 5212,
+        "peak_working_set_bytes": 4222976,
+        "peak_commit_bytes": 905216
+      }
+    ],
+    "after/pytest": [
+      {
+        "pid": 32552,
+        "peak_working_set_bytes": 4333568,
+        "peak_commit_bytes": 925696
+      },
+      {
+        "pid": 19204,
+        "peak_working_set_bytes": 520888320,
+        "peak_commit_bytes": 1300443136
+      },
+      {
+        "pid": 18452,
+        "peak_working_set_bytes": 9109504,
+        "peak_commit_bytes": 8105984
+      },
+      {
+        "pid": 26152,
+        "peak_working_set_bytes": 246099968,
+        "peak_commit_bytes": 983269376
+      },
+      {
+        "pid": 32028,
+        "peak_working_set_bytes": 4349952,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 32624,
+        "peak_working_set_bytes": 184680448,
+        "peak_commit_bytes": 921407488
+      },
+      {
+        "pid": 19868,
+        "peak_working_set_bytes": 4362240,
+        "peak_commit_bytes": 942080
+      },
+      {
+        "pid": 6636,
+        "peak_working_set_bytes": 6803456,
+        "peak_commit_bytes": 1679360
+      },
+      {
+        "pid": 29756,
+        "peak_working_set_bytes": 8462336,
+        "peak_commit_bytes": 35569664
+      },
+      {
+        "pid": 17120,
+        "peak_working_set_bytes": 6778880,
+        "peak_commit_bytes": 1650688
+      },
+      {
+        "pid": 3436,
+        "peak_working_set_bytes": 9269248,
+        "peak_commit_bytes": 35921920
+      },
+      {
+        "pid": 31024,
+        "peak_working_set_bytes": 4362240,
+        "peak_commit_bytes": 954368
+      },
+      {
+        "pid": 4968,
+        "peak_working_set_bytes": 6799360,
+        "peak_commit_bytes": 1683456
+      },
+      {
+        "pid": 6440,
+        "peak_working_set_bytes": 4349952,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 31224,
+        "peak_working_set_bytes": 17416192,
+        "peak_commit_bytes": 11665408
+      },
+      {
+        "pid": 12944,
+        "peak_working_set_bytes": 4333568,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 12616,
+        "peak_working_set_bytes": 4354048,
+        "peak_commit_bytes": 942080
+      },
+      {
+        "pid": 1384,
+        "peak_working_set_bytes": 4362240,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 32708,
+        "peak_working_set_bytes": 12009472,
+        "peak_commit_bytes": 6307840
+      },
+      {
+        "pid": 27020,
+        "peak_working_set_bytes": 9404416,
+        "peak_commit_bytes": 8265728
+      },
+      {
+        "pid": 32220,
+        "peak_working_set_bytes": 4349952,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 33340,
+        "peak_working_set_bytes": 30351360,
+        "peak_commit_bytes": 20537344
+      },
+      {
+        "pid": 23244,
+        "peak_working_set_bytes": 4354048,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 5228,
+        "peak_working_set_bytes": 4313088,
+        "peak_commit_bytes": 942080
+      },
+      {
+        "pid": 23116,
+        "peak_working_set_bytes": 103432192,
+        "peak_commit_bytes": 98414592
+      },
+      {
+        "pid": 32592,
+        "peak_working_set_bytes": 4349952,
+        "peak_commit_bytes": 929792
+      },
+      {
+        "pid": 27636,
+        "peak_working_set_bytes": 103583744,
+        "peak_commit_bytes": 98398208
+      },
+      {
+        "pid": 31196,
+        "peak_working_set_bytes": 103391232,
+        "peak_commit_bytes": 98205696
+      },
+      {
+        "pid": 16372,
+        "peak_working_set_bytes": 168583168,
+        "peak_commit_bytes": 907325440
+      },
+      {
+        "pid": 4220,
+        "peak_working_set_bytes": 4349952,
+        "peak_commit_bytes": 929792
+      },
+      {
+        "pid": 27392,
+        "peak_working_set_bytes": 7708672,
+        "peak_commit_bytes": 1286144
+      },
+      {
+        "pid": 18724,
+        "peak_working_set_bytes": 191934464,
+        "peak_commit_bytes": 923471872
+      },
+      {
+        "pid": 26808,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 6816,
+        "peak_working_set_bytes": 4354048,
+        "peak_commit_bytes": 942080
+      },
+      {
+        "pid": 26664,
+        "peak_working_set_bytes": 202330112,
+        "peak_commit_bytes": 189108224
+      },
+      {
+        "pid": 31816,
+        "peak_working_set_bytes": 7704576,
+        "peak_commit_bytes": 1273856
+      },
+      {
+        "pid": 6900,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 921600
+      },
+      {
+        "pid": 25052,
+        "peak_working_set_bytes": 23609344,
+        "peak_commit_bytes": 15310848
+      },
+      {
+        "pid": 33232,
+        "peak_working_set_bytes": 202371072,
+        "peak_commit_bytes": 189489152
+      },
+      {
+        "pid": 12980,
+        "peak_working_set_bytes": 7708672,
+        "peak_commit_bytes": 1298432
+      },
+      {
+        "pid": 25216,
+        "peak_working_set_bytes": 224841728,
+        "peak_commit_bytes": 215027712
+      },
+      {
+        "pid": 1016,
+        "peak_working_set_bytes": 7618560,
+        "peak_commit_bytes": 1314816
+      },
+      {
+        "pid": 33532,
+        "peak_working_set_bytes": 18509824,
+        "peak_commit_bytes": 10530816
+      },
+      {
+        "pid": 31564,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 942080
+      },
+      {
+        "pid": 29120,
+        "peak_working_set_bytes": 4329472,
+        "peak_commit_bytes": 901120
+      },
+      {
+        "pid": 33120,
+        "peak_working_set_bytes": 12283904,
+        "peak_commit_bytes": 7458816
+      },
+      {
+        "pid": 9476,
+        "peak_working_set_bytes": 7639040,
+        "peak_commit_bytes": 1265664
+      },
+      {
+        "pid": 7780,
+        "peak_working_set_bytes": 4333568,
+        "peak_commit_bytes": 917504
+      },
+      {
+        "pid": 26628,
+        "peak_working_set_bytes": 7688192,
+        "peak_commit_bytes": 1310720
+      },
+      {
+        "pid": 30200,
+        "peak_working_set_bytes": 242774016,
+        "peak_commit_bytes": 253534208
+      },
+      {
+        "pid": 32160,
+        "peak_working_set_bytes": 7647232,
+        "peak_commit_bytes": 1273856
+      },
+      {
+        "pid": 9632,
+        "peak_working_set_bytes": 35164160,
+        "peak_commit_bytes": 58298368
+      },
+      {
+        "pid": 27472,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 30576,
+        "peak_working_set_bytes": 29630464,
+        "peak_commit_bytes": 20996096
+      },
+      {
+        "pid": 23668,
+        "peak_working_set_bytes": 7639040,
+        "peak_commit_bytes": 1290240
+      },
+      {
+        "pid": 2368,
+        "peak_working_set_bytes": 27840512,
+        "peak_commit_bytes": 20156416
+      },
+      {
+        "pid": 30824,
+        "peak_working_set_bytes": 7643136,
+        "peak_commit_bytes": 1282048
+      },
+      {
+        "pid": 13576,
+        "peak_working_set_bytes": 2834432,
+        "peak_commit_bytes": 491520
+      },
+      {
+        "pid": 32884,
+        "peak_working_set_bytes": 4329472,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 24084,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 917504
+      },
+      {
+        "pid": 26972,
+        "peak_working_set_bytes": 7647232,
+        "peak_commit_bytes": 1269760
+      },
+      {
+        "pid": 29996,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 933888
+      }
+    ],
+    "batch_job": [
+      {
+        "pid": 33484,
+        "peak_working_set_bytes": 4427776,
+        "peak_commit_bytes": 929792
+      },
+      {
+        "pid": 28624,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 33012,
+        "peak_working_set_bytes": 20262912,
+        "peak_commit_bytes": 11456512
+      },
+      {
+        "pid": 31932,
+        "peak_working_set_bytes": 69402624,
+        "peak_commit_bytes": 81707008
+      },
+      {
+        "pid": 22352,
+        "peak_working_set_bytes": 11898880,
+        "peak_commit_bytes": 6205440
+      },
+      {
+        "pid": 32648,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 14084,
+        "peak_working_set_bytes": 12152832,
+        "peak_commit_bytes": 6152192
+      },
+      {
+        "pid": 14248,
+        "peak_working_set_bytes": 4624384,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 28032,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 31972,
+        "peak_working_set_bytes": 20295680,
+        "peak_commit_bytes": 11505664
+      },
+      {
+        "pid": 19344,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 33028,
+        "peak_working_set_bytes": 20353024,
+        "peak_commit_bytes": 11538432
+      }
+    ],
+    "before/numbers": [
+      {
+        "pid": 29188,
+        "peak_working_set_bytes": 4521984,
+        "peak_commit_bytes": 905216
+      }
+    ],
+    "before/pytest": [
+      {
+        "pid": 4484,
+        "peak_working_set_bytes": 4636672,
+        "peak_commit_bytes": 901120
+      },
+      {
+        "pid": 17252,
+        "peak_working_set_bytes": 534499328,
+        "peak_commit_bytes": 1299005440
+      },
+      {
+        "pid": 32964,
+        "peak_working_set_bytes": 9224192,
+        "peak_commit_bytes": 8146944
+      },
+      {
+        "pid": 21964,
+        "peak_working_set_bytes": 23642112,
+        "peak_commit_bytes": 13615104
+      },
+      {
+        "pid": 13900,
+        "peak_working_set_bytes": 9105408,
+        "peak_commit_bytes": 1974272
+      },
+      {
+        "pid": 9424,
+        "peak_working_set_bytes": 246583296,
+        "peak_commit_bytes": 984260608
+      },
+      {
+        "pid": 27624,
+        "peak_working_set_bytes": 4325376,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 24032,
+        "peak_working_set_bytes": 180850688,
+        "peak_commit_bytes": 918384640
+      },
+      {
+        "pid": 12532,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 16784,
+        "peak_working_set_bytes": 1638400,
+        "peak_commit_bytes": 696320
+      },
+      {
+        "pid": 20076,
+        "peak_working_set_bytes": 6660096,
+        "peak_commit_bytes": 1642496
+      },
+      {
+        "pid": 33696,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 946176
+      },
+      {
+        "pid": 29668,
+        "peak_working_set_bytes": 8978432,
+        "peak_commit_bytes": 35622912
+      },
+      {
+        "pid": 4968,
+        "peak_working_set_bytes": 1646592,
+        "peak_commit_bytes": 696320
+      },
+      {
+        "pid": 31456,
+        "peak_working_set_bytes": 6754304,
+        "peak_commit_bytes": 1650688
+      },
+      {
+        "pid": 28928,
+        "peak_working_set_bytes": 8216576,
+        "peak_commit_bytes": 35549184
+      },
+      {
+        "pid": 25664,
+        "peak_working_set_bytes": 4325376,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 7576,
+        "peak_working_set_bytes": 22339584,
+        "peak_commit_bytes": 14536704
+      },
+      {
+        "pid": 9904,
+        "peak_working_set_bytes": 4026368,
+        "peak_commit_bytes": 897024
+      },
+      {
+        "pid": 26736,
+        "peak_working_set_bytes": 4210688,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 33472,
+        "peak_working_set_bytes": 9383936,
+        "peak_commit_bytes": 7221248
+      },
+      {
+        "pid": 13688,
+        "peak_working_set_bytes": 11870208,
+        "peak_commit_bytes": 6193152
+      },
+      {
+        "pid": 31104,
+        "peak_working_set_bytes": 4378624,
+        "peak_commit_bytes": 1011712
+      },
+      {
+        "pid": 6884,
+        "peak_working_set_bytes": 50753536,
+        "peak_commit_bytes": 40611840
+      },
+      {
+        "pid": 27492,
+        "peak_working_set_bytes": 103268352,
+        "peak_commit_bytes": 98361344
+      },
+      {
+        "pid": 31752,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 27336,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 28588,
+        "peak_working_set_bytes": 103329792,
+        "peak_commit_bytes": 98578432
+      },
+      {
+        "pid": 17044,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 17524,
+        "peak_working_set_bytes": 103391232,
+        "peak_commit_bytes": 98484224
+      },
+      {
+        "pid": 28704,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 5008,
+        "peak_working_set_bytes": 185651200,
+        "peak_commit_bytes": 922951680
+      },
+      {
+        "pid": 27344,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 33760,
+        "peak_working_set_bytes": 7663616,
+        "peak_commit_bytes": 1294336
+      },
+      {
+        "pid": 7232,
+        "peak_working_set_bytes": 194007040,
+        "peak_commit_bytes": 923615232
+      },
+      {
+        "pid": 28512,
+        "peak_working_set_bytes": 201588736,
+        "peak_commit_bytes": 188645376
+      },
+      {
+        "pid": 7048,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 946176
+      },
+      {
+        "pid": 29788,
+        "peak_working_set_bytes": 7675904,
+        "peak_commit_bytes": 1302528
+      },
+      {
+        "pid": 30752,
+        "peak_working_set_bytes": 35835904,
+        "peak_commit_bytes": 25346048
+      },
+      {
+        "pid": 5732,
+        "peak_working_set_bytes": 4325376,
+        "peak_commit_bytes": 929792
+      },
+      {
+        "pid": 2852,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 946176
+      },
+      {
+        "pid": 32692,
+        "peak_working_set_bytes": 7630848,
+        "peak_commit_bytes": 1298432
+      },
+      {
+        "pid": 29448,
+        "peak_working_set_bytes": 200859648,
+        "peak_commit_bytes": 188059648
+      },
+      {
+        "pid": 23280,
+        "peak_working_set_bytes": 1675264,
+        "peak_commit_bytes": 1564672
+      },
+      {
+        "pid": 29344,
+        "peak_working_set_bytes": 4358144,
+        "peak_commit_bytes": 937984
+      },
+      {
+        "pid": 29104,
+        "peak_working_set_bytes": 224808960,
+        "peak_commit_bytes": 214044672
+      },
+      {
+        "pid": 22728,
+        "peak_working_set_bytes": 7688192,
+        "peak_commit_bytes": 1298432
+      },
+      {
+        "pid": 13408,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 27816,
+        "peak_working_set_bytes": 12894208,
+        "peak_commit_bytes": 7684096
+      },
+      {
+        "pid": 13584,
+        "peak_working_set_bytes": 7639040,
+        "peak_commit_bytes": 1282048
+      },
+      {
+        "pid": 32708,
+        "peak_working_set_bytes": 4329472,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 18724,
+        "peak_working_set_bytes": 22765568,
+        "peak_commit_bytes": 16494592
+      },
+      {
+        "pid": 9888,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 925696
+      },
+      {
+        "pid": 18864,
+        "peak_working_set_bytes": 7651328,
+        "peak_commit_bytes": 1257472
+      },
+      {
+        "pid": 31932,
+        "peak_working_set_bytes": 244645888,
+        "peak_commit_bytes": 255369216
+      },
+      {
+        "pid": 2444,
+        "peak_working_set_bytes": 12800000,
+        "peak_commit_bytes": 7610368
+      },
+      {
+        "pid": 32252,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 12000,
+        "peak_working_set_bytes": 17973248,
+        "peak_commit_bytes": 12001280
+      },
+      {
+        "pid": 32780,
+        "peak_working_set_bytes": 29716480,
+        "peak_commit_bytes": 21065728
+      },
+      {
+        "pid": 2964,
+        "peak_working_set_bytes": 4333568,
+        "peak_commit_bytes": 921600
+      },
+      {
+        "pid": 31924,
+        "peak_working_set_bytes": 7626752,
+        "peak_commit_bytes": 1277952
+      },
+      {
+        "pid": 24184,
+        "peak_working_set_bytes": 4333568,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 26204,
+        "peak_working_set_bytes": 7647232,
+        "peak_commit_bytes": 1282048
+      },
+      {
+        "pid": 352,
+        "peak_working_set_bytes": 4325376,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 7008,
+        "peak_working_set_bytes": 7643136,
+        "peak_commit_bytes": 1277952
+      },
+      {
+        "pid": 7052,
+        "peak_working_set_bytes": 25165824,
+        "peak_commit_bytes": 17678336
+      },
+      {
+        "pid": 11372,
+        "peak_working_set_bytes": 18104320,
+        "peak_commit_bytes": 12218368
+      },
+      {
+        "pid": 6324,
+        "peak_working_set_bytes": 7655424,
+        "peak_commit_bytes": 1282048
+      },
+      {
+        "pid": 33372,
+        "peak_working_set_bytes": 4329472,
+        "peak_commit_bytes": 917504
+      },
+      {
+        "pid": 31428,
+        "peak_working_set_bytes": 12951552,
+        "peak_commit_bytes": 7733248
+      },
+      {
+        "pid": 2140,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 929792
+      }
+    ],
+    "before/r5_job": [
+      {
+        "pid": 33220,
+        "peak_working_set_bytes": 4640768,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 15516,
+        "peak_working_set_bytes": 507064320,
+        "peak_commit_bytes": 1324085248
+      }
+    ],
+    "before/w34_job": [
+      {
+        "pid": 23436,
+        "peak_working_set_bytes": 4636672,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 17128,
+        "peak_working_set_bytes": 771825664,
+        "peak_commit_bytes": 1649451008
+      }
+    ],
+    "benchmark_jobs/r5/dev/lexical": [
+      {
+        "pid": 30200,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 5464,
+        "peak_working_set_bytes": 458682368,
+        "peak_commit_bytes": 1263423488
+      }
+    ],
+    "benchmark_jobs/r5/dev/prior": [
+      {
+        "pid": 27984,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 23692,
+        "peak_working_set_bytes": 511135744,
+        "peak_commit_bytes": 1267310592
+      }
+    ],
+    "benchmark_jobs/r5/dev/prior_law": [
+      {
+        "pid": 32212,
+        "peak_working_set_bytes": 4423680,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 9268,
+        "peak_working_set_bytes": 570368000,
+        "peak_commit_bytes": 1327153152
+      }
+    ],
+    "benchmark_jobs/r5/test/lexical": [
+      {
+        "pid": 16212,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 28584,
+        "peak_working_set_bytes": 471867392,
+        "peak_commit_bytes": 1276952576
+      }
+    ],
+    "benchmark_jobs/r5/test/prior": [
+      {
+        "pid": 4308,
+        "peak_working_set_bytes": 4407296,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 31712,
+        "peak_working_set_bytes": 516268032,
+        "peak_commit_bytes": 1276997632
+      }
+    ],
+    "benchmark_jobs/r5/test/prior_law": [
+      {
+        "pid": 29124,
+        "peak_working_set_bytes": 4341760,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 33528,
+        "peak_working_set_bytes": 571682816,
+        "peak_commit_bytes": 1341947904
+      }
+    ],
+    "benchmark_jobs/w34/dev/lexical": [
+      {
+        "pid": 3256,
+        "peak_working_set_bytes": 4333568,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 7620,
+        "peak_working_set_bytes": 669929472,
+        "peak_commit_bytes": 1581559808
+      }
+    ],
+    "benchmark_jobs/w34/dev/prior": [
+      {
+        "pid": 19348,
+        "peak_working_set_bytes": 4411392,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 31684,
+        "peak_working_set_bytes": 768294912,
+        "peak_commit_bytes": 1586409472
+      }
+    ],
+    "benchmark_jobs/w34/dev/prior_law": [
+      {
+        "pid": 8996,
+        "peak_working_set_bytes": 4431872,
+        "peak_commit_bytes": 929792
+      },
+      {
+        "pid": 32496,
+        "peak_working_set_bytes": 837267456,
+        "peak_commit_bytes": 1655599104
+      },
+      {
+        "pid": 29720,
+        "peak_working_set_bytes": 1744896,
+        "peak_commit_bytes": 1564672
+      }
+    ],
+    "benchmark_jobs/w34/test/lexical": [
+      {
+        "pid": 13568,
+        "peak_working_set_bytes": 4349952,
+        "peak_commit_bytes": 913408
+      },
+      {
+        "pid": 29144,
+        "peak_working_set_bytes": 674394112,
+        "peak_commit_bytes": 1584816128
+      }
+    ],
+    "benchmark_jobs/w34/test/prior": [
+      {
+        "pid": 30808,
+        "peak_working_set_bytes": 4624384,
+        "peak_commit_bytes": 933888
+      },
+      {
+        "pid": 15944,
+        "peak_working_set_bytes": 763154432,
+        "peak_commit_bytes": 1596809216
+      }
+    ],
+    "benchmark_jobs/w34/test/prior_law": [
+      {
+        "pid": 25804,
+        "peak_working_set_bytes": 4628480,
+        "peak_commit_bytes": 917504
+      },
+      {
+        "pid": 10224,
+        "peak_working_set_bytes": 836526080,
+        "peak_commit_bytes": 1667268608
+      }
+    ],
+    "boundaries_job": [
+      {
+        "pid": 20916,
+        "peak_working_set_bytes": 4345856,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 33016,
+        "peak_working_set_bytes": 24023040,
+        "peak_commit_bytes": 15470592
+      }
+    ],
+    "inventory_job": [
+      {
+        "pid": 6068,
+        "peak_working_set_bytes": 4325376,
+        "peak_commit_bytes": 909312
+      },
+      {
+        "pid": 21712,
+        "peak_working_set_bytes": 215154688,
+        "peak_commit_bytes": 976539648
+      }
+    ],
+    "no_data_unit_job": [
+      {
+        "pid": 29804,
+        "peak_working_set_bytes": 4304896,
+        "peak_commit_bytes": 901120
+      },
+      {
+        "pid": 23704,
+        "peak_working_set_bytes": 212369408,
+        "peak_commit_bytes": 948846592
+      }
+    ],
+    "smoke_job": [
+      {
+        "pid": 27452,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 29276,
+        "peak_working_set_bytes": 671371264,
+        "peak_commit_bytes": 1582878720
+      }
+    ],
+    "targeted_job": [
+      {
+        "pid": 19364,
+        "peak_working_set_bytes": 4337664,
+        "peak_commit_bytes": 905216
+      },
+      {
+        "pid": 27708,
+        "peak_working_set_bytes": 213233664,
+        "peak_commit_bytes": 949223424
+      }
+    ]
+  }
+}

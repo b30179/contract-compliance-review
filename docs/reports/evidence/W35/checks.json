@@ -1,0 +1,58 @@
+{
+  "status": "not_all_gates_passed",
+  "accepted": false,
+  "gates": {
+    "full_CCL_12_runs_completed": true,
+    "W34_test_prior_law_h3_above_lexical": true,
+    "W34_dev_prior_law_h3_above_lexical": true,
+    "r5_existing_gates": true,
+    "W34_candidate_existing_gates": false,
+    "pytest": true,
+    "pytest_zero_failures_skips": true,
+    "number_gate": true,
+    "protected_and_frozen": true,
+    "no_data_unit": true,
+    "network_audit": true,
+    "all_supervised_commands_complete": true,
+    "memory_working_set": true,
+    "benchmark_source_unchanged": true
+  },
+  "failures": [
+    "W34_candidate_existing_gates"
+  ],
+  "CCL_relative_redline_passed": true,
+  "inherited_W34_failure_preserved": true,
+  "pytest": {
+    "passed": 1280,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0
+  },
+  "pytest_summary": "1280 passed, 268 subtests passed in 355.34s (0:05:55)",
+  "baseline_pytest": {
+    "passed": 1243,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0
+  },
+  "number_gate": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "network_access": false,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null,
+  "human_reviewed": 0,
+  "formal_writes": 0,
+  "new_index_builds": 0,
+  "activated": false
+}

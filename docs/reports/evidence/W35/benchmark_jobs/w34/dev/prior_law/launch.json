@@ -1,0 +1,28 @@
+{
+  "pid": 33664,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.EXE",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W35\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W35\\benchmark_jobs\\w34\\dev\\prior_law",
+    "job",
+    "--",
+    "scripts/w35_ccl_bench.py",
+    "--split",
+    "dev",
+    "--mode",
+    "prior_law",
+    "--limit",
+    "0",
+    "--laws",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w34\\narrow-20261114-v1\\data\\processed\\laws.jsonl",
+    "--index-root",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w34\\narrow-20261114-v1\\indexes",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W35\\benchmarks\\w34\\dev\\prior_law\\checks.json"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.EXE",
+  "background_method": "nohup"
+}

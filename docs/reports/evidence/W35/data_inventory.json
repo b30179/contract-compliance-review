@@ -1,0 +1,85 @@
+{
+  "dataset": "CCL-DRR",
+  "upstream": "https://github.com/im1129/CCL-DRR",
+  "license": "MIT",
+  "local_path": "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main",
+  "source_files_sha256": {
+    "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/train.json": "98ea37b560c94ff2afe8b8914a62bcfa8bb5599b8136c91432f37cb8dfd94a36",
+    "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/dev.json": "8108045829a91d49749de8baba33fc5ee671757f7ab3b73a26f570f7f4c253b1",
+    "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/test.json": "31b8f9ef1fb3ae93421d1643ccad18813275cbe69474a1030fdfa6eaa96b8fa4",
+    "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/candidate_law_4327.json": "3bff8352019cf28ec4306ad3aaf2768cb24fef610a50a7761fee58a74f1eeee4",
+    "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/README.md": "fe568702f038b8855b579d3f40242bfb87b6fde539dfa80ae44fb34457260b23",
+    "data/raw/chinese_contracts/CCL-DRR/CCL-DRR-main/LICENSE": "0019d57fafdeee63e2320b7ce935f688ad31120d5a7f266c071d78098d59ff62"
+  },
+  "splits": {
+    "train": {
+      "rows": 6794,
+      "unique_clauses": 6785,
+      "duplicate_occurrences": 9,
+      "reference_parsed_rows": 6794,
+      "unparsed_rows": 0,
+      "parse_success_rate": 1.0,
+      "original_queries_with_adjacent_book_article": 720,
+      "query_policy": "exact original clause; no law_reference appended",
+      "source_sha256": "98ea37b560c94ff2afe8b8914a62bcfa8bb5599b8136c91432f37cb8dfd94a36"
+    },
+    "dev": {
+      "rows": 976,
+      "unique_clauses": 976,
+      "duplicate_occurrences": 0,
+      "reference_parsed_rows": 976,
+      "unparsed_rows": 0,
+      "parse_success_rate": 1.0,
+      "original_queries_with_adjacent_book_article": 86,
+      "query_policy": "exact original clause; no law_reference appended",
+      "source_sha256": "8108045829a91d49749de8baba33fc5ee671757f7ab3b73a26f570f7f4c253b1"
+    },
+    "test": {
+      "rows": 1946,
+      "unique_clauses": 1944,
+      "duplicate_occurrences": 2,
+      "reference_parsed_rows": 1946,
+      "unparsed_rows": 0,
+      "parse_success_rate": 1.0,
+      "original_queries_with_adjacent_book_article": 202,
+      "query_policy": "exact original clause; no law_reference appended",
+      "source_sha256": "31b8f9ef1fb3ae93421d1643ccad18813275cbe69474a1030fdfa6eaa96b8fa4"
+    }
+  },
+  "exact_original_text_hash_intersections": {
+    "train_dev": 5,
+    "train_test": 13,
+    "dev_test": 0
+  },
+  "union_unique_clauses": 9687,
+  "processed_manifest": {
+    "path": "data/processed/ccl_split_manifest.json",
+    "sha256": "91ed606b16c82175f2f83ea1abb90033294b4fbaf106e22e810e23d43904538c",
+    "source_records": 9716,
+    "unique_groups": 9687,
+    "duplicate_groups": 29,
+    "cross_split_groups": 18,
+    "within_split_duplicate_groups": 11,
+    "reprocessed": false
+  },
+  "corpora": {
+    "r5": {
+      "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl",
+      "rows": 23784,
+      "raw_law_titles": 436,
+      "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+      "index_root": ".runtime/w29/narrow-20261111-r5/indexes"
+    },
+    "w34": {
+      "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl",
+      "rows": 43905,
+      "raw_law_titles": 990,
+      "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+      "index_root": ".runtime/w34/narrow-20261114-v1/indexes"
+    }
+  },
+  "parser_source_sha256": "9058e24d6fe8f077ee018e9e6851002b2e4f61e55c5c5a2c465f177086666cd0",
+  "network_access": false,
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

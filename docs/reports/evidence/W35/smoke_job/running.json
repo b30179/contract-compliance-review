@@ -1,0 +1,21 @@
+{
+  "pid": 27452,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w35_ccl_bench.py",
+    "--split",
+    "test",
+    "--mode",
+    "lexical",
+    "--limit",
+    "50",
+    "--out",
+    "docs/reports/evidence/W35/smoke/checks.json"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 9151365120,
+    "load_percent": 46
+  }
+}

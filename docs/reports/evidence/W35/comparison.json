@@ -1,0 +1,304 @@
+{
+  "differences": {
+    "r5": {
+      "test": {
+        "hit_at_1": {
+          "lexical": 396,
+          "prior_law": 564,
+          "absolute": 168,
+          "relative": 0.42424242424242425
+        },
+        "hit_at_3": {
+          "lexical": 504,
+          "prior_law": 714,
+          "absolute": 210,
+          "relative": 0.4166666666666667
+        },
+        "hit_at_5": {
+          "lexical": 545,
+          "prior_law": 768,
+          "absolute": 223,
+          "relative": 0.4091743119266055
+        },
+        "hit_at_10": {
+          "lexical": 589,
+          "prior_law": 853,
+          "absolute": 264,
+          "relative": 0.44821731748726656
+        },
+        "recall_at_3": {
+          "lexical": 0.27495908346972175,
+          "prior_law": 0.3895253682487725,
+          "absolute": 0.11456628477905073,
+          "relative": 0.4166666666666667
+        },
+        "mrr": {
+          "lexical": 0.250510482425376,
+          "prior_law": 0.3563279903705437,
+          "absolute": 0.1058175079451677,
+          "relative": 0.4224075053493597
+        },
+        "production_hit_at_3": {
+          "lexical": 504,
+          "prior_law": 714,
+          "absolute": 210,
+          "relative": 0.4166666666666667
+        },
+        "same_direction": true
+      },
+      "dev": {
+        "hit_at_1": {
+          "lexical": 178,
+          "prior_law": 269,
+          "absolute": 91,
+          "relative": 0.5112359550561798
+        },
+        "hit_at_3": {
+          "lexical": 235,
+          "prior_law": 350,
+          "absolute": 115,
+          "relative": 0.48936170212765956
+        },
+        "hit_at_5": {
+          "lexical": 251,
+          "prior_law": 385,
+          "absolute": 134,
+          "relative": 0.5338645418326693
+        },
+        "hit_at_10": {
+          "lexical": 272,
+          "prior_law": 431,
+          "absolute": 159,
+          "relative": 0.5845588235294118
+        },
+        "recall_at_3": {
+          "lexical": 0.25571273122959737,
+          "prior_law": 0.3808487486398259,
+          "absolute": 0.1251360174102285,
+          "relative": 0.4893617021276596
+        },
+        "mrr": {
+          "lexical": 0.22850665837608172,
+          "prior_law": 0.3467165828972139,
+          "absolute": 0.11820992452113219,
+          "relative": 0.5173150111301329
+        },
+        "production_hit_at_3": {
+          "lexical": 235,
+          "prior_law": 350,
+          "absolute": 115,
+          "relative": 0.48936170212765956
+        },
+        "same_direction": true
+      }
+    },
+    "w34": {
+      "test": {
+        "hit_at_1": {
+          "lexical": 295,
+          "prior_law": 523,
+          "absolute": 228,
+          "relative": 0.7728813559322034
+        },
+        "hit_at_3": {
+          "lexical": 405,
+          "prior_law": 672,
+          "absolute": 267,
+          "relative": 0.6592592592592592
+        },
+        "hit_at_5": {
+          "lexical": 446,
+          "prior_law": 727,
+          "absolute": 281,
+          "relative": 0.6300448430493274
+        },
+        "hit_at_10": {
+          "lexical": 498,
+          "prior_law": 804,
+          "absolute": 306,
+          "relative": 0.6144578313253012
+        },
+        "recall_at_3": {
+          "lexical": 0.215311004784689,
+          "prior_law": 0.3572567783094099,
+          "absolute": 0.14194577352472088,
+          "relative": 0.6592592592592591
+        },
+        "mrr": {
+          "lexical": 0.1908413711045288,
+          "prior_law": 0.32457406141616646,
+          "absolute": 0.13373269031163765,
+          "relative": 0.7007531414055328
+        },
+        "production_hit_at_3": {
+          "lexical": 405,
+          "prior_law": 672,
+          "absolute": 267,
+          "relative": 0.6592592592592592
+        },
+        "same_direction": true
+      },
+      "dev": {
+        "hit_at_1": {
+          "lexical": 142,
+          "prior_law": 258,
+          "absolute": 116,
+          "relative": 0.8169014084507042
+        },
+        "hit_at_3": {
+          "lexical": 209,
+          "prior_law": 324,
+          "absolute": 115,
+          "relative": 0.5502392344497608
+        },
+        "hit_at_5": {
+          "lexical": 222,
+          "prior_law": 361,
+          "absolute": 139,
+          "relative": 0.6261261261261262
+        },
+        "hit_at_10": {
+          "lexical": 249,
+          "prior_law": 405,
+          "absolute": 156,
+          "relative": 0.6265060240963856
+        },
+        "recall_at_3": {
+          "lexical": 0.22093023255813954,
+          "prior_law": 0.34249471458773784,
+          "absolute": 0.1215644820295983,
+          "relative": 0.5502392344497608
+        },
+        "mrr": {
+          "lexical": 0.18757508641229562,
+          "prior_law": 0.31810505386086796,
+          "absolute": 0.13052996744857234,
+          "relative": 0.6958811532234275
+        },
+        "production_hit_at_3": {
+          "lexical": 209,
+          "prior_law": 324,
+          "absolute": 115,
+          "relative": 0.5502392344497608
+        },
+        "same_direction": true
+      }
+    }
+  },
+  "r5_reference_comparison": {
+    "test": {
+      "lexical": {
+        "hits_match": true,
+        "mrr_matches_reported_4dp": true,
+        "measured_hits": [
+          396,
+          504,
+          545,
+          589
+        ],
+        "measured_mrr": 0.250510482425376,
+        "instruction_reference_hits": [
+          396,
+          504,
+          545,
+          589
+        ],
+        "instruction_reference_mrr_4dp": 0.2505
+      },
+      "prior": {
+        "hits_match": true,
+        "mrr_matches_reported_4dp": true,
+        "measured_hits": [
+          473,
+          643,
+          705,
+          806
+        ],
+        "measured_mrr": 0.3136197923431965,
+        "instruction_reference_hits": [
+          473,
+          643,
+          705,
+          806
+        ],
+        "instruction_reference_mrr_4dp": 0.3136
+      },
+      "prior_law": {
+        "hits_match": true,
+        "mrr_matches_reported_4dp": true,
+        "measured_hits": [
+          564,
+          714,
+          768,
+          853
+        ],
+        "measured_mrr": 0.3563279903705437,
+        "instruction_reference_hits": [
+          564,
+          714,
+          768,
+          853
+        ],
+        "instruction_reference_mrr_4dp": 0.3563
+      }
+    },
+    "dev": {
+      "lexical": {
+        "hits_match": true,
+        "mrr_matches_reported_4dp": true,
+        "measured_hits": [
+          178,
+          235,
+          251,
+          272
+        ],
+        "measured_mrr": 0.22850665837608172,
+        "instruction_reference_hits": [
+          178,
+          235,
+          251,
+          272
+        ],
+        "instruction_reference_mrr_4dp": 0.2285
+      },
+      "prior": {
+        "hits_match": true,
+        "mrr_matches_reported_4dp": true,
+        "measured_hits": [
+          229,
+          322,
+          363,
+          416
+        ],
+        "measured_mrr": 0.31170872411351175,
+        "instruction_reference_hits": [
+          229,
+          322,
+          363,
+          416
+        ],
+        "instruction_reference_mrr_4dp": 0.3117
+      },
+      "prior_law": {
+        "hits_match": true,
+        "mrr_matches_reported_4dp": true,
+        "measured_hits": [
+          269,
+          350,
+          385,
+          431
+        ],
+        "measured_mrr": 0.3467165828972139,
+        "instruction_reference_hits": [
+          269,
+          350,
+          385,
+          431
+        ],
+        "instruction_reference_mrr_4dp": 0.3467
+      }
+    }
+  },
+  "reference_source": "W35 instruction §0.6; reference values are comparison-only, never measured receipts",
+  "all_values_derived_from_full_receipts": true
+}

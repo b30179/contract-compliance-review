@@ -1,0 +1,25 @@
+{
+  "pid": 3256,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w35_ccl_bench.py",
+    "--split",
+    "dev",
+    "--mode",
+    "lexical",
+    "--limit",
+    "0",
+    "--laws",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w34\\narrow-20261114-v1\\data\\processed\\laws.jsonl",
+    "--index-root",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w34\\narrow-20261114-v1\\indexes",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W35\\benchmarks\\w34\\dev\\lexical\\checks.json"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 8074428416,
+    "load_percent": 52
+  }
+}

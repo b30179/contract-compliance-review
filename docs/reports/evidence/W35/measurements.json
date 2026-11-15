@@ -1,0 +1,518 @@
+{
+  "r5": {
+    "test": {
+      "lexical": {
+        "rows": 1946,
+        "parsed_rows": 1946,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 1946,
+          "expected_articles_in_corpus": 1833,
+          "expected_articles_missing": 113,
+          "coverage_rate": 0.9419321685508736
+        },
+        "recall": {
+          "judged_pairs": 1833,
+          "hit_at_1": 396,
+          "hit_at_3": 504,
+          "hit_at_5": 545,
+          "hit_at_10": 589,
+          "recall_at_1": 0.2160392798690671,
+          "recall_at_3": 0.27495908346972175,
+          "recall_at_5": 0.29732678668848883,
+          "recall_at_10": 0.32133115111838517,
+          "mrr": 0.250510482425376,
+          "production_top_k": 3,
+          "production_hit_at_3": 504,
+          "production_recall_at_3": 0.27495908346972175
+        },
+        "corpus": {
+          "law_titles": 436,
+          "article_entries": 23784,
+          "unique_articles": 23784,
+          "unique_entity_articles": 23784,
+          "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+          "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl"
+        },
+        "seconds": 88.675538,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 471867392,
+          "peak_commit_bytes": 1276952576
+        },
+        "network_access": false
+      },
+      "prior": {
+        "rows": 1946,
+        "parsed_rows": 1946,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 1946,
+          "expected_articles_in_corpus": 1833,
+          "expected_articles_missing": 113,
+          "coverage_rate": 0.9419321685508736
+        },
+        "recall": {
+          "judged_pairs": 1833,
+          "hit_at_1": 473,
+          "hit_at_3": 643,
+          "hit_at_5": 705,
+          "hit_at_10": 806,
+          "recall_at_1": 0.2580469176213857,
+          "recall_at_3": 0.3507910529187125,
+          "recall_at_5": 0.38461538461538464,
+          "recall_at_10": 0.4397163120567376,
+          "mrr": 0.3136197923431965,
+          "production_top_k": 3,
+          "production_hit_at_3": 643,
+          "production_recall_at_3": 0.3507910529187125
+        },
+        "corpus": {
+          "law_titles": 436,
+          "article_entries": 23784,
+          "unique_articles": 23784,
+          "unique_entity_articles": 23784,
+          "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+          "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl"
+        },
+        "seconds": 455.374332,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 516268032,
+          "peak_commit_bytes": 1276997632
+        },
+        "network_access": false
+      },
+      "prior_law": {
+        "rows": 1946,
+        "parsed_rows": 1946,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 1946,
+          "expected_articles_in_corpus": 1833,
+          "expected_articles_missing": 113,
+          "coverage_rate": 0.9419321685508736
+        },
+        "recall": {
+          "judged_pairs": 1833,
+          "hit_at_1": 564,
+          "hit_at_3": 714,
+          "hit_at_5": 768,
+          "hit_at_10": 853,
+          "recall_at_1": 0.3076923076923077,
+          "recall_at_3": 0.3895253682487725,
+          "recall_at_5": 0.41898527004909986,
+          "recall_at_10": 0.4653573376977632,
+          "mrr": 0.3563279903705437,
+          "production_top_k": 3,
+          "production_hit_at_3": 714,
+          "production_recall_at_3": 0.3895253682487725
+        },
+        "corpus": {
+          "law_titles": 436,
+          "article_entries": 23784,
+          "unique_articles": 23784,
+          "unique_entity_articles": 23784,
+          "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+          "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl"
+        },
+        "seconds": 616.536143,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 571682816,
+          "peak_commit_bytes": 1341947904
+        },
+        "network_access": false
+      }
+    },
+    "dev": {
+      "lexical": {
+        "rows": 976,
+        "parsed_rows": 976,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 976,
+          "expected_articles_in_corpus": 919,
+          "expected_articles_missing": 57,
+          "coverage_rate": 0.9415983606557377
+        },
+        "recall": {
+          "judged_pairs": 919,
+          "hit_at_1": 178,
+          "hit_at_3": 235,
+          "hit_at_5": 251,
+          "hit_at_10": 272,
+          "recall_at_1": 0.19368879216539717,
+          "recall_at_3": 0.25571273122959737,
+          "recall_at_5": 0.2731229597388466,
+          "recall_at_10": 0.2959738846572361,
+          "mrr": 0.22850665837608172,
+          "production_top_k": 3,
+          "production_hit_at_3": 235,
+          "production_recall_at_3": 0.25571273122959737
+        },
+        "corpus": {
+          "law_titles": 436,
+          "article_entries": 23784,
+          "unique_articles": 23784,
+          "unique_entity_articles": 23784,
+          "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+          "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl"
+        },
+        "seconds": 52.678305,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 458682368,
+          "peak_commit_bytes": 1263423488
+        },
+        "network_access": false
+      },
+      "prior": {
+        "rows": 976,
+        "parsed_rows": 976,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 976,
+          "expected_articles_in_corpus": 919,
+          "expected_articles_missing": 57,
+          "coverage_rate": 0.9415983606557377
+        },
+        "recall": {
+          "judged_pairs": 919,
+          "hit_at_1": 229,
+          "hit_at_3": 322,
+          "hit_at_5": 363,
+          "hit_at_10": 416,
+          "recall_at_1": 0.24918389553862894,
+          "recall_at_3": 0.35038084874863984,
+          "recall_at_5": 0.39499455930359084,
+          "recall_at_10": 0.45266594124047876,
+          "mrr": 0.31170872411351175,
+          "production_top_k": 3,
+          "production_hit_at_3": 322,
+          "production_recall_at_3": 0.35038084874863984
+        },
+        "corpus": {
+          "law_titles": 436,
+          "article_entries": 23784,
+          "unique_articles": 23784,
+          "unique_entity_articles": 23784,
+          "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+          "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl"
+        },
+        "seconds": 212.935802,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 511135744,
+          "peak_commit_bytes": 1267310592
+        },
+        "network_access": false
+      },
+      "prior_law": {
+        "rows": 976,
+        "parsed_rows": 976,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 976,
+          "expected_articles_in_corpus": 919,
+          "expected_articles_missing": 57,
+          "coverage_rate": 0.9415983606557377
+        },
+        "recall": {
+          "judged_pairs": 919,
+          "hit_at_1": 269,
+          "hit_at_3": 350,
+          "hit_at_5": 385,
+          "hit_at_10": 431,
+          "recall_at_1": 0.2927094668117519,
+          "recall_at_3": 0.3808487486398259,
+          "recall_at_5": 0.41893362350380847,
+          "recall_at_10": 0.4689880304678999,
+          "mrr": 0.3467165828972139,
+          "production_top_k": 3,
+          "production_hit_at_3": 350,
+          "production_recall_at_3": 0.3808487486398259
+        },
+        "corpus": {
+          "law_titles": 436,
+          "article_entries": 23784,
+          "unique_articles": 23784,
+          "unique_entity_articles": 23784,
+          "sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+          "path": ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl"
+        },
+        "seconds": 325.259001,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 570368000,
+          "peak_commit_bytes": 1327153152
+        },
+        "network_access": false
+      }
+    }
+  },
+  "w34": {
+    "test": {
+      "lexical": {
+        "rows": 1946,
+        "parsed_rows": 1946,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 1946,
+          "expected_articles_in_corpus": 1881,
+          "expected_articles_missing": 65,
+          "coverage_rate": 0.9665981500513875
+        },
+        "recall": {
+          "judged_pairs": 1881,
+          "hit_at_1": 295,
+          "hit_at_3": 405,
+          "hit_at_5": 446,
+          "hit_at_10": 498,
+          "recall_at_1": 0.1568314726209463,
+          "recall_at_3": 0.215311004784689,
+          "recall_at_5": 0.23710792131844763,
+          "recall_at_10": 0.2647527910685805,
+          "mrr": 0.1908413711045288,
+          "production_top_k": 3,
+          "production_hit_at_3": 405,
+          "production_recall_at_3": 0.215311004784689
+        },
+        "corpus": {
+          "law_titles": 990,
+          "article_entries": 43905,
+          "unique_articles": 43905,
+          "unique_entity_articles": 43905,
+          "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+          "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+        },
+        "seconds": 198.637946,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 674394112,
+          "peak_commit_bytes": 1584816128
+        },
+        "network_access": false
+      },
+      "prior": {
+        "rows": 1946,
+        "parsed_rows": 1946,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 1946,
+          "expected_articles_in_corpus": 1881,
+          "expected_articles_missing": 65,
+          "coverage_rate": 0.9665981500513875
+        },
+        "recall": {
+          "judged_pairs": 1881,
+          "hit_at_1": 429,
+          "hit_at_3": 601,
+          "hit_at_5": 663,
+          "hit_at_10": 756,
+          "recall_at_1": 0.22807017543859648,
+          "recall_at_3": 0.31951089845826686,
+          "recall_at_5": 0.3524720893141946,
+          "recall_at_10": 0.4019138755980861,
+          "mrr": 0.2818652270406654,
+          "production_top_k": 3,
+          "production_hit_at_3": 601,
+          "production_recall_at_3": 0.31951089845826686
+        },
+        "corpus": {
+          "law_titles": 990,
+          "article_entries": 43905,
+          "unique_articles": 43905,
+          "unique_entity_articles": 43905,
+          "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+          "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+        },
+        "seconds": 814.756924,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 763154432,
+          "peak_commit_bytes": 1596809216
+        },
+        "network_access": false
+      },
+      "prior_law": {
+        "rows": 1946,
+        "parsed_rows": 1946,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 1946,
+          "expected_articles_in_corpus": 1881,
+          "expected_articles_missing": 65,
+          "coverage_rate": 0.9665981500513875
+        },
+        "recall": {
+          "judged_pairs": 1881,
+          "hit_at_1": 523,
+          "hit_at_3": 672,
+          "hit_at_5": 727,
+          "hit_at_10": 804,
+          "recall_at_1": 0.27804359383306754,
+          "recall_at_3": 0.3572567783094099,
+          "recall_at_5": 0.3864965443912812,
+          "recall_at_10": 0.4274322169059011,
+          "mrr": 0.32457406141616646,
+          "production_top_k": 3,
+          "production_hit_at_3": 672,
+          "production_recall_at_3": 0.3572567783094099
+        },
+        "corpus": {
+          "law_titles": 990,
+          "article_entries": 43905,
+          "unique_articles": 43905,
+          "unique_entity_articles": 43905,
+          "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+          "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+        },
+        "seconds": 1124.680219,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 836526080,
+          "peak_commit_bytes": 1667268608
+        },
+        "network_access": false
+      }
+    },
+    "dev": {
+      "lexical": {
+        "rows": 976,
+        "parsed_rows": 976,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 976,
+          "expected_articles_in_corpus": 946,
+          "expected_articles_missing": 30,
+          "coverage_rate": 0.9692622950819673
+        },
+        "recall": {
+          "judged_pairs": 946,
+          "hit_at_1": 142,
+          "hit_at_3": 209,
+          "hit_at_5": 222,
+          "hit_at_10": 249,
+          "recall_at_1": 0.15010570824524314,
+          "recall_at_3": 0.22093023255813954,
+          "recall_at_5": 0.2346723044397463,
+          "recall_at_10": 0.2632135306553911,
+          "mrr": 0.18757508641229562,
+          "production_top_k": 3,
+          "production_hit_at_3": 209,
+          "production_recall_at_3": 0.22093023255813954
+        },
+        "corpus": {
+          "law_titles": 990,
+          "article_entries": 43905,
+          "unique_articles": 43905,
+          "unique_entity_articles": 43905,
+          "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+          "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+        },
+        "seconds": 117.376918,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 669929472,
+          "peak_commit_bytes": 1581559808
+        },
+        "network_access": false
+      },
+      "prior": {
+        "rows": 976,
+        "parsed_rows": 976,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 976,
+          "expected_articles_in_corpus": 946,
+          "expected_articles_missing": 30,
+          "coverage_rate": 0.9692622950819673
+        },
+        "recall": {
+          "judged_pairs": 946,
+          "hit_at_1": 220,
+          "hit_at_3": 296,
+          "hit_at_5": 340,
+          "hit_at_10": 392,
+          "recall_at_1": 0.23255813953488372,
+          "recall_at_3": 0.3128964059196617,
+          "recall_at_5": 0.3594080338266385,
+          "recall_at_10": 0.4143763213530655,
+          "mrr": 0.2855351689654015,
+          "production_top_k": 3,
+          "production_hit_at_3": 296,
+          "production_recall_at_3": 0.3128964059196617
+        },
+        "corpus": {
+          "law_titles": 990,
+          "article_entries": 43905,
+          "unique_articles": 43905,
+          "unique_entity_articles": 43905,
+          "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+          "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+        },
+        "seconds": 423.456673,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 768294912,
+          "peak_commit_bytes": 1586409472
+        },
+        "network_access": false
+      },
+      "prior_law": {
+        "rows": 976,
+        "parsed_rows": 976,
+        "unparsed_rows": 0,
+        "coverage": {
+          "expected_articles_total": 976,
+          "expected_articles_in_corpus": 946,
+          "expected_articles_missing": 30,
+          "coverage_rate": 0.9692622950819673
+        },
+        "recall": {
+          "judged_pairs": 946,
+          "hit_at_1": 258,
+          "hit_at_3": 324,
+          "hit_at_5": 361,
+          "hit_at_10": 405,
+          "recall_at_1": 0.2727272727272727,
+          "recall_at_3": 0.34249471458773784,
+          "recall_at_5": 0.38160676532769555,
+          "recall_at_10": 0.4281183932346723,
+          "mrr": 0.31810505386086796,
+          "production_top_k": 3,
+          "production_hit_at_3": 324,
+          "production_recall_at_3": 0.34249471458773784
+        },
+        "corpus": {
+          "law_titles": 990,
+          "article_entries": 43905,
+          "unique_articles": 43905,
+          "unique_entity_articles": 43905,
+          "sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+          "path": ".runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+        },
+        "seconds": 511.077317,
+        "peak_memory": {
+          "supported": true,
+          "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+          "peak_working_set_bytes": 837267456,
+          "peak_commit_bytes": 1655599104
+        },
+        "network_access": false
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "pid": 3376,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W35\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W35\\smoke_job",
+    "job",
+    "--",
+    "scripts/w35_ccl_bench.py",
+    "--split",
+    "test",
+    "--mode",
+    "lexical",
+    "--limit",
+    "50",
+    "--out",
+    "docs/reports/evidence/W35/smoke/checks.json"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}
