@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 64, in <module>
+    main()
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 59, in main
+    gate.atomic_json(BASE / 'decision_audit.json', result)
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w28_retrieval_gate.py", line 53, in atomic_json
+    with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\tempfile.py", line 580, in NamedTemporaryFile
+    file = _io.open(dir, mode, buffering=buffering,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 42, in audit
+    raise RuntimeError('decision metadata attempted an unauthorized data read')
+RuntimeError: decision metadata attempted an unauthorized data read

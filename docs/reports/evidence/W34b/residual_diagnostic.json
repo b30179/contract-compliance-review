@@ -1,0 +1,965 @@
+{
+  "purpose": "post-measurement explanation only; not an input to ranking or aliases",
+  "details": [
+    {
+      "id": "heldout:21b6ee77d317f46dee245b3c",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "query_sha256": "f3980ac35a4d2afe3d82ecd493fc1c93c9341aa78d309b29849b8f26a2ac337b",
+      "baseline_law_audit": {
+        "selected_family": "中国人民银行法",
+        "families": [
+          "中国人民银行法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国中国人民银行法",
+            "pattern": "book_title",
+            "families": [
+              "中国人民银行法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": null,
+        "families": [
+          "中国人民银行法",
+          "工资支付暂行规定"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国中国人民银行法",
+            "pattern": "book_title",
+            "families": [
+              "中国人民银行法"
+            ]
+          },
+          {
+            "surface": "工资支付暂行规定",
+            "pattern": "book_title",
+            "families": [
+              "工资支付暂行规定"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:6288614ee89a444d68992fe4bb135697",
+          "law_title": "工资支付暂行规定",
+          "article_number": "第五条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.67074622,
+            "prior_bonus": 0.244,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "中国人民银行法",
+                "工资支付暂行规定"
+              ],
+              "matches": [
+                {
+                  "surface": "中华人民共和国中国人民银行法",
+                  "pattern": "book_title",
+                  "families": [
+                    "中国人民银行法"
+                  ]
+                },
+                {
+                  "surface": "工资支付暂行规定",
+                  "pattern": "book_title",
+                  "families": [
+                    "工资支付暂行规定"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "中国人民银行法",
+                "article_key": [
+                  16,
+                  0
+                ],
+                "surface_article": "第十六条"
+              },
+              {
+                "family": "工资支付暂行规定",
+                "article_key": [
+                  5,
+                  0
+                ],
+                "surface_article": "第五条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": true,
+            "domain_priority_reason": "literal_law_family",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "china-law:321",
+          "law_title": "中华人民共和国中国人民银行法",
+          "article_number": "第十六条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.57318445,
+            "prior_bonus": 0.212,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "中国人民银行法",
+                "工资支付暂行规定"
+              ],
+              "matches": [
+                {
+                  "surface": "中华人民共和国中国人民银行法",
+                  "pattern": "book_title",
+                  "families": [
+                    "中国人民银行法"
+                  ]
+                },
+                {
+                  "surface": "工资支付暂行规定",
+                  "pattern": "book_title",
+                  "families": [
+                    "工资支付暂行规定"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "中国人民银行法",
+                "article_key": [
+                  16,
+                  0
+                ],
+                "surface_article": "第十六条"
+              },
+              {
+                "family": "工资支付暂行规定",
+                "article_key": [
+                  5,
+                  0
+                ],
+                "surface_article": "第五条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": false,
+            "domain_priority_reason": "retained_record",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "china-law:5637",
+          "law_title": "中华人民共和国劳动合同法",
+          "article_number": "第三十条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.5906818,
+            "prior_bonus": 0.232,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "中国人民银行法",
+                "工资支付暂行规定"
+              ],
+              "matches": [
+                {
+                  "surface": "中华人民共和国中国人民银行法",
+                  "pattern": "book_title",
+                  "families": [
+                    "中国人民银行法"
+                  ]
+                },
+                {
+                  "surface": "工资支付暂行规定",
+                  "pattern": "book_title",
+                  "families": [
+                    "工资支付暂行规定"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "中国人民银行法",
+                "article_key": [
+                  16,
+                  0
+                ],
+                "surface_article": "第十六条"
+              },
+              {
+                "family": "工资支付暂行规定",
+                "article_key": [
+                  5,
+                  0
+                ],
+                "surface_article": "第五条"
+              }
+            ],
+            "article_tier": 0,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": false,
+            "domain_priority_reason": "retained_record",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout:347a400fd0779fda04ba2240",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "query_sha256": "192d96f2c3af1ba11d4932c6ac2f472eae6c50bfeb2cc0f98d5d7343958da67f",
+      "baseline_law_audit": {
+        "selected_family": null,
+        "families": [
+          "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+          "著作权法"
+        ],
+        "matches": [
+          {
+            "surface": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+            "pattern": "book_title",
+            "families": [
+              "最高人民法院关于适用中华人民共和国民事诉讼法的解释"
+            ]
+          },
+          {
+            "surface": "中华人民共和国著作权法",
+            "pattern": "book_title",
+            "families": [
+              "著作权法"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "expanded_law_audit": {
+        "selected_family": null,
+        "families": [
+          "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+          "著作权法"
+        ],
+        "matches": [
+          {
+            "surface": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+            "pattern": "book_title",
+            "families": [
+              "最高人民法院关于适用中华人民共和国民事诉讼法的解释"
+            ]
+          },
+          {
+            "surface": "中华人民共和国著作权法",
+            "pattern": "book_title",
+            "families": [
+              "著作权法"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:a22302dc3204fc70d98bf88941192f72",
+          "law_title": "最高人民法院关于适用《中华人民共和国民事诉讼法》的解释",
+          "article_number": "第二十五条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.80491464,
+            "prior_bonus": 0.3,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+                "著作权法"
+              ],
+              "matches": [
+                {
+                  "surface": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于适用中华人民共和国民事诉讼法的解释"
+                  ]
+                },
+                {
+                  "surface": "中华人民共和国著作权法",
+                  "pattern": "book_title",
+                  "families": [
+                    "著作权法"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+                "article_key": [
+                  25,
+                  0
+                ],
+                "surface_article": "第二十五条"
+              },
+              {
+                "family": "著作权法",
+                "article_key": [
+                  10,
+                  0
+                ],
+                "surface_article": "第十条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": true,
+            "domain_priority_reason": "literal_law_family",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "china-law:22806",
+          "law_title": "中华人民共和国著作权法",
+          "article_number": "第十条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.69238331,
+            "prior_bonus": 0.39333333,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+                "著作权法"
+              ],
+              "matches": [
+                {
+                  "surface": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于适用中华人民共和国民事诉讼法的解释"
+                  ]
+                },
+                {
+                  "surface": "中华人民共和国著作权法",
+                  "pattern": "book_title",
+                  "families": [
+                    "著作权法"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+                "article_key": [
+                  25,
+                  0
+                ],
+                "surface_article": "第二十五条"
+              },
+              {
+                "family": "著作权法",
+                "article_key": [
+                  10,
+                  0
+                ],
+                "surface_article": "第十条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": false,
+            "domain_priority_reason": "retained_record",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "china-law:22849",
+          "law_title": "中华人民共和国著作权法",
+          "article_number": "第五十三条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.83649449,
+            "prior_bonus": 0.42,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+                "著作权法"
+              ],
+              "matches": [
+                {
+                  "surface": "最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于适用中华人民共和国民事诉讼法的解释"
+                  ]
+                },
+                {
+                  "surface": "中华人民共和国著作权法",
+                  "pattern": "book_title",
+                  "families": [
+                    "著作权法"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于适用中华人民共和国民事诉讼法的解释",
+                "article_key": [
+                  25,
+                  0
+                ],
+                "surface_article": "第二十五条"
+              },
+              {
+                "family": "著作权法",
+                "article_key": [
+                  10,
+                  0
+                ],
+                "surface_article": "第十条"
+              }
+            ],
+            "article_tier": 0,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": false,
+            "domain_priority_reason": "retained_record",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout:5ebed347fefc2215c82a3a5f",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "query_sha256": "cd8ff8f9c84500c078e0c975a2b03df552a8af226cccf61856af2bad9a9dd4c2",
+      "baseline_law_audit": {
+        "selected_family": "食品安全法",
+        "families": [
+          "食品安全法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国食品安全法",
+            "pattern": "book_title",
+            "families": [
+              "食品安全法"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": null,
+        "families": [
+          "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+          "食品安全法"
+        ],
+        "matches": [
+          {
+            "surface": "中华人民共和国食品安全法",
+            "pattern": "book_title",
+            "families": [
+              "食品安全法"
+            ]
+          },
+          {
+            "surface": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+            "pattern": "book_title",
+            "families": [
+              "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:be91941abbee008b8430807e3aff4fdb",
+          "law_title": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释（一）",
+          "article_number": "第十一条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.67536957,
+            "prior_bonus": 0.332,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "食品安全法"
+              ],
+              "matches": [
+                {
+                  "surface": "中华人民共和国食品安全法",
+                  "pattern": "book_title",
+                  "families": [
+                    "食品安全法"
+                  ]
+                },
+                {
+                  "surface": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "article_key": [
+                  11,
+                  0
+                ],
+                "surface_article": "第十一条"
+              },
+              {
+                "family": "食品安全法",
+                "article_key": [
+                  148,
+                  0
+                ],
+                "surface_article": "第一百四十八条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": true,
+            "domain_priority_reason": "literal_law_family",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "china-law:25324",
+          "law_title": "中华人民共和国食品安全法",
+          "article_number": "第一百四十八条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.63988941,
+            "prior_bonus": 0.18,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "食品安全法"
+              ],
+              "matches": [
+                {
+                  "surface": "中华人民共和国食品安全法",
+                  "pattern": "book_title",
+                  "families": [
+                    "食品安全法"
+                  ]
+                },
+                {
+                  "surface": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "article_key": [
+                  11,
+                  0
+                ],
+                "surface_article": "第十一条"
+              },
+              {
+                "family": "食品安全法",
+                "article_key": [
+                  148,
+                  0
+                ],
+                "surface_article": "第一百四十八条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": false,
+            "domain_priority_reason": "retained_record",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "yuki-regulation:bf2c6bab92c07f4b3a0af4fccae91cd9",
+          "law_title": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释（一）",
+          "article_number": "第二条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.77702091,
+            "prior_bonus": 0.38,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "食品安全法"
+              ],
+              "matches": [
+                {
+                  "surface": "中华人民共和国食品安全法",
+                  "pattern": "book_title",
+                  "families": [
+                    "食品安全法"
+                  ]
+                },
+                {
+                  "surface": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "article_key": [
+                  11,
+                  0
+                ],
+                "surface_article": "第十一条"
+              },
+              {
+                "family": "食品安全法",
+                "article_key": [
+                  148,
+                  0
+                ],
+                "surface_article": "第一百四十八条"
+              }
+            ],
+            "article_tier": 0,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": true,
+            "domain_priority_reason": "literal_law_family",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "query_sha256": "7e58afd3dcfb895af20a1d49ad30b4c4177eb54c2d68b763109deec9d644cd31",
+      "baseline_law_audit": {
+        "selected_family": "民法典",
+        "families": [
+          "民法典"
+        ],
+        "matches": [
+          {
+            "surface": "民法典",
+            "pattern": "name_adjacent_article",
+            "families": [
+              "民法典"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": null,
+        "families": [
+          "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+          "民法典"
+        ],
+        "matches": [
+          {
+            "surface": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+            "pattern": "book_title",
+            "families": [
+              "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释"
+            ]
+          },
+          {
+            "surface": "民法典",
+            "pattern": "name_adjacent_article",
+            "families": [
+              "民法典"
+            ]
+          }
+        ],
+        "fallback": "multiple"
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:0b14ae191386e199ecb10cc22868d2f0",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+          "article_number": "第五十六条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 1.27335962,
+            "prior_bonus": 0.46,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+                "民法典"
+              ],
+              "matches": [
+                {
+                  "surface": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释"
+                  ]
+                },
+                {
+                  "surface": "民法典",
+                  "pattern": "name_adjacent_article",
+                  "families": [
+                    "民法典"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+                "article_key": [
+                  56,
+                  0
+                ],
+                "surface_article": "第五十六条"
+              },
+              {
+                "family": "民法典",
+                "article_key": [
+                  561,
+                  0
+                ],
+                "surface_article": "第五百六十一条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": true,
+            "domain_priority_reason": "literal_law_family",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "china-law:13600",
+          "law_title": "中华人民共和国民法典",
+          "article_number": "第五百六十一条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.47296645,
+            "prior_bonus": 0.17333333,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+                "民法典"
+              ],
+              "matches": [
+                {
+                  "surface": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释"
+                  ]
+                },
+                {
+                  "surface": "民法典",
+                  "pattern": "name_adjacent_article",
+                  "families": [
+                    "民法典"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+                "article_key": [
+                  56,
+                  0
+                ],
+                "surface_article": "第五十六条"
+              },
+              {
+                "family": "民法典",
+                "article_key": [
+                  561,
+                  0
+                ],
+                "surface_article": "第五百六十一条"
+              }
+            ],
+            "article_tier": 1,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": false,
+            "domain_priority_reason": "retained_record",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        },
+        {
+          "record_id": "yuki-regulation:4039d5e0dec3b35e4d39ebe037dbf3c6",
+          "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+          "article_number": "第二十八条",
+          "ranking": {
+            "backend": "topic-prior-law-article-v1",
+            "score": 0.78236906,
+            "prior_bonus": 0.35333333,
+            "recall_scope": "all_eligible_records",
+            "law_name": {
+              "selected_family": null,
+              "families": [
+                "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+                "民法典"
+              ],
+              "matches": [
+                {
+                  "surface": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+                  "pattern": "book_title",
+                  "families": [
+                    "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释"
+                  ]
+                },
+                {
+                  "surface": "民法典",
+                  "pattern": "name_adjacent_article",
+                  "families": [
+                    "民法典"
+                  ]
+                }
+              ],
+              "fallback": "multiple"
+            },
+            "law_tier": null,
+            "literal_articles": [
+              {
+                "family": "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+                "article_key": [
+                  56,
+                  0
+                ],
+                "surface_article": "第五十六条"
+              },
+              {
+                "family": "民法典",
+                "article_key": [
+                  561,
+                  0
+                ],
+                "surface_article": "第五百六十一条"
+              }
+            ],
+            "article_tier": 0,
+            "article_priority_version": "literal-law-article-tier-v1",
+            "domain_tier": 0,
+            "domain_priority_version": "domain-tier-v1",
+            "domain_new_record": true,
+            "domain_priority_reason": "literal_law_family",
+            "domain_baseline_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+            "domain_current_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4"
+          }
+        }
+      ]
+    }
+  ],
+  "policy_changed_after_measurement": false,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null
+}

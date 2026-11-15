@@ -1,0 +1,103 @@
+{
+  "gold": {
+    "coverage": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 46,
+      "expected_articles_missing": 9,
+      "coverage_rate": 0.8363636363636363
+    },
+    "recall": {
+      "judged_pairs": 46,
+      "hit_at_1": 6,
+      "hit_at_3": 8,
+      "hit_at_5": 8,
+      "hit_at_10": 9,
+      "recall_at_1": 0.13043478260869565,
+      "recall_at_3": 0.17391304347826086,
+      "recall_at_5": 0.17391304347826086,
+      "recall_at_10": 0.1956521739130435,
+      "mrr": 0.151268115942029,
+      "production_top_k": 3,
+      "production_hit_at_3": 8,
+      "production_recall_at_3": 0.17391304347826086
+    },
+    "frozen_gate_exit_code": 0
+  },
+  "independent": {
+    "coverage": {
+      "expected_articles_total": 108,
+      "expected_articles_in_corpus": 88,
+      "expected_articles_missing": 20,
+      "coverage_rate": 0.8148148148148148
+    },
+    "recall": {
+      "judged_pairs": 88,
+      "hit_at_1": 43,
+      "hit_at_3": 51,
+      "hit_at_5": 53,
+      "hit_at_10": 57,
+      "recall_at_1": 0.48863636363636365,
+      "recall_at_3": 0.5795454545454546,
+      "recall_at_5": 0.6022727272727273,
+      "recall_at_10": 0.6477272727272727,
+      "mrr": 0.5419507575757576,
+      "production_top_k": 3,
+      "production_hit_at_3": 51,
+      "production_recall_at_3": 0.5795454545454546
+    },
+    "frozen_gate_exit_code": 0
+  },
+  "corpus": "w34",
+  "mode": "prior",
+  "dataset_name": "internal",
+  "domain_priority": {
+    "enabled": false,
+    "version": "domain-tier-v1"
+  },
+  "domain_effective_backend": false,
+  "extra_aliases": {
+    "base": {
+      "version": "w28-20261110-v1",
+      "sha256": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690"
+    },
+    "extra": {
+      "version": "w28-20261110-v1",
+      "sha256": "528435d2d16bd91c10c5651aadf422ad5f668d0dcf15c2f7419674bffa275bba",
+      "path": "docs/reports/evidence/W34b/alias_map_w34b.json"
+    },
+    "citation_map": {
+      "version": "w29-20261110-v1",
+      "as_of": "2026-11-01",
+      "sha256": "cf13edc018ba8c7e81e361c865342461e5f69400360df24ac2b1e12ee06a81a8"
+    },
+    "country_prefix_stripped": false,
+    "default_behavior_unchanged": false
+  },
+  "laws_sha256": "158239851b7cdb44836b52f1001b09f0a53006c6539cb7a7d4589d72257f4cd4",
+  "seconds": 174.72758,
+  "peak_memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 759324672,
+    "peak_commit_bytes": 1583886336
+  },
+  "code_sha256": {
+    "src/rag/article_priority.py": "08d0ae756bec38b30b75fc6414e626080be08633d8fca926ad831b37aa14493f",
+    "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+    "src/rag/domain_tier.py": "c7a0023c4c9c8f88e324931b1ded68daa57c88c83114de4c452c1dd4b482afb8",
+    "src/rag/index.py": "5dc6fb2593320633169def6d20bc2377b615dbe807653f606150699dd890bd85",
+    "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+    "src/rag/ranking.py": "eb856a4d57f4162a933c568cbc1ca0daeed6b22dbc0383f6d316f599d4577d3e",
+    "src/rag/resources.py": "09adefde34ba54e9ad1c5d9319b3e1a4d65cc9334f8fd451b6d3404175b2bf4f",
+    "src/rag/semantic.py": "02307fe45758395b6137e1d0d67bfcb0dab55b711a9c5ea6a0c4eef63ac53755",
+    "src/rag/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "code_unchanged": true,
+  "network_access": false,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null,
+  "new_index_builds": 0,
+  "formal_writes": 0,
+  "activated": false
+}

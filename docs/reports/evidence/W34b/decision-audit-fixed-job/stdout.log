@@ -1,0 +1,63 @@
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 62, in <module>
+    main()
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 44, in main
+    policy = DomainTier.from_corpora(old, new, gate.AS_OF)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\domain_tier.py", line 67, in from_corpora
+    baseline, old_sha = _corpus(baseline_path, as_of)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\domain_tier.py", line 32, in _corpus
+    from src.rag.index import eligible_law
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\index.py", line 21, in <module>
+    import chromadb
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\__init__.py", line 6, in <module>
+    from chromadb.api.client import Client as ClientCreator
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\client.py", line 14, in <module>
+    from chromadb.api.shared_system_client import SharedSystemClient
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\shared_system_client.py", line 14, in <module>
+    class SharedSystemClient:
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\shared_system_client.py", line 22, in SharedSystemClient
+    settings: Settings = Settings(),
+                         ^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\main.py", line 215, in __init__
+    else __pydantic_self__.__class__._settings_init_sources(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\main.py", line 395, in _settings_init_sources
+    dotenv_settings = DotEnvSettingsSource(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 56, in __init__
+    super().__init__(
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\env.py", line 72, in __init__
+    self.env_vars = self._load_env_vars()
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 69, in _load_env_vars
+    return self._read_env_files()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 107, in _read_env_files
+    dotenv_vars.update(self._read_env_file(env_path))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 87, in _read_env_file
+    return self._static_read_env_file(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 80, in _static_read_env_file
+    file_vars: dict[str, str | None] = dotenv_values(file_path, encoding=encoding or 'utf8')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 465, in dotenv_values
+    ).dict()
+      ^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 84, in dict
+    resolve_variables(raw_values, override=self.override)
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 295, in resolve_variables
+    for name, value in values:
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 92, in parse
+    with self._get_stream() as stream:
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 63, in _get_stream
+    with open(self.dotenv_path, encoding=self.encoding) as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 41, in audit
+    raise RuntimeError('decision metadata attempted an unauthorized data read')
+RuntimeError: decision metadata attempted an unauthorized data read

@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 60, in <module>
+    main()
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 42, in main
+    policy = DomainTier.from_corpora(old, new, gate.AS_OF)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\domain_tier.py", line 67, in from_corpora
+    baseline, old_sha = _corpus(baseline_path, as_of)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\domain_tier.py", line 32, in _corpus
+    from src.rag.index import eligible_law
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\index.py", line 21, in <module>
+    import chromadb
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\__init__.py", line 6, in <module>
+    from chromadb.api.client import Client as ClientCreator
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\__init__.py", line 1, in <module>
+    from chromadb.api.types import *  # noqa: F401, F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\types.py", line 1607, in <module>
+    class FtsIndexConfig(BaseModel):
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic\_internal\_model_construction.py", line 253, in __new__
+    complete_model_class(
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic\_internal\_model_construction.py", line 651, in complete_model_class
+    cls.__pydantic_validator__ = create_schema_validator(
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic\plugin\_schema_validator.py", line 40, in create_schema_validator
+    plugins = get_plugins()
+              ^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic\plugin\_loader.py", line 40, in get_plugins
+    for entry_point in dist.entry_points:
+                       ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\importlib\metadata\__init__.py", line 636, in entry_points
+    return EntryPoints._from_text_for(self.read_text('entry_points.txt'), self)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\importlib\metadata\__init__.py", line 939, in read_text
+    return self._path.joinpath(filename).read_text(encoding='utf-8')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34b\decision_audit.py", line 39, in audit
+    raise RuntimeError('decision metadata attempted an unauthorized data read')
+RuntimeError: decision metadata attempted an unauthorized data read

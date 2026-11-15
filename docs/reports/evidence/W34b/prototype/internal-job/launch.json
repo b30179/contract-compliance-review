@@ -1,0 +1,28 @@
+{
+  "pid": 1884,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34b\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34b\\prototype\\internal-job",
+    "job",
+    "--",
+    "scripts/w34b_bench.py",
+    "--dataset",
+    "internal",
+    "--corpus",
+    "w34",
+    "--mode",
+    "prior_law",
+    "--domain-priority",
+    "on",
+    "--extra-aliases",
+    "docs/reports/evidence/W34b/alias_map_w34b.json",
+    "--out",
+    "docs/reports/evidence/W34b/prototype/internal"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

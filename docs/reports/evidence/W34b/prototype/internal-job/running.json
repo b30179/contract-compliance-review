@@ -1,0 +1,25 @@
+{
+  "pid": 20604,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w34b_bench.py",
+    "--dataset",
+    "internal",
+    "--corpus",
+    "w34",
+    "--mode",
+    "prior_law",
+    "--domain-priority",
+    "on",
+    "--extra-aliases",
+    "docs/reports/evidence/W34b/alias_map_w34b.json",
+    "--out",
+    "docs/reports/evidence/W34b/prototype/internal"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 7000641536,
+    "load_percent": 58
+  }
+}

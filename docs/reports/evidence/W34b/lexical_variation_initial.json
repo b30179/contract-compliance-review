@@ -1,0 +1,2304 @@
+[
+  {
+    "corpus": "r5",
+    "split": "test",
+    "changes": [
+      {
+        "id": "ccl:test:row-000692",
+        "expectation_ordinal": 0,
+        "before": 4,
+        "after": null,
+        "signed_delta_when_observed": null,
+        "absolute_delta_lower_bound_when_censored": 7
+      }
+    ],
+    "examples": [
+      {
+        "old": {
+          "id": "ccl:test:row-000692",
+          "source_row": 692,
+          "source_id": 3822,
+          "variation_id": 2,
+          "query_sha256": "3d309d0634b7539df9e91699a7cacedabd44f39fcb8e7be378dc1dd39533a0b9",
+          "reference_sha256": "ed586764e59149cb065fa798a8e9f8caef250521f76c49a596d33df19dac1e69",
+          "query_characters": 142,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "china-law:8688",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第三十四条",
+              "similarity": 0.320546,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "yuki-regulation:578e31ed988a281aff2ff55c931c7bbe",
+              "law_title": "国有土地上房屋征收与补偿条例",
+              "article_number": "第二十条",
+              "similarity": 0.314954,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "yuki-regulation:56db45aeaa4979260ea71061b7798776",
+              "law_title": "国有土地上房屋征收与补偿条例",
+              "article_number": "第十九条",
+              "similarity": 0.301072,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:8713",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第五十九条",
+              "similarity": 0.286563,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:8456",
+              "law_title": "中华人民共和国地方各级人民代表大会和地方各级人民政府组织法",
+              "article_number": "第十二条",
+              "similarity": 0.254112,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:23757",
+              "law_title": "中华人民共和国资产评估法",
+              "article_number": "第四十七条",
+              "similarity": 0.252199,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:22185",
+              "law_title": "中华人民共和国职业教育法",
+              "article_number": "第四十三条",
+              "similarity": 0.243338,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:8711",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第五十七条",
+              "similarity": 0.24283,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:23762",
+              "law_title": "中华人民共和国资产评估法",
+              "article_number": "第五十二条",
+              "similarity": 0.242633,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:25821",
+              "law_title": "中华人民共和国黄河保护法",
+              "article_number": "第一百一十八条",
+              "similarity": 0.240317,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "china-law:8688",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第三十四条",
+              "similarity": 0.320546,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "yuki-regulation:578e31ed988a281aff2ff55c931c7bbe",
+              "law_title": "国有土地上房屋征收与补偿条例",
+              "article_number": "第二十条",
+              "similarity": 0.314954,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "yuki-regulation:56db45aeaa4979260ea71061b7798776",
+              "law_title": "国有土地上房屋征收与补偿条例",
+              "article_number": "第十九条",
+              "similarity": 0.301072,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国城市房地产管理法(2019修正)",
+              "article_number": "第五十九条",
+              "corpus_titles": [
+                "中华人民共和国城市房地产管理法"
+              ],
+              "hit_position": 4,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:test:row-000692",
+          "source_row": 692,
+          "source_id": 3822,
+          "variation_id": 2,
+          "query_sha256": "3d309d0634b7539df9e91699a7cacedabd44f39fcb8e7be378dc1dd39533a0b9",
+          "reference_sha256": "ed586764e59149cb065fa798a8e9f8caef250521f76c49a596d33df19dac1e69",
+          "query_characters": 142,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:56db45aeaa4979260ea71061b7798776",
+              "law_title": "国有土地上房屋征收与补偿条例",
+              "article_number": "第十九条",
+              "similarity": 0.301072,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:8456",
+              "law_title": "中华人民共和国地方各级人民代表大会和地方各级人民政府组织法",
+              "article_number": "第十二条",
+              "similarity": 0.254112,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:23757",
+              "law_title": "中华人民共和国资产评估法",
+              "article_number": "第四十七条",
+              "similarity": 0.252199,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:26040",
+              "law_title": "全国人民代表大会常务委员会关于加强中央预算审查监督的决定",
+              "article_number": "条目一",
+              "similarity": 0.246838,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:22185",
+              "law_title": "中华人民共和国职业教育法",
+              "article_number": "第四十三条",
+              "similarity": 0.243338,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:23762",
+              "law_title": "中华人民共和国资产评估法",
+              "article_number": "第五十二条",
+              "similarity": 0.242633,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:25821",
+              "law_title": "中华人民共和国黄河保护法",
+              "article_number": "第一百一十八条",
+              "similarity": 0.240317,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:17062",
+              "law_title": "中华人民共和国消费者权益保护法",
+              "article_number": "第五十六条",
+              "similarity": 0.238954,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:25299",
+              "law_title": "中华人民共和国食品安全法",
+              "article_number": "第一百二十三条",
+              "similarity": 0.237728,
+              "bigram_overlap_count": 4,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:10205",
+              "law_title": "中华人民共和国对外贸易法",
+              "article_number": "第七十六条",
+              "similarity": 0.23577,
+              "bigram_overlap_count": 3,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:56db45aeaa4979260ea71061b7798776",
+              "law_title": "国有土地上房屋征收与补偿条例",
+              "article_number": "第十九条",
+              "similarity": 0.301072,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:8456",
+              "law_title": "中华人民共和国地方各级人民代表大会和地方各级人民政府组织法",
+              "article_number": "第十二条",
+              "similarity": 0.254112,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:23757",
+              "law_title": "中华人民共和国资产评估法",
+              "article_number": "第四十七条",
+              "similarity": 0.252199,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国城市房地产管理法(2019修正)",
+              "article_number": "第五十九条",
+              "corpus_titles": [
+                "中华人民共和国城市房地产管理法"
+              ],
+              "hit_position": null,
+              "production_hit_position": null,
+              "status": "miss"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "corpus": "r5",
+    "split": "dev",
+    "changes": [
+      {
+        "id": "ccl:dev:row-000333",
+        "expectation_ordinal": 0,
+        "before": null,
+        "after": 10,
+        "signed_delta_when_observed": null,
+        "absolute_delta_lower_bound_when_censored": 1
+      }
+    ],
+    "examples": [
+      {
+        "old": {
+          "id": "ccl:dev:row-000333",
+          "source_row": 333,
+          "source_id": 2854,
+          "variation_id": 1,
+          "query_sha256": "169a395a495a8b224a8f381e907cb1a1df13eaf94886b85006f09461180ca4c7",
+          "reference_sha256": "8b8decbeef5cafe715edc0902fb6fee552a3de3a1b068bd0821128a7f1c1661f",
+          "query_characters": 154,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "china-law:3955",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第四十二条",
+              "similarity": 0.315148,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:3966",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第五十三条",
+              "similarity": 0.29656,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:582",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第二十六条",
+              "similarity": 0.295452,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:17062",
+              "law_title": "中华人民共和国消费者权益保护法",
+              "article_number": "第五十六条",
+              "similarity": 0.280377,
+              "bigram_overlap_count": 30,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:15770",
+              "law_title": "中华人民共和国海上交通安全法",
+              "article_number": "第一百零三条",
+              "similarity": 0.279182,
+              "bigram_overlap_count": 13,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:17162",
+              "law_title": "中华人民共和国消防法",
+              "article_number": "第六十五条",
+              "similarity": 0.276957,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:594",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第三十八条",
+              "similarity": 0.274992,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:587",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第三十一条",
+              "similarity": 0.274335,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "yuki-regulation:b4eea37decd995b2075e27ee740ef845",
+              "law_title": "普通高等学校学生管理规定",
+              "article_number": "第十一条",
+              "similarity": 0.270237,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:18764",
+              "law_title": "中华人民共和国生态环境法典",
+              "article_number": "第五百五十五条",
+              "similarity": 0.267913,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "china-law:3955",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第四十二条",
+              "similarity": 0.315148,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:3966",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第五十三条",
+              "similarity": 0.29656,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:582",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第二十六条",
+              "similarity": 0.295452,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国产品质量法(2018修正)",
+              "article_number": "第五十三条",
+              "corpus_titles": [
+                "中华人民共和国产品质量法"
+              ],
+              "hit_position": null,
+              "production_hit_position": null,
+              "status": "miss"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:dev:row-000333",
+          "source_row": 333,
+          "source_id": 2854,
+          "variation_id": 1,
+          "query_sha256": "169a395a495a8b224a8f381e907cb1a1df13eaf94886b85006f09461180ca4c7",
+          "reference_sha256": "8b8decbeef5cafe715edc0902fb6fee552a3de3a1b068bd0821128a7f1c1661f",
+          "query_characters": 154,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "china-law:3955",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第四十二条",
+              "similarity": 0.315148,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:3966",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第五十三条",
+              "similarity": 0.29656,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:582",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第二十六条",
+              "similarity": 0.295452,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:17062",
+              "law_title": "中华人民共和国消费者权益保护法",
+              "article_number": "第五十六条",
+              "similarity": 0.280377,
+              "bigram_overlap_count": 30,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:15770",
+              "law_title": "中华人民共和国海上交通安全法",
+              "article_number": "第一百零三条",
+              "similarity": 0.279182,
+              "bigram_overlap_count": 13,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:17162",
+              "law_title": "中华人民共和国消防法",
+              "article_number": "第六十五条",
+              "similarity": 0.276957,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:594",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第三十八条",
+              "similarity": 0.274992,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:587",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第三十一条",
+              "similarity": 0.274335,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:18764",
+              "law_title": "中华人民共和国生态环境法典",
+              "article_number": "第五百五十五条",
+              "similarity": 0.267913,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:609",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第五十三条",
+              "similarity": 0.264615,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "china-law:3955",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第四十二条",
+              "similarity": 0.315148,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:3966",
+              "law_title": "中华人民共和国农产品质量安全法",
+              "article_number": "第五十三条",
+              "similarity": 0.29656,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            },
+            {
+              "record_id": "china-law:582",
+              "law_title": "中华人民共和国产品质量法",
+              "article_number": "第二十六条",
+              "similarity": 0.295452,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国产品质量法(2018修正)",
+              "article_number": "第五十三条",
+              "corpus_titles": [
+                "中华人民共和国产品质量法"
+              ],
+              "hit_position": 10,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "corpus": "w34",
+    "split": "test",
+    "changes": [
+      {
+        "id": "ccl:test:row-000301",
+        "expectation_ordinal": 0,
+        "before": 8,
+        "after": 7,
+        "signed_delta_when_observed": -1,
+        "absolute_delta_lower_bound_when_censored": null
+      },
+      {
+        "id": "ccl:test:row-000318",
+        "expectation_ordinal": 0,
+        "before": null,
+        "after": 1,
+        "signed_delta_when_observed": null,
+        "absolute_delta_lower_bound_when_censored": 10
+      },
+      {
+        "id": "ccl:test:row-000688",
+        "expectation_ordinal": 0,
+        "before": null,
+        "after": 1,
+        "signed_delta_when_observed": null,
+        "absolute_delta_lower_bound_when_censored": 10
+      },
+      {
+        "id": "ccl:test:row-000777",
+        "expectation_ordinal": 0,
+        "before": 8,
+        "after": 7,
+        "signed_delta_when_observed": -1,
+        "absolute_delta_lower_bound_when_censored": null
+      },
+      {
+        "id": "ccl:test:row-001205",
+        "expectation_ordinal": 0,
+        "before": 5,
+        "after": 4,
+        "signed_delta_when_observed": -1,
+        "absolute_delta_lower_bound_when_censored": null
+      },
+      {
+        "id": "ccl:test:row-001289",
+        "expectation_ordinal": 0,
+        "before": 9,
+        "after": 8,
+        "signed_delta_when_observed": -1,
+        "absolute_delta_lower_bound_when_censored": null
+      }
+    ],
+    "examples": [
+      {
+        "old": {
+          "id": "ccl:test:row-000301",
+          "source_row": 301,
+          "source_id": 2198,
+          "variation_id": 1,
+          "query_sha256": "aed90fcfec1d1ea87b92cddcf099be6c11c09d8467bc39e6b4df0a4332993e4e",
+          "reference_sha256": "a82d9e8027780986eea386094f6c68f6903d56674b495450aa76af37eb81e23d",
+          "query_characters": 112,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:fb404b6896ed7da7f85cf6898d574b94",
+              "law_title": "互联网保险业务监管办法",
+              "article_number": "第十七条",
+              "similarity": 0.290983,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.282592,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+              "law_title": "侵害消费者权益行为处罚办法",
+              "article_number": "第十二条",
+              "similarity": 0.281072,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:1114f709c44cc9d49eb79ca770385b67",
+              "law_title": "中华人民共和国商标法",
+              "article_number": "第六十三条",
+              "similarity": 0.274885,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:28215bb7b919fc81508f59aad2a7b136",
+              "law_title": "最高人民法院关于审理预付式消费民事纠纷案件适用法律若干问题的解释",
+              "article_number": "第九条",
+              "similarity": 0.266016,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:d782a89ce5b0a93deef08b964ff33875",
+              "law_title": "互联网保险业务监管办法",
+              "article_number": "第七条",
+              "similarity": 0.264062,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:b92604825a682b0c4af3357a2160a5a2",
+              "law_title": "中国人民银行金融消费者权益保护实施办法",
+              "article_number": "第六十二条",
+              "similarity": 0.261302,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:17050",
+              "law_title": "中华人民共和国消费者权益保护法",
+              "article_number": "第四十四条",
+              "similarity": 0.258052,
+              "bigram_overlap_count": 19,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:22765",
+              "law_title": "中华人民共和国药品管理法",
+              "article_number": "第一百二十四条",
+              "similarity": 0.256287,
+              "bigram_overlap_count": 3,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:42cbcf64bb87b1432b52e3c9142e4941",
+              "law_title": "中国人民银行金融消费者权益保护实施办法",
+              "article_number": "第二十一条",
+              "similarity": 0.255951,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:fb404b6896ed7da7f85cf6898d574b94",
+              "law_title": "互联网保险业务监管办法",
+              "article_number": "第十七条",
+              "similarity": 0.290983,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.282592,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+              "law_title": "侵害消费者权益行为处罚办法",
+              "article_number": "第十二条",
+              "similarity": 0.281072,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国消费者权益保护法(2013修正)",
+              "article_number": "第四十四条",
+              "corpus_titles": [
+                "中华人民共和国消费者权益保护法"
+              ],
+              "hit_position": 8,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:test:row-000301",
+          "source_row": 301,
+          "source_id": 2198,
+          "variation_id": 1,
+          "query_sha256": "aed90fcfec1d1ea87b92cddcf099be6c11c09d8467bc39e6b4df0a4332993e4e",
+          "reference_sha256": "a82d9e8027780986eea386094f6c68f6903d56674b495450aa76af37eb81e23d",
+          "query_characters": 112,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:fb404b6896ed7da7f85cf6898d574b94",
+              "law_title": "互联网保险业务监管办法",
+              "article_number": "第十七条",
+              "similarity": 0.290983,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.282592,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+              "law_title": "侵害消费者权益行为处罚办法",
+              "article_number": "第十二条",
+              "similarity": 0.281072,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:1114f709c44cc9d49eb79ca770385b67",
+              "law_title": "中华人民共和国商标法",
+              "article_number": "第六十三条",
+              "similarity": 0.274885,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:28215bb7b919fc81508f59aad2a7b136",
+              "law_title": "最高人民法院关于审理预付式消费民事纠纷案件适用法律若干问题的解释",
+              "article_number": "第九条",
+              "similarity": 0.266016,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:b92604825a682b0c4af3357a2160a5a2",
+              "law_title": "中国人民银行金融消费者权益保护实施办法",
+              "article_number": "第六十二条",
+              "similarity": 0.261302,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:17050",
+              "law_title": "中华人民共和国消费者权益保护法",
+              "article_number": "第四十四条",
+              "similarity": 0.258052,
+              "bigram_overlap_count": 19,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:22765",
+              "law_title": "中华人民共和国药品管理法",
+              "article_number": "第一百二十四条",
+              "similarity": 0.256287,
+              "bigram_overlap_count": 3,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:42cbcf64bb87b1432b52e3c9142e4941",
+              "law_title": "中国人民银行金融消费者权益保护实施办法",
+              "article_number": "第二十一条",
+              "similarity": 0.255951,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:17043",
+              "law_title": "中华人民共和国消费者权益保护法",
+              "article_number": "第三十七条",
+              "similarity": 0.255731,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:fb404b6896ed7da7f85cf6898d574b94",
+              "law_title": "互联网保险业务监管办法",
+              "article_number": "第十七条",
+              "similarity": 0.290983,
+              "bigram_overlap_count": 12,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.282592,
+              "bigram_overlap_count": 7,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:d3bea2fd3f204dd6abd3645973a94356",
+              "law_title": "侵害消费者权益行为处罚办法",
+              "article_number": "第十二条",
+              "similarity": 0.281072,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国消费者权益保护法(2013修正)",
+              "article_number": "第四十四条",
+              "corpus_titles": [
+                "中华人民共和国消费者权益保护法"
+              ],
+              "hit_position": 7,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        }
+      },
+      {
+        "old": {
+          "id": "ccl:test:row-000318",
+          "source_row": 318,
+          "source_id": 679,
+          "variation_id": 2,
+          "query_sha256": "b73772529ab2fc98dcb59995f6111fbf78ddae5a5355aaa8578e600e298c0ddc",
+          "reference_sha256": "498bf306447dbefb4ab511f506ea0c2e307a8be27c8d97373721a15e91988eb8",
+          "query_characters": 181,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.369959,
+              "bigram_overlap_count": 28,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:494dea12cdafaf1b2daca6bd74539ab1",
+              "law_title": "最低工资规定",
+              "article_number": "第十五条",
+              "similarity": 0.318062,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.31717,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:9ad8bd9dea238dfd399fa9655d255621",
+              "law_title": "中央企业工资总额管理办法",
+              "article_number": "第五条",
+              "similarity": 0.307946,
+              "bigram_overlap_count": 22,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:2361aadb80148f2ade33250fb0b3d73b",
+              "law_title": "企业职工带薪年休假实施办法",
+              "article_number": "第十一条",
+              "similarity": 0.300227,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:844dfdea86b8201ac23a96e30ed3edc8",
+              "law_title": "大陆居民赴台湾地区旅游管理办法",
+              "article_number": "第十八条",
+              "similarity": 0.297817,
+              "bigram_overlap_count": 18,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:3e362c47753c14be7fc36e70f35a040e",
+              "law_title": "保障农民工工资支付条例",
+              "article_number": "第十五条",
+              "similarity": 0.295953,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:61f1872133e31c57bd4c8949ec647ecf",
+              "law_title": "应急管理行政执法人员依法履职管理规定",
+              "article_number": "第十条",
+              "similarity": 0.295025,
+              "bigram_overlap_count": 13,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:9464",
+              "law_title": "中华人民共和国安全生产法",
+              "article_number": "第六十五条",
+              "similarity": 0.287839,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:8dbc6869e8a81d9155abe132e0f36dac",
+              "law_title": "城市建设档案归属与流向暂行办法",
+              "article_number": "第五条",
+              "similarity": 0.287371,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.369959,
+              "bigram_overlap_count": 28,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:494dea12cdafaf1b2daca6bd74539ab1",
+              "law_title": "最低工资规定",
+              "article_number": "第十五条",
+              "similarity": 0.318062,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.31717,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国劳动法(2018修正)",
+              "article_number": "第四十七条",
+              "corpus_titles": [
+                "中华人民共和国劳动法"
+              ],
+              "hit_position": null,
+              "production_hit_position": null,
+              "status": "miss"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:test:row-000318",
+          "source_row": 318,
+          "source_id": 679,
+          "variation_id": 2,
+          "query_sha256": "b73772529ab2fc98dcb59995f6111fbf78ddae5a5355aaa8578e600e298c0ddc",
+          "reference_sha256": "498bf306447dbefb4ab511f506ea0c2e307a8be27c8d97373721a15e91988eb8",
+          "query_characters": 181,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "china-law:5752",
+              "law_title": "中华人民共和国劳动法",
+              "article_number": "第四十七条",
+              "similarity": 0.432596,
+              "bigram_overlap_count": 32,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.369959,
+              "bigram_overlap_count": 28,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:494dea12cdafaf1b2daca6bd74539ab1",
+              "law_title": "最低工资规定",
+              "article_number": "第十五条",
+              "similarity": 0.318062,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.31717,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:9ad8bd9dea238dfd399fa9655d255621",
+              "law_title": "中央企业工资总额管理办法",
+              "article_number": "第五条",
+              "similarity": 0.307946,
+              "bigram_overlap_count": 22,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:2361aadb80148f2ade33250fb0b3d73b",
+              "law_title": "企业职工带薪年休假实施办法",
+              "article_number": "第十一条",
+              "similarity": 0.300227,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:844dfdea86b8201ac23a96e30ed3edc8",
+              "law_title": "大陆居民赴台湾地区旅游管理办法",
+              "article_number": "第十八条",
+              "similarity": 0.297817,
+              "bigram_overlap_count": 18,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:3e362c47753c14be7fc36e70f35a040e",
+              "law_title": "保障农民工工资支付条例",
+              "article_number": "第十五条",
+              "similarity": 0.295953,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:61f1872133e31c57bd4c8949ec647ecf",
+              "law_title": "应急管理行政执法人员依法履职管理规定",
+              "article_number": "第十条",
+              "similarity": 0.295025,
+              "bigram_overlap_count": 13,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:9464",
+              "law_title": "中华人民共和国安全生产法",
+              "article_number": "第六十五条",
+              "similarity": 0.287839,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "china-law:5752",
+              "law_title": "中华人民共和国劳动法",
+              "article_number": "第四十七条",
+              "similarity": 0.432596,
+              "bigram_overlap_count": 32,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.369959,
+              "bigram_overlap_count": 28,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:494dea12cdafaf1b2daca6bd74539ab1",
+              "law_title": "最低工资规定",
+              "article_number": "第十五条",
+              "similarity": 0.318062,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国劳动法(2018修正)",
+              "article_number": "第四十七条",
+              "corpus_titles": [
+                "中华人民共和国劳动法"
+              ],
+              "hit_position": 1,
+              "production_hit_position": 1,
+              "status": "hit"
+            }
+          ]
+        }
+      },
+      {
+        "old": {
+          "id": "ccl:test:row-000688",
+          "source_row": 688,
+          "source_id": 3929,
+          "variation_id": 1,
+          "query_sha256": "2152d1153331d19e675c6c0f0aafcb5be7e73e36459932b0d18c33b66eef531c",
+          "reference_sha256": "2160769f725d40b0c6571517348ac63320f2d852d9a99f590bbb1b63f0197bd7",
+          "query_characters": 135,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:6c7bd5b346333afce3926d3a12919b99",
+              "law_title": "银行保险机构董事监事履职评价办法(试行)",
+              "article_number": "第三十四条",
+              "similarity": 0.262825,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.258946,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:21037",
+              "law_title": "中华人民共和国种子法",
+              "article_number": "第九十条",
+              "similarity": 0.254985,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:eccd452323be127efc1c9e5140f53684",
+              "law_title": "林业行政执法监督办法",
+              "article_number": "第二十九条",
+              "similarity": 0.252018,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:59793b5ce22838d43f85c287ea8e5dff",
+              "law_title": "最高人民法院关于适用《中华人民共和国民事诉讼法》的解释",
+              "article_number": "第二百七十九条",
+              "similarity": 0.249333,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:16934",
+              "law_title": "中华人民共和国海警法",
+              "article_number": "第十二条",
+              "similarity": 0.247016,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:8247da9c72898df8b28be60437f678af",
+              "law_title": "关于执行《储蓄管理条例》的若干规定",
+              "article_number": "第十五条",
+              "similarity": 0.246293,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:15249",
+              "law_title": "中华人民共和国治安管理处罚法",
+              "article_number": "第一百零五条",
+              "similarity": 0.245545,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:dd8df02b3d69e5e53e21679d0c7f3da6",
+              "law_title": "最高人民法院关于审理融资租赁合同纠纷案件适用法律问题的解释",
+              "article_number": "第十条",
+              "similarity": 0.243028,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:bee30cd7ca232d0bf022cacd8310b81e",
+              "law_title": "最高人民法院关于国家赔偿监督程序若干问题的规定",
+              "article_number": "第五条",
+              "similarity": 0.241795,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:6c7bd5b346333afce3926d3a12919b99",
+              "law_title": "银行保险机构董事监事履职评价办法(试行)",
+              "article_number": "第三十四条",
+              "similarity": 0.262825,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.258946,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:21037",
+              "law_title": "中华人民共和国种子法",
+              "article_number": "第九十条",
+              "similarity": 0.254985,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第七百一十八条",
+              "corpus_titles": [
+                "中华人民共和国民法典"
+              ],
+              "hit_position": null,
+              "production_hit_position": null,
+              "status": "miss"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:test:row-000688",
+          "source_row": 688,
+          "source_id": 3929,
+          "variation_id": 1,
+          "query_sha256": "2152d1153331d19e675c6c0f0aafcb5be7e73e36459932b0d18c33b66eef531c",
+          "reference_sha256": "2160769f725d40b0c6571517348ac63320f2d852d9a99f590bbb1b63f0197bd7",
+          "query_characters": 135,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "china-law:13757",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第七百一十八条",
+              "similarity": 0.330016,
+              "bigram_overlap_count": 19,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:6c7bd5b346333afce3926d3a12919b99",
+              "law_title": "银行保险机构董事监事履职评价办法(试行)",
+              "article_number": "第三十四条",
+              "similarity": 0.262825,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.258946,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:21037",
+              "law_title": "中华人民共和国种子法",
+              "article_number": "第九十条",
+              "similarity": 0.254985,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:eccd452323be127efc1c9e5140f53684",
+              "law_title": "林业行政执法监督办法",
+              "article_number": "第二十九条",
+              "similarity": 0.252018,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:a8b01a60824373550921a1ba363242ea",
+              "law_title": "商品房屋租赁管理办法",
+              "article_number": "第十一条",
+              "similarity": 0.25033,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:59793b5ce22838d43f85c287ea8e5dff",
+              "law_title": "最高人民法院关于适用《中华人民共和国民事诉讼法》的解释",
+              "article_number": "第二百七十九条",
+              "similarity": 0.249333,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:16934",
+              "law_title": "中华人民共和国海警法",
+              "article_number": "第十二条",
+              "similarity": 0.247016,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:8247da9c72898df8b28be60437f678af",
+              "law_title": "关于执行《储蓄管理条例》的若干规定",
+              "article_number": "第十五条",
+              "similarity": 0.246293,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:15249",
+              "law_title": "中华人民共和国治安管理处罚法",
+              "article_number": "第一百零五条",
+              "similarity": 0.245545,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "china-law:13757",
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第七百一十八条",
+              "similarity": 0.330016,
+              "bigram_overlap_count": 19,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:6c7bd5b346333afce3926d3a12919b99",
+              "law_title": "银行保险机构董事监事履职评价办法(试行)",
+              "article_number": "第三十四条",
+              "similarity": 0.262825,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.258946,
+              "bigram_overlap_count": 9,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国民法典",
+              "article_number": "第七百一十八条",
+              "corpus_titles": [
+                "中华人民共和国民法典"
+              ],
+              "hit_position": 1,
+              "production_hit_position": 1,
+              "status": "hit"
+            }
+          ]
+        }
+      },
+      {
+        "old": {
+          "id": "ccl:test:row-000777",
+          "source_row": 777,
+          "source_id": 3832,
+          "variation_id": 2,
+          "query_sha256": "b0851ea0b23b47fd25666c88fd353ed7cfda357213a4f143e95d9a1be9eb3735",
+          "reference_sha256": "90b56316ab3bab0ef914100c4b3e314219211a69987a7d4f4cbe50b5be0785ae",
+          "query_characters": 140,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.333328,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8693",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第三十九条",
+              "similarity": 0.300739,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:cf78b7348bff47d7e8085389b1482f01",
+              "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+              "article_number": "第十六条",
+              "similarity": 0.280815,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8703",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第四十九条",
+              "similarity": 0.27387,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.272571,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:6056",
+              "law_title": "中华人民共和国危险化学品安全法",
+              "article_number": "第一百零一条",
+              "similarity": 0.270737,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:1695",
+              "law_title": "中华人民共和国传染病防治法",
+              "article_number": "第一百零八条",
+              "similarity": 0.268881,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8715",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第六十一条",
+              "similarity": 0.266536,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:e59656c30fedd68d93a5ab55cca79f16",
+              "law_title": "大型运动会档案管理办法",
+              "article_number": "第十一条",
+              "similarity": 0.266298,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:6058",
+              "law_title": "中华人民共和国危险化学品安全法",
+              "article_number": "第一百零三条",
+              "similarity": 0.264406,
+              "bigram_overlap_count": 4,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.333328,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8693",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第三十九条",
+              "similarity": 0.300739,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:cf78b7348bff47d7e8085389b1482f01",
+              "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+              "article_number": "第十六条",
+              "similarity": 0.280815,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国城市房地产管理法(2019修正)",
+              "article_number": "第六十一条",
+              "corpus_titles": [
+                "中华人民共和国城市房地产管理法"
+              ],
+              "hit_position": 8,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:test:row-000777",
+          "source_row": 777,
+          "source_id": 3832,
+          "variation_id": 2,
+          "query_sha256": "b0851ea0b23b47fd25666c88fd353ed7cfda357213a4f143e95d9a1be9eb3735",
+          "reference_sha256": "90b56316ab3bab0ef914100c4b3e314219211a69987a7d4f4cbe50b5be0785ae",
+          "query_characters": 140,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.333328,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8693",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第三十九条",
+              "similarity": 0.300739,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:cf78b7348bff47d7e8085389b1482f01",
+              "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+              "article_number": "第十六条",
+              "similarity": 0.280815,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8703",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第四十九条",
+              "similarity": 0.27387,
+              "bigram_overlap_count": 10,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:107bf001c7ec1403c50292c8dc7d4996",
+              "law_title": "银行保险机构关联交易管理办法",
+              "article_number": "第六十五条",
+              "similarity": 0.272571,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:6056",
+              "law_title": "中华人民共和国危险化学品安全法",
+              "article_number": "第一百零一条",
+              "similarity": 0.270737,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8715",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第六十一条",
+              "similarity": 0.266536,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:e59656c30fedd68d93a5ab55cca79f16",
+              "law_title": "大型运动会档案管理办法",
+              "article_number": "第十一条",
+              "similarity": 0.266298,
+              "bigram_overlap_count": 6,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:6058",
+              "law_title": "中华人民共和国危险化学品安全法",
+              "article_number": "第一百零三条",
+              "similarity": 0.264406,
+              "bigram_overlap_count": 4,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:35763d30dba1dd4578fb2ee86f697fdb",
+              "law_title": "闲置土地处置办法",
+              "article_number": "第十二条",
+              "similarity": 0.263968,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.333328,
+              "bigram_overlap_count": 5,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:8693",
+              "law_title": "中华人民共和国城市房地产管理法",
+              "article_number": "第三十九条",
+              "similarity": 0.300739,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:cf78b7348bff47d7e8085389b1482f01",
+              "law_title": "最高人民法院关于适用《中华人民共和国民法典》合同编通则若干问题的解释",
+              "article_number": "第十六条",
+              "similarity": 0.280815,
+              "bigram_overlap_count": 8,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国城市房地产管理法(2019修正)",
+              "article_number": "第六十一条",
+              "corpus_titles": [
+                "中华人民共和国城市房地产管理法"
+              ],
+              "hit_position": 7,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "corpus": "w34",
+    "split": "dev",
+    "changes": [
+      {
+        "id": "ccl:dev:row-000106",
+        "expectation_ordinal": 0,
+        "before": null,
+        "after": 9,
+        "signed_delta_when_observed": null,
+        "absolute_delta_lower_bound_when_censored": 2
+      }
+    ],
+    "examples": [
+      {
+        "old": {
+          "id": "ccl:dev:row-000106",
+          "source_row": 106,
+          "source_id": 702,
+          "variation_id": 1,
+          "query_sha256": "180464c4de15ef97aa3ff7ac82f199506913bbb5a19ec7195fadb6ff928008de",
+          "reference_sha256": "6d4a4f546c7a451dad71fe30311d77cbf9034ca6b2a9782a95c0366f4c2a696c",
+          "query_characters": 135,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.319394,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:22205",
+              "law_title": "中华人民共和国职业教育法",
+              "article_number": "第六十三条",
+              "similarity": 0.312489,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:f4db0c79c1b26e75a195c37b330bd5f7",
+              "law_title": "保障农民工工资支付条例",
+              "article_number": "第一条",
+              "similarity": 0.309034,
+              "bigram_overlap_count": 18,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:844dfdea86b8201ac23a96e30ed3edc8",
+              "law_title": "大陆居民赴台湾地区旅游管理办法",
+              "article_number": "第十八条",
+              "similarity": 0.308428,
+              "bigram_overlap_count": 20,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:a39a28aa1b37f4fdc25940281ff36e7d",
+              "law_title": "银行保险机构消费者权益保护管理办法",
+              "article_number": "第五十四条",
+              "similarity": 0.305298,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:14889",
+              "law_title": "中华人民共和国气象法",
+              "article_number": "第三十五条",
+              "similarity": 0.30398,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:1bb7b83b880f224686d42c7420bf16b6",
+              "law_title": "最高人民法院关于审理拒不支付劳动报酬刑事案件适用法律若干问题的解释",
+              "article_number": "第一条",
+              "similarity": 0.302073,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:9d114d7b34ed8163ec844a6f150cc650",
+              "law_title": "国务院关于涉外知识产权纠纷处理的规定",
+              "article_number": "第十七条",
+              "similarity": 0.300622,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:19418",
+              "law_title": "中华人民共和国生态环境法典",
+              "article_number": "第一千二百一十一条",
+              "similarity": 0.297977,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:9395",
+              "law_title": "中华人民共和国学前教育法",
+              "article_number": "第八十一条",
+              "similarity": 0.296938,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.319394,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:22205",
+              "law_title": "中华人民共和国职业教育法",
+              "article_number": "第六十三条",
+              "similarity": 0.312489,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:f4db0c79c1b26e75a195c37b330bd5f7",
+              "law_title": "保障农民工工资支付条例",
+              "article_number": "第一条",
+              "similarity": 0.309034,
+              "bigram_overlap_count": 18,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国劳动法(2018修正)",
+              "article_number": "第五十一条",
+              "corpus_titles": [
+                "中华人民共和国劳动法"
+              ],
+              "hit_position": null,
+              "production_hit_position": null,
+              "status": "miss"
+            }
+          ]
+        },
+        "new": {
+          "id": "ccl:dev:row-000106",
+          "source_row": 106,
+          "source_id": 702,
+          "variation_id": 1,
+          "query_sha256": "180464c4de15ef97aa3ff7ac82f199506913bbb5a19ec7195fadb6ff928008de",
+          "reference_sha256": "6d4a4f546c7a451dad71fe30311d77cbf9034ca6b2a9782a95c0366f4c2a696c",
+          "query_characters": 135,
+          "parse_status": "parsed",
+          "returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.319394,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:22205",
+              "law_title": "中华人民共和国职业教育法",
+              "article_number": "第六十三条",
+              "similarity": 0.312489,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:f4db0c79c1b26e75a195c37b330bd5f7",
+              "law_title": "保障农民工工资支付条例",
+              "article_number": "第一条",
+              "similarity": 0.309034,
+              "bigram_overlap_count": 18,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:844dfdea86b8201ac23a96e30ed3edc8",
+              "law_title": "大陆居民赴台湾地区旅游管理办法",
+              "article_number": "第十八条",
+              "similarity": 0.308428,
+              "bigram_overlap_count": 20,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:a39a28aa1b37f4fdc25940281ff36e7d",
+              "law_title": "银行保险机构消费者权益保护管理办法",
+              "article_number": "第五十四条",
+              "similarity": 0.305298,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:14889",
+              "law_title": "中华人民共和国气象法",
+              "article_number": "第三十五条",
+              "similarity": 0.30398,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:1bb7b83b880f224686d42c7420bf16b6",
+              "law_title": "最高人民法院关于审理拒不支付劳动报酬刑事案件适用法律若干问题的解释",
+              "article_number": "第一条",
+              "similarity": 0.302073,
+              "bigram_overlap_count": 17,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:9d114d7b34ed8163ec844a6f150cc650",
+              "law_title": "国务院关于涉外知识产权纠纷处理的规定",
+              "article_number": "第十七条",
+              "similarity": 0.300622,
+              "bigram_overlap_count": 11,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:5756",
+              "law_title": "中华人民共和国劳动法",
+              "article_number": "第五十一条",
+              "similarity": 0.300395,
+              "bigram_overlap_count": 21,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:19418",
+              "law_title": "中华人民共和国生态环境法典",
+              "article_number": "第一千二百一十一条",
+              "similarity": 0.297977,
+              "bigram_overlap_count": 14,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "production_returned": [
+            {
+              "record_id": "yuki-regulation:4a658e1b2489ef2e90fa6b1d81d9de3c",
+              "law_title": "全国文化先进县、全国文化工作先进集体和全国文化系统先进工作者、劳动模范荣誉称号授予办法",
+              "article_number": "第十五条",
+              "similarity": 0.319394,
+              "bigram_overlap_count": 16,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "china-law:22205",
+              "law_title": "中华人民共和国职业教育法",
+              "article_number": "第六十三条",
+              "similarity": 0.312489,
+              "bigram_overlap_count": 15,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            },
+            {
+              "record_id": "yuki-regulation:f4db0c79c1b26e75a195c37b330bd5f7",
+              "law_title": "保障农民工工资支付条例",
+              "article_number": "第一条",
+              "similarity": 0.309034,
+              "bigram_overlap_count": 18,
+              "candidate_only": true,
+              "as_of": "2026-11-01",
+              "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+            }
+          ],
+          "expected": [
+            {
+              "law_title": "中华人民共和国劳动法(2018修正)",
+              "article_number": "第五十一条",
+              "corpus_titles": [
+                "中华人民共和国劳动法"
+              ],
+              "hit_position": 9,
+              "production_hit_position": null,
+              "status": "hit"
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

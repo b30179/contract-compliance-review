@@ -1,0 +1,665 @@
+{
+  "details": [
+    {
+      "id": "ccl:test:row-000010",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "split": "test",
+      "query_sha256": "104cf2ff79159db6cf8958099559df12270d8c859f47237086602fe91c8d06dc",
+      "baseline_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:37b8d1ef2f960a03ee18aa1937946fe1",
+          "law_title": "工伤保险条例",
+          "article_number": "第二十五条",
+          "similarity": 0.326067,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:6fd57ce6a881f5b0be49a1ecd177b061",
+          "law_title": "工伤保险条例",
+          "article_number": "第二十一条",
+          "similarity": 0.339858,
+          "bigram_overlap_count": 20,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:988fc183c8dd7ac8f5e1f6fb7d7c029b",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十条",
+          "similarity": 0.282742,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:d0231956b34b1d9ecf79b0d941c198e3",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十三条",
+          "similarity": 0.227495,
+          "bigram_overlap_count": 17,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:1c668fca8d1d6dac02948deebb958c07",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十六条",
+          "similarity": 0.222946,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:fd28e7d6bfcf5a0781c799b6e72a766b",
+          "law_title": "工伤保险条例",
+          "article_number": "第十二条",
+          "similarity": 0.299982,
+          "bigram_overlap_count": 17,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:723bb204fa39bf05b90c95c4f4042085",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十五条",
+          "similarity": 0.205632,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:05e644cb8498bca2659a5204b53d362d",
+          "law_title": "工伤保险条例",
+          "article_number": "第二十三条",
+          "similarity": 0.253546,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:07259251a21142b4fa937a0b51534257",
+          "law_title": "工伤保险条例",
+          "article_number": "第二十八条",
+          "similarity": 0.247233,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:58570e7e1f727bb40edf085f2c18a7a6",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十四条",
+          "similarity": 0.183941,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        }
+      ]
+    },
+    {
+      "id": "ccl:test:row-000316",
+      "expectation_ordinal": 0,
+      "before": 3,
+      "after": 9,
+      "signed_delta_when_observed": 6,
+      "absolute_delta_lower_bound_when_censored": null,
+      "split": "test",
+      "query_sha256": "c98a20dec0bd8d117281479d815424e953154559e057d50f3e5342ba7c82fbe7",
+      "baseline_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:eb35e0ea35e28795ffc51fcd036254e2",
+          "law_title": "工伤保险条例",
+          "article_number": "第七条",
+          "similarity": 0.382887,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:988fc183c8dd7ac8f5e1f6fb7d7c029b",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十条",
+          "similarity": 0.423915,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:daecb72d25054be37e59eabfce028b15",
+          "law_title": "工伤保险条例",
+          "article_number": "第六十二条",
+          "similarity": 0.433696,
+          "bigram_overlap_count": 19,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:a29915a5e4efebec38b2b5996dc9d15b",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十六条",
+          "similarity": 0.42517,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:a22b51556f25e959126ae77de2a254c8",
+          "law_title": "工伤保险条例",
+          "article_number": "第十三条",
+          "similarity": 0.260369,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:fd28e7d6bfcf5a0781c799b6e72a766b",
+          "law_title": "工伤保险条例",
+          "article_number": "第十二条",
+          "similarity": 0.361046,
+          "bigram_overlap_count": 13,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:95ea22184fa4aa43fcae93622879005d",
+          "law_title": "工伤保险条例",
+          "article_number": "第十条",
+          "similarity": 0.404257,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:0249fd7b2d343d8bf6c40db86a512bf7",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十三条",
+          "similarity": 0.393859,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:928fddcd321e9444537582b7fd692bf1",
+          "law_title": "工伤保险条例",
+          "article_number": "第六条",
+          "similarity": 0.367318,
+          "bigram_overlap_count": 21,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:89020944245d2740b5def625dd7ca310",
+          "law_title": "工伤保险条例",
+          "article_number": "第五十一条",
+          "similarity": 0.304954,
+          "bigram_overlap_count": 5,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        }
+      ]
+    },
+    {
+      "id": "ccl:dev:row-000152",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "split": "dev",
+      "query_sha256": "5078a54007c2a12ad2735e989020fb953b0037f067d0eb1b0cd707f65b0fb6da",
+      "baseline_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:d3dd1f1214e2d7b27511b9902e0ffdca",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十九条",
+          "similarity": 0.387586,
+          "bigram_overlap_count": 33,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:244aba9d3d468928213ba463558c98af",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十一条",
+          "similarity": 0.589038,
+          "bigram_overlap_count": 72,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:1c668fca8d1d6dac02948deebb958c07",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十六条",
+          "similarity": 0.310783,
+          "bigram_overlap_count": 22,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:80586d36ab9409ceca968b94b2923563",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十七条",
+          "similarity": 0.307787,
+          "bigram_overlap_count": 21,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:723bb204fa39bf05b90c95c4f4042085",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十五条",
+          "similarity": 0.270416,
+          "bigram_overlap_count": 22,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:d0231956b34b1d9ecf79b0d941c198e3",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十三条",
+          "similarity": 0.251494,
+          "bigram_overlap_count": 13,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:fd28e7d6bfcf5a0781c799b6e72a766b",
+          "law_title": "工伤保险条例",
+          "article_number": "第十二条",
+          "similarity": 0.306953,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:988fc183c8dd7ac8f5e1f6fb7d7c029b",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十条",
+          "similarity": 0.288572,
+          "bigram_overlap_count": 15,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:a29915a5e4efebec38b2b5996dc9d15b",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十六条",
+          "similarity": 0.305158,
+          "bigram_overlap_count": 13,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:b6fab050801241592e9fb5aac5ca2ca4",
+          "law_title": "工伤保险条例",
+          "article_number": "第十五条",
+          "similarity": 0.285741,
+          "bigram_overlap_count": 17,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        }
+      ]
+    },
+    {
+      "id": "ccl:dev:row-000192",
+      "expectation_ordinal": 0,
+      "before": 1,
+      "after": 2,
+      "signed_delta_when_observed": 1,
+      "absolute_delta_lower_bound_when_censored": null,
+      "split": "dev",
+      "query_sha256": "28c7309f151ad6a579bf2928556834f55a411837467206393f8b7ae3ee0bed51",
+      "baseline_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "expanded_law_audit": {
+        "selected_family": "工伤保险条例",
+        "families": [
+          "工伤保险条例"
+        ],
+        "matches": [
+          {
+            "surface": "工伤保险条例",
+            "pattern": "book_title",
+            "families": [
+              "工伤保险条例"
+            ]
+          }
+        ],
+        "fallback": null
+      },
+      "returned": [
+        {
+          "record_id": "yuki-regulation:eb35e0ea35e28795ffc51fcd036254e2",
+          "law_title": "工伤保险条例",
+          "article_number": "第七条",
+          "similarity": 0.411532,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:a22b51556f25e959126ae77de2a254c8",
+          "law_title": "工伤保险条例",
+          "article_number": "第十三条",
+          "similarity": 0.392825,
+          "bigram_overlap_count": 29,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:988fc183c8dd7ac8f5e1f6fb7d7c029b",
+          "law_title": "工伤保险条例",
+          "article_number": "第三十条",
+          "similarity": 0.440183,
+          "bigram_overlap_count": 19,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:daecb72d25054be37e59eabfce028b15",
+          "law_title": "工伤保险条例",
+          "article_number": "第六十二条",
+          "similarity": 0.448002,
+          "bigram_overlap_count": 19,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": false,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:a29915a5e4efebec38b2b5996dc9d15b",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十六条",
+          "similarity": 0.432439,
+          "bigram_overlap_count": 14,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:fd28e7d6bfcf5a0781c799b6e72a766b",
+          "law_title": "工伤保险条例",
+          "article_number": "第十二条",
+          "similarity": 0.371052,
+          "bigram_overlap_count": 10,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:95ea22184fa4aa43fcae93622879005d",
+          "law_title": "工伤保险条例",
+          "article_number": "第十条",
+          "similarity": 0.38489,
+          "bigram_overlap_count": 11,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:34ceb48c23cef0352fd47ff1b6d96891",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十四条",
+          "similarity": 0.382245,
+          "bigram_overlap_count": 7,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:0249fd7b2d343d8bf6c40db86a512bf7",
+          "law_title": "工伤保险条例",
+          "article_number": "第四十三条",
+          "similarity": 0.372485,
+          "bigram_overlap_count": 18,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        },
+        {
+          "record_id": "yuki-regulation:89020944245d2740b5def625dd7ca310",
+          "law_title": "工伤保险条例",
+          "article_number": "第五十一条",
+          "similarity": 0.3105,
+          "bigram_overlap_count": 8,
+          "candidate_only": true,
+          "as_of": "2026-11-01",
+          "source_fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11",
+          "new_record_from_corpus_difference": true,
+          "family_present_in_query_audit": true
+        }
+      ]
+    }
+  ],
+  "post_measurement_only": true,
+  "policy_changed": false,
+  "membership_from_corpora_only": true,
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

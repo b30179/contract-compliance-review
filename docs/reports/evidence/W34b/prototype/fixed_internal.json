@@ -1,0 +1,710 @@
+{
+  "gold": {
+    "fixed_pair_keys": [
+      [
+        "RS-01",
+        0
+      ],
+      [
+        "RS-01",
+        1
+      ],
+      [
+        "RS-01",
+        2
+      ],
+      [
+        "RS-01",
+        3
+      ],
+      [
+        "RS-02",
+        0
+      ],
+      [
+        "RS-02",
+        1
+      ],
+      [
+        "RS-03",
+        0
+      ],
+      [
+        "RS-04",
+        0
+      ],
+      [
+        "RS-06",
+        0
+      ],
+      [
+        "RS-07",
+        0
+      ],
+      [
+        "RS-08",
+        0
+      ],
+      [
+        "RS-08",
+        1
+      ],
+      [
+        "RS-08",
+        2
+      ],
+      [
+        "RS-08",
+        3
+      ],
+      [
+        "RS-09",
+        0
+      ],
+      [
+        "RS-09",
+        1
+      ],
+      [
+        "RS-09",
+        2
+      ],
+      [
+        "RS-10",
+        0
+      ],
+      [
+        "RS-11",
+        0
+      ],
+      [
+        "RS-14",
+        0
+      ],
+      [
+        "RS-14",
+        1
+      ],
+      [
+        "reverse:case:9e070ddd0a8c0d813f729214",
+        0
+      ],
+      [
+        "reverse:case:c32e94528d34689e3623fb5d",
+        0
+      ],
+      [
+        "reverse:case:45dae294eb13ccf18eb825cb",
+        0
+      ],
+      [
+        "reverse:case:a4983163920b3e9f18a17324",
+        0
+      ],
+      [
+        "reverse:case:809343b9fcbcc7871df16c90",
+        0
+      ],
+      [
+        "reverse:case:2eccc97bb732d4d5fb8f0832",
+        0
+      ],
+      [
+        "reverse:case:4d5f4a08b85f97ebbbe778b0",
+        0
+      ],
+      [
+        "reverse:case:5a30e554c861e2d5df9a3889",
+        0
+      ],
+      [
+        "reverse:case:ba82dbf15c426b3a6fcd8ba9",
+        0
+      ],
+      [
+        "reverse:case:3dc3abd57c7381b488226cb4",
+        0
+      ],
+      [
+        "reverse:case:c72b385805e2a7152c3d1767",
+        0
+      ],
+      [
+        "reverse:case:eeb28f3b4a79e88e43f8e39f",
+        0
+      ],
+      [
+        "reverse:case:87c1fb5f4d81099666fe0659",
+        0
+      ],
+      [
+        "reverse:case:93622ea54600df7216750beb",
+        0
+      ],
+      [
+        "reverse:case:f97312af0f68cc6608b69f41",
+        0
+      ],
+      [
+        "reverse:case:9a83556e02b63afa0f847ee9",
+        0
+      ],
+      [
+        "reverse:case:ffa72263a1df89faf77f45fb",
+        0
+      ],
+      [
+        "reverse:case:1fc1bf9b74019915aaa3e1b6",
+        0
+      ],
+      [
+        "reverse:case:cfed5784fe853fa5165b158c",
+        0
+      ],
+      [
+        "reverse:case:1af98bf7604517354d13e233",
+        0
+      ],
+      [
+        "reverse:case:fb13aad15381bdbde6e69355",
+        0
+      ],
+      [
+        "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+        0
+      ],
+      [
+        "reverse:case:50d189a4b0e28a77aaa5aafc",
+        0
+      ],
+      [
+        "reverse:case:1e2435f57a766d31717ff02b",
+        0
+      ],
+      [
+        "reverse:case:703df92b2884141bf872c12f",
+        0
+      ]
+    ],
+    "before": {
+      "judged_pairs": 46,
+      "hit_at_1": 16,
+      "hit_at_3": 22,
+      "hit_at_5": 22,
+      "hit_at_10": 24,
+      "recall_at_1": 0.34782608695652173,
+      "recall_at_3": 0.4782608695652174,
+      "recall_at_5": 0.4782608695652174,
+      "recall_at_10": 0.5217391304347826,
+      "mrr": 0.4157608695652173,
+      "production_top_k": 3,
+      "production_hit_at_3": 22,
+      "production_recall_at_3": 0.4782608695652174
+    },
+    "after": {
+      "judged_pairs": 46,
+      "hit_at_1": 16,
+      "hit_at_3": 22,
+      "hit_at_5": 22,
+      "hit_at_10": 24,
+      "recall_at_1": 0.34782608695652173,
+      "recall_at_3": 0.4782608695652174,
+      "recall_at_5": 0.4782608695652174,
+      "recall_at_10": 0.5217391304347826,
+      "mrr": 0.4157608695652173,
+      "production_top_k": 3,
+      "production_hit_at_3": 22,
+      "production_recall_at_3": 0.4782608695652174
+    },
+    "rank_changes": {
+      "fixed_pairs": 46,
+      "changed_observed_pairs": 0,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 0,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 22,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": []
+    },
+    "newly_covered": {
+      "count": 0,
+      "bins": {
+        "1_3": 0,
+        "4_10": 0,
+        "outside_top10_or_gate": 0
+      },
+      "recall": {
+        "judged_pairs": 0,
+        "hit_at_1": 0,
+        "hit_at_3": 0,
+        "hit_at_5": 0,
+        "hit_at_10": 0,
+        "recall_at_1": null,
+        "recall_at_3": null,
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "mrr": null,
+        "production_top_k": 3,
+        "production_hit_at_3": 0,
+        "production_recall_at_3": null
+      },
+      "pair_keys": []
+    }
+  },
+  "independent": {
+    "fixed_pair_keys": [
+      [
+        "heldout:0044adc3e58ef72ed8d3f93f",
+        0
+      ],
+      [
+        "heldout:028a8b105dbcb9e924f33574",
+        0
+      ],
+      [
+        "heldout:03fa9794e183975e677dadc2",
+        0
+      ],
+      [
+        "heldout:0404ea56dcdf2648a90d5f61",
+        0
+      ],
+      [
+        "heldout:06d1d48b54ce978e3eb92641",
+        0
+      ],
+      [
+        "heldout:1779f2318df9f219408fe085",
+        0
+      ],
+      [
+        "heldout:186a2c957c2c5c729106c301",
+        0
+      ],
+      [
+        "heldout:1cd66fb0a3bdaafbaa0879f3",
+        0
+      ],
+      [
+        "heldout:1dd0617298284dd18c2db7ff",
+        0
+      ],
+      [
+        "heldout:1dd2d4010811fabfff3b3144",
+        0
+      ],
+      [
+        "heldout:200aeb61260e88e490ed1432",
+        0
+      ],
+      [
+        "heldout:21b6ee77d317f46dee245b3c",
+        0
+      ],
+      [
+        "heldout:2a5a81611bfc371ab136b1cb",
+        0
+      ],
+      [
+        "heldout:2b8685863260b3a1d2dd503b",
+        0
+      ],
+      [
+        "heldout:2f08ae697dac6b6b87ebc629",
+        0
+      ],
+      [
+        "heldout:347a400fd0779fda04ba2240",
+        0
+      ],
+      [
+        "heldout:384480496160a5909a996908",
+        0
+      ],
+      [
+        "heldout:3b0d8d5f6854491a2808e0d5",
+        0
+      ],
+      [
+        "heldout:3b4eae1b27c7d6e053b5bcbc",
+        0
+      ],
+      [
+        "heldout:3fb0b226950900475414f80a",
+        0
+      ],
+      [
+        "heldout:40753ad3e9bf276cbd958000",
+        0
+      ],
+      [
+        "heldout:47b96d1b5f1bf7fc04bd4f0f",
+        0
+      ],
+      [
+        "heldout:4f7579e8bf42297b0e08ded5",
+        0
+      ],
+      [
+        "heldout:520a119905c6ad70f5570799",
+        0
+      ],
+      [
+        "heldout:547ed306d2dc904cae21ca82",
+        0
+      ],
+      [
+        "heldout:5725cb9d7effdeb56634ea54",
+        0
+      ],
+      [
+        "heldout:5e8aad59d343c7c860961df2",
+        0
+      ],
+      [
+        "heldout:5ebed347fefc2215c82a3a5f",
+        0
+      ],
+      [
+        "heldout:5eec896b52b2aea38a8e5276",
+        0
+      ],
+      [
+        "heldout:673f8863c10204327f700e80",
+        0
+      ],
+      [
+        "heldout:6f059082c0755d2ef60ae07c",
+        0
+      ],
+      [
+        "heldout:712356e4bf53e54870d8929c",
+        0
+      ],
+      [
+        "heldout:71e7cf6e78629695ce98f864",
+        0
+      ],
+      [
+        "heldout:72621fc9cbec92f7d3339795",
+        0
+      ],
+      [
+        "heldout:7301861a551215c5c070bf62",
+        0
+      ],
+      [
+        "heldout:73f1b5fc4bf89f8b98be059d",
+        0
+      ],
+      [
+        "heldout:7802ec4be2b4bd30dc0b35a3",
+        0
+      ],
+      [
+        "heldout:79a820638ada5ff64c3cc6ac",
+        0
+      ],
+      [
+        "heldout:79c92a1fcefbbbfc92c103dc",
+        0
+      ],
+      [
+        "heldout:82ae55a664577d3cba8c966d",
+        0
+      ],
+      [
+        "heldout:82b34e83a2c8a3608bea9ec6",
+        0
+      ],
+      [
+        "heldout:83a0b3a8397215d6083cba29",
+        0
+      ],
+      [
+        "heldout:909c3658f7b535de6e7d2408",
+        0
+      ],
+      [
+        "heldout:92e62f819e5c23de561f2a46",
+        0
+      ],
+      [
+        "heldout:93589d702500456a104314fa",
+        0
+      ],
+      [
+        "heldout:93823b6904d512e54c1eb046",
+        0
+      ],
+      [
+        "heldout:9acbc3be58350dd446e262b9",
+        0
+      ],
+      [
+        "heldout:9c13aa4a1edf372fcaf57c80",
+        0
+      ],
+      [
+        "heldout:9ed143bb9e187a05837ef31c",
+        0
+      ],
+      [
+        "heldout:a0eab267443f7c0485a90ef2",
+        0
+      ],
+      [
+        "heldout:a1416be54160a69f7f7e5b37",
+        0
+      ],
+      [
+        "heldout:a4f99a22696c1526b433783b",
+        0
+      ],
+      [
+        "heldout:aad52145e9dc58fc30007c35",
+        0
+      ],
+      [
+        "heldout:abcb563f79266bad9e4fee23",
+        0
+      ],
+      [
+        "heldout:b596163dac6e87b894699195",
+        0
+      ],
+      [
+        "heldout:bfdd6126df24fe6fb5524914",
+        0
+      ],
+      [
+        "heldout:c351914c61767aa560e782bb",
+        0
+      ],
+      [
+        "heldout:ca68476215e436c676d4d39f",
+        0
+      ],
+      [
+        "heldout:ca7a7a119d2977e8326f66f1",
+        0
+      ],
+      [
+        "heldout:cde31f879e629214d15e09e0",
+        0
+      ],
+      [
+        "heldout:d0552de59157bb4a0a6a5403",
+        0
+      ],
+      [
+        "heldout:d603040d09751341e7ac7fc3",
+        0
+      ],
+      [
+        "heldout:dc7e13236a52078b1d3e5a5f",
+        0
+      ],
+      [
+        "heldout:e7e3f65d9f1967d695b7c02a",
+        0
+      ],
+      [
+        "heldout:eb82947ebf1c05de5932c0b8",
+        0
+      ],
+      [
+        "heldout:f2103fc239bd4ce9c2631011",
+        0
+      ]
+    ],
+    "before": {
+      "judged_pairs": 66,
+      "hit_at_1": 55,
+      "hit_at_3": 62,
+      "hit_at_5": 63,
+      "hit_at_10": 63,
+      "recall_at_1": 0.8333333333333334,
+      "recall_at_3": 0.9393939393939394,
+      "recall_at_5": 0.9545454545454546,
+      "recall_at_10": 0.9545454545454546,
+      "mrr": 0.8868686868686869,
+      "production_top_k": 3,
+      "production_hit_at_3": 62,
+      "production_recall_at_3": 0.9393939393939394
+    },
+    "after": {
+      "judged_pairs": 66,
+      "hit_at_1": 51,
+      "hit_at_3": 62,
+      "hit_at_5": 63,
+      "hit_at_10": 63,
+      "recall_at_1": 0.7727272727272727,
+      "recall_at_3": 0.9393939393939394,
+      "recall_at_5": 0.9545454545454546,
+      "recall_at_10": 0.9545454545454546,
+      "mrr": 0.8565656565656566,
+      "production_top_k": 3,
+      "production_hit_at_3": 62,
+      "production_recall_at_3": 0.9393939393939394
+    },
+    "rank_changes": {
+      "fixed_pairs": 66,
+      "changed_observed_pairs": 4,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 1,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 3,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "heldout:21b6ee77d317f46dee245b3c",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:347a400fd0779fda04ba2240",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:5ebed347fefc2215c82a3a5f",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "newly_covered": {
+      "count": 22,
+      "bins": {
+        "1_3": 21,
+        "4_10": 0,
+        "outside_top10_or_gate": 1
+      },
+      "recall": {
+        "judged_pairs": 22,
+        "hit_at_1": 20,
+        "hit_at_3": 21,
+        "hit_at_5": 21,
+        "hit_at_10": 21,
+        "recall_at_1": 0.9090909090909091,
+        "recall_at_3": 0.9545454545454546,
+        "recall_at_5": 0.9545454545454546,
+        "recall_at_10": 0.9545454545454546,
+        "mrr": 0.9318181818181818,
+        "production_top_k": 3,
+        "production_hit_at_3": 21,
+        "production_recall_at_3": 0.9545454545454546
+      },
+      "pair_keys": [
+        [
+          "heldout:074ee48995c7b970faad3990",
+          0
+        ],
+        [
+          "heldout:0c3a6fcb84f599e30f8cdab7",
+          0
+        ],
+        [
+          "heldout:155de84cbe816971ddf7eb4a",
+          0
+        ],
+        [
+          "heldout:26d68ca45e7b2898f560cbbc",
+          0
+        ],
+        [
+          "heldout:403a4bcd5978a0a6380455e4",
+          0
+        ],
+        [
+          "heldout:42b8067e34b93db692603829",
+          0
+        ],
+        [
+          "heldout:43abc9894648c91f8ebf7edd",
+          0
+        ],
+        [
+          "heldout:56831f7ebc82a3d88b4220a4",
+          0
+        ],
+        [
+          "heldout:6f0ca608553ae62e1acd50fb",
+          0
+        ],
+        [
+          "heldout:7787013c3ba5dc9375226688",
+          0
+        ],
+        [
+          "heldout:7c8723843bb119ecb36fc229",
+          0
+        ],
+        [
+          "heldout:8877496f3c502759ebf67fb0",
+          0
+        ],
+        [
+          "heldout:8e1c763eb1f1e595674cee39",
+          0
+        ],
+        [
+          "heldout:908f4c3eb8502c2a1fef00d9",
+          0
+        ],
+        [
+          "heldout:97cf5c49f666736619b77394",
+          0
+        ],
+        [
+          "heldout:9f3ace491bea8db75cd6523e",
+          0
+        ],
+        [
+          "heldout:cbe4e833259f28227fa13fbb",
+          0
+        ],
+        [
+          "heldout:dc6a3abbad41eb7a228f084d",
+          0
+        ],
+        [
+          "heldout:e3de6547c039b8a2b3424623",
+          0
+        ],
+        [
+          "heldout:e9cc48509becd27bfc1eba71",
+          0
+        ],
+        [
+          "heldout:ee022967a539ab5228531984",
+          0
+        ],
+        [
+          "heldout:fe4f4cc6c1fa9a192f829870",
+          0
+        ]
+      ]
+    }
+  }
+}
