@@ -1,0 +1,1112 @@
+{
+  "phase": "after",
+  "samples": [
+    {
+      "id": "RS-01",
+      "clause_quote": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-02",
+      "clause_quote": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-03",
+      "clause_quote": "对被保险人的故意、重大过失行为造成被监护人的人身伤亡，保险人不负责赔偿",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {
+        "R-ABSOLUTE-EXEMPTION": 9
+      },
+      "statute_count": 9,
+      "unique_statute_count": 9,
+      "statute_basis": {
+        "version": 1,
+        "as_of": "2026-11-01",
+        "entries": [
+          {
+            "rule_id": "R-ABSOLUTE-EXEMPTION",
+            "statutes": [
+              {
+                "law_title": "中华人民共和国保险法",
+                "article_number": "第十七条",
+                "law_ref_raw": "《中华人民共和国保险法》第十七条",
+                "article_head": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国保险法",
+                  [
+                    17,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同采用保险人提供的格式条款时，核对提示与明确说明事项，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第四百九十六条",
+                "law_ref_raw": "《中华人民共和国民法典》第四百九十六条",
+                "article_head": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    496,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "先核对是否属于格式条款，再核对提示说明事项及完整原文，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百零六条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百零六条",
+                "article_head": "合同中的下列免责条款无效：\n（一）造成对方人身损害的；\n（二）因故意或者重大过失造成对方财产损失的。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    506,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "结合完整原文核对免责范围是否涉及人身损害及故意、重大过失情形，适用性须人工确认。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第九条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第九条",
+                "article_head": "第九条　保险人提供的格式合同文本中的责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款，可以认定为保险法第十七条第二款规定的“免除保险人责任的条款”。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对责任免除、免赔额、免赔率及比例赔付条款的范围。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十条",
+                "article_head": "第十条　保险人将法律、行政法规中的禁止性规定情形作为保险合同免责条款的免责事由，保险人对该条款作出提示后，投保人、被保险人或者受益人以保险人未履行明确说明义务为由主张该条款不成为合同内容的，人民法院不予支持。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同引用法律或行政法规禁止性规定作为免责事由时，核对提示说明相关条件。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十一条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十一条",
+                "article_head": "第十一条　保险合同订立时，保险人在投保单或者保险单等其他保险凭证上，对保险合同中免除保险人责任的条款，以足以引起投保人注意的文字、字体、符号或者其他明显标志作出提示的，人民法院应当认定其履行了保险法第十七条第二款规定的提示义务。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    11,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对提示形式、说明内容及订立时的相关事实。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十三条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十三条",
+                "article_head": "第十三条　保险人对其履行了明确说明义务负举证责任。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    13,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对明确说明事项的举证材料及相反证据。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十二条",
+                "article_head": "第十二条 经营者向消费者提供商品或者服务使用格式条款、通知、声明、店堂告示等的，应当以显著方式提请消费者注意与消费者有重大利害关系的内容，并按照消费者的要求予以说明，不得作出含有下列内容的规定： （一）免除或者部分免除经营者对其所提供的商品或者服务应当承担的修理、重作、更换、退货、补足商品数量、退还货款和服务费用、赔偿损失等责任； （二）排除或者限制消费者提出修理、更换、退货、赔偿损失以及获得违约金和其他合理赔偿的权利； （三）排除或者限制消费者依法投诉、举报、提起诉讼的权利； （四）强制或者变相强制消费者购买和使用其提供的或者其指定的经营者提供的商品或者服务，对不接受其不合理条件的消费者拒绝提供相应商品或者服务，或者提高收费标准； （五）规定经营者有权任意变更或者解除合同，限制消费者依法变更或者解除合同权利； （六）规定经营者单方享有解释权或者最终解释权； （七）其他对消费者不公平、不合理的规定。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    12,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "经营者向消费者提供商品或服务时，核对格式条款、通知或声明的具体内容及适用范围。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十五条",
+                "article_head": "第十五条 经营者违反本办法第十二条、第十三条规定，其他法律、法规有规定的，依照法律、法规的规定执行；法律、法规未作规定的，由市场监督管理部门责令改正，可以单处或者并处警告，违法所得三倍以下、但最高不超过三万元的罚款，没有违法所得的，处以一万元以下的罚款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    15,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "消费者交易场景下，结合完整原文核对相关管理规定及适用前提，交人工确认。"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "提示说明义务的核心在于实质履行"
+      ]
+    },
+    {
+      "id": "RS-04",
+      "clause_quote": "发生事故后驾车逃逸，保险公司不负责赔偿",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {
+        "R-ABSOLUTE-EXEMPTION": 9
+      },
+      "statute_count": 9,
+      "unique_statute_count": 9,
+      "statute_basis": {
+        "version": 1,
+        "as_of": "2026-11-01",
+        "entries": [
+          {
+            "rule_id": "R-ABSOLUTE-EXEMPTION",
+            "statutes": [
+              {
+                "law_title": "中华人民共和国保险法",
+                "article_number": "第十七条",
+                "law_ref_raw": "《中华人民共和国保险法》第十七条",
+                "article_head": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国保险法",
+                  [
+                    17,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同采用保险人提供的格式条款时，核对提示与明确说明事项，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第四百九十六条",
+                "law_ref_raw": "《中华人民共和国民法典》第四百九十六条",
+                "article_head": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    496,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "先核对是否属于格式条款，再核对提示说明事项及完整原文，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百零六条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百零六条",
+                "article_head": "合同中的下列免责条款无效：\n（一）造成对方人身损害的；\n（二）因故意或者重大过失造成对方财产损失的。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    506,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "结合完整原文核对免责范围是否涉及人身损害及故意、重大过失情形，适用性须人工确认。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第九条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第九条",
+                "article_head": "第九条　保险人提供的格式合同文本中的责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款，可以认定为保险法第十七条第二款规定的“免除保险人责任的条款”。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对责任免除、免赔额、免赔率及比例赔付条款的范围。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十条",
+                "article_head": "第十条　保险人将法律、行政法规中的禁止性规定情形作为保险合同免责条款的免责事由，保险人对该条款作出提示后，投保人、被保险人或者受益人以保险人未履行明确说明义务为由主张该条款不成为合同内容的，人民法院不予支持。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同引用法律或行政法规禁止性规定作为免责事由时，核对提示说明相关条件。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十一条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十一条",
+                "article_head": "第十一条　保险合同订立时，保险人在投保单或者保险单等其他保险凭证上，对保险合同中免除保险人责任的条款，以足以引起投保人注意的文字、字体、符号或者其他明显标志作出提示的，人民法院应当认定其履行了保险法第十七条第二款规定的提示义务。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    11,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对提示形式、说明内容及订立时的相关事实。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十三条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十三条",
+                "article_head": "第十三条　保险人对其履行了明确说明义务负举证责任。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    13,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对明确说明事项的举证材料及相反证据。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十二条",
+                "article_head": "第十二条 经营者向消费者提供商品或者服务使用格式条款、通知、声明、店堂告示等的，应当以显著方式提请消费者注意与消费者有重大利害关系的内容，并按照消费者的要求予以说明，不得作出含有下列内容的规定： （一）免除或者部分免除经营者对其所提供的商品或者服务应当承担的修理、重作、更换、退货、补足商品数量、退还货款和服务费用、赔偿损失等责任； （二）排除或者限制消费者提出修理、更换、退货、赔偿损失以及获得违约金和其他合理赔偿的权利； （三）排除或者限制消费者依法投诉、举报、提起诉讼的权利； （四）强制或者变相强制消费者购买和使用其提供的或者其指定的经营者提供的商品或者服务，对不接受其不合理条件的消费者拒绝提供相应商品或者服务，或者提高收费标准； （五）规定经营者有权任意变更或者解除合同，限制消费者依法变更或者解除合同权利； （六）规定经营者单方享有解释权或者最终解释权； （七）其他对消费者不公平、不合理的规定。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    12,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "经营者向消费者提供商品或服务时，核对格式条款、通知或声明的具体内容及适用范围。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十五条",
+                "article_head": "第十五条 经营者违反本办法第十二条、第十三条规定，其他法律、法规有规定的，依照法律、法规的规定执行；法律、法规未作规定的，由市场监督管理部门责令改正，可以单处或者并处警告，违法所得三倍以下、但最高不超过三万元的罚款，没有违法所得的，处以一万元以下的罚款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    15,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "消费者交易场景下，结合完整原文核对相关管理规定及适用前提，交人工确认。"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-06",
+      "clause_quote": "被保险人的遗传性疾病、先天性畸形、变形或染色体异常",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "提示说明义务不因委托代办投保而免除"
+      ]
+    },
+    {
+      "id": "RS-07",
+      "clause_quote": "特别约定清单中注明承保雇员不含高空作业人员，若发生高空作业事故，保险公司不负责赔付",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {
+        "R-ABSOLUTE-EXEMPTION": 9
+      },
+      "statute_count": 9,
+      "unique_statute_count": 9,
+      "statute_basis": {
+        "version": 1,
+        "as_of": "2026-11-01",
+        "entries": [
+          {
+            "rule_id": "R-ABSOLUTE-EXEMPTION",
+            "statutes": [
+              {
+                "law_title": "中华人民共和国保险法",
+                "article_number": "第十七条",
+                "law_ref_raw": "《中华人民共和国保险法》第十七条",
+                "article_head": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国保险法",
+                  [
+                    17,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同采用保险人提供的格式条款时，核对提示与明确说明事项，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第四百九十六条",
+                "law_ref_raw": "《中华人民共和国民法典》第四百九十六条",
+                "article_head": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    496,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "先核对是否属于格式条款，再核对提示说明事项及完整原文，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百零六条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百零六条",
+                "article_head": "合同中的下列免责条款无效：\n（一）造成对方人身损害的；\n（二）因故意或者重大过失造成对方财产损失的。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    506,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "结合完整原文核对免责范围是否涉及人身损害及故意、重大过失情形，适用性须人工确认。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第九条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第九条",
+                "article_head": "第九条　保险人提供的格式合同文本中的责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款，可以认定为保险法第十七条第二款规定的“免除保险人责任的条款”。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对责任免除、免赔额、免赔率及比例赔付条款的范围。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十条",
+                "article_head": "第十条　保险人将法律、行政法规中的禁止性规定情形作为保险合同免责条款的免责事由，保险人对该条款作出提示后，投保人、被保险人或者受益人以保险人未履行明确说明义务为由主张该条款不成为合同内容的，人民法院不予支持。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同引用法律或行政法规禁止性规定作为免责事由时，核对提示说明相关条件。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十一条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十一条",
+                "article_head": "第十一条　保险合同订立时，保险人在投保单或者保险单等其他保险凭证上，对保险合同中免除保险人责任的条款，以足以引起投保人注意的文字、字体、符号或者其他明显标志作出提示的，人民法院应当认定其履行了保险法第十七条第二款规定的提示义务。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    11,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对提示形式、说明内容及订立时的相关事实。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十三条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十三条",
+                "article_head": "第十三条　保险人对其履行了明确说明义务负举证责任。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    13,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对明确说明事项的举证材料及相反证据。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十二条",
+                "article_head": "第十二条 经营者向消费者提供商品或者服务使用格式条款、通知、声明、店堂告示等的，应当以显著方式提请消费者注意与消费者有重大利害关系的内容，并按照消费者的要求予以说明，不得作出含有下列内容的规定： （一）免除或者部分免除经营者对其所提供的商品或者服务应当承担的修理、重作、更换、退货、补足商品数量、退还货款和服务费用、赔偿损失等责任； （二）排除或者限制消费者提出修理、更换、退货、赔偿损失以及获得违约金和其他合理赔偿的权利； （三）排除或者限制消费者依法投诉、举报、提起诉讼的权利； （四）强制或者变相强制消费者购买和使用其提供的或者其指定的经营者提供的商品或者服务，对不接受其不合理条件的消费者拒绝提供相应商品或者服务，或者提高收费标准； （五）规定经营者有权任意变更或者解除合同，限制消费者依法变更或者解除合同权利； （六）规定经营者单方享有解释权或者最终解释权； （七）其他对消费者不公平、不合理的规定。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    12,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "经营者向消费者提供商品或服务时，核对格式条款、通知或声明的具体内容及适用范围。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十五条",
+                "article_head": "第十五条 经营者违反本办法第十二条、第十三条规定，其他法律、法规有规定的，依照法律、法规的规定执行；法律、法规未作规定的，由市场监督管理部门责令改正，可以单处或者并处警告，违法所得三倍以下、但最高不超过三万元的罚款，没有违法所得的，处以一万元以下的罚款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    15,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "消费者交易场景下，结合完整原文核对相关管理规定及适用前提，交人工确认。"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "《民法典》关于格式条款的规定"
+      ]
+    },
+    {
+      "id": "RS-08",
+      "clause_quote": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-09",
+      "clause_quote": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {
+        "R-ABSOLUTE-EXEMPTION": 9
+      },
+      "statute_count": 9,
+      "unique_statute_count": 9,
+      "statute_basis": {
+        "version": 1,
+        "as_of": "2026-11-01",
+        "entries": [
+          {
+            "rule_id": "R-ABSOLUTE-EXEMPTION",
+            "statutes": [
+              {
+                "law_title": "中华人民共和国保险法",
+                "article_number": "第十七条",
+                "law_ref_raw": "《中华人民共和国保险法》第十七条",
+                "article_head": "订立保险合同，采用保险人提供的格式条款的，保险人向投保人提供的投保单应当附格式条款，保险人应当向投保人说明合同的内容。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国保险法",
+                  [
+                    17,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同采用保险人提供的格式条款时，核对提示与明确说明事项，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第四百九十六条",
+                "law_ref_raw": "《中华人民共和国民法典》第四百九十六条",
+                "article_head": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    496,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "先核对是否属于格式条款，再核对提示说明事项及完整原文，适用性须人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百零六条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百零六条",
+                "article_head": "合同中的下列免责条款无效：\n（一）造成对方人身损害的；\n（二）因故意或者重大过失造成对方财产损失的。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    506,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "结合完整原文核对免责范围是否涉及人身损害及故意、重大过失情形，适用性须人工确认。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第九条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第九条",
+                "article_head": "第九条　保险人提供的格式合同文本中的责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款，可以认定为保险法第十七条第二款规定的“免除保险人责任的条款”。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    9,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对责任免除、免赔额、免赔率及比例赔付条款的范围。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十条",
+                "article_head": "第十条　保险人将法律、行政法规中的禁止性规定情形作为保险合同免责条款的免责事由，保险人对该条款作出提示后，投保人、被保险人或者受益人以保险人未履行明确说明义务为由主张该条款不成为合同内容的，人民法院不予支持。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    10,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同引用法律或行政法规禁止性规定作为免责事由时，核对提示说明相关条件。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十一条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十一条",
+                "article_head": "第十一条　保险合同订立时，保险人在投保单或者保险单等其他保险凭证上，对保险合同中免除保险人责任的条款，以足以引起投保人注意的文字、字体、符号或者其他明显标志作出提示的，人民法院应当认定其履行了保险法第十七条第二款规定的提示义务。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    11,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对提示形式、说明内容及订立时的相关事实。"
+              },
+              {
+                "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                "article_number": "第十三条",
+                "law_ref_raw": "《最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）》第十三条",
+                "article_head": "第十三条　保险人对其履行了明确说明义务负举证责任。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+                  [
+                    13,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "保险合同场景下，核对明确说明事项的举证材料及相反证据。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十二条",
+                "article_head": "第十二条 经营者向消费者提供商品或者服务使用格式条款、通知、声明、店堂告示等的，应当以显著方式提请消费者注意与消费者有重大利害关系的内容，并按照消费者的要求予以说明，不得作出含有下列内容的规定： （一）免除或者部分免除经营者对其所提供的商品或者服务应当承担的修理、重作、更换、退货、补足商品数量、退还货款和服务费用、赔偿损失等责任； （二）排除或者限制消费者提出修理、更换、退货、赔偿损失以及获得违约金和其他合理赔偿的权利； （三）排除或者限制消费者依法投诉、举报、提起诉讼的权利； （四）强制或者变相强制消费者购买和使用其提供的或者其指定的经营者提供的商品或者服务，对不接受其不合理条件的消费者拒绝提供相应商品或者服务，或者提高收费标准； （五）规定经营者有权任意变更或者解除合同，限制消费者依法变更或者解除合同权利； （六）规定经营者单方享有解释权或者最终解释权； （七）其他对消费者不公平、不合理的规定。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    12,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "经营者向消费者提供商品或服务时，核对格式条款、通知或声明的具体内容及适用范围。"
+              },
+              {
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条",
+                "law_ref_raw": "《侵害消费者权益行为处罚办法》第十五条",
+                "article_head": "第十五条 经营者违反本办法第十二条、第十三条规定，其他法律、法规有规定的，依照法律、法规的规定执行；法律、法规未作规定的，由市场监督管理部门责令改正，可以单处或者并处警告，违法所得三倍以下、但最高不超过三万元的罚款，没有违法所得的，处以一万元以下的罚款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "侵害消费者权益行为处罚办法",
+                  [
+                    15,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "消费者交易场景下，结合完整原文核对相关管理规定及适用前提，交人工确认。"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-10",
+      "clause_quote": "“安全锁一对一”、“主挂车唯一性”的特别约定免责条款",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 6,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "保险合同公平、诚实信用原则"
+      ]
+    },
+    {
+      "id": "RS-11",
+      "clause_quote": "乙方在所提供的材料中存在掺杂、掺假、以次充好或不符合双方约定材料等欺诈行为的，乙方应当以材料价款的一倍给予甲方赔偿",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-12",
+      "clause_quote": "兑换的产品，非质量问题，不支持退换货；最终解释权归活动方所有",
+      "matched_rule_ids": [
+        "R-UNILATERAL-DISCRETION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {
+        "R-UNILATERAL-DISCRETION": 4
+      },
+      "statute_count": 4,
+      "unique_statute_count": 4,
+      "statute_basis": {
+        "version": 1,
+        "as_of": "2026-11-01",
+        "entries": [
+          {
+            "rule_id": "R-UNILATERAL-DISCRETION",
+            "statutes": [
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第四百九十六条",
+                "law_ref_raw": "《中华人民共和国民法典》第四百九十六条",
+                "article_head": "格式条款是当事人为了重复使用而预先拟定，并在订立合同时未与对方协商的条款。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    496,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "先核对是否属于格式条款，再核对与相对方有重大利害关系的内容及提示说明事项。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百零六条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百零六条",
+                "article_head": "合同中的下列免责条款无效：\n（一）造成对方人身损害的；\n（二）因故意或者重大过失造成对方财产损失的。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    506,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "仅在单方权利条款还涉及免责范围时，结合完整原文核对相关情形，交人工确认。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百四十三条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百四十三条",
+                "article_head": "当事人协商一致，可以变更合同。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    543,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "核对合同变更是否具有协商一致的事实及约定。"
+              },
+              {
+                "law_title": "中华人民共和国民法典",
+                "article_number": "第五百六十三条",
+                "law_ref_raw": "《中华人民共和国民法典》第五百六十三条",
+                "article_head": "有下列情形之一的，当事人可以解除合同：\n（一）因不可抗力致使不能实现合同目的；\n（二）在履行期限届满前，当事人一方明确表示或者以自己的行为表明不履行主要债务；\n（三）当事人一方迟延履行主要债务，经催告后在合理期限内仍未履行；\n（四）当事人一方迟延履行债务或者有其他违约行为致使不能实现合同目的；\n（五）法律规定的其他情形。",
+                "in_corpus": true,
+                "corpus_key": [
+                  "中华人民共和国民法典",
+                  [
+                    563,
+                    0
+                  ]
+                ],
+                "basis_kind": "statute_text",
+                "note": "核对解除合同的具体条件、合同性质及相关通知事实，交人工确认。"
+              }
+            ]
+          }
+        ]
+      },
+      "retrieval_candidate_count": 0,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-13",
+      "clause_quote": "停课1年内未复课，学费不予退还；如因个人特殊情况中断学习提出退费，一对多集体课程不予退费",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 0,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-14",
+      "clause_quote": "如因消费者原因申请提前退学的，应承担未消耗课时所对应培训费50%金额的违约金，如因当事人的原因，导致无法继续向乙方提供培训服务的，甲方支付剩余培训费10%金额的违约金",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-15",
+      "clause_quote": "在装修期间，施工人员严禁在施工现场留宿，一经发现，物业服务单位有权强制驱离，并给予200-1000元的罚款；违反者不但自行清理外，而且将给予相应处罚；物业服务单位有权对其违反规定者要求停止施工及暂停供应装修水、电",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 0,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "《合同违法行为监督处理办法》",
+        "《行政处罚法》关于处罚权的规定"
+      ]
+    }
+  ],
+  "sample_count": 14,
+  "sample_group_counts": {
+    "A": 9,
+    "B": 5
+  },
+  "scope": "all existing W12 A and B rows, no new or modified sample",
+  "rule_sample_hit_counts": {
+    "R-OLD-CONTRACT-LAW": 0,
+    "R-ABSOLUTE-EXEMPTION": 4,
+    "R-UNILATERAL-DISCRETION": 1,
+    "R-DAILY-PENALTY": 0,
+    "R-TEMPLATE-BLANK": 0
+  },
+  "rule_occurrence_counts": {
+    "R-OLD-CONTRACT-LAW": 0,
+    "R-ABSOLUTE-EXEMPTION": 4,
+    "R-UNILATERAL-DISCRETION": 1,
+    "R-DAILY-PENALTY": 0,
+    "R-TEMPLATE-BLANK": 0
+  },
+  "expected_pairs": 25,
+  "expected_in_corpus": 21,
+  "expected_missing": 4,
+  "top10_hits": 5,
+  "production_top3_hits": 3,
+  "w12_public_basis_unique_keys": 14,
+  "w12_public_basis_keys_in_corpus": 11,
+  "w12_public_basis_inventory": [
+    {
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "corpus_key": [
+        "中华人民共和国保险法",
+        [
+          17,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "民法典",
+      "article_number": "第一千一百六十五条",
+      "corpus_key": [
+        "中华人民共和国民法典",
+        [
+          1165,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "民法典",
+      "article_number": "第一千二百一十三条",
+      "corpus_key": [
+        "中华人民共和国民法典",
+        [
+          1213,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "道交解释",
+      "article_number": "第十二条",
+      "corpus_key": [
+        "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+        [
+          12,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第九条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          9,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "民法典",
+      "article_number": "第四百九十六条",
+      "corpus_key": [
+        "中华人民共和国民法典",
+        [
+          496,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第十条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          10,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第十一条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          11,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第十三条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          13,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "侵害消费者权益行为处罚办法",
+      "article_number": "第十二条",
+      "corpus_key": [
+        "侵害消费者权益行为处罚办法",
+        [
+          12,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第九条",
+      "corpus_key": [
+        "合同违法行为监督处理办法",
+        [
+          9,
+          0
+        ]
+      ],
+      "in_corpus": false
+    },
+    {
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第十二条",
+      "corpus_key": [
+        "合同违法行为监督处理办法",
+        [
+          12,
+          0
+        ]
+      ],
+      "in_corpus": false
+    },
+    {
+      "law_title": "合同违法行为监督处理办法",
+      "article_number": "第十条",
+      "corpus_key": [
+        "合同违法行为监督处理办法",
+        [
+          10,
+          0
+        ]
+      ],
+      "in_corpus": false
+    },
+    {
+      "law_title": "侵害消费者权益行为处罚办法",
+      "article_number": "第十五条",
+      "corpus_key": [
+        "侵害消费者权益行为处罚办法",
+        [
+          15,
+          0
+        ]
+      ],
+      "in_corpus": true
+    }
+  ],
+  "legacy_rule_basis_count": 5,
+  "map_sha256": "de7835fccdf87262d09b93f30201af82ab7b88950f094823861eef5a4df4cef1",
+  "map_selected_before_reading_W12": true,
+  "all_candidates_unchanged": true,
+  "actual_model": null,
+  "external_requests": 0,
+  "provider_response_calls": 0
+}
