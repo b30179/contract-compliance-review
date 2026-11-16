@@ -1,0 +1,27 @@
+{
+  "pid": 18924,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/w34c_bench.py",
+    "--corpus",
+    "w34",
+    "--dataset",
+    "test",
+    "--mode",
+    "lexical",
+    "--domain-priority",
+    "on",
+    "--domain-version",
+    "domain-tier-v1",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34c\\runs\\w34\\v1\\test\\lexical",
+    "--extra-aliases",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34b\\alias_map_w34b.json"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 7750135808,
+    "load_percent": 54
+  }
+}

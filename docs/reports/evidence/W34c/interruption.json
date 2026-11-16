@@ -1,0 +1,59 @@
+{
+  "observed_at_utc": "2026-11-16T09:59:58.887743+00:00",
+  "jobs": [
+    {
+      "label": "w34/v1/test/prior",
+      "job": "docs/reports/evidence/W34c/jobs-retry1/w34/v1/test/prior",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 13044,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "w34/v2/test/prior",
+      "job": "docs/reports/evidence/W34c/jobs/w34/v2/test/prior",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 16364,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "w34/v2/dev/prior",
+      "job": "docs/reports/evidence/W34c/jobs/w34/v2/dev/prior",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 32512,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "resume-job",
+      "job": "docs/reports/evidence/W34c/resume-job",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 16556,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "after/pytest-io",
+      "job": "docs/reports/evidence/W34c/after/pytest-io",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 2652,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    }
+  ],
+  "no_exit_codes_invented": true,
+  "source_sha256_unchanged": true,
+  "cause": "observed after tool-session reset; process absence verified, termination cause not independently established",
+  "peak_resources_for_interrupted_jobs": null
+}

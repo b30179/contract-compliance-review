@@ -1,0 +1,3268 @@
+{
+  "gold": {
+    "without_demotion_archived": {
+      "fixed_pairs": 46,
+      "changed_observed_pairs": 3,
+      "top3_losses": 1,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 0,
+      "max_absolute_delta_lower_bound_censored": 9,
+      "both_outside_observation": 22,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "RS-01",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "RS-02",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "RS-14",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        }
+      ]
+    },
+    "v1_fresh": {
+      "fixed_pairs": 46,
+      "changed_observed_pairs": 0,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 0,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 22,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": []
+    },
+    "v2_fresh": {
+      "fixed_pairs": 46,
+      "changed_observed_pairs": 0,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 0,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 22,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": []
+    },
+    "top3_losses_recovered_by_v1": 1,
+    "top3_losses_recovered_this_round": 0,
+    "source_path": "docs/reports/evidence/W34b/before/w34/gold.json",
+    "source_sha256": "9f170bc48c4f288850e359d5022c99b0b07868ec77f3f75b1f675475bfde2c67",
+    "scope": "unmodified expansion is read-only historical retrieval, recomputed on fresh r5 fixed keys; v1/v2 are this-round fresh retrieval"
+  },
+  "independent": {
+    "without_demotion_archived": {
+      "fixed_pairs": 66,
+      "changed_observed_pairs": 4,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 1,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 3,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "heldout:21b6ee77d317f46dee245b3c",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:347a400fd0779fda04ba2240",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:5ebed347fefc2215c82a3a5f",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "v1_fresh": {
+      "fixed_pairs": 66,
+      "changed_observed_pairs": 4,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 1,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 3,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "heldout:21b6ee77d317f46dee245b3c",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:347a400fd0779fda04ba2240",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:5ebed347fefc2215c82a3a5f",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "v2_fresh": {
+      "fixed_pairs": 66,
+      "changed_observed_pairs": 4,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 1,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 3,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "heldout:21b6ee77d317f46dee245b3c",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:347a400fd0779fda04ba2240",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:5ebed347fefc2215c82a3a5f",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "top3_losses_recovered_by_v1": 0,
+    "top3_losses_recovered_this_round": 0,
+    "source_path": "docs/reports/evidence/W34b/before/w34/independent.json",
+    "source_sha256": "2fbb0e3317901da83abedc2d6ce8e30f558c3da4d631e5db617cb787ce9af817",
+    "scope": "unmodified expansion is read-only historical retrieval, recomputed on fresh r5 fixed keys; v1/v2 are this-round fresh retrieval"
+  },
+  "test": {
+    "without_demotion_archived": {
+      "fixed_pairs": 1833,
+      "changed_observed_pairs": 237,
+      "top3_losses": 70,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 8,
+      "max_absolute_delta_lower_bound_censored": 10,
+      "both_outside_observation": 980,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "ccl:test:row-000010",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000011",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-000012",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:test:row-000031",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-000036",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000037",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 7,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000046",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000051",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000053",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000055",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-000071",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000073",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000075",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-000082",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000093",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000096",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000098",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000103",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:test:row-000111",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000124",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000131",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000141",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000142",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000149",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000154",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000160",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000170",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000181",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000184",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000186",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000187",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": 10,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000188",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000192",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-000211",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000214",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000217",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 10,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000230",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 8,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000239",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000246",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000252",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-000256",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000259",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000282",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000288",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000296",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-000298",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:test:row-000299",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:test:row-000301",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000311",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 7,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000316",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 9,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000322",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-000327",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000330",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000332",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 7,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000333",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000334",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-000340",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000342",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000357",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000358",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000364",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:test:row-000368",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000370",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-000374",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000383",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000394",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000398",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000423",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000426",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:test:row-000428",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000433",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-000440",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000455",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000456",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000460",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000471",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 7,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000482",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 8,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000490",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000494",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000504",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:test:row-000505",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 7,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000507",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 8,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000513",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000515",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000517",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000525",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000526",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": 10,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000531",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-000567",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000569",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-000580",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000582",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000586",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-000617",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000631",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:test:row-000632",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 10,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000646",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-000653",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000668",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-000675",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000683",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000692",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000695",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000696",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000702",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000705",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-000706",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-000717",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 5,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000728",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000733",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-000737",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000743",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000746",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000756",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000767",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-000772",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 6,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000775",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000779",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000798",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 9,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000834",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-000838",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 7,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000845",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-000860",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:test:row-000873",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000884",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000899",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 9,
+          "signed_delta_when_observed": 7,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000901",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000930",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 8,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000948",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 7,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000951",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000953",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000955",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000957",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001001",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 5,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001033",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001046",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001071",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 6,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001075",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001086",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 7,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001100",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:test:row-001113",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001117",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-001120",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001127",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001136",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 6,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001147",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:test:row-001155",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001156",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-001157",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-001158",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": 10,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001161",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001164",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001169",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 7,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001184",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:test:row-001185",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 10,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001190",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 8,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001204",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-001207",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:test:row-001237",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001240",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-001242",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-001247",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001250",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001251",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:test:row-001255",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001256",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-001305",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-001306",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001307",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001311",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001315",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:test:row-001319",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001323",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001324",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-001409",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-001419",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-001421",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001451",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 6,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001454",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:test:row-001457",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001462",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001478",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001499",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 9,
+          "signed_delta_when_observed": 7,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001511",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-001515",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-001546",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001550",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 5,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001555",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001566",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001567",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001571",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001578",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001584",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001588",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-001598",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001602",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001603",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:test:row-001604",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001617",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-001624",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001632",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:test:row-001647",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001654",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-001683",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001685",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001690",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001698",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:test:row-001701",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-001702",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:test:row-001710",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001734",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001768",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001779",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001782",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001794",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001797",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001798",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001802",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 9,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001825",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:test:row-001831",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 8,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001832",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:test:row-001839",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001840",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001844",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001853",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 9,
+          "signed_delta_when_observed": 8,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001862",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001865",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-001878",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001881",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001886",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:test:row-001887",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 9,
+          "signed_delta_when_observed": 8,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001901",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": 10,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001908",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001915",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 9,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-001925",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:test:row-001935",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:test:row-001937",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "v1_fresh": {
+      "fixed_pairs": 1833,
+      "changed_observed_pairs": 2,
+      "top3_losses": 1,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 6,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 980,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "ccl:test:row-000010",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000316",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 9,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "v2_fresh": {
+      "fixed_pairs": 1833,
+      "changed_observed_pairs": 2,
+      "top3_losses": 1,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 6,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 980,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "ccl:test:row-000010",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:test:row-000316",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 9,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "top3_losses_recovered_by_v1": 69,
+    "top3_losses_recovered_this_round": 0,
+    "source_path": "docs/reports/evidence/W35/benchmarks/w34/test/prior_law/checks.json",
+    "source_sha256": "50dcf80708b717767c382ac0c6b670a1b366f517427217264be2a5a59f0ad9f5",
+    "scope": "unmodified expansion is read-only historical retrieval, recomputed on fresh r5 fixed keys; v1/v2 are this-round fresh retrieval"
+  },
+  "dev": {
+    "without_demotion_archived": {
+      "fixed_pairs": 919,
+      "changed_observed_pairs": 127,
+      "top3_losses": 40,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 8,
+      "max_absolute_delta_lower_bound_censored": 10,
+      "both_outside_observation": 488,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "ccl:dev:row-000002",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:dev:row-000003",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000004",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 6,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000016",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:dev:row-000033",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000034",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 9,
+          "signed_delta_when_observed": 6,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000045",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:dev:row-000048",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000055",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000062",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:dev:row-000067",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000074",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:dev:row-000076",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000081",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:dev:row-000092",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000093",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000095",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000097",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000100",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 8,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000103",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 5,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000105",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:dev:row-000117",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 6,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000119",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000126",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000132",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000139",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000146",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 6,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000150",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:dev:row-000152",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000155",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000158",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000171",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000182",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:dev:row-000192",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000200",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:dev:row-000231",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000232",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:dev:row-000233",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000234",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:dev:row-000238",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000246",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000249",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000252",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 7,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000254",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000256",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000273",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000283",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000285",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 6,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000290",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 9,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000299",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 8,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000303",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000304",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000305",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:dev:row-000314",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000326",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 9,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000331",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:dev:row-000336",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000342",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000343",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000348",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000349",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000352",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000366",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000387",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:dev:row-000393",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000407",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000408",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:dev:row-000409",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000418",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000419",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000440",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000457",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 7,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000484",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000489",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 9,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000493",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": 10,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000519",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000539",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 5,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000540",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 7,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000544",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000548",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 7,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000554",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:dev:row-000560",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:dev:row-000563",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:dev:row-000565",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000571",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        },
+        {
+          "id": "ccl:dev:row-000583",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000593",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000598",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 9,
+          "signed_delta_when_observed": 8,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000601",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:dev:row-000608",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 10
+        },
+        {
+          "id": "ccl:dev:row-000661",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000663",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000665",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 5
+        },
+        {
+          "id": "ccl:dev:row-000667",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000693",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000697",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000701",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 7,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000707",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000725",
+          "expectation_ordinal": 0,
+          "before": 10,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 1
+        },
+        {
+          "id": "ccl:dev:row-000737",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 3,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000738",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000750",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 8,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000761",
+          "expectation_ordinal": 0,
+          "before": 8,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 3
+        },
+        {
+          "id": "ccl:dev:row-000764",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:dev:row-000768",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000774",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000783",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 3,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000790",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 4
+        },
+        {
+          "id": "ccl:dev:row-000804",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": 4,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000822",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000824",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000828",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 7
+        },
+        {
+          "id": "ccl:dev:row-000853",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000858",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:dev:row-000868",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 4,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000883",
+          "expectation_ordinal": 0,
+          "before": 9,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 2
+        },
+        {
+          "id": "ccl:dev:row-000890",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 10,
+          "signed_delta_when_observed": 4,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000907",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 6
+        },
+        {
+          "id": "ccl:dev:row-000916",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 7,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000918",
+          "expectation_ordinal": 0,
+          "before": 7,
+          "after": 10,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000919",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": 6,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000937",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 4,
+          "signed_delta_when_observed": 3,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000946",
+          "expectation_ordinal": 0,
+          "before": 6,
+          "after": 8,
+          "signed_delta_when_observed": 2,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000948",
+          "expectation_ordinal": 0,
+          "before": 4,
+          "after": 5,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000952",
+          "expectation_ordinal": 0,
+          "before": 2,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 9
+        },
+        {
+          "id": "ccl:dev:row-000974",
+          "expectation_ordinal": 0,
+          "before": 5,
+          "after": 10,
+          "signed_delta_when_observed": 5,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000976",
+          "expectation_ordinal": 0,
+          "before": 3,
+          "after": null,
+          "signed_delta_when_observed": null,
+          "absolute_delta_lower_bound_when_censored": 8
+        }
+      ]
+    },
+    "v1_fresh": {
+      "fixed_pairs": 919,
+      "changed_observed_pairs": 2,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 1,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 488,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "ccl:dev:row-000152",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000192",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "v2_fresh": {
+      "fixed_pairs": 919,
+      "changed_observed_pairs": 2,
+      "top3_losses": 0,
+      "top3_gains": 0,
+      "max_absolute_delta_both_observed": 1,
+      "max_absolute_delta_lower_bound_censored": null,
+      "both_outside_observation": 488,
+      "censoring": "None means outside returned top10, including unchanged lexical/bigram gates; exact rank unknown",
+      "changes": [
+        {
+          "id": "ccl:dev:row-000152",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        },
+        {
+          "id": "ccl:dev:row-000192",
+          "expectation_ordinal": 0,
+          "before": 1,
+          "after": 2,
+          "signed_delta_when_observed": 1,
+          "absolute_delta_lower_bound_when_censored": null
+        }
+      ]
+    },
+    "top3_losses_recovered_by_v1": 40,
+    "top3_losses_recovered_this_round": 0,
+    "source_path": "docs/reports/evidence/W35/benchmarks/w34/dev/prior_law/checks.json",
+    "source_sha256": "d7f8ce382453211961e5d9d41a0d63e95da7874d96f9ab6dc71b813fe3c34ee7",
+    "scope": "unmodified expansion is read-only historical retrieval, recomputed on fresh r5 fixed keys; v1/v2 are this-round fresh retrieval"
+  }
+}

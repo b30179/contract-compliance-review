@@ -1,0 +1,37 @@
+"""Read live Windows snapshots without blocking their atomic replacement."""
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+
+
+@contextmanager
+def shared_reader(path):
+    if os.name != 'nt':
+        with Path(path).open('rb') as stream:
+            yield stream
+        return
+    import ctypes
+    from ctypes import wintypes as W
+    import msvcrt
+
+    kernel = ctypes.WinDLL('kernel32',use_last_error=True)
+    kernel.CreateFileW.argtypes = [W.LPCWSTR,W.DWORD,W.DWORD,W.LPVOID,W.DWORD,W.DWORD,W.HANDLE]
+    kernel.CreateFileW.restype = W.HANDLE
+    kernel.CloseHandle.argtypes = [W.HANDLE]
+    # GENERIC_READ; SHARE_READ|SHARE_WRITE|SHARE_DELETE; OPEN_EXISTING.
+    handle = kernel.CreateFileW(str(Path(path).resolve()),0x80000000,7,None,3,0x80,None)
+    if handle == ctypes.c_void_p(-1).value:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        descriptor = msvcrt.open_osfhandle(int(handle),os.O_RDONLY|os.O_BINARY)
+    except BaseException:
+        kernel.CloseHandle(handle)
+        raise
+    with os.fdopen(descriptor,'rb') as stream:
+        yield stream
+
+
+def read_snapshot(path):
+    with shared_reader(path) as stream:
+        return json.load(stream)

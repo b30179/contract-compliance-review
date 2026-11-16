@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34c\io_probe.py", line 40, in <module>
+    main()
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W34c\io_probe.py", line 27, in main
+    gate.atomic_json(target,{'generation':3})
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w28_retrieval_gate.py", line 62, in atomic_json
+    tmp.replace(path)
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1188, in replace
+    os.replace(self, target)
+PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34c\\io-probe\\.snapshot.json.m6oljizq' -> 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34c\\io-probe\\snapshot.json'

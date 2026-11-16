@@ -1,0 +1,264 @@
+{
+  "datasets": {
+    "gold": {
+      "fixed_pairs": 46,
+      "fixed_case_rows": 36,
+      "single_to_multiple_case_rows": 0,
+      "single_to_multiple_unique_query_sha": 0,
+      "associated_changed_pairs_v1": 0,
+      "associated_changed_pairs_v2": 0,
+      "overlap_tightening_case_rows": 0,
+      "unique_stronger_article_family_case_rows": 0,
+      "details": [],
+      "causal_effect_isolated": false,
+      "qualification": "observed overlap and position association, not a single-variable causal estimate"
+    },
+    "independent": {
+      "fixed_pairs": 66,
+      "fixed_case_rows": 66,
+      "single_to_multiple_case_rows": 3,
+      "single_to_multiple_unique_query_sha": 3,
+      "associated_changed_pairs_v1": 3,
+      "associated_changed_pairs_v2": 3,
+      "overlap_tightening_case_rows": 3,
+      "unique_stronger_article_family_case_rows": 0,
+      "details": [
+        {
+          "id": "heldout:21b6ee77d317f46dee245b3c",
+          "query_sha256": "f3980ac35a4d2afe3d82ecd493fc1c93c9341aa78d309b29849b8f26a2ac337b",
+          "before_law_audit": {
+            "selected_family": "中国人民银行法",
+            "families": [
+              "中国人民银行法"
+            ],
+            "matches": [
+              {
+                "surface": "中华人民共和国中国人民银行法",
+                "pattern": "book_title",
+                "families": [
+                  "中国人民银行法"
+                ]
+              }
+            ],
+            "fallback": null
+          },
+          "after_law_audit": {
+            "selected_family": null,
+            "families": [
+              "中国人民银行法",
+              "工资支付暂行规定"
+            ],
+            "matches": [
+              {
+                "surface": "中华人民共和国中国人民银行法",
+                "pattern": "book_title",
+                "families": [
+                  "中国人民银行法"
+                ]
+              },
+              {
+                "surface": "工资支付暂行规定",
+                "pattern": "book_title",
+                "families": [
+                  "工资支付暂行规定"
+                ]
+              }
+            ],
+            "fallback": "multiple"
+          },
+          "literal_articles": [
+            {
+              "family": "中国人民银行法",
+              "article_key": [
+                16,
+                0
+              ],
+              "surface_article": "第十六条"
+            },
+            {
+              "family": "工资支付暂行规定",
+              "article_key": [
+                5,
+                0
+              ],
+              "surface_article": "第五条"
+            }
+          ],
+          "article_named_families": [
+            "中国人民银行法",
+            "工资支付暂行规定"
+          ],
+          "unique_stronger_article_family": null,
+          "positions": [
+            {
+              "expectation_ordinal": 0,
+              "r5": 1,
+              "v1": 2,
+              "v2": 2
+            }
+          ],
+          "overlap_tightened_records": 19
+        },
+        {
+          "id": "heldout:5ebed347fefc2215c82a3a5f",
+          "query_sha256": "cd8ff8f9c84500c078e0c975a2b03df552a8af226cccf61856af2bad9a9dd4c2",
+          "before_law_audit": {
+            "selected_family": "食品安全法",
+            "families": [
+              "食品安全法"
+            ],
+            "matches": [
+              {
+                "surface": "中华人民共和国食品安全法",
+                "pattern": "book_title",
+                "families": [
+                  "食品安全法"
+                ]
+              }
+            ],
+            "fallback": null
+          },
+          "after_law_audit": {
+            "selected_family": null,
+            "families": [
+              "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+              "食品安全法"
+            ],
+            "matches": [
+              {
+                "surface": "中华人民共和国食品安全法",
+                "pattern": "book_title",
+                "families": [
+                  "食品安全法"
+                ]
+              },
+              {
+                "surface": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+                "pattern": "book_title",
+                "families": [
+                  "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)"
+                ]
+              }
+            ],
+            "fallback": "multiple"
+          },
+          "literal_articles": [
+            {
+              "family": "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+              "article_key": [
+                11,
+                0
+              ],
+              "surface_article": "第十一条"
+            },
+            {
+              "family": "食品安全法",
+              "article_key": [
+                148,
+                0
+              ],
+              "surface_article": "第一百四十八条"
+            }
+          ],
+          "article_named_families": [
+            "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)",
+            "食品安全法"
+          ],
+          "unique_stronger_article_family": null,
+          "positions": [
+            {
+              "expectation_ordinal": 0,
+              "r5": 1,
+              "v1": 2,
+              "v2": 2
+            }
+          ],
+          "overlap_tightened_records": 13
+        },
+        {
+          "id": "heldout:7802ec4be2b4bd30dc0b35a3",
+          "query_sha256": "7e58afd3dcfb895af20a1d49ad30b4c4177eb54c2d68b763109deec9d644cd31",
+          "before_law_audit": {
+            "selected_family": "民法典",
+            "families": [
+              "民法典"
+            ],
+            "matches": [
+              {
+                "surface": "民法典",
+                "pattern": "name_adjacent_article",
+                "families": [
+                  "民法典"
+                ]
+              }
+            ],
+            "fallback": null
+          },
+          "after_law_audit": {
+            "selected_family": null,
+            "families": [
+              "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+              "民法典"
+            ],
+            "matches": [
+              {
+                "surface": "最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释",
+                "pattern": "book_title",
+                "families": [
+                  "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释"
+                ]
+              },
+              {
+                "surface": "民法典",
+                "pattern": "name_adjacent_article",
+                "families": [
+                  "民法典"
+                ]
+              }
+            ],
+            "fallback": "multiple"
+          },
+          "literal_articles": [
+            {
+              "family": "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+              "article_key": [
+                56,
+                0
+              ],
+              "surface_article": "第五十六条"
+            },
+            {
+              "family": "民法典",
+              "article_key": [
+                561,
+                0
+              ],
+              "surface_article": "第五百六十一条"
+            }
+          ],
+          "article_named_families": [
+            "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释",
+            "民法典"
+          ],
+          "unique_stronger_article_family": null,
+          "positions": [
+            {
+              "expectation_ordinal": 0,
+              "r5": 1,
+              "v1": 2,
+              "v2": 2
+            }
+          ],
+          "overlap_tightened_records": 68
+        }
+      ],
+      "causal_effect_isolated": false,
+      "qualification": "observed overlap and position association, not a single-variable causal estimate"
+    }
+  },
+  "selection_logic_changed": false,
+  "decision": "diagnosis only; equally explicit article references do not identify a unique preferred family",
+  "followup": "建议下一轮单独处理",
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

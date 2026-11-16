@@ -1,0 +1,20 @@
+{"processed_rows": 50, "rows": 1946, "completed": false, "seconds": 102.197}
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w34c_bench.py", line 144, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w34c_bench.py", line 124, in main
+    row = ccl_run(args, laws, laws.parents[2] / 'indexes', aliases, alias_info)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w34c_bench.py", line 88, in ccl_run
+    cases = public.evaluate_cases(prepared, traced, normalized, aliases, progress)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w35_ccl_bench.py", line 100, in evaluate_cases
+    progress(index,len(prepared))
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w34c_bench.py", line 82, in progress
+    gate.atomic_json(args.out / 'progress.json', row)
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w28_retrieval_gate.py", line 62, in atomic_json
+    tmp.replace(path)
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1188, in replace
+    os.replace(self, target)
+PermissionError: [WinError 5] 拒绝访问。: 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34c\\runs\\w34\\v1\\test\\prior\\.progress.json.1i7v0apb' -> 'D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W34c\\runs\\w34\\v1\\test\\prior\\progress.json'

@@ -1,0 +1,601 @@
+{
+  "peak": {
+    "pid": 25944,
+    "peak_working_set_bytes": 900395008,
+    "peak_commit_bytes": 1726316544,
+    "source": "docs/reports/evidence/W34c/jobs/w34/v2/test/prior_law/command.json"
+  },
+  "max_commit_separately": 1726316544,
+  "method": "Windows per-process lifetime OS peaks; sampled descendants; not summed across processes",
+  "peak_scope": "jobs with completed execution receipts; lost processes have no final OS peak receipt",
+  "interrupted_jobs_without_final_peaks": [
+    {
+      "label": "w34/v1/test/prior",
+      "job": "docs/reports/evidence/W34c/jobs-retry1/w34/v1/test/prior",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 13044,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "w34/v2/test/prior",
+      "job": "docs/reports/evidence/W34c/jobs/w34/v2/test/prior",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 16364,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "w34/v2/dev/prior",
+      "job": "docs/reports/evidence/W34c/jobs/w34/v2/dev/prior",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 32512,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "resume-job",
+      "job": "docs/reports/evidence/W34c/resume-job",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 16556,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    },
+    {
+      "label": "after/pytest-io",
+      "job": "docs/reports/evidence/W34c/after/pytest-io",
+      "receipt_missing": true,
+      "exit_code": null,
+      "reason": "process absent, no final receipt",
+      "pid": 2652,
+      "process_absent": true,
+      "OpenProcess_error": 87
+    }
+  ],
+  "working_set_limit_bytes": 1300000000,
+  "passed": true,
+  "indexes": [
+    {
+      "path": ".runtime/w29/narrow-20261111-r5/indexes/snapshot-32fea387ecdd37e0b4a3c1bb",
+      "indexed_count": 23784,
+      "bytes": 426847003,
+      "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+    },
+    {
+      "path": ".runtime/w29/narrow-20261111-r5/indexes/snapshot-77b9dca1e83dbc29765edffc",
+      "indexed_count": 23160,
+      "bytes": 409791582,
+      "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+    },
+    {
+      "path": ".runtime/w34/narrow-20261114-v1/indexes/snapshot-c4bbb846b565b3628b5fe694",
+      "indexed_count": 43905,
+      "bytes": 806731281,
+      "fingerprint": "c4bbb846b565b3628b5fe69454648787169de7f739c1662cca95fa0aacf1cb11"
+    }
+  ],
+  "executions": [
+    {
+      "path": "docs/reports/evidence/W34c/accounting-unit/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 18.461,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/after/numbers/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.153,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/after/pytest/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 583.679,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/after/pytest-final/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 503.825,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/after/pytest-io-retry1/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 398.045,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/analysis-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 29.58,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/batch-job/command.json",
+      "accepted": false,
+      "exit_code": 1,
+      "seconds": 3386.117,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/before/numbers/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.108,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/before/pytest/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 345.68,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/before/r5-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 104.821,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/before/w34-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 186.206,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/boundary-preflight-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 138.612,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/ccl-gaps-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 26.745,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/ccl-table-preview-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 11.224,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/coverage-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 33.679,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/decision-audit-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 22.665,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/finalize-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 103.412,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/io-probe-job/command.json",
+      "accepted": false,
+      "exit_code": 1,
+      "seconds": 1.129,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/dev/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 53.236,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/dev/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 324.38,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/dev/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 528.151,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/internal/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 43.578,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/internal/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 73.995,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/internal/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 88.221,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/test/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 80.179,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/test/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 580.657,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v1/test/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 935.713,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/dev/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 52.754,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/dev/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 205.074,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/dev/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 457.377,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/internal/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 77.433,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/internal/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 88.145,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/internal/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 85.172,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/test/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 78.197,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/test/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 360.911,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/r5/v2/test/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 886.428,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/dev/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 125.817,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/dev/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 732.709,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/dev/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 901.256,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/internal/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 95.317,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/internal/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 137.761,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/internal/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 156.884,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/test/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 209.736,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/test/prior/command.json",
+      "accepted": false,
+      "exit_code": 1,
+      "seconds": 147.946,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v1/test/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1894.418,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v2/dev/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 99.296,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v2/dev/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1037.512,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v2/internal/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 135.625,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v2/internal/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 162.479,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v2/test/lexical/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 171.379,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs/w34/v2/test/prior_law/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1956.269,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs-retry2/w34/v1/test/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 933.738,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs-retry2/w34/v2/dev/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 568.085,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/jobs-retry2/w34/v2/test/prior/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1001.952,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/journal-probe-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.185,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/multiple-preview-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 29.868,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/primary-exemption-preview-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 10.331,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/prototype/internal-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 382.181,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/prototype/unit/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 14.37,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/prototype/unit-final/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 13.305,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/render-tightened-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.126,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/residual-signals-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 16.404,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/resume2-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1803.644,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W34c/static-audit-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.192,
+      "memory_stop": null,
+      "blocked_external_attempts": 0
+    }
+  ],
+  "new_index_builds": 0,
+  "formal_writes": 0
+}

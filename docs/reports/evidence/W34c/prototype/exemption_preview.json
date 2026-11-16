@@ -1,0 +1,28 @@
+{
+  "gold": {
+    "retrieved_case_row_weight": 36,
+    "unique_query_sha": 36,
+    "weighted_query_record_exemptions_v1": 287,
+    "weighted_query_record_exemptions_v2": 0,
+    "weighted_reduction": 287,
+    "union_exempt_new_records_v1": 287,
+    "union_exempt_new_records_v2": 0,
+    "union_difference": 287,
+    "union_records_tightened_in_at_least_one_query": 287,
+    "queries_without_hook_observation": [],
+    "weight_policy": "original case rows including duplicate clauses; multiple targets in one gold case are one retrieval query; probes excluded"
+  },
+  "independent": {
+    "retrieved_case_row_weight": 88,
+    "unique_query_sha": 79,
+    "weighted_query_record_exemptions_v1": 2913,
+    "weighted_query_record_exemptions_v2": 28,
+    "weighted_reduction": 2885,
+    "union_exempt_new_records_v1": 998,
+    "union_exempt_new_records_v2": 22,
+    "union_difference": 976,
+    "union_records_tightened_in_at_least_one_query": 988,
+    "queries_without_hook_observation": [],
+    "weight_policy": "original case rows including duplicate clauses; multiple targets in one gold case are one retrieval query; probes excluded"
+  }
+}
