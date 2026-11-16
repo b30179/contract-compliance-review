@@ -1,0 +1,125 @@
+{
+  "gold": {
+    "before": {
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 16,
+        "hit_at_3": 22,
+        "hit_at_5": 22,
+        "hit_at_10": 24,
+        "recall_at_1": 0.34782608695652173,
+        "recall_at_3": 0.4782608695652174,
+        "recall_at_5": 0.4782608695652174,
+        "recall_at_10": 0.5217391304347826,
+        "mrr": 0.4157608695652173,
+        "production_top_k": 3,
+        "production_hit_at_3": 22,
+        "production_recall_at_3": 0.4782608695652174
+      },
+      "frozen_gate_exit_code": 0
+    },
+    "after": {
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 46,
+        "expected_articles_missing": 9,
+        "coverage_rate": 0.8363636363636363
+      },
+      "recall": {
+        "judged_pairs": 46,
+        "hit_at_1": 16,
+        "hit_at_3": 22,
+        "hit_at_5": 22,
+        "hit_at_10": 24,
+        "recall_at_1": 0.34782608695652173,
+        "recall_at_3": 0.4782608695652174,
+        "recall_at_5": 0.4782608695652174,
+        "recall_at_10": 0.5217391304347826,
+        "mrr": 0.4157608695652173,
+        "production_top_k": 3,
+        "production_hit_at_3": 22,
+        "production_recall_at_3": 0.4782608695652174
+      },
+      "frozen_gate_exit_code": 0
+    },
+    "coverage_identical": true,
+    "recall_identical": true,
+    "frozen_gate_exit_code": 0,
+    "candidate_id_order_identical": true
+  },
+  "independent": {
+    "before": {
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 55,
+        "hit_at_3": 62,
+        "hit_at_5": 63,
+        "hit_at_10": 63,
+        "recall_at_1": 0.8333333333333334,
+        "recall_at_3": 0.9393939393939394,
+        "recall_at_5": 0.9545454545454546,
+        "recall_at_10": 0.9545454545454546,
+        "mrr": 0.8868686868686869,
+        "production_top_k": 3,
+        "production_hit_at_3": 62,
+        "production_recall_at_3": 0.9393939393939394
+      },
+      "frozen_gate_exit_code": 0
+    },
+    "after": {
+      "coverage": {
+        "expected_articles_total": 108,
+        "expected_articles_in_corpus": 66,
+        "expected_articles_missing": 42,
+        "coverage_rate": 0.6111111111111112
+      },
+      "recall": {
+        "judged_pairs": 66,
+        "hit_at_1": 55,
+        "hit_at_3": 62,
+        "hit_at_5": 63,
+        "hit_at_10": 63,
+        "recall_at_1": 0.8333333333333334,
+        "recall_at_3": 0.9393939393939394,
+        "recall_at_5": 0.9545454545454546,
+        "recall_at_10": 0.9545454545454546,
+        "mrr": 0.8868686868686869,
+        "production_top_k": 3,
+        "production_hit_at_3": 62,
+        "production_recall_at_3": 0.9393939393939394
+      },
+      "frozen_gate_exit_code": 0
+    },
+    "coverage_identical": true,
+    "recall_identical": true,
+    "frozen_gate_exit_code": 0,
+    "candidate_id_order_identical": true
+  },
+  "input_sources_identical": true,
+  "laws_sha256_identical": true,
+  "evaluation_frozen_sha256": {
+    "gold_sha256": {
+      "before": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+      "after": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+      "unchanged": true
+    },
+    "independent_freeze_sha256": {
+      "before": "03e77ecfba48d6123f82fc2d493f8a19d3b9c026c102e3dc0107ecabca101b04",
+      "after": "03e77ecfba48d6123f82fc2d493f8a19d3b9c026c102e3dc0107ecabca101b04",
+      "unchanged": true
+    }
+  },
+  "passed": true
+}

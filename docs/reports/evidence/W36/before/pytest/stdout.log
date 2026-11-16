@@ -1,0 +1,60 @@
+....................................................................................................................... [  8%]
+.............................................. [ 12%]
+................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+....................................................F................... [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+................................................................. [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................................... [ 72%]
+............................................. [ 75%]
+..................................... [ 78%]
+.......................................... [ 81%]
+.............................................................. [ 86%]
+................................. [ 88%]
+..................................................................... [ 94%]
+................................................................... [ 99%]
+..........                                                               [100%]
+================================== FAILURES ===================================
+___________ test_concurrent_processes_share_the_existing_file_lock ____________
+
+fixture = (<src.services.human_review.HumanReviewStore object at 0x00000273364E6990>, {'review_id': 'ae0a2614-6f8e-4a0f-a220-98b...ce3aa63', 'filename': 'synthetic-adoption-not-model-output.txt', ...}, namespace(kind='user', id='synthetic-operator'))
+
+    def test_concurrent_processes_share_the_existing_file_lock(fixture):
+        store, _, actor = fixture
+        code = ('from pathlib import Path; from types import SimpleNamespace; '
+                'from tests.test_w17_adoption_log import synthetic_result, simulated_config; '
+                'from src.services.human_review import HumanReviewStore, advisory_items; '
+                'import sys; p=Path(sys.argv[1]); '
+                's=HumanReviewStore(p/"dataset.json",p/"gold.csv",adoption_path=p/"adoptions.jsonl"); '
+                'r=synthetic_result(); '
+                's.save_adoption(r,advisory_items(r)[0]["id"],"adopted",'
+                'SimpleNamespace(kind="user",id="synthetic-operator"),config=simulated_config())')
+        children = [subprocess.Popen([sys.executable, '-B', '-c', code, str(store.dataset_path.parent)],
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(3)]
+        for child in children:
+            output, error = child.communicate(timeout=60)
+>           assert child.returncode == 0, error.decode('utf-8', errors='replace')
+E           AssertionError: Traceback (most recent call last):
+E               File "<string>", line 1, in <module>
+E               File "D:\ZM\基于多Agent协作的合同合规审查系统\src\services\human_review.py", line 502, in save_adoption
+E                 with _write_lock(self.adoption_path):
+E               File "C:\Program Files\Python311\Lib\contextlib.py", line 137, in __enter__
+E                 return next(self.gen)
+E                        ^^^^^^^^^^^^^^
+E               File "D:\ZM\基于多Agent协作的合同合规审查系统\src\services\human_review.py", line 64, in _write_lock
+E                 if stream.tell() == 0: stream.write(b'0'); stream.flush()
+E                                                            ^^^^^^^^^^^^^^
+E             PermissionError: [Errno 13] Permission denied
+E             
+E           assert 1 == 0
+E            +  where 1 = <Popen: returncode: 1 args: ['D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\p...>.returncode
+
+tests\test_w17_adoption_log.py:197: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_w17_adoption_log.py::test_concurrent_processes_share_the_existing_file_lock
+1 failed, 1325 passed, 268 subtests passed in 512.67s (0:08:32)

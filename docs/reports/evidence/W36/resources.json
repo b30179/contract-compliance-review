@@ -1,0 +1,158 @@
+{
+  "peak": {
+    "pid": 30840,
+    "peak_working_set_bytes": 591331328,
+    "peak_commit_bytes": 1296814080,
+    "source": "docs/reports/evidence/W36/after/pytest/command.json"
+  },
+  "commands": [
+    {
+      "path": "docs/reports/evidence/W36/after/numbers/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.18,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/after/pytest/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 348.81,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/after/ranking-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 111.496,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/before/lock-recheck/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 10.219,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/before/numbers/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 2.297,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/before/pytest/command.json",
+      "accepted": false,
+      "exit_code": 1,
+      "seconds": 522.96,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/before/ranking-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 131.372,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/decision-audit-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 1.102,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/examples-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 11.369,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/finalize-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 110.35,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/map-builder-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 4.233,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/map-validation-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 3.136,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/mapping-unit/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 4.139,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/render-tests/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 22.385,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/service-tests/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 25.383,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/snapshot-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 239.736,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/statute-reader-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 14.442,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/w12-after-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 8.188,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/w12-all-before-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 7.186,
+      "blocked_external_attempts": 0
+    },
+    {
+      "path": "docs/reports/evidence/W36/w12-before-job/command.json",
+      "accepted": true,
+      "exit_code": 0,
+      "seconds": 7.177,
+      "blocked_external_attempts": 0
+    }
+  ],
+  "passed": true,
+  "method": "Windows OS lifetime peaks per supervised process, sampled descendants; peaks are not summed",
+  "blocked_external_attempts": 0,
+  "new_index_builds": 0,
+  "formal_writes": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null
+}

@@ -9,6 +9,7 @@ from .risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, risk_score_state, risk_score_state_label, risk_score_state_note,
 )
 from .rule_basis import basis_text, context_evidence_lines, finding_basis
+from .rule_statute_basis import attach_statute_basis
 from .state import AgentState, ReportUpdate
 from .template_blank import TEMPLATE_BLANK_NOTICE
 
@@ -54,6 +55,39 @@ def failure_markdown(state: AgentState) -> str:
                      + _plain(item.get("error_type", "Error")) + "："
                      + _plain(item.get("message", "未提供")))
     return "\n".join(lines) + "\n"
+
+
+def _rule_statute_basis_lines(findings: list[dict]) -> list[str]:
+    """Append read-only rule clues separately from the existing retrieval section."""
+    groups = []
+    for ordinal, finding in enumerate(findings, 1):
+        value = attach_statute_basis(finding)
+        if not isinstance(value, dict) or not isinstance(value.get("entries"), list):
+            continue
+        for entry in value["entries"]:
+            if (not isinstance(entry, dict) or not isinstance(entry.get("rule_id"), str)
+                    or not isinstance(entry.get("statutes"), list)):
+                continue
+            rows = []
+            for statute in entry["statutes"]:
+                if not isinstance(statute, dict) or any(
+                    not isinstance(statute.get(key), str) or not statute[key].strip()
+                    for key in ("law_title", "article_number", "article_head")
+                ):
+                    continue
+                rows.extend(["- " + _plain(statute["law_title"]) + " / " + _plain(statute["article_number"]),
+                             "", "条文原文摘录：", "", _excerpt(statute["article_head"], len(statute["article_head"])), ""])
+                if isinstance(statute.get("note"), str) and statute["note"]:
+                    rows.extend(["核对提示：" + _plain(statute["note"]), ""])
+                if statute.get("in_corpus") is False:
+                    rows.extend(["窄库未收录，需人工核对原文。", ""])
+            if rows:
+                groups.extend(["### 条款 " + str(ordinal) + " / " + _plain(entry["rule_id"]), "", *rows])
+    if not groups:
+        return []
+    return ["", "## 规则对应依据法条（复核线索，非违法认定）", "",
+            "以下来自规则映射快照，与检索候选分别列出，不表示本次检索已命中这些条文。适用性须结合合同类型、时间及具体事实人工核对。",
+            LAW_CURRENCY_NOTICE, "", *groups]
 
 
 def report_generator(state: AgentState) -> ReportUpdate:
@@ -172,6 +206,7 @@ def report_generator(state: AgentState) -> ReportUpdate:
                   "场景只选择审查政策（检索范围/规则侧重/提示词侧重），不替代合规判断；场景未确定时不省略规则校验与报告。"])
     lines.extend(["## 运行记录", "", "阶段：" + " → ".join(_plain(x) for x in state.get("events", [])), "",
                   "耗时明细（秒，perf_counter）：" + _plain(state.get("timings", [])), ""])
+    lines.extend(_rule_statute_basis_lines(findings))
     return {"report_result": {"status": "error" if incomplete else "success",
             "markdown": "\n".join(lines), "message": ("报告含明确故障信息。" if incomplete else
              "模板未补全，已生成输入不足说明；未进行实体审查。" if template_blank else "规则审查报告已生成。")},

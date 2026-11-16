@@ -1,0 +1,277 @@
+{
+  "phase": "before",
+  "samples": [
+    {
+      "id": "RS-01",
+      "clause_quote": "停运损失属于间接损失，依据保险条款不予赔偿",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-02",
+      "clause_quote": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-03",
+      "clause_quote": "对被保险人的故意、重大过失行为造成被监护人的人身伤亡，保险人不负责赔偿",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "提示说明义务的核心在于实质履行"
+      ]
+    },
+    {
+      "id": "RS-04",
+      "clause_quote": "发生事故后驾车逃逸，保险公司不负责赔偿",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-06",
+      "clause_quote": "被保险人的遗传性疾病、先天性畸形、变形或染色体异常",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "提示说明义务不因委托代办投保而免除"
+      ]
+    },
+    {
+      "id": "RS-07",
+      "clause_quote": "特别约定清单中注明承保雇员不含高空作业人员，若发生高空作业事故，保险公司不负责赔付",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "《民法典》关于格式条款的规定"
+      ]
+    },
+    {
+      "id": "RS-08",
+      "clause_quote": "保险合同中的免责条款（报道以“法律、行政法规的禁止性规定情形”指代，未引用条款原句）",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-09",
+      "clause_quote": "驾驶人在实习期内驾驶机动车牵引挂车的，其不承担保险责任",
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "rule_match_count": 1,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 10,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": []
+    },
+    {
+      "id": "RS-10",
+      "clause_quote": "“安全锁一对一”、“主挂车唯一性”的特别约定免责条款",
+      "matched_rule_ids": [],
+      "rule_match_count": 0,
+      "rule_statute_counts": {},
+      "statute_count": 0,
+      "unique_statute_count": 0,
+      "statute_basis": {},
+      "retrieval_candidate_count": 6,
+      "candidates_unchanged": true,
+      "w12_unresolved_basis_segments": [
+        "保险合同公平、诚实信用原则"
+      ]
+    }
+  ],
+  "sample_count": 9,
+  "rule_sample_hit_counts": {
+    "R-OLD-CONTRACT-LAW": 0,
+    "R-ABSOLUTE-EXEMPTION": 4,
+    "R-UNILATERAL-DISCRETION": 0,
+    "R-DAILY-PENALTY": 0,
+    "R-TEMPLATE-BLANK": 0
+  },
+  "rule_occurrence_counts": {
+    "R-OLD-CONTRACT-LAW": 0,
+    "R-ABSOLUTE-EXEMPTION": 4,
+    "R-UNILATERAL-DISCRETION": 0,
+    "R-DAILY-PENALTY": 0,
+    "R-TEMPLATE-BLANK": 0
+  },
+  "expected_pairs": 18,
+  "expected_in_corpus": 18,
+  "expected_missing": 0,
+  "top10_hits": 4,
+  "production_top3_hits": 2,
+  "w12_public_basis_unique_keys": 9,
+  "w12_public_basis_keys_in_corpus": 9,
+  "w12_public_basis_inventory": [
+    {
+      "law_title": "保险法",
+      "article_number": "第十七条",
+      "corpus_key": [
+        "中华人民共和国保险法",
+        [
+          17,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "民法典",
+      "article_number": "第一千一百六十五条",
+      "corpus_key": [
+        "中华人民共和国民法典",
+        [
+          1165,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "民法典",
+      "article_number": "第一千二百一十三条",
+      "corpus_key": [
+        "中华人民共和国民法典",
+        [
+          1213,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "道交解释",
+      "article_number": "第十二条",
+      "corpus_key": [
+        "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释",
+        [
+          12,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第九条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          9,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "民法典",
+      "article_number": "第四百九十六条",
+      "corpus_key": [
+        "中华人民共和国民法典",
+        [
+          496,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第十条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          10,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第十一条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          11,
+          0
+        ]
+      ],
+      "in_corpus": true
+    },
+    {
+      "law_title": "保险法解释（二）",
+      "article_number": "第十三条",
+      "corpus_key": [
+        "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        [
+          13,
+          0
+        ]
+      ],
+      "in_corpus": true
+    }
+  ],
+  "legacy_rule_basis_count": 5,
+  "map_sha256": "de7835fccdf87262d09b93f30201af82ab7b88950f094823861eef5a4df4cef1",
+  "map_selected_before_reading_W12": true,
+  "all_candidates_unchanged": true,
+  "actual_model": null,
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

@@ -1,0 +1,46 @@
+{
+  "text": "每逾期一天，甲方按逾期金额的千分之三支付违约金。",
+  "matched_rules": [
+    {
+      "rule_id": "R-DAILY-PENALTY",
+      "weight": 50,
+      "risk_level": "中",
+      "description": "每日违约金明示比例高于0.1%触发人工关注；此为工程阈值，并非法定上限。",
+      "opinion": "结合实际损失、计费基数、履行情况与累计上限人工复核，不能单靠该比例认定过高。",
+      "matched_text": "每逾期一天，甲方按逾期金额的千分之三",
+      "start_offset": 0,
+      "end_offset": 18,
+      "daily_percent": 0.3,
+      "review_threshold_percent": 0.1,
+      "threshold_is_legal_limit": false
+    }
+  ],
+  "candidates": [],
+  "statute_basis": {
+    "version": 1,
+    "as_of": "2026-11-01",
+    "entries": [
+      {
+        "rule_id": "R-DAILY-PENALTY",
+        "statutes": [
+          {
+            "law_title": "中华人民共和国民法典",
+            "article_number": "第五百八十五条",
+            "law_ref_raw": "《中华人民共和国民法典》第五百八十五条",
+            "article_head": "当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。",
+            "in_corpus": true,
+            "corpus_key": [
+              "中华人民共和国民法典",
+              [
+                585,
+                0
+              ]
+            ],
+            "basis_kind": "statute_text",
+            "note": "结合完整原文核对违约金约定、损失及调整条件；工程日比例阈值不是法律上限。"
+          }
+        ]
+      }
+    ]
+  }
+}
