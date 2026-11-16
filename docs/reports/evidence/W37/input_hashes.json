@@ -1,0 +1,66 @@
+{
+  "tree_algorithm": "W37 §0.1.1: sorted POSIX relative path LF + content SHA256 LF, then SHA256",
+  "objects": {
+    "scripts/w32_direction_bench.py": {
+      "before": "f611c84d650013cc8b81fcd99481a362a47172d3004f206aee42b1baab646248",
+      "after": "f611c84d650013cc8b81fcd99481a362a47172d3004f206aee42b1baab646248",
+      "reference": "f611c84d650013cc8b81fcd99481a362a47172d3004f206aee42b1baab646248",
+      "unchanged": true,
+      "matches_reference": true
+    },
+    "src/services/direction.py": {
+      "before": "4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3",
+      "after": "4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3",
+      "reference": "4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3",
+      "unchanged": true,
+      "matches_reference": true
+    },
+    "scripts/w32_direction_cache.py": {
+      "before": "4c3bb813a583ebf5b9906f113da56707d126a6206cb36b853aef88786a606463",
+      "after": "4c3bb813a583ebf5b9906f113da56707d126a6206cb36b853aef88786a606463",
+      "reference": "4c3bb813a583ebf5b9906f113da56707d126a6206cb36b853aef88786a606463",
+      "unchanged": true,
+      "matches_reference": true
+    },
+    "docs/reports/evidence/W32": {
+      "before": "a35fef5fb6920d48653136bee5d1a4e4d5f5c69520e83872c1c5b0790805b87f",
+      "after": "a35fef5fb6920d48653136bee5d1a4e4d5f5c69520e83872c1c5b0790805b87f",
+      "reference": "a35fef5fb6920d48653136bee5d1a4e4d5f5c69520e83872c1c5b0790805b87f",
+      "unchanged": true,
+      "matches_reference": true
+    },
+    "docs/reports/evidence/W32/cache_replay": {
+      "before": "77001d6e0e54c9a9f7e96eff19e5cfc5d082b1a37a78da9f92603c01245b7433",
+      "after": "77001d6e0e54c9a9f7e96eff19e5cfc5d082b1a37a78da9f92603c01245b7433",
+      "reference": "77001d6e0e54c9a9f7e96eff19e5cfc5d082b1a37a78da9f92603c01245b7433",
+      "unchanged": true,
+      "matches_reference": true
+    },
+    "docs/reports/evidence/W37/labels/direction_rater1.csv": {
+      "before": "5d4642deccf519d641e481e08d39705aba6408bfdb3fc7c14b34b46e861a66a5",
+      "after": "5d4642deccf519d641e481e08d39705aba6408bfdb3fc7c14b34b46e861a66a5",
+      "bytes": 15217,
+      "unchanged": true,
+      "reference_prefix": "5d4642deccf519d6",
+      "matches_reference_prefix": true
+    },
+    "docs/reports/evidence/W37/labels/direction_rater2.csv": {
+      "before": "7744ed0116c41090835c0f09393bfa0cea9abb6fbe38ebbb5361288be38edd85",
+      "after": "7744ed0116c41090835c0f09393bfa0cea9abb6fbe38ebbb5361288be38edd85",
+      "bytes": 15217,
+      "unchanged": true,
+      "reference_prefix": "7744ed0116c41090",
+      "matches_reference_prefix": true
+    },
+    "docs/reports/evidence/W37/labels/direction_spotcheck_from_labels.csv": {
+      "before": "367ef9c54d5897492cf660bb62fab1670593b27d6cf22f41503c0719ba14a56b",
+      "after": "367ef9c54d5897492cf660bb62fab1670593b27d6cf22f41503c0719ba14a56b",
+      "bytes": 15680,
+      "unchanged": true,
+      "reference_prefix": "367ef9c54d589749",
+      "matches_reference_prefix": true
+    }
+  },
+  "label_reference_limit": "Instruction provides truncated CSV prefixes only; full before/after hashes are independently measured.",
+  "passed": true
+}

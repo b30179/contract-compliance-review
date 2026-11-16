@@ -1,0 +1,281 @@
+{
+  "gates": {
+    "G1": {
+      "passed": true,
+      "before": {
+        "passed": 1354,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "after": {
+        "passed": 1380,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "before_summary": "1354 passed, 268 subtests passed in 371.21s (0:06:11)",
+      "after_summary": "1380 passed, 268 subtests passed in 304.25s (0:05:04)"
+    },
+    "G2": {
+      "passed": true,
+      "before_after": {
+        "before": {
+          "matches": 41,
+          "mismatches": 0,
+          "withdrawn_count": 2
+        },
+        "after": {
+          "matches": 41,
+          "mismatches": 0,
+          "withdrawn_count": 2
+        }
+      }
+    },
+    "G3": {
+      "passed": true,
+      "count": 240,
+      "W37_changed": 0,
+      "original_W34c_equal": 239,
+      "inherited_W36": 1,
+      "original_literal_passed": false,
+      "approval": "baseline_resolution.json",
+      "domain_unchanged": true
+    },
+    "G4": {
+      "passed": true,
+      "objects": 8,
+      "tree_algorithm": "W37 §0.1.1: sorted POSIX relative path LF + content SHA256 LF, then SHA256"
+    },
+    "G5": {
+      "passed": true,
+      "added": 0,
+      "removed": 0,
+      "changed": 0,
+      "folders": 11
+    },
+    "G6": {
+      "passed": true,
+      "external_requests": 0,
+      "provider_response_calls": 0,
+      "blocked_external_attempts": 0
+    },
+    "G7": {
+      "passed": true,
+      "human_reviewed": 0,
+      "classifications": {
+        "pending_label": 47,
+        "needs_manual": 0,
+        "invalid": 0,
+        "adopted": 0
+      },
+      "all_192_samples_unchanged": true,
+      "recorded_model_responses": 0,
+      "confusion_shapes": {
+        "all": {
+          "obligor": {
+            "rows": 13,
+            "columns": [
+              13
+            ],
+            "cells": 169,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "direction": {
+            "rows": 5,
+            "columns": [
+              5
+            ],
+            "cells": 25,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "condition": {
+            "rows": 3,
+            "columns": [
+              3
+            ],
+            "cells": 9,
+            "count_sum": 0,
+            "enum_complete": true
+          }
+        },
+        "A_blocks": {
+          "obligor": {
+            "rows": 13,
+            "columns": [
+              13
+            ],
+            "cells": 169,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "direction": {
+            "rows": 5,
+            "columns": [
+              5
+            ],
+            "cells": 25,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "condition": {
+            "rows": 3,
+            "columns": [
+              3
+            ],
+            "cells": 9,
+            "count_sum": 0,
+            "enum_complete": true
+          }
+        },
+        "A_sections": {
+          "obligor": {
+            "rows": 13,
+            "columns": [
+              13
+            ],
+            "cells": 169,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "direction": {
+            "rows": 5,
+            "columns": [
+              5
+            ],
+            "cells": 25,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "condition": {
+            "rows": 3,
+            "columns": [
+              3
+            ],
+            "cells": 9,
+            "count_sum": 0,
+            "enum_complete": true
+          }
+        },
+        "B": {
+          "obligor": {
+            "rows": 13,
+            "columns": [
+              13
+            ],
+            "cells": 169,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "direction": {
+            "rows": 5,
+            "columns": [
+              5
+            ],
+            "cells": 25,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "condition": {
+            "rows": 3,
+            "columns": [
+              3
+            ],
+            "cells": 9,
+            "count_sum": 0,
+            "enum_complete": true
+          }
+        },
+        "C": {
+          "obligor": {
+            "rows": 13,
+            "columns": [
+              13
+            ],
+            "cells": 169,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "direction": {
+            "rows": 5,
+            "columns": [
+              5
+            ],
+            "cells": 25,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "condition": {
+            "rows": 3,
+            "columns": [
+              3
+            ],
+            "cells": 9,
+            "count_sum": 0,
+            "enum_complete": true
+          }
+        },
+        "D": {
+          "obligor": {
+            "rows": 13,
+            "columns": [
+              13
+            ],
+            "cells": 169,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "direction": {
+            "rows": 5,
+            "columns": [
+              5
+            ],
+            "cells": 25,
+            "count_sum": 0,
+            "enum_complete": true
+          },
+          "condition": {
+            "rows": 3,
+            "columns": [
+              3
+            ],
+            "cells": 9,
+            "count_sum": 0,
+            "enum_complete": true
+          }
+        }
+      }
+    },
+    "G8": {
+      "passed": true,
+      "label_rows": 47,
+      "unique_matches": 47,
+      "unmatched": []
+    },
+    "G9": {
+      "passed": true,
+      "frozen_existing_count": 2662,
+      "frozen_changed": [],
+      "unauthorized_paths": [],
+      "forbidden_additions": [],
+      "existing_tracked_changes": []
+    }
+  },
+  "implementation_sources": {
+    "scripts/w37_direction_human_eval.py": "98217b157886b5a55640c84ca2285ce0a73cfbe355c9f88a5bbb0a78ed96f207",
+    "tests/test_w37_direction_human_eval.py": "34244bfe7ef1e1c6a6e757aa601a67799031983d4b3c056a32539ad1ff4f5d03"
+  },
+  "reproducibility_passed": true,
+  "resources_passed": true,
+  "D1_D10_all_match": true,
+  "all_commands_accepted": true,
+  "passed": true
+}

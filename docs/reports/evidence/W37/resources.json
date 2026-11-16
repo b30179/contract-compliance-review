@@ -1,0 +1,117 @@
+{
+  "peak": {
+    "pid": 34336,
+    "peak_working_set_bytes": 601292800,
+    "peak_commit_bytes": 1307488256,
+    "source": "docs/reports/evidence/W37/after/pytest/command.json"
+  },
+  "commands": [
+    {
+      "path": "docs/reports/evidence/W37/after/numbers/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 1.216,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/after/pytest/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 311.303,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/before/numbers/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 1.137,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/before/pytest/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 380.855,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/default-cli-job/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 2.103,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/final-cli-job/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 2.124,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/finalize-job/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 72.796,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/reproduce-job/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 3.242,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/snapshot-job/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 136.018,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/unit-tests/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 5.144,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    },
+    {
+      "path": "docs/reports/evidence/W37/unit-tests-final/command.json",
+      "exit_code": 0,
+      "accepted": true,
+      "seconds": 5.158,
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "provider_response_calls": 0
+    }
+  ],
+  "commands_wall_seconds_sum": 921.096,
+  "collected_utc": "2026-11-16T17:15:07.762357+00:00",
+  "method": "Windows OS lifetime peaks per supervised process and observed descendants, not summed across asynchronous peaks.",
+  "limit_bytes": 1300000000,
+  "blocked_external_attempts": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "passed": true
+}

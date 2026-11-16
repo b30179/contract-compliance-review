@@ -1,0 +1,43 @@
+{
+  "files": {
+    "samples_with_human_baseline.json": {
+      "sha256": "bfa72e997c13d68f8a98c036e3601706b03eea388b42e63ffe3a82fe75cfcc08",
+      "reproduce_sha256": "bfa72e997c13d68f8a98c036e3601706b03eea388b42e63ffe3a82fe75cfcc08",
+      "byte_identical": true,
+      "excluded_for_semantic_comparison": [],
+      "canonical_sha256": "9ed0e33aba894fdbfb7c7fff5a265803bf0fd8bc0bcdbcb55bc47767e68ca5cd",
+      "reproduce_canonical_sha256": "9ed0e33aba894fdbfb7c7fff5a265803bf0fd8bc0bcdbcb55bc47767e68ca5cd",
+      "semantic_identical": true
+    },
+    "label_join_report.json": {
+      "sha256": "a7710e5b3e7c8eefb8183d696def88db460677fefbe657b08c351c8df2594ae2",
+      "reproduce_sha256": "a7710e5b3e7c8eefb8183d696def88db460677fefbe657b08c351c8df2594ae2",
+      "byte_identical": true,
+      "excluded_for_semantic_comparison": [],
+      "canonical_sha256": "5150a2313d6787f234158e0ea4ed7395ec070371a82394d80f80268b1247b456",
+      "reproduce_canonical_sha256": "5150a2313d6787f234158e0ea4ed7395ec070371a82394d80f80268b1247b456",
+      "semantic_identical": true
+    },
+    "ccl_approx_mapping.json": {
+      "sha256": "fe775b99879b1005faf2df6c59a21b84f55821be268b780aa925522ffa2da4c6",
+      "reproduce_sha256": "fe775b99879b1005faf2df6c59a21b84f55821be268b780aa925522ffa2da4c6",
+      "byte_identical": true,
+      "excluded_for_semantic_comparison": [],
+      "canonical_sha256": "d7976a01e816aa69e034f8f11b53b8d106699640c37c95d6eb06cac69746b447",
+      "reproduce_canonical_sha256": "d7976a01e816aa69e034f8f11b53b8d106699640c37c95d6eb06cac69746b447",
+      "semantic_identical": true
+    },
+    "direction_human_eval.json": {
+      "sha256": "39b33179a8ce1f02446fbaa09ef1174b928552ffb8b7f075a458d34d20836513",
+      "reproduce_sha256": "308ea542efdb3e4d67e803326f0ea68ae8a3f7cb4d997dc78b7398daa04f4da3",
+      "byte_identical": false,
+      "excluded_for_semantic_comparison": [
+        "seconds"
+      ],
+      "canonical_sha256": "2700793ffed5c492bf5cbf55aa60a852dda7d43776f8e46c309e586c62d699d1",
+      "reproduce_canonical_sha256": "2700793ffed5c492bf5cbf55aa60a852dda7d43776f8e46c309e586c62d699d1",
+      "semantic_identical": true
+    }
+  },
+  "passed": true
+}

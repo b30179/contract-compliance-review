@@ -1,0 +1,105 @@
+{
+  "D1_D10": {
+    "D1": {
+      "measured": 192,
+      "instruction": 192,
+      "same": true
+    },
+    "D2": {
+      "measured": 192,
+      "instruction": 192,
+      "same": true
+    },
+    "D3": {
+      "measured": 561,
+      "instruction": 561,
+      "same": true
+    },
+    "D4": {
+      "measured": [
+        34,
+        96
+      ],
+      "instruction": [
+        34,
+        96
+      ],
+      "same": true
+    },
+    "D5": {
+      "measured": [
+        112,
+        327
+      ],
+      "instruction": [
+        112,
+        327
+      ],
+      "same": true
+    },
+    "D6": {
+      "measured": [
+        39,
+        9,
+        90
+      ],
+      "instruction": [
+        39,
+        9,
+        90
+      ],
+      "same": true
+    },
+    "D7": {
+      "measured": 13,
+      "instruction": 13,
+      "same": true
+    },
+    "D8": {
+      "measured": 5,
+      "instruction": 5,
+      "same": true
+    },
+    "D9": {
+      "measured": 3,
+      "instruction": 3,
+      "same": true
+    },
+    "D10": {
+      "measured": [
+        12,
+        12,
+        10,
+        3,
+        10
+      ],
+      "instruction": [
+        12,
+        12,
+        10,
+        3,
+        10
+      ],
+      "same": true
+    }
+  },
+  "supplemental_differences": [
+    {
+      "topic": "SPOTCHECK column count",
+      "instruction": 21,
+      "measured": 22
+    },
+    {
+      "topic": "G3 literal W34c mismatch already approved in W36",
+      "measured": [
+        "src/agents/report_generator.py"
+      ],
+      "resolution": "User explicitly approved inheritance; see baseline_resolution.json"
+    },
+    {
+      "topic": "Full CSV reference SHA",
+      "instruction": "truncated prefixes only, despite claiming full values",
+      "resolution": "Print measured full hashes and compare bytes before/after plus supplied prefixes."
+    }
+  ]
+}
