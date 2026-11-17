@@ -1,0 +1,140 @@
+[
+  {
+    "item": "HEAD",
+    "stated": "开工实际HEAD",
+    "observed": "b9cc22573831e142e6e2654f9a066b557e1a7fe0",
+    "source": "W40/start.json"
+  },
+  {
+    "item": "已交付轮次",
+    "stated": "W32/W33/W34x/W35/W36/W37",
+    "observed": "报告均存在；W34c未准入，W35整体未过；W38未见交付报告",
+    "source": "各轮原始报告/checks.json"
+  },
+  {
+    "item": "回归",
+    "stated": "1380 passed / 268 subtests / 0 failed",
+    "observed": "before 1380 passed, 268 subtests passed in 199.20s (0:03:19)；after 1398 passed, 268 subtests passed in 266.16s (0:04:26)",
+    "source": "W40/before/pytest-r3/command.json"
+  },
+  {
+    "item": "数字门禁",
+    "stated": "43 / 41 / 0 / 2",
+    "observed": "43 / 41 / 0 / 2",
+    "source": "W40/before/numbers/stdout.log"
+  },
+  {
+    "item": "README现状",
+    "stated": "停留W31/W32，13492字节；无附录",
+    "observed": "开工确认为13492字节且附录不存在；本轮补建，最终内容见文档",
+    "source": "W40/start.json"
+  },
+  {
+    "item": "W39状态",
+    "stated": "尚未贴给Codex、无交付",
+    "observed": "会话中曾启动W39并因保护哈希差异停止；开工无W39文档交付。仅以W40继续",
+    "source": "用户历史消息与W40/start.json"
+  },
+  {
+    "item": "登录注册入口",
+    "stated": "个人库→账户与认领，混卡",
+    "observed": "拆为登录/注册、认领匿名记录两个原生页签；复用auth_forms",
+    "source": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json"
+  },
+  {
+    "item": "顶部身份态",
+    "stated": "无",
+    "observed": "10个原生业务/复核页均添加身份条，读取现有Cookie，不存新令牌",
+    "source": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json"
+  },
+  {
+    "item": "独立账户页",
+    "stated": "/account/security维护页",
+    "observed": "新增/account，保留/account/security同一页面与原维护脚本",
+    "source": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json"
+  },
+  {
+    "item": "邮件投递",
+    "stated": "已实现、双开关、未启用未实投递",
+    "observed": "代码与任务描述一致；本轮禁外联，不以离线回执证明真实投递",
+    "source": "src/notify/mail.py；W40进程环境/网络日志"
+  },
+  {
+    "item": "数据库口令",
+    "stated": "本机配置未跟踪；旧W15文档含明文（值已遮蔽）",
+    "observed": "未读取本机.env；W15当前文本中明文替换1处，未改历史；临时MySQL随机凭据仅在外部实例使用",
+    "source": "W40/credential_cleanup.json"
+  },
+  {
+    "item": "法规库快照",
+    "stated": "default30523→23160；r5 23784；交集23160，差624",
+    "observed": "default 30523→23160，r5 23784，交集23160、r5独有624；影响gold覆盖与部分位次，不能混论文数字",
+    "source": "W40/corpus_alignment.json"
+  },
+  {
+    "item": "方向准确率",
+    "stated": "不存在、human_reviewed=0、recorded_model_responses=0、accuracy=null",
+    "observed": "复核W37原件一致；不把尚无判断结果的准确率填0",
+    "source": "W37/direction_human_eval.json"
+  },
+  {
+    "item": "正式库",
+    "stated": "awaiting_owner_confirmation / false / 0",
+    "observed": "复核W30原件一致，未切正式库",
+    "source": "W30/promotion_20261112/checks.json"
+  },
+  {
+    "item": "索引闸门",
+    "stated": "batch128、无总量保护；历史大规模崩溃",
+    "observed": "索引闸门默认最多20,000条合格记录、写入batch≤64；旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时113.544秒，Windows GetProcessMemoryInfo峰值工作集518963200字节（≤1,300,000,000），batch实际最大64。未重建既有窄库；本机大索引仍未验证安全。",
+    "source": "W40/index_guard.json"
+  },
+  {
+    "item": "SPA范围",
+    "stated": "不要整页SPA化",
+    "observed": "保留Gradio和现有同源表单/会话；身份导航为局部HTML，不重建业务与认证路由",
+    "source": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json"
+  },
+  {
+    "item": "保护G3冲突",
+    "stated": "240份不变，仅继承W36已批例外",
+    "observed": "参考差异2份；本轮改变1份（明确授权的index.py）；冻结六SHA及两W32树MATCH；原字面未通过；开工SQLite差异原样保留，未修库、未替换批准基线。",
+    "source": "W40/start.json::preexisting_protected_drift；W40/boundaries.json"
+  },
+  {
+    "item": "旧资料范围",
+    "stated": "本轮新增路径白名单",
+    "observed": "保留用户先前批准的8项既有未跟踪资料，排除本轮验收，未移动删除忽略",
+    "source": "W40/start.json"
+  },
+  {
+    "item": "family证据",
+    "stated": "3896 / coverage .3419",
+    "observed": "仅见任务/owner口述，未找到可核验原始收据；不冒充本轮实测，原件待提供",
+    "source": "W40附录§5表二"
+  },
+  {
+    "item": "验证副本",
+    "stated": "原仓库data/runtime禁写",
+    "observed": "测试、MySQL、原生索引全在外部物理副本；原目录Python写审计拒绝，既有证据只读",
+    "source": "W40/validation_copy.json；各command.json"
+  },
+  {
+    "item": "开工状态计数",
+    "stated": "既有未跟踪用户资料8项",
+    "observed": "start.status另含本轮bootstrap先创建的W40目录；它计入本轮授权面，仅其余8项是原有用户资料",
+    "source": "W40/start.json；W40/boundaries.json"
+  },
+  {
+    "item": "验证源码换行",
+    "stated": "隔离副本来自开工Git快照",
+    "observed": "Git blob与原工作区部分源仅LF/CRLF不同；76源逐文件规范化内容和AST一致，本轮4个修改源与最终副本原始字节一致。G3始终按原仓库字节计算，不用换行归一代替冻结SHA",
+    "source": "W40/validation_source_binding.json"
+  },
+  {
+    "item": "UI验收检索配置",
+    "stated": "复用W31真MySQL点击验收",
+    "observed": "复用服务器显式固定r5/2026-11-01/prior_law；W40语料对照另用2026-11-17；未切换产品默认lexical",
+    "source": "scripts/w31_e2e_server.py:72；W40/ui_index.json"
+  }
+]

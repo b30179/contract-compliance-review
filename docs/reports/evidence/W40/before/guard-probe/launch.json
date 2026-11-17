@@ -1,0 +1,19 @@
+{
+  "pid": 28064,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\before\\guard-probe",
+    "--cwd",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project",
+    "job",
+    "--",
+    "-c",
+    "from pathlib import Path; from src.runtime import ROOT; p=Path(r'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w40-forbidden-probe'); assert not p.exists(); denied=False; exec('try:\\n p.write_text(\\'blocked\\')\\nexcept PermissionError:\\n denied=True'); assert denied and not p.exists(); print('external_root='+str(ROOT)); print('original_write_denied=True; original_probe_absent=True')"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

@@ -1,0 +1,64 @@
+{
+  "baseline_head": "b9cc22573831e142e6e2654f9a066b557e1a7fe0",
+  "gates": {
+    "G1": {
+      "criterion": "指定组合回归≥1380 passed、≥268 subtests、零失败",
+      "passed": true,
+      "summary": "1398 passed, 268 subtests passed in 266.16s (0:04:26)"
+    },
+    "G2": {
+      "criterion": "数字门禁43/41/0/2",
+      "passed": true,
+      "summary": "43/41/0/2"
+    },
+    "G3": {
+      "criterion": "继承W36后240份不变、六SHA及冻结树不变",
+      "passed": false,
+      "summary": "参考差异2份；本轮改变1份（明确授权的index.py）；冻结六SHA及两W32树MATCH；原字面未通过"
+    },
+    "G4": {
+      "criterion": "仅白名单与§8.5明确例外；index非build节点不变",
+      "passed": true,
+      "summary": "unauthorized_paths=[]；forbidden_additions=[]；保留既有未跟踪8项；index非build AST=True"
+    },
+    "G5": {
+      "criterion": "W32/W33/W34c/W35/W36/W37证据零改动",
+      "passed": true,
+      "summary": "六目录与W32子树全部MATCH"
+    },
+    "G6": {
+      "criterion": "外部/供应商/阻止外部请求0，实际模型null",
+      "passed": true,
+      "summary": "network log entries=0；actual_model=null；未下载模型"
+    },
+    "G7": {
+      "criterion": "pending/null保留、负结果保留、无真实凭据",
+      "passed": true,
+      "summary": "见honesty.json；本机.env未读取，旧W15明文仅清本次文本"
+    },
+    "G8": {
+      "criterion": "超限原生打开前拒绝；工作集≤1300000000B",
+      "passed": true,
+      "summary": "20001拒绝/原生调用0；20000实建；WS=518963200B；batch=64"
+    },
+    "G9": {
+      "criterion": "独占真MySQL、真实Chrome、截图、可复制复现",
+      "passed": true,
+      "summary": "completed=True；exit=0；10张截图，哈希均一致；复用W31生命周期"
+    }
+  },
+  "failures": [
+    "G3"
+  ],
+  "status": "not_all_gates_passed",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null,
+  "blocked_external_attempts": 0,
+  "before": "1380 passed, 268 subtests passed in 199.20s (0:03:19)",
+  "after": "1398 passed, 268 subtests passed in 266.16s (0:04:26)",
+  "notes": [
+    "门禁失败不改阈值、不修原库、不擅自接纳新哈希；按W40要求完成其余工作并如实提交。",
+    "G3为参考字节门禁，与G4本轮改动授权不是同一判据。"
+  ]
+}

@@ -1,0 +1,275 @@
+....................................................................................................................... [  8%]
+.............................................. [ 11%]
+.........................................F.F.FF................. [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+................................................................. [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+.................................................................................................................................................................F........................F........................ [ 83%]
+.......................................................... [ 87%]
+...................................... [ 90%]
+...................................................................................................................................         [100%]
+================================== FAILURES ===================================
+_ RagTests.test_raw_root_and_children_are_rejected_before_any_write (index_root=WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/raw')) _
+ValueError: 索引写入路径必须位于本项目内。
+
+During handling of the above exception, another exception occurred:
+
+self = <test_rag.RagTests testMethod=test_raw_root_and_children_are_rejected_before_any_write>
+
+    def test_raw_root_and_children_are_rejected_before_any_write(self):
+        for index_root in (ROOT / "data/raw", ROOT / "data/raw/forbidden-rag-test"):
+>           with self.subTest(index_root=index_root), self.assertRaisesRegex(ValueError, "data/raw"):
+E           AssertionError: "data/raw" does not match "索引写入路径必须位于本项目内。"
+
+tests\test_rag.py:130: AssertionError
+_ RagTests.test_raw_root_and_children_are_rejected_before_any_write (index_root=WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/raw/forbidden-rag-test')) _
+ValueError: 索引写入路径必须位于本项目内。
+
+During handling of the above exception, another exception occurred:
+
+self = <test_rag.RagTests testMethod=test_raw_root_and_children_are_rejected_before_any_write>
+
+    def test_raw_root_and_children_are_rejected_before_any_write(self):
+        for index_root in (ROOT / "data/raw", ROOT / "data/raw/forbidden-rag-test"):
+>           with self.subTest(index_root=index_root), self.assertRaisesRegex(ValueError, "data/raw"):
+E           AssertionError: "data/raw" does not match "索引写入路径必须位于本项目内。"
+
+tests\test_rag.py:130: AssertionError
+__ ScanProvenanceTests.test_ai_proposals_cannot_be_relabelled_as_human_gold ___
+
+self = <test_w11_scan_provenance.ScanProvenanceTests testMethod=test_ai_proposals_cannot_be_relabelled_as_human_gold>
+
+    def test_ai_proposals_cannot_be_relabelled_as_human_gold(self):
+>       source=json.loads((ROOT/'data/eval/w11_scan_sources.json').read_text('utf-8'))['sources'][0]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w11_scan_provenance.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/eval/w11_scan_sources.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\data\\eval\\w11_scan_sources.json'
+
+C:\Program Files\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_____ ScanProvenanceTests.test_outside_page_signature_boxes_are_rejected ______
+
+self = <test_w11_scan_provenance.ScanProvenanceTests testMethod=test_outside_page_signature_boxes_are_rejected>
+
+    def test_outside_page_signature_boxes_are_rejected(self):
+>       source=json.loads((ROOT/'data/eval/w11_scan_sources.json').read_text('utf-8'))['sources'][0]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w11_scan_provenance.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/eval/w11_scan_sources.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\data\\eval\\w11_scan_sources.json'
+
+C:\Program Files\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ StandardTermsCoverageTests.test_mismatched_originals_are_rejected_before_labeling _
+
+self = <test_w11_standard_terms.StandardTermsCoverageTests testMethod=test_mismatched_originals_are_rejected_before_labeling>
+
+    def test_mismatched_originals_are_rejected_before_labeling(self):
+>       original = json.loads((Path(__file__).resolve().parents[1]/'data/eval/w11_version_pairs.json').read_text('utf-8'))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w11_standard_terms.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/eval/w11_version_pairs.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\data\\eval\\w11_version_pairs.json'
+
+C:\Program Files\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ StandardTermsCoverageTests.test_substantive_revisions_preserve_the_original_24_cases _
+
+self = <test_w11_standard_terms.StandardTermsCoverageTests testMethod=test_substantive_revisions_preserve_the_original_24_cases>
+
+    def test_substantive_revisions_preserve_the_original_24_cases(self):
+>       original = json.loads((Path(__file__).resolve().parents[1]/'data/eval/w11_version_pairs.json').read_text('utf-8'))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w11_standard_terms.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Program Files\Python311\Lib\pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/eval/w11_version_pairs.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\data\\eval\\w11_version_pairs.json'
+
+C:\Program Files\Python311\Lib\pathlib.py:1044: FileNotFoundError
+_ W4IndexTests.test_http_health_stays_responsive_during_real_cold_worker_build _
+
+self = <test_w4_index.W4IndexTests testMethod=test_http_health_stays_responsive_during_real_cold_worker_build>
+
+    def test_http_health_stays_responsive_during_real_cold_worker_build(self):
+        from fastapi.testclient import TestClient
+        from src.api.app import create_app
+        self.records = [fixture_law("fixture-http-" + str(number),
+            f"测试夹具第{number}条：合同当事人应当按照约定全面履行付款义务，违约责任按照合同处理。")
+            for number in range(300)]
+        self.write()
+        service = ReviewService(self.root)
+        samples, phases, ui_samples = [], set(), {}
+>       with TestClient(create_app(service, with_ui=True, prepare=True)) as client:
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_index.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\api\app.py:61: in create_app
+    return create_workspace_app(service, with_ui=with_ui, prepare=prepare)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\api\workspace.py:343: in create_workspace_app
+    pages = build_workspace(facade, include_human_review=True, human_review_store=human_review_store)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\ui\workspace.py:915: in build_workspace
+    pages[PAGE_PATHS['human-review']] = build_human_review_page(facade, human_review_store)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\ui\human_review.py:13: in build_human_review_page
+    store=store or HumanReviewStore()
+                   ^^^^^^^^^^^^^^^^^^
+src\services\human_review.py:203: in __init__
+    raw = self.dataset_path.read_bytes(); self.dataset_sha = hashlib.sha256(raw).hexdigest()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/eval/w11_version_pairs_complete.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\data\\eval\\w11_version_pairs_complete.json'
+
+C:\Program Files\Python311\Lib\pathlib.py:1044: FileNotFoundError
+___ test_real_nine_page_factory_mounts_upload_info_without_preparing_index ____
+
+    def test_real_nine_page_factory_mounts_upload_info_without_preparing_index():
+        service = ReviewService()
+        with patch.object(service, "start_preparation") as start:
+>           app = create_workspace_app(service, database=Database(), with_ui=True, prepare=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w4_repairs.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\api\workspace.py:343: in create_workspace_app
+    pages = build_workspace(facade, include_human_review=True, human_review_store=human_review_store)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\ui\workspace.py:915: in build_workspace
+    pages[PAGE_PATHS['human-review']] = build_human_review_page(facade, human_review_store)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\ui\human_review.py:13: in build_human_review_page
+    store=store or HumanReviewStore()
+                   ^^^^^^^^^^^^^^^^^^
+src\services\human_review.py:203: in __init__
+    raw = self.dataset_path.read_bytes(); self.dataset_sha = hashlib.sha256(raw).hexdigest()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/eval/w11_version_pairs_complete.json')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\data\\eval\\w11_version_pairs_complete.json'
+
+C:\Program Files\Python311\Lib\pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ===========================
+SUBFAILED(index_root=WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/raw')) tests/test_rag.py::RagTests::test_raw_root_and_children_are_rejected_before_any_write
+SUBFAILED(index_root=WindowsPath('C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/project/data/raw/forbidden-rag-test')) tests/test_rag.py::RagTests::test_raw_root_and_children_are_rejected_before_any_write
+FAILED tests/test_w11_scan_provenance.py::ScanProvenanceTests::test_ai_proposals_cannot_be_relabelled_as_human_gold
+FAILED tests/test_w11_scan_provenance.py::ScanProvenanceTests::test_outside_page_signature_boxes_are_rejected
+FAILED tests/test_w11_standard_terms.py::StandardTermsCoverageTests::test_mismatched_originals_are_rejected_before_labeling
+FAILED tests/test_w11_standard_terms.py::StandardTermsCoverageTests::test_substantive_revisions_preserve_the_original_24_cases
+FAILED tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build
+FAILED tests/test_w4_repairs.py::test_real_nine_page_factory_mounts_upload_info_without_preparing_index
+8 failed, 1374 passed, 266 subtests passed in 201.27s (0:03:21)

@@ -1,0 +1,23 @@
+
+=================================== ERRORS ====================================
+_________ ERROR collecting docs/reports/evidence/W34/verification.py __________
+docs\reports\evidence\W34\verification.py:14: in <module>
+    RULE = {key: ingest.gate.json_file(ingest.RULE)[key] for key in ingest.RULE_FIELDS}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+docs\reports\evidence\W34\verification.py:14: in <dictcomp>
+    RULE = {key: ingest.gate.json_file(ingest.RULE)[key] for key in ingest.RULE_FIELDS}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts\w28_retrieval_gate.py:47: in json_file
+    return json.loads(path.read_bytes())
+                      ^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1050: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python311\Lib\pathlib.py:1044: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project\\docs\\plans\\w34_s4_domain_rule_20261114.json'
+=========================== short test summary info ===========================
+ERROR docs/reports/evidence/W34/verification.py - FileNotFoundError: [Errno 2...
+!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 22.88s

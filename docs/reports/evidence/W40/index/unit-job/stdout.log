@@ -1,0 +1,162 @@
+.F........F.FF......................                            [100%]
+================================== FAILURES ===================================
+__________ test_limit_counts_eligible_records_and_inclusive_boundary __________
+
+tmp_path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_limit_counts_eligible_rec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025C9B11EB10>
+
+    def test_limit_counts_eligible_records_and_inclusive_boundary(tmp_path,monkeypatch):
+        laws,indexes=fixture(tmp_path,monkeypatch,2)
+        rejected=fixture_law('w40-explicit-unsupported');rejected['source']['dataset']='CCL-DRR'
+        with laws.open('a',encoding='utf-8') as stream:stream.write(json.dumps(rejected,ensure_ascii=False)+'\n')
+>       manifest=rag.build_index(laws,indexes,'2026-11-17',max_documents=2,batch_size=1)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w40_index_guard.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\rag\index.py:324: in build_index
+    client = _client(directory / "chroma")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\rag\index.py:281: in _client
+    path=_native_persist_path(path), settings=Settings(anonymized_telemetry=False),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_limit_counts_eligible_rec0/indexes/snapshot-9a475a3213a39ad70d0d36f5/chroma')
+
+    def _native_persist_path(path: Path) -> str:
+        """Avoid Windows native HNSW's failure to persist under Unicode paths.
+    
+        SQLite accepts Unicode absolute paths but the bundled native HNSW writer
+        can silently omit binary files there. An ASCII relative path works under
+        the same physical Unicode project directory. Never globally change cwd:
+        concurrent graph nodes and file readers must retain a stable directory.
+        """
+        path = path.resolve()
+        if os.name != "nt":
+            return str(path)
+        if Path.cwd().resolve() != ROOT:
+>           raise ValueError("Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。")
+E           ValueError: Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。
+
+src\rag\index.py:272: ValueError
+_________ test_default_batch_and_verified_existing_snapshot_above_cap _________
+
+tmp_path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_default_batch_and_verifie0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025CB50DA010>
+
+    def test_default_batch_and_verified_existing_snapshot_above_cap(tmp_path,monkeypatch):
+        laws,indexes=fixture(tmp_path,monkeypatch)
+>       built=rag.build_index(laws,indexes,'2026-11-17',max_documents=3)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w40_index_guard.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\rag\index.py:324: in build_index
+    client = _client(directory / "chroma")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\rag\index.py:281: in _client
+    path=_native_persist_path(path), settings=Settings(anonymized_telemetry=False),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_default_batch_and_verifie0/indexes/snapshot-ea32f450960c8b9e2e7b041e/chroma')
+
+    def _native_persist_path(path: Path) -> str:
+        """Avoid Windows native HNSW's failure to persist under Unicode paths.
+    
+        SQLite accepts Unicode absolute paths but the bundled native HNSW writer
+        can silently omit binary files there. An ASCII relative path works under
+        the same physical Unicode project directory. Never globally change cwd:
+        concurrent graph nodes and file readers must retain a stable directory.
+        """
+        path = path.resolve()
+        if os.name != "nt":
+            return str(path)
+        if Path.cwd().resolve() != ROOT:
+>           raise ValueError("Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。")
+E           ValueError: Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。
+
+src\rag\index.py:272: ValueError
+__________ test_explicit_disable_only_uses_a_tiny_synthetic_fixture ___________
+
+tmp_path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_explicit_disable_only_use0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025C8251ED50>
+
+    def test_explicit_disable_only_uses_a_tiny_synthetic_fixture(tmp_path,monkeypatch):
+        laws,indexes=fixture(tmp_path,monkeypatch)
+>       assert rag.build_index(laws,indexes,'2026-11-17',max_documents=None)['indexed_count']==3
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w40_index_guard.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\rag\index.py:324: in build_index
+    client = _client(directory / "chroma")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\rag\index.py:281: in _client
+    path=_native_persist_path(path), settings=Settings(anonymized_telemetry=False),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_explicit_disable_only_use0/indexes/snapshot-ea32f450960c8b9e2e7b041e/chroma')
+
+    def _native_persist_path(path: Path) -> str:
+        """Avoid Windows native HNSW's failure to persist under Unicode paths.
+    
+        SQLite accepts Unicode absolute paths but the bundled native HNSW writer
+        can silently omit binary files there. An ASCII relative path works under
+        the same physical Unicode project directory. Never globally change cwd:
+        concurrent graph nodes and file readers must retain a stable directory.
+        """
+        path = path.resolve()
+        if os.name != "nt":
+            return str(path)
+        if Path.cwd().resolve() != ROOT:
+>           raise ValueError("Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。")
+E           ValueError: Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。
+
+src\rag\index.py:272: ValueError
+__________________ test_incremental_growth_cannot_bypass_cap __________________
+
+tmp_path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_incremental_growth_cannot0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025C9B15B650>
+
+    def test_incremental_growth_cannot_bypass_cap(tmp_path,monkeypatch):
+        laws,indexes=fixture(tmp_path,monkeypatch,2)
+>       original=rag.build_index(laws,indexes,'2026-11-17',max_documents=2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_w40_index_guard.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\rag\index.py:324: in build_index
+    client = _client(directory / "chroma")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\rag\index.py:281: in _client
+    path=_native_persist_path(path), settings=Settings(anonymized_telemetry=False),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/MrMW/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_incremental_growth_cannot0/indexes/snapshot-9a475a3213a39ad70d0d36f5/chroma')
+
+    def _native_persist_path(path: Path) -> str:
+        """Avoid Windows native HNSW's failure to persist under Unicode paths.
+    
+        SQLite accepts Unicode absolute paths but the bundled native HNSW writer
+        can silently omit binary files there. An ASCII relative path works under
+        the same physical Unicode project directory. Never globally change cwd:
+        concurrent graph nodes and file readers must retain a stable directory.
+        """
+        path = path.resolve()
+        if os.name != "nt":
+            return str(path)
+        if Path.cwd().resolve() != ROOT:
+>           raise ValueError("Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。")
+E           ValueError: Windows Chroma 索引请从项目根目录运行，需使用 ASCII 相对持久化路径。
+
+src\rag\index.py:272: ValueError
+=========================== short test summary info ===========================
+FAILED tests/test_w40_index_guard.py::test_limit_counts_eligible_records_and_inclusive_boundary
+FAILED tests/test_w40_index_guard.py::test_default_batch_and_verified_existing_snapshot_above_cap
+FAILED tests/test_w40_index_guard.py::test_explicit_disable_only_uses_a_tiny_synthetic_fixture
+FAILED tests/test_w40_index_guard.py::test_incremental_growth_cannot_bypass_cap
+4 failed, 32 passed, 9 subtests passed in 25.21s

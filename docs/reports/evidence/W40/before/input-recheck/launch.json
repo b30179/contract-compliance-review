@@ -1,0 +1,26 @@
+{
+  "pid": 27440,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\before\\input-recheck",
+    "--cwd",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\project",
+    "job",
+    "--",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w11_scan_provenance.py::ScanProvenanceTests::test_ai_proposals_cannot_be_relabelled_as_human_gold",
+    "tests/test_w11_scan_provenance.py::ScanProvenanceTests::test_outside_page_signature_boxes_are_rejected",
+    "tests/test_w11_standard_terms.py::StandardTermsCoverageTests::test_mismatched_originals_are_rejected_before_labeling",
+    "tests/test_w11_standard_terms.py::StandardTermsCoverageTests::test_substantive_revisions_preserve_the_original_24_cases",
+    "tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build",
+    "tests/test_w4_repairs.py::test_real_nine_page_factory_mounts_upload_info_without_preparing_index"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

@@ -17,6 +17,7 @@ from src.agents.risk_state import (
 )
 from src.agents.rule_basis import advisory_basis, basis_text, context_evidence_lines, finding_basis
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
+from src.api.account import IDENTITY_HTML, IDENTITY_JS
 
 configure_runtime()
 
@@ -347,9 +348,15 @@ def check_connectivity() -> dict[str, Any]:
                                               result.get("errors"))}
 
 
+def mount_identity_bar():
+    """Read the existing cookie session through the same-origin identity API."""
+    return gr.HTML(IDENTITY_HTML, js_on_load=IDENTITY_JS, elem_id="workspace-identity", elem_classes="od-html")
+
+
 def build_ui(service: ReviewService) -> gr.Blocks:
     with gr.Blocks(analytics_enabled=False, title="合同合规审查系统", fill_width=True) as app:
         with gr.Column(elem_classes="workspace"):
+            mount_identity_bar()
             gr.Markdown("合同合规审查 / CONTRACT REVIEW", elem_classes="eyebrow")
             gr.Markdown("# 合同合规审查\n上传合同，查看可追溯的条款信号与复核建议。", elem_classes="page-heading")
             ready = gr.Markdown(readiness_markdown(service.readiness()), elem_id="review-readiness", elem_classes="readiness-card")

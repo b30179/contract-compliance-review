@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w40-bbmtjafl\ui-project\scripts\w40_corpus_alignment.py", line 209, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w40-bbmtjafl\ui-project\scripts\w40_corpus_alignment.py", line 206, in main
+    else:measure(args.snapshot,args.mode,args.out)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w40-bbmtjafl\ui-project\scripts\w40_corpus_alignment.py", line 119, in measure
+    laws,indexes=PATHS[snapshot];gold=gate.validated_gold(gate.EVIDENCE/'gold.json')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w40-bbmtjafl\ui-project\scripts\w28_retrieval_gate.py", line 247, in validated_gold
+    gold = json_file(path)
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w40-bbmtjafl\ui-project\scripts\w28_retrieval_gate.py", line 47, in json_file
+    return json.loads(path.read_bytes())
+                      ^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\ui-project\\docs\\reports\\evidence\\W28\\retrieval_gate_20261110\\gold.json'

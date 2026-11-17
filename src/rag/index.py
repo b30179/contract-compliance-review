@@ -282,10 +282,20 @@ def _client(path: Path):
     )
 
 
-def build_index(laws_path: Path, index_root: Path, as_of: str, *, batch_size: int = 128) -> dict:
-    """Build/reuse a fingerprinted persistent snapshot; never edit raw sources."""
-    if not isinstance(batch_size, int) or isinstance(batch_size, bool) or not 1 <= batch_size <= 128:
-        raise ValueError("索引写入批量须为 1 到 128 的整数。")
+def build_index(laws_path: Path, index_root: Path, as_of: str, *, batch_size: int = 64,
+                max_documents: int | None = 20_000) -> dict:
+    """Reuse verified snapshots; bound new builds before any native writes.
+
+    The cap counts the complete eligible target, including incremental/resumed
+    builds. Existing verified indexes remain readable. Explicit programmatic
+    max_documents=None disables this preflight cap; it does not raise batch size
+    or establish that larger indexes are safe on the current machine.
+    """
+    if not isinstance(batch_size, int) or isinstance(batch_size, bool) or not 1 <= batch_size <= 64:
+        raise ValueError("索引写入批量须为 1 到 64 的整数。")
+    if max_documents is not None and (not isinstance(max_documents, int)
+            or isinstance(max_documents, bool) or max_documents < 1):
+        raise ValueError("索引总量上限须为正整数，或显式使用 None 关闭。")
     laws_path = Path(laws_path).resolve()
     directory, spec = _snapshot(laws_path, index_root, as_of)
     manifest_path = directory / "manifest.json"
@@ -298,6 +308,12 @@ def build_index(laws_path: Path, index_root: Path, as_of: str, *, batch_size: in
     if legacy is not None:
         return legacy
 
+    eligible_count = len(spec["record_hashes"])
+    if max_documents is not None and eligible_count > max_documents:
+        raise ValueError(
+            f"索引构建拒绝：合格记录 {eligible_count} 条超过总量上限 {max_documents} 条；"
+            "请显式准备不超过上限的分片后分别构建。尚未创建快照或打开原生索引。"
+        )
     directory.mkdir(parents=True, exist_ok=True)
     previous_hashes, incremental_from = ({}, None)
     resume_partial = (directory / "chroma").exists()
@@ -390,8 +406,8 @@ def build_index(laws_path: Path, index_root: Path, as_of: str, *, batch_size: in
         # Also recover an interrupted clone/build that has no complete manifest:
         # previous_hashes is unknown there, but its actual collection still has old IDs.
         removed_ids = list(set(collection.get(include=[])["ids"]) - accepted_ids)
-        for offset in range(0, len(removed_ids), 128):
-            collection.delete(ids=removed_ids[offset:offset + 128])
+        for offset in range(0, len(removed_ids), batch_size):
+            collection.delete(ids=removed_ids[offset:offset + batch_size])
         indexed_count = collection.count()
         if indexed_count != len(accepted_ids):
             raise ValueError("构建索引实际条数与合格记录数不一致。")

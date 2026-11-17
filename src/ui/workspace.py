@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from contextlib import contextmanager
 from html import escape
 from inspect import signature
 import base64
@@ -11,7 +12,7 @@ from urllib.parse import quote, urlencode
 
 import gradio as gr
 
-from src.ui.app import collaboration_view, report_layers, report_view
+from src.ui.app import collaboration_view, mount_identity_bar, report_layers, report_view
 from src.ui.layout import NAVIGATION, design_shell
 from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
 from src.agents.risk_state import (
@@ -369,8 +370,11 @@ def _current(facade, request):
     return _invoke(facade, "get_review", request, selected) if selected else _invoke(facade, "latest_review", request)
 
 
+@contextmanager
 def _blocks(title):
-    return gr.Blocks(analytics_enabled=False, title=title + "｜合同合规审查系统", fill_width=True)
+    with gr.Blocks(analytics_enabled=False, title=title + "｜合同合规审查系统", fill_width=True) as page:
+        mount_identity_bar()
+        yield page
 
 
 def build_workspace(facade, *, include_human_review=False, human_review_store=None) -> dict[str, gr.Blocks]:
@@ -774,8 +778,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                 confirm_delete = gr.Checkbox(label="确认删除所选合同的业务归档（不删除原文件）", value=False, elem_id="library-delete-confirm")
                                 delete = gr.Button("删除所选归档", variant="stop", size="sm", scale=0, elem_id="library-delete")
                             operation = gr.HTML(elem_id="library-operation", elem_classes="od-html")
-                with gr.Tab("账户与认领", id="account"):
+                with gr.Tab("登录/注册", id="account"):
                     gr.HTML(auth_forms(), elem_id="workspace-auth-forms", elem_classes="od-html")
+                    gr.HTML('<a href="/account" class="btn btn-secondary">打开独立账户页</a>', elem_classes="od-html")
+                with gr.Tab("认领匿名记录", id="claim"):
                     with gr.Column(elem_classes="od-panel"):
                         gr.Markdown("## 认领本浏览器的匿名记录\n登录后可以把当前匿名会话的记录转到本人账户。")
                         claim_confirm = gr.Checkbox(label="确认将当前匿名会话记录认领到已登录账户", value=False, elem_id="library-claim-confirm")
@@ -912,7 +918,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
     pages[PAGE_PATHS["obligation"]] = page
     if include_human_review:
         from src.ui.human_review import build_human_review_page
-        pages[PAGE_PATHS['human-review']] = build_human_review_page(facade, human_review_store)
+        page = build_human_review_page(facade, human_review_store)
+        with page:
+            mount_identity_bar()
+        pages[PAGE_PATHS['human-review']] = page
     return pages
 
 

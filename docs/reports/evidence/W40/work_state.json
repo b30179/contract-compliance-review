@@ -1,0 +1,41 @@
+{
+  "phase": "W40 implementation and required measurements complete; literal G3 not passed",
+  "external_root": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl",
+  "baseline_project": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl/project",
+  "ui_project": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl/ui-project",
+  "accepted_baseline_receipt": "before/pytest-r3/command.json",
+  "baseline_pytest": {
+    "passed": 1380,
+    "subtests": 268,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "xpass": 0
+  },
+  "baseline_summary": "1380 passed, 268 subtests passed in 199.20s (0:03:19)",
+  "number_gate": {
+    "active_checks": 41,
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "UI_unit_receipt": "ui/unit-tests-r3/command.json",
+  "successful_UI_evidence": "ui/e2e_20261117T190935-c3106a31/checks.json",
+  "current_UI_job": null,
+  "frozen_baseline_taken_before_tests": true,
+  "G3_literal_cannot_be_claimed_passed": "preexisting SQLite drift; index.py is protected but explicitly authorized for gate change; do not reset old baseline or edit original data/runtime",
+  "remaining": [
+    "authorized local commit and postcommit status; final commit/status are returned to user"
+  ],
+  "unrelated_untracked_entries_preserved": 8,
+  "current_project": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\current-project",
+  "final_regression_receipt": "after/pytest/command.json",
+  "final_regression_summary": "1398 passed, 268 subtests passed in 266.16s (0:04:26)",
+  "UI_screenshots": 10,
+  "corpus_receipt": "corpus_alignment.json",
+  "index_guard_receipt": "index_guard.json",
+  "record_type": "precommit delivery snapshot",
+  "new_commits_created_at_snapshot": false
+}

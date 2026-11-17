@@ -1,0 +1,1272 @@
+{
+  "primary_files": [
+    {
+      "path": "src/api/account.py",
+      "line": 52,
+      "purpose": "完整/account入口、兼容旧路径，共享身份条与原auth_forms；保留维护处理器"
+    },
+    {
+      "path": "src/ui/app.py",
+      "line": 351,
+      "purpose": "Gradio顶栏挂载同源Cookie身份；复用共享HTML/JS"
+    },
+    {
+      "path": "src/ui/workspace.py",
+      "line": 374,
+      "purpose": "原生页统一挂载身份条，拆账户/认领页签，补人工复核页"
+    },
+    {
+      "path": "src/rag/index.py",
+      "line": 285,
+      "purpose": "仅构建函数：默认20000/64，超量原生打开前拒绝，保留既有快照复用"
+    },
+    {
+      "path": "README.md",
+      "line": 1,
+      "purpose": "保留原标题及8个H2，更新运行、七功能、快照与负结果"
+    },
+    {
+      "path": "docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md",
+      "line": 1,
+      "purpose": "新建8节自足附录，串联历史、判据、证据、三套单位、复现与缺口"
+    },
+    {
+      "path": "docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md",
+      "line": 97,
+      "purpose": "W40 §8.5明确额外授权：只清当前文本1处明文，不改历史"
+    },
+    {
+      "path": "docs/reports/W40_report.md",
+      "line": 1,
+      "purpose": "本轮12项回报；不把未过G3改写为通过"
+    },
+    {
+      "path": "scripts/w40_audit.py",
+      "line": 1,
+      "purpose": "重算保护面、源AST、9项门禁与差异表，保留原字面失败"
+    },
+    {
+      "path": "scripts/w40_corpus_alignment.py",
+      "line": 1,
+      "purpose": "原eligible_law盘点与冻结题对检索，记录每对覆盖/位次与补证线索"
+    },
+    {
+      "path": "scripts/w40_index_guard_probe.py",
+      "line": 1,
+      "purpose": "真实20,000新分片及20,001拒绝的OS资源实测"
+    },
+    {
+      "path": "scripts/w40_prepare_validation.py",
+      "line": 1,
+      "purpose": "按初始Git快照导出外部源/物理索引与夹具，支持current叠加；避免原data/runtime写入"
+    },
+    {
+      "path": "scripts/w40_reproduce.py",
+      "line": 1,
+      "purpose": "组合顺序调度已分别实跑负载；新增入口仅语法/CLI检查，不冒充再跑整轮"
+    },
+    {
+      "path": "scripts/w40_run_measurements.py",
+      "line": 1,
+      "purpose": "两快照三模式逐个进程执行，避免多个大任务并行"
+    },
+    {
+      "path": "scripts/w40_ui_acceptance.py",
+      "line": 1,
+      "purpose": "复用W31独占MySQL生命周期，真实Chrome做注册/认领/登录/续期/隔离/离线"
+    },
+    {
+      "path": "scripts/w40_write_docs.py",
+      "line": 1,
+      "purpose": "从原件和W40收据生成README/8节附录，缺项保持pending"
+    },
+    {
+      "path": "scripts/w40_write_report.py",
+      "line": 1,
+      "purpose": "从收据生成此12项报告与逐文件变更清单"
+    },
+    {
+      "path": "tests/test_w40_auth_ui.py",
+      "line": 1,
+      "purpose": "真实现有Cookie/API与10页身份组件验证"
+    },
+    {
+      "path": "tests/test_w40_index_guard.py",
+      "line": 1,
+      "purpose": "原生打开前拒绝、可入库计数、边界/类型/复用/增量/部分恢复/显式关闭验证"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/reports/evidence/W40/.gitattributes",
+      "line": 1,
+      "purpose": "W40原始日志按字节归档，保留CRLF；仅本目录禁文本转换/原始日志空白检查"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/numbers/command.json",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/numbers/launch.json",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/numbers/network.jsonl",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/numbers/running.json",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/numbers/stdout.log",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/numbers/supervisor.log",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/pytest/command.json",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/pytest/launch.json",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/pytest/network.jsonl",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/pytest/running.json",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/pytest/stdout.log",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/after/pytest/supervisor.log",
+      "line": 1,
+      "purpose": "最终指定回归/数字守门原始命令与日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/archive_verify.py",
+      "line": 1,
+      "purpose": "校验文档/敏感模式、生成raw字节manifest、逐暂存blob比对与白名单检查"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/guard-probe/writes.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/input-recheck/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/input-recheck/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/input-recheck/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/input-recheck/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/input-recheck/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/input-recheck/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/numbers/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/numbers/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/numbers/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/numbers/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/numbers/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/numbers/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r2/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r2/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r2/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r2/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r2/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r2/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r3/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r3/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r3/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r3/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r3/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/pytest-r3/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/raw-path-recheck/command.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/raw-path-recheck/launch.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/raw-path-recheck/network.jsonl",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/raw-path-recheck/running.json",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/raw-path-recheck/stdout.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/before/raw-path-recheck/supervisor.log",
+      "line": 1,
+      "purpose": "原始基线/前置探针及失败原件"
+    },
+    {
+      "path": "docs/reports/evidence/W40/bootstrap.py",
+      "line": 1,
+      "purpose": "所有测试前冻结240原始字节、六源SHA、历史树与初始状态，拒绝覆盖start"
+    },
+    {
+      "path": "docs/reports/evidence/W40/boundaries.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/checks.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job/launch.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job/supervisor.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job-r2/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job-r2/launch.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job-r2/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job-r2/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job-r2/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/default-lexical-job-r2/supervisor.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-lexical-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-lexical-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-lexical-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-lexical-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-lexical.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior_law-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior_law-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior_law-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior_law-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/default-prior_law.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/inventory-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/inventory-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/inventory-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/inventory-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/inventory.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-lexical-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-lexical-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-lexical-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-lexical-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-lexical.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior_law-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior_law-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior_law-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior_law-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/r5-prior_law.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final-sequence-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final-sequence-job/launch.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final-sequence-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final-sequence-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final-sequence-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final-sequence-job/supervisor.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory-job/command.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory-job/launch.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory-job/network.jsonl",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory-job/running.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory-job/stdout.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory-job/supervisor.log",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory.json",
+      "line": 1,
+      "purpose": "语料选择/两快照三模式明细及失败预备日志"
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus_alignment.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/credential_cleanup.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/current_copy.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/differences.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/doc_validation.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/execution_inventory.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/file_changes.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/final_manifest.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/honesty.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/resource-job/command.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/resource-job/launch.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/resource-job/network.jsonl",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/resource-job/running.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/resource-job/stdout.log",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/resource-job/supervisor.log",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job/command.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job/launch.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job/network.jsonl",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job/running.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job/stdout.log",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job/supervisor.log",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job-r2/command.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job-r2/launch.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job-r2/network.jsonl",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job-r2/running.json",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job-r2/stdout.log",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index/unit-job-r2/supervisor.log",
+      "line": 1,
+      "purpose": "索引边界单测或资源原始记录"
+    },
+    {
+      "path": "docs/reports/evidence/W40/index_guard.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/network_bootstrap/sitecustomize.py",
+      "line": 1,
+      "purpose": "仅本轮子进程：阻止外部网络及原data/runtime/冻结证据写入，保留审计"
+    },
+    {
+      "path": "docs/reports/evidence/W40/plan.md",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/preparation_issues.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/runner.py",
+      "line": 1,
+      "purpose": "nohup后台执行、OS进程峰值/网络/源摘要监督，禁止原根直接pytest"
+    },
+    {
+      "path": "docs/reports/evidence/W40/staged_verification.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/staged_whitespace_initial.stdout.txt",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/start.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/00-guest-header.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/checks.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/failure.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/mysql.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/requests.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/server_configuration.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/server_memory.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T184746-6187a9af/service.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/00-guest-header.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/01-guest-report.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/02-account-entry.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/03-registered-header.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/04-auth-tab.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/05-claim-tab.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/06-login-restored.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/07-account-compatibility.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/08-offline-report.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/checks.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/mysql.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/requests.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/server_configuration.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/server_memory.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T185137-f8a2270c/service.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/00-guest-header.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/01-guest-report.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/02-account-entry.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/03-registered-header.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/04-auth-tab.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/05-claim-tab.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/06-login-restored.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/07-account-compatibility.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/08-human-review-identity.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/09-offline-report.png",
+      "line": null,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/mysql.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/requests.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/server_configuration.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/server_memory.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/service.txt",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run/command.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run/launch.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run/network.jsonl",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run/running.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run/stdout.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run/supervisor.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r2/command.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r2/launch.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r2/network.jsonl",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r2/running.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r2/stdout.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r2/supervisor.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r3/command.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r3/launch.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r3/network.jsonl",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r3/running.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r3/stdout.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/mysql-run-r3/supervisor.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests/command.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests/launch.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests/network.jsonl",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests/running.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests/stdout.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests/supervisor.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r2/command.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r2/launch.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r2/network.jsonl",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r2/running.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r2/stdout.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r2/supervisor.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r3/command.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r3/launch.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r3/network.jsonl",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r3/running.json",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r3/stdout.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui/unit-tests-r3/supervisor.log",
+      "line": 1,
+      "purpose": "真实MySQL/浏览器或界面单测证据，含失败探针"
+    },
+    {
+      "path": "docs/reports/evidence/W40/ui_index.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/validation_copy.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    },
+    {
+      "path": "docs/reports/evidence/W40/validation_source_binding.json",
+      "line": 1,
+      "purpose": "说明Git导出换行差异，原始冻结SHA与副本代码等价性分开记账"
+    },
+    {
+      "path": "docs/reports/evidence/W40/work_state.json",
+      "line": 1,
+      "purpose": "审计守卫/计划/派生汇总/字节证明；不能替代原始测试输出"
+    }
+  ],
+  "self_reference": "本清单、报告、最终manifest的完整路径/哈希以final_manifest.json为准；manifest不包含自身摘要"
+}

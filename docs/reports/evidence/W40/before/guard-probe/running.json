@@ -1,0 +1,14 @@
+{
+  "pid": 11400,
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-c",
+    "from pathlib import Path; from src.runtime import ROOT; p=Path(r'D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w40-forbidden-probe'); assert not p.exists(); denied=False; exec('try:\\n p.write_text(\\'blocked\\')\\nexcept PermissionError:\\n denied=True'); assert denied and not p.exists(); print('external_root='+str(ROOT)); print('original_write_denied=True; original_probe_absent=True')"
+  ],
+  "memory_at_start": {
+    "total_bytes": 17047195648,
+    "available_bytes": 6186020864,
+    "load_percent": 63
+  }
+}

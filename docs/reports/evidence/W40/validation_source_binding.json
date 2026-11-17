@@ -1,0 +1,1240 @@
+{
+  "before": {
+    "receipt": "before/pytest-r3/command.json",
+    "file_count": 76,
+    "raw_equal_count": 13,
+    "raw_different_count": 63,
+    "all_canonical_equal": true,
+    "all_python_AST_equal": true,
+    "files": [
+      {
+        "path": "src/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/clause_extractor.py",
+        "original_sha256": "c1f4e249c088c552290aed087533c828a1b085224ae0d250c3e8985aef580192",
+        "tested_sha256": "1332197ed8d4358f54a1d5d248847900eceacc8490891639e061847e7365d198",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/compliance_checker.py",
+        "original_sha256": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9",
+        "tested_sha256": "373ca9aa94068fd48c58bbda94ae2e44708e4d4e6fd19bb7cf6c73b0b34240b0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/obligation_candidates.py",
+        "original_sha256": "78c96b7bc3c25635ce158c1860633d0d3ebfe19f48f5aace8b002d3bbf15723d",
+        "tested_sha256": "fb1920b20067f3560bdc5d5fa9440ecbd89818b2dfbb157b5ce55e45e4ba5c6f",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/replay.py",
+        "original_sha256": "42ba515381a4b4a2331442dc2f156c97b798a8277b0287905a0559bd8b698715",
+        "tested_sha256": "50e2c30ad37cedca5dcd148033ea29f771632a40f25c3db068df8ee45f6c0e20",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/report_generator.py",
+        "original_sha256": "d3f9047ab418e9dc1b0938873aae853e62a45a92e2a7d4dd40f25da4fa2804a6",
+        "tested_sha256": "691d4fd85e3e463aa5f0bdbacb5b80116e1c0b1048c43ac546592f25c8a8ad0d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/risk_state.py",
+        "original_sha256": "aea7e2d526dd8c19ac7d1baf7a28f3eea89859bc5137e587dfa8c98c53e0358c",
+        "tested_sha256": "c2b7e05581efc6535cb985df5cc97ab64539621451b97fcbe473617d07ee3c5d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/rule_basis.py",
+        "original_sha256": "26ae47488304ed0be2be4edabd5a8655c646b5f458b152515128fa443fcaf86b",
+        "tested_sha256": "302d79ff99716011496e68d922785344189cd51006759aeedaac51b18fdbffd4",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/rule_statute_basis.py",
+        "original_sha256": "dfa67f56c6313261d0631997f7e65d0082bf67b17bbd1a57c49254cdc31fddcb",
+        "tested_sha256": "94a08e0eef46767f5f4d6181aead37ca1c0d895ab86fbb29102186c7e3db4686",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/scenario.py",
+        "original_sha256": "d712b62123740a5e0609d038da876fb603b9526f139004f29535530d5a07dfcb",
+        "tested_sha256": "fc230bb9506b90f4bff0055e276d195bbb5fa76a53b39408c750f226f95a0f10",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/state.py",
+        "original_sha256": "c06655764906cc6a100cd3a460e032e0f56914cb22867c86138825aeb802e94e",
+        "tested_sha256": "fce1eda40231c657879c00a90d8c64443e05a9015c173677e91ae32d0490b699",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/supervisor.py",
+        "original_sha256": "39883b5b993f55627aa6150fccb11732f9589b9f4f129b1d8265fa2c76084a8c",
+        "tested_sha256": "b59d1a2b970cbc91c1bb68da8408f89127a37b5e0be3b3df37fbcd6c27a64e4e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/template_blank.py",
+        "original_sha256": "3aecf3372ca709ed2cf6d16ca346bd4a80060315cc8a727ac746e88f5c1cd15a",
+        "tested_sha256": "261b5826cf6df2e07adf861b9534b422b1c16e8864181d8b02816ac45965b929",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/account.py",
+        "original_sha256": "cc2be0ee091f5fda05c6958147eaf68e37dbe75187c2c8ce1590a406f4a756c3",
+        "tested_sha256": "5594c8ce1d5a1cbe958c5bff6db4d1bf3965ae12a32350c62852fbf9b07db4ba",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/app.py",
+        "original_sha256": "8cafb3a835a55362aeec736c89168a6bab2411f6bf53d056c06adeb13756f045",
+        "tested_sha256": "8cafb3a835a55362aeec736c89168a6bab2411f6bf53d056c06adeb13756f045",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/routes.py",
+        "original_sha256": "a33f01e9fefe9c3c495a3d9a770fd3b2e510cf05be82436c8c4d1b77c02b645c",
+        "tested_sha256": "67d112d534f74295911a62c2031952b46bd4621376b75737b5749486a4e274d3",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/workspace.py",
+        "original_sha256": "122509f8f27d100691ea53a0874cc9dc87dd0174cc50379412318dd9ea360c58",
+        "tested_sha256": "122509f8f27d100691ea53a0874cc9dc87dd0174cc50379412318dd9ea360c58",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/__init__.py",
+        "original_sha256": "33280704a69829315875fc685ef8e79a4395dfd0cc8133d0f01d1bde8fba6de2",
+        "tested_sha256": "d19d6b027a02d2e0e2f7fdb5dca06a56bc008347759770dfbb57494daec4e77a",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/models.py",
+        "original_sha256": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+        "tested_sha256": "839cf8d0de62ced4e085567c9d0c71d249ee3f9a37c2a0dd69ddc2fa6b8b0db5",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/security.py",
+        "original_sha256": "04ff4e8bcf6441efc583ba5c66400e0c296fb90e77720f254e40cdb8b938a823",
+        "tested_sha256": "d2e17453c0f1b3d137aaafbb7e183fe337ab283decfcc5ccd581340b0c9eedf2",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/service.py",
+        "original_sha256": "0091fc99761e394205e70bd396bee80116990e3f388f9a41cdb84727a37845ec",
+        "tested_sha256": "cad75ad96fe3b30a4f380a26782b8c3dd11baf3325b8839a843ffdd35c54a705",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/chinese_contracts.py",
+        "original_sha256": "157f9f6bce31bf78672495927c84eb23bf971878a57bd8d4f7f3d1b0b310bed4",
+        "tested_sha256": "4b5dbbaeff602d0ca22a38f82f8b2f21bfcf6a25eb11c07c3d346f8b34e7e261",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/documents.py",
+        "original_sha256": "a554aebcab216d04695a7311aa6bb4d3a263303dbf4b2d500467998a55879fa2",
+        "tested_sha256": "a554aebcab216d04695a7311aa6bb4d3a263303dbf4b2d500467998a55879fa2",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_deskew.py",
+        "original_sha256": "300858415ae4f1bd470a3f551f7ea43d8a0f0932abb65926ddcafaafa6a14a91",
+        "tested_sha256": "b466ba34d8f86ec7aaa213b4f6892ac8fce0416924705a76ab2fd994cd1b7fd5",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_layout.py",
+        "original_sha256": "00b37a31ab78161c00ce71d321c1d1336c480d95f02c53601f04c7aff976fed0",
+        "tested_sha256": "23839d3cd81ddc73fcaa565b095fc7ead400445f59d92bfac8741f04d0e01d2e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_runtime.py",
+        "original_sha256": "4ea37b9529e6b2e811899c01d53d5052790cc234b955800f028241e43d3230ef",
+        "tested_sha256": "4ea37b9529e6b2e811899c01d53d5052790cc234b955800f028241e43d3230ef",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_signature.py",
+        "original_sha256": "92c88373e48f5b0f0cb06fb24e75d852f3d64b4198b0a5d687dabd4a8a0654ab",
+        "tested_sha256": "8817383d8e8d05cb1347007b7ac79abf088a9c6cc91630cf846cd8b9a75c4bc6",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_table_order.py",
+        "original_sha256": "5697801e437369f7ad4526f5a3da1da71143155260fa6b63afc3570a1d9979b7",
+        "tested_sha256": "3c1dca3e3f4e5047da5133ce53612d867258c827bb75d1ca3873a13431d6a457",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_tables.py",
+        "original_sha256": "877bf9afd6d8592b83cd472a6297f0f8f7ed615cdff05271820240761001f093",
+        "tested_sha256": "2821c15f05d8881cedf775e12b9603acc711b331629202144f8266315be7e0fd",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_worker.py",
+        "original_sha256": "e61f6b75eb714852a17582c410e0c825549d04a0a51737c478289212fe6557af",
+        "tested_sha256": "c4e85f4f57da9900b2785425703a5121ab262c84737cdd9ac1754122ca22acaa",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/preprocess.py",
+        "original_sha256": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+        "tested_sha256": "b0962eb56715c568e19ee857d8d6517e5972c90a46ac8eccbb8d36bfe69d648c",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/notify/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/notify/mail.py",
+        "original_sha256": "c7789c4f8673e43fc6b23034b471e15c74840d7c085d8926f61b17254d1aaa40",
+        "tested_sha256": "7127610f82bc4a3bdb77514651e71110af57f5987ced1fffcde78cc56f010c2a",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/notify/service.py",
+        "original_sha256": "d46cf85bd400a753bc2823aa0daa6da59f48dd0d1b3071043fbdb408a9b03688",
+        "tested_sha256": "3eab5b3959ea6dc0d852145b38f7f10eb64533f5d9c9106eeb23b66d920e2a3d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ocr/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/__init__.py",
+        "original_sha256": "e1b5977081412505080d12b1ee2680c650c5d4d7a9a9c9131f6f0befaae11b13",
+        "tested_sha256": "3bfb5a9383bf18a4472f6542e89aeb91758a88747c3ed58136936e106ba77f6e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/database.py",
+        "original_sha256": "91303c2d70a23a9095408729a92265bf0f52e3c7aaf7f8d0bf24b0fc3fe11b85",
+        "tested_sha256": "8bfcb20bf009fcb126f78948ff6510c1edae689318ecc0fa15439c78f06a9cc6",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/models.py",
+        "original_sha256": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+        "tested_sha256": "6fb4effd188b2bc05b1d082ee31241a221ac65b74a0cbf26da0165932b718263",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/repository.py",
+        "original_sha256": "99d1350a86d493d2652e005ef212557d205acf4282536a6c4aa6d87b53bbf827",
+        "tested_sha256": "03e39a32670d56306011b47e89d8d4bbeddd6cb2109009a7e4d7dfceef3a559c",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/schema.py",
+        "original_sha256": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f",
+        "tested_sha256": "65ae5500433808ee7d89be6ca592c6e0cd0d2ffeb9ebb6a15b32c29845e0e9bb",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/article_priority.py",
+        "original_sha256": "08d0ae756bec38b30b75fc6414e626080be08633d8fca926ad831b37aa14493f",
+        "tested_sha256": "01b33ebcae4e885fa933f72d59d64c00f10bee973ba2f7ce5bce74d59dc67880",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/citation.py",
+        "original_sha256": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+        "tested_sha256": "3c7099c9952c5afa955d4575d8a715b5ef986aaa5cb977cf95c19030bec79131",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/domain_tier.py",
+        "original_sha256": "c34726007ea6090708ec3004872370bb31afebd5bb3382bfef64aac3e5ddfb9e",
+        "tested_sha256": "3ee21a13e8c725ffa54160565c8d9f433d2176ed73e78f12280fdd9f2d712bcc",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/index.py",
+        "original_sha256": "5dc6fb2593320633169def6d20bc2377b615dbe807653f606150699dd890bd85",
+        "tested_sha256": "75be1ea50cc5d9ef46250cd1ec9498e3151454aa3a462276f5c3785e47d3f1de",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/law_names.py",
+        "original_sha256": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+        "tested_sha256": "9cd5edc7aa8c1033c6afb9ada710c39c1ce3f2e72e00d6c94221884fb939d4f7",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/ranking.py",
+        "original_sha256": "eb856a4d57f4162a933c568cbc1ca0daeed6b22dbc0383f6d316f599d4577d3e",
+        "tested_sha256": "09e000fe37f106d981809cf92a1141d74dde616e5ae1796a97cacb7aea4548dd",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/resources.py",
+        "original_sha256": "09adefde34ba54e9ad1c5d9319b3e1a4d65cc9334f8fd451b6d3404175b2bf4f",
+        "tested_sha256": "5f93f1c204d78c12276ddc2a4c5c4a8491e80530d2b2394333ab254bc77b1785",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/semantic.py",
+        "original_sha256": "02307fe45758395b6137e1d0d67bfcb0dab55b711a9c5ea6a0c4eef63ac53755",
+        "tested_sha256": "b7856f7581307c6e77c0c62694b24cd8e78fc6d98d32d6bb2035bc0875b81a75",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/runtime.py",
+        "original_sha256": "4dfbbdb9e235c1934360cd1ce2ff5c0791dd93cf7077263a77438cf2d93ced0e",
+        "tested_sha256": "ab68d84612f34c52b6f2060a6fe1ad886f202dd8262642b4503c1f7172a854d0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/__init__.py",
+        "original_sha256": "abc40bcbac9f75724e4dad5799ea9e50088c616a1e9a4f9875f68294677e5ad3",
+        "tested_sha256": "b680af9102f4232c8c48f44e7068b499a6b4e9f9b495b770c5d86dcaa2d40ef7",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/advisory_policy.py",
+        "original_sha256": "82cffdfeb25151340b476af374108f2a237ce32b0b22e58b0e9a10254d1630fb",
+        "tested_sha256": "a060afc7e5b2d85e6bf4af458d1934e8ff3cdc15336d157b5614f8d39243bd88",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/analytics.py",
+        "original_sha256": "0bb695d932d428926374d43f11662cc51d445a7e7bcd06394d47d376a6ba4d35",
+        "tested_sha256": "717f175ce361e8569b0b2938a30eb851b08e1c6290fa35ced7749497637c04d5",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/batch_review.py",
+        "original_sha256": "f1a6ffb859b6285e5ae3a86070f0f267805e280da32b85a62ec2cb4b3851eaa2",
+        "tested_sha256": "10c390b484cc5c84454a9a79b05a441ade40963e1f4f7b107af9f7c74c9bcd98",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/direction.py",
+        "original_sha256": "4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3",
+        "tested_sha256": "752d043896d054c32da3699e1d2cfbcd8e42a976581ce6c0d7f55185ad35fa16",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/due_dates.py",
+        "original_sha256": "a3f5ae79497593b35720291a59610332983a69ae63938bc9d24a29aa721c79d9",
+        "tested_sha256": "4ca191d589a1fd0ac8911429e1232c7ce01b37bd62f3f79beef6a104459083e0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/human_review.py",
+        "original_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+        "tested_sha256": "3dca9c573e407d578ef6bd70e635a8c602b9e9f4a30d2c5222534a2fcd31a489",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/index_worker.py",
+        "original_sha256": "d35d0e3c4a3ecc306758bc061511892de0359e102d730bdaa1cdf2c6ed295365",
+        "tested_sha256": "f147e26fb8b0ef78b70bda587ba99e3a6b3775a354b2aada8965c1da2baeac80",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/llm.py",
+        "original_sha256": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6",
+        "tested_sha256": "465989060cd4001e71d97fa15c6ee75a5e1c2c2c45bf303d9d35d2246dc7ca3d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/review.py",
+        "original_sha256": "afc0852a1eda07f845c50ad7de5215c937b7be08df4eadad218ba6abc718e1a0",
+        "tested_sha256": "b92f832f006ad8fe66ffdcf15176d91a898991d910bdbb9b2d9e34fbcc277927",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/review_history.py",
+        "original_sha256": "582e6d22ed670b03dc371253933ddc7c2ac828e5bd0e8f3c2311caa222d24bf2",
+        "tested_sha256": "1f7bcaceb08135015fb437058f291b20aa6a45e0ec88e3cdf0b25604b8cb1edd",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/workspace.py",
+        "original_sha256": "dbc5188a956880ce8f60d922c78b4d26c3ce331b293bec567839a88dc8ea3209",
+        "tested_sha256": "908413f9bc3786e870f8325d1a1025da5c86b6ecbf55ad05275cc622e3ba702c",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/advisory.py",
+        "original_sha256": "2fe543f63c80dab31090718f17acce2229dfb1642059057ab626fd97131c26d0",
+        "tested_sha256": "81243979c78c61b97e2d4d2bf8ab3ed6e7864ca1a82db44f8b3f62fb6190b9f0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/app.py",
+        "original_sha256": "b19d999da7519f7cd5bd5dae1dcc29d73d642cf2b8dab1c6633e26c84ec8ee35",
+        "tested_sha256": "5f48cd4ee60d620fed7ea09fff02004b8da512a689071797dcf830340af0865d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/batch_review.py",
+        "original_sha256": "2ee4523d718feba5f2e75df64b6e284dc7de6bb73234ea5e26766ea770f105a7",
+        "tested_sha256": "0c51db776369f1df0c0f1682ccd8620a6fca02935540f1532d73329106a1fb54",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/direction.py",
+        "original_sha256": "a20e8ff8b3bd283e584d80bd2a9ac8f2d151582f612e26c7d0e40a9f7cfd5e58",
+        "tested_sha256": "ccae54c47d03db496eee07c575c245a652237c44a1bf95df4eb19c8a23297799",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/human_review.py",
+        "original_sha256": "aa1eb45de197e4b8e1b50065838c59ba89116aecf0f1c18cf8958b9062c0af17",
+        "tested_sha256": "eecf3f8dbc37a57ae3efedbd47cf5ce2c9527ad07ef341ee13684f5fb83f8c47",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/layout.py",
+        "original_sha256": "27941a5f2ce4adc4c4e933d59cdf264b86cd6614eab007ac7fab9908c332d624",
+        "tested_sha256": "dfb18d404edc6fecd5bdcef0fc91840d6a93041985f8416ada65c1f2ef18dc89",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/obligation_candidates.py",
+        "original_sha256": "716564cbf328edbb5a544e66582441096e524954385822471e2642de74f859f1",
+        "tested_sha256": "91d68de5eba4be18099265c8c24a9772a63835ae79d282745aaf00d15a44976e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/workspace.py",
+        "original_sha256": "ce276d007923fe75ef83041ab55af492e816a388be426c8c05fa8550c03c8d88",
+        "tested_sha256": "1c9e57e660b1a7a6896394dc388eb8d6f1c0ff6b4573dc0a518a06e650afff7a",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/version_diff/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/version_diff/service.py",
+        "original_sha256": "32c6dfcc6928a55af256deb26fd6bde01a2790359a8511151592b8886b3a009a",
+        "tested_sha256": "9d5fac72a04120cc570f61030044adb913ce8f1789c6834fea88c4d1799eaa6f",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      }
+    ]
+  },
+  "after": {
+    "receipt": "after/pytest/command.json",
+    "file_count": 76,
+    "raw_equal_count": 17,
+    "raw_different_count": 59,
+    "all_canonical_equal": true,
+    "all_python_AST_equal": true,
+    "files": [
+      {
+        "path": "src/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/clause_extractor.py",
+        "original_sha256": "c1f4e249c088c552290aed087533c828a1b085224ae0d250c3e8985aef580192",
+        "tested_sha256": "1332197ed8d4358f54a1d5d248847900eceacc8490891639e061847e7365d198",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/compliance_checker.py",
+        "original_sha256": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9",
+        "tested_sha256": "373ca9aa94068fd48c58bbda94ae2e44708e4d4e6fd19bb7cf6c73b0b34240b0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/obligation_candidates.py",
+        "original_sha256": "78c96b7bc3c25635ce158c1860633d0d3ebfe19f48f5aace8b002d3bbf15723d",
+        "tested_sha256": "fb1920b20067f3560bdc5d5fa9440ecbd89818b2dfbb157b5ce55e45e4ba5c6f",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/replay.py",
+        "original_sha256": "42ba515381a4b4a2331442dc2f156c97b798a8277b0287905a0559bd8b698715",
+        "tested_sha256": "50e2c30ad37cedca5dcd148033ea29f771632a40f25c3db068df8ee45f6c0e20",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/report_generator.py",
+        "original_sha256": "d3f9047ab418e9dc1b0938873aae853e62a45a92e2a7d4dd40f25da4fa2804a6",
+        "tested_sha256": "691d4fd85e3e463aa5f0bdbacb5b80116e1c0b1048c43ac546592f25c8a8ad0d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/risk_state.py",
+        "original_sha256": "aea7e2d526dd8c19ac7d1baf7a28f3eea89859bc5137e587dfa8c98c53e0358c",
+        "tested_sha256": "c2b7e05581efc6535cb985df5cc97ab64539621451b97fcbe473617d07ee3c5d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/rule_basis.py",
+        "original_sha256": "26ae47488304ed0be2be4edabd5a8655c646b5f458b152515128fa443fcaf86b",
+        "tested_sha256": "302d79ff99716011496e68d922785344189cd51006759aeedaac51b18fdbffd4",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/rule_statute_basis.py",
+        "original_sha256": "dfa67f56c6313261d0631997f7e65d0082bf67b17bbd1a57c49254cdc31fddcb",
+        "tested_sha256": "94a08e0eef46767f5f4d6181aead37ca1c0d895ab86fbb29102186c7e3db4686",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/scenario.py",
+        "original_sha256": "d712b62123740a5e0609d038da876fb603b9526f139004f29535530d5a07dfcb",
+        "tested_sha256": "fc230bb9506b90f4bff0055e276d195bbb5fa76a53b39408c750f226f95a0f10",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/state.py",
+        "original_sha256": "c06655764906cc6a100cd3a460e032e0f56914cb22867c86138825aeb802e94e",
+        "tested_sha256": "fce1eda40231c657879c00a90d8c64443e05a9015c173677e91ae32d0490b699",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/supervisor.py",
+        "original_sha256": "39883b5b993f55627aa6150fccb11732f9589b9f4f129b1d8265fa2c76084a8c",
+        "tested_sha256": "b59d1a2b970cbc91c1bb68da8408f89127a37b5e0be3b3df37fbcd6c27a64e4e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/agents/template_blank.py",
+        "original_sha256": "3aecf3372ca709ed2cf6d16ca346bd4a80060315cc8a727ac746e88f5c1cd15a",
+        "tested_sha256": "261b5826cf6df2e07adf861b9534b422b1c16e8864181d8b02816ac45965b929",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/account.py",
+        "original_sha256": "3ed1ec0b39febcb4ad4a9b914c8766ad9ef5e7e86cd8f0635842183a125ef222",
+        "tested_sha256": "3ed1ec0b39febcb4ad4a9b914c8766ad9ef5e7e86cd8f0635842183a125ef222",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/app.py",
+        "original_sha256": "8cafb3a835a55362aeec736c89168a6bab2411f6bf53d056c06adeb13756f045",
+        "tested_sha256": "8cafb3a835a55362aeec736c89168a6bab2411f6bf53d056c06adeb13756f045",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/routes.py",
+        "original_sha256": "a33f01e9fefe9c3c495a3d9a770fd3b2e510cf05be82436c8c4d1b77c02b645c",
+        "tested_sha256": "67d112d534f74295911a62c2031952b46bd4621376b75737b5749486a4e274d3",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/api/workspace.py",
+        "original_sha256": "122509f8f27d100691ea53a0874cc9dc87dd0174cc50379412318dd9ea360c58",
+        "tested_sha256": "122509f8f27d100691ea53a0874cc9dc87dd0174cc50379412318dd9ea360c58",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/__init__.py",
+        "original_sha256": "33280704a69829315875fc685ef8e79a4395dfd0cc8133d0f01d1bde8fba6de2",
+        "tested_sha256": "d19d6b027a02d2e0e2f7fdb5dca06a56bc008347759770dfbb57494daec4e77a",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/models.py",
+        "original_sha256": "fc31dd026f96a984136f91a9be26bcc443c9eb58566398a66cf400efaa92e3a4",
+        "tested_sha256": "839cf8d0de62ced4e085567c9d0c71d249ee3f9a37c2a0dd69ddc2fa6b8b0db5",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/security.py",
+        "original_sha256": "04ff4e8bcf6441efc583ba5c66400e0c296fb90e77720f254e40cdb8b938a823",
+        "tested_sha256": "d2e17453c0f1b3d137aaafbb7e183fe337ab283decfcc5ccd581340b0c9eedf2",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/auth/service.py",
+        "original_sha256": "0091fc99761e394205e70bd396bee80116990e3f388f9a41cdb84727a37845ec",
+        "tested_sha256": "cad75ad96fe3b30a4f380a26782b8c3dd11baf3325b8839a843ffdd35c54a705",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/chinese_contracts.py",
+        "original_sha256": "157f9f6bce31bf78672495927c84eb23bf971878a57bd8d4f7f3d1b0b310bed4",
+        "tested_sha256": "4b5dbbaeff602d0ca22a38f82f8b2f21bfcf6a25eb11c07c3d346f8b34e7e261",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/documents.py",
+        "original_sha256": "a554aebcab216d04695a7311aa6bb4d3a263303dbf4b2d500467998a55879fa2",
+        "tested_sha256": "a554aebcab216d04695a7311aa6bb4d3a263303dbf4b2d500467998a55879fa2",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_deskew.py",
+        "original_sha256": "300858415ae4f1bd470a3f551f7ea43d8a0f0932abb65926ddcafaafa6a14a91",
+        "tested_sha256": "b466ba34d8f86ec7aaa213b4f6892ac8fce0416924705a76ab2fd994cd1b7fd5",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_layout.py",
+        "original_sha256": "00b37a31ab78161c00ce71d321c1d1336c480d95f02c53601f04c7aff976fed0",
+        "tested_sha256": "23839d3cd81ddc73fcaa565b095fc7ead400445f59d92bfac8741f04d0e01d2e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_runtime.py",
+        "original_sha256": "4ea37b9529e6b2e811899c01d53d5052790cc234b955800f028241e43d3230ef",
+        "tested_sha256": "4ea37b9529e6b2e811899c01d53d5052790cc234b955800f028241e43d3230ef",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_signature.py",
+        "original_sha256": "92c88373e48f5b0f0cb06fb24e75d852f3d64b4198b0a5d687dabd4a8a0654ab",
+        "tested_sha256": "8817383d8e8d05cb1347007b7ac79abf088a9c6cc91630cf846cd8b9a75c4bc6",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_table_order.py",
+        "original_sha256": "5697801e437369f7ad4526f5a3da1da71143155260fa6b63afc3570a1d9979b7",
+        "tested_sha256": "3c1dca3e3f4e5047da5133ce53612d867258c827bb75d1ca3873a13431d6a457",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_tables.py",
+        "original_sha256": "877bf9afd6d8592b83cd472a6297f0f8f7ed615cdff05271820240761001f093",
+        "tested_sha256": "2821c15f05d8881cedf775e12b9603acc711b331629202144f8266315be7e0fd",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/ocr_worker.py",
+        "original_sha256": "e61f6b75eb714852a17582c410e0c825549d04a0a51737c478289212fe6557af",
+        "tested_sha256": "c4e85f4f57da9900b2785425703a5121ab262c84737cdd9ac1754122ca22acaa",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/data_loader/preprocess.py",
+        "original_sha256": "a83577575a28c4e03820f375030cc2ead958a6dd73d619c1a8b1f4adf087149d",
+        "tested_sha256": "b0962eb56715c568e19ee857d8d6517e5972c90a46ac8eccbb8d36bfe69d648c",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/notify/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/notify/mail.py",
+        "original_sha256": "c7789c4f8673e43fc6b23034b471e15c74840d7c085d8926f61b17254d1aaa40",
+        "tested_sha256": "7127610f82bc4a3bdb77514651e71110af57f5987ced1fffcde78cc56f010c2a",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/notify/service.py",
+        "original_sha256": "d46cf85bd400a753bc2823aa0daa6da59f48dd0d1b3071043fbdb408a9b03688",
+        "tested_sha256": "3eab5b3959ea6dc0d852145b38f7f10eb64533f5d9c9106eeb23b66d920e2a3d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ocr/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/__init__.py",
+        "original_sha256": "e1b5977081412505080d12b1ee2680c650c5d4d7a9a9c9131f6f0befaae11b13",
+        "tested_sha256": "3bfb5a9383bf18a4472f6542e89aeb91758a88747c3ed58136936e106ba77f6e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/database.py",
+        "original_sha256": "91303c2d70a23a9095408729a92265bf0f52e3c7aaf7f8d0bf24b0fc3fe11b85",
+        "tested_sha256": "8bfcb20bf009fcb126f78948ff6510c1edae689318ecc0fa15439c78f06a9cc6",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/models.py",
+        "original_sha256": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c",
+        "tested_sha256": "6fb4effd188b2bc05b1d082ee31241a221ac65b74a0cbf26da0165932b718263",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/repository.py",
+        "original_sha256": "99d1350a86d493d2652e005ef212557d205acf4282536a6c4aa6d87b53bbf827",
+        "tested_sha256": "03e39a32670d56306011b47e89d8d4bbeddd6cb2109009a7e4d7dfceef3a559c",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/persistence/schema.py",
+        "original_sha256": "1aa5c0918b904f263b7624a07b95683cb1428c7583986ac0701a792363733e9f",
+        "tested_sha256": "65ae5500433808ee7d89be6ca592c6e0cd0d2ffeb9ebb6a15b32c29845e0e9bb",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/article_priority.py",
+        "original_sha256": "08d0ae756bec38b30b75fc6414e626080be08633d8fca926ad831b37aa14493f",
+        "tested_sha256": "01b33ebcae4e885fa933f72d59d64c00f10bee973ba2f7ce5bce74d59dc67880",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/citation.py",
+        "original_sha256": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757",
+        "tested_sha256": "3c7099c9952c5afa955d4575d8a715b5ef986aaa5cb977cf95c19030bec79131",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/domain_tier.py",
+        "original_sha256": "c34726007ea6090708ec3004872370bb31afebd5bb3382bfef64aac3e5ddfb9e",
+        "tested_sha256": "3ee21a13e8c725ffa54160565c8d9f433d2176ed73e78f12280fdd9f2d712bcc",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/index.py",
+        "original_sha256": "ba0661618c3c8b95628128cc52d4be080147c9227ca8646d95f360282958c4b7",
+        "tested_sha256": "ba0661618c3c8b95628128cc52d4be080147c9227ca8646d95f360282958c4b7",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/law_names.py",
+        "original_sha256": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+        "tested_sha256": "9cd5edc7aa8c1033c6afb9ada710c39c1ce3f2e72e00d6c94221884fb939d4f7",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/ranking.py",
+        "original_sha256": "eb856a4d57f4162a933c568cbc1ca0daeed6b22dbc0383f6d316f599d4577d3e",
+        "tested_sha256": "09e000fe37f106d981809cf92a1141d74dde616e5ae1796a97cacb7aea4548dd",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/resources.py",
+        "original_sha256": "09adefde34ba54e9ad1c5d9319b3e1a4d65cc9334f8fd451b6d3404175b2bf4f",
+        "tested_sha256": "5f93f1c204d78c12276ddc2a4c5c4a8491e80530d2b2394333ab254bc77b1785",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/rag/semantic.py",
+        "original_sha256": "02307fe45758395b6137e1d0d67bfcb0dab55b711a9c5ea6a0c4eef63ac53755",
+        "tested_sha256": "b7856f7581307c6e77c0c62694b24cd8e78fc6d98d32d6bb2035bc0875b81a75",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/runtime.py",
+        "original_sha256": "4dfbbdb9e235c1934360cd1ce2ff5c0791dd93cf7077263a77438cf2d93ced0e",
+        "tested_sha256": "ab68d84612f34c52b6f2060a6fe1ad886f202dd8262642b4503c1f7172a854d0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/__init__.py",
+        "original_sha256": "abc40bcbac9f75724e4dad5799ea9e50088c616a1e9a4f9875f68294677e5ad3",
+        "tested_sha256": "b680af9102f4232c8c48f44e7068b499a6b4e9f9b495b770c5d86dcaa2d40ef7",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/advisory_policy.py",
+        "original_sha256": "82cffdfeb25151340b476af374108f2a237ce32b0b22e58b0e9a10254d1630fb",
+        "tested_sha256": "a060afc7e5b2d85e6bf4af458d1934e8ff3cdc15336d157b5614f8d39243bd88",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/analytics.py",
+        "original_sha256": "0bb695d932d428926374d43f11662cc51d445a7e7bcd06394d47d376a6ba4d35",
+        "tested_sha256": "717f175ce361e8569b0b2938a30eb851b08e1c6290fa35ced7749497637c04d5",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/batch_review.py",
+        "original_sha256": "f1a6ffb859b6285e5ae3a86070f0f267805e280da32b85a62ec2cb4b3851eaa2",
+        "tested_sha256": "10c390b484cc5c84454a9a79b05a441ade40963e1f4f7b107af9f7c74c9bcd98",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/direction.py",
+        "original_sha256": "4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3",
+        "tested_sha256": "752d043896d054c32da3699e1d2cfbcd8e42a976581ce6c0d7f55185ad35fa16",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/due_dates.py",
+        "original_sha256": "a3f5ae79497593b35720291a59610332983a69ae63938bc9d24a29aa721c79d9",
+        "tested_sha256": "4ca191d589a1fd0ac8911429e1232c7ce01b37bd62f3f79beef6a104459083e0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/human_review.py",
+        "original_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+        "tested_sha256": "3dca9c573e407d578ef6bd70e635a8c602b9e9f4a30d2c5222534a2fcd31a489",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/index_worker.py",
+        "original_sha256": "d35d0e3c4a3ecc306758bc061511892de0359e102d730bdaa1cdf2c6ed295365",
+        "tested_sha256": "f147e26fb8b0ef78b70bda587ba99e3a6b3775a354b2aada8965c1da2baeac80",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/llm.py",
+        "original_sha256": "9c3e1de2d1a12446eb670749bdc7aa33bc31d7e33dcc95cbce93d5ba0a6e8de6",
+        "tested_sha256": "465989060cd4001e71d97fa15c6ee75a5e1c2c2c45bf303d9d35d2246dc7ca3d",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/review.py",
+        "original_sha256": "afc0852a1eda07f845c50ad7de5215c937b7be08df4eadad218ba6abc718e1a0",
+        "tested_sha256": "b92f832f006ad8fe66ffdcf15176d91a898991d910bdbb9b2d9e34fbcc277927",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/review_history.py",
+        "original_sha256": "582e6d22ed670b03dc371253933ddc7c2ac828e5bd0e8f3c2311caa222d24bf2",
+        "tested_sha256": "1f7bcaceb08135015fb437058f291b20aa6a45e0ec88e3cdf0b25604b8cb1edd",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/services/workspace.py",
+        "original_sha256": "dbc5188a956880ce8f60d922c78b4d26c3ce331b293bec567839a88dc8ea3209",
+        "tested_sha256": "908413f9bc3786e870f8325d1a1025da5c86b6ecbf55ad05275cc622e3ba702c",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/advisory.py",
+        "original_sha256": "2fe543f63c80dab31090718f17acce2229dfb1642059057ab626fd97131c26d0",
+        "tested_sha256": "81243979c78c61b97e2d4d2bf8ab3ed6e7864ca1a82db44f8b3f62fb6190b9f0",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/app.py",
+        "original_sha256": "b2b968f414db7f30e5f04a677735e999c47e492bf8c055140e2160cf03d1ca14",
+        "tested_sha256": "b2b968f414db7f30e5f04a677735e999c47e492bf8c055140e2160cf03d1ca14",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/batch_review.py",
+        "original_sha256": "2ee4523d718feba5f2e75df64b6e284dc7de6bb73234ea5e26766ea770f105a7",
+        "tested_sha256": "0c51db776369f1df0c0f1682ccd8620a6fca02935540f1532d73329106a1fb54",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/direction.py",
+        "original_sha256": "a20e8ff8b3bd283e584d80bd2a9ac8f2d151582f612e26c7d0e40a9f7cfd5e58",
+        "tested_sha256": "ccae54c47d03db496eee07c575c245a652237c44a1bf95df4eb19c8a23297799",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/human_review.py",
+        "original_sha256": "aa1eb45de197e4b8e1b50065838c59ba89116aecf0f1c18cf8958b9062c0af17",
+        "tested_sha256": "eecf3f8dbc37a57ae3efedbd47cf5ce2c9527ad07ef341ee13684f5fb83f8c47",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/layout.py",
+        "original_sha256": "27941a5f2ce4adc4c4e933d59cdf264b86cd6614eab007ac7fab9908c332d624",
+        "tested_sha256": "dfb18d404edc6fecd5bdcef0fc91840d6a93041985f8416ada65c1f2ef18dc89",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/obligation_candidates.py",
+        "original_sha256": "716564cbf328edbb5a544e66582441096e524954385822471e2642de74f859f1",
+        "tested_sha256": "91d68de5eba4be18099265c8c24a9772a63835ae79d282745aaf00d15a44976e",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/ui/workspace.py",
+        "original_sha256": "c957f2001b1900413c8e9d02d531f3d121bcb39a82423e55649767bc1e3b1475",
+        "tested_sha256": "c957f2001b1900413c8e9d02d531f3d121bcb39a82423e55649767bc1e3b1475",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/version_diff/__init__.py",
+        "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tested_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_bytes_equal": true,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      },
+      {
+        "path": "src/version_diff/service.py",
+        "original_sha256": "32c6dfcc6928a55af256deb26fd6bde01a2790359a8511151592b8886b3a009a",
+        "tested_sha256": "9d5fac72a04120cc570f61030044adb913ce8f1789c6834fea88c4d1799eaa6f",
+        "raw_bytes_equal": false,
+        "LF_normalized_equal": true,
+        "python_AST_equal": true
+      }
+    ]
+  },
+  "four_changed_sources_byte_exact": true,
+  "frozen_original_hash_method": "raw bytes only; no normalization used for G3"
+}

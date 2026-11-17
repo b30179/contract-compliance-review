@@ -1,0 +1,21 @@
+{
+  "pid": 31076,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\ui\\unit-tests",
+    "--cwd",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\ui-project",
+    "job",
+    "--",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w40_auth_ui.py"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

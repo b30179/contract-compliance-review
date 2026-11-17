@@ -1,0 +1,24 @@
+{
+  "pid": 19132,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final-sequence-job",
+    "--cwd",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统",
+    "job",
+    "--",
+    "scripts/w40_run_measurements.py",
+    "--project",
+    "C:/Users/MrMW/AppData/Local/Temp/codex-w40-bbmtjafl/current-project",
+    "--out",
+    "docs/reports/evidence/W40/corpus/final",
+    "--alignment",
+    "docs/reports/evidence/W40/corpus_alignment.json"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}
