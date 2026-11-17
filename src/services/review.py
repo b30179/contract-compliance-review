@@ -202,7 +202,8 @@ class ReviewService:
                 self._state = {"status": "preparing", "message": "正在校验或创建当日法规索引；首次可能需要数分钟。", "as_of": as_of}
             started = time.perf_counter()
             try:
-                manifest = build_index(self.laws_path, self.index_path, as_of)
+                manifest = build_index(self.laws_path, self.index_path, as_of,
+                                       max_documents=25_000)
                 with prepared_snapshot(manifest, self.laws_path, self.index_path), \
                         LawRetriever(self.laws_path, self.index_path, as_of) as retriever:
                     documents = retriever.collection.get(limit=1, include=["documents"])["documents"]

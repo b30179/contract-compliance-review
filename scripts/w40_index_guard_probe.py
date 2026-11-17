@@ -1,6 +1,7 @@
 """New external <=20k real-law shard; reject 20,001 before opening Chroma."""
 from __future__ import annotations
 import argparse
+import inspect
 from hashlib import sha256
 import json
 import os
@@ -48,11 +49,11 @@ def main():
     def reject_native(*args,**kwargs):
         native_calls.append(True);raise AssertionError('oversize must not open Chroma')
     with patch.object(rag,'_client',side_effect=reject_native):
-        try:rag.build_index(oversize,denied,as_of)
+        try:rag.build_index(oversize,denied,as_of,max_documents=20_000)
         except ValueError as error:message=str(error)
     assert message and '合格记录 20001 条超过总量上限 20000 条' in message
     assert not denied.exists() and not native_calls
-    began=time.perf_counter();manifest=rag.build_index(shard,work/'new-index',as_of)
+    began=time.perf_counter();manifest=rag.build_index(shard,work/'new-index',as_of,max_documents=20_000)
     seconds=time.perf_counter()-began
     assert manifest['indexed_count']==20000 and manifest['embedding_batch_size']==64 and manifest['max_embedding_batch_count']<=64
     assert manifest['build_mode']=='fresh' and manifest['build_query_verified'] is True
@@ -64,7 +65,8 @@ def main():
     result={'as_of':as_of,'source_sha256':digest(source),'filter_policy':rag.FILTER_POLICY,
         'selection':'first 20,000 eligible rows in original default-file order, using unmodified eligible_law; no benchmark queries/answers',
         'shard_rows':20000,'batch_size':64,'max_embedding_batch_count':manifest['max_embedding_batch_count'],
-        'default_max_documents':20000,'disable_api':'max_documents=None; exercised only on three synthetic records, not this real build',
+        'default_max_documents':inspect.signature(rag.build_index).parameters['max_documents'].default,
+        'resource_shard_max_documents':20000,'disable_api':'max_documents=None; exercised only on three synthetic records, not this real build',
         'oversize_rows':20001,'oversize_error':message,'oversize_native_client_calls':len(native_calls),'oversize_directory_created':denied.exists(),
         'shard_sha256':digest(shard),'oversize_input_sha256':digest(oversize),'shard_path':str(shard),
         'new_index_directory':str(directory),'index_fingerprint':manifest['fingerprint'],'indexed_count':manifest['indexed_count'],
@@ -75,7 +77,7 @@ def main():
         'peak_memory':memory,'source_code_sha256':digest(ROOT/'src/rag/index.py'),'existing_narrow_indexes_rebuilt':False,
         'original_data_written':False,'original_runtime_written':False,'external_requests':0,'provider_response_calls':0,'actual_model':None,
         'accepted':True,'limits':['只验证本机本批次20,000行与64批量；不推断更大索引安全。','禁止重现历史16万条崩溃；未修改法律筛选、向量参数或检索排序。']}
-    result['documentation_summary']=f"索引闸门默认最多20,000条合格记录、写入batch≤64；旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时{seconds:.3f}秒，Windows GetProcessMemoryInfo峰值工作集{memory['peak_working_set_bytes']}字节（≤1,300,000,000），batch实际最大{manifest['max_embedding_batch_count']}。未重建既有窄库；本机大索引仍未验证安全。"
+    result['documentation_summary']=f"生产索引闸门默认{result['default_max_documents']:,}条；本资源实验显式设20,000条分片上限、写入batch≤64。旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条因实验分片上限在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时{seconds:.3f}秒，Windows GetProcessMemoryInfo峰值工作集{memory['peak_working_set_bytes']}字节（≤1,300,000,000），batch实际最大{manifest['max_embedding_batch_count']}。未重建既有窄库；本机更大索引仍未验证安全。"
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({k:result[k] for k in ('accepted','shard_rows','batch_size','build_seconds','peak_memory','oversize_error')},ensure_ascii=False))
 

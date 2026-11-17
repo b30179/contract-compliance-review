@@ -4,13 +4,16 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.w40_evidence_reference import load_receipt
 BASE=ROOT/'docs/reports/evidence/W40'
 APPENDIX=ROOT/'docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md'
 
 
-def read(name):return json.loads((BASE/name).read_text('utf-8'))
+def read(name):return load_receipt(BASE/name)
 def cell(value):return str(value).replace('|','／').replace('\n',' ')
 def table(headers,rows):
     return '| '+' | '.join(headers)+' |\n|'+'|'.join('---' for _ in headers)+'|\n'+''.join('| '+' | '.join(cell(v) for v in row)+' |\n' for row in rows)

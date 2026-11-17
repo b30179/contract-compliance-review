@@ -7,14 +7,17 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.w40_evidence_reference import load_receipt
 BASE=ROOT/'docs/reports/evidence/W40'
 SOURCE_ALLOWED={'src/ui/app.py','src/ui/workspace.py','src/api/account.py','src/rag/index.py'}
 EXPLICIT_EXTRA='docs/plans/毕设-W15-Codex-开工指令-2026-11-07.md'
 
 
-def read(name):return json.loads((BASE/name).read_text(encoding='utf-8'))
+def read(name):return load_receipt(BASE/name)
 def save(name,value):(BASE/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 def git(*args):return subprocess.check_output(['git','-c','core.quotePath=false','-c','core.autocrlf=false',*args],cwd=ROOT).decode('utf-8').strip()
 

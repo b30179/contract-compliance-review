@@ -1,0 +1,48 @@
+{
+  "baseline_head": "9b9a6467a3ba3ee0ddcef39a5ceada0c6a507f70",
+  "gates": {
+    "G1": {
+      "passed": true,
+      "observed": "1409 passed, 268 subtests passed in 300.11s (0:05:00)"
+    },
+    "G2": {
+      "passed": true,
+      "observed": "43/41/0/2"
+    },
+    "G3": {
+      "passed": false,
+      "observed": "238/239匹配；2授权例外已登记；旧SQLite差异仍未批准；原字面未通过"
+    },
+    "G4": {
+      "passed": true,
+      "observed": "unauthorized_paths=[]；forbidden_additions=[]；原8项用户资料保留"
+    },
+    "G5": {
+      "passed": true,
+      "observed": "真实23160/23784放行；25001拒绝；所有native/seed调用0；四处显式25000"
+    },
+    "G6": {
+      "passed": true,
+      "observed": "README/附录原始SHA未变；accuracy=null/pending及扩库负结果保留；未读.env"
+    },
+    "G7": {
+      "passed": true,
+      "observed": "external_requests=0；provider_response_calls=0；actual_model=null；blocked_external_attempts=0"
+    }
+  },
+  "failures": [
+    "G3"
+  ],
+  "status": "not_all_gates_passed",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null,
+  "blocked_external_attempts": 0,
+  "maximum_observed_process_peak_working_set_bytes": 597975040,
+  "memory_limit_bytes": 1300000000,
+  "all_process_peaks_under_limit": true,
+  "slimming_lossless": true,
+  "repack_refs_unchanged": true,
+  "repack_fsck_exit_code": 0,
+  "approx_60MiB_pack_target": "not achieved; actual 80.45MiB, historical objects remain reachable"
+}

@@ -1,0 +1,9 @@
+{
+  "issues": [
+    {
+      "phase": "after/reference-unit",
+      "error": "copy assertion incorrectly included styles.css in runner Python-only hashes; subsequent shell command launched despite preparation failure",
+      "resolution": "compare Python maps separately, check CSS independently; inspect preparation exit before launch; preserve failed raw run and use reference-unit-r2"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "pid": 10620,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W41\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W41\\after\\reference-unit",
+    "--cwd",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w41-enjzob79\\project",
+    "job",
+    "--",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w40_evidence_reference.py"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

@@ -16,6 +16,7 @@ import unicodedata
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+from scripts.w40_evidence_reference import load_receipt,make_reference,SCHEMA
 from scripts import w28_retrieval_gate as gate
 from scripts.w30_independent_eval import load_frozen
 from src.data_loader.preprocess import FLK_KINDS
@@ -150,7 +151,10 @@ def measure(snapshot,mode,out):
 
 
 def aggregate(inventory_path,measurements,out):
-    result=gate.json_file(inventory_path);runs={}
+    origin=Path(os.environ.get('W40_ORIGINAL_ROOT',str(ROOT))).resolve()
+    descriptor=gate.json_file(inventory_path)
+    base=origin/descriptor['base_inventory']['path'] if descriptor.get('$schema')==SCHEMA else inventory_path
+    result=load_receipt(inventory_path,root=origin);runs={}
     for path in measurements:
         row=gate.json_file(path);runs[(row['snapshot'],row['mode'])]=row
     comparisons={}
@@ -191,7 +195,7 @@ def aggregate(inventory_path,measurements,out):
             summary+=f"| {mode}/{dataset} | {a['coverage']['expected_articles_in_corpus']}/{a['coverage']['expected_articles_total']} | {b['coverage']['expected_articles_in_corpus']}/{b['coverage']['expected_articles_total']} | {a['recall']['hit_at_3']} / {a['recall']['mrr']} | {b['recall']['hit_at_3']} / {b['recall']['mrr']} | {len(c['common_rank_changes'])} |\n"
     unknown=result['unknown_validity']
     summary+=f"\n时效/来源未知{unknown['count']}条，来源分布{json.dumps(unknown['source_datasets'],ensure_ascii=False)}；直接可据现有状态/来源/三日期修复{unknown['directly_supported_status_repairs']}条（{unknown['directly_supported_status_repair_ratio']:.2%}）。正文对应比例{unknown['local_reference_ratio']:.2%}只是补证线索，不能当可入库比例；没有修改原数据。指纹、排除逐行明细与每对位次见W40/corpus_alignment.json。"
-    result['documentation_summary']=summary;save(out,result)
+    result['documentation_summary']=summary;save(out,make_reference(result,base,root=origin))
     print(json.dumps({'extra_records_change_thesis_metrics':changed,'out':str(out)},ensure_ascii=False))
 
 

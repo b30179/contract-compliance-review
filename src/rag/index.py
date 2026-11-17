@@ -283,7 +283,7 @@ def _client(path: Path):
 
 
 def build_index(laws_path: Path, index_root: Path, as_of: str, *, batch_size: int = 64,
-                max_documents: int | None = 20_000) -> dict:
+                max_documents: int | None = 25_000) -> dict:
     """Reuse verified snapshots; bound new builds before any native writes.
 
     The cap counts the complete eligible target, including incremental/resumed
@@ -468,7 +468,8 @@ class LawRetriever:
         as_of = _review_date(as_of)
         prepared = _prepared_snapshot.get()
         if prepared is None:
-            self.manifest = build_index(Path(laws_path), Path(index_root), as_of)
+            self.manifest = build_index(Path(laws_path), Path(index_root), as_of,
+                                        max_documents=25_000)
         else:
             prepared_laws, prepared_root, manifest = prepared
             if (Path(laws_path).resolve(), Path(index_root).resolve(), as_of) != (
@@ -579,7 +580,8 @@ def main() -> None:
             print(_json({"candidates": retriever.search(arguments.query),
                          "fingerprint": retriever.manifest["fingerprint"]}))
     else:
-        manifest = build_index(arguments.laws, arguments.index_root, arguments.as_of)
+        manifest = build_index(arguments.laws, arguments.index_root, arguments.as_of,
+                               max_documents=25_000)
         print(_json({key: value for key, value in manifest.items() if key != "excluded_records"}))
 
 

@@ -1,0 +1,74 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "pack.threads=1",
+    "-c",
+    "pack.windowMemory=64m",
+    "-c",
+    "pack.deltaCacheSize=16m",
+    "repack",
+    "-a",
+    "-d",
+    "-f",
+    "--window=250",
+    "--depth=50"
+  ],
+  "exit_code": 0,
+  "seconds": 52.67,
+  "before": {
+    "human": "count: 20\nsize: 64.20 KiB\nin-pack: 7452\npacks: 2\nsize-pack: 81.56 MiB\nprune-packable: 8\ngarbage: 0\nsize-garbage: 0 bytes",
+    "numeric": "count: 20\nsize: 64\nin-pack: 7452\npacks: 2\nsize-pack: 83513\nprune-packable: 8\ngarbage: 0\nsize-garbage: 0",
+    "files": {
+      "multi-pack-index": 209872,
+      "pack-7c36f289ecefd54e48c11792b947ae30c707d893.idx": 203512,
+      "pack-7c36f289ecefd54e48c11792b947ae30c707d893.pack": 85002714,
+      "pack-7c36f289ecefd54e48c11792b947ae30c707d893.rev": 28972,
+      "pack-a8c519ea6ac394147d468dd0958bd65b94bdc6ff.idx": 7288,
+      "pack-a8c519ea6ac394147d468dd0958bd65b94bdc6ff.mtimes": 940,
+      "pack-a8c519ea6ac394147d468dd0958bd65b94bdc6ff.pack": 303993,
+      "pack-a8c519ea6ac394147d468dd0958bd65b94bdc6ff.rev": 940
+    }
+  },
+  "after": {
+    "human": "count: 0\nsize: 0 bytes\nin-pack: 7250\npacks: 1\nsize-pack: 80.45 MiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+    "numeric": "count: 0\nsize: 0\nin-pack: 7250\npacks: 1\nsize-pack: 82379\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0",
+    "files": {
+      "pack-e7cc6082c037e1ff23b631aa13d0eec5d199bb99.idx": 204072,
+      "pack-e7cc6082c037e1ff23b631aa13d0eec5d199bb99.pack": 84152785,
+      "pack-e7cc6082c037e1ff23b631aa13d0eec5d199bb99.rev": 29052
+    }
+  },
+  "refs_unchanged": true,
+  "head_unchanged": true,
+  "head": "7ad7d9e7353582a17f41135f62615c05cdb2f87e",
+  "fsck_exit_code": 0,
+  "historical_corpus_blobs": {
+    "docs/reports/evidence/W40/corpus_alignment.json": {
+      "expected_initial_sha256": "31ea32bd6f2ecc87838273345961accb2567a93784f322815a65af2d12e477d2",
+      "after_repack_historical_blob_sha256": "31ea32bd6f2ecc87838273345961accb2567a93784f322815a65af2d12e477d2",
+      "match": true
+    },
+    "docs/reports/evidence/W40/corpus/inventory.json": {
+      "expected_initial_sha256": "871e59d5c48266429b9ef124f0edef9e5aa2dd4ad4411f093c2ebd11b4766267",
+      "after_repack_historical_blob_sha256": "871e59d5c48266429b9ef124f0edef9e5aa2dd4ad4411f093c2ebd11b4766267",
+      "match": true
+    },
+    "docs/reports/evidence/W40/corpus/final/inventory.json": {
+      "expected_initial_sha256": "f0ee912595cf26b86f0f7d4fb15aaca346b1c772780e1ec0650e4a6648190a30",
+      "after_repack_historical_blob_sha256": "f0ee912595cf26b86f0f7d4fb15aaca346b1c772780e1ec0650e4a6648190a30",
+      "match": true
+    }
+  },
+  "history_rewritten": false,
+  "refs_removed": false,
+  "unreachable_pruning_requested": false,
+  "object_window_memory": "64m",
+  "delta_cache": "16m",
+  "threads": 1,
+  "target_size_pack_mib_approx": 60,
+  "note": "Replacing tracked files does not remove reachable old blobs. Standard repack recomputes delta storage without changing object contents or commit IDs.",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null
+}

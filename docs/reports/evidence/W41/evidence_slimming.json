@@ -1,0 +1,61 @@
+{
+  "canonical_inventory": "docs/reports/evidence/W40/corpus/inventory.json",
+  "files": [
+    {
+      "path": "docs/reports/evidence/W40/corpus_alignment.json",
+      "before_bytes": 7718321,
+      "before_sha256": "31ea32bd6f2ecc87838273345961accb2567a93784f322815a65af2d12e477d2",
+      "after_bytes": 34837,
+      "after_sha256": "7ad6ee06c5f8ef35d20b3a15d8054dfda29b21f0198d90feb64f636ff82bed71",
+      "original_fields": [
+        "as_of",
+        "filter_policy",
+        "same_project_corpus_different_snapshots",
+        "snapshots",
+        "sets",
+        "unknown_validity",
+        "retrieval_comparisons",
+        "measurement_receipts",
+        "extra_records_change_thesis_metrics",
+        "documentation_summary"
+      ],
+      "difference_count": 9,
+      "reconstructed_original_sha256": "31ea32bd6f2ecc87838273345961accb2567a93784f322815a65af2d12e477d2",
+      "reconstructed_original_bytes_identical": true,
+      "semantic_evidence_deleted": false
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/final/inventory.json",
+      "before_bytes": 7689094,
+      "before_sha256": "f0ee912595cf26b86f0f7d4fb15aaca346b1c772780e1ec0650e4a6648190a30",
+      "after_bytes": 2017,
+      "after_sha256": "37c820a682016a2c88de55b5e50ff4a6489efc5b01f290b2c7eb4f0d6f6eeb0c",
+      "original_fields": [
+        "as_of",
+        "filter_policy",
+        "same_project_corpus_different_snapshots",
+        "snapshots",
+        "sets",
+        "unknown_validity"
+      ],
+      "difference_count": 5,
+      "reconstructed_original_sha256": "f0ee912595cf26b86f0f7d4fb15aaca346b1c772780e1ec0650e4a6648190a30",
+      "reconstructed_original_bytes_identical": true,
+      "semantic_evidence_deleted": false
+    },
+    {
+      "path": "docs/reports/evidence/W40/corpus/inventory.json",
+      "before_bytes": 7689075,
+      "after_bytes": 7689075,
+      "before_sha256": "871e59d5c48266429b9ef124f0edef9e5aa2dd4ad4411f093c2ebd11b4766267",
+      "after_sha256": "871e59d5c48266429b9ef124f0edef9e5aa2dd4ad4411f093c2ebd11b4766267",
+      "kept_full": true
+    }
+  ],
+  "working_bytes_before": 23096490,
+  "working_bytes_after": 7725929,
+  "only_duplicate_content_removed": true,
+  "all_original_decision_data_reconstructable_byte_exact": true,
+  "old_commits_rewritten": false,
+  "pack_measurement": "recorded separately in pack_measurement.json; file slimming alone does not remove reachable old Git objects"
+}

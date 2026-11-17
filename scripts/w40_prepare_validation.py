@@ -80,13 +80,16 @@ def main():
     parser.add_argument('--profile',choices=['baseline','current'],default='baseline')
     parser.add_argument('--project',type=Path,help='new external project directory, outside the original repository')
     parser.add_argument('--receipt',type=Path,help='new JSON receipt below W40')
+    parser.add_argument('--evidence-root',type=Path,default=BASE,help='W40 or W41 evidence containing the initial start.json')
     args=parser.parse_args()
-    start=json.loads((BASE/'start.json').read_text(encoding='utf-8'))
-    external=Path(start['external_validation_root']).resolve()
+    evidence=args.evidence_root.resolve()
+    if evidence not in {BASE,ROOT/'docs/reports/evidence/W41'}:parser.error('W40 or W41 evidence root required')
+    start=json.loads((evidence/'start.json').read_text(encoding='utf-8'))
+    external=Path(start.get('external_validation_root') or start['external_root']).resolve()
     project=args.project.resolve() if args.project else external/'project'
-    receipt=args.receipt.resolve() if args.receipt else BASE/'validation_copy.json'
+    receipt=args.receipt.resolve() if args.receipt else evidence/'validation_copy.json'
     if project.is_relative_to(ROOT) or ROOT.is_relative_to(project):parser.error('external project must be outside the original repository')
-    if not receipt.is_relative_to(BASE) or receipt==BASE/'start.json':parser.error('new receipt under W40 required')
+    if not receipt.is_relative_to(evidence) or receipt==evidence/'start.json':parser.error('new receipt under the selected evidence root required')
     if args.receipt and receipt.exists():parser.error('receipt already exists; choose a new path')
     project.parent.mkdir(parents=True,exist_ok=True)
     archive=project.parent/(project.name+'-source.tar') if args.project else external/'baseline.tar'
@@ -101,6 +104,12 @@ def main():
         for folder,pattern in (('scripts','w40_*.py'),('tests','test_w40_*.py')):
             for path in (ROOT/folder).glob(pattern):shutil.copy2(path,project/folder/path.name)
         if (ROOT/'docs/appendix').is_dir():shutil.copytree(ROOT/'docs/appendix',project/'docs/appendix',dirs_exist_ok=True)
+        if evidence.name=='W41':
+            for name in ('docs/reports/evidence/W41/preflight_after.json',
+                    'docs/reports/evidence/W40/corpus_alignment.json','docs/reports/evidence/W40/corpus/final/inventory.json'):
+                if (ROOT/name).is_file():
+                    (project/name).parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(ROOT/name,project/name)
     r5_source=ROOT/'.runtime/w29/narrow-20261111-r5'
     r5_target=project/'.runtime/w29/narrow-20261111-r5'
     for name in ('data/processed','indexes'):

@@ -83,7 +83,8 @@ def main() -> int:
         before = arguments.laws.stat()
         result["phase"] = "building_index"
         publish(arguments.result, result)
-        manifest = build_index(arguments.laws, arguments.index_root, arguments.as_of)
+        manifest = build_index(arguments.laws, arguments.index_root, arguments.as_of,
+                               max_documents=25_000)
         result["phase"] = "verifying_query"
         publish(arguments.result, result)
         with prepared_snapshot(manifest, arguments.laws, arguments.index_root):

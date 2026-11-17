@@ -1,5 +1,7 @@
 """Native-write preflight, safe batch bounds and existing-snapshot compatibility."""
 import json
+from pathlib import Path
+import sys
 from unittest.mock import patch
 
 import pytest
@@ -82,3 +84,71 @@ def test_incremental_growth_cannot_bypass_cap(tmp_path,monkeypatch):
             rag.build_index(laws,indexes,'2026-11-17',max_documents=2)
     assert before=={p.relative_to(indexes).as_posix():p.read_bytes() for p in indexes.rglob('*') if p.is_file()}
     assert original['indexed_count']==2
+
+
+@pytest.mark.parametrize('snapshot', ['default','r5'])
+def test_w41_measured_real_size_preflight(snapshot,tmp_path,monkeypatch):
+    """Replay independently measured sizes; real JSONL execution has its own receipt."""
+    receipt=Path(__file__).resolve().parents[1]/'docs/reports/evidence/W41/preflight_after.json'
+    proof=json.loads(receipt.read_text('utf-8'))
+    measured=next(r for r in proof['cases'] if r['name']==snapshot)
+    assert measured['admitted'] and measured['native_client_calls']==0
+    assert proof['filter_policy']==rag.FILTER_POLICY and proof['as_of']=='2026-11-17'
+    laws,indexes=fixture(tmp_path,monkeypatch,1);directory=indexes/'cached-size-only'
+    # This is a unit replay, not a substitute for the recorded actual JSONL
+    # _snapshot/eligible_law/build_index preflight executed outside the repo.
+    spec={'record_hashes':dict.fromkeys(range(measured['eligible_count']))}
+    class BeforeWrites(RuntimeError):pass
+    with patch.object(rag,'_snapshot',return_value=(directory,spec)), \
+         patch.object(rag,'_legacy_equivalent',return_value=None), \
+         patch.object(Path,'mkdir',side_effect=BeforeWrites) as mkdir, \
+         patch.object(rag,'_client',side_effect=AssertionError('native forbidden')) as native, \
+         patch.object(rag,'_seed_incremental',side_effect=AssertionError('seeding forbidden')) as seed:
+        with pytest.raises(BeforeWrites):rag.build_index(laws,indexes,'2026-11-17')
+    assert mkdir.call_count==1 and native.call_count==seed.call_count==0 and not indexes.exists()
+
+
+def test_w41_default_rejects_25001_actual_synthetic_records(tmp_path,monkeypatch):
+    laws,indexes=fixture(tmp_path,monkeypatch,25001)
+    with patch.object(Path,'mkdir',side_effect=AssertionError('oversize mkdir forbidden')) as mkdir, \
+         patch.object(rag,'_client',side_effect=AssertionError('native forbidden')) as native, \
+         patch.object(rag,'_seed_incremental',side_effect=AssertionError('seeding forbidden')) as seed:
+        with pytest.raises(ValueError,match='合格记录 25001 条超过总量上限 25000 条'):
+            rag.build_index(laws,indexes,'2026-11-17')
+    assert mkdir.call_count==native.call_count==seed.call_count==0 and not indexes.exists()
+
+
+def test_w41_retriever_passes_explicit_limit(tmp_path,monkeypatch):
+    laws,indexes=fixture(tmp_path,monkeypatch,1)
+    with patch.object(rag,'build_index',side_effect=ValueError('unit stop before build')) as build:
+        with pytest.raises(ValueError,match='unit stop'):rag.LawRetriever(laws,indexes,'2026-11-17')
+    assert build.call_args.kwargs['max_documents']==25000
+
+
+def test_w41_cli_passes_explicit_limit(tmp_path,monkeypatch):
+    laws,indexes=fixture(tmp_path,monkeypatch,1)
+    monkeypatch.setattr(sys,'argv',['index','--laws',str(laws),'--index-root',str(indexes),'--as-of','2026-11-17'])
+    with patch.object(rag,'build_index',side_effect=ValueError('unit stop before build')) as build:
+        with pytest.raises(ValueError,match='unit stop'):rag.main()
+    assert build.call_args.kwargs['max_documents']==25000
+
+
+def test_w41_service_passes_explicit_limit():
+    from src.services import review
+    service=review.ReviewService()
+    with patch.object(review,'build_index',side_effect=ValueError('unit stop before build')) as build, \
+         patch.object(service,'readiness',return_value={'status':'unit-only-stop'}):
+        service.prepare_index()
+    assert build.call_args.kwargs['max_documents']==25000
+
+
+def test_w41_worker_passes_explicit_limit(tmp_path,monkeypatch):
+    from src.services import index_worker
+    laws,indexes=fixture(tmp_path,monkeypatch,1)
+    result=Path(index_worker.__file__).resolve().parents[2]/'.runtime/w41-unit-only/status.json'
+    monkeypatch.setattr(sys,'argv',['worker','--laws',str(laws),'--index-root',str(indexes),'--as-of','2026-11-17','--result',str(result)])
+    with patch.object(index_worker,'constrain_resources',return_value={}), \
+         patch.object(index_worker,'publish'), \
+         patch.object(rag,'build_index',side_effect=ValueError('unit stop before build')) as build:
+        assert index_worker.main()==1
+    assert build.call_args.kwargs['max_documents']==25000

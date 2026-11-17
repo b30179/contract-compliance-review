@@ -3,15 +3,18 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from scripts.w40_evidence_reference import load_receipt
 BASE=ROOT/'docs/reports/evidence/W40'
 APPENDIX=ROOT/'docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md'
 
 
 def read(name,default=None):
     p=BASE/name
-    return json.loads(p.read_text(encoding='utf-8')) if p.is_file() else default
+    return load_receipt(p) if p.is_file() else default
 
 
 def measured(value):

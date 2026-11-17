@@ -1,0 +1,891 @@
+{
+  "$schema": "w41-json-reference-v1",
+  "base_inventory": {
+    "path": "docs/reports/evidence/W40/corpus/inventory.json",
+    "bytes": 7689075,
+    "sha256": "871e59d5c48266429b9ef124f0edef9e5aa2dd4ad4411f093c2ebd11b4766267"
+  },
+  "original_field_names": [
+    "as_of",
+    "filter_policy",
+    "same_project_corpus_different_snapshots",
+    "snapshots",
+    "sets",
+    "unknown_validity",
+    "retrieval_comparisons",
+    "measurement_receipts",
+    "extra_records_change_thesis_metrics",
+    "documentation_summary"
+  ],
+  "original_bytes": 7718321,
+  "original_sha256": "31ea32bd6f2ecc87838273345961accb2567a93784f322815a65af2d12e477d2",
+  "original_canonical_sha256": "e5a50eb9c33dc966afd3eee7f35b5035a46a65cf2befb1198c2d7e3d0825f6f2",
+  "serialization": "utf8-json-indent2-lf",
+  "counts": {
+    "default": {
+      "input_count": 30523,
+      "eligible_count": 23160,
+      "excluded_count": 7363
+    },
+    "r5": {
+      "input_count": 23784,
+      "eligible_count": 23784,
+      "excluded_count": 0
+    }
+  },
+  "difference_count": 9,
+  "differences": [
+    {
+      "op": "replace",
+      "path": "/snapshots/default/path",
+      "value": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\current-project\\data\\processed\\laws.jsonl"
+    },
+    {
+      "op": "replace",
+      "path": "/snapshots/default/existing_index_manifest",
+      "value": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\current-project\\data\\indexes\\laws-chroma\\snapshot-77b9dca1e83dbc29765edffc\\manifest.json"
+    },
+    {
+      "op": "replace",
+      "path": "/snapshots/default/index_present",
+      "value": true
+    },
+    {
+      "op": "replace",
+      "path": "/snapshots/r5/path",
+      "value": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\current-project\\.runtime\\w29\\narrow-20261111-r5\\data\\processed\\laws.jsonl"
+    },
+    {
+      "op": "replace",
+      "path": "/snapshots/r5/existing_index_manifest",
+      "value": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w40-bbmtjafl\\current-project\\.runtime\\w29\\narrow-20261111-r5\\indexes\\snapshot-32fea387ecdd37e0b4a3c1bb\\manifest.json"
+    },
+    {
+      "op": "add",
+      "path": "/retrieval_comparisons",
+      "value": {
+        "lexical": {
+          "gold": {
+            "default": {
+              "coverage": {
+                "expected_articles_total": 55,
+                "expected_articles_in_corpus": 30,
+                "expected_articles_missing": 25,
+                "coverage_rate": 0.5454545454545454
+              },
+              "recall": {
+                "judged_pairs": 30,
+                "hit_at_1": 4,
+                "hit_at_3": 5,
+                "hit_at_5": 5,
+                "hit_at_10": 5,
+                "recall_at_1": 0.13333333333333333,
+                "recall_at_3": 0.16666666666666666,
+                "recall_at_5": 0.16666666666666666,
+                "recall_at_10": 0.16666666666666666,
+                "mrr": 0.15,
+                "production_top_k": 3,
+                "production_hit_at_3": 5,
+                "production_recall_at_3": 0.16666666666666666
+              }
+            },
+            "r5": {
+              "coverage": {
+                "expected_articles_total": 55,
+                "expected_articles_in_corpus": 46,
+                "expected_articles_missing": 9,
+                "coverage_rate": 0.8363636363636363
+              },
+              "recall": {
+                "judged_pairs": 46,
+                "hit_at_1": 6,
+                "hit_at_3": 8,
+                "hit_at_5": 8,
+                "hit_at_10": 9,
+                "recall_at_1": 0.13043478260869565,
+                "recall_at_3": 0.17391304347826086,
+                "recall_at_5": 0.17391304347826086,
+                "recall_at_10": 0.1956521739130435,
+                "mrr": 0.151268115942029,
+                "production_top_k": 3,
+                "production_hit_at_3": 8,
+                "production_recall_at_3": 0.17391304347826086
+              }
+            },
+            "common_denominator_default": {
+              "judged_pairs": 30,
+              "hit_at_1": 4,
+              "hit_at_3": 5,
+              "hit_at_5": 5,
+              "hit_at_10": 5,
+              "recall_at_1": 0.13333333333333333,
+              "recall_at_3": 0.16666666666666666,
+              "recall_at_5": 0.16666666666666666,
+              "recall_at_10": 0.16666666666666666,
+              "mrr": 0.15,
+              "production_top_k": 3,
+              "production_hit_at_3": 5,
+              "production_recall_at_3": 0.16666666666666666
+            },
+            "common_denominator_r5": {
+              "judged_pairs": 30,
+              "hit_at_1": 3,
+              "hit_at_3": 5,
+              "hit_at_5": 5,
+              "hit_at_10": 5,
+              "recall_at_1": 0.1,
+              "recall_at_3": 0.16666666666666666,
+              "recall_at_5": 0.16666666666666666,
+              "recall_at_10": 0.16666666666666666,
+              "mrr": 0.12777777777777777,
+              "production_top_k": 3,
+              "production_hit_at_3": 5,
+              "production_recall_at_3": 0.16666666666666666
+            },
+            "coverage_gained_pairs": [
+              {
+                "case_id": "RS-01",
+                "law_title": "道交解释",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-02",
+                "law_title": "保险法解释（二）",
+                "article_number": "第九条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十一条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十三条"
+              },
+              {
+                "case_id": "RS-09",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十条"
+              },
+              {
+                "case_id": "RS-09",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十一条"
+              },
+              {
+                "case_id": "RS-11",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-14",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-14",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条"
+              },
+              {
+                "case_id": "reverse:case:809343b9fcbcc7871df16c90",
+                "law_title": "建设工程安全生产管理条例",
+                "article_number": "第五十六条"
+              },
+              {
+                "case_id": "reverse:case:3dc3abd57c7381b488226cb4",
+                "law_title": "行政复议条例",
+                "article_number": "第三十四条"
+              },
+              {
+                "case_id": "reverse:case:c72b385805e2a7152c3d1767",
+                "law_title": "商标法",
+                "article_number": "第五十二条"
+              },
+              {
+                "case_id": "reverse:case:ffa72263a1df89faf77f45fb",
+                "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+                "article_number": "第七条"
+              },
+              {
+                "case_id": "reverse:case:fb13aad15381bdbde6e69355",
+                "law_title": "政府信息公开条例",
+                "article_number": "第十三条"
+              },
+              {
+                "case_id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+                "law_title": "中华人民共和国发票管理办法",
+                "article_number": "第二十二条"
+              }
+            ],
+            "coverage_lost_pairs": [],
+            "common_rank_changes": [
+              {
+                "case_id": "RS-02",
+                "law_title": "保险法",
+                "article_number": "第十七条",
+                "default_rank": 2,
+                "r5_rank": 3,
+                "default_production_rank": 2,
+                "r5_production_rank": 3
+              },
+              {
+                "case_id": "reverse:case:a4983163920b3e9f18a17324",
+                "law_title": "道路交通安全法",
+                "article_number": "第四十二条",
+                "default_rank": 1,
+                "r5_rank": 2,
+                "default_production_rank": 1,
+                "r5_production_rank": 2
+              }
+            ],
+            "metrics_identical": false
+          },
+          "independent": {
+            "default": {
+              "coverage": {
+                "expected_articles_total": 108,
+                "expected_articles_in_corpus": 66,
+                "expected_articles_missing": 42,
+                "coverage_rate": 0.6111111111111112
+              },
+              "recall": {
+                "judged_pairs": 66,
+                "hit_at_1": 24,
+                "hit_at_3": 26,
+                "hit_at_5": 26,
+                "hit_at_10": 27,
+                "recall_at_1": 0.36363636363636365,
+                "recall_at_3": 0.3939393939393939,
+                "recall_at_5": 0.3939393939393939,
+                "recall_at_10": 0.4090909090909091,
+                "mrr": 0.38131313131313127,
+                "production_top_k": 3,
+                "production_hit_at_3": 26,
+                "production_recall_at_3": 0.3939393939393939
+              }
+            },
+            "r5": {
+              "coverage": {
+                "expected_articles_total": 108,
+                "expected_articles_in_corpus": 66,
+                "expected_articles_missing": 42,
+                "coverage_rate": 0.6111111111111112
+              },
+              "recall": {
+                "judged_pairs": 66,
+                "hit_at_1": 24,
+                "hit_at_3": 26,
+                "hit_at_5": 26,
+                "hit_at_10": 27,
+                "recall_at_1": 0.36363636363636365,
+                "recall_at_3": 0.3939393939393939,
+                "recall_at_5": 0.3939393939393939,
+                "recall_at_10": 0.4090909090909091,
+                "mrr": 0.38131313131313127,
+                "production_top_k": 3,
+                "production_hit_at_3": 26,
+                "production_recall_at_3": 0.3939393939393939
+              }
+            },
+            "common_denominator_default": {
+              "judged_pairs": 66,
+              "hit_at_1": 24,
+              "hit_at_3": 26,
+              "hit_at_5": 26,
+              "hit_at_10": 27,
+              "recall_at_1": 0.36363636363636365,
+              "recall_at_3": 0.3939393939393939,
+              "recall_at_5": 0.3939393939393939,
+              "recall_at_10": 0.4090909090909091,
+              "mrr": 0.38131313131313127,
+              "production_top_k": 3,
+              "production_hit_at_3": 26,
+              "production_recall_at_3": 0.3939393939393939
+            },
+            "common_denominator_r5": {
+              "judged_pairs": 66,
+              "hit_at_1": 24,
+              "hit_at_3": 26,
+              "hit_at_5": 26,
+              "hit_at_10": 27,
+              "recall_at_1": 0.36363636363636365,
+              "recall_at_3": 0.3939393939393939,
+              "recall_at_5": 0.3939393939393939,
+              "recall_at_10": 0.4090909090909091,
+              "mrr": 0.38131313131313127,
+              "production_top_k": 3,
+              "production_hit_at_3": 26,
+              "production_recall_at_3": 0.3939393939393939
+            },
+            "coverage_gained_pairs": [],
+            "coverage_lost_pairs": [],
+            "common_rank_changes": [],
+            "metrics_identical": true
+          }
+        },
+        "prior": {
+          "gold": {
+            "default": {
+              "coverage": {
+                "expected_articles_total": 55,
+                "expected_articles_in_corpus": 30,
+                "expected_articles_missing": 25,
+                "coverage_rate": 0.5454545454545454
+              },
+              "recall": {
+                "judged_pairs": 30,
+                "hit_at_1": 4,
+                "hit_at_3": 5,
+                "hit_at_5": 5,
+                "hit_at_10": 7,
+                "recall_at_1": 0.13333333333333333,
+                "recall_at_3": 0.16666666666666666,
+                "recall_at_5": 0.16666666666666666,
+                "recall_at_10": 0.23333333333333334,
+                "mrr": 0.15476190476190474,
+                "production_top_k": 3,
+                "production_hit_at_3": 5,
+                "production_recall_at_3": 0.16666666666666666
+              }
+            },
+            "r5": {
+              "coverage": {
+                "expected_articles_total": 55,
+                "expected_articles_in_corpus": 46,
+                "expected_articles_missing": 9,
+                "coverage_rate": 0.8363636363636363
+              },
+              "recall": {
+                "judged_pairs": 46,
+                "hit_at_1": 8,
+                "hit_at_3": 10,
+                "hit_at_5": 10,
+                "hit_at_10": 12,
+                "recall_at_1": 0.17391304347826086,
+                "recall_at_3": 0.21739130434782608,
+                "recall_at_5": 0.21739130434782608,
+                "recall_at_10": 0.2608695652173913,
+                "mrr": 0.1983695652173913,
+                "production_top_k": 3,
+                "production_hit_at_3": 10,
+                "production_recall_at_3": 0.21739130434782608
+              }
+            },
+            "common_denominator_default": {
+              "judged_pairs": 30,
+              "hit_at_1": 4,
+              "hit_at_3": 5,
+              "hit_at_5": 5,
+              "hit_at_10": 7,
+              "recall_at_1": 0.13333333333333333,
+              "recall_at_3": 0.16666666666666666,
+              "recall_at_5": 0.16666666666666666,
+              "recall_at_10": 0.23333333333333334,
+              "mrr": 0.15476190476190474,
+              "production_top_k": 3,
+              "production_hit_at_3": 5,
+              "production_recall_at_3": 0.16666666666666666
+            },
+            "common_denominator_r5": {
+              "judged_pairs": 30,
+              "hit_at_1": 4,
+              "hit_at_3": 5,
+              "hit_at_5": 5,
+              "hit_at_10": 7,
+              "recall_at_1": 0.13333333333333333,
+              "recall_at_3": 0.16666666666666666,
+              "recall_at_5": 0.16666666666666666,
+              "recall_at_10": 0.23333333333333334,
+              "mrr": 0.15416666666666667,
+              "production_top_k": 3,
+              "production_hit_at_3": 5,
+              "production_recall_at_3": 0.16666666666666666
+            },
+            "coverage_gained_pairs": [
+              {
+                "case_id": "RS-01",
+                "law_title": "道交解释",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-02",
+                "law_title": "保险法解释（二）",
+                "article_number": "第九条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十一条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十三条"
+              },
+              {
+                "case_id": "RS-09",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十条"
+              },
+              {
+                "case_id": "RS-09",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十一条"
+              },
+              {
+                "case_id": "RS-11",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-14",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-14",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条"
+              },
+              {
+                "case_id": "reverse:case:809343b9fcbcc7871df16c90",
+                "law_title": "建设工程安全生产管理条例",
+                "article_number": "第五十六条"
+              },
+              {
+                "case_id": "reverse:case:3dc3abd57c7381b488226cb4",
+                "law_title": "行政复议条例",
+                "article_number": "第三十四条"
+              },
+              {
+                "case_id": "reverse:case:c72b385805e2a7152c3d1767",
+                "law_title": "商标法",
+                "article_number": "第五十二条"
+              },
+              {
+                "case_id": "reverse:case:ffa72263a1df89faf77f45fb",
+                "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+                "article_number": "第七条"
+              },
+              {
+                "case_id": "reverse:case:fb13aad15381bdbde6e69355",
+                "law_title": "政府信息公开条例",
+                "article_number": "第十三条"
+              },
+              {
+                "case_id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+                "law_title": "中华人民共和国发票管理办法",
+                "article_number": "第二十二条"
+              }
+            ],
+            "coverage_lost_pairs": [],
+            "common_rank_changes": [
+              {
+                "case_id": "RS-02",
+                "law_title": "保险法",
+                "article_number": "第十七条",
+                "default_rank": 7,
+                "r5_rank": 8,
+                "default_production_rank": null,
+                "r5_production_rank": null
+              }
+            ],
+            "metrics_identical": false
+          },
+          "independent": {
+            "default": {
+              "coverage": {
+                "expected_articles_total": 108,
+                "expected_articles_in_corpus": 66,
+                "expected_articles_missing": 42,
+                "coverage_rate": 0.6111111111111112
+              },
+              "recall": {
+                "judged_pairs": 66,
+                "hit_at_1": 29,
+                "hit_at_3": 36,
+                "hit_at_5": 38,
+                "hit_at_10": 40,
+                "recall_at_1": 0.4393939393939394,
+                "recall_at_3": 0.5454545454545454,
+                "recall_at_5": 0.5757575757575758,
+                "recall_at_10": 0.6060606060606061,
+                "mrr": 0.4993686868686869,
+                "production_top_k": 3,
+                "production_hit_at_3": 36,
+                "production_recall_at_3": 0.5454545454545454
+              }
+            },
+            "r5": {
+              "coverage": {
+                "expected_articles_total": 108,
+                "expected_articles_in_corpus": 66,
+                "expected_articles_missing": 42,
+                "coverage_rate": 0.6111111111111112
+              },
+              "recall": {
+                "judged_pairs": 66,
+                "hit_at_1": 28,
+                "hit_at_3": 36,
+                "hit_at_5": 38,
+                "hit_at_10": 40,
+                "recall_at_1": 0.42424242424242425,
+                "recall_at_3": 0.5454545454545454,
+                "recall_at_5": 0.5757575757575758,
+                "recall_at_10": 0.6060606060606061,
+                "mrr": 0.49179292929292934,
+                "production_top_k": 3,
+                "production_hit_at_3": 36,
+                "production_recall_at_3": 0.5454545454545454
+              }
+            },
+            "common_denominator_default": {
+              "judged_pairs": 66,
+              "hit_at_1": 29,
+              "hit_at_3": 36,
+              "hit_at_5": 38,
+              "hit_at_10": 40,
+              "recall_at_1": 0.4393939393939394,
+              "recall_at_3": 0.5454545454545454,
+              "recall_at_5": 0.5757575757575758,
+              "recall_at_10": 0.6060606060606061,
+              "mrr": 0.4993686868686869,
+              "production_top_k": 3,
+              "production_hit_at_3": 36,
+              "production_recall_at_3": 0.5454545454545454
+            },
+            "common_denominator_r5": {
+              "judged_pairs": 66,
+              "hit_at_1": 28,
+              "hit_at_3": 36,
+              "hit_at_5": 38,
+              "hit_at_10": 40,
+              "recall_at_1": 0.42424242424242425,
+              "recall_at_3": 0.5454545454545454,
+              "recall_at_5": 0.5757575757575758,
+              "recall_at_10": 0.6060606060606061,
+              "mrr": 0.49179292929292934,
+              "production_top_k": 3,
+              "production_hit_at_3": 36,
+              "production_recall_at_3": 0.5454545454545454
+            },
+            "coverage_gained_pairs": [],
+            "coverage_lost_pairs": [],
+            "common_rank_changes": [
+              {
+                "case_id": "heldout:dc7e13236a52078b1d3e5a5f",
+                "law_title": "民法典",
+                "article_number": "第一千零五十三条",
+                "default_rank": 1,
+                "r5_rank": 2,
+                "default_production_rank": 1,
+                "r5_production_rank": 2
+              }
+            ],
+            "metrics_identical": false
+          }
+        },
+        "prior_law": {
+          "gold": {
+            "default": {
+              "coverage": {
+                "expected_articles_total": 55,
+                "expected_articles_in_corpus": 30,
+                "expected_articles_missing": 25,
+                "coverage_rate": 0.5454545454545454
+              },
+              "recall": {
+                "judged_pairs": 30,
+                "hit_at_1": 12,
+                "hit_at_3": 14,
+                "hit_at_5": 14,
+                "hit_at_10": 16,
+                "recall_at_1": 0.4,
+                "recall_at_3": 0.4666666666666667,
+                "recall_at_5": 0.4666666666666667,
+                "recall_at_10": 0.5333333333333333,
+                "mrr": 0.4436507936507937,
+                "production_top_k": 3,
+                "production_hit_at_3": 14,
+                "production_recall_at_3": 0.4666666666666667
+              }
+            },
+            "r5": {
+              "coverage": {
+                "expected_articles_total": 55,
+                "expected_articles_in_corpus": 46,
+                "expected_articles_missing": 9,
+                "coverage_rate": 0.8363636363636363
+              },
+              "recall": {
+                "judged_pairs": 46,
+                "hit_at_1": 16,
+                "hit_at_3": 22,
+                "hit_at_5": 22,
+                "hit_at_10": 24,
+                "recall_at_1": 0.34782608695652173,
+                "recall_at_3": 0.4782608695652174,
+                "recall_at_5": 0.4782608695652174,
+                "recall_at_10": 0.5217391304347826,
+                "mrr": 0.4157608695652173,
+                "production_top_k": 3,
+                "production_hit_at_3": 22,
+                "production_recall_at_3": 0.4782608695652174
+              }
+            },
+            "common_denominator_default": {
+              "judged_pairs": 30,
+              "hit_at_1": 12,
+              "hit_at_3": 14,
+              "hit_at_5": 14,
+              "hit_at_10": 16,
+              "recall_at_1": 0.4,
+              "recall_at_3": 0.4666666666666667,
+              "recall_at_5": 0.4666666666666667,
+              "recall_at_10": 0.5333333333333333,
+              "mrr": 0.4436507936507937,
+              "production_top_k": 3,
+              "production_hit_at_3": 14,
+              "production_recall_at_3": 0.4666666666666667
+            },
+            "common_denominator_r5": {
+              "judged_pairs": 30,
+              "hit_at_1": 11,
+              "hit_at_3": 14,
+              "hit_at_5": 14,
+              "hit_at_10": 16,
+              "recall_at_1": 0.36666666666666664,
+              "recall_at_3": 0.4666666666666667,
+              "recall_at_5": 0.4666666666666667,
+              "recall_at_10": 0.5333333333333333,
+              "mrr": 0.4263888888888889,
+              "production_top_k": 3,
+              "production_hit_at_3": 14,
+              "production_recall_at_3": 0.4666666666666667
+            },
+            "coverage_gained_pairs": [
+              {
+                "case_id": "RS-01",
+                "law_title": "道交解释",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-02",
+                "law_title": "保险法解释（二）",
+                "article_number": "第九条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十一条"
+              },
+              {
+                "case_id": "RS-08",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十三条"
+              },
+              {
+                "case_id": "RS-09",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十条"
+              },
+              {
+                "case_id": "RS-09",
+                "law_title": "保险法解释（二）",
+                "article_number": "第十一条"
+              },
+              {
+                "case_id": "RS-11",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-14",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十二条"
+              },
+              {
+                "case_id": "RS-14",
+                "law_title": "侵害消费者权益行为处罚办法",
+                "article_number": "第十五条"
+              },
+              {
+                "case_id": "reverse:case:809343b9fcbcc7871df16c90",
+                "law_title": "建设工程安全生产管理条例",
+                "article_number": "第五十六条"
+              },
+              {
+                "case_id": "reverse:case:3dc3abd57c7381b488226cb4",
+                "law_title": "行政复议条例",
+                "article_number": "第三十四条"
+              },
+              {
+                "case_id": "reverse:case:c72b385805e2a7152c3d1767",
+                "law_title": "商标法",
+                "article_number": "第五十二条"
+              },
+              {
+                "case_id": "reverse:case:ffa72263a1df89faf77f45fb",
+                "law_title": "最高人民法院关于行政诉讼证据若干问题的规定",
+                "article_number": "第七条"
+              },
+              {
+                "case_id": "reverse:case:fb13aad15381bdbde6e69355",
+                "law_title": "政府信息公开条例",
+                "article_number": "第十三条"
+              },
+              {
+                "case_id": "reverse:case:201a9e3ce9d32e2ca2a7ddd2",
+                "law_title": "中华人民共和国发票管理办法",
+                "article_number": "第二十二条"
+              }
+            ],
+            "coverage_lost_pairs": [],
+            "common_rank_changes": [
+              {
+                "case_id": "RS-02",
+                "law_title": "保险法",
+                "article_number": "第十七条",
+                "default_rank": 7,
+                "r5_rank": 8,
+                "default_production_rank": null,
+                "r5_production_rank": null
+              },
+              {
+                "case_id": "reverse:case:cfed5784fe853fa5165b158c",
+                "law_title": "行政诉讼法",
+                "article_number": "第四十一条",
+                "default_rank": 1,
+                "r5_rank": 2,
+                "default_production_rank": 1,
+                "r5_production_rank": 2
+              }
+            ],
+            "metrics_identical": false
+          },
+          "independent": {
+            "default": {
+              "coverage": {
+                "expected_articles_total": 108,
+                "expected_articles_in_corpus": 66,
+                "expected_articles_missing": 42,
+                "coverage_rate": 0.6111111111111112
+              },
+              "recall": {
+                "judged_pairs": 66,
+                "hit_at_1": 55,
+                "hit_at_3": 62,
+                "hit_at_5": 63,
+                "hit_at_10": 63,
+                "recall_at_1": 0.8333333333333334,
+                "recall_at_3": 0.9393939393939394,
+                "recall_at_5": 0.9545454545454546,
+                "recall_at_10": 0.9545454545454546,
+                "mrr": 0.8868686868686869,
+                "production_top_k": 3,
+                "production_hit_at_3": 62,
+                "production_recall_at_3": 0.9393939393939394
+              }
+            },
+            "r5": {
+              "coverage": {
+                "expected_articles_total": 108,
+                "expected_articles_in_corpus": 66,
+                "expected_articles_missing": 42,
+                "coverage_rate": 0.6111111111111112
+              },
+              "recall": {
+                "judged_pairs": 66,
+                "hit_at_1": 55,
+                "hit_at_3": 62,
+                "hit_at_5": 63,
+                "hit_at_10": 63,
+                "recall_at_1": 0.8333333333333334,
+                "recall_at_3": 0.9393939393939394,
+                "recall_at_5": 0.9545454545454546,
+                "recall_at_10": 0.9545454545454546,
+                "mrr": 0.8868686868686869,
+                "production_top_k": 3,
+                "production_hit_at_3": 62,
+                "production_recall_at_3": 0.9393939393939394
+              }
+            },
+            "common_denominator_default": {
+              "judged_pairs": 66,
+              "hit_at_1": 55,
+              "hit_at_3": 62,
+              "hit_at_5": 63,
+              "hit_at_10": 63,
+              "recall_at_1": 0.8333333333333334,
+              "recall_at_3": 0.9393939393939394,
+              "recall_at_5": 0.9545454545454546,
+              "recall_at_10": 0.9545454545454546,
+              "mrr": 0.8868686868686869,
+              "production_top_k": 3,
+              "production_hit_at_3": 62,
+              "production_recall_at_3": 0.9393939393939394
+            },
+            "common_denominator_r5": {
+              "judged_pairs": 66,
+              "hit_at_1": 55,
+              "hit_at_3": 62,
+              "hit_at_5": 63,
+              "hit_at_10": 63,
+              "recall_at_1": 0.8333333333333334,
+              "recall_at_3": 0.9393939393939394,
+              "recall_at_5": 0.9545454545454546,
+              "recall_at_10": 0.9545454545454546,
+              "mrr": 0.8868686868686869,
+              "production_top_k": 3,
+              "production_hit_at_3": 62,
+              "production_recall_at_3": 0.9393939393939394
+            },
+            "coverage_gained_pairs": [],
+            "coverage_lost_pairs": [],
+            "common_rank_changes": [],
+            "metrics_identical": true
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/measurement_receipts",
+      "value": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final\\default-lexical.json",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final\\default-prior.json",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final\\default-prior_law.json",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final\\r5-lexical.json",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final\\r5-prior.json",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W40\\corpus\\final\\r5-prior_law.json"
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/extra_records_change_thesis_metrics",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/documentation_summary",
+      "value": "本轮2026-11-17按sqlite-current-three-dates-v1实测：default输入30523、可入库23160；r5输入23784、可入库23784；交集23160，default独有0，r5独有624，交集内容变化0。同一项目语料的两个阶段快照，不是两套独立语料。 固定查询与代码，对比lexical/prior/prior_law后，额外记录会改变部分覆盖或排序指标，不能把两快照论文数字混用。\n\n| 模式/集合 | default覆盖 | r5覆盖 | default hit@3 / MRR | r5 hit@3 / MRR | 同分母位次变化对数 |\n|---|---|---|---|---|---|\n| lexical/gold | 30/55 | 46/55 | 5 / 0.15 | 8 / 0.151268115942029 | 2 |\n| lexical/independent | 66/108 | 66/108 | 26 / 0.38131313131313127 | 26 / 0.38131313131313127 | 0 |\n| prior/gold | 30/55 | 46/55 | 5 / 0.15476190476190474 | 10 / 0.1983695652173913 | 1 |\n| prior/independent | 66/108 | 66/108 | 36 / 0.4993686868686869 | 36 / 0.49179292929292934 | 1 |\n| prior_law/gold | 30/55 | 46/55 | 14 / 0.4436507936507937 | 22 / 0.4157608695652173 | 2 |\n| prior_law/independent | 66/108 | 66/108 | 62 / 0.8868686868686869 | 62 / 0.8868686868686869 | 0 |\n\n时效/来源未知4327条，来源分布{\"CCL-DRR\": 4327}；直接可据现有状态/来源/三日期修复0条（0.00%）。正文对应比例83.91%只是补证线索，不能当可入库比例；没有修改原数据。指纹、排除逐行明细与每对位次见W40/corpus_alignment.json。"
+    }
+  ]
+}
