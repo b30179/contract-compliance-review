@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "phase": "input-inventory-job",
+      "error": "Chroma Settings import attempted original .env; audit guard denied before opening content",
+      "resolution": "new W42 process-only helper imports Chroma from empty sandbox and sets Settings.model_config env_file=None before any native client; original guard stays active, original source/config untouched"
+    }
+  ],
+  "actual_env_values_read": false,
+  "external_requests": 0
+}

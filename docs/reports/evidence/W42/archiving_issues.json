@@ -1,0 +1,28 @@
+{
+  "step": "archive staging",
+  "failed_command": "git -c core.autocrlf=false add -- <exact manifest paths>",
+  "exit_code": 1,
+  "error": "The following paths are ignored by one of your .gitignore files",
+  "ignored_paths": [
+    "docs/reports/evidence/W42/after/pytest/stdout.log",
+    "docs/reports/evidence/W42/after/pytest/supervisor.log",
+    "docs/reports/evidence/W42/before/pytest/stdout.log",
+    "docs/reports/evidence/W42/before/pytest/supervisor.log",
+    "docs/reports/evidence/W42/input-inventory-job-r2/stdout.log",
+    "docs/reports/evidence/W42/input-inventory-job-r2/supervisor.log",
+    "docs/reports/evidence/W42/input-inventory-job/stdout.log",
+    "docs/reports/evidence/W42/input-inventory-job/supervisor.log",
+    "docs/reports/evidence/W42/numbers/stdout.log",
+    "docs/reports/evidence/W42/numbers/supervisor.log",
+    "docs/reports/evidence/W42/protection-tests/stdout.log",
+    "docs/reports/evidence/W42/protection-tests/supervisor.log"
+  ],
+  "resolution": "Force-add only these authorized non-native W42 verification stdout/supervisor logs; do not modify ignore configuration, do not stage native runtime artifacts.",
+  "partial_staging_preserved": true,
+  "tool_interruption": {
+    "after_log_staging_return_code": 1073807364,
+    "next_shell_return_code": -1073741502,
+    "cause": "not determined; no native build/test failure involved",
+    "recovery": "Read-only check with explicit original working directory and shell login=False succeeded; original repo and staged scope verified."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "phase": "after full pytest; documentation wording only",
+  "changed_since_pre_pytest_copy": [
+    "scripts/w42_write_docs.py",
+    "docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md"
+  ],
+  "reason": "Clarify appendix historical differences table now includes an explicitly labeled W42 index row; avoid claiming the entire mixed table is a direct W40 rendering.",
+  "business_sources_unchanged": true,
+  "policy_module_unchanged_since_tests": true,
+  "validation": "w42_write_docs.py and w42_check.py re-executed successfully; no business or unit-tested policy change",
+  "final_sha256": {
+    "scripts/w42_write_docs.py": "909d6d16a73677ee3ae80f8a4e37412ec464c37e835c9ad6b0391bea91dae636",
+    "docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md": "dbc61bf0e6661c96a867e10b5097ac759a5889c0ded4b1fcb9b89c5d560e4933"
+  }
+}

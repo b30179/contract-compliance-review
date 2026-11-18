@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "fsck",
+    "--connectivity-only",
+    "--no-dangling"
+  ],
+  "fsck_exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "count_objects_human": "count: 198\nsize: 933.99 KiB\nin-pack: 7250\npacks: 1\nsize-pack: 80.45 MiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+  "refs": "4e4b7b8fe3f9bf397b1515473a40f551b2727e5a HEAD\n1bd7c55328877514517dd285156966dba897cd02 refs/codex/turn-diffs/checkpoints/f035909fe69dc9ca0046c24ef3714f57/dd5f36a987cb6c7da55cb953892b430b/1794904938278/9b6c0998-ba49-4b3b-b4c6-960870b8270a\n13acad7b3728fcc7afb4e6d84efd8df5c96aed37 refs/heads/codex/w11-delivery-20261105\n4e4b7b8fe3f9bf397b1515473a40f551b2727e5a refs/heads/main\n4e4b7b8fe3f9bf397b1515473a40f551b2727e5a refs/remotes/origin/HEAD\n4e4b7b8fe3f9bf397b1515473a40f551b2727e5a refs/remotes/origin/main",
+  "history_rewritten": false,
+  "prune_requested": false,
+  "repack_run_in_W42": false
+}

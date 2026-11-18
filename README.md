@@ -110,8 +110,10 @@ gold与独立公开文书评测的用途是候选检索；CCL-DRR是上游生成
 - 正式库仍`awaiting_owner_confirmation`、activated=false、formal_writes=0（W30/promotion_20261112/checks.json）；隔离验收不能称为正式上线。
 - 方向准确率尚不存在；W38定向检查未见交付报告，不替后续录制或人审编结论。
 - 两个阶段的法规快照不可混标；时效/来源不足的记录不能猜状态。语料差异结论以本轮复算为准。
-- 开工前已有一份Chroma SQLite与批准字节基线不符。本轮不覆盖原库；索引闸门源码又与保护清单存在授权范围冲突，G3必须保留原字面结果，不能自动改绿。
-- 索引闸门默认最多20,000条合格记录、写入batch≤64；旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时113.544秒，Windows GetProcessMemoryInfo峰值工作集518963200字节（≤1,300,000,000），batch实际最大64。未重建既有窄库；本机大索引仍未验证安全。
+- W42保留全部240个原成员：164份git跟踪文件按批准SHA严格逐字节校验，76份本地产物只记录类别、大小、mtime及本轮变化；未跟踪产物不参与逐字节比较。继承W36报告生成器与W41索引闸门两项批准值，本轮不再改源码。W41开工前SQLite漂移且changed_in_W41=false，历史238/239及原字面未通过原样保留；沿用旧字面口径仍为红。
+- 当前 W42 口径：默认上限25,000条合格记录、写入batch≤64；25,001条在创建索引目录和打开原生客户端前拒绝。四处显式传参：src/rag/index.py:472、src/rag/index.py:584、src/services/index_worker.py:87、src/services/review.py:205（调用行，参数在:206）；真实语料default 23,160条、r5 23,784条均放行。旧完整已验快照可只读复用，部分/增量按完整目标计数。
+- W42按原build_index、原始JSONL、新目录顺序实测：default全量23,160条：完成=True、建库505.521302秒、进程总耗时519.265秒、Windows GetProcessMemoryInfo峰值工作集529,981,440 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False；r5全量23,784条：完成=True、建库570.669189秒、进程总耗时580.307秒、Windows GetProcessMemoryInfo峰值工作集535,285,760 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False。两次23k规模在本机本轮通过，均未复现chromadb_rust_bindings.pyd崩溃；这不证明16万条规模或长期运行安全。原始索引、stdout及资源收据仅留.runtime/w42，不提交；报告见docs/reports/W42_report.md。
+- Git pack本轮实测80.45 MiB；W41原始repack收据的历史81.56 → 80.45 MiB与本轮只读复核一致，本轮git fsck退出0，未repack、未改写历史、未prune。历史可达大blob仍在：W34 selection.json 34,462,224 B（32.87 MiB），两份思源字体合计33,493,260 B（31.94 MiB），大型per-pair checks.json 24份、11,343,633–12,562,692 B；修改当前文件不会让历史可达blob消失。
 
 ## 目录
 
@@ -133,4 +135,4 @@ gold与独立公开文书评测的用途是候选检索；CCL-DRR是上游生成
 
 公开合同来源为北京市市场监管局与首都之窗，需保留原机关、许可和来源台账。[CCL-DRR](https://github.com/im1129/CCL-DRR)提供上游生成条款与候选法条，[CUAD](https://github.com/TheAtticusProject/cuad)提供英文合同标注；另有[china-law-mcp](https://github.com/thu-lawyer/china-law-mcp)和[行政诉讼案例索引](https://github.com/thu-lawyer/xingzheng-susongfa-case-index)。获取方式、附条件非商业署名与再分发限制以本地来源台账和上游许可原件为准，不把生成条款、法条或案例行数写成完整合同数。本轮离线读取，没有重新下载或在线认证法律时效。
 
-最后更新：2026-11-17；最终门禁、未验事项与受测源码见W40报告。
+最后更新：2026-11-18；W42口径、真实建库指标及未验事项见W42报告；W40历史门禁保留在原报告和附录历史表。

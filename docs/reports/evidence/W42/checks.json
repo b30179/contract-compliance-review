@@ -1,0 +1,136 @@
+{
+  "baseline_head": "4e4b7b8fe3f9bf397b1515473a40f551b2727e5a",
+  "validation_head": "4e4b7b8fe3f9bf397b1515473a40f551b2727e5a",
+  "gates": {
+    "G1": {
+      "criterion": "指定组合回归≥1409 passed / ≥268 subtests / 0 failed，基线独立重跑",
+      "observed": {
+        "before": "1409 passed, 268 subtests passed in 302.56s (0:05:02)",
+        "after": "1413 passed, 268 subtests passed in 273.82s (0:04:33)"
+      },
+      "passed": true
+    },
+    "G2": {
+      "criterion": "total/matches/mismatches/withdrawn=43/41/0/2",
+      "observed": [
+        43,
+        41,
+        0,
+        2
+      ],
+      "passed": true
+    },
+    "G3": {
+      "criterion": "全240成员保留；跟踪严格SHA；本地产物完整且变化说明；历史字面原样保留",
+      "observed": "164/164跟踪匹配；76本地产物；变化0；历史238/239 false保留",
+      "passed": true
+    },
+    "G4": {
+      "criterion": "无越界、无禁止新增，原8项用户资料保留",
+      "observed": {
+        "unauthorized_paths": [],
+        "forbidden_additions": [],
+        "preserved_preexisting_untracked": [
+          "docs/reports/evidence/W12/collector/2026-11-11/",
+          "docs/reports/evidence/W12/collector/2026-11-12/",
+          "docs/reports/evidence/W12/collector/2026-11-13/",
+          "docs/reports/evidence/W12/collector/2026-11-14/",
+          "docs/reports/evidence/W12/collector/2026-11-15/",
+          "docs/reports/evidence/W12/collector/2026-11-16/",
+          "docs/reports/evidence/W12/collector/2026-11-17/",
+          "docs/reports/evidence/W30_w30_ranking_failure_analysis_20261112.json"
+        ]
+      },
+      "passed": true
+    },
+    "G5": {
+      "criterion": "当前25k/25001/四显式位置/两真实语料/pack一致；20k仅历史句",
+      "observed": {
+        "stale_current_lines": [],
+        "source_contracts": {
+          "default": {
+            "path": "src/rag/index.py",
+            "line": 286,
+            "max_documents": 25000
+          },
+          "explicit_call_sites": [
+            {
+              "path": "src/rag/index.py",
+              "call_line": 471,
+              "explicit_argument_line": 472,
+              "max_documents": 25000
+            },
+            {
+              "path": "src/rag/index.py",
+              "call_line": 583,
+              "explicit_argument_line": 584,
+              "max_documents": 25000
+            },
+            {
+              "path": "src/services/index_worker.py",
+              "call_line": 86,
+              "explicit_argument_line": 87,
+              "max_documents": 25000
+            },
+            {
+              "path": "src/services/review.py",
+              "call_line": 205,
+              "explicit_argument_line": 206,
+              "max_documents": 25000
+            }
+          ]
+        },
+        "pack": "80.45 MiB"
+      },
+      "passed": true
+    },
+    "G6": {
+      "criterion": "两份原真实全量顺序实建；完整资源/进度/退出收据，WS≤1.3e9、batch≤64",
+      "observed": {
+        "receipt_bindings": {
+          "default": {
+            "receipt_path": ".runtime/w42/native/default/receipt.json",
+            "receipt_sha256": "2d465e3127b5e57c599edaf33abbdd2a38c991ce07f9c2260a09312f43dcfc72",
+            "raw_artifacts_committed": false
+          },
+          "r5": {
+            "receipt_path": ".runtime/w42/native/r5/receipt.json",
+            "receipt_sha256": "90636f9d58d966b8caf3d06febcd51db78e2aca46dae384fc09e3f983aa25c79",
+            "raw_artifacts_committed": false
+          }
+        },
+        "raw_files_match": true,
+        "both_builds_completed": true,
+        "sequential_execution": true
+      },
+      "passed": true
+    },
+    "G7": {
+      "criterion": "外部/供应商0；未读.env；无历史改写/prune；fsck0；验证span refs不变",
+      "observed": {
+        "external_requests": 0,
+        "provider_response_calls": 0,
+        "blocked_external_attempts": 0,
+        "actual_model": null,
+        "original_env_values_read": false,
+        "history_rewritten": false,
+        "prune_requested": false,
+        "fsck_exit_code": 0,
+        "refs_unchanged_before_requested_commit": true
+      },
+      "passed": true
+    }
+  },
+  "failures": [],
+  "status": "all_gates_passed",
+  "maximum_observed_process_peak_working_set_bytes": 605302784,
+  "memory_limit_bytes": 1300000000,
+  "all_process_peaks_under_limit": true,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "actual_model": null,
+  "blocked_external_attempts": 0,
+  "historical_W41_G3_passed": false,
+  "new_G3_denominator": 164,
+  "refs_scope_note": "校验期间引用未变；完成后按任务书新建普通提交会使main/HEAD前移，不称最终HEAD等于开工HEAD。"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D1",
+    "stated": "240=164跟踪+76未跟踪",
+    "observed": "240=164+76",
+    "reason": "独立git ls-files复算一致，全成员保留"
+  },
+  {
+    "id": "D2",
+    "stated": "10 SQLite=2147237888 B；36 bin=1672599584 B；76总3946961755 B",
+    "observed": "SQLite=2147237888 B；bin=1672599584 B；总=3946961755 B",
+    "reason": "构成、字节一致；可重建性细分：65条件可重建、10未核验pending、1外部响应不可保证复现"
+  },
+  {
+    "id": "D3",
+    "stated": "新口径逐字节匹配数待跑",
+    "observed": "164/164",
+    "reason": "继承两批准SHA仍计入164分母；旧238/239 false不改"
+  },
+  {
+    "id": "D4",
+    "stated": "W41 G1–G7 observed；指令HEAD9551c4d",
+    "observed": "实读W41 checks={\"G1\":{\"observed\":\"1409 passed, 268 subtests passed in 300.11s (0:05:00)\",\"passed\":true},\"G2\":{\"observed\":\"43/41/0/2\",\"passed\":true},\"G3\":{\"observed\":\"238/239匹配；2授权例外已登记；旧SQLite差异仍未批准；原字面未通过\",\"passed\":false},\"G4\":{\"observed\":\"unauthorized_paths=[]；forbidden_additions=[]；原8项用户资料保留\",\"passed\":true},\"G5\":{\"observed\":\"真实23160/23784放行；25001拒绝；所有native/seed调用0；四处显式25000\",\"passed\":true},\"G6\":{\"observed\":\"README/附录原始SHA未变；accuracy=null/pending及扩库负结果保留；未读.env\",\"passed\":true},\"G7\":{\"observed\":\"external_requests=0；provider_response_calls=0；actual_model=null；blocked_external_attempts=0\",\"passed\":true}}；本轮基线=1409 passed, 268 subtests passed in 302.56s (0:05:02)；最终=1413 passed, 268 subtests passed in 273.82s (0:04:33)；开工HEAD=4e4b7b8fe3f9bf397b1515473a40f551b2727e5a",
+    "reason": "W41原收据未变；开工HEAD多了W42指令提交，非擅改；本轮G3定义按授权分层，其余当前判据见第2项"
+  },
+  {
+    "id": "D5",
+    "stated": "历史pack81.56→80.45 MiB；接受实测",
+    "observed": "本轮count-objects=80.45 MiB；W41原始repack收据before81.56/after80.45；本轮fsck=0",
+    "reason": "未再次repack/重写/prune；原文selection32.87、字体31.94的单位实际是MiB，已按原始字节明确"
+  },
+  {
+    "id": "D6",
+    "stated": "eligible default23160/r523784",
+    "observed": "23160/23784；2026-11-18相同",
+    "reason": "以原_snapshot实取；额外核对实际日期，未手工过滤"
+  },
+  {
+    "id": "D7",
+    "stated": "README114；附录65/109/277过期",
+    "observed": "另发现附录231复现叙述含旧20k、255保护待办过期；review.py调用205、显式参数206；大checks有24份",
+    "reason": "授权两文档精准修订；历史数字同句标历史 W40 口径；不改旧报告。前后实际行号见第7项"
+  },
+  {
+    "id": "D8",
+    "stated": "真实建库耗时/峰值待测",
+    "observed": "default=505.521302s/529981440B/exit0；r5=570.669189s/535285760B/exit0",
+    "reason": "完整23k真实路径顺序新建，未复现崩溃；不外推16万条规模"
+  }
+]

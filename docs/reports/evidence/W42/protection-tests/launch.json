@@ -1,0 +1,21 @@
+{
+  "pid": 14204,
+  "command": [
+    "D:\\Git\\usr\\bin\\nohup.exe",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W42\\runner.py",
+    "--out",
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W42\\protection-tests",
+    "--cwd",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w42-w29qm3b9\\project",
+    "job",
+    "--",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_w42_protection.py"
+  ],
+  "nohup": "D:\\Git\\usr\\bin\\nohup.exe",
+  "background_method": "nohup"
+}

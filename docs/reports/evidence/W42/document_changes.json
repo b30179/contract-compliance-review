@@ -1,0 +1,134 @@
+{
+  "README.md": {
+    "before_sha256": "a2f60850ce2f0d4bd0222b329b1dfc09437b6d7116d19848c9345cc409a6022c",
+    "after_sha256": "b3f58bfd219bf80eccedfb3ca17e1284e90127a926033720f159b86a2f538547",
+    "changes": [
+      {
+        "kind": "replace",
+        "before_start_line": 113,
+        "before_lines": [
+          "- 开工前已有一份Chroma SQLite与批准字节基线不符。本轮不覆盖原库；索引闸门源码又与保护清单存在授权范围冲突，G3必须保留原字面结果，不能自动改绿。",
+          "- 索引闸门默认最多20,000条合格记录、写入batch≤64；旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时113.544秒，Windows GetProcessMemoryInfo峰值工作集518963200字节（≤1,300,000,000），batch实际最大64。未重建既有窄库；本机大索引仍未验证安全。"
+        ],
+        "after_start_line": 113,
+        "after_lines": [
+          "- W42保留全部240个原成员：164份git跟踪文件按批准SHA严格逐字节校验，76份本地产物只记录类别、大小、mtime及本轮变化；未跟踪产物不参与逐字节比较。继承W36报告生成器与W41索引闸门两项批准值，本轮不再改源码。W41开工前SQLite漂移且changed_in_W41=false，历史238/239及原字面未通过原样保留；沿用旧字面口径仍为红。",
+          "- 当前 W42 口径：默认上限25,000条合格记录、写入batch≤64；25,001条在创建索引目录和打开原生客户端前拒绝。四处显式传参：src/rag/index.py:472、src/rag/index.py:584、src/services/index_worker.py:87、src/services/review.py:205（调用行，参数在:206）；真实语料default 23,160条、r5 23,784条均放行。旧完整已验快照可只读复用，部分/增量按完整目标计数。",
+          "- W42按原build_index、原始JSONL、新目录顺序实测：default全量23,160条：完成=True、建库505.521302秒、进程总耗时519.265秒、Windows GetProcessMemoryInfo峰值工作集529,981,440 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False；r5全量23,784条：完成=True、建库570.669189秒、进程总耗时580.307秒、Windows GetProcessMemoryInfo峰值工作集535,285,760 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False。两次23k规模在本机本轮通过，均未复现chromadb_rust_bindings.pyd崩溃；这不证明16万条规模或长期运行安全。原始索引、stdout及资源收据仅留.runtime/w42，不提交；报告见docs/reports/W42_report.md。",
+          "- Git pack本轮实测80.45 MiB；W41原始repack收据的历史81.56 → 80.45 MiB与本轮只读复核一致，本轮git fsck退出0，未repack、未改写历史、未prune。历史可达大blob仍在：W34 selection.json 34,462,224 B（32.87 MiB），两份思源字体合计33,493,260 B（31.94 MiB），大型per-pair checks.json 24份、11,343,633–12,562,692 B；修改当前文件不会让历史可达blob消失。"
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 136,
+        "before_lines": [
+          "最后更新：2026-11-17；最终门禁、未验事项与受测源码见W40报告。"
+        ],
+        "after_start_line": 138,
+        "after_lines": [
+          "最后更新：2026-11-18；W42口径、真实建库指标及未验事项见W42报告；W40历史门禁保留在原报告和附录历史表。"
+        ]
+      }
+    ]
+  },
+  "docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md": {
+    "before_sha256": "e44662d1e72fd753299698df3de174e8f461580834f3f31ba42d07669014ce20",
+    "after_sha256": "dbc61bf0e6661c96a867e10b5097ac759a5889c0ded4b1fcb9b89c5d560e4933",
+    "changes": [
+      {
+        "kind": "insert",
+        "before_start_line": 56,
+        "before_lines": [],
+        "after_start_line": 56,
+        "after_lines": [
+          "下表是历史 W40 口径，保留当时未通过项，不作为W42当前门禁；W42结果另见docs/reports/W42_report.md。",
+          ""
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 65,
+        "before_lines": [
+          "| G8 | 超限原生打开前拒绝；工作集≤1300000000B | 20001拒绝/原生调用0；20000实建；WS=518963200B；batch=64 | 通过 | `docs/reports/evidence/W40/checks.json::gates.G8` |"
+        ],
+        "after_start_line": 67,
+        "after_lines": [
+          "| G8 | 超限原生打开前拒绝；工作集≤1300000000B | 历史 W40 口径：20001拒绝/原生调用0；20000实建；WS=518963200B；batch=64 | 通过 | `docs/reports/evidence/W40/checks.json::gates.G8` |"
+        ]
+      },
+      {
+        "kind": "insert",
+        "before_start_line": 67,
+        "before_lines": [],
+        "after_start_line": 69,
+        "after_lines": [
+          "",
+          "当前 W42 口径：默认上限25,000条合格记录、写入batch≤64；25,001条在创建索引目录和打开原生客户端前拒绝。四处显式传参：src/rag/index.py:472、src/rag/index.py:584、src/services/index_worker.py:87、src/services/review.py:205（调用行，参数在:206）；真实语料default 23,160条、r5 23,784条均放行。旧完整已验快照可只读复用，部分/增量按完整目标计数。",
+          "",
+          "W42保留全部240个原成员：164份git跟踪文件按批准SHA严格逐字节校验，76份本地产物只记录类别、大小、mtime及本轮变化；未跟踪产物不参与逐字节比较。继承W36报告生成器与W41索引闸门两项批准值，本轮不再改源码。W41开工前SQLite漂移且changed_in_W41=false，历史238/239及原字面未通过原样保留；沿用旧字面口径仍为红。",
+          "",
+          "W42按原build_index、原始JSONL、新目录顺序实测：default全量23,160条：完成=True、建库505.521302秒、进程总耗时519.265秒、Windows GetProcessMemoryInfo峰值工作集529,981,440 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False；r5全量23,784条：完成=True、建库570.669189秒、进程总耗时580.307秒、Windows GetProcessMemoryInfo峰值工作集535,285,760 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False。两次23k规模在本机本轮通过，均未复现chromadb_rust_bindings.pyd崩溃；这不证明16万条规模或长期运行安全。原始索引、stdout及资源收据仅留.runtime/w42，不提交；报告见docs/reports/W42_report.md。",
+          "",
+          "Git pack本轮实测80.45 MiB；W41原始repack收据的历史81.56 → 80.45 MiB与本轮只读复核一致，本轮git fsck退出0，未repack、未改写历史、未prune。历史可达大blob仍在：W34 selection.json 34,462,224 B（32.87 MiB），两份思源字体合计33,493,260 B（31.94 MiB），大型per-pair checks.json 24份、11,343,633–12,562,692 B；修改当前文件不会让历史可达blob消失。"
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 109,
+        "before_lines": [
+          "| 历史大规模原生崩溃 | W40指令记录过大索引触发0xC0000005；本轮禁止重现全量 | 索引闸门默认最多20,000条合格记录、写入batch≤64；旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时113.544秒，Windows GetProcessMemoryInfo峰值工作集518963200字节（≤1,300,000,000），batch实际最大64。未重建既有窄库；本机大索引仍未验证安全。 |",
+          "| 保护字节基线差异 | W40开始前已有SQLite哈希不符，index.py又被本轮明确要求变更 | 原字面G3不能自动改绿；未修库或接纳新哈希 |"
+        ],
+        "after_start_line": 119,
+        "after_lines": [
+          "| 历史大规模原生崩溃 | 历史 W40 口径：20,000条分片完成，20,001条拒绝，非23k全量；当时未验证更大规模 | 当前 W42 口径：默认上限25,000条合格记录、写入batch≤64；25,001条在创建索引目录和打开原生客户端前拒绝。四处显式传参：src/rag/index.py:472、src/rag/index.py:584、src/services/index_worker.py:87、src/services/review.py:205（调用行，参数在:206）；真实语料default 23,160条、r5 23,784条均放行。旧完整已验快照可只读复用，部分/增量按完整目标计数。W42按原build_index、原始JSONL、新目录顺序实测：default全量23,160条：完成=True、建库505.521302秒、进程总耗时519.265秒、Windows GetProcessMemoryInfo峰值工作集529,981,440 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False；r5全量23,784条：完成=True、建库570.669189秒、进程总耗时580.307秒、Windows GetProcessMemoryInfo峰值工作集535,285,760 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False。两次23k规模在本机本轮通过，均未复现chromadb_rust_bindings.pyd崩溃；这不证明16万条规模或长期运行安全。原始索引、stdout及资源收据仅留.runtime/w42，不提交；报告见docs/reports/W42_report.md。 |",
+          "| 保护字节基线差异 | 历史W40/W41开工前已有SQLite哈希不符，W41保留238/239未通过 | W42保留全部240个原成员：164份git跟踪文件按批准SHA严格逐字节校验，76份本地产物只记录类别、大小、mtime及本轮变化；未跟踪产物不参与逐字节比较。继承W36报告生成器与W41索引闸门两项批准值，本轮不再改源码。W41开工前SQLite漂移且changed_in_W41=false，历史238/239及原字面未通过原样保留；沿用旧字面口径仍为红。 |"
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 231,
+        "before_lines": [
+          "最后一条查询后台进度，完成前可重复查询同一路径。`w40_reproduce.py`顺序执行下列已分别实跑的负载，避免多个大任务并发：指定组合pytest、数字门禁、两快照×三模式（每次独立进程）、20,001拒绝与新20,000片资源测试、真MySQL与Chrome。准备工具和各子命令本轮已实际使用；组合调度入口做语法/CLI检查，不宣称又完整重复一轮。首次复制需要磁盘空间，原资料/模型/原生索引取本机已有输入；测试不借此下载依赖。`copy.json`明确副本路径与归档指纹；runner保留命令、stdout、源SHA、OS内存峰值、网络审计与退出码。失败必须查看对应原始stdout，不删除失败记录。"
+        ],
+        "after_start_line": 241,
+        "after_lines": [
+          "以上为历史 W40 口径的复现入口：当时20,001拒绝与20,000条分片资源结果保存在原W40收据；不把冻结旧调度器描述为当前阈值验收。W42使用新runner顺序执行两份完整真实JSONL，不改旧脚本、不复用旧建库产物，不与pytest并发。完整命令与收据指纹见W42报告。重跑必须使用新的.runtime/w42输出目录，不能覆盖已有结果；不安装依赖、不读.env、不调用模型。"
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 255,
+        "before_lines": [
+          "| 可信索引字节基线与保护例外 | owner确认；本轮不修库、不修改旧基线 | G3原字面差异保留 |"
+        ],
+        "after_start_line": 265,
+        "after_lines": [
+          "| 旧索引原字面SHA差异 | W42已分为164跟踪逐字节与76本地产物元数据；不修原库、不改历史基线 | 现行分层判定见W42/boundaries.json，W41原字面失败原样保留 |"
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 259,
+        "before_lines": [
+          "以下由`docs/reports/evidence/W40/differences.json`直接渲染；stated为任务描述，不冒充本轮实测。正在执行的项目在最终报告前补齐observed字段。"
+        ],
+        "after_start_line": 269,
+        "after_lines": [
+          "本表以历史W40/differences.json为底稿，索引闸门行补充W42当前口径；其余历史observed保留原记录。stated是当时任务描述，W42实测与完整D1–D8差异另见docs/reports/W42_report.md，不把两轮结果混称同一次实验。"
+        ]
+      },
+      {
+        "kind": "replace",
+        "before_start_line": 277,
+        "before_lines": [
+          "| 索引闸门 | batch128、无总量保护；历史大规模崩溃 | 索引闸门默认最多20,000条合格记录、写入batch≤64；旧完整已验快照允许只读复用，部分/增量目标仍按完整目标计数。实际20,001条在原生客户端打开与目录创建前拒绝；新建外部真实20,000条分片用时113.544秒，Windows GetProcessMemoryInfo峰值工作集518963200字节（≤1,300,000,000），batch实际最大64。未重建既有窄库；本机大索引仍未验证安全。 | W40/index_guard.json |"
+        ],
+        "after_start_line": 287,
+        "after_lines": [
+          "| 索引闸门 | 历史 W40 口径：20,000上限、20,001拒绝；W40分片实建收据保留 | 当前 W42 口径：默认上限25,000条合格记录、写入batch≤64；25,001条在创建索引目录和打开原生客户端前拒绝。四处显式传参：src/rag/index.py:472、src/rag/index.py:584、src/services/index_worker.py:87、src/services/review.py:205（调用行，参数在:206）；真实语料default 23,160条、r5 23,784条均放行。旧完整已验快照可只读复用，部分/增量按完整目标计数。W42按原build_index、原始JSONL、新目录顺序实测：default全量23,160条：完成=True、建库505.521302秒、进程总耗时519.265秒、Windows GetProcessMemoryInfo峰值工作集529,981,440 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False；r5全量23,784条：完成=True、建库570.669189秒、进程总耗时580.307秒、Windows GetProcessMemoryInfo峰值工作集535,285,760 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False。两次23k规模在本机本轮通过，均未复现chromadb_rust_bindings.pyd崩溃；这不证明16万条规模或长期运行安全。原始索引、stdout及资源收据仅留.runtime/w42，不提交；报告见docs/reports/W42_report.md。 | W40/index_guard.json（历史）；W42报告（当前） |"
+        ]
+      }
+    ]
+  }
+}

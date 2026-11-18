@@ -1,0 +1,66 @@
+{
+  "client_date": "2026-11-18",
+  "task_as_of": "2026-11-17",
+  "filter_policy": "sqlite-current-three-dates-v1",
+  "snapshots": {
+    "default": {
+      "2026-11-17": {
+        "source_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+        "eligible_sha256": "7d981faba33a657273041caba37972b95b43455d6a13128f64fd7d23cf67ae6d",
+        "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+        "input_count": 30523,
+        "excluded_count": 7363,
+        "exclusion_counts": {
+          "unknown_validity_or_unsupported_source": 4327,
+          "noncurrent_status:历史版本": 1198,
+          "future_date:effective_date": 330,
+          "noncurrent_status:已废止": 1003,
+          "noncurrent_status:已被修改": 505
+        },
+        "eligible_count": 23160
+      },
+      "2026-11-18": {
+        "source_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+        "eligible_sha256": "7d981faba33a657273041caba37972b95b43455d6a13128f64fd7d23cf67ae6d",
+        "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+        "input_count": 30523,
+        "excluded_count": 7363,
+        "exclusion_counts": {
+          "unknown_validity_or_unsupported_source": 4327,
+          "noncurrent_status:历史版本": 1198,
+          "future_date:effective_date": 330,
+          "noncurrent_status:已废止": 1003,
+          "noncurrent_status:已被修改": 505
+        },
+        "eligible_count": 23160
+      }
+    },
+    "r5": {
+      "2026-11-17": {
+        "source_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+        "eligible_sha256": "29b59512e2f49242cb01fdf6cfa8cd440c1824774daf98b7efdddbf7d99c21f7",
+        "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762",
+        "input_count": 23784,
+        "excluded_count": 0,
+        "exclusion_counts": {},
+        "eligible_count": 23784
+      },
+      "2026-11-18": {
+        "source_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+        "eligible_sha256": "29b59512e2f49242cb01fdf6cfa8cd440c1824774daf98b7efdddbf7d99c21f7",
+        "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762",
+        "input_count": 23784,
+        "excluded_count": 0,
+        "exclusion_counts": {},
+        "eligible_count": 23784
+      }
+    }
+  },
+  "native_clients_opened": 0,
+  "settings_scope": {
+    "dotenv_file_loading": false,
+    "scope": "this validation process only; no source or configuration file edited",
+    "real_chromadb_module": "C:\\Program Files\\Python311\\Lib\\site-packages\\chromadb\\__init__.py",
+    "native_clients_started_during_bootstrap": 0
+  }
+}
