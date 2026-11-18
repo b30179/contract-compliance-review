@@ -1,0 +1,42 @@
+{
+  "audit_scope": "input-only r1/r2 agreement and provenance review; no directional or human evaluation executed",
+  "labels_file": "docs/labels/direction_merged_r1_r2.csv",
+  "adjudicated_human_file_exists": false,
+  "fields": {
+    "obligor": {
+      "rows": 47,
+      "rater_cells_present": 47,
+      "two_model_same_label": 35,
+      "adjudicated_cells_present": 43,
+      "prefills_different_from_shared_model_value": 8,
+      "agreed_cells_missing_prefill": 0,
+      "two_model_agreement": 0.7446808510638298,
+      "rows_explained_by_model_only_merge_rule": 47
+    },
+    "direction": {
+      "rows": 47,
+      "rater_cells_present": 47,
+      "two_model_same_label": 29,
+      "adjudicated_cells_present": 41,
+      "prefills_different_from_shared_model_value": 12,
+      "agreed_cells_missing_prefill": 0,
+      "two_model_agreement": 0.6170212765957447,
+      "rows_explained_by_model_only_merge_rule": 47
+    },
+    "condition": {
+      "rows": 47,
+      "rater_cells_present": 47,
+      "two_model_same_label": 39,
+      "adjudicated_cells_present": 44,
+      "prefills_different_from_shared_model_value": 5,
+      "agreed_cells_missing_prefill": 0,
+      "two_model_agreement": 0.8297872340425532,
+      "rows_explained_by_model_only_merge_rule": 47
+    }
+  },
+  "rows_with_any_label_column_filled": 47,
+  "confirmed_human_reviewed": 0,
+  "accuracy": null,
+  "accuracy_status": "pending_human_labels",
+  "merge_rule_checked": "same value is copied; if one model is uncertain copy the other; two different determinate values leave blank"
+}

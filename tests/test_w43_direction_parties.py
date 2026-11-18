@@ -163,7 +163,7 @@ def test_annotate_uses_definitions_from_full_document_in_the_request(tmp_path):
 
 
 def test_prompt_and_output_contract():
-    assert PROMPT_VERSION == 'W43-direction-2'
+    assert PROMPT_VERSION == 'W45-direction-3'
     assert SYSTEM_PROMPT.splitlines()[-1] == (
         '本条可能附带 parties 字段，形如 {"您": "投保人", "我们": "保险公司"}，它是从合同原文中抽出的指代定义。'
         '规则：若代词出现在 parties 中，按其定义判断 obligor；未出现在 parties 中的代词，按本条原文判断，仍无法确定则填不确定。'

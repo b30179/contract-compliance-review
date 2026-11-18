@@ -1,0 +1,442 @@
+{
+  "format": "w45-paired-inputs-v2",
+  "mapping_policy": "single deterministic per-PDF mapping from v5_compact_lines; both W32 frames verified where pinned",
+  "coordinates": "zero-based half-open character span in the recorded frame",
+  "frozen_input": {
+    "path": "docs/reports/evidence/W32/retrieved_pairs/paired_inputs.json",
+    "sha256": "0df09589311830eb34c23e1679ce6981fb1783cd0556e2f61fad3cc319ffbe06"
+  },
+  "frozen_samples": {
+    "path": "docs/reports/evidence/W32/direction_20261113_r3/samples.json",
+    "sha256": "bfa72e997c13d68f8a98c036e3601706b03eea388b42e63ffe3a82fe75cfcc08"
+  },
+  "pdf_source_directory": "D:/Yuki/logs/policyterms",
+  "frozen_extractor_sha256": "520f5b667cd4003181f89a850e828b06b424dcc2577c5a07364a44af3681b69e",
+  "legacy_toc_module_sha256": "b0b26a357cfd30cf214e6c3d27e3acd0550ae9d58bf383bc50818a46e91a7b0a",
+  "pypdfium2_version": "5.8.0",
+  "party_extractor_sha256": "138411d7807a1724545dfcf97eda88076598f821e18e16ead4214ee8543bcc1b",
+  "documents": {
+    "caixin.pdf": {
+      "source": "D:/Yuki/logs/policyterms/caixin.pdf",
+      "pdf_sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af",
+      "pages": 15,
+      "mapping_frame": "v5_compact_lines",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      },
+      "frames": {
+        "v5_stripped_lines_lf": {
+          "sha256": "c6e68607a3856be4e3d338e7e8a63b63f453698c618274a0b3dc0d7a5511fc82",
+          "registered_sha256": "c6e68607a3856be4e3d338e7e8a63b63f453698c618274a0b3dc0d7a5511fc82",
+          "pin_status": "matched",
+          "characters": 15719,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司",
+            "本公司": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 84,
+              "end": 91,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们",
+                "本公司"
+              ],
+              "role": "保险公司",
+              "definition": "财信吉祥人寿保险股份有限公司",
+              "start": 92,
+              "end": 118,
+              "quote": "“我们”、“本公司”均指财信吉祥人寿保险股份有限公司"
+            }
+          ]
+        },
+        "v5_compact_lines": {
+          "sha256": "a51ad78ee117d02ffdae76e347834e539aee81348fdb3d18c4e0163b531a4dbd",
+          "registered_sha256": "a51ad78ee117d02ffdae76e347834e539aee81348fdb3d18c4e0163b531a4dbd",
+          "pin_status": "matched",
+          "characters": 15194,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司",
+            "本公司": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 80,
+              "end": 87,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们",
+                "本公司"
+              ],
+              "role": "保险公司",
+              "definition": "财信吉祥人寿保险股份有限公司",
+              "start": 88,
+              "end": 114,
+              "quote": "“我们”、“本公司”均指财信吉祥人寿保险股份有限公司"
+            }
+          ]
+        }
+      }
+    },
+    "cpic.pdf": {
+      "source": "D:/Yuki/logs/policyterms/cpic.pdf",
+      "pdf_sha256": "578e752ec38588c410cce00c9c069d254a7b97159c05047e8d07078862431377",
+      "pages": 11,
+      "mapping_frame": "v5_compact_lines",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      },
+      "frames": {
+        "v5_stripped_lines_lf": {
+          "sha256": "cde550137a78e618a98717120fab0730205f118c377260601b319e0b14dd1bc7",
+          "registered_sha256": "cde550137a78e618a98717120fab0730205f118c377260601b319e0b14dd1bc7",
+          "pin_status": "matched",
+          "characters": 11833,
+          "parties": {
+            "您": "投保人",
+            "本公司": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 964,
+              "end": 971,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "本公司"
+              ],
+              "role": "保险公司",
+              "definition": "中国太平洋人寿保险股份有限公司",
+              "start": 978,
+              "end": 1000,
+              "quote": "“本公司”均指中国太平洋人寿保险股份有限公司"
+            }
+          ]
+        },
+        "v5_compact_lines": {
+          "sha256": "b089b001ff9f4fb9bdd111a69d0b0e08c5eb501e0bee2937d13cf6867da226a4",
+          "registered_sha256": "b089b001ff9f4fb9bdd111a69d0b0e08c5eb501e0bee2937d13cf6867da226a4",
+          "pin_status": "matched",
+          "characters": 11325,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司",
+            "本公司": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 888,
+              "end": 895,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们",
+                "本公司"
+              ],
+              "role": "保险公司",
+              "definition": "中国太平洋人寿保险股份有限公司",
+              "start": 896,
+              "end": 923,
+              "quote": "“我们”、“本公司”均指中国太平洋人寿保险股份有限公司"
+            }
+          ]
+        }
+      }
+    },
+    "junlong.pdf": {
+      "source": "D:/Yuki/logs/policyterms/junlong.pdf",
+      "pdf_sha256": "a162079d5a295fc9108d451d18d6d91a8be2ead5b97511d47e9c688d4233394c",
+      "pages": 1,
+      "mapping_frame": "v5_compact_lines",
+      "parties": {},
+      "frames": {
+        "v5_stripped_lines_lf": {
+          "sha256": "4aa9739631b4312130cc20ec3753d7384215152640b3f3ea0758ba8f0fc1e280",
+          "registered_sha256": "4aa9739631b4312130cc20ec3753d7384215152640b3f3ea0758ba8f0fc1e280",
+          "pin_status": "matched",
+          "characters": 691,
+          "parties": {},
+          "definition_spans": []
+        },
+        "v5_compact_lines": {
+          "sha256": "4c928f2898d07a62f5b3d3b2fcc80b0b8286a3753fb698e446b32508d0c9ad3a",
+          "registered_sha256": "4c928f2898d07a62f5b3d3b2fcc80b0b8286a3753fb698e446b32508d0c9ad3a",
+          "pin_status": "matched",
+          "characters": 667,
+          "parties": {},
+          "definition_spans": []
+        }
+      }
+    },
+    "sunshine.pdf": {
+      "source": "D:/Yuki/logs/policyterms/sunshine.pdf",
+      "pdf_sha256": "10bcfb512bcd845ccfe0890c9247caabf0a04cf403fed236d72fb9d11ff23615",
+      "pages": 15,
+      "mapping_frame": "v5_compact_lines",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      },
+      "frames": {
+        "v5_stripped_lines_lf": {
+          "sha256": "130f1a6e379e0a514d4ff2293846e635c2b06f35d23c7273d25b24cfb1960515",
+          "registered_sha256": null,
+          "pin_status": "unregistered",
+          "characters": 17061,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司",
+            "本公司": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 1072,
+              "end": 1079,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们",
+                "本公司"
+              ],
+              "role": "保险公司",
+              "definition": "阳光人寿保险股份有限公司",
+              "start": 1080,
+              "end": 1104,
+              "quote": "“我们”、“本公司”均指阳光人寿保险股份有限公司"
+            }
+          ]
+        },
+        "v5_compact_lines": {
+          "sha256": "80e9ec41fd950974b477d6ae732f09c5bebb6ede0b643c2ae088de0be1a5aaa9",
+          "registered_sha256": null,
+          "pin_status": "unregistered",
+          "characters": 16405,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司",
+            "本公司": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 1024,
+              "end": 1031,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们",
+                "本公司"
+              ],
+              "role": "保险公司",
+              "definition": "阳光人寿保险股份有限公司",
+              "start": 1032,
+              "end": 1056,
+              "quote": "“我们”、“本公司”均指阳光人寿保险股份有限公司"
+            }
+          ]
+        }
+      }
+    },
+    "tongfang.pdf": {
+      "source": "D:/Yuki/logs/policyterms/tongfang.pdf",
+      "pdf_sha256": "e802ff6b47593f3143b944a16028643d8f7623ee9ba3e98f29bf16bf7ff37f4e",
+      "pages": 12,
+      "mapping_frame": "v5_compact_lines",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司"
+      },
+      "frames": {
+        "v5_stripped_lines_lf": {
+          "sha256": "98b5c7e8bf21b2c8b9509fc9a8e7b07bb012da1e793756f7e62bde1a146f63e4",
+          "registered_sha256": "98b5c7e8bf21b2c8b9509fc9a8e7b07bb012da1e793756f7e62bde1a146f63e4",
+          "pin_status": "matched",
+          "characters": 8316,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 772,
+              "end": 779,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们"
+              ],
+              "role": "保险公司",
+              "definition": "同方全球人寿保险有限公司",
+              "start": 780,
+              "end": 797,
+              "quote": "“我们”指同方全球人寿保险有限公司"
+            }
+          ]
+        },
+        "v5_compact_lines": {
+          "sha256": "fbabacdb70ac6b2ece0e74fc41208bb0fbc048afff4397bcacf3210d28adfcde",
+          "registered_sha256": "fbabacdb70ac6b2ece0e74fc41208bb0fbc048afff4397bcacf3210d28adfcde",
+          "pin_status": "matched",
+          "characters": 7943,
+          "parties": {
+            "您": "投保人",
+            "我们": "保险公司"
+          },
+          "definition_spans": [
+            {
+              "aliases": [
+                "您"
+              ],
+              "role": "投保人",
+              "definition": "投保人",
+              "start": 706,
+              "end": 713,
+              "quote": "“您”指投保人"
+            },
+            {
+              "aliases": [
+                "我们"
+              ],
+              "role": "保险公司",
+              "definition": "同方全球人寿保险有限公司",
+              "start": 714,
+              "end": 731,
+              "quote": "“我们”指同方全球人寿保险有限公司"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "documents_without_definitions": [
+    "junlong.pdf"
+  ],
+  "sample_count": 192,
+  "pair_count": 561,
+  "mapped_samples": 156,
+  "mapped_pairs": 458,
+  "hit_rate": 0.8125,
+  "source_sample_counts": {
+    "W12_G_风险条款评测.md": 1,
+    "caixin.pdf": 64,
+    "cpic.pdf": 24,
+    "junlong.pdf": 12,
+    "tongfang.pdf": 68,
+    "w12_risk_clause_bench.py": 23
+  },
+  "source_mapped_samples": {
+    "caixin.pdf": 64,
+    "cpic.pdf": 24,
+    "tongfang.pdf": 68
+  },
+  "unmapped_sample_ids": [
+    "A-junlong-000-00",
+    "A-junlong-001-00",
+    "A-junlong-001-01",
+    "A-junlong-001-02",
+    "A-junlong-001-03",
+    "A-junlong-001-04",
+    "A-junlong-001-05",
+    "A-junlong-001-06",
+    "A-junlong-001-07",
+    "A-junlong-001-08",
+    "A-junlong-001-09",
+    "A-junlong-002-00",
+    "B-RS-01",
+    "B-RS-02",
+    "B-RS-03",
+    "B-RS-04",
+    "B-RS-06",
+    "B-RS-07",
+    "B-RS-09",
+    "B-RS-10",
+    "B-RS-11",
+    "B-RS-12",
+    "B-RS-13",
+    "B-RS-14",
+    "B-RS-15",
+    "C-03",
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009",
+    "D-010"
+  ],
+  "pdf_source_spans_verified": 168,
+  "added_paths": [
+    "review.rule_result.parties",
+    "review.rule_result.parties_source"
+  ],
+  "all_original_row_values_equal": true,
+  "retrieval_rerun": false,
+  "old_tree_sha256": {
+    "docs/reports/evidence/W32": "a35fef5fb6920d48653136bee5d1a4e4d5f5c69520e83872c1c5b0790805b87f",
+    "docs/reports/evidence/W32/cache_replay": "77001d6e0e54c9a9f7e96eff19e5cfc5d082b1a37a78da9f92603c01245b7433"
+  },
+  "output": {
+    "path": "docs/reports/evidence/W45/paired_inputs_v2.json",
+    "sha256": "0ee2cefdf8a58f707d0a2ebdb08dabc4976feac82d90cec28a9d77c24335146d"
+  },
+  "new_files": [
+    "scripts/w45_direction_pairs.py",
+    "docs/reports/evidence/W45/paired_inputs_v2.json",
+    "docs/reports/evidence/W45/pairs_receipt.json"
+  ],
+  "round_file_manifest": "docs/reports/evidence/W45/checks.json"
+}
