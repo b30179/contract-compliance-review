@@ -1,0 +1,156 @@
+{
+  "baseline_head": "d0cb1dbcc469987105f844b3c9d7ae02f0876e3b",
+  "direction_before_sha256": "4d546f950b556fc7e994a779a1a065f2256ace21b8f3f5c81a1841b48eac13a3",
+  "direction_after_sha256": "01bb5240e1da4f02ef1d2efa0db9081a2f1f22f3646054f1bbb346fd4d4aa086",
+  "prompt_version": "W43-direction-2",
+  "prompt_sha256": "8be3207f0f99344efb74fb1deb049dc954275757eca7bbc96fbf5ee295968bd9",
+  "prompt_before_sha256": "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c",
+  "exact_appended_prompt": "本条可能附带 parties 字段，形如 {\"您\": \"投保人\", \"我们\": \"保险公司\"}，它是从合同原文中抽出的指代定义。规则：若代词出现在 parties 中，按其定义判断 obligor；未出现在 parties 中的代词，按本条原文判断，仍无法确定则填不确定。parties 只提供指代身份，不得据此改变条款含义，也不得凭合同类型推断未给出的身份。",
+  "old_prompt_fallback_qualifier": "若未在parties中定义，且在本条原文中不能确定身份",
+  "pattern": "(?P<term>(?:[“\"「『](?:您|你|我们|本公司|我司|甲方|乙方|投保人|被保险人|保险人|承保人|保险金受益人|受益人)[”\"」』]|(?:您|你|我们|本公司|我司|甲方|乙方|投保人|被保险人|保险人|承保人|保险金受益人|受益人))(?:[ \\t]*[、和及与][ \\t]*(?:[“\"「『](?:您|你|我们|本公司|我司|甲方|乙方|投保人|被保险人|保险人|承保人|保险金受益人|受益人)[”\"」』]|(?:您|你|我们|本公司|我司|甲方|乙方|投保人|被保险人|保险人|承保人|保险金受益人|受益人))){0,12})[ \\t]*(?:等[ \\t]*)?(?:均[ \\t]*)?(?:是|系|特)?指(?![定派示导向挥令明认出责使])(?P<def>[^。；;，,！？!?\\r\\n]{1,40})",
+  "ast_equal": [
+    "cache_key",
+    "canonical",
+    "OBLIGORS",
+    "DIRECTIONS",
+    "CONDITIONS",
+    "FIELDS",
+    "RAW_KEYS",
+    "JUDGMENT_WORDS",
+    "ITEM_SCHEMA",
+    "DirectionCache",
+    "_guard",
+    "validate_raw",
+    "parse_response",
+    "annotation",
+    "DirectionConfig"
+  ],
+  "capture_manifest_path": "D:\\Yuki\\logs\\direction_capture\\manifest.jsonl",
+  "capture_manifest_sha256": "2b089140849dbee04795ce811e6eb8ed0c393558e9a0a8e0d23c7916801dce8b",
+  "capture_manifest_prompt_counts": {
+    "bf4e97eea1d832daaaec8de86ce476782857f63dffad5b53f10e704139ce323c": 561
+  },
+  "historical_distinct_keys_by_group": {
+    "A": 42,
+    "B": 36,
+    "C": 7,
+    "D": 70
+  },
+  "v1_cache_inventory_count": 85,
+  "v1_cache_inventory_identical": true,
+  "v2_key_matches_old_inventory": 0,
+  "cache_compatibility_scope": "cache filenames only; no W43 model responses or directional evaluation",
+  "pypdfium2_version": "5.8.0",
+  "pdf_text_frame": "pypdfium2 text layer, splitlines + rstrip per line + LF join, page order",
+  "pdfs": [
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\caixin.pdf",
+      "sha256": "4b80928fe0e6305692ab57d7f3c53991f393e05ca22e787aa4485e2ac97514af",
+      "pages": 15,
+      "text_chars": 21320,
+      "text_sha256": "8bafdd1d961003fb5063a6cc353b15da3dbbd8a02fc4a1d34da527ad2f0b8b58",
+      "page_one_based": 1,
+      "source_extract_span": [
+        78,
+        119
+      ],
+      "source_extract": "在本条款中，“您”指投保人，“我们”、“本公司”均指财信吉祥人寿保险股份有限公司，",
+      "excerpt_kind": "explicit_definition",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      },
+      "first_2000_parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      }
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\cpic.pdf",
+      "sha256": "578e752ec38588c410cce00c9c069d254a7b97159c05047e8d07078862431377",
+      "pages": 11,
+      "text_chars": 12466,
+      "text_sha256": "028b3da61f7d8a90721e4dab912138bb763e7795136e60d7a80b2f0a1dedc3e3",
+      "page_one_based": 2,
+      "source_extract_span": [
+        1588,
+        1633
+      ],
+      "source_extract": "在本保险条款中，“您”指投保人，“我\n们”、“本公司”均指中国太平洋人寿保险股份有限公司，",
+      "excerpt_kind": "explicit_definition",
+      "parties": {
+        "您": "投保人",
+        "本公司": "保险公司"
+      },
+      "first_2000_parties": {
+        "您": "投保人",
+        "本公司": "保险公司"
+      },
+      "truncated_fixture": "在本保险条款中，“您”指投保人，“我",
+      "truncated_result": {
+        "您": "投保人"
+      }
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\junlong.pdf",
+      "sha256": "a162079d5a295fc9108d451d18d6d91a8be2ead5b97511d47e9c688d4233394c",
+      "pages": 1,
+      "text_chars": 691,
+      "text_sha256": "4aa9739631b4312130cc20ec3753d7384215152640b3f3ea0758ba8f0fc1e280",
+      "page_one_based": 1,
+      "source_extract_span": [
+        31,
+        72
+      ],
+      "source_extract": "我们对免除保险人责任的条款作了特别提示，具体详见条款及脚注中背景突出显示的\n内容。",
+      "excerpt_kind": "nearby_text_no_definition",
+      "parties": {},
+      "first_2000_parties": {}
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\sunshine.pdf",
+      "sha256": "10bcfb512bcd845ccfe0890c9247caabf0a04cf403fed236d72fb9d11ff23615",
+      "pages": 15,
+      "text_chars": 17927,
+      "text_sha256": "30b1a5ec8dc9127a20ff0f1e15cbc07dea3c632d38b389b8873e6e10d7ae37a3",
+      "page_one_based": 3,
+      "source_extract_span": [
+        1888,
+        1927
+      ],
+      "source_extract": "在本条款中，“您”指投保人，“我们”、“本公司”均指阳光人寿保险股份有限公司。",
+      "excerpt_kind": "explicit_definition",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      },
+      "first_2000_parties": {
+        "您": "投保人",
+        "我们": "保险公司",
+        "本公司": "保险公司"
+      }
+    },
+    {
+      "file": "D:\\Yuki\\logs\\policyterms\\tongfang.pdf",
+      "sha256": "e802ff6b47593f3143b944a16028643d8f7623ee9ba3e98f29bf16bf7ff37f4e",
+      "pages": 12,
+      "text_chars": 9555,
+      "text_sha256": "1f652729acdf767778f51093b1bbb6cd4d8804484d3d73f3204d7f17ff425052",
+      "page_one_based": 3,
+      "source_extract_span": [
+        2005,
+        2037
+      ],
+      "source_extract": "在本条款中，“您”指投保人，“我们”指同方全球人寿保险有限公司，",
+      "excerpt_kind": "explicit_definition",
+      "parties": {
+        "您": "投保人",
+        "我们": "保险公司"
+      },
+      "first_2000_parties": {}
+    }
+  ]
+}
