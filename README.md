@@ -53,7 +53,8 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath env.example -De
 .venv\Scripts\python.exe -B scripts/w13_verify_numbers.py --format json
 ```
 
-基线实跑：1380 passed, 268 subtests passed in 199.20s (0:03:19)（`docs/reports/evidence/W40/before/pytest-r3/command.json::pytest`）。最终回归（W40）：1398 passed, 268 subtests passed in 266.16s (0:04:26)。当前（W42 after）：1413 passed, 268 subtests passed in 273.82s (0:04:33)（`docs/reports/evidence/W42/checks.json::gates.G1`）。数字守门实跑43项：matches=41、mismatches=0、withdrawn=2；total按活动checks与withdrawn相加（`before/numbers/stdout.log`）。这些不是法律效果指标。
+基线实跑：1380 passed, 268 subtests passed in 199.20s (0:03:19)（`docs/reports/evidence/W40/before/pytest-r3/command.json::pytest`）。最终回归（W40）：1398 passed, 268 subtests passed in 266.16s (0:04:26)。当前（W46 收尾）：1443 passed, 268 subtests passed in 303.32s (0:05:03)（`docs/reports/evidence/W46/verification.json::gates.G1`）。
+历史口径（归档，不作为当前基线）：W40 after 1398、W42 after 1413（见各自 evidence 目录）。数字守门实跑43项：matches=41、mismatches=0、withdrawn=2；total按活动checks与withdrawn相加（`before/numbers/stdout.log`）。这些不是法律效果指标。
 
 ### 复现首次交付走查
 
