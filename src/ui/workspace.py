@@ -13,6 +13,7 @@ from urllib.parse import quote, urlencode
 import gradio as gr
 
 from src.ui.app import collaboration_view, mount_identity_bar, report_layers, report_view
+from src.ui.account_bar import ACCOUNT_JS, auth_forms
 from src.ui.layout import NAVIGATION, design_shell
 from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
 from src.agents.risk_state import (
@@ -336,21 +337,6 @@ def chart_html(chart: dict) -> str:
                                  + '</li>' for item in risk_states) + '</ul></div>')
     return ('<article class="panel chart-card">' + head + content + explanation
             + details("查看统计口径与真实来源", provenance) + '</article>')
-
-
-def auth_forms() -> str:
-    def form(action, label, autocomplete):
-        return ('<form class="od-native-form" action="/api/auth/' + action + '" method="post">'
-                '<input type="hidden" name="next" value="/ui/08-auth-library/">'
-                '<h3>' + label + '</h3><label>登录名<input name="login" required autocomplete="username" maxlength="254"></label>'
-                '<label>密码<input type="password" name="password" required autocomplete="' + autocomplete
-                + '" minlength="8" maxlength="128"></label><button class="btn btn-primary" type="submit">'
-                + label + '</button></form>')
-    return ('<section class="panel"><div class="grid-2">' + form("login", "登录", "current-password")
-            + form("register", "注册", "new-password") + '</div><form action="/api/auth/logout" method="post">'
-            '<input type="hidden" name="next" value="/ui/08-auth-library/">'
-            '<button class="btn btn-secondary" type="submit">退出登录</button></form>'
-            '<p class="helper">凭据仅提交给本机同源接口，密码以哈希保存；匿名审查始终可用。</p></section>')
 
 
 def _invoke(facade, method: str, request, *args, **kwargs):
@@ -752,7 +738,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
         with design_shell("auth-library", "合同资料库", "按标题、类型或日期查找合同，从列表直接打开最新审查报告。"):
             _index_status(facade, page, "auth-library")
             status = gr.HTML(elem_id="library-status", elem_classes="od-html")
-            with gr.Tabs(elem_classes="od-tabs"):
+            session_refresh = gr.Button("同步账户资料", visible="hidden", elem_id="library-session-refresh")
+            with gr.Tabs(elem_classes="od-tabs", elem_id="workspace-library-tabs"):
                 with gr.Tab("合同列表", id="contracts"):
                     with gr.Column(elem_classes="od-panel"):
                         with gr.Row(elem_classes="od-form-toolbar"):
@@ -779,7 +766,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                 delete = gr.Button("删除所选归档", variant="stop", size="sm", scale=0, elem_id="library-delete")
                             operation = gr.HTML(elem_id="library-operation", elem_classes="od-html")
                 with gr.Tab("登录/注册", id="account"):
-                    gr.HTML(auth_forms(), elem_id="workspace-auth-forms", elem_classes="od-html")
+                    gr.HTML(auth_forms(), js_on_load=ACCOUNT_JS, elem_id="workspace-auth-forms", elem_classes="od-html")
                     gr.HTML('<a href="/account" class="btn btn-secondary">打开独立账户页</a>', elem_classes="od-html")
                 with gr.Tab("认领匿名记录", id="claim"):
                     with gr.Column(elem_classes="od-panel"):
@@ -827,10 +814,14 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 data = _invoke(facade, "claim", request)
                 return notice(data.get("message", "认领操作已返回，请刷新资料库。")), False
 
+            def refresh_library_session(q, selected_kind, date_from, date_to, request: gr.Request):
+                return (*filter_library(q, selected_kind, date_from, date_to, request), False, "")
+
             outputs = [status, listing, selected, confirm_delete, confirm_export, detail, operation]
             filters = [query, kind, after, before]
             page.load(load_library, None, outputs, api_name=False)
             gr.on([search.click, query.submit], filter_library, filters, outputs, api_name=False)
+            session_refresh.click(refresh_library_session, filters, [*outputs, claim_confirm, claim_result], api_name=False)
             selected.input(lambda: (False, False, "", ""), None, [confirm_delete, confirm_export, detail, operation],
                            queue=False, api_name=False)
             view_button.click(show_contract, selected, detail, api_name=False)

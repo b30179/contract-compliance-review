@@ -1,0 +1,48 @@
+{
+  "workspace": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a",
+  "upload_directories": {
+    "/ui/01-dashboard": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/02-upload": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/03-review": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/04-collaboration": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/05-report": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/06-version-diff": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/07-analytics": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/08-auth-library": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/09-obligation": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio",
+    "/ui/10-human-review": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project\\.runtime\\w31\\e2e_20261118T192111-f66c5a3a\\gradio"
+  },
+  "db": {
+    "driver": "mysql+pymysql",
+    "host": "127.0.0.1",
+    "port": 1658,
+    "name": "contract_review_e2e_a5bc3fcba2ba89ff",
+    "datadir": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\mysql-20261118T192111-f66c5a3a\\mysql-data"
+  },
+  "as_of": "2026-11-01",
+  "ranking": "prior_law",
+  "laws_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+  "index": {
+    "indexed_count": 23784,
+    "manifest_as_of": "2026-11-01",
+    "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762",
+    "build_mode": "reused",
+    "built_source_sha256": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+    "vector_config": {
+      "kind": "HashingVectorizer",
+      "analyzer": "char",
+      "ngram_range": [
+        2,
+        4
+      ],
+      "n_features": 2048,
+      "alternate_sign": false,
+      "norm": "l2",
+      "lowercase": true,
+      "dtype": "float32"
+    },
+    "similarity_threshold": 0.12,
+    "min_bigram_overlap": 3
+  },
+  "index_provenance": "existing r5 physical copy; no rebuild"
+}

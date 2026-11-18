@@ -1,0 +1,42 @@
+[
+  {
+    "id": "D1",
+    "instruction": "回归 1413/268/0",
+    "observed": "1427 passed, 268 subtests passed in 447.69s (0:07:27)",
+    "disposition": "开工 HEAD 已含 W43 增加的 14 个用例，本轮继续用同一组合命令。"
+  },
+  {
+    "id": "D2",
+    "instruction": "旧界面无身份条，账户和认领混在一个页签，独立页仅维护",
+    "observed": "W40 已有身份条、独立页和分开的 account／claim。原生表单成功后跳转，身份条仅加载或聚焦时读取。"
+  },
+  {
+    "id": "D3",
+    "instruction": "上次真 MySQL + Chrome 是 W31",
+    "observed": "W40 有独占真 MySQL 的成功收据，重查 10 张截图 SHA-256 全匹配。",
+    "source": {
+      "receipt": "docs\\reports\\evidence\\W40\\ui\\e2e_20261117T190935-c3106a31\\checks.json",
+      "sha256": "9f78f118675aec872b7224de2c89eb6956e6b10cc6ddffe349b2d9ffb8813907",
+      "shots_checked": 10,
+      "completed": true
+    }
+  },
+  {
+    "id": "D4",
+    "instruction": "85 个唯一响应在 561 对中命中 156",
+    "observed": "按旧摘要复算 156/561，当前 W43 摘要命中 0。人工复核仍为 0，三字段 null/pending。",
+    "disposition": "记录当前离线回退，未做重新录制或 W38。"
+  },
+  {
+    "id": "D5",
+    "instruction": "不重建索引，旧索引不能冒充新环境",
+    "observed": "新 MySQL 数据目录、端口、随机 schema 与真实当前代码，使用明确标注的现有 r5 物理副本。",
+    "disposition": "端到端日期沿用 W31 的 2026-11-01。r5 既有检索位次从冻结逐对证据独立复算，见 baseline.json。"
+  },
+  {
+    "id": "D6",
+    "instruction": "§8 模板写提交，§9 硬边界写不 commit",
+    "observed": "按 §9 执行，W44 工作区交付，未 commit。工作期间有独立提交，仅新增 W45 指令文档。",
+    "disposition": "测试副本的源文件 SHA 与 W44 交付一致，独立提交不计入 W44。"
+  }
+]

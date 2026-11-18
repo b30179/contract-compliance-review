@@ -1,0 +1,17 @@
+{
+  "peak_memory": {
+    "supported": true,
+    "method": "Windows GetProcessMemoryInfo / process lifetime OS peak",
+    "peak_working_set_bytes": 732381184,
+    "peak_commit_bytes": 737325056
+  },
+  "worker_profiles": [
+    {
+      "backend": "topic-prior-law-article-v1",
+      "rows": 23784,
+      "storage": "read-only file-backed CSR + packed profiles",
+      "score_shard_rows": 20000
+    }
+  ],
+  "scope": "real uvicorn and workspace with loopback-only guard"
+}

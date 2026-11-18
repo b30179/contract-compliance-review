@@ -17,7 +17,7 @@ from src.agents.risk_state import (
 )
 from src.agents.rule_basis import advisory_basis, basis_text, context_evidence_lines, finding_basis
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
-from src.api.account import IDENTITY_HTML, IDENTITY_JS
+from src.ui.account_bar import IDENTITY_HTML, IDENTITY_JS
 
 configure_runtime()
 
@@ -349,7 +349,7 @@ def check_connectivity() -> dict[str, Any]:
 
 
 def mount_identity_bar():
-    """Read the existing cookie session through the same-origin identity API."""
+    """Mount session controls backed by the existing same-origin identity API."""
     return gr.HTML(IDENTITY_HTML, js_on_load=IDENTITY_JS, elem_id="workspace-identity", elem_classes="od-html")
 
 

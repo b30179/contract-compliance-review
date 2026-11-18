@@ -1,0 +1,1411 @@
+{
+  "head": "3ae0da867903c940c45c391d96333f318e957a1a",
+  "git_history": {
+    "source_export_head": "dabefd5305d7cb6fdc04c0342184660b9b6611f1",
+    "current_head": "3ae0da867903c940c45c391d96333f318e957a1a",
+    "independent_paths": [
+      "docs/plans/毕设-W45-Codex-开工指令-2026-11-18.md"
+    ],
+    "commits": [
+      "3ae0da867903c940c45c391d96333f318e957a1a W45: 修掉指令书里残留的一个 CR 字符",
+      "963ef0013664f3bfa4272f2acde74bf185138b66 W45: 修正指令书里被工具链折叠的两个转义字符",
+      "61e4bc2605e2334d35af2260eaa090f08074efc9 W45: 补帧 sha 校验口径（sunshine 无登记 pin 按未登记处理）与当事人映射归一说明",
+      "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb W45: 增加开工指令（方向判断 v2 数据管线：当事人定义进管道 + 可复现回放 + 人工基准口径）"
+    ],
+    "observed_refs_at_protection_baseline": [
+      "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb HEAD",
+      "e43abe76ff8f94fd631e3f390ba1a7b37a774372 refs/codex/turn-diffs/captures/1794999225757/71c10b2e-f0df-4eac-bdf5-41ba5793ef82/base",
+      "e43abe76ff8f94fd631e3f390ba1a7b37a774372 refs/codex/turn-diffs/checkpoints/f035909fe69dc9ca0046c24ef3714f57/c3e2266e782bb90b988366e6f61b0b55/1794998742325/70c2bfae-7775-456a-98d3-3dbc6ddef5b2",
+      "13acad7b3728fcc7afb4e6d84efd8df5c96aed37 refs/heads/codex/w11-delivery-20261105",
+      "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb refs/heads/main",
+      "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb refs/remotes/origin/HEAD",
+      "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb refs/remotes/origin/main"
+    ],
+    "observed_final_refs": [
+      "3ae0da867903c940c45c391d96333f318e957a1a HEAD",
+      "e43abe76ff8f94fd631e3f390ba1a7b37a774372 refs/codex/turn-diffs/captures/1794999225757/71c10b2e-f0df-4eac-bdf5-41ba5793ef82/base",
+      "e43abe76ff8f94fd631e3f390ba1a7b37a774372 refs/codex/turn-diffs/checkpoints/f035909fe69dc9ca0046c24ef3714f57/c3e2266e782bb90b988366e6f61b0b55/1794998742325/70c2bfae-7775-456a-98d3-3dbc6ddef5b2",
+      "13acad7b3728fcc7afb4e6d84efd8df5c96aed37 refs/heads/codex/w11-delivery-20261105",
+      "3ae0da867903c940c45c391d96333f318e957a1a refs/heads/main",
+      "3ae0da867903c940c45c391d96333f318e957a1a refs/remotes/origin/HEAD",
+      "3ae0da867903c940c45c391d96333f318e957a1a refs/remotes/origin/main"
+    ],
+    "w44_commit_count": 0,
+    "w44_push_count": 0
+  },
+  "status": "all_gates_passed",
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true,
+    "G6": true,
+    "G7": true,
+    "G8": true
+  },
+  "pytest": {
+    "baseline-combined": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "exit_code": 0,
+      "seconds": 464.963,
+      "head": "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb",
+      "source_root": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project",
+      "stdout_sha256": "2580d09d66143eb2874cd0486b5941ffb246cc411c754ebe72781eaaec35a7e2",
+      "sources_unchanged": true,
+      "process_lifetime_peaks": [
+        {
+          "pid": 32396,
+          "peak_working_set_bytes": 4530176,
+          "peak_commit_bytes": 843776
+        },
+        {
+          "pid": 32912,
+          "peak_working_set_bytes": 524886016,
+          "peak_commit_bytes": 1309990912
+        },
+        {
+          "pid": 33760,
+          "peak_working_set_bytes": 24199168,
+          "peak_commit_bytes": 13803520
+        },
+        {
+          "pid": 21880,
+          "peak_working_set_bytes": 9363456,
+          "peak_commit_bytes": 1843200
+        },
+        {
+          "pid": 33560,
+          "peak_working_set_bytes": 9392128,
+          "peak_commit_bytes": 7929856
+        },
+        {
+          "pid": 33184,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 7304,
+          "peak_working_set_bytes": 209952768,
+          "peak_commit_bytes": 979570688
+        },
+        {
+          "pid": 33544,
+          "peak_working_set_bytes": 4534272,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 6680,
+          "peak_working_set_bytes": 222912512,
+          "peak_commit_bytes": 960552960
+        },
+        {
+          "pid": 15272,
+          "peak_working_set_bytes": 4526080,
+          "peak_commit_bytes": 823296
+        },
+        {
+          "pid": 27800,
+          "peak_working_set_bytes": 17072128,
+          "peak_commit_bytes": 11137024
+        },
+        {
+          "pid": 28656,
+          "peak_working_set_bytes": 9654272,
+          "peak_commit_bytes": 35495936
+        },
+        {
+          "pid": 15720,
+          "peak_working_set_bytes": 7008256,
+          "peak_commit_bytes": 1597440
+        },
+        {
+          "pid": 23024,
+          "peak_working_set_bytes": 7585792,
+          "peak_commit_bytes": 35414016
+        },
+        {
+          "pid": 32372,
+          "peak_working_set_bytes": 7004160,
+          "peak_commit_bytes": 1581056
+        },
+        {
+          "pid": 22656,
+          "peak_working_set_bytes": 7016448,
+          "peak_commit_bytes": 1589248
+        },
+        {
+          "pid": 33936,
+          "peak_working_set_bytes": 10342400,
+          "peak_commit_bytes": 35540992
+        },
+        {
+          "pid": 33396,
+          "peak_working_set_bytes": 1941504,
+          "peak_commit_bytes": 696320
+        },
+        {
+          "pid": 7244,
+          "peak_working_set_bytes": 6893568,
+          "peak_commit_bytes": 1560576
+        },
+        {
+          "pid": 31416,
+          "peak_working_set_bytes": 4431872,
+          "peak_commit_bytes": 847872
+        },
+        {
+          "pid": 388,
+          "peak_working_set_bytes": 13074432,
+          "peak_commit_bytes": 7704576
+        },
+        {
+          "pid": 23080,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 28884,
+          "peak_working_set_bytes": 9592832,
+          "peak_commit_bytes": 8101888
+        },
+        {
+          "pid": 8996,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 33784,
+          "peak_working_set_bytes": 11141120,
+          "peak_commit_bytes": 5861376
+        },
+        {
+          "pid": 2132,
+          "peak_working_set_bytes": 4546560,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 792,
+          "peak_working_set_bytes": 40927232,
+          "peak_commit_bytes": 31461376
+        },
+        {
+          "pid": 27660,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 14128,
+          "peak_working_set_bytes": 4567040,
+          "peak_commit_bytes": 856064
+        },
+        {
+          "pid": 33040,
+          "peak_working_set_bytes": 75649024,
+          "peak_commit_bytes": 62955520
+        },
+        {
+          "pid": 6964,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 7700,
+          "peak_working_set_bytes": 76255232,
+          "peak_commit_bytes": 63307776
+        },
+        {
+          "pid": 10040,
+          "peak_working_set_bytes": 103358464,
+          "peak_commit_bytes": 97943552
+        },
+        {
+          "pid": 30544,
+          "peak_working_set_bytes": 182161408,
+          "peak_commit_bytes": 919269376
+        },
+        {
+          "pid": 13996,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 20048,
+          "peak_working_set_bytes": 7892992,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 32112,
+          "peak_working_set_bytes": 171995136,
+          "peak_commit_bytes": 909582336
+        },
+        {
+          "pid": 1064,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 9312,
+          "peak_working_set_bytes": 7888896,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 31140,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 12140,
+          "peak_working_set_bytes": 201986048,
+          "peak_commit_bytes": 188882944
+        },
+        {
+          "pid": 14964,
+          "peak_working_set_bytes": 26542080,
+          "peak_commit_bytes": 17506304
+        },
+        {
+          "pid": 30092,
+          "peak_working_set_bytes": 4513792,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 22416,
+          "peak_working_set_bytes": 8163328,
+          "peak_commit_bytes": 35446784
+        },
+        {
+          "pid": 22756,
+          "peak_working_set_bytes": 7016448,
+          "peak_commit_bytes": 1589248
+        },
+        {
+          "pid": 32560,
+          "peak_working_set_bytes": 201506816,
+          "peak_commit_bytes": 188268544
+        },
+        {
+          "pid": 15992,
+          "peak_working_set_bytes": 7880704,
+          "peak_commit_bytes": 1216512
+        },
+        {
+          "pid": 34460,
+          "peak_working_set_bytes": 4567040,
+          "peak_commit_bytes": 847872
+        },
+        {
+          "pid": 13456,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 11556,
+          "peak_working_set_bytes": 7876608,
+          "peak_commit_bytes": 1196032
+        },
+        {
+          "pid": 4792,
+          "peak_working_set_bytes": 215482368,
+          "peak_commit_bytes": 205922304
+        },
+        {
+          "pid": 31028,
+          "peak_working_set_bytes": 14012416,
+          "peak_commit_bytes": 8011776
+        },
+        {
+          "pid": 25256,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 10288,
+          "peak_working_set_bytes": 18505728,
+          "peak_commit_bytes": 12005376
+        },
+        {
+          "pid": 33448,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 1624,
+          "peak_working_set_bytes": 7897088,
+          "peak_commit_bytes": 1200128
+        },
+        {
+          "pid": 34276,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 24740,
+          "peak_working_set_bytes": 10592256,
+          "peak_commit_bytes": 5607424
+        },
+        {
+          "pid": 21744,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 33476,
+          "peak_working_set_bytes": 18223104,
+          "peak_commit_bytes": 12009472
+        },
+        {
+          "pid": 30388,
+          "peak_working_set_bytes": 7905280,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 3352,
+          "peak_working_set_bytes": 7888896,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 15448,
+          "peak_working_set_bytes": 4542464,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 6360,
+          "peak_working_set_bytes": 224104448,
+          "peak_commit_bytes": 234528768
+        },
+        {
+          "pid": 31572,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 31332,
+          "peak_working_set_bytes": 12058624,
+          "peak_commit_bytes": 6144000
+        },
+        {
+          "pid": 11776,
+          "peak_working_set_bytes": 7925760,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 8004,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 21028,
+          "peak_working_set_bytes": 35627008,
+          "peak_commit_bytes": 59371520
+        },
+        {
+          "pid": 31268,
+          "peak_working_set_bytes": 29315072,
+          "peak_commit_bytes": 19636224
+        },
+        {
+          "pid": 30608,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 18744,
+          "peak_working_set_bytes": 7942144,
+          "peak_commit_bytes": 1220608
+        },
+        {
+          "pid": 33324,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 13164,
+          "peak_working_set_bytes": 35766272,
+          "peak_commit_bytes": 59543552
+        },
+        {
+          "pid": 34548,
+          "peak_working_set_bytes": 7925760,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 24532,
+          "peak_working_set_bytes": 7933952,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 29236,
+          "peak_working_set_bytes": 32788480,
+          "peak_commit_bytes": 56463360
+        },
+        {
+          "pid": 10840,
+          "peak_working_set_bytes": 4546560,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 9232,
+          "peak_working_set_bytes": 14077952,
+          "peak_commit_bytes": 8196096
+        },
+        {
+          "pid": 13528,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 839680
+        }
+      ],
+      "minimum_available_bytes": 4744544256,
+      "memory_method": "Windows GetProcessMemoryInfo OS peaks per supervised process; sampled descendants; not summed",
+      "memory_stop": null,
+      "external_requests": 0,
+      "provider_response_calls": 0,
+      "blocked_external_attempts": 0,
+      "pytest_summary": "1427 passed, 268 subtests passed in 447.69s (0:07:27)",
+      "pytest": {
+        "passed": 1427,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "accepted": true,
+      "peak_working_set_bytes": 524886016,
+      "raw_stdout": "pytest/baseline-combined.txt"
+    },
+    "focused": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w44_auth_ui.py",
+        "tests/test_w40_auth_ui.py",
+        "tests/test_w5_account_api.py"
+      ],
+      "exit_code": 0,
+      "seconds": 43.642,
+      "head": "c9bd0a7b215292b78a2d7a50f05bb06e3f335abb",
+      "source_root": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project",
+      "stdout_sha256": "ed910a0f859d166cf5849dac6de3a2354e4a547a9db80649138310e746257975",
+      "sources_unchanged": true,
+      "process_lifetime_peaks": [
+        {
+          "pid": 9696,
+          "peak_working_set_bytes": 4546560,
+          "peak_commit_bytes": 823296
+        },
+        {
+          "pid": 31232,
+          "peak_working_set_bytes": 359059456,
+          "peak_commit_bytes": 1089024000
+        }
+      ],
+      "minimum_available_bytes": 5778513920,
+      "memory_method": "Windows GetProcessMemoryInfo OS peaks per supervised process; sampled descendants; not summed",
+      "memory_stop": null,
+      "external_requests": 0,
+      "provider_response_calls": 0,
+      "blocked_external_attempts": 0,
+      "pytest_summary": "12 passed in 33.06s",
+      "pytest": {
+        "passed": 12,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "accepted": true,
+      "peak_working_set_bytes": 359059456,
+      "raw_stdout": "pytest/focused.txt"
+    },
+    "after-combined": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "exit_code": 0,
+      "seconds": 280.206,
+      "head": "3ae0da867903c940c45c391d96333f318e957a1a",
+      "source_root": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project",
+      "stdout_sha256": "a45cc7060065d682f83b12687f13d1c969f84a7cc45c555b40af0f6c780d08d3",
+      "sources_unchanged": true,
+      "process_lifetime_peaks": [
+        {
+          "pid": 13624,
+          "peak_working_set_bytes": 4542464,
+          "peak_commit_bytes": 823296
+        },
+        {
+          "pid": 30684,
+          "peak_working_set_bytes": 595972096,
+          "peak_commit_bytes": 1303998464
+        },
+        {
+          "pid": 34464,
+          "peak_working_set_bytes": 237871104,
+          "peak_commit_bytes": 975065088
+        },
+        {
+          "pid": 27652,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 20324,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 2788,
+          "peak_working_set_bytes": 184770560,
+          "peak_commit_bytes": 922083328
+        },
+        {
+          "pid": 12760,
+          "peak_working_set_bytes": 21958656,
+          "peak_commit_bytes": 14381056
+        },
+        {
+          "pid": 21160,
+          "peak_working_set_bytes": 4546560,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 19972,
+          "peak_working_set_bytes": 2412544,
+          "peak_commit_bytes": 765952
+        },
+        {
+          "pid": 33352,
+          "peak_working_set_bytes": 23339008,
+          "peak_commit_bytes": 17346560
+        },
+        {
+          "pid": 28848,
+          "peak_working_set_bytes": 17850368,
+          "peak_commit_bytes": 11870208
+        },
+        {
+          "pid": 33448,
+          "peak_working_set_bytes": 4579328,
+          "peak_commit_bytes": 851968
+        },
+        {
+          "pid": 11280,
+          "peak_working_set_bytes": 31305728,
+          "peak_commit_bytes": 21831680
+        },
+        {
+          "pid": 3388,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 14144,
+          "peak_working_set_bytes": 103546880,
+          "peak_commit_bytes": 98217984
+        },
+        {
+          "pid": 19176,
+          "peak_working_set_bytes": 4567040,
+          "peak_commit_bytes": 843776
+        },
+        {
+          "pid": 15048,
+          "peak_working_set_bytes": 4612096,
+          "peak_commit_bytes": 905216
+        },
+        {
+          "pid": 9356,
+          "peak_working_set_bytes": 66764800,
+          "peak_commit_bytes": 54513664
+        },
+        {
+          "pid": 29808,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 34704,
+          "peak_working_set_bytes": 103481344,
+          "peak_commit_bytes": 98267136
+        },
+        {
+          "pid": 34144,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 34588,
+          "peak_working_set_bytes": 172961792,
+          "peak_commit_bytes": 910757888
+        },
+        {
+          "pid": 33444,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 15364,
+          "peak_working_set_bytes": 7929856,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 32472,
+          "peak_working_set_bytes": 199245824,
+          "peak_commit_bytes": 928882688
+        },
+        {
+          "pid": 32628,
+          "peak_working_set_bytes": 191475712,
+          "peak_commit_bytes": 180940800
+        },
+        {
+          "pid": 30616,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 843776
+        },
+        {
+          "pid": 30136,
+          "peak_working_set_bytes": 7925760,
+          "peak_commit_bytes": 1204224
+        },
+        {
+          "pid": 16312,
+          "peak_working_set_bytes": 36671488,
+          "peak_commit_bytes": 25796608
+        },
+        {
+          "pid": 19596,
+          "peak_working_set_bytes": 4521984,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 24696,
+          "peak_working_set_bytes": 8912896,
+          "peak_commit_bytes": 35471360
+        },
+        {
+          "pid": 15180,
+          "peak_working_set_bytes": 7016448,
+          "peak_commit_bytes": 1593344
+        },
+        {
+          "pid": 26524,
+          "peak_working_set_bytes": 7016448,
+          "peak_commit_bytes": 1589248
+        },
+        {
+          "pid": 33432,
+          "peak_working_set_bytes": 6221824,
+          "peak_commit_bytes": 1597440
+        },
+        {
+          "pid": 3836,
+          "peak_working_set_bytes": 35749888,
+          "peak_commit_bytes": 59559936
+        },
+        {
+          "pid": 31948,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 23768,
+          "peak_working_set_bytes": 7929856,
+          "peak_commit_bytes": 1204224
+        },
+        {
+          "pid": 3504,
+          "peak_working_set_bytes": 7933952,
+          "peak_commit_bytes": 1216512
+        },
+        {
+          "pid": 18216,
+          "peak_working_set_bytes": 215642112,
+          "peak_commit_bytes": 205914112
+        },
+        {
+          "pid": 34108,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 31024,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 24612,
+          "peak_working_set_bytes": 22757376,
+          "peak_commit_bytes": 16445440
+        },
+        {
+          "pid": 3224,
+          "peak_working_set_bytes": 7925760,
+          "peak_commit_bytes": 1204224
+        },
+        {
+          "pid": 26048,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 12696,
+          "peak_working_set_bytes": 7917568,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 19452,
+          "peak_working_set_bytes": 17764352,
+          "peak_commit_bytes": 11632640
+        },
+        {
+          "pid": 30128,
+          "peak_working_set_bytes": 7921664,
+          "peak_commit_bytes": 1196032
+        },
+        {
+          "pid": 24700,
+          "peak_working_set_bytes": 97447936,
+          "peak_commit_bytes": 108953600
+        },
+        {
+          "pid": 15420,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 33184,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 14140,
+          "peak_working_set_bytes": 7929856,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 30856,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 1064,
+          "peak_working_set_bytes": 11554816,
+          "peak_commit_bytes": 5984256
+        },
+        {
+          "pid": 3668,
+          "peak_working_set_bytes": 12181504,
+          "peak_commit_bytes": 6225920
+        },
+        {
+          "pid": 16248,
+          "peak_working_set_bytes": 7938048,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 2592,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 5056,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 17984,
+          "peak_working_set_bytes": 26304512,
+          "peak_commit_bytes": 17575936
+        },
+        {
+          "pid": 33700,
+          "peak_working_set_bytes": 7933952,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 30388,
+          "peak_working_set_bytes": 7921664,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 6076,
+          "peak_working_set_bytes": 18382848,
+          "peak_commit_bytes": 12128256
+        },
+        {
+          "pid": 33996,
+          "peak_working_set_bytes": 7925760,
+          "peak_commit_bytes": 1204224
+        },
+        {
+          "pid": 31836,
+          "peak_working_set_bytes": 7938048,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 33776,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 15156,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 827392
+        }
+      ],
+      "minimum_available_bytes": 6717706240,
+      "memory_method": "Windows GetProcessMemoryInfo OS peaks per supervised process; sampled descendants; not summed",
+      "memory_stop": null,
+      "external_requests": 0,
+      "provider_response_calls": 0,
+      "blocked_external_attempts": 0,
+      "pytest_summary": "1430 passed, 268 subtests passed in 271.46s (0:04:31)",
+      "pytest": {
+        "passed": 1430,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "accepted": true,
+      "peak_working_set_bytes": 595972096,
+      "raw_stdout": "pytest/after-combined.txt"
+    }
+  },
+  "number_gate": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "test_preparation": {
+    "initial_head": "dabefd5305d7cb6fdc04c0342184660b9b6611f1",
+    "workspace": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9\\project",
+    "source_verified": true,
+    "original_env_copied": false,
+    "physical_index_copies": true,
+    "relocated_manifests": [
+      "data/indexes/laws-chroma/snapshot-2cb00315fd5d5761b4af8a4c/manifest.json",
+      "data/indexes/laws-chroma/snapshot-38bd649f551d6778ddd9228c/manifest.json",
+      "data/indexes/laws-chroma/snapshot-77b9dca1e83dbc29765edffc/manifest.json",
+      "data/indexes/laws-chroma/snapshot-95bc77f368b35e14aea90db3/manifest.json",
+      "data/indexes/laws-chroma/snapshot-a9f5adde212803781d9e4e7b/manifest.json",
+      "data/indexes/laws-chroma/snapshot-ff14266af828bd673dc02067-pre1/manifest.json",
+      "data/indexes/laws-chroma/snapshot-ff14266af828bd673dc02067-pre2/manifest.json",
+      ".runtime/w29/narrow-20261111-r5/indexes/snapshot-32fea387ecdd37e0b4a3c1bb/manifest.json",
+      ".runtime/w29/narrow-20261111-r5/indexes/snapshot-77b9dca1e83dbc29765edffc/manifest.json"
+    ],
+    "preparation": "scripts/w40_prepare_validation.py::create_project; relocate index manifests as scripts/w42_prepare_validation.py; add current plans, labels and appendix"
+  },
+  "entries": [
+    {
+      "file": "src/ui/app.py",
+      "line": 351,
+      "purpose": "右上角身份条"
+    },
+    {
+      "file": "src/ui/account_bar.py",
+      "line": 211,
+      "purpose": "共享账户表单与维护入口"
+    },
+    {
+      "file": "src/ui/workspace.py",
+      "line": 768,
+      "purpose": "资料库账户页签"
+    },
+    {
+      "file": "src/ui/workspace.py",
+      "line": 771,
+      "purpose": "资料库认领页签"
+    },
+    {
+      "file": "src/api/account.py",
+      "line": 53,
+      "purpose": "独立账户页与旧 /account/security"
+    }
+  ],
+  "e2e_selected": {
+    "job": "e2e-attempt6",
+    "directory": "e2e_20261118T192929-4fb9bfc5",
+    "exit_code": 0,
+    "errors": [],
+    "completion": true,
+    "mysql_port": 7399,
+    "app_port": 7400,
+    "shot_count": 16,
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w44_e2e_walkthrough.py",
+      "--run",
+      "--out-root",
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+      "--base-root",
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+    ],
+    "seconds": 83.358,
+    "source_sha256": {
+      "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+      "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+      "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+      "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+      "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+      "scripts/w44_e2e_walkthrough.py": "cecd8aa4577563c48652dedf35ce47dbd888a83617369751f71a47a691000dd8",
+      "scripts/w44_e2e_server.py": "c433e2a655ba14e21309ec1a63f690cf5e323685acc92f1b789d3f5d137f6a61"
+    },
+    "external_attempts_blocked_by_supervisor": 0,
+    "peak_working_set_bytes": 732381184,
+    "offline_verified_step": {
+      "status": "ok",
+      "navigator_online": false,
+      "external_requests": 0,
+      "resource_entries": 0,
+      "active_resource_markup": 0,
+      "trace_panels": 21,
+      "ended_at": "2026-11-18T19:30:47.770085+08:00"
+    }
+  },
+  "e2e_attempts": [
+    {
+      "job": "e2e-attempt1",
+      "directory": "e2e_20261118T191238-982c396d",
+      "exit_code": 1,
+      "errors": [
+        {
+          "step": "启动 MySQL 并验证端口、数据目录和进程归属",
+          "type": "TimeoutError",
+          "message": "本轮独占 MySQL 监听未就绪"
+        },
+        {
+          "step": "停止独占 MySQL",
+          "type": "OperationalError",
+          "message": "(1130, \"Host '127.0.0.1' is not allowed to connect to this MySQL server\")"
+        }
+      ],
+      "completion": false,
+      "mysql_port": 13688,
+      "app_port": 13689,
+      "shot_count": 0,
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w44_e2e_walkthrough.py",
+        "--run",
+        "--out-root",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+        "--base-root",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+      ],
+      "seconds": 71.12,
+      "source_sha256": {
+        "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+        "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+        "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+        "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+        "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+        "scripts/w44_e2e_walkthrough.py": "c8d471d3ba6ecf071774489ec471e216b57244bd6f9474dec446fc3e337c621d"
+      },
+      "external_attempts_blocked_by_supervisor": 0,
+      "peak_working_set_bytes": 488849408,
+      "explanation": "加了 --skip-name-resolve 后，回环 TCP 不匹配初始化的 root@localhost，MySQL 虽已监听，客户端仍收到 1130。去掉该选项，恢复 W31 已验证的回环启动方式。"
+    },
+    {
+      "job": "e2e-attempt2",
+      "directory": "e2e_20261118T191427-e0be67c4",
+      "exit_code": 1,
+      "errors": [
+        {
+          "step": "用既有迁移初始化本轮唯一 schema",
+          "type": "AssertionError",
+          "message": ""
+        }
+      ],
+      "completion": false,
+      "mysql_port": 10971,
+      "app_port": 10972,
+      "shot_count": 0,
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w44_e2e_walkthrough.py",
+        "--run",
+        "--out-root",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+        "--base-root",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+      ],
+      "seconds": 16.375,
+      "source_sha256": {
+        "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+        "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+        "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+        "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+        "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+        "scripts/w44_e2e_walkthrough.py": "505344267c572f66abd2c7096af1364a51ab06df88dff9d3d0a617cefe52ade8"
+      },
+      "external_attempts_blocked_by_supervisor": 0,
+      "peak_working_set_bytes": 489545728,
+      "explanation": "生产环境工厂只接受固定库名 contract_review，迁移脚本按设计拒绝随机名。改用既有 Database.for_mysql_isolated() 和 contract_review_e2e_ 前缀，迁移与 server 都使用真实隔离库。"
+    },
+    {
+      "job": "e2e-attempt3",
+      "directory": "e2e_20261118T191741-3607cff7",
+      "exit_code": 1,
+      "errors": [
+        {
+          "step": "独立页退出后明确登录，身份在原页恢复",
+          "type": "TimeoutError",
+          "message": "Timeout 30000ms exceeded while waiting for event \"response\""
+        }
+      ],
+      "completion": false,
+      "mysql_port": 1273,
+      "app_port": 1274,
+      "shot_count": 8,
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w44_e2e_walkthrough.py",
+        "--run",
+        "--out-root",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+        "--base-root",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+      ],
+      "seconds": 137.453,
+      "source_sha256": {
+        "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+        "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+        "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+        "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+        "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+        "scripts/w44_e2e_walkthrough.py": "f110db8517e7f8f591cc6d11fac1a019af8bd74cd74afad6473aa19ea6bd8242",
+        "scripts/w44_e2e_server.py": "c433e2a655ba14e21309ec1a63f690cf5e323685acc92f1b789d3f5d137f6a61"
+      },
+      "external_attempts_blocked_by_supervisor": 0,
+      "peak_working_set_bytes": 711999488,
+      "explanation": "退出请求服务端返回 303，Playwright 未发出手动重定向的 response 事件。以浏览器 POST、服务访问日志 303、游客身份和原文档连续性组合验收。"
+    },
+    {
+      "job": "e2e-attempt4",
+      "directory": "e2e_20261118T192111-f66c5a3a",
+      "exit_code": 1,
+      "errors": [
+        {
+          "step": "资料库账户页签与手动认领",
+          "type": "AssertionError",
+          "message": "Locator expected to contain text 't20191129_722937.txt'\nActual value:      合同名称／标识类型创建时间（UTC）审查次数操作北京市道路货物运输合同0d79357b-ea47-4aa9-b558-4680934a99d7劳务2026-11-18 11:221查看报告  \nCall log:\n  - Expect \"to_contain_text\" with timeout 30000ms\n  - waiting for locator(\"#library-rows\")\n    2 × locator resolved to <div dir=\"ltr\" id=\"library-rows\" class=\"block od-html svelte-1plpy97 padded hide-container auto-margin\">…</div>\n      - unexpected value \"     0.0s    暂无入库合同上传并审查后，可以从此处继续查看报告。上传合同 \"\n    - locator resolved to <div dir=\"ltr\" id=\"library-rows\" class=\"block od-html svelte-1plpy97 padded hide-container auto-margin\">…</div>\n    - unexpected value \"    processing | 0.1s    暂无入库合同上传并审查后，可以从此处继续查看报告。上传合同 \"\n    30 × locator resolved to <div dir=\"ltr\" id=\"library-rows\" class=\"block od-html svelte-1plpy97 padded hide-container auto-margin\">…</div>\n       - unexpected value \"     合同名称／标识类型创建时间（UTC）审查次数操作北京市道路货物运输合同0d79357b-ea47-4aa9-b558-4680934a99d7劳务2026-11-18 11:221查看报告 \"\n"
+        }
+      ],
+      "completion": false,
+      "mysql_port": 1658,
+      "app_port": 1659,
+      "shot_count": 12,
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w44_e2e_walkthrough.py",
+        "--run",
+        "--out-root",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+        "--base-root",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+      ],
+      "seconds": 124.181,
+      "source_sha256": {
+        "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+        "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+        "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+        "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+        "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+        "scripts/w44_e2e_walkthrough.py": "8a08faea42313a5750b11b7b323597619434d69375386cece3f8e9b45e0c98a2",
+        "scripts/w44_e2e_server.py": "c433e2a655ba14e21309ec1a63f690cf5e323685acc92f1b789d3f5d137f6a61"
+      },
+      "external_attempts_blocked_by_supervisor": 0,
+      "peak_working_set_bytes": 731230208,
+      "explanation": "走查用上传文件名等待资料库条目，实际展示的是解析后的合同标题。用本次 review_id 对应的报告链接核对显示、移除和恢复。"
+    },
+    {
+      "job": "e2e-attempt5",
+      "directory": "e2e_20261118T192404-3273f742",
+      "exit_code": 1,
+      "errors": [
+        {
+          "step": "离线 Chrome 打开下载原件并核对溯源",
+          "type": "Error",
+          "message": "It looks like you are using Playwright Sync API inside the asyncio loop.\nPlease use the Async API instead."
+        }
+      ],
+      "completion": false,
+      "mysql_port": 11583,
+      "app_port": 11584,
+      "shot_count": 17,
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w44_e2e_walkthrough.py",
+        "--run",
+        "--out-root",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+        "--base-root",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+      ],
+      "seconds": 84.172,
+      "source_sha256": {
+        "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+        "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+        "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+        "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+        "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+        "scripts/w44_e2e_walkthrough.py": "6674fd7c694a5f123c7868cadbfa4500d9aa16a5297413099928ee3b0dcff68c",
+        "scripts/w44_e2e_server.py": "c433e2a655ba14e21309ec1a63f690cf5e323685acc92f1b789d3f5d137f6a61"
+      },
+      "external_attempts_blocked_by_supervisor": 0,
+      "peak_working_set_bytes": 732364800,
+      "explanation": "断网 Chrome 已打开下载原件，复用的检查器再开一层同步 Playwright，被运行时拒绝。把相同的双提示、溯源数量及资源检查放进已有的离线上下文。"
+    },
+    {
+      "job": "e2e-attempt6",
+      "directory": "e2e_20261118T192929-4fb9bfc5",
+      "exit_code": 0,
+      "errors": [],
+      "completion": true,
+      "mysql_port": 7399,
+      "app_port": 7400,
+      "shot_count": 16,
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w44_e2e_walkthrough.py",
+        "--run",
+        "--out-root",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W44",
+        "--base-root",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w44-elo4mwk9"
+      ],
+      "seconds": 83.358,
+      "source_sha256": {
+        "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+        "src/ui/workspace.py": "aa1a4fa537c9f63cb827637e4ee979ac913971e2be2df9d35a0ccb0b87a72199",
+        "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+        "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+        "tests/test_w44_auth_ui.py": "2d0615356de558111ead54e6216271c0693b0fc0ac3b6e521cc8e2a3ee6edcd3",
+        "scripts/w44_e2e_walkthrough.py": "cecd8aa4577563c48652dedf35ce47dbd888a83617369751f71a47a691000dd8",
+        "scripts/w44_e2e_server.py": "c433e2a655ba14e21309ec1a63f690cf5e323685acc92f1b789d3f5d137f6a61"
+      },
+      "external_attempts_blocked_by_supervisor": 0,
+      "peak_working_set_bytes": 732381184,
+      "offline_verified_step": {
+        "status": "ok",
+        "navigator_online": false,
+        "external_requests": 0,
+        "resource_entries": 0,
+        "active_resource_markup": 0,
+        "trace_panels": 21,
+        "ended_at": "2026-11-18T19:30:47.770085+08:00"
+      }
+    }
+  ],
+  "gate_details": {
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "actual_model": null,
+    "original_env_read": false,
+    "browser_blocked_external": []
+  },
+  "peak_working_set_bytes_max": 732381184,
+  "paths_reasons": {
+    "src/ui/app.py": "接入共享身份条，保留 Gradio 页架构。",
+    "src/ui/workspace.py": "分隔账户与匿名认领，沿用 account／claim ID，身份更新后刷新本人资料与认领控件。",
+    "src/ui/account_bar.py": "共享身份条、同源异步表单与账户维护控件，读取现有 Cookie 会话。",
+    "src/api/account.py": "将共享控件并入独立 /account，保留 /account/security 别名与原维护接口。",
+    "scripts/w44_e2e_walkthrough.py": "W31 生命周期走查，记录真实点击、双格式下载、MySQL 归属和截图。",
+    "scripts/w44_e2e_server.py": "将既有隔离 MySQL 工厂与真实 uvicorn、Gradio 和明确来源的 r5 物理副本连接。",
+    "tests/test_w44_auth_ui.py": "验证独立别名、原有 Cookie JSON 入口及 Gradio 账户／认领契约。",
+    "docs/reports/evidence/W44/e2e_20261118T191238-982c396d/checks.json": "真实试次收据，包含步骤、端口、退出码及完整失败。",
+    "docs/reports/evidence/W44/e2e_20261118T191238-982c396d/mysql.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T191427-e0be67c4/checks.json": "真实试次收据，包含步骤、端口、退出码及完整失败。",
+    "docs/reports/evidence/W44/e2e_20261118T191427-e0be67c4/mysql.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/00-guest-upload.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/01-parsed-reviewed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/02-report.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/03-direction-fallback.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/04-download-links.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/05-account-entry.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/06-registered.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/browser-navigation.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/browser-requests.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/checks.json": "真实试次收据，包含步骤、端口、退出码及完整失败。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/failure.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/mysql.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/server_configuration.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/server_memory.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T191741-3607cff7/service.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/00-guest-upload.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/01-parsed-reviewed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/02-report.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/03-direction-fallback.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/04-download-links.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/05-account-entry.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/06-registered.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/07-account-logged-out.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/08-account-logged-in.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/09-library-account.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/10-claimed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/browser-navigation.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/browser-requests.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/checks.json": "真实试次收据，包含步骤、端口、退出码及完整失败。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/failure.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/mysql.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/server_configuration.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/server_memory.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192111-f66c5a3a/service.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/00-guest-upload.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/01-parsed-reviewed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/02-report.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/03-direction-fallback.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/04-download-links.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/05-account-entry.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/06-registered.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/07-account-logged-out.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/08-account-logged-in.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/09-library-account.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/10-claimed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/11-private-library.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/12-library-logged-out.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/13-library-logged-in.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/14-account-alias.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/15-offline-html.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/browser-navigation.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/browser-requests.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/checks.json": "真实试次收据，包含步骤、端口、退出码及完整失败。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/failure.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/mysql.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/server_configuration.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/server_memory.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192404-3273f742/service.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/00-guest-upload.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/01-parsed-reviewed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/02-report.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/03-direction-fallback.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/04-download-links.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/05-account-entry.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/06-registered.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/07-account-logged-out.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/08-account-logged-in.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/09-library-account.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/10-claimed.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/11-private-library.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/12-library-logged-out.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/13-library-logged-in.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/14-account-alias.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/15-offline-html.png": "真实 Chrome 截图，SHA-256 见同目录收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/browser-navigation.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/browser-requests.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/checks.json": "真实试次收据，包含步骤、端口、退出码及完整失败。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/mysql.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/server_configuration.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/server_memory.json": "独占服务实际配置或 Windows 资源峰值收据。",
+    "docs/reports/evidence/W44/e2e_20261118T192929-4fb9bfc5/service.txt": "服务、浏览器请求、导航或 MySQL 的原始观测日志。",
+    "docs/reports/W44_report.md": "按指令 §7 的十二项回报。",
+    "docs/reports/evidence/W44/baseline.json": "开工实测、历史缓存复算及 r5 逐对复核。",
+    "docs/reports/evidence/W44/boundaries.json": "逐文件保护面及冻结摘要。",
+    "docs/reports/evidence/W44/checks.json": "八项门禁、回归命令和本轮文件清单。",
+    "docs/reports/evidence/W44/differences.json": "D1–D6 实读差异和处理。",
+    "docs/reports/evidence/W44/number_gate.json": "数字门禁原始 JSON。",
+    "docs/reports/evidence/W44/pytest/after-combined.txt": "后台回归原始输出。",
+    "docs/reports/evidence/W44/pytest/baseline-combined.txt": "后台回归原始输出。",
+    "docs/reports/evidence/W44/pytest/focused.txt": "后台回归原始输出。"
+  },
+  "history_changed": false,
+  "commit_performed": false,
+  "push_performed": false,
+  "r5_recompute": {
+    "frozen_source": "docs/reports/evidence/W40/corpus/final/r5-prior_law.json",
+    "sha256": "29c16b51b6e502393590bf4aa74d0b724599ec4b3a6863c625e292049ef19ed7",
+    "as_of": "2026-11-17",
+    "snapshot": "r5",
+    "method": "read-only recomputation from existing expected.hit_position per in-corpus expectation; no index or reranking execution",
+    "metrics": {
+      "gold": {
+        "all_expectations": 55,
+        "judged_pairs": 46,
+        "hit_at_3": 22,
+        "mrr": 0.4157608695652173,
+        "status_counts": {
+          "hit": 24,
+          "miss": 22,
+          "not_in_corpus": 9
+        }
+      },
+      "independent": {
+        "all_expectations": 108,
+        "judged_pairs": 66,
+        "hit_at_3": 62,
+        "mrr": 0.8868686868686869,
+        "status_counts": {
+          "hit": 63,
+          "not_in_corpus": 42,
+          "miss": 3
+        }
+      }
+    }
+  },
+  "direction_cache": {
+    "cache_pair_file_sha256": "0df09589311830eb34c23e1679ce6981fb1783cd0556e2f61fad3cc319ffbe06",
+    "historical_unique_cached_responses": 85,
+    "pair_count": 561,
+    "historical_matches": 156,
+    "matches_under_current_prompt": 0,
+    "actual_model": null,
+    "historical_recorded_models": [
+      "deepseek-flash"
+    ],
+    "human_reviewed": 0,
+    "field_references": {
+      "obligor": {
+        "accuracy": null,
+        "accuracy_status": "pending_human_labels"
+      },
+      "direction": {
+        "accuracy": null,
+        "accuracy_status": "pending_human_labels"
+      },
+      "condition": {
+        "accuracy": null,
+        "accuracy_status": "pending_human_labels"
+      }
+    },
+    "prior_w40_e2e": {
+      "receipt": "docs\\reports\\evidence\\W40\\ui\\e2e_20261117T190935-c3106a31\\checks.json",
+      "sha256": "9f78f118675aec872b7224de2c89eb6956e6b10cc6ddffe349b2d9ffb8813907",
+      "shots_checked": 10,
+      "completed": true
+    }
+  },
+  "unmet": []
+}
