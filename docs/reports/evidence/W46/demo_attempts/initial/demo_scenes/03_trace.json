@@ -1,0 +1,23 @@
+{
+  "number": 3,
+  "key": "trace",
+  "title": "逐候选溯源与断网阅读",
+  "budget_minutes": 3,
+  "steps": [
+    "确认后下载离线 HTML",
+    "Chrome 断网打开",
+    "逐项核对候选面板"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-8k_u2ckn\\project\\scripts\\w28_html_report.py"
+  ],
+  "status": "failed",
+  "failure": {
+    "type": "AssertionError",
+    "message": "",
+    "next_step": "重新生成同一审查的离线 HTML，并核对候选与面板数量。"
+  },
+  "seconds": 1.153,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/03_trace.json"
+}

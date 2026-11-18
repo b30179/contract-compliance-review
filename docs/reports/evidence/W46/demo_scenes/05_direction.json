@@ -1,0 +1,35 @@
+{
+  "number": 5,
+  "key": "direction",
+  "title": "方向判断三字段",
+  "budget_minutes": 2,
+  "steps": [
+    "读取当前候选的方向输出",
+    "分列现场回退与 W45 录制"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W45\\task3_human_62698f3\\w45_replay_checks.json"
+  ],
+  "status": "ok",
+  "failure": null,
+  "fields": [
+    "obligor",
+    "direction",
+    "condition"
+  ],
+  "live_pairs": 92,
+  "live_all_unknown": 92,
+  "live_recorded": 0,
+  "archived_replay": {
+    "recorded_entries": 21,
+    "recorded_pairs": 40,
+    "model": "deepseek-flash"
+  },
+  "local_capture": {
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\direction.png",
+    "sha256": "f7fdd8636f79a53636320842467467f96ab4e2f61bcced54e29c8bf658839a2e"
+  },
+  "seconds": 2.736,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/05_direction.json"
+}

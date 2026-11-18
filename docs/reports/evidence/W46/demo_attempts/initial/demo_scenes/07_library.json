@@ -1,0 +1,42 @@
+{
+  "number": 7,
+  "key": "library",
+  "title": "个人库、版本对比和履约",
+  "budget_minutes": 3,
+  "steps": [
+    "注册并确认认领",
+    "对照同一真合同的两次审查",
+    "查看日期候选与提醒"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-8k_u2ckn\\project\\src\\services\\workspace.py"
+  ],
+  "status": "ok",
+  "failure": null,
+  "private_library": {
+    "claimed": true,
+    "review_id": "13a0f7e4-b319-495e-8cfb-138f5d2de2cf",
+    "contract_id": "45ca2fc1-0ca8-450e-b415-edd663bb4cbb"
+  },
+  "version_comparison": {
+    "left_review_id": "13a0f7e4-b319-495e-8cfb-138f5d2de2cf",
+    "right_review_id": "e3ae21b0-e561-4038-a2ef-2810c1b60ec2",
+    "same_original_uploaded_twice": true,
+    "changed": 0
+  },
+  "reminders": {
+    "date_candidate_status": "not_found",
+    "items": 0,
+    "notifications": 0,
+    "saved_in_this_scene": 0,
+    "manual_check_status": 200,
+    "scope": "核对真实日期候选、列表和手动检查，等待人工确认后才保存义务"
+  },
+  "local_capture": {
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-8k_u2ckn\\worker\\library.png",
+    "sha256": "8f57a9a7b62f228a6cfb4f95b959ab3ef9e1e7e7b6c06254849bee488d24c216"
+  },
+  "seconds": 17.286,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/07_library.json"
+}

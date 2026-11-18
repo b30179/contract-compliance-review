@@ -1,0 +1,70 @@
+{
+  "number": 8,
+  "key": "evidence",
+  "title": "效果与边界",
+  "budget_minutes": 2,
+  "steps": [
+    "读取历史收据",
+    "显示回归、录制和人审分母",
+    "断网打开证据页"
+  ],
+  "inputs": [
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W45\\task3_human_62698f3\\checks.json",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W45\\task3_human_62698f3\\w45_human_eval.json",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W44\\checks.json"
+  ],
+  "status": "ok",
+  "failure": null,
+  "receipt_values": {
+    "regression": {
+      "passed": true,
+      "combined": {
+        "passed": 1436,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "bare": {
+        "passed": 1418,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "number_gate": {
+      "passed": true,
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "recorded_entries": 21,
+    "recorded_pair_positions": 40,
+    "human_reviewed": 4,
+    "accuracy": {
+      "condition": null,
+      "direction": null,
+      "obligor": 0.0
+    },
+    "human_denominators": {
+      "condition": 0,
+      "direction": 0,
+      "obligor": 4
+    },
+    "historical_w44_screenshots": 16
+  },
+  "offline": {
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "trace_panels": 0
+  },
+  "seconds": 0.447,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/08_evidence.json"
+}

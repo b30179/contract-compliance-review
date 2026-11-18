@@ -1,0 +1,561 @@
+{
+  "preflight": {
+    "mysql": {
+      "path": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+      "available": true,
+      "version": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe  Ver 9.5.0 for Win64 on x86_64 (MySQL Community Server - GPL)"
+    },
+    "chrome": {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "available": true
+    },
+    "index": {
+      "source": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w29\\narrow-20261111-r5",
+      "files_ready": true,
+      "candidates": [
+        {
+          "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w29\\narrow-20261111-r5\\indexes\\snapshot-32fea387ecdd37e0b4a3c1bb\\manifest.json",
+          "as_of": "2026-11-01",
+          "indexed_count": 23784,
+          "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+        },
+        {
+          "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w29\\narrow-20261111-r5\\indexes\\snapshot-77b9dca1e83dbc29765edffc\\manifest.json",
+          "as_of": "2026-11-01",
+          "indexed_count": 23160,
+          "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+        }
+      ]
+    },
+    "inputs": {
+      "contract": {
+        "path": "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+        "exists": true,
+        "sha256": "473c2acbce2b16a55ad1aaa4bef9954b0c7b454f4dac0de72632d68ddf42a7b2"
+      },
+      "scan": {
+        "path": "D:\\Yuki\\logs\\contract_pool_20261117\\files\\481be3821aff2ecb.pdf",
+        "exists": true,
+        "sha256": "9e5feb2b8689b44ab793947a85291063a7d847e27aedecf3927d04cd70dcef5b"
+      }
+    },
+    "cache": {
+      "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w45\\recorded-direction-cache",
+      "recorded_entries": 26,
+      "models": {
+        "deepseek-flash": 26
+      }
+    }
+  },
+  "scenes": [
+    {
+      "number": 1,
+      "key": "upload",
+      "title": "上传真实合同",
+      "budget_minutes": 3,
+      "steps": [
+        "选择指定 PDF",
+        "离线规则审查",
+        "打开本次报告并核对持久化"
+      ],
+      "inputs": [
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf"
+      ],
+      "status": "ok",
+      "failure": null,
+      "review_id": "fc4de364-c403-409b-a42c-4d6242555973",
+      "input_sha256": "473c2acbce2b16a55ad1aaa4bef9954b0c7b454f4dac0de72632d68ddf42a7b2",
+      "clauses": 17,
+      "candidate_occurrences": 92,
+      "isolated_mysql_owner": "anonymous",
+      "local_capture": {
+        "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\upload.png",
+        "sha256": "40b2393fa46a0a95c82f3b9f8f9b59af164da59c80a9924c16fc11f1faf288e3"
+      },
+      "seconds": 20.279,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/01_upload.json"
+    },
+    {
+      "number": 2,
+      "key": "layers",
+      "title": "分层展示报告",
+      "budget_minutes": 2,
+      "steps": [
+        "打开技术详情、规则信号和模型建议",
+        "查看报告正文"
+      ],
+      "inputs": [
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\src\\ui\\workspace.py",
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf"
+      ],
+      "status": "ok",
+      "failure": null,
+      "layers": [
+        "技术详情",
+        "规则信号",
+        "模型建议"
+      ],
+      "original_report_body_visible": true,
+      "llm_attempted_calls": 0,
+      "seconds": 0.36,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/02_layers.json"
+    },
+    {
+      "number": 3,
+      "key": "trace",
+      "title": "逐候选溯源与断网阅读",
+      "budget_minutes": 3,
+      "steps": [
+        "确认后下载离线 HTML",
+        "Chrome 断网打开",
+        "逐项核对候选面板"
+      ],
+      "inputs": [
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\scripts\\w28_html_report.py"
+      ],
+      "status": "ok",
+      "failure": null,
+      "html": {
+        "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\.runtime\\w31\\worker\\offline.html",
+        "sha256": "1fd47d0150d789dd92271be32b14c6fe9cfcdb52e3f08e401ba5992678305dad",
+        "bytes": 145729
+      },
+      "offline": {
+        "navigator_online": false,
+        "external_requests": 0,
+        "resource_entries": 0,
+        "trace_panels": 92
+      },
+      "candidate_occurrences": 92,
+      "trace_panels": 92,
+      "findings_with_candidates": 16,
+      "findings_checked": 17,
+      "seconds": 1.711,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/03_trace.json"
+    },
+    {
+      "number": 4,
+      "key": "agents",
+      "title": "多 Agent 执行留痕",
+      "budget_minutes": 2,
+      "steps": [
+        "打开本次协作页",
+        "核对三角色输出和原顺序事件"
+      ],
+      "inputs": [
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\src\\agents\\supervisor.py"
+      ],
+      "status": "ok",
+      "failure": null,
+      "events": 6,
+      "event_order_matches_saved": true,
+      "specialist_panels": 3,
+      "local_capture": {
+        "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\agents.png",
+        "sha256": "5797cb57b45f78deaf48f7149b0b6b683a99e667c6c96be32b2e09329661d225"
+      },
+      "seconds": 2.255,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/04_agents.json"
+    },
+    {
+      "number": 5,
+      "key": "direction",
+      "title": "方向判断三字段",
+      "budget_minutes": 2,
+      "steps": [
+        "读取当前候选的方向输出",
+        "分列现场回退与 W45 录制"
+      ],
+      "inputs": [
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W45\\task3_human_62698f3\\w45_replay_checks.json"
+      ],
+      "status": "ok",
+      "failure": null,
+      "fields": [
+        "obligor",
+        "direction",
+        "condition"
+      ],
+      "live_pairs": 92,
+      "live_all_unknown": 92,
+      "live_recorded": 0,
+      "archived_replay": {
+        "recorded_entries": 21,
+        "recorded_pairs": 40,
+        "model": "deepseek-flash"
+      },
+      "local_capture": {
+        "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\direction.png",
+        "sha256": "f7fdd8636f79a53636320842467467f96ab4e2f61bcced54e29c8bf658839a2e"
+      },
+      "seconds": 2.736,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/05_direction.json"
+    },
+    {
+      "number": 6,
+      "key": "ocr",
+      "title": "扫描件 OCR",
+      "budget_minutes": 3,
+      "steps": [
+        "读指定扫描 PDF",
+        "调用本地产品 OCR",
+        "核对识别页、引擎和降级"
+      ],
+      "inputs": [
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\481be3821aff2ecb.pdf",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\src\\data_loader\\documents.py"
+      ],
+      "status": "failed",
+      "failure": {
+        "type": "ValueError",
+        "message": "指定原件的 10 页走产品文字层，实际 OCR 页数为 0。需另提供有图像页的同源原件。",
+        "next_step": "核对本地 OCR 模型，保留未准备、超时或版面降级结果。"
+      },
+      "input_sha256": "9e5feb2b8689b44ab793947a85291063a7d847e27aedecf3927d04cd70dcef5b",
+      "input_text_source": "text_layer",
+      "recognized_characters": 6169,
+      "ocr_pages": [],
+      "text_layer_pages": 10,
+      "unreviewed_pages": [],
+      "startup_pending_retries": 0,
+      "runtime": {
+        "state": "not_started",
+        "message": "OCR已配置启用但尚未启动后台预热；请启动服务后等待就绪。",
+        "primary": "not_started",
+        "fallback": "not_started",
+        "primary_reason": "尚未预热",
+        "fallback_reason": "尚未预热",
+        "table": {
+          "state": "not_started",
+          "reason": "尚未加载",
+          "init_seconds": null
+        },
+        "init_seconds": {
+          "structure": null,
+          "rapid": null,
+          "table": null
+        },
+        "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+        "process_start_to_base_ready_seconds": null,
+        "process_start_to_full_ready_seconds": null,
+        "startup_budgets": {
+          "base_seconds": 180.0,
+          "table_seconds": 120.0,
+          "base_remaining_budget_seconds": null,
+          "table_remaining_budget_seconds": null,
+          "meaning": "remaining allowed initialization time, not predicted readiness"
+        },
+        "queue_state": "not_queued"
+      },
+      "seconds": 1.149,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/06_ocr.json"
+    },
+    {
+      "number": 7,
+      "key": "library",
+      "title": "个人库、版本对比和履约",
+      "budget_minutes": 3,
+      "steps": [
+        "注册并确认认领",
+        "对照同一真合同的两次审查",
+        "查看日期候选与提醒"
+      ],
+      "inputs": [
+        "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\src\\services\\workspace.py"
+      ],
+      "status": "ok",
+      "failure": null,
+      "private_library": {
+        "claimed": true,
+        "review_id": "fc4de364-c403-409b-a42c-4d6242555973",
+        "contract_id": "202b078b-af27-4bcd-ae21-db385fc64a3a"
+      },
+      "version_comparison": {
+        "left_review_id": "fc4de364-c403-409b-a42c-4d6242555973",
+        "right_review_id": "8cb84f74-b3fe-4622-b7b4-d80b67270360",
+        "same_original_uploaded_twice": true,
+        "changed": 0
+      },
+      "reminders": {
+        "date_candidate_status": "not_found",
+        "items": 0,
+        "notifications": 0,
+        "saved_in_this_scene": 0,
+        "manual_check_status": 200,
+        "scope": "核对真实日期候选、列表和手动检查，等待人工确认后才保存义务"
+      },
+      "local_capture": {
+        "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\library.png",
+        "sha256": "f0bc3c9ea00fa6986aa7737c6fc0807631861876febf45ff384c5580ca80f0b7"
+      },
+      "seconds": 23.896,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/07_library.json"
+    },
+    {
+      "number": 8,
+      "key": "evidence",
+      "title": "效果与边界",
+      "budget_minutes": 2,
+      "steps": [
+        "读取历史收据",
+        "显示回归、录制和人审分母",
+        "断网打开证据页"
+      ],
+      "inputs": [
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W45\\task3_human_62698f3\\checks.json",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W45\\task3_human_62698f3\\w45_human_eval.json",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\docs\\reports\\evidence\\W44\\checks.json"
+      ],
+      "status": "ok",
+      "failure": null,
+      "receipt_values": {
+        "regression": {
+          "passed": true,
+          "combined": {
+            "passed": 1436,
+            "subtests": 268,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "xfail": 0,
+            "xpass": 0
+          },
+          "bare": {
+            "passed": 1418,
+            "subtests": 268,
+            "failed": 0,
+            "errors": 0,
+            "skipped": 0,
+            "xfail": 0,
+            "xpass": 0
+          }
+        },
+        "number_gate": {
+          "passed": true,
+          "total": 43,
+          "matches": 41,
+          "mismatches": 0,
+          "withdrawn": 2
+        },
+        "recorded_entries": 21,
+        "recorded_pair_positions": 40,
+        "human_reviewed": 4,
+        "accuracy": {
+          "condition": null,
+          "direction": null,
+          "obligor": 0.0
+        },
+        "human_denominators": {
+          "condition": 0,
+          "direction": 0,
+          "obligor": 4
+        },
+        "historical_w44_screenshots": 16
+      },
+      "offline": {
+        "navigator_online": false,
+        "external_requests": 0,
+        "resource_entries": 0,
+        "trace_panels": 0
+      },
+      "seconds": 0.447,
+      "artifact": "docs/reports/evidence/W46/demo_scenes/08_evidence.json"
+    }
+  ],
+  "offline": {
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "trace_panels": 92
+  },
+  "navigator_online": false,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "blocked_external_attempts": 0,
+  "browser_blocked_external": [],
+  "isolated_mysql_ready": true,
+  "index_reused": true,
+  "product_e2e_upload": true,
+  "worker_exit_code": 0,
+  "memory_stop": null,
+  "process_lifetime_peaks": [
+    {
+      "pid": 8388,
+      "peak_working_set_bytes": 126504960,
+      "peak_commit_bytes": 110419968
+    },
+    {
+      "pid": 1988,
+      "peak_working_set_bytes": 4546560,
+      "peak_commit_bytes": 827392
+    },
+    {
+      "pid": 29848,
+      "peak_working_set_bytes": 7716864,
+      "peak_commit_bytes": 13824000
+    },
+    {
+      "pid": 34360,
+      "peak_working_set_bytes": 234856448,
+      "peak_commit_bytes": 421412864
+    },
+    {
+      "pid": 35820,
+      "peak_working_set_bytes": 7745536,
+      "peak_commit_bytes": 1331200
+    },
+    {
+      "pid": 29856,
+      "peak_working_set_bytes": 7741440,
+      "peak_commit_bytes": 1323008
+    },
+    {
+      "pid": 15596,
+      "peak_working_set_bytes": 35020800,
+      "peak_commit_bytes": 33431552
+    },
+    {
+      "pid": 27776,
+      "peak_working_set_bytes": 542879744,
+      "peak_commit_bytes": 790831104
+    },
+    {
+      "pid": 15688,
+      "peak_working_set_bytes": 4546560,
+      "peak_commit_bytes": 827392
+    },
+    {
+      "pid": 33548,
+      "peak_working_set_bytes": 7897088,
+      "peak_commit_bytes": 1204224
+    },
+    {
+      "pid": 18832,
+      "peak_working_set_bytes": 755482624,
+      "peak_commit_bytes": 761098240
+    },
+    {
+      "pid": 28096,
+      "peak_working_set_bytes": 121372672,
+      "peak_commit_bytes": 135585792
+    },
+    {
+      "pid": 34652,
+      "peak_working_set_bytes": 181809152,
+      "peak_commit_bytes": 64876544
+    },
+    {
+      "pid": 28656,
+      "peak_working_set_bytes": 10559488,
+      "peak_commit_bytes": 2621440
+    },
+    {
+      "pid": 14228,
+      "peak_working_set_bytes": 20287488,
+      "peak_commit_bytes": 8359936
+    },
+    {
+      "pid": 31280,
+      "peak_working_set_bytes": 147664896,
+      "peak_commit_bytes": 180314112
+    },
+    {
+      "pid": 15100,
+      "peak_working_set_bytes": 62427136,
+      "peak_commit_bytes": 41897984
+    },
+    {
+      "pid": 6336,
+      "peak_working_set_bytes": 35487744,
+      "peak_commit_bytes": 18255872
+    },
+    {
+      "pid": 11584,
+      "peak_working_set_bytes": 560918528,
+      "peak_commit_bytes": 670445568
+    },
+    {
+      "pid": 24756,
+      "peak_working_set_bytes": 73072640,
+      "peak_commit_bytes": 35090432
+    },
+    {
+      "pid": 28032,
+      "peak_working_set_bytes": 16269312,
+      "peak_commit_bytes": 3063808
+    },
+    {
+      "pid": 30732,
+      "peak_working_set_bytes": 17297408,
+      "peak_commit_bytes": 3375104
+    },
+    {
+      "pid": 22452,
+      "peak_working_set_bytes": 16289792,
+      "peak_commit_bytes": 3100672
+    },
+    {
+      "pid": 22720,
+      "peak_working_set_bytes": 19816448,
+      "peak_commit_bytes": 3661824
+    },
+    {
+      "pid": 29312,
+      "peak_working_set_bytes": 10260480,
+      "peak_commit_bytes": 6819840
+    },
+    {
+      "pid": 18388,
+      "peak_working_set_bytes": 3182592,
+      "peak_commit_bytes": 684032
+    },
+    {
+      "pid": 20444,
+      "peak_working_set_bytes": 25362432,
+      "peak_commit_bytes": 10813440
+    },
+    {
+      "pid": 17984,
+      "peak_working_set_bytes": 32600064,
+      "peak_commit_bytes": 15306752
+    },
+    {
+      "pid": 4644,
+      "peak_working_set_bytes": 23646208,
+      "peak_commit_bytes": 8503296
+    },
+    {
+      "pid": 21544,
+      "peak_working_set_bytes": 18845696,
+      "peak_commit_bytes": 8044544
+    },
+    {
+      "pid": 23716,
+      "peak_working_set_bytes": 82776064,
+      "peak_commit_bytes": 66334720
+    },
+    {
+      "pid": 32308,
+      "peak_working_set_bytes": 7946240,
+      "peak_commit_bytes": 1187840
+    },
+    {
+      "pid": 28708,
+      "peak_working_set_bytes": 3203072,
+      "peak_commit_bytes": 700416
+    },
+    {
+      "pid": 24560,
+      "peak_working_set_bytes": 21737472,
+      "peak_commit_bytes": 9723904
+    }
+  ],
+  "seconds": 117.99,
+  "worker_receipt": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\checks.json",
+  "worker_supervisor_receipt": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker-supervisor\\command.json",
+  "passed": true
+}

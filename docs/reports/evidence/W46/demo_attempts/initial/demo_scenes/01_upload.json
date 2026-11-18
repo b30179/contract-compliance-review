@@ -1,0 +1,27 @@
+{
+  "number": 1,
+  "key": "upload",
+  "title": "上传真实合同",
+  "budget_minutes": 3,
+  "steps": [
+    "选择指定 PDF",
+    "离线规则审查",
+    "打开本次报告并核对持久化"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf"
+  ],
+  "status": "ok",
+  "failure": null,
+  "review_id": "13a0f7e4-b319-495e-8cfb-138f5d2de2cf",
+  "input_sha256": "473c2acbce2b16a55ad1aaa4bef9954b0c7b454f4dac0de72632d68ddf42a7b2",
+  "clauses": 17,
+  "candidate_occurrences": 92,
+  "isolated_mysql_owner": "anonymous",
+  "local_capture": {
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-8k_u2ckn\\worker\\upload.png",
+    "sha256": "0bf3c69a5369972d763d12ac4a457c5c4ef6bbd6c180f387ef624dd0a55c9faf"
+  },
+  "seconds": 21.35,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/01_upload.json"
+}

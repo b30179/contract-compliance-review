@@ -1,0 +1,59 @@
+{
+  "number": 6,
+  "key": "ocr",
+  "title": "扫描件 OCR",
+  "budget_minutes": 3,
+  "steps": [
+    "读指定扫描 PDF",
+    "调用本地产品 OCR",
+    "核对识别页、引擎和降级"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\481be3821aff2ecb.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\src\\data_loader\\documents.py"
+  ],
+  "status": "failed",
+  "failure": {
+    "type": "ValueError",
+    "message": "指定原件的 10 页走产品文字层，实际 OCR 页数为 0。需另提供有图像页的同源原件。",
+    "next_step": "核对本地 OCR 模型，保留未准备、超时或版面降级结果。"
+  },
+  "input_sha256": "9e5feb2b8689b44ab793947a85291063a7d847e27aedecf3927d04cd70dcef5b",
+  "input_text_source": "text_layer",
+  "recognized_characters": 6169,
+  "ocr_pages": [],
+  "text_layer_pages": 10,
+  "unreviewed_pages": [],
+  "startup_pending_retries": 0,
+  "runtime": {
+    "state": "not_started",
+    "message": "OCR已配置启用但尚未启动后台预热；请启动服务后等待就绪。",
+    "primary": "not_started",
+    "fallback": "not_started",
+    "primary_reason": "尚未预热",
+    "fallback_reason": "尚未预热",
+    "table": {
+      "state": "not_started",
+      "reason": "尚未加载",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": null,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "seconds": 1.149,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/06_ocr.json"
+}

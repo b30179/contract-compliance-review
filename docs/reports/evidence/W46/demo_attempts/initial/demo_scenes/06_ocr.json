@@ -1,0 +1,23 @@
+{
+  "number": 6,
+  "key": "ocr",
+  "title": "扫描件 OCR",
+  "budget_minutes": 3,
+  "steps": [
+    "读指定扫描 PDF",
+    "调用本地产品 OCR",
+    "核对识别页、引擎和降级"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\481be3821aff2ecb.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-8k_u2ckn\\project\\src\\data_loader\\documents.py"
+  ],
+  "status": "failed",
+  "failure": {
+    "type": "ValueError",
+    "message": "指定文件没有完成实际 OCR 页识别",
+    "next_step": "核对本地 OCR 模型，保留未准备、超时或版面降级结果。"
+  },
+  "seconds": 1.087,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/06_ocr.json"
+}

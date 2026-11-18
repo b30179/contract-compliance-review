@@ -1,0 +1,54 @@
+{
+  "mysql": {
+    "path": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+    "available": true,
+    "version": "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe  Ver 9.5.0 for Win64 on x86_64 (MySQL Community Server - GPL)"
+  },
+  "chrome": {
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "available": true
+  },
+  "index": {
+    "source": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w29\\narrow-20261111-r5",
+    "files_ready": true,
+    "candidates": [
+      {
+        "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w29\\narrow-20261111-r5\\indexes\\snapshot-32fea387ecdd37e0b4a3c1bb\\manifest.json",
+        "as_of": "2026-11-01",
+        "indexed_count": 23784,
+        "fingerprint": "32fea387ecdd37e0b4a3c1bb1175d5ea3aa0c2382b1b8123c2f06d520ddab762"
+      },
+      {
+        "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w29\\narrow-20261111-r5\\indexes\\snapshot-77b9dca1e83dbc29765edffc\\manifest.json",
+        "as_of": "2026-11-01",
+        "indexed_count": 23160,
+        "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a"
+      }
+    ]
+  },
+  "inputs": {
+    "contract": {
+      "path": "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+      "exists": true,
+      "sha256": "473c2acbce2b16a55ad1aaa4bef9954b0c7b454f4dac0de72632d68ddf42a7b2"
+    },
+    "scan": {
+      "path": "D:\\Yuki\\logs\\contract_pool_20261117\\files\\481be3821aff2ecb.pdf",
+      "exists": true,
+      "sha256": "9e5feb2b8689b44ab793947a85291063a7d847e27aedecf3927d04cd70dcef5b"
+    }
+  },
+  "cache": {
+    "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w45\\recorded-direction-cache",
+    "recorded_entries": 26,
+    "models": {
+      "deepseek-flash": 26
+    }
+  },
+  "offline": {
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "trace_panels": 0
+  }
+}

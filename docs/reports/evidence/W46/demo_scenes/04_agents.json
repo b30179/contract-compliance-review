@@ -1,0 +1,25 @@
+{
+  "number": 4,
+  "key": "agents",
+  "title": "多 Agent 执行留痕",
+  "budget_minutes": 2,
+  "steps": [
+    "打开本次协作页",
+    "核对三角色输出和原顺序事件"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\project\\src\\agents\\supervisor.py"
+  ],
+  "status": "ok",
+  "failure": null,
+  "events": 6,
+  "event_order_matches_saved": true,
+  "specialist_panels": 3,
+  "local_capture": {
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-0nq620ke\\worker\\agents.png",
+    "sha256": "5797cb57b45f78deaf48f7149b0b6b683a99e667c6c96be32b2e09329661d225"
+  },
+  "seconds": 2.255,
+  "artifact": "docs/reports/evidence/W46/demo_scenes/04_agents.json"
+}
