@@ -1,20 +1,20 @@
-# W45 显式当事人通道与可复现 pairs v2
+# W45 显式当事人通道与真实录制回放
 
-任务一、任务二已完成。任务三缺真实录制，等 owner 通知后再跑。
+任务一、任务二已于初次提交完成。§4 续跑验证了 owner 提供的 17 条真实录制，并执行人工评估程序。可核实的人工仲裁仍为空，准确率待补。
 
 ## 1. HEAD 与提交范围
 
-实际开工基线 `af848a00ac32404f233b86923f8ef146ca5b1651`。第一次查看时为 `3ae0da867903c940c45c391d96333f318e957a1a`，复跑前 W44 已独立提交。
-提交前工作区含本轮文件与 9 项既有未跟踪资料，未纳入既有资料。W44 的 101 个文件逐字节复核一致。提交号见交付回报。
+续跑开工 HEAD 为 `910c618af643afea7180aaeef3c2d32c2f4225e6`。前两项任务的原始收据与旧报告均可从该提交查阅。
+提交前工作区包含本轮交付以及 9 项既有未跟踪资料。后者排除在提交范围外，收尾提交号见交付回报。
 
 ## 2. D1–D6 差异表
 
-| 编号 | 指令值 | 实跑值 | 说明 |
+| 编号 | 指令值 | 本次实跑 | 说明 |
 | --- | --- | --- | --- |
-| D1 | dabefd5 | af848a00ac32404f233b86923f8ef146ca5b1651 | 首次检查为 3ae0da8，W44 随后单独提交，验证副本以 af848a0 导出。 |
-| D2 | 01bb5240… | 01bb5240e1da4f02ef1d2efa0db9081a2f1f22f3646054f1bbb346fd4d4aa086 | 一致。 |
-| D3 | W43-direction-2 / 8be3207f… | W43-direction-2 / 8be3207f0f99344efb74fb1deb049dc954275757eca7bbc96fbf5ee295968bd9 | 一致。 |
-| D4 | 组合 1427 / 268 / 0，裸跑 1409 / 268 / 0 | 组合 1430 / 268 / 0，裸跑 1412 / 268 / 0 | 实跑含已提交的 W44 新增测试。 |
+| D1 | dabefd5 | 910c618af643afea7180aaeef3c2d32c2f4225e6 | 续跑从任务一、二的提交开始。 |
+| D2 | 01bb5240… | b402557d4cf9af515c1806e63941803328bbd9fd5c3d16baf0e483c6441ed0f6 | 已在此前任务一升级，§4 续跑无源码改动。 |
+| D3 | W43-direction-2 / 8be3207f… | W45-direction-3 / 8be3207f0f99344efb74fb1deb049dc954275757eca7bbc96fbf5ee295968bd9 | 版本为任务一升级值，提示词正文相同。 |
+| D4 | 组合 1427 / 268 / 0，裸跑 1409 / 268 / 0 | 开工与收尾均为组合 1436 / 268 / 0，裸跑 1418 / 268 / 0 | 均为本次实跑。 |
 | D5 | 43 / 41 / 0 / 2 | 43 / 41 / 0 / 2 | 一致。 |
 | D6 | 164 / 76 / 240 | 164 / 76 / 240 | 一致。 |
 
@@ -36,6 +36,8 @@
 初次全量回归保留了失败收据。唯一失败是 W43 的提示词版本断言仍固定为 W43-direction-2。经 owner 明确授权，tests/test_w43_direction_parties.py 只同步这一处断言，提示词正文与枚举等其余断言未动。
 该测试文件改前 SHA-256 `e3536453d9970a3aff03212b4091d927d9805bb9895aed537867c86f46d87963`，改后 `406613ccf9efe39ad5d17376179bee5bf7c6323c1ef6582af03c535f1638f78f`。
 
+§4 续跑新增两个独立评估脚本。任务一的源码、提示词和原测试均未二次修改。
+
 ## 4. 任务二
 
 [paired_inputs_v2.json](evidence/W45/paired_inputs_v2.json) SHA-256 `0ee2cefdf8a58f707d0a2ebdb08dabc4976feac82d90cec28a9d77c24335146d`。
@@ -54,62 +56,78 @@
 君龙仅有一页免责条款。阳光有定义，但冻结样本没有来自这份 PDF 的行。另有 24 个样本来自非 PDF 来源，保留空映射。
 两次从原文件重建，pairs v2 与收据逐字节相同。完整哈希和定义位置见 [pairs_receipt.json](evidence/W45/pairs_receipt.json)。
 
-## 5. 任务三前置检查
+§4 用已验收的同一份 pairs v2。续跑重新逐行核对剔除两个新增字段后的冻结值、五份来源 PDF 的文件 SHA-256，以及收据内八个帧登记值。
 
-复查 `.runtime/w45/recorded-direction-cache` 时目录不存在，真实录制条目为 0。按 §4.0 停在任务二，没有生成回放或人工评估脚本与产物。
-备案两种分母。全量固定为 561 对，已录命中分母待实跑。三字段的可判定率、真实缓存的 binding mismatch 及两遍模型回放一致性均未验。旧版 85 条录制按原始文件保留。
-本轮显式调用计数为 provider_response_calls=0、external_requests=0，actual_model=null。冻结 bench 默认 model=None 会先回退到 actual_model_pending。后续回放应从真实缓存读取模型名并显式配置。
+## 5. 真实录制回放与可判定率
 
-## 6. 人工口径与双模型一致
+从所有录制的 `provider_response.model` 读到 `deepseek-flash`，同时用作 DirectionConfig 的 model 与 model_alias，temperature=0.0。
+冻结 bench 默认 model=None 会让缓存读取返回 actual_model_pending。此处显式配置后调用冻结 evaluate_rows，重用已验收的 annotate 显式当事人通道。规则和义务定位输出仍执行原断言。
+两遍在同一输入上得到相同字节，SHA-256 均为 `799b4965febd473ba4119ab637a9c51f7e7f7f30d4f0408ecc0287bca23b1782`。独立的 --verify 进程重新计算并逐文件比对。
+实际 192 个样本、561 个候选对位置。17 个缓存文件全部命中，共覆盖 32 个位置，其中 15 个文件各对应两个位置，2 个文件各对应一个位置。
+cache_binding_mismatch=0，cache_miss=529，fallback=529，actual_model_pending=0。回退三字段均为不确定。
+provider_response_calls=0，external_requests=0，blocked_external_attempts=0，schema_errors=0。
 
-现有合表 47 行。人工仲裁专用表不存在。合表中的 adjudicated 值逐行验证与模型合并规则一致，已核验的人工判定行为 0。
-人工准确率 accuracy=null，accuracy_status=pending_human_labels。混淆矩阵未生成。
+| 字段 | 全部候选对位置 | 命中录制的候选对位置 | 按唯一录制文件去重 |
+| --- | ---: | ---: | ---: |
+| obligor | 16/561（2.85%） | 16/32（50.00%） | 9/17（52.94%） |
+| direction | 16/561（2.85%） | 16/32（50.00%） | 9/17（52.94%） |
+| condition | 4/561（0.71%） | 4/32（12.50%） | 2/17（11.76%） |
 
-| 字段 | 双模型同值数 / 47 | 双模型一致率 | 合表预填非空 |
-| --- | --- | --- | ---: |
-| obligor | 35/47 | 74.47% | 43 |
-| direction | 29/47 | 61.70% | 41 |
-| condition | 39/47 | 82.98% | 44 |
+表中比率是字段可判定率。缓存复用明细保留每次命中的样本和条文标识。
+[第一遍](evidence/W45/task3/w45_replay_pass1.json) · [第二遍](evidence/W45/task3/w45_replay_pass2.json) · [回放收据](evidence/W45/task3/w45_replay_checks.json) · [缓存复用明细](evidence/W45/task3/checks.json)
 
-一致率是现有双模型输入表的只读核对，含双方同为「不确定」的行。人工基准评估未执行。 [标签来源收据](evidence/W45/label_inputs.json)
+## 6. 人工准确率与双模型一致率
+
+所选 CSV 是 `docs/labels/direction_merged_r1_r2.csv`，SHA-256 `d67cd94cbda0746503f28d5bdf038b3864eaf959c36a6be892983a8c6b0d1202`。47 行均与冻结候选位置唯一匹配。
+人工仲裁专用表未出现。合表的三列 adjudicated 预填均可逐行用双模型合并规则重算，人工判定行数为 0。
+human_reviewed=0，accuracy=null，accuracy_status=`pending_human_labels`。
+
+| 字段 | 双模型 agreement | 合表预填非空 | 全回放人工准确率 | 录制命中人工准确率 |
+| --- | ---: | ---: | ---: | ---: |
+| obligor | 35/47（74.47%） | 43 | null（分母 0） | null（分母 0） |
+| direction | 29/47（61.70%） | 41 | null（分母 0） | null（分母 0） |
+| condition | 39/47（82.98%） | 44 | null（分母 0） | null（分母 0） |
+
+一致率包括双方都选择不确定的行。人工准确率按各字段获人工判定的行计分，录制命中口径另限制在真实响应相交子集。
+每套矩阵的枚举维度为 13×13、5×5、3×3。两套矩阵均生成，各格计数为 0。
+[人工评估收据](evidence/W45/task3/w45_human_eval.json) · [混淆矩阵](evidence/W45/task3/w45_confusion_matrices.json)
 
 ## 7. G1–G8
 
-| 门禁 | 状态 | 证据 |
+| 门禁 | 结果 | 实测证据 |
 | --- | --- | --- |
 | G1 | 通过 | 组合 1436 / 268 / 0，裸跑 1418 / 268 / 0。 |
-| G2 | 通过 | 43 / 41 / 0 / 2 |
-| G3 | 通过 | 164 / 76 / 240，越权路径 0，旧缓存 85 个原样保留。 |
-| G4 | 通过 | 五个文件和两棵冻结树的摘要全匹配。 |
-| G5 | 通过 | 192 个样本、561 个对，既有值逐字段一致。8 个登记帧匹配，阳光 2 帧无登记值。 |
-| G6 | 待验 | W45 真实录制文件 0，未启动模型回放。 |
-| G7 | 待验 | 人工评估未运行，已核验人工行 0，准确率为 null。 |
-| G8 | 通过 | 原始 .env 内容未读，所有未验指标保留 pending/null。 |
+| G2 | 通过 | 43 / 41 / 0 / 2，前后数字门禁输出字节相同。 |
+| G3 | 通过 | 164 / 76 / 240，越权路径 0。 |
+| G4 | 通过 | 七项冻结摘要全部一致。 |
+| G5 | 通过 | 192 样本、561 对，8 个登记帧匹配，阳光 2 帧无登记。 |
+| G6 | 通过 | 17 条真实录制，绑定失败 0，两遍文件一致，外呼 0。 |
+| G7 | 通过 | 评估程序通过。人工行 0，准确率 null，完整枚举矩阵。 |
+| G8 | 通过 | 两套可判定率和人工准确率分别计数，原 .env 内容未读取。 |
 
 ```powershell
 .venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
 .venv\Scripts\python.exe -B -m pytest -q
 .venv\Scripts\python.exe -B scripts/w13_verify_numbers.py --format json
-.venv\Scripts\python.exe -B scripts/w45_direction_pairs.py --verify
+.venv\Scripts\python.exe -B scripts/w45_direction_eval.py
+.venv\Scripts\python.exe -B scripts/w45_direction_human_eval.py
+.venv\Scripts\python.exe -B scripts/w45_direction_eval.py --verify
+.venv\Scripts\python.exe -B scripts/w45_direction_human_eval.py --verify
 ```
 
-- [baseline-combined](evidence/W45/runs/baseline-combined.txt) 末行 `1430 passed, 268 subtests passed in 567.09s (0:09:27)`，退出码 0。
-- [baseline-bare](evidence/W45/runs/baseline-bare.txt) 末行 `1412 passed, 268 subtests passed in 392.36s (0:06:32)`，退出码 0。
-- [focused](evidence/W45/runs/focused.txt) 末行 `36 passed in 30.40s`，退出码 0。
-- [after-combined](evidence/W45/runs/after-combined.txt) 末行 `1 failed, 1435 passed, 268 subtests passed in 405.86s (0:06:45)`，退出码 1。
-- [after-bare](evidence/W45/runs/after-bare.txt) 末行 `1 failed, 1417 passed, 268 subtests passed in 367.70s (0:06:07)`，退出码 1。
-- [authorized-assertion](evidence/W45/runs/authorized-assertion.txt) 末行 `1 passed in 0.62s`，退出码 0。
-- [final-combined](evidence/W45/runs/final-combined.txt) 末行 `1436 passed, 268 subtests passed in 353.37s (0:05:53)`，退出码 0。
-- [final-bare](evidence/W45/runs/final-bare.txt) 末行 `1418 passed, 268 subtests passed in 341.65s (0:05:41)`，退出码 0。
+- [baseline-combined](evidence/W45/task3/runs/baseline-combined.txt) `1436 passed, 268 subtests passed in 277.66s (0:04:37)`，退出码 0。
+- [baseline-bare](evidence/W45/task3/runs/baseline-bare.txt) `1418 passed, 268 subtests passed in 251.08s (0:04:11)`，退出码 0。
+- [final-combined](evidence/W45/task3/runs/final-combined.txt) `1436 passed, 268 subtests passed in 238.13s (0:03:58)`，退出码 0。
+- [final-bare](evidence/W45/task3/runs/final-bare.txt) `1418 passed, 268 subtests passed in 243.69s (0:04:03)`，退出码 0。
 
-全部回归在外部副本 nohup 后台执行。Windows GetProcessMemoryInfo 实测最高单进程工作集 604,311,552 B。两套原命令复跑均保留原有用例，各新增 6 个用例。定向回归包含 W32 方向层原测试。
-after-combined 与 after-bare 是获批同步断言前的记录。final-combined 与 final-bare 是同步后重新执行的门禁结果。
+组合和裸跑均在独立物理副本后台串行执行。Windows GetProcessMemoryInfo 实测最高单进程工作集 605,679,616 B。回放和人工评估在原仓库由网络及写保护钩子监管，仅写 W45 续跑证据。
+[数字门禁输出](evidence/W45/task3/w45_number_gate.json) · [构建和运行收据](evidence/W45/task3/checks.json)
 
 ## 8. 保护面
 
-跟踪 164 份逐字节一致，本地产物 76 份清单完整且元数据未变，共 240 个成员，越权路径 0。
-authorized_modified_this_round 单列 direction.py 改前与改后 SHA-256。额外获批的 W43 测试版本断言单列 additional_owner_approved_test_assertion。两个文件均在 164 个跟踪成员之外。旧缓存的 85 个逐文件摘要以及 W44 文件核对一并保存。
-[分层保护收据](evidence/W45/boundaries.json)
+164 份跟踪成员逐字节一致，76 份本地产物的大小、mtime 和存在性一致，原 240 个成员全部保留。越权路径和禁止新增均为 0。
+核对旧 W32 缓存 85 个、新 W45 缓存 17 个及 W44 文件 101 个的 SHA-256。此前方向层与 W43 测试的一次性授权变更保留原登记，本次只增加两份 §4 脚本及收据并更新报告。
+[分层保护收据](evidence/W45/task3/boundaries.json)
 
 ## 9. 七个冻结摘要
 
@@ -125,15 +143,12 @@ authorized_modified_this_round 单列 direction.py 改前与改后 SHA-256。额
 
 ## 10. 未达项与后续输入
 
-G6/G7 待验。下一次处理前，owner 可用此 pairs v2 和实际请求体摘要放入已录响应，人工仲裁另存为 direction_merged_with_human.csv 并保留来源。
-本轮未联网、未调用模型、未重跑检索或构建索引、未将回退计为模型输出、未执行人工评估或进入下一轮。
-旧模块首次导入查找原始 .env，保护钩子在读取前拦截。已切换到无 .env 的临时工作目录再载入，同一提取器重建通过。
+人工准确率仍缺人工仲裁表。如果补充真人人审，使用 direction_merged_with_human.csv 保存明确来源，再运行 W45 人工评估。17 个唯一录制文件对应的 32 个候选位置是本轮实际覆盖。
+本轮未发起外部请求、未调模型、未重跑检索或重建索引、未修改评测样本和标签、未开始 W38。
 
-| 本轮代码文件 | SHA-256 |
+| 续跑新增脚本 | SHA-256 |
 | --- | --- |
-| `scripts/w45_direction_pairs.py` | `52ae3efc486819b2b8b7363cc52825fbf00e4cd78a6cd40f3d3b9addffc0b1b1` |
-| `src/services/direction.py` | `b402557d4cf9af515c1806e63941803328bbd9fd5c3d16baf0e483c6441ed0f6` |
-| `tests/test_w43_direction_parties.py` | `406613ccf9efe39ad5d17376179bee5bf7c6323c1ef6582af03c535f1638f78f` |
-| `tests/test_w45_direction_pipeline.py` | `20ffb6abd9ad834e10c1b689f2f229eb22f2adc4e5bd890f87d07b6c5ff57de2` |
+| `scripts/w45_direction_eval.py` | `00aa52eccdab2d6807c9227da7a14c7f79f26910fbf4f5c444f6dc8c423df40e` |
+| `scripts/w45_direction_human_eval.py` | `5a95c26ab8821320dd516254f2d1915ce1b0573891da69e08aa2889773ebd32b` |
 
-完整文件清单、摘要和命令收据见 [checks.json](evidence/W45/checks.json)。
+[本次全部文件的 SHA-256 清单](evidence/W45/task3/checks.json)。初次任务一、二的收据按原字节保留，其报告摘要绑定初次提交。
