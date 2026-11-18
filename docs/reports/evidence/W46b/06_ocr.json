@@ -1,0 +1,200 @@
+{
+  "number": 6,
+  "key": "ocr",
+  "title": "扫描件 OCR",
+  "budget_minutes": 3,
+  "steps": [
+    "读指定扫描 PDF",
+    "调用本地产品 OCR",
+    "核对识别页、引擎和降级"
+  ],
+  "inputs": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-project\\src\\data_loader\\documents.py"
+  ],
+  "status": "ok",
+  "failure": null,
+  "input_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+  "input_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+  "total_pages": 5,
+  "text_layer_pages": 0,
+  "ocr_page_count": 5,
+  "ocr_pages": [
+    {
+      "page": 1,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "13ca39ce9d2597ec1f90257f9d60bec55ee1f1ba3e14fb620a639149e60281fa",
+      "fallback_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 2,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "c05592ac60c7683c12803be718bb603e7ca569eb72ae18111ca59858fa3b83af",
+      "fallback_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 3,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "00633387e777cd079ae172965290b20b9e405254710946ed3c017810c12431b6",
+      "fallback_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 4,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "a9acca804b32fd278dfda7b6d24cbec2234930d5cf75e8ee8414daa71cc97f00",
+      "fallback_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 5,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "9f3047955e5ebdc99a2165e80b736d87fefba5e4f67f98dba2d632f9042ef07b",
+      "fallback_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。"
+    }
+  ],
+  "prewarm_seconds": 13.469,
+  "prewarm_runtime": {
+    "state": "degraded",
+    "message": "结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。",
+    "primary": "failed",
+    "fallback": "ready",
+    "primary_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "stopped",
+      "reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": 1.514999999999418,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "seconds": 35.375,
+  "model_root": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-models",
+  "extra_libs": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-extras",
+  "ocr_cpu_threads": 4,
+  "prewarm_memory": {
+    "threshold_bytes": 425000000,
+    "observed_peak_bytes": 428240896,
+    "structure_stopped": true
+  },
+  "input_text_source": "ocr_only",
+  "recognized_characters": 2441,
+  "unreviewed_pages": [],
+  "runtime": {
+    "state": "degraded",
+    "message": "结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。",
+    "primary": "failed",
+    "fallback": "ready",
+    "primary_reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "stopped",
+      "reason": "演练预热进程峰值工作集之和 428240896 B 达到保护线，停止结构进程。",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": 1.514999999999418,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "acceptance_scope": "scene 6 using the normal Rehearsal.ocr code path in a physical scratch copy",
+  "parent_source_sha256": "6aa23b9f6c5ae9a160749b2bd512be85ce73ac8ad924bbb718cb616fdbc8b0e8",
+  "resolved_through": "CONTRACT_REVIEW_DEMO_SCAN_PDF",
+  "model_directory_count": 8,
+  "extras_directory_entries": 10,
+  "external_requests": 0,
+  "browser_offline": {
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "trace_panels": 0
+  },
+  "formal_writes": 0,
+  "activated": false,
+  "peak_single_process_working_set_bytes": 655732736,
+  "peak_live_sum_of_working_sets_bytes": 783585280,
+  "sum_process_lifetime_peak_working_sets_bytes": 1086771200,
+  "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+  "process_lifetime_peaks": [
+    {
+      "pid": 33832,
+      "peak_working_set_bytes": 4771840,
+      "peak_commit_bytes": 823296
+    },
+    {
+      "pid": 17624,
+      "peak_working_set_bytes": 110862336,
+      "peak_commit_bytes": 97206272
+    },
+    {
+      "pid": 27928,
+      "peak_working_set_bytes": 7909376,
+      "peak_commit_bytes": 1208320
+    },
+    {
+      "pid": 35272,
+      "peak_working_set_bytes": 655732736,
+      "peak_commit_bytes": 666140672
+    },
+    {
+      "pid": 15596,
+      "peak_working_set_bytes": 267468800,
+      "peak_commit_bytes": 274182144
+    },
+    {
+      "pid": 28180,
+      "peak_working_set_bytes": 7892992,
+      "peak_commit_bytes": 1191936
+    },
+    {
+      "pid": 30616,
+      "peak_working_set_bytes": 4550656,
+      "peak_commit_bytes": 827392
+    },
+    {
+      "pid": 15580,
+      "peak_working_set_bytes": 4546560,
+      "peak_commit_bytes": 819200
+    },
+    {
+      "pid": 21416,
+      "peak_working_set_bytes": 7741440,
+      "peak_commit_bytes": 1171456
+    },
+    {
+      "pid": 16472,
+      "peak_working_set_bytes": 15294464,
+      "peak_commit_bytes": 2617344
+    }
+  ]
+}

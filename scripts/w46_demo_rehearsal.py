@@ -28,7 +28,12 @@ from scripts.w44_e2e_walkthrough import W44Walkthrough
 EVIDENCE = Path("docs/reports/evidence")
 POOL = Path("D:/Yuki/logs/contract_pool_20261117/files")
 CONTRACT = POOL / "99e00c3082280c1a.pdf"
-SCAN = POOL / "481be3821aff2ecb.pdf"
+DEFAULT_SCAN = Path("data/scanned/W11_public_contracts_20261105/baqis-microscope.pdf")
+SCAN_VARIABLE = "CONTRACT_REVIEW_DEMO_SCAN_PDF"
+OCR_THREADS_VARIABLE = "CONTRACT_REVIEW_OCR_CPU_THREADS"
+OCR_PREWARM_SECONDS = 600
+# Reserve most of the tree budget for RapidOCR inference and in-flight native allocations.
+OCR_PREWARM_WORKING_SET_LIMIT = 425_000_000
 R5 = Path(".runtime/w29/narrow-20261111-r5")
 W45 = EVIDENCE / "W45/task3_human_62698f3"
 SCENES = (
@@ -66,6 +71,46 @@ def save_new(path, value):
         stream.write("\n")
 
 
+def scan_input(repo):
+    override = os.environ.get(SCAN_VARIABLE)
+    if override is None:
+        return (repo / DEFAULT_SCAN).resolve()
+    path = Path(override)
+    if not path.is_absolute():
+        raise ValueError(f"{SCAN_VARIABLE} 必须为扫描件的绝对路径。")
+    return path.resolve()
+
+
+def load_validation_runner(repo):
+    spec = importlib.util.spec_from_file_location("w42_runner", repo / EVIDENCE / "W42/runner.py")
+    runner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(runner)
+    return runner
+
+
+def windows_ocr_monitor(repo):
+    return load_validation_runner(repo) if os.name == "nt" else None
+
+
+def limit_structure_prewarm(service, monitor, receipt):
+    pids = {os.getpid()}
+    for worker in service.workers.values():
+        if worker.process is not None and worker.process.poll() is None:
+            pids.update(monitor.process_tree(worker.process.pid))
+    total = sum(info["peak_working_set_bytes"] for pid in pids
+                if (info := monitor.process_memory(pid)) is not None)
+    receipt["observed_peak_bytes"] = max(receipt["observed_peak_bytes"], total)
+    primary = service.workers["structure"]
+    if total >= OCR_PREWARM_WORKING_SET_LIMIT and primary.process is not None and primary.process.poll() is None:
+        # The venv launcher owns a native Python descendant on Windows.
+        killed = subprocess.run(["taskkill", "/PID", str(primary.process.pid), "/T", "/F"],
+                                capture_output=True, timeout=10, creationflags=subprocess.CREATE_NO_WINDOW)
+        if killed.returncode != 0 and primary.process.poll() is None:
+            raise RuntimeError("演练达到 OCR 工作集保护线，结构工作进程未能停止。")
+        primary.stop(f"演练预热进程峰值工作集之和 {total} B 达到保护线，停止结构进程。")
+        receipt["structure_stopped"] = True
+
+
 def read_preflight(repo):
     mysql = {"path": str(shared.MYSQL), "available": False}
     if shared.MYSQL.is_file():
@@ -79,7 +124,7 @@ def read_preflight(repo):
             index.append({"path": str(path), "as_of": value["as_of"], "indexed_count": value.get("indexed_count"),
                           "fingerprint": value.get("fingerprint")})
     inputs = {name: {"path": str(path), "exists": path.is_file(), "sha256": digest(path) if path.is_file() else None}
-              for name, path in (("contract", CONTRACT), ("scan", SCAN))}
+              for name, path in (("contract", CONTRACT), ("scan", scan_input(repo)))}
     models = Counter()
     cache = repo / ".runtime/w45/recorded-direction-cache"
     for path in sorted(cache.glob("*.json")):
@@ -140,8 +185,11 @@ def check(repo):
 
 
 class Rehearsal(W44Walkthrough):
-    def __init__(self, project_output, mysql_root):
+    def __init__(self, project_output, mysql_root, *, source_repo, scan, ocr_threads):
         super().__init__(project_output, mysql_root)
+        self.source_repo = source_repo.resolve()
+        self.scan = scan.resolve()
+        self.ocr_threads = ocr_threads
         self.state["scenes"] = []
         self.state["scope"] = "W46 new owned MySQL, existing r5 copy, loopback Chrome, offline HTML viewer"
 
@@ -155,12 +203,13 @@ class Rehearsal(W44Walkthrough):
         print(f"{index+1}/8 {title}", flush=True)
         try:
             yield row
-            row["status"] = "ok"
+            if row["status"] == "running":
+                row["status"] = "ok"
         except Exception as error:
             row.update(status="failed", failure={"type": type(error).__name__,
                        "message": self.safe(str(error))[:1400], "next_step": advice})
         finally:
-            row["seconds"] = round(time.perf_counter() - began, 3)
+            row.setdefault("seconds", round(time.perf_counter() - began, 3))
             self.save()
 
     def capture(self, page, row):
@@ -169,37 +218,110 @@ class Rehearsal(W44Walkthrough):
         row["local_capture"] = {"path": str(target), "sha256": digest(target)}
 
     def ocr(self, row):
-        from src.data_loader.documents import DocumentOcrPreparing, load_contract
-        from src.data_loader.ocr_runtime import get_ocr_runtime
+        from pypdf import PdfReader
+        from src.data_loader.documents import load_contract
+        from src.data_loader.ocr_runtime import OcrUnavailable, get_ocr_runtime
 
-        os.environ.update(CONTRACT_REVIEW_OCR_ENABLED="1", CONTRACT_REVIEW_OCR_CPU_THREADS="1",
-                          HF_HUB_OFFLINE="1", PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK="True")
-        service = get_ocr_runtime()
-        deadline = time.monotonic() + 185
-        attempts = 0
+        row.update(input_path=str(self.scan), input_sha256=None, total_pages=None,
+                   text_layer_pages=None, ocr_page_count=0, ocr_pages=[],
+                   prewarm_seconds=None, prewarm_runtime=None, seconds=None)
+        if not self.scan.is_file():
+            row.update(status="skipped_input_missing", failure={
+                "type": "FileNotFoundError", "message": f"扫描件缺失：{self.scan}",
+                "next_step": f"请提供本机无文字层的原件，并将绝对路径配置给 {SCAN_VARIABLE}。",
+            })
+            return
+
+        row["input_sha256"] = digest(self.scan)
+        with self.scan.open("rb") as stream:
+            reader = PdfReader(stream)
+            if reader.is_encrypted and not reader.decrypt(""):
+                raise ValueError("指定扫描件无法用空密码读取。")
+            row["total_pages"] = len(reader.pages)
+            row["text_layer_pages"] = sum(bool((page.extract_text() or "").strip()) for page in reader.pages)
+        if row["text_layer_pages"]:
+            raise ValueError(f"指定原件有 {row['text_layer_pages']} 页文字层，需要纯图像扫描件。")
+        # Match the existing whole-document limit in documents._read_pdf.
+        if not 1 <= row["total_pages"] <= 20:
+            raise ValueError(f"指定原件有 {row['total_pages']} 页，产品单次 OCR 支持 1 至 20 页。请显式指定合适的原件。")
+
+        model_root = (self.source_repo / ".runtime/ocr-models").resolve()
+        extra_libs = (self.source_repo / ".runtime/ocr-extras").resolve()
+        row.update(model_root=str(model_root), extra_libs=str(extra_libs), ocr_cpu_threads=None)
+        if any(path.is_relative_to(ROOT) for path in (model_root, extra_libs)):
+            raise ValueError("OCR 模型和依赖必须位于原始仓库，不能使用演练副本路径。")
+        for path in (model_root, extra_libs):
+            if not path.is_dir():
+                raise FileNotFoundError(f"OCR 本机目录缺失：{path}")
+        settings = {
+            "CONTRACT_REVIEW_OCR_ENABLED": "1",
+            "CONTRACT_REVIEW_OCR_MODEL_ROOT": str(model_root),
+            "CONTRACT_REVIEW_OCR_EXTRA_LIBS": str(extra_libs),
+            OCR_THREADS_VARIABLE: self.ocr_threads,
+            "HF_HUB_OFFLINE": "1",
+            "PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK": "True",
+        }
+        previous = {name: os.environ.get(name) for name in settings}
+        os.environ.update(settings)
+        service = None
         try:
-            while True:
-                try:
-                    result = load_contract(SCAN)
-                    break
-                except DocumentOcrPreparing:
-                    attempts += 1
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError("产品 OCR 预热仍未就绪") from None
-                    time.sleep(2)
-            ocr = [page for page in result["input_ocr_pages"] if page["source"]=="ocr"]
-            assert result["input_sha256"] == digest(SCAN), "扫描件字节摘要不匹配"
-            row.update({"input_sha256": result["input_sha256"], "input_text_source": result["input_text_source"],
-                    "recognized_characters": len(result["text"]), "ocr_pages": [
-                        {key: page.get(key) for key in ("page","engine","structure_lost","rendered_image_sha256","fallback_reason")}
-                        for page in ocr],
-                    "text_layer_pages": sum(page["source"]=="text_layer" for page in result["input_ocr_pages"]),
-                    "unreviewed_pages": result["input_unreviewed_pages"], "startup_pending_retries": attempts,
-                    "runtime": service.status()})
-            if not ocr:
-                raise ValueError(f"指定原件的 {row['text_layer_pages']} 页走产品文字层，实际 OCR 页数为 0。需另提供有图像页的同源原件。")
+            service = get_ocr_runtime()
+            row["ocr_cpu_threads"] = service.settings.cpu_threads
+            monitor = windows_ocr_monitor(self.source_repo)
+            memory = {"threshold_bytes": OCR_PREWARM_WORKING_SET_LIMIT, "observed_peak_bytes": 0,
+                      "structure_stopped": False}
+            row["prewarm_memory"] = memory if monitor is not None else None
+            prewarm_started = time.monotonic()
+            try:
+                service.start()
+                while True:
+                    if monitor is not None:
+                        limit_structure_prewarm(service, monitor, memory)
+                    state = service.status()
+                    row["prewarm_runtime"] = state
+                    if state["state"] in {"ready", "table_unavailable", "degraded"}:
+                        break
+                    if state["state"] == "unavailable":
+                        raise OcrUnavailable(state["message"])
+                    remaining = OCR_PREWARM_SECONDS - (time.monotonic() - prewarm_started)
+                    if remaining <= 0:
+                        raise TimeoutError("产品 OCR 在 600 秒预热预算内仍未就绪。")
+                    time.sleep(min(.2, remaining))
+            finally:
+                row["prewarm_seconds"] = round(time.monotonic() - prewarm_started, 3)
+
+            began = time.monotonic()
+            try:
+                result = load_contract(self.scan)
+                if result["input_sha256"] != row["input_sha256"] or digest(self.scan) != row["input_sha256"]:
+                    raise ValueError("扫描件字节摘要不匹配。")
+                pages = result["input_ocr_pages"]
+                ocr = [page for page in pages if page["source"] == "ocr"]
+                row.update(input_text_source=result["input_text_source"], recognized_characters=len(result["text"].strip()),
+                           text_layer_pages=sum(page["source"] == "text_layer" for page in pages),
+                           ocr_page_count=len(ocr), ocr_pages=[
+                               {key: page.get(key) for key in ("page", "engine", "structure_lost",
+                                                            "rendered_image_sha256", "fallback_reason")}
+                               for page in ocr],
+                           unreviewed_pages=result["input_unreviewed_pages"])
+                if (len(ocr) != row["total_pages"] or row["text_layer_pages"] or row["unreviewed_pages"]
+                        or not row["recognized_characters"] or any(not page["engine"] for page in ocr)):
+                    raise ValueError("纯扫描件的全部页面均须返回实际 OCR 文字及引擎。")
+                if time.monotonic() - began > row["budget_minutes"] * 60:
+                    raise TimeoutError("产品 OCR 镜头超出 3 分钟预算。")
+            finally:
+                row["seconds"] = round(time.monotonic() - began, 3)
         finally:
-            service.close()
+            try:
+                if service is not None:
+                    row["runtime"] = service.status()
+                    service.close()
+            finally:
+                for name, old in previous.items():
+                    if old is None:
+                        os.environ.pop(name, None)
+                    else:
+                        os.environ[name] = old
 
     def browser(self):
         from playwright.sync_api import expect, sync_playwright
@@ -336,7 +458,7 @@ class Rehearsal(W44Walkthrough):
                                                 "model": replay["actual_model"]})
                     self.capture(page, row)
 
-                with self.scene(5, (SCAN, ROOT/"src/data_loader/documents.py")) as row:
+                with self.scene(5, (self.scan, ROOT/"src/data_loader/documents.py")) as row:
                     self.ocr(row)
 
                 with self.scene(6, (CONTRACT, ROOT/"src/services/workspace.py")) as row:
@@ -476,11 +598,11 @@ def command_run(out):
     worker = scratch/"worker"
     log = scratch/"worker-supervisor"
     log.mkdir()
-    spec = importlib.util.spec_from_file_location("w42_runner",ROOT/EVIDENCE/"W42/runner.py")
-    runner = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(runner)
+    runner = load_validation_runner(ROOT)
     began = time.perf_counter()
-    runner.job(log, ["scripts/w46_demo_rehearsal.py","--worker",str(worker)], project)
+    runner.job(log, ["scripts/w46_demo_rehearsal.py", "--worker", str(worker),
+                     "--scan-pdf", pre["inputs"]["scan"]["path"], "--ocr-threads",
+                     os.environ.get(OCR_THREADS_VARIABLE, "4")], project)
     execution = json_read(log/"command.json")
     receipt = worker/"checks.json"
     state = json_read(receipt) if receipt.is_file() else {}
@@ -526,6 +648,8 @@ def main(argv=None):
     mode.add_argument("--check",action="store_true")
     mode.add_argument("--run",action="store_true")
     mode.add_argument("--worker",type=Path,help=argparse.SUPPRESS)
+    p.add_argument("--scan-pdf", type=Path, help=argparse.SUPPRESS)
+    p.add_argument("--ocr-threads", default="4", help=argparse.SUPPRESS)
     p.add_argument("--out-dir",type=Path,default=ROOT/EVIDENCE/"W46")
     args = p.parse_args(argv)
     if args.worker:
@@ -535,14 +659,15 @@ def main(argv=None):
                 or target.is_relative_to(original) or target.parent!=ROOT.parent):
             p.error("Worker requires an external isolated source copy and output.")
         local_network_only()
-        harness = Rehearsal(target,ROOT.parent/"owned-mysql")
+        harness = Rehearsal(target, ROOT.parent/"owned-mysql", source_repo=original,
+                            scan=args.scan_pdf or scan_input(original), ocr_threads=args.ocr_threads)
         return harness.execute()
     if args.check:
         print(json.dumps(check(ROOT),ensure_ascii=False,indent=2))
         return 0
     out = args.out_dir.resolve()
-    if not out.is_relative_to(ROOT/EVIDENCE/"W46"):
-        p.error("Select an output inside the W46 evidence directory.")
+    if not any(out.is_relative_to(ROOT/EVIDENCE/wave) for wave in ("W46", "W46b")):
+        p.error("Select an output inside the W46 or W46b evidence directory.")
     if any((out/name).exists() for name in ("demo_rehearsal.json","demo_rehearsal.md","demo_scenes")):
         p.error("Select a new W46 evidence output.")
     return command_run(out)

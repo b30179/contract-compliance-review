@@ -11,6 +11,7 @@ from pathlib import Path
 import secrets
 import subprocess
 import sys
+import time
 from types import SimpleNamespace
 from unittest.mock import patch
 from uuid import uuid4
@@ -20,6 +21,7 @@ from fastapi.testclient import TestClient
 import pytest
 from sqlalchemy import inspect, select
 
+from src.services import human_review
 from src.services.human_review import ADOPTION_FIELDS, HumanReviewStore, advisory_items, annotation_zip
 from src.services.llm import LLMConfig
 
@@ -196,6 +198,107 @@ def test_concurrent_processes_share_the_existing_file_lock(fixture):
         output, error = child.communicate(timeout=60)
         assert child.returncode == 0, error.decode('utf-8', errors='replace')
     assert len(store.read_adoptions(actor)['records']) == 3
+
+
+def test_three_adoption_writers_wait_for_held_byte_without_lost_rows(fixture, monkeypatch):
+    store, _, actor = fixture
+    directory = store.adoption_path.parent
+    monkeypatch.setattr(human_review, 'ROOT', directory)
+    code = """
+from contextlib import contextmanager
+from pathlib import Path
+from types import SimpleNamespace
+import sys
+import time
+
+from src.services import human_review as review
+from tests.test_w17_adoption_log import simulated_config, synthetic_result
+
+directory, index = Path(sys.argv[1]), sys.argv[2]
+review.ROOT = directory
+store = review.HumanReviewStore(directory/'dataset.json', directory/'gold.csv',
+                                adoption_path=directory/'adoptions.jsonl')
+result = synthetic_result()
+result['review_id'] = f'lock-writer-{index}'
+native_lock = review._write_lock
+
+@contextmanager
+def observed_lock(path):
+    (directory/f'attempt-{index}').touch()
+    with native_lock(path):
+        yield
+
+review._write_lock = observed_lock
+(directory/f'ready-{index}').touch()
+deadline = time.monotonic() + 60
+while not (directory/'start').exists():
+    if time.monotonic() >= deadline:
+        raise TimeoutError('Timed out waiting for the writer start signal')
+    time.sleep(.02)
+store.save_adoption(result, review.advisory_items(result)[0]['id'], 'adopted',
+                    SimpleNamespace(kind='user', id='synthetic-operator'), config=simulated_config())
+"""
+    children = []
+
+    def wait_for_markers(prefix):
+        deadline = time.monotonic() + 60
+        while not all((directory/f'{prefix}-{index}').is_file() for index in range(3)):
+            if time.monotonic() >= deadline:
+                pytest.fail(f'Three writers did not reach {prefix}')
+            time.sleep(.02)
+
+    try:
+        for index in range(3):
+            children.append(subprocess.Popen([sys.executable, '-B', '-c', code, str(directory), str(index)],
+                                             stdout=subprocess.PIPE, stderr=subprocess.PIPE))
+        wait_for_markers('ready')
+        lock_path = human_review._lock_path(store.adoption_path)
+        lock_path.parent.mkdir(parents=True)
+        with lock_path.open('x+b', buffering=0) as held:
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(held.fileno(), msvcrt.LK_LOCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(held, fcntl.LOCK_EX)
+            # Lock the empty range before the writers begin to exercise recovery
+            # after Windows refuses a write while another handle owns byte zero.
+            (directory/'start').touch()
+            wait_for_markers('attempt')
+            time.sleep(.6)
+        for child in children:
+            _, error = child.communicate(timeout=60)
+            assert child.returncode == 0, error.decode('utf-8', errors='replace')
+    finally:
+        for child in children:
+            if child.poll() is None:
+                child.kill()
+            child.communicate(timeout=10)
+
+    lines = [json.loads(line) for line in store.adoption_path.read_bytes().splitlines()]
+    record_ids = {row['record_id'] for row in lines}
+    expected = {f'lock-writer-{index}' for index in range(3)}
+    seen = {row['review_id'] for row in lines}
+    assert len(lines) == len(record_ids) == 3
+    assert seen == expected
+    assert len(store.read_adoptions(actor)['records']) == 3
+    assert human_review._lock_path(store.adoption_path).read_bytes() == b'0'
+    print(json.dumps({'rows': len(lines), 'unique_record_ids': len(record_ids),
+                      'missing_writer_ids': sorted(expected - seen), 'writer_exit_codes': [p.returncode for p in children]}))
+
+
+def test_adoption_writer_recovers_existing_empty_lock_file(fixture, monkeypatch):
+    store, _, actor = fixture
+    monkeypatch.setattr(human_review, 'ROOT', store.adoption_path.parent)
+    lock_path = human_review._lock_path(store.adoption_path)
+    lock_path.parent.mkdir(parents=True)
+    lock_path.touch()
+    assert lock_path.stat().st_size == 0
+
+    save(fixture)
+
+    assert lock_path.read_bytes() == b'0'
+    assert len(store.read_adoptions(actor)['records']) == 1
 
 
 @contextmanager

@@ -1,0 +1,1292 @@
+{
+  "opening_head": "20d0ebfdff4cadef7c9fa83b45608859aeb7cad1",
+  "precommit_parent": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+  "baseline_W46_OCR": {
+    "sha256": "886ea105c134382693bbd88421152e1ff5376706392ad4be8b2a9877f5e6300f",
+    "status": "failed",
+    "old_text_layer_pages": 10
+  },
+  "source_hashes": {
+    "scripts/w46_demo_rehearsal.py": {
+      "closing": "6aa23b9f6c5ae9a160749b2bd512be85ce73ac8ad924bbb718cb616fdbc8b0e8",
+      "opening": "3e7c6396a9b567aa879e8df4013aad18bd942d7bdbc3468fb8c47c092d6a041b"
+    },
+    "src/services/human_review.py": {
+      "closing": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "opening": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364"
+    },
+    "tests/test_w17_adoption_log.py": {
+      "closing": "4d696270a63b0609d39333efe7c5630df05694b78d061c790bf3ee398961bcdf",
+      "opening": "80a19282bd2fd607c623eb18e36e2ba0f574afd6c6e5d49e4c232982165471cd"
+    },
+    "tests/test_w29_regulation_ingest.py": {
+      "closing": "35e6444cba59ab8662e4bd1b9ddacc33492e228a35b000172152ee847d90fa6d",
+      "opening": "7cdc374fcccecf2bfa7bf290686a0a254e62ff50da54eef9fa5f550ce2b0d10c"
+    },
+    "tests/test_w46b_ocr_scene.py": {
+      "closing": "b2558cbab9f99e55a3e8942c3e22b20d2e2f02d1174dfd574678be140dfa475e",
+      "opening": null
+    }
+  },
+  "protection_receipt_sha256": "8c5c94adf69188c76c0938386eb5d51280e20a8dd568bd0663f49e346a460b2f",
+  "ocr_receipt_sha256": "4f0b10437cc0c15873a8fd364e5c64a78381999c9ee4e7ba5f6d17c714f9d0e7",
+  "jobs": {
+    "baseline-numbers": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ],
+      "head_observed_by_runner": "20d0ebfdff4cadef7c9fa83b45608859aeb7cad1",
+      "exit_code": 0,
+      "seconds": 1.093,
+      "stdout_sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 4493312,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364"
+    },
+    "baseline-lock": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w17_adoption_log.py::test_concurrent_processes_share_the_existing_file_lock"
+      ],
+      "head_observed_by_runner": "20d0ebfdff4cadef7c9fa83b45608859aeb7cad1",
+      "exit_code": 0,
+      "seconds": 28.492,
+      "stdout_sha256": "618257789f8d6749be4946ad541572d150ace224087e8d7a9d4f594c68992c6d",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 129839104,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+      "pytest_summary": "1 passed in 19.12s",
+      "pytest": {
+        "passed": 1,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "baseline-combined": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 381.25,
+      "stdout_sha256": "7cbf78d340d25be40d81dec4e9a6c2b84b2436da5dc9c3d71e8f8ca02d3377e1",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 537640960,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+      "pytest_summary": "1460 passed, 268 subtests passed in 371.69s (0:06:11)",
+      "pytest": {
+        "passed": 1460,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "baseline-bare": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 370.969,
+      "stdout_sha256": "db5c486e9ff0a252710598b1fe737a52eec70f230592ee5666a41e2e0b953e12",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 512348160,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+      "pytest_summary": "1442 passed, 268 subtests passed in 360.65s (0:06:00)",
+      "pytest": {
+        "passed": 1442,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "baseline-doc": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w46_doc_consistency.py",
+        "--repo",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统",
+        "--strict",
+        "--out-dir",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\baseline-doc-results"
+      ],
+      "head_observed_by_runner": "20d0ebfdff4cadef7c9fa83b45608859aeb7cad1",
+      "exit_code": 0,
+      "seconds": 4.204,
+      "stdout_sha256": "9305f4ea291ccaf441cd6e57b84ad7d75b9160e1f0860523591e9a8863df5ad0",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 88965120,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364"
+    },
+    "baseline-named-held": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "-p",
+        "w46b_held_name_probe",
+        "tests/test_w17_adoption_log.py::test_concurrent_processes_share_the_existing_file_lock"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 1,
+      "seconds": 14.222,
+      "stdout_sha256": "6da4b846fbaf4e059bb010b1ea78afabd713eaf8d349adb6d24d1a09c4d99df3",
+      "background_workspace": "opening-focused-project",
+      "peak_working_set_bytes": 107872256,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+      "pytest_summary": "1 failed in 6.54s"
+    },
+    "before-empty-lock": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_w17_adoption_log.py::test_three_adoption_writers_wait_for_held_byte_without_lost_rows"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 1,
+      "seconds": 17.306,
+      "stdout_sha256": "7784bfe43bd5c79a0e79a261dfbe0f92b75e08ebfb706ec8c98da9d9f1c48ce3",
+      "background_workspace": "opening-focused-project",
+      "peak_working_set_bytes": 107782144,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c7995744066ce38edfd66d6a74b780f7bd9dd446e6c37d195410ded506d78364",
+      "pytest_summary": "1 failed, 1 warning in 9.18s"
+    },
+    "closing-named-held": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "-p",
+        "w46b_held_name_probe",
+        "tests/test_w17_adoption_log.py::test_concurrent_processes_share_the_existing_file_lock"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 16.244,
+      "stdout_sha256": "51764571890fbee66076a62ed115c0ea93a9331bf5a349626fce92655a2f9c4d",
+      "background_workspace": "fixed-focused-project",
+      "peak_working_set_bytes": 130461696,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "pytest_summary": "1 passed in 7.92s",
+      "pytest": {
+        "passed": 1,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "after-empty-lock": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "tests/test_w17_adoption_log.py::test_three_adoption_writers_wait_for_held_byte_without_lost_rows",
+        "tests/test_w17_adoption_log.py::test_adoption_writer_recovers_existing_empty_lock_file"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 17.321,
+      "stdout_sha256": "acce69866b1b71efd952c0bab1fd15f6979abfa8b73ac3ea30d483e447b1f84f",
+      "background_workspace": "fixed-focused-project",
+      "peak_working_set_bytes": 118030336,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "pytest_summary": "2 passed in 8.49s",
+      "pytest": {
+        "passed": 2,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "after-ocr-units": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w46b_ocr_scene.py"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 9.193,
+      "stdout_sha256": "5e539c2e3cf244519820d142565338a013f398b21ce249fe99ccb07591b38a11",
+      "background_workspace": "fixed-focused-project",
+      "peak_working_set_bytes": 90476544,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "pytest_summary": "7 passed in 1.58s",
+      "pytest": {
+        "passed": 7,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "fixed-w29-document-1": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w29_regulation_ingest.py::test_interrupted_index_reuses_only_verified_rows[document]"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 24.408,
+      "stdout_sha256": "910860ea46d26fc108dc8163ee4f22e4c122ba0c223208f957ebedaf3433be16",
+      "background_workspace": "fixed-focused-project",
+      "peak_working_set_bytes": 212992000,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c81db17adb0774a12ebbdb889da0f6bfdff0377e9fbaf8be862dedecdce02e02",
+      "pytest_summary": "1 passed in 16.01s",
+      "pytest": {
+        "passed": 1,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "fixed-w29-document-2": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w29_regulation_ingest.py::test_interrupted_index_reuses_only_verified_rows[document]"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 29.553,
+      "stdout_sha256": "008a6506de02e3d79f44d93320c5b4f50f317a8a0bcb9e03c6238bd8d264cf0c",
+      "background_workspace": "fixed-focused-project",
+      "peak_working_set_bytes": 212557824,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c81db17adb0774a12ebbdb889da0f6bfdff0377e9fbaf8be862dedecdce02e02",
+      "pytest_summary": "1 passed in 18.97s",
+      "pytest": {
+        "passed": 1,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "fixed-w29-document-3": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w29_regulation_ingest.py::test_interrupted_index_reuses_only_verified_rows[document]"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 24.404,
+      "stdout_sha256": "cda7843ebad0cff24517185dead24bdd9b17a4baf7c01e8203c94b7186ae0794",
+      "background_workspace": "fixed-focused-project",
+      "peak_working_set_bytes": 213385216,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "c81db17adb0774a12ebbdb889da0f6bfdff0377e9fbaf8be862dedecdce02e02",
+      "pytest_summary": "1 passed in 14.29s",
+      "pytest": {
+        "passed": 1,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "after-doc": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w46_doc_consistency.py",
+        "--repo",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统",
+        "--strict",
+        "--out-dir",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\after-doc-results"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 3.116,
+      "stdout_sha256": "9305f4ea291ccaf441cd6e57b84ad7d75b9160e1f0860523591e9a8863df5ad0",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 88576000,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687"
+    },
+    "accept-numbers": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 1.079,
+      "stdout_sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 4501504,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687"
+    },
+    "accept-lock": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w17_adoption_log.py::test_concurrent_processes_share_the_existing_file_lock"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 14.274,
+      "stdout_sha256": "6d60dcb2a7b1b7d6b8e2ebf9fb449642172599c22da63e9160ea9f912201b7c1",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 130904064,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "pytest_summary": "1 passed in 6.49s",
+      "pytest": {
+        "passed": 1,
+        "subtests": 0,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "accept-combined": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 306.598,
+      "stdout_sha256": "e78cd60dd54db0a68116fb237800db3e09b7a9a0c6687cee5552e893d6f2c917",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 591798272,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "pytest_summary": "1469 passed, 268 subtests passed in 296.77s (0:04:56)",
+      "pytest": {
+        "passed": 1469,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    },
+    "accept-bare": {
+      "command": [
+        ".venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "head_observed_by_runner": "2f6ff7032b74a9339fc7bc08e896c82a7617877e",
+      "exit_code": 0,
+      "seconds": 279.937,
+      "stdout_sha256": "4a76bd922f4c2e6166a765bbe8501a4fbd502b7494f42bda954b8b1be0f79184",
+      "background_workspace": "project",
+      "peak_working_set_bytes": 599420928,
+      "external_requests": 0,
+      "blocked_original_writes": 0,
+      "provider_response_calls": 0,
+      "human_review_source_sha256": "ec250b87fe02e789f0d328375fc827efd42278f4e6fb014e755c20f1eec12687",
+      "pytest_summary": "1451 passed, 268 subtests passed in 271.31s (0:04:31)",
+      "pytest": {
+        "passed": 1451,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      }
+    }
+  },
+  "documentation_gate": {
+    "opening_count": 612,
+    "closing_count": 612,
+    "mismatches": [],
+    "README_sha256": "4c0e204433a336aee024bc393a748ed67cc0b3159813b7f957b686acc2be6cda"
+  },
+  "measured_differences_D1_D6": {
+    "D1": {
+      "default_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\baqis-microscope.pdf",
+      "default_total_pages": 24,
+      "default_status": "failed",
+      "validated_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+      "selected_total_pages": 5,
+      "actual": "指定原件有 24 页，产品单次 OCR 支持 1 至 20 页。请显式指定合适的原件。"
+    },
+    "D2": {
+      "model_root": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-models",
+      "extra_libs": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-extras",
+      "model_directories": 8,
+      "extras_entries": 10,
+      "project_paths_rejected": true
+    },
+    "D3": {
+      "prewarm_seconds": 13.469,
+      "scene_seconds": 35.375,
+      "startup_time_excluded": true
+    },
+    "D4": {
+      "selected_threads": 4,
+      "comparison_threads": 1,
+      "comparison_prewarm_seconds": 14.484,
+      "comparison_scene_seconds": 57.344,
+      "timed_same_source": true
+    },
+    "D5": {
+      "append_tell_at_existing_byte": 1,
+      "initially_locked_empty_range_before": "1 failed in 6.54s",
+      "initially_locked_empty_range_after": "1 passed in 7.92s",
+      "windows_has_pwrite": false,
+      "sentinel_byte_count_after": 1,
+      "three_writers": {
+        "rows": 3,
+        "unique_record_ids": 3,
+        "missing_writer_ids": [],
+        "writer_exit_codes": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "D6": {
+      "document_direct_reruns": 3,
+      "timed_exit_awaited": true,
+      "rmtree_attempt_limit": 5,
+      "retry_delays_seconds": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ]
+    }
+  },
+  "ocr_runs": {
+    "ocr-4": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-4",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 1.562,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 13836,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 22392,
+          "peak_working_set_bytes": 32075776,
+          "peak_commit_bytes": 22900736
+        },
+        {
+          "pid": 33924,
+          "peak_working_set_bytes": 7024640,
+          "peak_commit_bytes": 1585152
+        },
+        {
+          "pid": 16612,
+          "peak_working_set_bytes": 2605056,
+          "peak_commit_bytes": 765952
+        },
+        {
+          "pid": 18084,
+          "peak_working_set_bytes": 34533376,
+          "peak_commit_bytes": 26095616
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 80801792,
+      "max_live_sum_of_process_peaks_bytes": 80801792,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 34533376,
+      "conservative_resource_limit_pass": true,
+      "outcome_detail": "Temporary source copy initially lacked its read-only Git reference."
+    },
+    "ocr-4-real": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-4-real",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 137.609,
+      "guard_stop": "aggregate peak working-set stop at 1275000000 B",
+      "process_lifetime_peaks": [
+        {
+          "pid": 32648,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 14204,
+          "peak_working_set_bytes": 48320512,
+          "peak_commit_bytes": 36458496
+        },
+        {
+          "pid": 14356,
+          "peak_working_set_bytes": 1957888,
+          "peak_commit_bytes": 692224
+        },
+        {
+          "pid": 10120,
+          "peak_working_set_bytes": 7000064,
+          "peak_commit_bytes": 1597440
+        },
+        {
+          "pid": 11456,
+          "peak_working_set_bytes": 97701888,
+          "peak_commit_bytes": 109195264
+        },
+        {
+          "pid": 32964,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 3896,
+          "peak_working_set_bytes": 7954432,
+          "peak_commit_bytes": 1220608
+        },
+        {
+          "pid": 16020,
+          "peak_working_set_bytes": 1103228928,
+          "peak_commit_bytes": 1242480640
+        },
+        {
+          "pid": 30648,
+          "peak_working_set_bytes": 7938048,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 4920,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 35504,
+          "peak_working_set_bytes": 6324224,
+          "peak_commit_bytes": 1236992
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 1294094336,
+      "max_live_sum_of_process_peaks_bytes": 1278812160,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 1103228928,
+      "conservative_resource_limit_pass": true,
+      "outcome_detail": "External working-set guard stopped the tree during table prewarm."
+    },
+    "ocr-4-bounded": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-4-bounded",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 1.063,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 4280,
+          "peak_working_set_bytes": 4784128,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 21084,
+          "peak_working_set_bytes": 31481856,
+          "peak_commit_bytes": 22179840
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 36265984,
+      "max_live_sum_of_process_peaks_bytes": 36020224,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 31481856,
+      "conservative_resource_limit_pass": true,
+      "outcome_detail": "Temporary run identifier collided with the prior run directory."
+    },
+    "ocr-4-budgeted": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-4-budgeted",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 62.5,
+      "guard_stop": "aggregate peak working-set stop at 1275000000 B",
+      "process_lifetime_peaks": [
+        {
+          "pid": 35124,
+          "peak_working_set_bytes": 4546560,
+          "peak_commit_bytes": 831488
+        },
+        {
+          "pid": 29840,
+          "peak_working_set_bytes": 49577984,
+          "peak_commit_bytes": 37232640
+        },
+        {
+          "pid": 30640,
+          "peak_working_set_bytes": 4542464,
+          "peak_commit_bytes": 823296
+        },
+        {
+          "pid": 9796,
+          "peak_working_set_bytes": 4558848,
+          "peak_commit_bytes": 843776
+        },
+        {
+          "pid": 19140,
+          "peak_working_set_bytes": 7933952,
+          "peak_commit_bytes": 1212416
+        },
+        {
+          "pid": 33188,
+          "peak_working_set_bytes": 1102901248,
+          "peak_commit_bytes": 1244303360
+        },
+        {
+          "pid": 35748,
+          "peak_working_set_bytes": 97472512,
+          "peak_commit_bytes": 109088768
+        },
+        {
+          "pid": 16744,
+          "peak_working_set_bytes": 7905280,
+          "peak_commit_bytes": 1200128
+        },
+        {
+          "pid": 18936,
+          "peak_working_set_bytes": 1966080,
+          "peak_commit_bytes": 1548288
+        },
+        {
+          "pid": 33552,
+          "peak_working_set_bytes": 6340608,
+          "peak_commit_bytes": 1228800
+        },
+        {
+          "pid": 14432,
+          "peak_working_set_bytes": 7770112,
+          "peak_commit_bytes": 1191936
+        },
+        {
+          "pid": 18212,
+          "peak_working_set_bytes": 15409152,
+          "peak_commit_bytes": 2744320
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 1310924800,
+      "max_live_sum_of_process_peaks_bytes": 1302618112,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 1102901248,
+      "conservative_resource_limit_pass": false,
+      "outcome_detail": "Prewarm guard trigger left insufficient margin for a large native allocation."
+    },
+    "ocr-4-safeguard": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-4-safeguard",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 78.954,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 29080,
+          "peak_working_set_bytes": 110997504,
+          "peak_commit_bytes": 96985088
+        },
+        {
+          "pid": 1124,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 7140,
+          "peak_working_set_bytes": 7028736,
+          "peak_commit_bytes": 1585152
+        },
+        {
+          "pid": 16556,
+          "peak_working_set_bytes": 7655424,
+          "peak_commit_bytes": 35418112
+        },
+        {
+          "pid": 34688,
+          "peak_working_set_bytes": 7901184,
+          "peak_commit_bytes": 1200128
+        },
+        {
+          "pid": 23948,
+          "peak_working_set_bytes": 612466688,
+          "peak_commit_bytes": 578138112
+        },
+        {
+          "pid": 34932,
+          "peak_working_set_bytes": 7913472,
+          "peak_commit_bytes": 1204224
+        },
+        {
+          "pid": 10488,
+          "peak_working_set_bytes": 4562944,
+          "peak_commit_bytes": 839680
+        },
+        {
+          "pid": 444,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 7632,
+          "peak_working_set_bytes": 655347712,
+          "peak_commit_bytes": 665870336
+        },
+        {
+          "pid": 24608,
+          "peak_working_set_bytes": 7774208,
+          "peak_commit_bytes": 1196032
+        },
+        {
+          "pid": 34748,
+          "peak_working_set_bytes": 15609856,
+          "peak_commit_bytes": 2940928
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 1446367232,
+      "max_live_sum_of_process_peaks_bytes": 812462080,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 655347712,
+      "conservative_resource_limit_pass": false,
+      "outcome_detail": "Image recognition succeeded; total of process-lifetime peaks still exceeded the gate."
+    },
+    "ocr-4-acceptance": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-4-acceptance",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 50.921,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 33832,
+          "peak_working_set_bytes": 4771840,
+          "peak_commit_bytes": 823296
+        },
+        {
+          "pid": 17624,
+          "peak_working_set_bytes": 110862336,
+          "peak_commit_bytes": 97206272
+        },
+        {
+          "pid": 27928,
+          "peak_working_set_bytes": 7909376,
+          "peak_commit_bytes": 1208320
+        },
+        {
+          "pid": 35272,
+          "peak_working_set_bytes": 655732736,
+          "peak_commit_bytes": 666140672
+        },
+        {
+          "pid": 15596,
+          "peak_working_set_bytes": 267468800,
+          "peak_commit_bytes": 274182144
+        },
+        {
+          "pid": 28180,
+          "peak_working_set_bytes": 7892992,
+          "peak_commit_bytes": 1191936
+        },
+        {
+          "pid": 30616,
+          "peak_working_set_bytes": 4550656,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 15580,
+          "peak_working_set_bytes": 4546560,
+          "peak_commit_bytes": 819200
+        },
+        {
+          "pid": 21416,
+          "peak_working_set_bytes": 7741440,
+          "peak_commit_bytes": 1171456
+        },
+        {
+          "pid": 16472,
+          "peak_working_set_bytes": 15294464,
+          "peak_commit_bytes": 2617344
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 1086771200,
+      "max_live_sum_of_process_peaks_bytes": 783585280,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 655732736,
+      "conservative_resource_limit_pass": true
+    },
+    "ocr-1-comparison": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\ocr-1-comparison",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+        "1"
+      ],
+      "exit_code": 0,
+      "seconds": 73.328,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 15320,
+          "peak_working_set_bytes": 4571136,
+          "peak_commit_bytes": 851968
+        },
+        {
+          "pid": 6180,
+          "peak_working_set_bytes": 112017408,
+          "peak_commit_bytes": 98095104
+        },
+        {
+          "pid": 32288,
+          "peak_working_set_bytes": 274014208,
+          "peak_commit_bytes": 279306240
+        },
+        {
+          "pid": 32676,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 823296
+        },
+        {
+          "pid": 17188,
+          "peak_working_set_bytes": 7909376,
+          "peak_commit_bytes": 1204224
+        },
+        {
+          "pid": 5084,
+          "peak_working_set_bytes": 7901184,
+          "peak_commit_bytes": 1200128
+        },
+        {
+          "pid": 25908,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 835584
+        },
+        {
+          "pid": 19804,
+          "peak_working_set_bytes": 653959168,
+          "peak_commit_bytes": 665686016
+        },
+        {
+          "pid": 20836,
+          "peak_working_set_bytes": 15495168,
+          "peak_commit_bytes": 2801664
+        },
+        {
+          "pid": 17384,
+          "peak_working_set_bytes": 7770112,
+          "peak_commit_bytes": 1183744
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 1092747264,
+      "max_live_sum_of_process_peaks_bytes": 783011840,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 653959168,
+      "conservative_resource_limit_pass": true
+    },
+    "offline-view": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "offline",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\w46b-offline-ocr.html"
+      ],
+      "exit_code": 0,
+      "seconds": 3.437,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 32144,
+          "peak_working_set_bytes": 4554752,
+          "peak_commit_bytes": 827392
+        },
+        {
+          "pid": 5264,
+          "peak_working_set_bytes": 40079360,
+          "peak_commit_bytes": 29712384
+        },
+        {
+          "pid": 24112,
+          "peak_working_set_bytes": 103829504,
+          "peak_commit_bytes": 122167296
+        },
+        {
+          "pid": 15800,
+          "peak_working_set_bytes": 131346432,
+          "peak_commit_bytes": 42172416
+        },
+        {
+          "pid": 27756,
+          "peak_working_set_bytes": 10559488,
+          "peak_commit_bytes": 2609152
+        },
+        {
+          "pid": 9088,
+          "peak_working_set_bytes": 33656832,
+          "peak_commit_bytes": 11194368
+        },
+        {
+          "pid": 30136,
+          "peak_working_set_bytes": 19509248,
+          "peak_commit_bytes": 8200192
+        },
+        {
+          "pid": 25076,
+          "peak_working_set_bytes": 42143744,
+          "peak_commit_bytes": 45752320
+        },
+        {
+          "pid": 28036,
+          "peak_working_set_bytes": 70045696,
+          "peak_commit_bytes": 32276480
+        },
+        {
+          "pid": 23588,
+          "peak_working_set_bytes": 53207040,
+          "peak_commit_bytes": 21991424
+        },
+        {
+          "pid": 7484,
+          "peak_working_set_bytes": 32129024,
+          "peak_commit_bytes": 15323136
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 541061120,
+      "max_live_sum_of_process_peaks_bytes": 536113152,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 131346432,
+      "conservative_resource_limit_pass": true
+    },
+    "default-pages-limit": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\run_ocr_scene.py",
+        "ocr",
+        "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w46b-xmr6yhnr\\default-pages-limit",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\baqis-microscope.pdf",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 1.703,
+      "guard_stop": null,
+      "process_lifetime_peaks": [
+        {
+          "pid": 14228,
+          "peak_working_set_bytes": 4800512,
+          "peak_commit_bytes": 843776
+        },
+        {
+          "pid": 4720,
+          "peak_working_set_bytes": 43352064,
+          "peak_commit_bytes": 31641600
+        }
+      ],
+      "sum_lifetime_peaks_bytes": 48152576,
+      "max_live_sum_of_process_peaks_bytes": 47906816,
+      "blocked_external_attempts": 0,
+      "blocked_protected_writes": 0,
+      "memory_method": "GetProcessMemoryInfo PeakWorkingSetSize sampled every 0.2s across the Windows process tree",
+      "peak_single_process_working_set_bytes": 43352064,
+      "conservative_resource_limit_pass": true
+    }
+  },
+  "lock_probe": {
+    "three_writer_result": {
+      "rows": 3,
+      "unique_record_ids": 3,
+      "missing_writer_ids": [],
+      "writer_exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "standard_pytest_opening": "1 passed in 19.12s",
+    "standard_pytest_closing": "1 passed in 6.49s",
+    "original_named_case_controlled_method": "Temporary pytest plugin holds byte zero of an empty file until the same three original writers reach _write_lock. Existing test assertions are unchanged.",
+    "before_named_stdout": "1 failed in 6.54s",
+    "after_named_stdout": "1 passed in 7.92s"
+  },
+  "gates": {
+    "G1": {
+      "pass": true,
+      "opening_combined": {
+        "passed": 1460,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "opening_bare": {
+        "passed": 1442,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "closing_combined": {
+        "passed": 1469,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "closing_bare": {
+        "passed": 1451,
+        "subtests": 268,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfail": 0,
+        "xpass": 0
+      },
+      "new_tests": 9,
+      "standalone_named_lock_pass": true
+    },
+    "G2": {
+      "pass": true,
+      "total_match_mismatch_withdrawn": [
+        43,
+        41,
+        0,
+        2
+      ],
+      "stdout_bytes_equal": true,
+      "stdout_sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912"
+    },
+    "G3": {
+      "pass": true,
+      "tracked_equal": 164,
+      "local_metadata_equal": 76,
+      "members": 240,
+      "unauthorized": 0,
+      "forbidden_added": 0
+    },
+    "G4": {
+      "pass": true,
+      "original_seven_equal": 7,
+      "new_frozen_files_equal": 6
+    },
+    "G5": {
+      "pass": true,
+      "ocr_pages": 5,
+      "text_layer_pages": 0,
+      "external_requests": 0
+    },
+    "G6": {
+      "pass": true,
+      "strict_exit_code": 0,
+      "checked": 612,
+      "mismatches": 0
+    },
+    "G7": {
+      "pass": true,
+      "missing_file_and_timeout_exercised_by_tests": true,
+      "real_default_over_limit_status": "failed",
+      "runtime_degradation_preserved": true,
+      "promotion_started": false
+    },
+    "G8": {
+      "pass": true,
+      "acceptance_max_bytes": 1092747264,
+      "threshold_bytes": 1300000000,
+      "selected_ocr_tree_sum_bytes": 1086771200,
+      "historical_attempt_exceedances": {
+        "ocr-4-budgeted": 1310924800,
+        "ocr-4-safeguard": 1446367232
+      },
+      "note": "Final code and acceptance runs passed. Earlier trials are kept as failed resource runs."
+    }
+  }
+}

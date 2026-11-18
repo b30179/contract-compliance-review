@@ -1,6 +1,10 @@
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory, mkdtemp
+import time
 
 import pytest
 
@@ -83,38 +87,59 @@ def test_self_probe_source_must_be_frozen(tmp_path):
     assert "不是冻结" in gate.json_file(out)["reason"]
 
 
+def _resume_verified_rows(work, corruption):
+    laws, index = work / "laws.jsonl", work / "index"
+    first = record("first", "2025-01-01", "2025-02-01")
+    second = record("second", "2025-01-01", "2025-02-01")
+    second["text"] = "第二条　另一条有来源的测试内容。"
+    second["law_ref"][0]["article_number"] = "第二条"
+    laws.write_bytes(b"".join((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
+                             for row in (first, second)))
+    original = rag.build_index(laws, index, gate.AS_OF)
+    directory = Path(original["index_directory"])
+    with rag._client(directory / "chroma") as client:
+        collection = client.get_collection(rag.COLLECTION_NAME, embedding_function=None)
+        row = collection.get(ids=["second"], include=["documents", "metadatas", "embeddings"])
+        document, metadata, vector = row["documents"][0], row["metadatas"][0], row["embeddings"][0].tolist()
+        if corruption == "document":
+            document = "中断前残留的旧条文"
+        elif corruption == "metadata":
+            metadata["provenance_json"] = "{}"
+        else:
+            vector[0] += 0.25
+        collection.upsert(ids=["second"], documents=[document], metadatas=[metadata], embeddings=[vector])
+    (directory / "manifest.json").unlink()
+    resumed = rag.build_index(laws, index, gate.AS_OF)
+    assert resumed["fingerprint"] == original["fingerprint"]
+    assert resumed["indexed_count"] == 2
+    assert resumed["verified_resumed_record_count"] == 1
+    assert resumed["updated_record_count"] == 1
+
+
 @pytest.mark.parametrize("corruption", ["document", "metadata", "embedding"])
 def test_interrupted_index_reuses_only_verified_rows(corruption):
     scratch = gate.ROOT / ".runtime"
     scratch.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=scratch, prefix="w29-resume-") as temporary:
-        work = Path(temporary)
-        laws, index = work / "laws.jsonl", work / "index"
-        first = record("first", "2025-01-01", "2025-02-01")
-        second = record("second", "2025-01-01", "2025-02-01")
-        second["text"] = "第二条　另一条有来源的测试内容。"
-        second["law_ref"][0]["article_number"] = "第二条"
-        laws.write_bytes(b"".join((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8")
-                                 for row in (first, second)))
-        original = rag.build_index(laws, index, gate.AS_OF)
-        directory = Path(original["index_directory"])
-        with rag._client(directory / "chroma") as client:
-            collection = client.get_collection(rag.COLLECTION_NAME, embedding_function=None)
-            row = collection.get(ids=["second"], include=["documents", "metadatas", "embeddings"])
-            document, metadata, vector = row["documents"][0], row["metadatas"][0], row["embeddings"][0].tolist()
-            if corruption == "document":
-                document = "中断前残留的旧条文"
-            elif corruption == "metadata":
-                metadata["provenance_json"] = "{}"
-            else:
-                vector[0] += 0.25
-            collection.upsert(ids=["second"], documents=[document], metadatas=[metadata], embeddings=[vector])
-        (directory / "manifest.json").unlink()
-        resumed = rag.build_index(laws, index, gate.AS_OF)
-        assert resumed["fingerprint"] == original["fingerprint"]
-        assert resumed["indexed_count"] == 2
-        assert resumed["verified_resumed_record_count"] == 1
-        assert resumed["updated_record_count"] == 1
+    work = Path(mkdtemp(dir=scratch, prefix="w29-resume-"))
+    code = ("from pathlib import Path; import sys; "
+            "from tests.test_w29_regulation_ingest import _resume_verified_rows; "
+            "_resume_verified_rows(Path(sys.argv[1]), sys.argv[2])")
+    try:
+        # Keep native Chroma handles in the child. subprocess.run waits for its
+        # exit, including after killing a child that exceeded the timeout.
+        child = subprocess.run([sys.executable, "-B", "-c", code, str(work), corruption],
+                               cwd=gate.ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               encoding="utf-8", errors="replace", timeout=120)
+        assert child.returncode == 0, child.stdout
+    finally:
+        for attempt in range(5):
+            try:
+                shutil.rmtree(work)
+                break
+            except OSError as error:
+                if getattr(error, "winerror", None) not in (32, 33) or attempt == 4:
+                    raise
+                time.sleep(0.05 * 2 ** attempt)
 
 
 def test_native_crash_is_preserved_as_an_execution_receipt(tmp_path, monkeypatch):

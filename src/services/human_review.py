@@ -60,20 +60,46 @@ def _write_lock(path):
     # Invoked only by an explicit save, never on load/score/exit.
     lock_path = _lock_path(path)
     lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with _LOCK, lock_path.open('a+b') as stream:
-        if stream.tell() == 0: stream.write(b'0'); stream.flush()
-        stream.seek(0)
-        if os.name == 'nt':
-            import msvcrt
-            msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
-        else:
-            import fcntl
-            fcntl.flock(stream, fcntl.LOCK_EX)
-        try: yield
-        finally:
+    with _LOCK:
+        flags = os.O_RDWR | getattr(os, 'O_BINARY', 0)
+        try:
+            descriptor = os.open(lock_path, flags | os.O_CREAT | os.O_EXCL, 0o666)
+        except FileExistsError:
+            descriptor = os.open(lock_path, flags)
+        with os.fdopen(descriptor, 'r+b', buffering=0) as stream:
+            def write_sentinel():
+                if hasattr(os, 'pwrite'):
+                    os.pwrite(descriptor, b'0', 0)
+                else:
+                    # Windows has no pwrite. This handle has a private offset.
+                    stream.seek(0)
+                    stream.write(b'0')
+
+            repair_after_lock = False
+            if os.fstat(descriptor).st_size == 0:
+                try:
+                    write_sentinel()
+                except PermissionError:
+                    # An existing byte needs no repair. If another process
+                    # holds the empty byte range, finish recovery after it unlocks.
+                    repair_after_lock = os.fstat(descriptor).st_size == 0
             stream.seek(0)
-            if os.name == 'nt': msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
-            else: fcntl.flock(stream, fcntl.LOCK_UN)
+            if os.name == 'nt':
+                import msvcrt
+                msvcrt.locking(descriptor, msvcrt.LK_LOCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream, fcntl.LOCK_EX)
+            try:
+                if repair_after_lock and os.fstat(descriptor).st_size == 0:
+                    write_sentinel()
+                yield
+            finally:
+                stream.seek(0)
+                if os.name == 'nt':
+                    msvcrt.locking(descriptor, msvcrt.LK_UNLCK, 1)
+                else:
+                    fcntl.flock(stream, fcntl.LOCK_UN)
 
 
 def _lock_path(path):
