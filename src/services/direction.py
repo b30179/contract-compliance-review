@@ -147,7 +147,94 @@ def _guard(raw: dict):
             raise DirectionError('judgment_output_rejected')
 
 
-def validate_raw(raw: Any, pair: Pair) -> dict:
+@dataclass(frozen=True)
+class EvidenceMatch:
+    kind: str
+    evidence: str = ''
+    offset: int | None = None
+    rejection_reason: str | None = None
+
+    def provenance(self) -> dict:
+        return {'evidence_match': self.kind, 'rejection_reason': self.rejection_reason,
+                'evidence_offset': self.offset}
+
+
+class EvidenceRejection(DirectionError):
+    def __init__(self, code: str, match: EvidenceMatch):
+        super().__init__(code)
+        self.match = match
+
+
+def _normalized_evidence(text: str) -> tuple[str, list[int]]:
+    chars: list[str] = []
+    offsets: list[int] = []
+    for index, char in enumerate(text):
+        if char.isspace():
+            if chars and chars[-1] != ' ':
+                chars.append(' ')
+                offsets.append(index)
+            continue
+        width = unicodedata.decomposition(char).split()
+        if len(width) == 2 and width[0] in {'<wide>', '<narrow>'} and unicodedata.category(char).startswith('P'):
+            char = chr(int(width[1], 16))
+        chars.append(char)
+        offsets.append(index)
+    if chars and chars[-1] == ' ':
+        chars.pop()
+        offsets.pop()
+    return ''.join(chars), offsets
+
+
+def _truncation(evidence: str) -> tuple[str, str | None]:
+    markers = ('……', '…', '...')
+    leading = next((mark for mark in markers if evidence.startswith(mark)), '')
+    trailing = next((mark for mark in markers if evidence.endswith(mark)), '')
+    if leading and not trailing:
+        return evidence.removeprefix(leading).lstrip(), 'suffix'
+    if trailing and not leading:
+        return evidence.removesuffix(trailing).rstrip(), 'prefix'
+    return '', None
+
+
+def match_evidence(evidence: Any, clause: str, candidate_law: str) -> EvidenceMatch:
+    """Classify a quote and recover its exact source slice within this clause."""
+    if not isinstance(evidence, str):
+        return EvidenceMatch('rejected', rejection_reason='other')
+    if not evidence.strip():
+        return EvidenceMatch('rejected', rejection_reason='empty')
+    offset = clause.find(evidence)
+    if offset >= 0:
+        return EvidenceMatch('strict', evidence, offset)
+
+    quote, _ = _normalized_evidence(evidence)
+    source, offsets = _normalized_evidence(clause)
+    position = source.find(quote)
+    if position >= 0:
+        start, end = offsets[position], offsets[position + len(quote) - 1] + 1
+        return EvidenceMatch('normalized', clause[start:end], start)
+
+    fragment, edge = _truncation(evidence.strip())
+    # A bare literal prefix/suffix is already a strict substring. An explicit
+    # ellipsis identifies which single clause edge the quoted fragment must span.
+    if 8 <= len(fragment) < len(clause):
+        if edge == 'prefix' and clause.startswith(fragment):
+            return EvidenceMatch('truncated', fragment, 0)
+        if edge == 'suffix' and clause.endswith(fragment):
+            return EvidenceMatch('truncated', fragment, len(clause) - len(fragment))
+
+    law, _ = _normalized_evidence(candidate_law)
+    if quote in law:
+        reason = 'from_candidate_law'
+    elif ''.join(quote.split()) in ''.join(source.split()):
+        reason = 'whitespace_variant'
+    elif edge is not None:
+        reason = f'truncated_{edge}'
+    else:
+        reason = 'not_substring'
+    return EvidenceMatch('rejected', rejection_reason=reason)
+
+
+def validate_raw_with_match(raw: Any, pair: Pair) -> tuple[dict, EvidenceMatch]:
     if not isinstance(raw, dict) or set(raw) != RAW_KEYS:
         raise DirectionError('unexpected_or_missing_keys')
     _guard(raw)
@@ -157,14 +244,22 @@ def validate_raw(raw: Any, pair: Pair) -> dict:
            zip(FIELDS, (OBLIGORS, DIRECTIONS, CONDITIONS))):
         raise DirectionError('enum_out_of_range')
     evidence = raw['evidence']
-    if not isinstance(evidence, str) or (evidence and evidence not in pair.text):
-        raise DirectionError('evidence_not_exact_clause_substring')
-    if not evidence and any(raw[k] != '不确定' for k in FIELDS):
-        raise DirectionError('determinate_value_without_evidence')
-    return raw
+    if evidence == '' and all(raw[k] == '不确定' for k in FIELDS):
+        return raw, EvidenceMatch('strict')
+    match = match_evidence(evidence, pair.text, pair.candidate['text'])
+    if match.kind == 'rejected':
+        code = ('determinate_value_without_evidence' if match.rejection_reason == 'empty'
+                and any(raw[k] != '不确定' for k in FIELDS)
+                else 'evidence_not_exact_clause_substring')
+        raise EvidenceRejection(code, match)
+    return {**raw, 'evidence': match.evidence}, match
 
 
-def parse_response(payload: Any, pair: Pair) -> tuple[str, dict]:
+def validate_raw(raw: Any, pair: Pair) -> dict:
+    return validate_raw_with_match(raw, pair)[0]
+
+
+def _parse_response(payload: Any, pair: Pair) -> tuple[str, dict, EvidenceMatch]:
     if not isinstance(payload, dict):
         raise DirectionError('response_not_object')
     model = payload.get('model')
@@ -187,13 +282,21 @@ def parse_response(payload: Any, pair: Pair) -> tuple[str, dict]:
         raise DirectionError('malformed_response') from None
     except (AdviceValidationError, ValueError):
         raise DirectionError('invalid_json') from None
-    return model, validate_raw(raw, pair)
+    checked, match = validate_raw_with_match(raw, pair)
+    return model, checked, match
 
 
-def annotation(pair: Pair, raw: dict | None = None) -> dict:
+def parse_response(payload: Any, pair: Pair) -> tuple[str, dict]:
+    model, raw, _ = _parse_response(payload, pair)
+    return model, raw
+
+
+def annotation(pair: Pair, raw: dict | None = None, *, evidence_offset: int | None = None) -> dict:
     raw = raw or {**dict.fromkeys(FIELDS, '不确定'), 'evidence': ''}
     evidence = raw['evidence']
-    offset = pair.text.find(evidence) if evidence else None
+    offset = evidence_offset
+    if offset is None and evidence:
+        offset = pair.text.find(evidence)
     position = f'[{pair.start + offset},{pair.start + offset + len(evidence)})' if offset is not None else 'unavailable'
     return {'version': 1, 'clause_index': pair.clause_index, 'clause_sha256': pair.clause_sha256,
             **{key: pair.candidate[key] for key in ('record_id', 'law_title', 'article_number')},
@@ -236,16 +339,16 @@ class DirectionCache:
             raise DirectionError('cache_binding_mismatch')
         if entry.get('origin') != 'recorded_provider_response' and not (testing and entry.get('origin') == 'synthetic_test_fixture'):
             raise DirectionError('non_recorded_cache_rejected')
-        model, raw = parse_response(entry['provider_response'], pair)
+        model, raw, match = _parse_response(entry['provider_response'], pair)
         if model != config.model:
             raise DirectionError('actual_model_mismatch')
-        return raw, {'cache_key': key, 'cache_sha256': digest(data), 'response_sha256': entry['response_sha256'],
+        return raw, {**match.provenance(), 'cache_key': key, 'cache_sha256': digest(data), 'response_sha256': entry['response_sha256'],
                      'origin': entry['origin'], 'model': model, 'is_real_model_response': entry['origin'] == 'recorded_provider_response'}
 
     def import_response(self, pair, config, payload, *, request_sha256, origin):
         if origin not in {'recorded_provider_response', 'synthetic_test_fixture'}:
             raise DirectionError('unknown_response_origin')
-        actual, _ = parse_response(payload, pair)
+        actual, _, match = _parse_response(payload, pair)
         if actual != config.model or request_sha256 != digest(canonical(request_body(pair, config))):
             raise DirectionError('import_binding_mismatch')
         key = cache_key(pair, config)
@@ -256,9 +359,9 @@ class DirectionCache:
             'content': payload['choices'][0]['message']['content']}}]}
         entry = {'version': 1, 'cache_key': key, 'request_body_sha256': request_sha256,
                  'origin': origin, 'provider_response': safe, 'response_sha256': digest(canonical(safe))}
-        encoded = canonical(entry)
+        encoded = canonical({**entry, **match.provenance()})
         if path.exists():
-            if path.read_bytes() != encoded:
+            if path.read_bytes() not in (encoded, canonical(entry)):
                 raise DirectionError('cache_record_immutable')
             return path
         with path.open('xb') as stream:
@@ -282,7 +385,8 @@ class DirectionAnnotator:
                 'model': None, 'configured_actual_model': self.config.model, 'model_alias': self.config.model_alias,
                 'model_alias_is_mutable': True, 'temperature': float(self.config.temperature),
                 'provider_response_calls': 0, 'external_requests': 0, 'synthetic_transport_calls': 0,
-                'failed_calls': 0, 'fallback_count': 0, 'origin': None, 'is_real_model_response': False}
+                'failed_calls': 0, 'fallback_count': 0, 'origin': None, 'is_real_model_response': False,
+                'evidence_match': None, 'rejection_reason': None, 'evidence_offset': None}
         try:
             try:
                 raw, proof = self.cache.read(pair, self.config, testing=self.testing)
@@ -296,12 +400,14 @@ class DirectionAnnotator:
                         content=canonical(request_body(pair, self.config)), headers={'Content-Type': 'application/json'})
                 response.raise_for_status()
                 payload = _strict_json(response.text)
-                model, raw = parse_response(payload, pair)
-                meta.update(model=model, status='synthetic_transport', origin='synthetic_test_fixture')
-            return {'annotation': annotation(pair, raw), 'provenance': meta}
+                model, raw, match = _parse_response(payload, pair)
+                meta.update(match.provenance(), model=model, status='synthetic_transport', origin='synthetic_test_fixture')
+            return {'annotation': annotation(pair, raw, evidence_offset=meta['evidence_offset']), 'provenance': meta}
         except Exception as error:
             # Do not expose exception text, HTTP headers, payloads or credentials.
             code = str(error) if isinstance(error, DirectionError) else 'timeout' if isinstance(error, httpx.TimeoutException) else 'invalid_json' if isinstance(error, (AdviceValidationError, ValueError)) else 'response_failed'
+            if isinstance(error, EvidenceRejection):
+                meta.update(error.match.provenance())
             meta.update(status='fallback', reason=code, failed_calls=1, fallback_count=1)
             return {'annotation': annotation(pair), 'provenance': meta}
 

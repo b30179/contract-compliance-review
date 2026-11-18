@@ -1,0 +1,537 @@
+{
+  "actual_model": "deepseek-flash",
+  "blocked_external_attempts": 0,
+  "changed_replay_classifications": [],
+  "codex_new_cost_cny": 0,
+  "external_requests": 0,
+  "human_comparison": {
+    "human_csv_sha256": "5271e98a4b370331f8c46f0151437dcd6380efcf42a2ffa4074054b57792e248",
+    "human_reviewed": 4,
+    "parties_source": "W45 frozen pairs, explicit document definitions",
+    "pronoun_resolution_agreement": {
+      "count": 4,
+      "denominator": 4,
+      "rate": 1.0
+    },
+    "quiz_sha256": "ced97665bfa12ca0e007cecc1caa046d03f64e9edd60cdb977b25d12fdb692c7",
+    "rows": [
+      {
+        "human_referent": "保险公司",
+        "model_whole_clause_obligor": "保险公司",
+        "parties_agreed": true,
+        "parties_referent": "保险公司",
+        "pronoun": "我们",
+        "question": 1,
+        "record_id": "china-law:1983",
+        "sample_id": "A-caixin-008-00"
+      },
+      {
+        "human_referent": "投保人",
+        "model_whole_clause_obligor": "保险公司",
+        "parties_agreed": true,
+        "parties_referent": "投保人",
+        "pronoun": "您",
+        "question": 2,
+        "record_id": "china-law:1957",
+        "sample_id": "D-025"
+      },
+      {
+        "human_referent": "保险公司",
+        "model_whole_clause_obligor": "投保人",
+        "parties_agreed": true,
+        "parties_referent": "保险公司",
+        "pronoun": "我们",
+        "question": 3,
+        "record_id": "china-law:1977",
+        "sample_id": "D-030"
+      },
+      {
+        "human_referent": "保险公司",
+        "model_whole_clause_obligor": "不确定",
+        "parties_agreed": true,
+        "parties_referent": "保险公司",
+        "pronoun": "我们",
+        "question": 4,
+        "record_id": "china-law:1990",
+        "sample_id": "D-027"
+      }
+    ],
+    "whole_clause_obligor_cross_task": {
+      "accuracy": null,
+      "compared": 4,
+      "different_labels": 3,
+      "equal_labels": 1,
+      "same_task": false
+    }
+  },
+  "owner_recording": {
+    "w45_historical_ledger": {
+      "attempts": 40,
+      "discarded": {
+        "count": 13,
+        "denominator": 40,
+        "rate": 0.325
+      },
+      "failed_rows_with_raw_content": 0,
+      "failure_codes": {
+        "evidence_not_exact_clause_substring": 13
+      },
+      "mean_cost_cny": 0.011812075,
+      "recorded": 27,
+      "sha256": "4e9fbb330bd147ccd7decdfa8bb55ee845544847958a4922c6cce8e73f7dc48b"
+    },
+    "w47_export": {
+      "attempt_rows": [
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1954",
+          "rejection_reason": null,
+          "response_file_sha256": "ef7ac76e48252c7173b9afc19fa105946cc485b31ac6e83d7e0b4601302c2583",
+          "sample_id": "A-caixin-000-00"
+        },
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1958",
+          "rejection_reason": null,
+          "response_file_sha256": "9554f824bf3ef41b5c09bf9eea1a3b777d65002f1463b5d9abd7297825fdef95",
+          "sample_id": "A-caixin-000-00"
+        },
+        {
+          "evidence_match": "rejected",
+          "old_failure_code": "evidence_not_exact_clause_substring",
+          "old_status": "invalid_response",
+          "record_id": "china-law:2016",
+          "rejection_reason": "from_candidate_law",
+          "response_file_sha256": "b7e0ba4329e82883c3471be8eae5a658e8bb247ebe7c93ea652174ef3af20ad2",
+          "sample_id": "A-caixin-000-00"
+        },
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1953",
+          "rejection_reason": null,
+          "response_file_sha256": "f0ce9886367e66d466eb459b8a5f376df285344bbc85e6c5764860955a9d5192",
+          "sample_id": "A-caixin-001-00"
+        },
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1973",
+          "rejection_reason": null,
+          "response_file_sha256": "e5ad7fd2a528b8d044cad46c48a68012e568b6fd92c1fa95555b9fc1ad20760d",
+          "sample_id": "A-caixin-001-00"
+        },
+        {
+          "evidence_match": "rejected",
+          "old_failure_code": "evidence_not_exact_clause_substring",
+          "old_status": "invalid_response",
+          "record_id": "china-law:1972",
+          "rejection_reason": "from_candidate_law",
+          "response_file_sha256": "c29ab260e31808283211670fc614a29e15a46bb3ae0526b3e30ef4b7252ffd94",
+          "sample_id": "A-caixin-001-00"
+        },
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1990",
+          "rejection_reason": null,
+          "response_file_sha256": "354478f6848ba80b068abdf6c7c4144bda271c0f1bfbd69a785b4f4c98515270",
+          "sample_id": "A-caixin-003-00"
+        },
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1993",
+          "rejection_reason": null,
+          "response_file_sha256": "d2c0198a2a4619f1a7b8484474bd27f345ed130e260c879a567c94364a617caf",
+          "sample_id": "A-caixin-003-00"
+        },
+        {
+          "evidence_match": "strict",
+          "old_failure_code": null,
+          "old_status": "recorded",
+          "record_id": "china-law:1959",
+          "rejection_reason": null,
+          "response_file_sha256": "73d1dcf229e9a53018a6d47021e2a2c0cd9baba7e3cc33b71c4cac22480e55b1",
+          "sample_id": "A-caixin-003-00"
+        },
+        {
+          "evidence_match": "rejected",
+          "old_failure_code": "determinate_value_without_evidence",
+          "old_status": "invalid_response",
+          "record_id": "china-law:1983",
+          "rejection_reason": "empty",
+          "response_file_sha256": "b8ab6d3ac77008b8f1a436f727b622074adfb5d7a8ab4e5bfa55db2b5d876f2c",
+          "sample_id": "A-caixin-008-00"
+        }
+      ],
+      "authorized_attempt_limit": 10,
+      "authorized_cost_limit_cny": 0.15,
+      "complete_export": {
+        "attempts": 10,
+        "cost_cny": 0.099927,
+        "evidence_match": {
+          "normalized": 0,
+          "rejected": 3,
+          "strict": 7,
+          "truncated": 0
+        },
+        "legacy_discarded": {
+          "count": 3,
+          "denominator": 10,
+          "rate": 0.3
+        },
+        "legacy_recorded": 7,
+        "rejection_reason": {
+          "empty": 1,
+          "from_candidate_law": 2,
+          "not_substring": 0,
+          "other": 0,
+          "truncated_prefix": 0,
+          "truncated_suffix": 0,
+          "whitespace_variant": 0
+        },
+        "rescued": {
+          "count": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "strict_accepted": 7,
+        "three_tier_accepted": 7
+      },
+      "initial_eight": {
+        "attempts": 8,
+        "cost_cny": 0.069612,
+        "evidence_match": {
+          "normalized": 0,
+          "rejected": 2,
+          "strict": 6,
+          "truncated": 0
+        },
+        "legacy_discarded": {
+          "count": 2,
+          "denominator": 8,
+          "rate": 0.25
+        },
+        "legacy_recorded": 6,
+        "rejection_reason": {
+          "empty": 0,
+          "from_candidate_law": 2,
+          "not_substring": 0,
+          "other": 0,
+          "truncated_prefix": 0,
+          "truncated_suffix": 0,
+          "whitespace_variant": 0
+        },
+        "rescued": {
+          "count": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "strict_accepted": 6,
+        "three_tier_accepted": 6
+      },
+      "ledger_sha256": "9237e20d13d3db0e1050a1fccffea7ba4fdf9a3103e559bd03a88bca7510d9ab",
+      "manifest_sha256": "b282c83f4d0b25cd6ffc4a978011e6e255810e88d36d4ee21dbf7e3fa043e992",
+      "recorded_actual_models": [
+        "deepseek-flash"
+      ]
+    }
+  },
+  "paired_inputs_sha256": "0ee2cefdf8a58f707d0a2ebdb08dabc4976feac82d90cec28a9d77c24335146d",
+  "populations": {
+    "all_candidate_pairs": {
+      "cache_miss": 511,
+      "denominator": 561,
+      "eligible_excluding_rejected": 561,
+      "evidence_match": {
+        "normalized": 0,
+        "rejected": 0,
+        "strict": 50,
+        "truncated": 0
+      },
+      "fields": {
+        "condition": {
+          "accuracy": null,
+          "cache_miss_uncertain": 511,
+          "determinate": {
+            "count": 6,
+            "denominator": 561,
+            "rate": 0.0106951871657754
+          },
+          "model_refusal": {
+            "count": 44,
+            "denominator": 50,
+            "rate": 0.88
+          },
+          "uncertain": {
+            "count": 555,
+            "denominator": 561,
+            "rate": 0.9893048128342246
+          }
+        },
+        "direction": {
+          "accuracy": null,
+          "cache_miss_uncertain": 511,
+          "determinate": {
+            "count": 26,
+            "denominator": 561,
+            "rate": 0.04634581105169341
+          },
+          "model_refusal": {
+            "count": 24,
+            "denominator": 50,
+            "rate": 0.48
+          },
+          "uncertain": {
+            "count": 535,
+            "denominator": 561,
+            "rate": 0.9536541889483066
+          }
+        },
+        "obligor": {
+          "accuracy": null,
+          "cache_miss_uncertain": 511,
+          "determinate": {
+            "count": 26,
+            "denominator": 561,
+            "rate": 0.04634581105169341
+          },
+          "model_refusal": {
+            "count": 24,
+            "denominator": 50,
+            "rate": 0.48
+          },
+          "uncertain": {
+            "count": 535,
+            "denominator": 561,
+            "rate": 0.9536541889483066
+          }
+        }
+      },
+      "model_all_fields_uncertain": {
+        "count": 24,
+        "denominator": 50,
+        "rate": 0.48
+      },
+      "recorded": 50,
+      "recorded_empty_evidence": 22,
+      "rejected": {
+        "count": 0,
+        "denominator": 561,
+        "rate": 0.0
+      },
+      "rejection_reason": {
+        "empty": 0,
+        "from_candidate_law": 0,
+        "not_substring": 0,
+        "other": 0,
+        "truncated_prefix": 0,
+        "truncated_suffix": 0,
+        "whitespace_variant": 0
+      }
+    },
+    "distinct_recorded_files": {
+      "cache_miss": 0,
+      "denominator": 26,
+      "eligible_excluding_rejected": 26,
+      "evidence_match": {
+        "normalized": 0,
+        "rejected": 0,
+        "strict": 26,
+        "truncated": 0
+      },
+      "fields": {
+        "condition": {
+          "accuracy": null,
+          "cache_miss_uncertain": 0,
+          "determinate": {
+            "count": 3,
+            "denominator": 26,
+            "rate": 0.11538461538461539
+          },
+          "model_refusal": {
+            "count": 23,
+            "denominator": 26,
+            "rate": 0.8846153846153846
+          },
+          "uncertain": {
+            "count": 23,
+            "denominator": 26,
+            "rate": 0.8846153846153846
+          }
+        },
+        "direction": {
+          "accuracy": null,
+          "cache_miss_uncertain": 0,
+          "determinate": {
+            "count": 14,
+            "denominator": 26,
+            "rate": 0.5384615384615384
+          },
+          "model_refusal": {
+            "count": 12,
+            "denominator": 26,
+            "rate": 0.46153846153846156
+          },
+          "uncertain": {
+            "count": 12,
+            "denominator": 26,
+            "rate": 0.46153846153846156
+          }
+        },
+        "obligor": {
+          "accuracy": null,
+          "cache_miss_uncertain": 0,
+          "determinate": {
+            "count": 14,
+            "denominator": 26,
+            "rate": 0.5384615384615384
+          },
+          "model_refusal": {
+            "count": 12,
+            "denominator": 26,
+            "rate": 0.46153846153846156
+          },
+          "uncertain": {
+            "count": 12,
+            "denominator": 26,
+            "rate": 0.46153846153846156
+          }
+        }
+      },
+      "model_all_fields_uncertain": {
+        "count": 12,
+        "denominator": 26,
+        "rate": 0.46153846153846156
+      },
+      "recorded": 26,
+      "recorded_empty_evidence": 11,
+      "rejected": {
+        "count": 0,
+        "denominator": 26,
+        "rate": 0.0
+      },
+      "rejection_reason": {
+        "empty": 0,
+        "from_candidate_law": 0,
+        "not_substring": 0,
+        "other": 0,
+        "truncated_prefix": 0,
+        "truncated_suffix": 0,
+        "whitespace_variant": 0
+      }
+    },
+    "recorded_candidate_pairs": {
+      "cache_miss": 0,
+      "denominator": 50,
+      "eligible_excluding_rejected": 50,
+      "evidence_match": {
+        "normalized": 0,
+        "rejected": 0,
+        "strict": 50,
+        "truncated": 0
+      },
+      "fields": {
+        "condition": {
+          "accuracy": null,
+          "cache_miss_uncertain": 0,
+          "determinate": {
+            "count": 6,
+            "denominator": 50,
+            "rate": 0.12
+          },
+          "model_refusal": {
+            "count": 44,
+            "denominator": 50,
+            "rate": 0.88
+          },
+          "uncertain": {
+            "count": 44,
+            "denominator": 50,
+            "rate": 0.88
+          }
+        },
+        "direction": {
+          "accuracy": null,
+          "cache_miss_uncertain": 0,
+          "determinate": {
+            "count": 26,
+            "denominator": 50,
+            "rate": 0.52
+          },
+          "model_refusal": {
+            "count": 24,
+            "denominator": 50,
+            "rate": 0.48
+          },
+          "uncertain": {
+            "count": 24,
+            "denominator": 50,
+            "rate": 0.48
+          }
+        },
+        "obligor": {
+          "accuracy": null,
+          "cache_miss_uncertain": 0,
+          "determinate": {
+            "count": 26,
+            "denominator": 50,
+            "rate": 0.52
+          },
+          "model_refusal": {
+            "count": 24,
+            "denominator": 50,
+            "rate": 0.48
+          },
+          "uncertain": {
+            "count": 24,
+            "denominator": 50,
+            "rate": 0.48
+          }
+        }
+      },
+      "model_all_fields_uncertain": {
+        "count": 24,
+        "denominator": 50,
+        "rate": 0.48
+      },
+      "recorded": 50,
+      "recorded_empty_evidence": 22,
+      "rejected": {
+        "count": 0,
+        "denominator": 50,
+        "rate": 0.0
+      },
+      "rejection_reason": {
+        "empty": 0,
+        "from_candidate_law": 0,
+        "not_substring": 0,
+        "other": 0,
+        "truncated_prefix": 0,
+        "truncated_suffix": 0,
+        "whitespace_variant": 0
+      }
+    }
+  },
+  "prompt_sha256": "8be3207f0f99344efb74fb1deb049dc954275757eca7bbc96fbf5ee295968bd9",
+  "prompt_version": "W45-direction-3",
+  "provider_response_calls": 0,
+  "replay": {
+    "actual_model_pending": 0,
+    "bytes_equal": true,
+    "cache_binding_mismatch": 0,
+    "pass_1_sha256": "7322f78526973f174e19be2dec1ddfb5bd3cbfc28bb725f1c54fc2ed8931bbd4",
+    "pass_2_sha256": "7322f78526973f174e19be2dec1ddfb5bd3cbfc28bb725f1c54fc2ed8931bbd4",
+    "passed": true,
+    "schema_errors": 0
+  }
+}
