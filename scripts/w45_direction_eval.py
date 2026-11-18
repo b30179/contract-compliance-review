@@ -19,9 +19,9 @@ EVIDENCE = ROOT / "docs/reports/evidence/W45"
 OUTPUT = EVIDENCE / "task3"
 PAIRS = EVIDENCE / "paired_inputs_v2.json"
 CACHE = ROOT / ".runtime/w45/recorded-direction-cache"
-PASS_1 = OUTPUT / "w45_replay_pass1.json"
-PASS_2 = OUTPUT / "w45_replay_pass2.json"
-CHECKS = OUTPUT / "w45_replay_checks.json"
+PASS_1 = "w45_replay_pass1.json"
+PASS_2 = "w45_replay_pass2.json"
+CHECKS = "w45_replay_checks.json"
 RECORDED = "recorded_provider_response"
 
 
@@ -109,7 +109,16 @@ def replay_summary(replay, inventory):
     }
 
 
-def replay():
+def run_directory(path):
+    path = Path(path).resolve()
+    if path == EVIDENCE or not path.is_relative_to(EVIDENCE):
+        raise ValueError("Select a run subdirectory of the W45 evidence directory.")
+    return path
+
+
+def replay(output=OUTPUT):
+    output = run_directory(output)
+    pass_1, pass_2 = output / PASS_1, output / PASS_2
     input_bytes = PAIRS.read_bytes()
     input_sha = digest(input_bytes)
     pin = json.loads((EVIDENCE / "pairs_receipt.json").read_bytes())
@@ -150,8 +159,8 @@ def replay():
         "paired_inputs": PAIRS.relative_to(ROOT).as_posix(), "paired_inputs_sha256": input_sha,
         "sample_count": len(rows), "cache_root": CACHE.relative_to(ROOT).as_posix(),
         "cache_inventory": inventory,
-        "pass_1": {"path": PASS_1.relative_to(ROOT).as_posix(), "sha256": digest(one)},
-        "pass_2": {"path": PASS_2.relative_to(ROOT).as_posix(), "sha256": digest(two)},
+        "pass_1": {"path": pass_1.relative_to(ROOT).as_posix(), "sha256": digest(one)},
+        "pass_2": {"path": pass_2.relative_to(ROOT).as_posix(), "sha256": digest(two)},
         "replay_bytes_equal": one == two, "schema_errors": len(first["schema_errors"]),
         "provider_response_calls": first["provider_response_calls"] + second["provider_response_calls"],
         **network, **summary,
@@ -166,11 +175,12 @@ def replay():
         and checks["cache_binding_mismatch"] == checks["actual_model_pending"] == 0
         and checks["provider_response_calls"] == checks["external_requests"] == checks["blocked_external_attempts"] == 0
     )
-    return {PASS_1: one, PASS_2: two, CHECKS: canonical(checks)}, checks
+    return {pass_1: one, pass_2: two, output / CHECKS: canonical(checks)}, checks
 
 
 def write_or_verify(artifacts, verify):
-    if OUTPUT.resolve() != OUTPUT:
+    (output,) = {path.parent for path in artifacts}
+    if run_directory(output) != output:
         raise ValueError("W45 output directory must not be redirected.")
     if verify:
         for path, data in artifacts.items():
@@ -179,7 +189,7 @@ def write_or_verify(artifacts, verify):
         return
     if any(path.exists() for path in artifacts):
         raise FileExistsError("Task 3 results already exist. Use --verify to compare.")
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     for path, data in artifacts.items():
         with path.open("xb") as stream:
             stream.write(data)
@@ -187,9 +197,10 @@ def write_or_verify(artifacts, verify):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=OUTPUT, help="Run subdirectory under the W45 evidence directory.")
     parser.add_argument("--verify", action="store_true", help="Recompute and compare with the saved bytes.")
     args = parser.parse_args(argv)
-    artifacts, checks = replay()
+    artifacts, checks = replay(args.out_dir)
     write_or_verify(artifacts, args.verify)
     print(json.dumps({name: checks[name] for name in (
         "actual_model", "total_pairs", "recorded_pairs", "cache_miss", "cache_binding_mismatch",

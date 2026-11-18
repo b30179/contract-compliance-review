@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w45-human-2ilgv0tg\legacy-verification-raw\scripts\w45_direction_human_eval.py", line 218, in <module>
+    main()
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w45-human-2ilgv0tg\legacy-verification-raw\scripts\w45_direction_human_eval.py", line 210, in main
+    write_or_verify(artifacts, args.verify)
+  File "C:\Users\MrMW\AppData\Local\Temp\codex-w45-human-2ilgv0tg\legacy-verification-raw\scripts\w45_direction_eval.py", line 188, in write_or_verify
+    raise ValueError(f"Recomputed bytes differ from {path.name}.")
+ValueError: Recomputed bytes differ from w45_human_eval.json.
