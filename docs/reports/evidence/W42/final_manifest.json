@@ -1,8 +1,8 @@
 {
   "files": {
     "docs/appendix/毕设-附录-系统与实验全记录-2026-11-17.md": {
-      "bytes": 38645,
-      "sha256": "dbc61bf0e6661c96a867e10b5097ac759a5889c0ded4b1fcb9b89c5d560e4933"
+      "bytes": 38880,
+      "sha256": "2af22d196cc9027c3debc1121fc39c1a20cff138257d7dcee1b9d295a9a60cbd"
     },
     "docs/plans/w42/执行计划.md": {
       "bytes": 1907,
@@ -77,12 +77,12 @@
       "sha256": "5fd1289b1a0ae8b9138627ef088ddc96609b06f57fafef686f183f8a54f2b860"
     },
     "docs/reports/evidence/W42/differences.json": {
-      "bytes": 3054,
-      "sha256": "7eb0ede9e8e5467dcc78de3ab0eb33b73d38a651e98104364b557b1a0283448d"
+      "bytes": 3179,
+      "sha256": "65ffb6fc425631071abe8ff867e7cd1b5967bcd083bcfdf88ffd839219269078"
     },
     "docs/reports/evidence/W42/document_changes.json": {
-      "bytes": 14776,
-      "sha256": "c9187a2d1e11d63b1d6fb329eb990759cfdab21df98877f2420ad3d67a863e3a"
+      "bytes": 15246,
+      "sha256": "227796b1074510e27c357d2ebd920b40fa9c0de844e2cdedd7ba9788e891ddb9"
     },
     "docs/reports/evidence/W42/documents_before.json": {
       "bytes": 49362,
@@ -184,6 +184,14 @@
       "bytes": 107,
       "sha256": "b26c90fe6573985e43623179ad75d6f38c81447495c9c9d3c021e5cb6be738ec"
     },
+    "docs/reports/evidence/W42/post_commit_pack.json": {
+      "bytes": 2035,
+      "sha256": "3bd2e9b154f550d07184aca8b9f629d35e122e4b49379c7b08617682b17d0512"
+    },
+    "docs/reports/evidence/W42/post_commit_validation.json": {
+      "bytes": 5210,
+      "sha256": "85468e10ff5b887ac434af49e73cc98b3c2cfc9eeaa627a8280d902fbcb329e4"
+    },
     "docs/reports/evidence/W42/post_pytest_document_validation.json": {
       "bytes": 860,
       "sha256": "6fe6bca8837a96cb17ae2e64cfc45c8521954ecf1c7be30b03a72f24a1b099b0"
@@ -241,12 +249,12 @@
       "sha256": "df95a8927fab65ea57a822d730e7e448aa14ee6f8a29a64ba3ad96a483ee3134"
     },
     "docs/reports/W42_report.md": {
-      "bytes": 32699,
-      "sha256": "93909d43d6f4844cccde07e142674f0f53d7f9a8bb4eaa9eaeca5eb4874e889e"
+      "bytes": 33412,
+      "sha256": "711383b0fb977e739dcbfdf88308addb8c012293f46d45e2d06c0fcc8367d272"
     },
     "README.md": {
-      "bytes": 15571,
-      "sha256": "b3f58bfd219bf80eccedfb3ca17e1284e90127a926033720f159b86a2f538547"
+      "bytes": 15806,
+      "sha256": "39859ad713ce8e3ec4b47c2f9d8b7e80db129ba8dffaf2737d09fc0b8dbb86cd"
     },
     "scripts/w42_archive.py": {
       "bytes": 2803,
@@ -285,20 +293,20 @@
       "sha256": "eab23f394ac3639be086c8343d0058cca07ad05ac802d3263b85059df9b64044"
     },
     "scripts/w42_write_docs.py": {
-      "bytes": 9003,
-      "sha256": "909d6d16a73677ee3ae80f8a4e37412ec464c37e835c9ad6b0391bea91dae636"
+      "bytes": 9538,
+      "sha256": "e1320f7b8db890e24262dab62579b3e7e8e74b492895a7bca54b2e33f79b10e3"
     },
     "scripts/w42_write_report.py": {
-      "bytes": 16550,
-      "sha256": "39930de773c1d10ba6339cace9b0bda237c6542bd9451d5ad329081f96855ddf"
+      "bytes": 17198,
+      "sha256": "fc48cdd6650e6a982ee8855d7a603076d896e6af152ac87b8afeec43aaec6095"
     },
     "tests/test_w42_protection.py": {
       "bytes": 3115,
       "sha256": "b3adb843f86d0c96dfaf842033551f1bc11506f290f068bc19b8ce298d62686b"
     }
   },
-  "file_count": 74,
-  "total_bytes": 990479,
+  "file_count": 76,
+  "total_bytes": 1000685,
   "native_raw_artifacts_included": false,
   "original_local_artifacts_included": false,
   "note": "final_manifest excludes itself; native products/stdout/resource receipts remain untracked in .runtime/w42"

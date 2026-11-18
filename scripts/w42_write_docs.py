@@ -46,7 +46,14 @@ def pack():
     selection=next(r['git_blob_bytes'] for r in sizes if r['path']=='docs/reports/evidence/W34/selection.json')
     fonts_size=sum(r['git_blob_bytes'] for r in fonts)
     checks=[r['git_blob_bytes'] for r in sizes if r['path'].endswith('/checks.json')]
-    return (f'Git pack本轮实测80.45 MiB；W41原始repack收据的历史81.56 → 80.45 MiB与本轮只读复核一致，'
+    post_path=BASE/'post_commit_pack.json'
+    measured=('Git pack在W42实现提交前实测80.45 MiB；')
+    if post_path.is_file():
+        post=json.loads(post_path.read_text('utf-8'))
+        size=post['post_commit_count_objects_human'].split('size-pack: ')[1].splitlines()[0]
+        measured+=(f"提交{post['measured_head'][:7]}后只读复核为{size}，新增pack已记录于W42/post_commit_pack.json；"
+            '触发原因未核实，数值分别绑定测量HEAD与时点，后续普通归档提交不保证维持相同大小。')
+    return (measured+'W41原始repack收据的历史81.56 → 80.45 MiB与本轮提交前只读复核一致，'
         f'本轮git fsck退出{info["fsck_exit_code"]}，未repack、未改写历史、未prune。'
         f'历史可达大blob仍在：W34 selection.json {selection:,} B（{selection/1048576:.2f} MiB），'
         f'两份思源字体合计{fonts_size:,} B（{fonts_size/1048576:.2f} MiB），'

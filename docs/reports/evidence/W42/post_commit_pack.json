@@ -1,0 +1,43 @@
+{
+  "measured_at_utc": "2026-11-18T05:37:17.360501+00:00",
+  "measured_head": "4ac4e746bf4ec6dcf4a4c57a16663c881637f221",
+  "pre_implementation_commit_head": "4e4b7b8fe3f9bf397b1515473a40f551b2727e5a",
+  "pre_commit_count_objects_human": "count: 198\nsize: 933.99 KiB\nin-pack: 7250\npacks: 1\nsize-pack: 80.45 MiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+  "post_commit_count_objects_human": "count: 0\nsize: 0 bytes\nin-pack: 7472\npacks: 2\nsize-pack: 81.14 MiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+  "post_commit_count_objects_numeric": "count: 0\nsize: 0\nin-pack: 7472\npacks: 2\nsize-pack: 83092\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0",
+  "pack_files": {
+    "multi-pack-index": {
+      "bytes": 210432,
+      "mtime_utc": "2026-11-18T05:34:58.543765+00:00"
+    },
+    "pack-5b189b40937dec9830f2420b3584ab91f1f37b45.idx": {
+      "bytes": 7288,
+      "mtime_utc": "2026-11-18T05:34:58.360428+00:00"
+    },
+    "pack-5b189b40937dec9830f2420b3584ab91f1f37b45.pack": {
+      "bytes": 722285,
+      "mtime_utc": "2026-11-18T05:34:58.298440+00:00"
+    },
+    "pack-5b189b40937dec9830f2420b3584ab91f1f37b45.rev": {
+      "bytes": 940,
+      "mtime_utc": "2026-11-18T05:34:58.405500+00:00"
+    },
+    "pack-e7cc6082c037e1ff23b631aa13d0eec5d199bb99.idx": {
+      "bytes": 204072,
+      "mtime_utc": "2026-11-17T14:14:58.455216+00:00"
+    },
+    "pack-e7cc6082c037e1ff23b631aa13d0eec5d199bb99.pack": {
+      "bytes": 84152785,
+      "mtime_utc": "2026-11-17T17:23:15.746508+00:00"
+    },
+    "pack-e7cc6082c037e1ff23b631aa13d0eec5d199bb99.rev": {
+      "bytes": 29052,
+      "mtime_utc": "2026-11-17T14:14:58.482856+00:00"
+    }
+  },
+  "explicit_repack_run_in_W42": false,
+  "explicit_prune_requested": false,
+  "history_rewritten": false,
+  "cause_of_pack_size_change": "not established; the pack-size difference is observed after ordinary commit, without inferring a cause",
+  "scope_note": "Bind each size to its measured HEAD/time; do not assert final HEAD has the pre-commit pack size."
+}

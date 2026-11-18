@@ -26,8 +26,8 @@
   {
     "id": "D5",
     "stated": "历史pack81.56→80.45 MiB；接受实测",
-    "observed": "本轮count-objects=80.45 MiB；W41原始repack收据before81.56/after80.45；本轮fsck=0",
-    "reason": "未再次repack/重写/prune；原文selection32.87、字体31.94的单位实际是MiB，已按原始字节明确"
+    "observed": "实现提交前count-objects=80.45 MiB；提交4ac4e74后=81.14 MiB；W41原始repack收据before81.56/after80.45；本轮fsck=0",
+    "reason": "未显式再次repack/重写/prune；post_commit_pack.json绑定提交后实测，大小变化触发原因未核实；原文selection32.87、字体31.94的单位实际是MiB，已按原始字节明确"
   },
   {
     "id": "D6",

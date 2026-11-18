@@ -22,11 +22,15 @@ def main():
     old_checks=json.loads((ROOT/'docs/reports/evidence/W41/checks.json').read_text('utf-8'))
     old_pack=json.loads((ROOT/'docs/reports/evidence/W41/pack_measurement.json').read_text('utf-8'))
     inventory=read('input_inventory.json');integrity=read('git_integrity.json')
+    post=read('post_commit_pack.json') if (BASE/'post_commit_pack.json').is_file() else None
+    commit_note=(f"实现、保护集测试、回归与原生建库证据提交：`{post['measured_head']}`。"
+        '随后补充文档与pack两个测量时点的归档提交，最终SHA见交付回复；该归档不修改业务源码或历史提交。'
+        if post else '本报告、授权实现和证据元数据随本轮普通提交一起归档，实际提交SHA在交付回复中逐项给出；')
     lines=['# W42：保护集分层、文档同步与真实规模建库验证','',
         f"执行日期：2026-11-18（Asia/Shanghai）；任务as_of=2026-11-17，另核对2026-11-18计数。开工HEAD `{start['head']}`。",
         f"状态：**{checks['status']}**；失败项：`{checks['failures']}`。仅执行W42 §2→§3→§4，不push，不开始下一轮。",'',
         '## 1. 本轮提交与push','',
-        '本报告、授权实现和证据元数据随本轮普通提交一起归档，实际提交SHA在交付回复中逐项给出；可用`git log -1 --format=fuller`核验。'
+        commit_note+'可用`git log -2 --format=fuller`核验。'
         '同一提交的正文不循环写入自身SHA。未push，未改分支名，未改写历史。','',
         '## 2. G1–G7：判据、observed与结果','',
         '| 门禁 | 判据 | observed | 结果 |','|---|---|---|---|']
@@ -117,8 +121,9 @@ def main():
             f"实读W41 checks={compact({n:{'observed':r['observed'],'passed':r['passed']} for n,r in old_checks['gates'].items()})}；本轮基线={before['pytest_summary']}；最终={after['pytest_summary']}；开工HEAD={start['head']}",
             'W41原收据未变；开工HEAD多了W42指令提交，非擅改；本轮G3定义按授权分层，其余当前判据见第2项'),
         ('D5','历史pack81.56→80.45 MiB；接受实测',
-            '本轮count-objects=80.45 MiB；W41原始repack收据before81.56/after80.45；本轮fsck='+str(integrity['fsck_exit_code']),
-            '未再次repack/重写/prune；原文selection32.87、字体31.94的单位实际是MiB，已按原始字节明确'),
+            '实现提交前count-objects=80.45 MiB；'+(f"提交{post['measured_head'][:7]}后={post['post_commit_count_objects_human'].split('size-pack: ')[1].splitlines()[0]}；" if post else '')
+                +'W41原始repack收据before81.56/after80.45；本轮fsck='+str(integrity['fsck_exit_code']),
+            '未显式再次repack/重写/prune；post_commit_pack.json绑定提交后实测，大小变化触发原因未核实；原文selection32.87、字体31.94的单位实际是MiB，已按原始字节明确'),
         ('D6','eligible default23160/r523784',
             '/'.join(str(inventory['snapshots'][n]['2026-11-17']['eligible_count']) for n in ('default','r5'))+'；2026-11-18相同',
             '以原_snapshot实取；额外核对实际日期，未手工过滤'),

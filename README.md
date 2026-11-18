@@ -113,7 +113,7 @@ gold与独立公开文书评测的用途是候选检索；CCL-DRR是上游生成
 - W42保留全部240个原成员：164份git跟踪文件按批准SHA严格逐字节校验，76份本地产物只记录类别、大小、mtime及本轮变化；未跟踪产物不参与逐字节比较。继承W36报告生成器与W41索引闸门两项批准值，本轮不再改源码。W41开工前SQLite漂移且changed_in_W41=false，历史238/239及原字面未通过原样保留；沿用旧字面口径仍为红。
 - 当前 W42 口径：默认上限25,000条合格记录、写入batch≤64；25,001条在创建索引目录和打开原生客户端前拒绝。四处显式传参：src/rag/index.py:472、src/rag/index.py:584、src/services/index_worker.py:87、src/services/review.py:205（调用行，参数在:206）；真实语料default 23,160条、r5 23,784条均放行。旧完整已验快照可只读复用，部分/增量按完整目标计数。
 - W42按原build_index、原始JSONL、新目录顺序实测：default全量23,160条：完成=True、建库505.521302秒、进程总耗时519.265秒、Windows GetProcessMemoryInfo峰值工作集529,981,440 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False；r5全量23,784条：完成=True、建库570.669189秒、进程总耗时580.307秒、Windows GetProcessMemoryInfo峰值工作集535,285,760 B、native/seed调用2/1（seed复制0）、batch实际最大64、退出码0、0xC0000005复现=False。两次23k规模在本机本轮通过，均未复现chromadb_rust_bindings.pyd崩溃；这不证明16万条规模或长期运行安全。原始索引、stdout及资源收据仅留.runtime/w42，不提交；报告见docs/reports/W42_report.md。
-- Git pack本轮实测80.45 MiB；W41原始repack收据的历史81.56 → 80.45 MiB与本轮只读复核一致，本轮git fsck退出0，未repack、未改写历史、未prune。历史可达大blob仍在：W34 selection.json 34,462,224 B（32.87 MiB），两份思源字体合计33,493,260 B（31.94 MiB），大型per-pair checks.json 24份、11,343,633–12,562,692 B；修改当前文件不会让历史可达blob消失。
+- Git pack在W42实现提交前实测80.45 MiB；提交4ac4e74后只读复核为81.14 MiB，新增pack已记录于W42/post_commit_pack.json；触发原因未核实，数值分别绑定测量HEAD与时点，后续普通归档提交不保证维持相同大小。W41原始repack收据的历史81.56 → 80.45 MiB与本轮提交前只读复核一致，本轮git fsck退出0，未repack、未改写历史、未prune。历史可达大blob仍在：W34 selection.json 34,462,224 B（32.87 MiB），两份思源字体合计33,493,260 B（31.94 MiB），大型per-pair checks.json 24份、11,343,633–12,562,692 B；修改当前文件不会让历史可达blob消失。
 
 ## 目录
 

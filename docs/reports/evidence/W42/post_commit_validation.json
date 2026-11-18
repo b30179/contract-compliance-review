@@ -1,0 +1,139 @@
+{
+  "measured_head": "4ac4e746bf4ec6dcf4a4c57a16663c881637f221",
+  "measured_at_utc": "2026-11-18T05:41:43.711324+00:00",
+  "phase": "pack/docs correction after implementation commit; no business/policy change",
+  "pre_commit_gate_snapshot_sha256": "5fd1289b1a0ae8b9138627ef088ddc96609b06f57fafef686f183f8a54f2b860",
+  "pre_commit_gate_snapshot_status": "all_gates_passed",
+  "original_sources_unchanged": true,
+  "unit_tested_policy_unchanged": true,
+  "readonly_reports_unchanged": true,
+  "frozen_files": {
+    "src/services/direction.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w32_direction_bench.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w32_direction_cache.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w37_direction_human_eval.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "tests/test_w37_direction_human_eval.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "src/agents/report_generator.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w40_audit.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w40_corpus_alignment.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w40_index_guard_probe.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w40_prepare_validation.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w40_write_docs.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "scripts/w40_write_report.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "tests/test_w40_index_guard.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "docs/reports/evidence/W41/boundaries.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    },
+    "docs/reports/evidence/W41/runner.py": {
+      "sha256_match": true,
+      "git_blob_match": true
+    }
+  },
+  "frozen_trees": {
+    "docs/reports/evidence/W32": {
+      "sha256": "a35fef5fb6920d48653136bee5d1a4e4d5f5c69520e83872c1c5b0790805b87f",
+      "expected": "a35fef5fb6920d48653136bee5d1a4e4d5f5c69520e83872c1c5b0790805b87f",
+      "match": true
+    },
+    "docs/reports/evidence/W33": {
+      "sha256": "192e5ef3939ace99b4110670b10aa485143513e464eb1c8616ed7af6e89f8a15",
+      "expected": "192e5ef3939ace99b4110670b10aa485143513e464eb1c8616ed7af6e89f8a15",
+      "match": true
+    },
+    "docs/reports/evidence/W34c": {
+      "sha256": "0edd39202b988c0ed5877354e759d8e4b795435ac69de4c99c4ad4673cbf7178",
+      "expected": "0edd39202b988c0ed5877354e759d8e4b795435ac69de4c99c4ad4673cbf7178",
+      "match": true
+    },
+    "docs/reports/evidence/W35": {
+      "sha256": "1317c77ce0a5d9255365ea01a4c1e03c5705bc9b12f8d7b0bcf889241ad02af6",
+      "expected": "1317c77ce0a5d9255365ea01a4c1e03c5705bc9b12f8d7b0bcf889241ad02af6",
+      "match": true
+    },
+    "docs/reports/evidence/W36": {
+      "sha256": "22616b03ff002f2d3eff86e4bf001b8eb08c8eb4c8202785eb1c351487f60b99",
+      "expected": "22616b03ff002f2d3eff86e4bf001b8eb08c8eb4c8202785eb1c351487f60b99",
+      "match": true
+    },
+    "docs/reports/evidence/W37": {
+      "sha256": "c8fdc951cbfb93ce75ae6909e851a087522509722467fae4ec2c48763a46b228",
+      "expected": "c8fdc951cbfb93ce75ae6909e851a087522509722467fae4ec2c48763a46b228",
+      "match": true
+    },
+    "docs/reports/evidence/W40": {
+      "sha256": "f4945c06bce90ebec284949cf017ad05e5a10087b9246fa2e727088102e7b91a",
+      "expected": "f4945c06bce90ebec284949cf017ad05e5a10087b9246fa2e727088102e7b91a",
+      "match": true
+    },
+    "docs/reports/evidence/W41": {
+      "sha256": "4114f75621d1bdfe07a0bfa0c9adad237013f648e93ad9c4fabdb0958d73b84c",
+      "expected": "4114f75621d1bdfe07a0bfa0c9adad237013f648e93ad9c4fabdb0958d73b84c",
+      "match": true
+    },
+    "docs/reports/evidence/W32/cache_replay": {
+      "sha256": "77001d6e0e54c9a9f7e96eff19e5cfc5d082b1a37a78da9f92603c01245b7433",
+      "expected": "77001d6e0e54c9a9f7e96eff19e5cfc5d082b1a37a78da9f92603c01245b7433",
+      "match": true
+    }
+  },
+  "tracked_match_count": 164,
+  "tracked_count": 164,
+  "local_count": 76,
+  "unresolved_local_artifact_differences": [],
+  "docs_current_and_historical_scopes_passed": true,
+  "preserved_original_user_paths": [
+    "?? docs/reports/evidence/W12/collector/2026-11-11/",
+    "?? docs/reports/evidence/W12/collector/2026-11-12/",
+    "?? docs/reports/evidence/W12/collector/2026-11-13/",
+    "?? docs/reports/evidence/W12/collector/2026-11-14/",
+    "?? docs/reports/evidence/W12/collector/2026-11-15/",
+    "?? docs/reports/evidence/W12/collector/2026-11-16/",
+    "?? docs/reports/evidence/W12/collector/2026-11-17/",
+    "?? docs/reports/evidence/W30_w30_ranking_failure_analysis_20261112.json"
+  ],
+  "original_user_paths_unchanged_in_status": true,
+  "unauthorized_paths": [],
+  "fsck_exit_code": 0,
+  "scope_note": "Validation-span refs were unchanged before the authorized first commit. Ordinary commits move main/HEAD; no history rewrite or explicit prune/repack requested.",
+  "passed": true
+}
