@@ -36,6 +36,9 @@ OCR_PREWARM_SECONDS = 600
 OCR_PREWARM_WORKING_SET_LIMIT = 425_000_000
 R5 = Path(".runtime/w29/narrow-20261111-r5")
 W45 = EVIDENCE / "W45/task3_human_62698f3"
+VIDEO = {"dir": None, "hold": 0.0, "t0": None}
+
+
 SCENES = (
     ("upload", "上传真实合同", 3, ("选择指定 PDF", "离线规则审查", "打开本次报告并核对持久化"),
      "核对指定 PDF、索引就绪和审查返回状态。"),
@@ -152,7 +155,8 @@ def assert_offline(receipt):
 
 
 def offline_view(browser, path=None):
-    context = browser.new_context(offline=True, viewport={"width": 1440, "height": 1000}, service_workers="block")
+    context = browser.new_context(offline=True, viewport={"width": 1440, "height": 1000}, service_workers="block",
+                                  **({"record_video_dir": str(VIDEO["dir"])} if VIDEO["dir"] else {}))
     attempted = []
     context.on("request", lambda request: attempted.append(urlsplit(request.url).scheme)
                if urlsplit(request.url).scheme in {"http", "https", "ws", "wss"} else None)
@@ -200,6 +204,8 @@ class Rehearsal(W44Walkthrough):
         row = {"number": index + 1, "key": key, "title": title, "budget_minutes": minutes, "steps": list(steps),
                "inputs": [str(path) for path in inputs], "status": "running", "failure": None}
         self.state["scenes"].append(row)
+        if VIDEO["t0"] is not None:
+            row["video_t_start"] = round(time.perf_counter() - VIDEO["t0"], 3)
         print(f"{index+1}/8 {title}", flush=True)
         try:
             yield row
@@ -210,7 +216,11 @@ class Rehearsal(W44Walkthrough):
                        "message": self.safe(str(error))[:1400], "next_step": advice})
         finally:
             row.setdefault("seconds", round(time.perf_counter() - began, 3))
+            if VIDEO["t0"] is not None:
+                row["video_t_end"] = round(time.perf_counter() - VIDEO["t0"], 3)
             self.save()
+        if VIDEO["hold"]:
+            time.sleep(float(VIDEO["hold"]))
 
     def capture(self, page, row):
         target = self.output / (row["key"] + ".png")
@@ -347,7 +357,10 @@ class Rehearsal(W44Walkthrough):
         with sync_playwright() as engine, closing(launch_browser(engine)) as browser:
             self.state["browser_version"] = browser.version
             context = browser.new_context(viewport={"width": 1440, "height": 1000}, accept_downloads=True,
-                                          service_workers="block")
+                                          service_workers="block",
+                                          **({"record_video_dir": str(VIDEO["dir"])} if VIDEO["dir"] else {}))
+            if VIDEO["dir"]:
+                VIDEO["t0"] = time.perf_counter()
             context.route("**/*", block_remote)
             page = context.new_page()
 
@@ -600,9 +613,12 @@ def command_run(out):
     log.mkdir()
     runner = load_validation_runner(ROOT)
     began = time.perf_counter()
-    runner.job(log, ["scripts/w46_demo_rehearsal.py", "--worker", str(worker),
-                     "--scan-pdf", pre["inputs"]["scan"]["path"], "--ocr-threads",
-                     os.environ.get(OCR_THREADS_VARIABLE, "4")], project)
+    worker_args = ["scripts/w46_demo_rehearsal.py", "--worker", str(worker),
+                   "--scan-pdf", pre["inputs"]["scan"]["path"], "--ocr-threads",
+                   os.environ.get(OCR_THREADS_VARIABLE, "4")]
+    if VIDEO["dir"]:
+        worker_args += ["--video-dir", str(VIDEO["dir"]), "--hold-seconds", str(VIDEO["hold"])]
+    runner.job(log, worker_args, project)
     execution = json_read(log/"command.json")
     receipt = worker/"checks.json"
     state = json_read(receipt) if receipt.is_file() else {}
@@ -651,8 +667,13 @@ def main(argv=None):
     p.add_argument("--scan-pdf", type=Path, help=argparse.SUPPRESS)
     p.add_argument("--ocr-threads", default="4", help=argparse.SUPPRESS)
     p.add_argument("--out-dir",type=Path,default=ROOT/EVIDENCE/"W46")
+    p.add_argument("--video-dir",type=Path,help=argparse.SUPPRESS)
+    p.add_argument("--hold-seconds",type=float,default=0.0,help=argparse.SUPPRESS)
     args = p.parse_args(argv)
     if args.worker:
+        if args.video_dir:
+            VIDEO["dir"] = args.video_dir.resolve()
+        VIDEO["hold"] = float(args.hold_seconds)
         original = Path(os.environ["W40_ORIGINAL_ROOT"]).resolve()
         target = args.worker.resolve()
         if (ROOT == original or ROOT.is_relative_to(original) or (ROOT/".env").exists()
@@ -670,6 +691,9 @@ def main(argv=None):
         p.error("Select an output inside the W46 or W46b evidence directory.")
     if any((out/name).exists() for name in ("demo_rehearsal.json","demo_rehearsal.md","demo_scenes")):
         p.error("Select a new W46 evidence output.")
+    if args.video_dir:
+        VIDEO["dir"] = args.video_dir.resolve()
+    VIDEO["hold"] = float(args.hold_seconds)
     return command_run(out)
 
 
