@@ -1,0 +1,407 @@
+{
+  "run_at": "2026-11-19T20:40:01+08:00",
+  "as_of": "2026-11-01",
+  "command": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ZM\\codex-w49-kff9ddmc\\corpus_probe.py",
+    "D:\\ZM\\codex-w49-kff9ddmc\\corpus_plan.json"
+  ],
+  "cwd": "D:\\ZM\\基于多Agent协作的合同合规审查系统",
+  "probe_source_sha256": "21e7be5d1d22b3ac6bd7abcb160da6c91feec6e425577000d575e82276761949",
+  "provenance": {
+    "scope": "Every numeric observation and bound in this file was produced by the command and edition/date above.",
+    "inputs_sha256": {
+      "data/processed/laws.jsonl": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+      ".runtime/w29/narrow-20261111-r5/data/processed/laws.jsonl": "648b74321051b37a48a621bee6afbcc6dacde64c3c377d7ad1d9eb6a4cc7a151",
+      "data/raw/regulations/flk_20261110/articles.jsonl": "72a86e6f43235961b8b053b454de5e71ceca17b9c047dfe5741ee264f597dabe",
+      "docs/reports/evidence/W30/independent_20261112/freeze.json": "03e77ecfba48d6123f82fc2d493f8a19d3b9c026c102e3dc0107ecabca101b04",
+      "docs/reports/evidence/W28/retrieval_gate_20261110/alias_map.json": "3af61f87b9dd0d168bd44417236544162da1fd30afcbba2166b36dd0ac884690",
+      "docs/reports/evidence/W28/retrieval_gate_20261110/gold.json": "db8bb0ca2e4791e6b665d00d5a89e93e065735e236a54267fbccb600f5259f35",
+      "docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json": "cf13edc018ba8c7e81e361c865342461e5f69400360df24ac2b1e12ee06a81a8",
+      "docs/reports/evidence/W29/citation_map_20261110/citation_map.json": "214d206a4a646a81d87e53b57a75fd34a4984543916e4ca46dccd20924f812a8"
+    },
+    "input_files_unchanged": true,
+    "index_opened": false,
+    "external_requests": 0
+  },
+  "population": {
+    "formal_sources": {
+      "CCL-DRR": 4327,
+      "china-law-mcp": 26196
+    },
+    "formal_input": 30523,
+    "formal_admitted": 23160,
+    "formal_excluded": 7363,
+    "formal_exclusion_reasons": {
+      "unknown_validity_or_unsupported_source": 4327,
+      "noncurrent_status:历史版本": 1198,
+      "future_date:effective_date": 330,
+      "noncurrent_status:已废止": 1003,
+      "noncurrent_status:已被修改": 505
+    },
+    "r5_sources": {
+      "china-law-mcp": 23160,
+      "yuki-regulations": 624
+    },
+    "r5_input": 23784,
+    "r5_admitted": 23784,
+    "r5_china_exact_record_map_equals_formal_admitted": true
+  },
+  "task_3_1": {
+    "ccl_rows": 4327,
+    "ccl_admitted": 0,
+    "after_split_input": 26196,
+    "after_split_admitted": 23160,
+    "eligible_records_and_hashes_identical": true,
+    "eligible_sha256_from_current_project": "7d981faba33a657273041caba37972b95b43455d6a13128f64fd7d23cf67ae6d",
+    "owner_approval_required": true
+  },
+  "task_3_2": {
+    "modified_rows": 505,
+    "families": [
+      {
+        "name": "刑法",
+        "rows": 505
+      }
+    ],
+    "date_fields": {
+      "schema_columns": [
+        "doc_type",
+        "effective_date",
+        "issuing_body",
+        "law_department",
+        "law_id",
+        "law_name",
+        "level",
+        "publish_date",
+        "status",
+        "version_date"
+      ],
+      "modification_timestamp_present": false,
+      "version_date_distribution": {
+        "2020-12-26": 505
+      },
+      "publication_date_distribution": {
+        "2020-12-26": 505
+      },
+      "effective_date_distribution": {
+        "1997-10-01": 505
+      }
+    },
+    "upper_bound_under_same_family_assumption": {
+      "gold": {
+        "missing_expected_pairs": 25,
+        "missing_pairs_in_same_named_families": 0,
+        "conditional_added_coverage_interval_same_families": [
+          0,
+          0
+        ],
+        "missing_expected_families": {
+          "侵害消费者权益行为处罚办法": 3,
+          "保险法解释(二)": 6,
+          "公安机关录用人民警察体检项目和标准": 1,
+          "关于执行中华人民共和国行政诉讼法若干问题的解释": 1,
+          "劳动教养试行办法": 1,
+          "发票管理办法": 1,
+          "合同违法行为监督处理办法": 4,
+          "商标法": 1,
+          "建设工程安全生产管理条例": 1,
+          "政府信息公开条例": 1,
+          "最高人民法院关于行政诉讼证据若干问题的规定": 1,
+          "行政复议条例": 1,
+          "道交解释": 1,
+          "道路交通管理条例": 1,
+          "食品药品行政处罚程序规定": 1
+        },
+        "unverified_cross_title_successors": true
+      },
+      "independent": {
+        "missing_expected_pairs": 42,
+        "missing_pairs_in_same_named_families": 1,
+        "conditional_added_coverage_interval_same_families": [
+          0,
+          1
+        ],
+        "missing_expected_families": {
+          "侵权责任法": 1,
+          "保障农民工工资支付条例": 1,
+          "信息网络传播权规定": 1,
+          "养老机构管理办法": 1,
+          "刑事赔偿解释": 2,
+          "刑法": 1,
+          "合同法": 1,
+          "女职工劳动保护特别规定": 2,
+          "工资支付暂行规定": 1,
+          "最高人民法院、最高人民检察院、公安部、司法部关于进一步加强虚假诉讼犯罪惩治工作的意见": 1,
+          "最高人民法院、最高人民检察院关于办理刑事赔偿案件适用法律若干问题的解释": 1,
+          "最高人民法院关于内地与香港特别行政区法院就仲裁程序相互协助保全的安排": 1,
+          "最高人民法院关于审理侵害信息网络传播权民事纠纷案件适用法律若干问题的规定": 1,
+          "最高人民法院关于审理劳动争议案件适用法律问题的解释(一)": 1,
+          "最高人民法院关于审理民间借贷案件适用法律若干问题的规定": 1,
+          "最高人民法院关于审理网络消费纠纷案件适用法律若干问题的规定(一)": 1,
+          "最高人民法院关于审理食品安全民事纠纷案件适用法律若干问题的解释(一)": 1,
+          "最高人民法院关于民事执行中变更、追加当事人若干问题的规定": 1,
+          "最高人民法院关于深入开展虚假诉讼整治工作的意见": 1,
+          "最高人民法院关于适用中华人民共和国合同法若干问题的解释(一)": 1,
+          "最高人民法院关于适用中华人民共和国合同法若干问题的解释(二)": 1,
+          "最高人民法院关于适用中华人民共和国民事诉讼法的解释": 2,
+          "最高人民法院关于适用中华人民共和国民法典合同编通则若干问题的解释": 10,
+          "最高人民法院关于适用中华人民共和国民法典时间效力的若干规定": 2,
+          "最高人民法院关于适用中华人民共和国海事诉讼特别程序法若干问题的解释": 1,
+          "条例": 1,
+          "民法总则": 1,
+          "江苏省人口与计划生育条例": 1,
+          "物权法": 1
+        },
+        "unverified_cross_title_successors": true
+      }
+    },
+    "official_local_export_sample_columns": [
+      "article_number",
+      "effective_date",
+      "issuing_body",
+      "law_kind",
+      "law_title",
+      "law_title_norm",
+      "publish_date",
+      "source",
+      "source_file_sha256",
+      "source_id",
+      "source_url",
+      "status_code",
+      "text"
+    ],
+    "owner_approval_required": true
+  },
+  "task_3_3": {
+    "yuki_rows": 624,
+    "yuki_admitted": 624,
+    "yuki_source_families": {
+      "最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释": 3,
+      "最高人民法院关于适用中华人民共和国民事诉讼法的解释": 9,
+      "最高人民法院关于审理行政赔偿案件若干问题的规定": 13,
+      "最高人民法院关于适用中华人民共和国保险法若干问题的解释(二)": 4,
+      "最高人民法院关于审理商标授权确权行政案件若干问题的规定": 3,
+      "最高人民法院关于审理行政协议案件若干问题的规定": 9,
+      "最高人民法院关于适用中华人民共和国行政诉讼法的解释": 39,
+      "最高人民法院关于审理民事、行政诉讼中司法赔偿案件适用法律若干问题的解释": 6,
+      "最高人民法院关于人民法院在互联网公布裁判文书的规定": 3,
+      "最高人民法院关于审理涉及农村集体土地行政案件若干问题的规定": 7,
+      "最高人民法院关于行政诉讼证据若干问题的规定": 36,
+      "最高人民法院、最高人民检察院关于办理内幕交易、泄露内幕信息刑事案件具体应用法律若干问题的解释": 3,
+      "最高人民法院、最高人民检察院关于办理赌博刑事案件具体应用法律若干问题的解释": 3,
+      "城镇排水与污水处理条例": 3,
+      "行政复议法实施条例": 21,
+      "社会团体登记管理条例": 8,
+      "道路运输条例": 12,
+      "婚姻登记条例": 6,
+      "医疗器械监督管理条例": 9,
+      "不动产登记暂行条例": 6,
+      "专利法实施细则": 3,
+      "工业产品生产许可证管理条例": 3,
+      "烟草专卖法实施条例": 6,
+      "发票管理办法": 3,
+      "医疗机构管理条例": 6,
+      "海关稽查条例": 3,
+      "农药管理条例": 12,
+      "土地管理法实施条例": 7,
+      "生猪屠宰管理条例": 3,
+      "医疗保障基金使用监督管理条例": 7,
+      "城镇国有土地使用权出让和转让暂行条例": 10,
+      "城市房地产开发经营管理条例": 4,
+      "政府信息公开条例": 22,
+      "物业管理条例": 6,
+      "道路交通安全法实施条例": 6,
+      "工伤保险条例": 24,
+      "国境卫生检疫法实施细则": 5,
+      "招标投标法实施条例": 6,
+      "卫星电视广播地面接收设施管理规定": 3,
+      "森林法实施条例": 3,
+      "建设工程勘察设计管理条例": 6,
+      "建设项目环境保护管理条例": 5,
+      "城镇燃气管理条例": 3,
+      "税收征收管理法实施细则": 3,
+      "城镇集体所有制企业条例": 3,
+      "商标法实施条例": 15,
+      "事业单位人事管理条例": 3,
+      "国有土地上房屋征收与补偿条例": 23,
+      "乡村集体所有制企业条例": 3,
+      "基本农田保护条例": 9,
+      "特种设备安全监察条例": 3,
+      "生产安全事故报告和调查处理条例": 5,
+      "诉讼费用交纳办法": 3,
+      "劳动保障监察条例": 3,
+      "建设工程安全生产管理条例": 6,
+      "民办非企业单位登记管理暂行条例": 3,
+      "最高人民法院关于审理道路交通事故损害赔偿案件适用法律若干问题的解释": 1,
+      "最高人民法院关于适用中华人民共和国民事诉讼法审判监督程序若干问题的解释": 3,
+      "最高人民法院关于审理涉及农村土地承包纠纷案件适用法律问题的解释": 3,
+      "农村土地承包法": 6,
+      "商标法": 20,
+      "刑法": 6,
+      "建设工程质量检测管理办法": 5,
+      "动物检疫管理办法": 3,
+      "机动车登记规定": 3,
+      "机动车驾驶证申领和使用规定": 6,
+      "证券交易所管理办法": 3,
+      "海关办理行政处罚案件程序规定": 3,
+      "侵害消费者权益行为处罚办法": 2,
+      "公安机关办理行政案件程序规定": 12,
+      "公安机关内部执法监督工作规定": 3,
+      "道路交通安全违法行为处理程序规定": 18,
+      "建设工程勘察设计资质管理规定": 3,
+      "普通高等学校学生管理规定": 13,
+      "闲置土地处置办法": 3,
+      "工伤认定办法": 9,
+      "土地权属争议调查处理办法": 3,
+      "招标拍卖挂牌出让国有建设用地使用权规定": 3,
+      "医疗广告管理办法": 3,
+      "市政公用事业特许经营管理办法": 11,
+      "农村土地承包经营权证管理办法": 6,
+      "基层法律服务所管理办法": 6,
+      "民办非企业单位登记暂行办法": 2,
+      "出版管理行政处罚实施办法": 3,
+      "卫生行政处罚程序": 3,
+      "林木林地权属争议处理办法": 9,
+      "医疗机构管理条例实施细则": 6,
+      "卫星电视广播地面接收设施管理规定实施细则": 3
+    },
+    "yuki_rows_in_instruction_named_family": 3,
+    "record_id_collisions_against_formal_raw": 0,
+    "self_duplicate_record_ids": 0,
+    "article_key_collisions_against_formal_raw": 62,
+    "article_key_collisions_against_formal_eligible": 0,
+    "normalized_same_text_collisions_against_formal_raw": 0,
+    "virtual_merged_raw_count_if_unique_id": 31147,
+    "virtual_merged_admitted_if_unique_id": 23784,
+    "owner_approval_required": true
+  },
+  "frozen_coverage_by_actual_reference_matching": {
+    "common_r5_map": {
+      "raw_default": {
+        "gold": {
+          "present": 31,
+          "total": 55
+        },
+        "independent": {
+          "present": 69,
+          "total": 108
+        }
+      },
+      "raw_after_ccl_separation": {
+        "gold": {
+          "present": 31,
+          "total": 55
+        },
+        "independent": {
+          "present": 67,
+          "total": 108
+        }
+      },
+      "eligible_default": {
+        "gold": {
+          "present": 30,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      },
+      "eligible_after_ccl_separation": {
+        "gold": {
+          "present": 30,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      },
+      "eligible_r5": {
+        "gold": {
+          "present": 46,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      },
+      "eligible_virtual_merge_yuki": {
+        "gold": {
+          "present": 46,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      }
+    },
+    "formal_map": {
+      "raw_default": {
+        "gold": {
+          "present": 31,
+          "total": 55
+        },
+        "independent": {
+          "present": 69,
+          "total": 108
+        }
+      },
+      "raw_after_ccl_separation": {
+        "gold": {
+          "present": 31,
+          "total": 55
+        },
+        "independent": {
+          "present": 67,
+          "total": 108
+        }
+      },
+      "eligible_default": {
+        "gold": {
+          "present": 30,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      },
+      "eligible_after_ccl_separation": {
+        "gold": {
+          "present": 30,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      },
+      "eligible_r5": {
+        "gold": {
+          "present": 46,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      },
+      "eligible_virtual_merge_yuki": {
+        "gold": {
+          "present": 46,
+          "total": 55
+        },
+        "independent": {
+          "present": 66,
+          "total": 108
+        }
+      }
+    }
+  },
+  "reproduction_python_source": "\"\"\"Local W49 corpus accounting. No index is opened or modified.\"\"\"\nfrom collections import Counter\nfrom datetime import datetime\nfrom hashlib import file_digest, sha256\nimport json\nfrom pathlib import Path\nimport re\nimport sys\nimport unicodedata\n\nroot = Path.cwd().resolve()\nsys.path.insert(0, str(root))\nfrom scripts import w28_retrieval_gate as gate\nfrom scripts.w30_independent_eval import load_frozen\nfrom scripts.w31_ranking_bench import CMAP, FREEZE, LAWS\nfrom src.rag import index\nfrom src.rag.citation import DEFAULT_CITATION_MAP, family_key, load_citation_map\n\nDEFAULT = root / \"data/processed/laws.jsonl\"\nORIGINAL_EXPORT = root / \"data/raw/regulations/flk_20261110/articles.jsonl\"\n\n\ndef read(path):\n    with path.open(encoding=\"utf-8\") as stream:\n        return [json.loads(line) for line in stream if line.strip()]\n\n\ndef digest(path):\n    with path.open(\"rb\") as stream:\n        return file_digest(stream, \"sha256\").hexdigest()\n\n\ndef dataset(record):\n    return record.get(\"source\", {}).get(\"dataset\")\n\n\ndef cite(record):\n    return [(value[\"law_title\"], value[\"article_number\"]) for value in record.get(\"law_ref\", [])]\n\n\ndef family(record):\n    meta = record.get(\"law_metadata\") or {}\n    refs = cite(record)\n    return family_key(meta.get(\"law_name\") or (refs[0][0] if refs else \"\"))\n\n\ndef eligible(records):\n    return [record for record in records if index.eligible_law(record, gate.AS_OF)[0]]\n\n\ndef atoms(records, aliases):\n    return {gate.legal_key(title, number, aliases) for record in records for title, number in cite(record)}\n\n\ndef normalized_text(value):\n    return re.sub(r\"\\s+\", \"\", unicodedata.normalize(\"NFKC\", value.strip()))\n\n\ndef text_atoms(record, aliases):\n    text_hash = sha256(normalized_text(record[\"text\"]).encode()).hexdigest()\n    return {(*gate.legal_key(title, num, aliases), text_hash) for title, num in cite(record)}\n\n\ndef row_digest(row):\n    return sha256(index._json(row).encode()).hexdigest()\n\n\ndef coverage(input_pairs, available, aliases):\n    expected = [gate.legal_key(row[\"law_title\"], row[\"article_number\"], aliases) for row in input_pairs]\n    return {\"present\": sum(key in available for key in expected), \"total\": len(expected)}\n\n\ndef footprint(records):\n    return dict(Counter(dataset(row) for row in records))\n\n\ndef distribution(rows, field):\n    return dict(sorted(Counter((r.get(\"law_metadata\") or {}).get(field) or \"缺失\" for r in rows).items()))\n\n\nstarted = datetime.now().astimezone().isoformat(timespec=\"seconds\")\nbefore = {path.relative_to(root).as_posix(): digest(path) for path in (DEFAULT, LAWS, ORIGINAL_EXPORT, FREEZE,\n          gate.EVIDENCE / \"alias_map.json\", gate.EVIDENCE / \"gold.json\", CMAP, DEFAULT_CITATION_MAP)}\n\nbase_aliases, _ = gate.load_aliases(gate.EVIDENCE / \"alias_map.json\")\nr5_aliases = load_citation_map(CMAP)[0].article_aliases(base_aliases)\nformal_aliases = load_citation_map(DEFAULT_CITATION_MAP)[0].article_aliases(base_aliases)\ngold = gate.validated_gold(gate.EVIDENCE / \"gold.json\")\n_, independence = load_frozen(FREEZE)\ntargets = {\"gold\": [item for sample in gold[\"samples\"] for item in sample[\"expected\"]],\n           \"independent\": [case[\"expected\"] for case in independence]}\n\ndefault, r5 = read(DEFAULT), read(LAWS)\ndefault_admitted, r5_admitted = eligible(default), eligible(r5)\nselected = {row[\"record_id\"]: row_digest(row) for row in default_admitted}\nselection = index._selection(DEFAULT, gate.AS_OF)\nassert selected == selection[\"record_hashes\"]\nccl = [row for row in default if (dataset(row) or \"\").lower() == \"ccl-drr\"]\nwithout_ccl = [row for row in default if (dataset(row) or \"\").lower() != \"ccl-drr\"]\nwithout_admitted = eligible(without_ccl)\nremoved_hashes = {row[\"record_id\"]: row_digest(row) for row in without_admitted}\nassert removed_hashes == selected\n\nhistorical = [row for row in default if index.eligible_law(row, gate.AS_OF)[1] == \"noncurrent_status:已被修改\"]\naffected = Counter(family(row) for row in historical)\nassert affected\nraw_columns = sorted({key for row in historical for key in row[\"law_metadata\"]})\nnew = [row for row in r5 if dataset(row) == \"yuki-regulations\"]\nnew_admitted = eligible(new)\nr5_china = {row[\"record_id\"]: row_digest(row) for row in r5_admitted if dataset(row) == \"china-law-mcp\"}\nraw_ids = {row[\"record_id\"] for row in default}\nid_collision = sum(row[\"record_id\"] in raw_ids for row in new)\nself_ids = len(new) - len({row[\"record_id\"] for row in new})\nraw_keys, eligible_keys = atoms(default, r5_aliases), atoms(default_admitted, r5_aliases)\nraw_text_keys = set().union(*(text_atoms(row, r5_aliases) for row in default))\nkey_collision = sum(bool(atoms([row], r5_aliases) & raw_keys) for row in new)\neligible_collision = sum(bool(atoms([row], r5_aliases) & eligible_keys) for row in new)\ntext_collision = sum(bool(text_atoms(row, r5_aliases) & raw_text_keys) for row in new)\nassert len({row[\"record_id\"] for row in default}) == len(default)\ncovered = {}\nfor label, alias_set in ((\"common_r5_map\", r5_aliases), (\"formal_map\", formal_aliases)):\n    sets = {\"raw_default\": default, \"raw_after_ccl_separation\": without_ccl,\n        \"eligible_default\": default_admitted, \"eligible_after_ccl_separation\": without_admitted,\n        \"eligible_r5\": r5_admitted, \"eligible_virtual_merge_yuki\": default_admitted + new_admitted}\n    covered[label] = {case: {name: coverage(pairs, atoms(records, alias_set), alias_set) for name, pairs in targets.items()}\n                      for case, records in sets.items()}\n\nbounds = {}\nhistorical_titles = {family_key(title) for record in historical for title, _ in cite(record)} | set(affected)\nfor name, pairs in targets.items():\n    missing = [pair for pair in pairs if gate.legal_key(pair[\"law_title\"], pair[\"article_number\"], r5_aliases) not in eligible_keys]\n    direct = sum(family_key(pair[\"law_title\"]) in historical_titles for pair in missing)\n    missing_families = Counter(family_key(pair[\"law_title\"]) for pair in missing)\n    bounds[name] = {\n        \"missing_expected_pairs\": len(missing), \"missing_pairs_in_same_named_families\": direct,\n        \"conditional_added_coverage_interval_same_families\": [0, direct],\n        \"missing_expected_families\": dict(sorted(missing_families.items())),\n        \"unverified_cross_title_successors\": True,\n    }\n\nfocus = \"最高人民法院关于审理人身损害赔偿案件适用法律若干问题的解释\"\neffective = {\n    \"schema_columns\": raw_columns,\n    \"modification_timestamp_present\": any(any(k in row[\"law_metadata\"] for k in (\n        \"amendment_date\", \"modified_at\", \"modification_date\", \"amended_at\", \"modified_date\")) for row in historical),\n    \"version_date_distribution\": distribution(historical, \"version_date\"),\n    \"publication_date_distribution\": distribution(historical, \"publish_date\"),\n    \"effective_date_distribution\": distribution(historical, \"effective_date\"),\n}\nresult = {\n    \"run_at\": started, \"as_of\": gate.AS_OF,\n    \"command\": [sys.executable, \"-B\", str(Path(__file__).resolve())],\n    \"cwd\": str(root), \"probe_source_sha256\": digest(Path(__file__)),\n    \"provenance\": {\n        \"scope\": \"Every numeric observation and bound in this file was produced by the command and edition/date above.\",\n        \"inputs_sha256\": before,\n        \"input_files_unchanged\": all(digest(root / path) == sha for path, sha in before.items()),\n        \"index_opened\": False, \"external_requests\": 0,\n    },\n    \"population\": {\n        \"formal_sources\": footprint(default), \"formal_input\": len(default),\n        \"formal_admitted\": len(default_admitted), \"formal_excluded\": selection[\"excluded_count\"],\n        \"formal_exclusion_reasons\": selection[\"exclusion_counts\"], \"r5_sources\": footprint(r5),\n        \"r5_input\": len(r5), \"r5_admitted\": len(r5_admitted),\n        \"r5_china_exact_record_map_equals_formal_admitted\": r5_china == selected,\n    },\n    \"task_3_1\": {\"ccl_rows\": len(ccl), \"ccl_admitted\": len(eligible(ccl)), \"after_split_input\": len(without_ccl),\n                 \"after_split_admitted\": len(without_admitted), \"eligible_records_and_hashes_identical\": removed_hashes == selected,\n                 \"eligible_sha256_from_current_project\": selection[\"eligible_sha256\"], \"owner_approval_required\": True},\n    \"task_3_2\": {\"modified_rows\": len(historical), \"families\": [dict(name=f, rows=n) for f, n in affected.most_common()],\n                 \"date_fields\": effective, \"upper_bound_under_same_family_assumption\": bounds,\n                 \"official_local_export_sample_columns\": sorted(read(ORIGINAL_EXPORT)[0]), \"owner_approval_required\": True},\n    \"task_3_3\": {\"yuki_rows\": len(new), \"yuki_admitted\": len(new_admitted), \"yuki_source_families\": dict(Counter(family(row) for row in new)),\n                 \"yuki_rows_in_instruction_named_family\": sum(family(row) == family_key(focus) for row in new),\n                 \"record_id_collisions_against_formal_raw\": id_collision, \"self_duplicate_record_ids\": self_ids,\n                 \"article_key_collisions_against_formal_raw\": key_collision,\n                 \"article_key_collisions_against_formal_eligible\": eligible_collision,\n                 \"normalized_same_text_collisions_against_formal_raw\": text_collision,\n                 \"virtual_merged_raw_count_if_unique_id\": len(default) + len(new) if id_collision == self_ids == 0 else None,\n                 \"virtual_merged_admitted_if_unique_id\": len(default_admitted) + len(new_admitted) if not id_collision and not self_ids else None,\n                 \"owner_approval_required\": True},\n    \"frozen_coverage_by_actual_reference_matching\": covered,\n}\nresult[\"reproduction_python_source\"] = Path(__file__).read_text(encoding=\"utf-8\")\nout = Path(sys.argv[1])\nwith out.open(\"x\", encoding=\"utf-8\", newline=\"\\n\") as stream:\n    json.dump(result, stream, indent=2, ensure_ascii=False)\n    stream.write(\"\\n\")\nprint(json.dumps({label: result[label] for label in (\"population\", \"task_3_1\", \"task_3_3\", \"frozen_coverage_by_actual_reference_matching\")},\n                 ensure_ascii=False), flush=True)\n"
+}
