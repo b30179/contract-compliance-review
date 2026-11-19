@@ -1,0 +1,253 @@
+{
+  "recorded_at": "2026-11-19T23:16:13.133241+08:00",
+  "items": [
+    {
+      "number": 1,
+      "title": "未判定与低风险",
+      "status": "通过",
+      "observation": "`risk_score=null`，3 条均为未判定，页面和两份导出一致。`src/ui/app.py:81`、`src/agents/report_generator.py:40`",
+      "suggestion": "继续在图表和分母中独立计入未判定。",
+      "evidence": [
+        {
+          "file": "src/ui/app.py",
+          "line": 81,
+          "sha256": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502"
+        },
+        {
+          "file": "src/agents/report_generator.py",
+          "line": 40,
+          "sha256": "d3f9047ab418e9dc1b0938873aae853e62a45a92e2a7d4dd40f25da4fa2804a6"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "规则命中与风险",
+      "status": "通过",
+      "observation": "页面说明规则指数不是违法概率，报告把等级标为规则信号。`src/ui/app.py:111`、`src/agents/report_generator.py:162`",
+      "suggestion": "保留规则优先复核与模型独立建议。",
+      "evidence": [
+        {
+          "file": "src/ui/app.py",
+          "line": 111,
+          "sha256": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502"
+        },
+        {
+          "file": "src/agents/report_generator.py",
+          "line": 162,
+          "sha256": "d3f9047ab418e9dc1b0938873aae853e62a45a92e2a7d4dd40f25da4fa2804a6"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "法条候选与适用",
+      "status": "通过",
+      "observation": "实际 HTML 确认候选法条需人工核对适用性，Markdown 标记 `candidate_only`。`scripts/w28_html_report.py:191`、`src/agents/report_generator.py:141`",
+      "suggestion": "保留出处、时效与适用边界。",
+      "evidence": [
+        {
+          "file": "scripts/w28_html_report.py",
+          "line": 191,
+          "sha256": "ab24e66c71a62fff5e556a1a2cf439921bbc41f4c10161b42396ffc04fc243b3"
+        },
+        {
+          "file": "src/agents/report_generator.py",
+          "line": 141,
+          "sha256": "d3f9047ab418e9dc1b0938873aae853e62a45a92e2a7d4dd40f25da4fa2804a6"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "确定性场景的呈现",
+      "status": "通过",
+      "observation": "实测采购、`text_evidence_v1`，未以 LLM 分类结果呈现。`src/agents/scenario.py:8`、`src/ui/workspace.py:491`",
+      "suggestion": "独立展示登记类型与规则路由。按学院要求补验真正的 LLM 分类。",
+      "evidence": [
+        {
+          "file": "src/agents/scenario.py",
+          "line": 8,
+          "sha256": "d712b62123740a5e0609d038da876fb603b9526f139004f29535530d5a07dfcb"
+        },
+        {
+          "file": "src/ui/workspace.py",
+          "line": 491,
+          "sha256": "102e1e6b0b28d000381a8f7a1641736f3eb5a120e2e197f091d1afaa4191072a"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "方向模型触发",
+      "status": "通过",
+      "observation": "产品普通方向入口只读候选与缓存，默认无 transport。实测 18 对均为 `cache_miss`，0 次调用。`src/services/workspace.py:176`、`src/services/direction.py:395`",
+      "suggestion": "保持方向回放与可选通用模型审查分开。",
+      "evidence": [
+        {
+          "file": "src/services/workspace.py",
+          "line": 176,
+          "sha256": "189f7aa634c0665fbd439f1dafca512af993a7a0855df65b1b1604f131a79242"
+        },
+        {
+          "file": "src/services/direction.py",
+          "line": 395,
+          "sha256": "299036757b778ae11b70f45d2ffb25431446e94d6bbabb92bfd546f176f70e00"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "不确定输出",
+      "status": "通过",
+      "observation": "方向返回保留回退值，页面与方向 HTML 共用渲染，标准审查报告保留风险未判定。`src/ui/direction.py:5`、`src/ui/direction.py:29`",
+      "suggestion": "展示回退数，并保留人工核对提示。",
+      "evidence": [
+        {
+          "file": "src/ui/direction.py",
+          "line": 5,
+          "sha256": "a20e8ff8b3bd283e584d80bd2a9ac8f2d151582f612e26c7d0e40a9f7cfd5e58"
+        },
+        {
+          "file": "src/ui/direction.py",
+          "line": 29,
+          "sha256": "a20e8ff8b3bd283e584d80bd2a9ac8f2d151582f612e26c7d0e40a9f7cfd5e58"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "匿名与账户作用域",
+      "status": "通过",
+      "observation": "实测所有者 200、第二账户跨读 404，干净副本多登录态另验。过滤同时使用归属类型和归属 ID。`src/services/workspace.py:54`、`src/persistence/repository.py:62`、`src/persistence/repository.py:230`",
+      "suggestion": "继续覆盖游客与多账号隔离。",
+      "evidence": [
+        {
+          "file": "src/services/workspace.py",
+          "line": 54,
+          "sha256": "189f7aa634c0665fbd439f1dafca512af993a7a0855df65b1b1604f131a79242"
+        },
+        {
+          "file": "src/persistence/repository.py",
+          "line": 62,
+          "sha256": "dc377db2c97a3b3f88fc63083a9b0f3eb2c531c707966c94eedeb4ac76c49a69"
+        },
+        {
+          "file": "src/persistence/repository.py",
+          "line": 230,
+          "sha256": "dc377db2c97a3b3f88fc63083a9b0f3eb2c531c707966c94eedeb4ac76c49a69"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "提醒重复及漏报",
+      "status": "不通过",
+      "observation": "同义务重跑零新增，重复人工保存写入另一义务。服务停止期间不调度，跨窗口实测未覆盖。`src/persistence/models.py:114`、`src/persistence/repository.py:358`、`src/notify/service.py:183`",
+      "suggestion": "对重复保存实施幂等，单独验收停机补检和各窗口。",
+      "evidence": [
+        {
+          "file": "src/persistence/models.py",
+          "line": 114,
+          "sha256": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c"
+        },
+        {
+          "file": "src/persistence/repository.py",
+          "line": 358,
+          "sha256": "dc377db2c97a3b3f88fc63083a9b0f3eb2c531c707966c94eedeb4ac76c49a69"
+        },
+        {
+          "file": "src/notify/service.py",
+          "line": 183,
+          "sha256": "d46cf85bd400a753bc2823aa0daa6da59f48dd0d1b3071043fbdb408a9b03688"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "比较方向性",
+      "status": "通过",
+      "observation": "正向新增 1、删除 0、修改 1，反向新增 0、删除 1、修改 1，同方向复算一致。`src/version_diff/service.py:180`、`src/ui/workspace.py:726`",
+      "suggestion": "持久化时保留左右版本标识与计算时间。",
+      "evidence": [
+        {
+          "file": "src/version_diff/service.py",
+          "line": 180,
+          "sha256": "880b5773227f503e704750dd8ac299552c02956db6b1eaf66224379c23f9f9e6"
+        },
+        {
+          "file": "src/ui/workspace.py",
+          "line": 726,
+          "sha256": "102e1e6b0b28d000381a8f7a1641736f3eb5a120e2e197f091d1afaa4191072a"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "人工意见与模型分离",
+      "status": "待确认",
+      "observation": "现有版本人工标注与模型采纳各有独立台账。审查 finding 尚无人工写入口和状态，无法验证该对象的分离存储。`src/services/human_review.py:110`、`src/ui/human_review.py:15`、`src/persistence/models.py:64`",
+      "suggestion": "给 finding 保存独立人工状态、操作者和意见，保留模型原值。",
+      "evidence": [
+        {
+          "file": "src/services/human_review.py",
+          "line": 110,
+          "sha256": "bb988d1edf549d70251716bfc90c3813cf6017445dea9c3e0a086f995f93cc2a"
+        },
+        {
+          "file": "src/ui/human_review.py",
+          "line": 15,
+          "sha256": "cc92f72fa1e8c1a57965ba1ce5889a234609e58e98a61a8b65519ceeacc045f1"
+        },
+        {
+          "file": "src/persistence/models.py",
+          "line": 64,
+          "sha256": "e62ed0d7f63a93b537ce8ebb2338dbe8b591c2525fe118da30b69d688c72a30c"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "协作共享边界",
+      "status": "通过",
+      "observation": "两账号各自审查同一原件，归属和通知独立。协作页读取当前身份的多 Agent 执行结果。`src/ui/workspace.py:581`、`src/services/workspace.py:158`",
+      "suggestion": "演示明确当前是代理协作，另行定义需要共享时的授权与撤销。",
+      "evidence": [
+        {
+          "file": "src/ui/workspace.py",
+          "line": 581,
+          "sha256": "102e1e6b0b28d000381a8f7a1641736f3eb5a120e2e197f091d1afaa4191072a"
+        },
+        {
+          "file": "src/services/workspace.py",
+          "line": 158,
+          "sha256": "189f7aa634c0665fbd439f1dafca512af993a7a0855df65b1b1604f131a79242"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "故障可观测",
+      "status": "通过",
+      "observation": "注入抽取节点失败的现有专项测试 1 项现场通过，错误节点有 stage 和 error，界面明确提示未完成阶段。`tests/test_w10_replay.py:62`、`src/agents/supervisor.py:39`、`src/ui/app.py:102`",
+      "suggestion": "继续逐节点验证页面与故障报告一致。",
+      "evidence": [
+        {
+          "file": "tests/test_w10_replay.py",
+          "line": 62,
+          "sha256": "bc9f03b903675cf3fc7130a0e774a152b26511ddd63ad84dff36f1769f3c6848"
+        },
+        {
+          "file": "src/agents/supervisor.py",
+          "line": 39,
+          "sha256": "39883b5b993f55627aa6150fccb11732f9589b9f4f129b1d8265fa2c76084a8c"
+        },
+        {
+          "file": "src/ui/app.py",
+          "line": 102,
+          "sha256": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502"
+        }
+      ]
+    }
+  ]
+}

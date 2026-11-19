@@ -1,0 +1,79 @@
+{
+  "gold": {
+    "as_of": "2026-11-01",
+    "mode": "prior_law",
+    "coverage": {
+      "expected_articles_total": 55,
+      "expected_articles_in_corpus": 46,
+      "expected_articles_missing": 9,
+      "coverage_rate": 0.8363636363636363
+    },
+    "recall": {
+      "judged_pairs": 46,
+      "hit_at_1": 16,
+      "hit_at_3": 22,
+      "hit_at_5": 22,
+      "hit_at_10": 24,
+      "recall_at_1": 0.34782608695652173,
+      "recall_at_3": 0.4782608695652174,
+      "recall_at_5": 0.4782608695652174,
+      "recall_at_10": 0.5217391304347826,
+      "mrr": 0.4157608695652173,
+      "production_top_k": 3,
+      "production_hit_at_3": 22,
+      "production_recall_at_3": 0.4782608695652174
+    },
+    "seconds": 72.582,
+    "sources": {
+      "src/rag/index.py": "6c023c41a4c678fb6cdee003d3e81dbdb1140782daeb56d55fb7d7d3ffca22ac",
+      "src/rag/ranking.py": "eb856a4d57f4162a933c568cbc1ca0daeed6b22dbc0383f6d316f599d4577d3e",
+      "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+      "scripts/w31_ranking_bench.py": "39fb03635ea0498b8d8f731891a2d8ce0e6f48b38f96c7a03a4e5c96ad5b9ba5",
+      "scripts/w30_independent_eval.py": "53a97d42bd71b608ebe316092c12cbac8b2608468cee13e27c87a2efff43c684",
+      "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c",
+      "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757"
+    },
+    "accepted": true
+  },
+  "independent": {
+    "as_of": "2026-11-01",
+    "mode": "prior_law",
+    "coverage": {
+      "expected_articles_total": 108,
+      "expected_articles_in_corpus": 66,
+      "expected_articles_missing": 42,
+      "coverage_rate": 0.6111111111111112
+    },
+    "recall": {
+      "judged_pairs": 66,
+      "hit_at_1": 55,
+      "hit_at_3": 62,
+      "hit_at_5": 63,
+      "hit_at_10": 63,
+      "recall_at_1": 0.8333333333333334,
+      "recall_at_3": 0.9393939393939394,
+      "recall_at_5": 0.9545454545454546,
+      "recall_at_10": 0.9545454545454546,
+      "mrr": 0.8868686868686869,
+      "production_top_k": 3,
+      "production_hit_at_3": 62,
+      "production_recall_at_3": 0.9393939393939394
+    },
+    "seconds": 79.434,
+    "sources": {
+      "src/rag/index.py": "6c023c41a4c678fb6cdee003d3e81dbdb1140782daeb56d55fb7d7d3ffca22ac",
+      "src/rag/ranking.py": "eb856a4d57f4162a933c568cbc1ca0daeed6b22dbc0383f6d316f599d4577d3e",
+      "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+      "scripts/w31_ranking_bench.py": "39fb03635ea0498b8d8f731891a2d8ce0e6f48b38f96c7a03a4e5c96ad5b9ba5",
+      "scripts/w30_independent_eval.py": "53a97d42bd71b608ebe316092c12cbac8b2608468cee13e27c87a2efff43c684",
+      "scripts/w28_retrieval_gate.py": "509682c52bfd39c44c12848ad3dee78be2171d837652bdc06662cc8b4f4ad81c",
+      "src/rag/citation.py": "0b2320182d20a586a358088a9f24fd9eb663fad270a09891dc5a4d3c843af757"
+    },
+    "accepted": true
+  },
+  "scope": "This run remeasured the frozen sets on the physical r5 working copy, prior_law, no formal activation.",
+  "commands": [
+    ".venv\\Scripts\\python.exe -B scripts/w31_ranking_bench.py --dataset gold --mode prior_law --out docs/reports/evidence/W31/w50-gold",
+    ".venv\\Scripts\\python.exe -B scripts/w31_ranking_bench.py --dataset independent --mode prior_law --gold-receipt docs/reports/evidence/W31/w50-gold/checks.json --out docs/reports/evidence/W31/w50-independent"
+  ]
+}

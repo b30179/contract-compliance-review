@@ -1,0 +1,93 @@
+{
+  "before": {
+    "number_gate": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ],
+      "cwd": "D:\\ZM\\codex-w50-ill_ut94\\baseline",
+      "at": "2026-11-19T22:48:51.469435+08:00",
+      "seconds": 0.828,
+      "exit_code": 0,
+      "log_sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+      "counts": {
+        "matches": 41,
+        "mismatches": 0,
+        "withdrawn_count": 2,
+        "total": 43
+      }
+    },
+    "pytest": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "cwd": "D:\\ZM\\codex-w50-ill_ut94\\baseline",
+      "at": "2026-11-19T22:48:52.298935+08:00",
+      "seconds": 837.484,
+      "exit_code": 0,
+      "log_sha256": "a5e465232f6ee90022e18cd419495af40bd7b1c22cc34845dae93216ad1ce150",
+      "summary": "1499 passed, 268 subtests passed in 827.50s (0:13:47)",
+      "passed": 1499,
+      "subtests": 268,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "after": {
+    "number_gate": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ],
+      "cwd": "D:\\ZM\\codex-w50-ill_ut94\\baseline",
+      "at": "2026-11-19T23:03:28.390632+08:00",
+      "seconds": 0.75,
+      "exit_code": 0,
+      "log_sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+      "counts": {
+        "matches": 41,
+        "mismatches": 0,
+        "withdrawn_count": 2,
+        "total": 43
+      }
+    },
+    "pytest": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "cwd": "D:\\ZM\\codex-w50-ill_ut94\\baseline",
+      "at": "2026-11-19T23:03:29.154485+08:00",
+      "seconds": 625.157,
+      "exit_code": 0,
+      "log_sha256": "d0f357c45253972effdf9831e82c5dba01a400a5116b258ce03275ef29fb2126",
+      "summary": "1505 passed, 268 subtests passed in 616.59s (0:10:16)",
+      "passed": 1505,
+      "subtests": 268,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "delta": {
+    "passed": 6,
+    "subtests": 0,
+    "failed": 0
+  }
+}

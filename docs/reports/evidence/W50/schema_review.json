@@ -1,0 +1,1655 @@
+{
+  "schema": "contract_review_e2e_b1543dbae1f863c5",
+  "mysql_version": "9.5.0",
+  "information_schema": {
+    "tables": {
+      "sql": "SELECT TABLE_NAME, ENGINE, TABLE_COLLATION FROM information_schema.TABLES WHERE TABLE_SCHEMA=%s ORDER BY TABLE_NAME",
+      "params": [
+        "contract_review_e2e_b1543dbae1f863c5"
+      ],
+      "rows": [
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "schema_migrations",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        },
+        {
+          "TABLE_NAME": "users",
+          "ENGINE": "InnoDB",
+          "TABLE_COLLATION": "utf8mb4_0900_ai_ci"
+        }
+      ]
+    },
+    "columns": {
+      "sql": "SELECT TABLE_NAME, ORDINAL_POSITION, COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT, EXTRA\n        FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=%s ORDER BY TABLE_NAME, ORDINAL_POSITION",
+      "params": [
+        "contract_review_e2e_b1543dbae1f863c5"
+      ],
+      "rows": [
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "user_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "credentials_version",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "expires_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "revoked_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "token_hash",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "user_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "purpose",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "session_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "email_snapshot",
+          "COLUMN_TYPE": "varchar(254)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "credentials_version",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "expires_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_NAME": "consumed_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_NAME": "replacement_hash",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_NAME": "delivery_status",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "user_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "verified_email",
+          "COLUMN_TYPE": "varchar(254)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "email_verified_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "credentials_version",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "updated_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "owner_kind",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "owner_id",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "title",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "contract_type",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "type_method",
+          "COLUMN_TYPE": "varchar(100)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "input_sha256",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_NAME": "updated_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_NAME": "archived_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "obligation_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "revision",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "threshold",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "channel",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "status",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "message",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "obligation_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "revision",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "actor_kind",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "actor_id",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "changed_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "before_json",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "after_json",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "contract_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "content",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "due_date",
+          "COLUMN_TYPE": "date",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "source_kind",
+          "COLUMN_TYPE": "varchar(24)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "source_note",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "status",
+          "COLUMN_TYPE": "varchar(20)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "revision",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_NAME": "updated_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "review_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "clause_index",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "origin",
+          "COLUMN_TYPE": "varchar(16)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "clause_type",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "risk_level",
+          "COLUMN_TYPE": "varchar(16)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "text",
+          "COLUMN_TYPE": "longtext",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "start_offset",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_NAME": "end_offset",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_NAME": "detail_json",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "contract_id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "review_sequence",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "filename",
+          "COLUMN_TYPE": "varchar(255)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 5,
+          "COLUMN_NAME": "input_sha256",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 6,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 7,
+          "COLUMN_NAME": "mode",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 8,
+          "COLUMN_NAME": "status",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 9,
+          "COLUMN_NAME": "elapsed_seconds",
+          "COLUMN_TYPE": "float",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 10,
+          "COLUMN_NAME": "result_json",
+          "COLUMN_TYPE": "json",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 11,
+          "COLUMN_NAME": "result_sha256",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 12,
+          "COLUMN_NAME": "source_folder",
+          "COLUMN_TYPE": "varchar(1024)",
+          "IS_NULLABLE": "YES",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "ORDINAL_POSITION": 13,
+          "COLUMN_NAME": "imported_legacy",
+          "COLUMN_TYPE": "tinyint(1)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "schema_migrations",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "version",
+          "COLUMN_TYPE": "int",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": "auto_increment"
+        },
+        {
+          "TABLE_NAME": "schema_migrations",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "checksum",
+          "COLUMN_TYPE": "varchar(64)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "schema_migrations",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "applied_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "users",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "COLUMN_TYPE": "varchar(36)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "users",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "email",
+          "COLUMN_TYPE": "varchar(254)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "users",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "password_hash",
+          "COLUMN_TYPE": "text",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        },
+        {
+          "TABLE_NAME": "users",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "created_at_utc",
+          "COLUMN_TYPE": "varchar(40)",
+          "IS_NULLABLE": "NO",
+          "COLUMN_DEFAULT": null,
+          "EXTRA": ""
+        }
+      ]
+    },
+    "constraints": {
+      "sql": "SELECT c.TABLE_NAME, c.CONSTRAINT_NAME, c.CONSTRAINT_TYPE, k.ORDINAL_POSITION,\n        k.COLUMN_NAME, k.REFERENCED_TABLE_NAME, k.REFERENCED_COLUMN_NAME, r.UPDATE_RULE, r.DELETE_RULE\n        FROM information_schema.TABLE_CONSTRAINTS c\n        LEFT JOIN information_schema.KEY_COLUMN_USAGE k\n          ON k.CONSTRAINT_SCHEMA=c.CONSTRAINT_SCHEMA AND k.TABLE_NAME=c.TABLE_NAME AND k.CONSTRAINT_NAME=c.CONSTRAINT_NAME\n        LEFT JOIN information_schema.REFERENTIAL_CONSTRAINTS r\n          ON r.CONSTRAINT_SCHEMA=c.CONSTRAINT_SCHEMA AND r.TABLE_NAME=c.TABLE_NAME AND r.CONSTRAINT_NAME=c.CONSTRAINT_NAME\n        WHERE c.TABLE_SCHEMA=%s ORDER BY c.TABLE_NAME,c.CONSTRAINT_NAME,k.ORDINAL_POSITION",
+      "params": [
+        "contract_review_e2e_b1543dbae1f863c5"
+      ],
+      "rows": [
+        {
+          "TABLE_NAME": "auth_sessions",
+          "CONSTRAINT_NAME": "auth_sessions_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "user_id",
+          "REFERENCED_TABLE_NAME": "users",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "CONSTRAINT_NAME": "auth_tokens_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "user_id",
+          "REFERENCED_TABLE_NAME": "users",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "CONSTRAINT_NAME": "auth_tokens_ibfk_2",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "session_id",
+          "REFERENCED_TABLE_NAME": "auth_sessions",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "token_hash",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "CONSTRAINT_NAME": "auth_user_state_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "user_id",
+          "REFERENCED_TABLE_NAME": "users",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "user_id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "CONSTRAINT_NAME": "notifications_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "obligation_id",
+          "REFERENCED_TABLE_NAME": "obligations",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "CONSTRAINT_NAME": "uq_notice_once",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "obligation_id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "CONSTRAINT_NAME": "uq_notice_once",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "revision",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "CONSTRAINT_NAME": "uq_notice_once",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 3,
+          "COLUMN_NAME": "threshold",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "CONSTRAINT_NAME": "uq_notice_once",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 4,
+          "COLUMN_NAME": "channel",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "CONSTRAINT_NAME": "obligation_audits_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "obligation_id",
+          "REFERENCED_TABLE_NAME": "obligations",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "CONSTRAINT_NAME": "obligations_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "contract_id",
+          "REFERENCED_TABLE_NAME": "contracts",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "CONSTRAINT_NAME": "review_findings_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "review_id",
+          "REFERENCED_TABLE_NAME": "reviews",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "CONSTRAINT_NAME": "reviews_ibfk_1",
+          "CONSTRAINT_TYPE": "FOREIGN KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "contract_id",
+          "REFERENCED_TABLE_NAME": "contracts",
+          "REFERENCED_COLUMN_NAME": "id",
+          "UPDATE_RULE": "NO ACTION",
+          "DELETE_RULE": "NO ACTION"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "CONSTRAINT_NAME": "uq_review_sequence",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "contract_id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "CONSTRAINT_NAME": "uq_review_sequence",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 2,
+          "COLUMN_NAME": "review_sequence",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "schema_migrations",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "version",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "users",
+          "CONSTRAINT_NAME": "email",
+          "CONSTRAINT_TYPE": "UNIQUE",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "email",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        },
+        {
+          "TABLE_NAME": "users",
+          "CONSTRAINT_NAME": "PRIMARY",
+          "CONSTRAINT_TYPE": "PRIMARY KEY",
+          "ORDINAL_POSITION": 1,
+          "COLUMN_NAME": "id",
+          "REFERENCED_TABLE_NAME": null,
+          "REFERENCED_COLUMN_NAME": null,
+          "UPDATE_RULE": null,
+          "DELETE_RULE": null
+        }
+      ]
+    },
+    "indexes": {
+      "sql": "SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE, SEQ_IN_INDEX, COLUMN_NAME, INDEX_TYPE\n        FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=%s ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX",
+      "params": [
+        "contract_review_e2e_b1543dbae1f863c5"
+      ],
+      "rows": [
+        {
+          "TABLE_NAME": "auth_sessions",
+          "INDEX_NAME": "ix_auth_sessions_user_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "user_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_sessions",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "INDEX_NAME": "ix_auth_challenge_window",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "user_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "INDEX_NAME": "ix_auth_challenge_window",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "purpose",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "INDEX_NAME": "ix_auth_challenge_window",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 3,
+          "COLUMN_NAME": "created_at_utc",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "INDEX_NAME": "ix_auth_tokens_session_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "session_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "INDEX_NAME": "ix_auth_tokens_user_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "user_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_tokens",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "token_hash",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "auth_user_state",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "user_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "INDEX_NAME": "ix_contract_owner_input",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "owner_kind",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "INDEX_NAME": "ix_contract_owner_input",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "owner_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "INDEX_NAME": "ix_contract_owner_input",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 3,
+          "COLUMN_NAME": "input_sha256",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "contracts",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "INDEX_NAME": "ix_notifications_obligation_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "obligation_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "INDEX_NAME": "uq_notice_once",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "obligation_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "INDEX_NAME": "uq_notice_once",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "revision",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "INDEX_NAME": "uq_notice_once",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 3,
+          "COLUMN_NAME": "threshold",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "notifications",
+          "INDEX_NAME": "uq_notice_once",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 4,
+          "COLUMN_NAME": "channel",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "INDEX_NAME": "ix_obligation_audits_obligation_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "obligation_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "obligation_audits",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "INDEX_NAME": "ix_obligations_contract_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "contract_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "obligations",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "INDEX_NAME": "ix_review_findings_review_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "review_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "review_findings",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "INDEX_NAME": "ix_reviews_contract_id",
+          "NON_UNIQUE": 1,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "contract_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "INDEX_NAME": "uq_review_sequence",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "contract_id",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "reviews",
+          "INDEX_NAME": "uq_review_sequence",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 2,
+          "COLUMN_NAME": "review_sequence",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "schema_migrations",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "version",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "users",
+          "INDEX_NAME": "email",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "email",
+          "INDEX_TYPE": "BTREE"
+        },
+        {
+          "TABLE_NAME": "users",
+          "INDEX_NAME": "PRIMARY",
+          "NON_UNIQUE": 0,
+          "SEQ_IN_INDEX": 1,
+          "COLUMN_NAME": "id",
+          "INDEX_TYPE": "BTREE"
+        }
+      ]
+    }
+  },
+  "business_table_counts": {
+    "auth_sessions": 2,
+    "auth_tokens": 2,
+    "auth_user_state": 2,
+    "contracts": 2,
+    "notifications": 1,
+    "obligation_audits": 2,
+    "obligations": 2,
+    "review_findings": 10,
+    "reviews": 3,
+    "schema_migrations": 2,
+    "users": 2
+  },
+  "due_date_query": {
+    "sql": "EXPLAIN SELECT id FROM contract_review_e2e_b1543dbae1f863c5.obligations WHERE status=%s AND due_date BETWEEN %s AND %s",
+    "params": [
+      "open",
+      "2026-11-19",
+      "2027-02-17"
+    ],
+    "plan": [
+      {
+        "EXPLAIN": "-> Filter: ((contract_review_e2e_b1543dbae1f863c5.obligations.`status` = 'open') and (contract_review_e2e_b1543dbae1f863c5.obligations.due_date between '2026-11-19' and '2027-02-17'))  (cost=0.45 rows=1)\n    -> Table scan on obligations  (cost=0.45 rows=2)\n"
+      }
+    ]
+  },
+  "owner_query": {
+    "sql": "EXPLAIN SELECT id FROM contract_review_e2e_b1543dbae1f863c5.contracts WHERE owner_kind=%s AND owner_id=%s",
+    "params": [
+      "user",
+      "a9b2f87d-d5ef-4b81-99bf-91d4ee2f74fe"
+    ],
+    "plan": [
+      {
+        "EXPLAIN": "-> Covering index lookup on contracts using ix_contract_owner_input (owner_kind = 'user', owner_id = 'a9b2f87d-d5ef-4b81-99bf-91d4ee2f74fe')  (cost=0.35 rows=1)\n"
+      }
+    ]
+  },
+  "migration": {
+    "sql": "SELECT version,checksum FROM contract_review_e2e_b1543dbae1f863c5.schema_migrations ORDER BY version",
+    "before": [
+      {
+        "version": 1,
+        "checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0"
+      },
+      {
+        "version": 2,
+        "checksum": "2c4af6934b578506f61b78fc3fdb5c67c254e961dcf0e9dc72be4c36b40cc5b9"
+      }
+    ],
+    "business_reapply": {
+      "schema_version": 1,
+      "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+      "applied": false,
+      "table_count": 8,
+      "destructive": false
+    },
+    "auth_reapply": {
+      "schema_version": 2,
+      "applied": false,
+      "created_tables": [],
+      "destructive": false,
+      "business_schema_unchanged": true
+    },
+    "after": [
+      {
+        "version": 1,
+        "checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0"
+      },
+      {
+        "version": 2,
+        "checksum": "2c4af6934b578506f61b78fc3fdb5c67c254e961dcf0e9dc72be4c36b40cc5b9"
+      }
+    ]
+  },
+  "atomicity": {
+    "status": "pass",
+    "before": {
+      "auth_sessions": 2,
+      "auth_tokens": 2,
+      "auth_user_state": 2,
+      "contracts": 2,
+      "notifications": 1,
+      "obligation_audits": 2,
+      "obligations": 2,
+      "review_findings": 10,
+      "reviews": 3,
+      "schema_migrations": 2,
+      "users": 2
+    },
+    "after": {
+      "auth_sessions": 2,
+      "auth_tokens": 2,
+      "auth_user_state": 2,
+      "contracts": 2,
+      "notifications": 1,
+      "obligation_audits": 2,
+      "obligations": 2,
+      "review_findings": 10,
+      "reviews": 3,
+      "schema_migrations": 2,
+      "users": 2
+    },
+    "observed_writes": [
+      "contracts",
+      "reviews",
+      "review_findings"
+    ],
+    "error": "W50 controlled failure immediately before first findings write",
+    "review_absent": true,
+    "scope": "database transaction only; file archive is outside this transaction"
+  },
+  "multiprocess": {
+    "status": "failed",
+    "before": {
+      "auth_sessions": 2,
+      "auth_tokens": 2,
+      "auth_user_state": 2,
+      "contracts": 2,
+      "notifications": 1,
+      "obligation_audits": 2,
+      "obligations": 2,
+      "review_findings": 10,
+      "reviews": 3,
+      "schema_migrations": 2,
+      "users": 2
+    },
+    "after": {
+      "auth_sessions": 2,
+      "auth_tokens": 2,
+      "auth_user_state": 2,
+      "contracts": 2,
+      "notifications": 1,
+      "obligation_audits": 2,
+      "obligations": 2,
+      "review_findings": 13,
+      "reviews": 4,
+      "schema_migrations": 2,
+      "users": 2
+    },
+    "outcomes": [
+      {
+        "pid": 6820,
+        "review_id": "d96e1ab4-0eec-41d4-aa4e-230f28dbd1c7",
+        "status": "failed",
+        "write_started_at": "2026-11-19T23:10:41+08:00",
+        "error": {
+          "type": "StoreError",
+          "message": "项目数据库暂不可用；匿名离线审查仍可使用。"
+        },
+        "write_completed_at": "2026-11-19T23:10:42+08:00"
+      },
+      {
+        "pid": 35376,
+        "review_id": "a0298f8b-3aca-44c7-8c7f-0c0c88f9fb05",
+        "status": "pass",
+        "write_started_at": "2026-11-19T23:10:41+08:00",
+        "review_sequence": 3,
+        "write_completed_at": "2026-11-19T23:10:42+08:00"
+      }
+    ],
+    "same_contract": true,
+    "mode": "two real processes; no forced SQL lock order",
+    "driver_log_excerpt": [
+      {
+        "log": "worker-0.log",
+        "line": "Database operation failed (IntegrityError): (1062, \"Duplicate entry 'e5958d9a-3294-466e-8886-6c99e0e540ce-3' for key 'reviews.uq_review_sequence'\")"
+      }
+    ]
+  },
+  "sensitive_fields": {
+    "password_rows": 2,
+    "password_accepts_actual_test_secret_only_via_hash": true,
+    "password_schemes": [
+      "scrypt"
+    ],
+    "opaque_hashed_token_rows": 2,
+    "token_rows": 2,
+    "contract_original_readable_in_sql": true,
+    "storage_encryption": "not asserted; JSON and finding text are directly readable to authorized SQL roles"
+  },
+  "sentinel_probe": {
+    "at": "2026-11-19T22:55:39.712000+08:00",
+    "workers": [
+      {
+        "pid": 29200,
+        "exit_code": 0,
+        "sentinel_bytes": 1,
+        "error": null
+      },
+      {
+        "pid": 28244,
+        "exit_code": 0,
+        "sentinel_bytes": 1,
+        "error": null
+      }
+    ],
+    "write_events": 10,
+    "distinct_events": 10,
+    "passed": true,
+    "scope": "two independent Python processes opening the same application sentinel lock; no human label written",
+    "worker_source": "\nfrom pathlib import Path\nimport json,sys,time\nfrom src.services.human_review import _write_lock, _lock_path\nledger=Path(sys.argv[1]); identity=sys.argv[2]\n(ledger.parent/('ready-'+identity)).touch()\nwhile not (ledger.parent/'sentinel-go').is_file():\n    time.sleep(.05)\nfor i in range(5):\n    with _write_lock(ledger):\n        prior=json.loads(ledger.read_bytes()) if ledger.exists() else []\n        time.sleep(.03)\n        ledger.write_text(json.dumps(prior+[[identity,i]]),encoding='utf-8')\nprint(_lock_path(ledger).stat().st_size)\n"
+  },
+  "source_scope": {
+    "existing_source_commit_with_opening_worktree": "6922c53400b5e884473fff6cc8df7348b16c13d4",
+    "migration_entry_points": [
+      "src/persistence/database.py:264",
+      "src/auth/security.py:121"
+    ],
+    "automatic_down_migrations_present": false,
+    "concurrent_added_schema_export": {
+      "commit": "fc755b2d0064351ac54aa20e3287b3ff6df1521c",
+      "scope": "DDL-only; read-only source inspection, no import run in W50",
+      "path": "docs/sql/schema.sql",
+      "version_rows_present": false
+    }
+  }
+}

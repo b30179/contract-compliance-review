@@ -1,0 +1,100 @@
+{
+  "at": "2026-11-19T22:55:40.020779+08:00",
+  "document": "data/scanned/W11_public_contracts_20261105/futian-social.pdf",
+  "sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+  "pdf_pages": 5,
+  "pages_having_text_layer": 0,
+  "engine_readiness_at_document_request": {
+    "state": "degraded",
+    "message": "结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。",
+    "primary": "failed",
+    "fallback": "ready",
+    "primary_reason": "OCR后台加载超时，未自动重试",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "stopped",
+      "reason": "OCR后台加载超时，未自动重试",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": 4.296999999998661,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "status": "pass",
+  "text_chars": 2441,
+  "pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "13ca39ce9d2597ec1f90257f9d60bec55ee1f1ba3e14fb620a639149e60281fa",
+      "layout_audit": null,
+      "fallback_reason": "OCR后台加载超时，未自动重试"
+    },
+    {
+      "page": 2,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "c05592ac60c7683c12803be718bb603e7ca569eb72ae18111ca59858fa3b83af",
+      "layout_audit": null,
+      "fallback_reason": "OCR后台加载超时，未自动重试"
+    },
+    {
+      "page": 3,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "00633387e777cd079ae172965290b20b9e405254710946ed3c017810c12431b6",
+      "layout_audit": null,
+      "fallback_reason": "OCR后台加载超时，未自动重试"
+    },
+    {
+      "page": 4,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "a9acca804b32fd278dfda7b6d24cbec2234930d5cf75e8ee8414daa71cc97f00",
+      "layout_audit": null,
+      "fallback_reason": "OCR后台加载超时，未自动重试"
+    },
+    {
+      "page": 5,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "9f3047955e5ebdc99a2165e80b736d87fefba5e4f67f98dba2d632f9042ef07b",
+      "layout_audit": null,
+      "fallback_reason": "OCR后台加载超时，未自动重试"
+    }
+  ],
+  "structure_lost": true,
+  "table_results": 0,
+  "unreviewed_pages": [],
+  "seconds": 274.281,
+  "processes_stopped": true
+}

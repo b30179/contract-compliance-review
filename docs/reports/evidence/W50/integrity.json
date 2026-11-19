@@ -1,0 +1,72 @@
+{
+  "recorded_at": "2026-11-19T23:21:38.217339+08:00",
+  "opening_head": "6922c53400b5e884473fff6cc8df7348b16c13d4",
+  "delivery_parent": "fc755b2d0064351ac54aa20e3287b3ff6df1521c",
+  "parallel_added_paths": [
+    "A\tdocs/deployment.md",
+    "A\tdocs/sql/schema.sql",
+    "A\tscripts/export_schema_sql.py"
+  ],
+  "original_tracked_or_test_files_checked": 5124,
+  "preopening_worktree_status_preserved": true,
+  "primary_mysql": {
+    "port": 3306,
+    "before": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 9300
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 9300
+      }
+    ],
+    "after": [
+      {
+        "endpoint": "0.0.0.0:3306",
+        "pid": 9300
+      },
+      {
+        "endpoint": "[::]:3306",
+        "pid": 9300
+      }
+    ],
+    "connections_by_w50": 0,
+    "writes_by_w50": 0
+  },
+  "laws_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+  "formal_index": {
+    "files": 51,
+    "tree_sha256": "d95dcac2c55ecd9c9f3a6f43b0f28faba429fecb5b22f838b2711565706dd22c"
+  },
+  "direction_cache": {
+    "files": 21,
+    "tree_sha256": "9d7b0a1bd382aea4713cabe94ab35f190fce4bdfa2500875406e2939b008df99"
+  },
+  "owned_runtime": {
+    "ports_after": {
+      "mysql": [],
+      "app": []
+    },
+    "schemas_absent": {
+      "contract_review_e2e_b1543dbae1f863c5": true,
+      "contract_review": true
+    },
+    "processes_stopped": {
+      "audit_app": true,
+      "fresh_app": true,
+      "mysql": true
+    },
+    "task_temp_root": {
+      "directory": "D:\\ZM\\codex-w50-ill_ut94\\w50-audit-jpt96x5_",
+      "verified_absent": true
+    }
+  },
+  "supplemental_network_blocked_attempts": 0,
+  "outer_verification_temp": {
+    "directory": "D:\\ZM\\codex-w50-ill_ut94",
+    "verified_absent": true,
+    "reparse_entries_detached": 422,
+    "readonly_single_link_files_removed": 8
+  }
+}
