@@ -11,6 +11,9 @@ from scripts import w28_retrieval_gate as gate
 from src.rag import index as rag
 
 CANDIDATE=ROOT/'.runtime/w29/narrow-20261111-r5'
+EVIDENCE_DIR=ROOT/'docs/reports/evidence/W30'
+OUT_DIR=ROOT/'.runtime/w30'
+W48_OUT_DIR=ROOT/'docs/reports/evidence/W48'
 
 
 def validate_admission(receipt, retrieval):
@@ -28,20 +31,24 @@ def validate_admission(receipt, retrieval):
         raise ValueError('未满足W30检索比率或自检索门禁')
 
 
-def plan(output, receipt_path):
+def plan(output, receipt_path, *, evidence_dir=EVIDENCE_DIR, out_dir=OUT_DIR, candidate_dir=CANDIDATE):
     output=Path(output).resolve();receipt_path=Path(receipt_path).resolve()
-    allowed=(ROOT/'.runtime/w30').resolve()
+    allowed=Path(out_dir).resolve()
+    if not any(allowed.is_relative_to(root) for root in (OUT_DIR,W48_OUT_DIR)):
+        raise ValueError('仅可在.runtime/w30或W48证据内指定计划输出目录')
     if not output.is_relative_to(allowed) or output==allowed or output.exists():
-        raise ValueError('仅可写.runtime/w30内的新计划文件')
+        message='仅可写.runtime/w30内的新计划文件' if allowed==OUT_DIR else '仅可写指定输出目录内的新计划文件'
+        raise ValueError(message)
     receipt=gate.json_file(receipt_path)
     source=(ROOT/receipt['retrieval_source']['path']).resolve()
-    if not source.is_relative_to(ROOT/'docs/reports/evidence/W30') or gate.digest(source)!=receipt['retrieval_source']['sha256']:
+    if not source.is_relative_to(Path(evidence_dir).resolve()) or gate.digest(source)!=receipt['retrieval_source']['sha256']:
         raise ValueError('门禁来源摘要不符')
     retrieval=gate.json_file(source)
     validate_admission(receipt,retrieval)
     if retrieval['code_sha256']!=gate.code_identity():raise ValueError('检索代码已变，请重新跑门禁再制定计划')
-    laws=CANDIDATE/'data/processed/laws.jsonl'
-    directory,spec=rag._snapshot(laws,CANDIDATE/'indexes',gate.AS_OF)
+    candidate=Path(candidate_dir).resolve()
+    laws=candidate/'data/processed/laws.jsonl'
+    directory,spec=rag._snapshot(laws,candidate/'indexes',gate.AS_OF)
     manifest=gate.json_file(directory/'manifest.json')
     original,formal=rag._snapshot(rag.DEFAULT_LAWS,rag.DEFAULT_INDEX,gate.AS_OF)
     old_manifest=gate.json_file(original/'manifest.json')
@@ -69,7 +76,10 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--receipt',type=Path,default=ROOT/'docs/reports/evidence/W30/threshold_20261112/checks.json')
     p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args(argv);value=plan(a.out,a.receipt)
+    p.add_argument('--evidence-dir',type=Path,default=EVIDENCE_DIR)
+    p.add_argument('--out-dir',type=Path,default=OUT_DIR)
+    p.add_argument('--candidate-dir',type=Path,default=CANDIDATE)
+    a=p.parse_args(argv);value=plan(a.out,a.receipt,evidence_dir=a.evidence_dir,out_dir=a.out_dir,candidate_dir=a.candidate_dir)
     print(json.dumps({'status':value['status'],'activated':False,'formal_writes':0},ensure_ascii=False))
     return 0
 if __name__=='__main__':raise SystemExit(main())

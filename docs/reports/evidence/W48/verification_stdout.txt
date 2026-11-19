@@ -1,0 +1,192 @@
+--- baseline-combined (exit 0, wall 353.72 s) ---
+....................................................................................................................... [  8%]
+.............................................. [ 11%]
+................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+................................................................. [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+.................................... [ 66%]
+....................................................... [ 70%]
+........................................................................ [ 75%]
+............................................. [ 78%]
+............................................................................... [ 83%]
+.............................................................. [ 87%]
+................................. [ 90%]
+..................................................................... [ 94%]
+................................................................... [ 99%]
+.........                                                                [100%]
+1469 passed, 268 subtests passed in 340.59s (0:05:40)
+
+--- baseline-bare (exit 0, wall 325.76 s) ---
+....................................................................................................................... [  8%]
+.............................................. [ 11%]
+................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+................................................................. [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+.................................... [ 67%]
+....................................................... [ 71%]
+........................................................................ [ 76%]
+............................................. [ 79%]
+............................................................................... [ 84%]
+.............................................................. [ 88%]
+................................. [ 91%]
+..................................................................... [ 96%]
+..........................................................          [100%]
+1451 passed, 268 subtests passed in 315.83s (0:05:15)
+
+--- baseline-numbers (exit 0, wall 1.066 s) ---
+数字 JSON 单独保存；SHA-256: 7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912
+
+--- task1-gate (exit 0, wall 16.298 s) ---
+{"mode": "live_reused_snapshot", "accepted": true, "coverage": {"expected_articles_total": 55, "expected_articles_in_corpus": 46, "expected_articles_missing": 9, "coverage_rate": 0.8363636363636363}, "recall": {"judged_pairs": 46, "hit_at_1": 6, "hit_at_3": 8, "hit_at_5": 8, "hit_at_10": 9, "recall_at_1": 0.13043478260869565, "recall_at_3": 0.17391304347826086, "recall_at_5": 0.17391304347826086, "recall_at_10": 0.1956521739130435, "mrr": 0.151268115942029, "production_top_k": 3, "production_hit_at_3": 8, "production_recall_at_3": 0.17391304347826086}, "self_retrieval": 6, "regressions": []}
+
+--- task2-tests (exit 0, wall 22.263 s) ---
+........                                                                 [100%]
+8 passed in 10.94s
+
+--- task2-defaults (exit 0, wall 33.093 s) ---
+{"archived_default_rejection": ["检索代码已变，请重新跑门禁再制定计划", "检索代码已变，请重新跑门禁再制定计划"], "isolated_success_default_bytes_equal": true, "default_stdout_equal": true, "stdout": {"status": "awaiting_owner_confirmation", "activated": false, "formal_writes": 0}, "isolated_plan_sha256": "741470f9448a969c7a3e0ed26f1911749b2b5a9efb51f8ff3a968439a97c4a0c", "validate_admission_source_equal": true, "result_structure_including_steps_and_limitation_equal": true, "docstring_equal": true, "invalid_target_cases": {"formal_dir": "仅可在.runtime/w30或W48证据内指定计划输出目录", "outside_custom": "仅可写指定输出目录内的新计划文件", "existing": "仅可写指定输出目录内的新计划文件"}}
+
+--- task3-plan (exit 1, wall 3.844 s) ---
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\scripts\w30_candidate_promotion.py", line 11, in <module>
+    from src.rag import index as rag
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\src\rag\index.py", line 21, in <module>
+    import chromadb
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\__init__.py", line 6, in <module>
+    from chromadb.api.client import Client as ClientCreator
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\client.py", line 14, in <module>
+    from chromadb.api.shared_system_client import SharedSystemClient
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\shared_system_client.py", line 14, in <module>
+    class SharedSystemClient:
+  File "C:\Program Files\Python311\Lib\site-packages\chromadb\api\shared_system_client.py", line 22, in SharedSystemClient
+    settings: Settings = Settings(),
+                         ^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\main.py", line 215, in __init__
+    else __pydantic_self__.__class__._settings_init_sources(
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\main.py", line 395, in _settings_init_sources
+    dotenv_settings = DotEnvSettingsSource(
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 56, in __init__
+    super().__init__(
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\env.py", line 72, in __init__
+    self.env_vars = self._load_env_vars()
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 69, in _load_env_vars
+    return self._read_env_files()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 107, in _read_env_files
+    dotenv_vars.update(self._read_env_file(env_path))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 87, in _read_env_file
+    return self._static_read_env_file(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\pydantic_settings\sources\providers\dotenv.py", line 80, in _static_read_env_file
+    file_vars: dict[str, str | None] = dotenv_values(file_path, encoding=encoding or 'utf8')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 465, in dotenv_values
+    ).dict()
+      ^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 84, in dict
+    resolve_variables(raw_values, override=self.override)
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 295, in resolve_variables
+    for name, value in values:
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 92, in parse
+    with self._get_stream() as stream:
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\site-packages\dotenv\main.py", line 63, in _get_stream
+    with open(self.dotenv_path, encoding=self.encoding) as stream:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W42\network_bootstrap\sitecustomize.py", line 59, in _deny_actual_env_read
+    raise PermissionError('W42 forbids opening the original .env')
+PermissionError: W42 forbids opening the original .env
+
+--- task3-plan-retry (exit 0, wall 15.28 s) ---
+{"status": "awaiting_owner_confirmation", "activated": false, "formal_writes": 0}
+
+--- task4-clone-rehearsal (exit 0, wall 153.246 s) ---
+W48: create a physical copy outside the repository
+W48: stage and switch the verified candidate in the clone
+W48: restore the clone from backup and compare every byte
+{"status": "ok", "activated": false, "formal_writes": 0, "clone_activated": true, "rollback_verified": true, "cleanup": {"removed": true, "error": null}, "switch_seconds": 20.064, "rollback_seconds": 37.891, "errors": []}
+
+--- task4-partial-switch (exit 0, wall 13.166 s) ---
+{"simulated_partial_switch": true, "real_renames": true, "restored_original_bytes": true}
+
+--- final-numbers (exit 0, wall 0.431 s) ---
+数字 JSON 单独保存；SHA-256: 7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912
+
+--- final-lock (exit 0, wall 17.262 s) ---
+.                                                                        [100%]
+1 passed in 10.15s
+
+--- final-combined (exit 0, wall 343.67 s) ---
+....................................................................................................................... [  8%]
+.............................................. [ 11%]
+................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+................................................................. [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+.................................... [ 66%]
+....................................................... [ 70%]
+........................................................................ [ 75%]
+............................................. [ 78%]
+............................................................................... [ 83%]
+.............................................................. [ 87%]
+................................. [ 90%]
+..................................................................... [ 94%]
+................................................................... [ 99%]
+.........                                                                [100%]
+1469 passed, 268 subtests passed in 335.96s (0:05:35)
+
+--- final-bare (exit 0, wall 284.795 s) ---
+....................................................................................................................... [  8%]
+.............................................. [ 11%]
+................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 25%]
+........................................................................ [ 30%]
+........................................................................ [ 35%]
+........................................................................ [ 40%]
+................................................................. [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+.................................... [ 67%]
+....................................................... [ 71%]
+........................................................................ [ 76%]
+............................................. [ 79%]
+............................................................................... [ 84%]
+.............................................................. [ 88%]
+................................. [ 91%]
+..................................................................... [ 96%]
+..........................................................          [100%]
+1451 passed, 268 subtests passed in 275.10s (0:04:35)
+
+--- closing-protection (exit 0, wall 349.098 s) ---
