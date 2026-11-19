@@ -1,0 +1,181 @@
+{
+  "evidence": {
+    "accuracy": {
+      "bytes": 12859,
+      "path": "docs/reports/evidence/W38/accuracy/checks.json",
+      "sha256": "188789a6681b7cc25a28fd42dae9785298e2277b56864d1f75d995895ca74956"
+    },
+    "boundaries": {
+      "bytes": 113540,
+      "path": "docs/reports/evidence/W38/boundaries.json",
+      "sha256": "4c0a168b1c14f506c7de1f7fc8ab3512e7acf1d48827c453ebcdcf0047f9ddd9"
+    },
+    "differences": {
+      "bytes": 6837,
+      "path": "docs/reports/evidence/W38/differences.json",
+      "sha256": "f06342cc2847eee9ba7950ae375972f67c8edcd5cf3ce3469cc47b5fbe6dd5a1"
+    },
+    "replay": {
+      "bytes": 19209,
+      "path": "docs/reports/evidence/W38/replay/checks.json",
+      "sha256": "c77ee2fec1dbb6bad3f38379630879d9b88e2013f157bb6110e062412915f98b"
+    },
+    "verification": {
+      "bytes": 56516,
+      "path": "docs/reports/evidence/W38/verification.json",
+      "sha256": "6c276b5143865aa56fa29873018e5341c203098ee9f2e15d73912273c727555e"
+    }
+  },
+  "gates": {
+    "G1": {
+      "after_bare": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 1466,
+        "skipped": 0,
+        "subtests": 268,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "after_combined": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 1484,
+        "skipped": 0,
+        "subtests": 268,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "before_bare": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 1451,
+        "skipped": 0,
+        "subtests": 268,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "before_combined": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 1469,
+        "skipped": 0,
+        "subtests": 268,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "new_tests": 15,
+      "passed": true
+    },
+    "G2": {
+      "matches": 41,
+      "mismatches": 0,
+      "passed": true,
+      "stdout_bytes_equal": true,
+      "stdout_sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+      "total": 43,
+      "withdrawn": 2
+    },
+    "G3": {
+      "forbidden_additions": [],
+      "historical_W41_G3_passed": false,
+      "local": 76,
+      "members": 240,
+      "passed": true,
+      "tracked": 164,
+      "unauthorized_paths": []
+    },
+    "G4": {
+      "actual_object_bytes_passed": true,
+      "instruction_path_discrepancy": {
+        "expected": "4318958ce551bd86442c24c7ef9f58e66db45d645751ffea5713e49fb2d4ab1f",
+        "identified_object_matches": true,
+        "identified_path": "tests/test_w47_evidence_match.py",
+        "instruction_path": "tests/test_w37_evidence_match.py",
+        "instruction_path_exists": false,
+        "introduced_by": "62d2b2d",
+        "observed": "4318958ce551bd86442c24c7ef9f58e66db45d645751ffea5713e49fb2d4ab1f"
+      },
+      "literal_file_matches": 10,
+      "literal_files": 11,
+      "passed": false,
+      "tree_matches": 5,
+      "trees": 5
+    },
+    "G5": {
+      "blocked_external_attempts": 0,
+      "external_requests": 0,
+      "passed": true,
+      "provider_response_calls": 0
+    },
+    "G6": {
+      "delta": 24,
+      "fixtures_excluded": true,
+      "literal_pair_count_equals_origin_entry_count": false,
+      "origin_recorded_entries": 26,
+      "passed": false,
+      "recorded_pair_positions": 50,
+      "unique_entries_used_equal_origin_entry_count": true
+    },
+    "G7": {
+      "accuracy": null,
+      "accuracy_status": "pending_human_labels",
+      "human_reviewed": 4,
+      "invalid_values": [],
+      "needs_manual": 10,
+      "passed": true,
+      "pending_label": 37,
+      "same_task_human_rows": 0
+    },
+    "G8": {
+      "enumeration_scopes": 6,
+      "passed": true,
+      "report_qa": {
+        "bytes": 8033,
+        "path": "docs/reports/evidence/W38/report_qa.json",
+        "sha256": "52aae4ea25d6923439694c47d946c0c803019fad3b797930966e02f301969c6d"
+      }
+    },
+    "G9": {
+      "accuracy_sha256": "188789a6681b7cc25a28fd42dae9785298e2277b56864d1f75d995895ca74956",
+      "all_accuracy_artifacts": [
+        {
+          "bytes": 12859,
+          "path": "docs/reports/evidence/W38/accuracy/checks.json",
+          "sha256": "188789a6681b7cc25a28fd42dae9785298e2277b56864d1f75d995895ca74956"
+        },
+        {
+          "bytes": 19225,
+          "path": "docs/reports/evidence/W38/accuracy/confusion_matrices.json",
+          "sha256": "8dbf1276895d1d40bc886a52de91c5b9b157f7596296afe177ca1e234c858d3a"
+        },
+        {
+          "bytes": 50534,
+          "path": "docs/reports/evidence/W38/labels_join_report.json",
+          "sha256": "2106b0369b66e243b934b244d0f5c2926d6ec8672a8819579cab7fde0eacec2d"
+        }
+      ],
+      "passed": true
+    }
+  },
+  "implementation_sources": {
+    "scripts/w38_direction_accuracy.py": {
+      "bytes": 29453,
+      "path": "scripts/w38_direction_accuracy.py",
+      "sha256": "7ac4e597c8314fa6ddc189a5a1ef5893194c55122c552d60fd44b287352419bb"
+    },
+    "tests/test_w38_direction_accuracy.py": {
+      "bytes": 7601,
+      "path": "tests/test_w38_direction_accuracy.py",
+      "sha256": "7ddc5e8bd0a141c3fce91f8185efb74c2052d08863945ff87319692757d409a4"
+    }
+  },
+  "passed": false,
+  "reproducibility_passed": true,
+  "resources_passed": true,
+  "status": "evidence_delivered_literal_gates_unmet",
+  "unmet_literal_gates": [
+    "G4",
+    "G6"
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "all_reference_sha256_equal": true,
+  "enum_universe_by_scope": {
+    "A_blocks": {
+      "condition": {
+        "cells": 9,
+        "dimensions": [
+          3,
+          3
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "direction": {
+        "cells": 25,
+        "dimensions": [
+          5,
+          5
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "obligor": {
+        "cells": 169,
+        "dimensions": [
+          13,
+          13
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      }
+    },
+    "A_sections": {
+      "condition": {
+        "cells": 9,
+        "dimensions": [
+          3,
+          3
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "direction": {
+        "cells": 25,
+        "dimensions": [
+          5,
+          5
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "obligor": {
+        "cells": 169,
+        "dimensions": [
+          13,
+          13
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      }
+    },
+    "B": {
+      "condition": {
+        "cells": 9,
+        "dimensions": [
+          3,
+          3
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "direction": {
+        "cells": 25,
+        "dimensions": [
+          5,
+          5
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "obligor": {
+        "cells": 169,
+        "dimensions": [
+          13,
+          13
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      }
+    },
+    "C": {
+      "condition": {
+        "cells": 9,
+        "dimensions": [
+          3,
+          3
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "direction": {
+        "cells": 25,
+        "dimensions": [
+          5,
+          5
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "obligor": {
+        "cells": 169,
+        "dimensions": [
+          13,
+          13
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      }
+    },
+    "D": {
+      "condition": {
+        "cells": 9,
+        "dimensions": [
+          3,
+          3
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "direction": {
+        "cells": 25,
+        "dimensions": [
+          5,
+          5
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "obligor": {
+        "cells": 169,
+        "dimensions": [
+          13,
+          13
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      }
+    },
+    "all": {
+      "condition": {
+        "cells": 9,
+        "dimensions": [
+          3,
+          3
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "direction": {
+        "cells": 25,
+        "dimensions": [
+          5,
+          5
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      },
+      "obligor": {
+        "cells": 169,
+        "dimensions": [
+          13,
+          13
+        ],
+        "matches": true,
+        "nonzero_cells": 0
+      }
+    }
+  },
+  "mandatory_limits_verbatim": [
+    {
+      "in_instruction": true,
+      "in_report": true,
+      "text": "可判定率（coverage_rate）与准确率（accuracy）必须同时报"
+    },
+    {
+      "in_instruction": true,
+      "in_report": true,
+      "text": "不确定是单独的一类，**不进准确率分母**，但要进 `uncertain_rate`。"
+    },
+    {
+      "in_instruction": true,
+      "in_report": true,
+      "text": "**分母为 0 时：`accuracy=null` 且 `accuracy_status='pending_human_labels'`**"
+    },
+    {
+      "in_instruction": true,
+      "in_report": true,
+      "text": "**不许把 `synthetic_test_fixture` 来源的缓存计入真实统计**"
+    },
+    {
+      "in_instruction": true,
+      "in_report": true,
+      "text": "两者不是同一道题"
+    }
+  ],
+  "numeric_sources_by_report_item": {
+    "1": [
+      "D",
+      "V"
+    ],
+    "10": [
+      "A",
+      "J"
+    ],
+    "11": [
+      "file_manifest.json"
+    ],
+    "12": [
+      "B",
+      "R",
+      "V"
+    ],
+    "2": [
+      "V"
+    ],
+    "3": [
+      "N",
+      "V"
+    ],
+    "4": [
+      "B"
+    ],
+    "5": [
+      "B"
+    ],
+    "6": [
+      "D",
+      "V",
+      "W45r",
+      "W47"
+    ],
+    "7": [
+      "R",
+      "F",
+      "L",
+      "W47"
+    ],
+    "8": [
+      "R",
+      "W47"
+    ],
+    "9": [
+      "A",
+      "J",
+      "M",
+      "W45h",
+      "W47"
+    ]
+  },
+  "passed": true,
+  "qualified_scope": "W38 report numeric fields are rendered from observed JSON and stdout",
+  "referenced_artifacts": {
+    "A": {
+      "bytes": 12859,
+      "path": "docs/reports/evidence/W38/accuracy/checks.json",
+      "sha256": "188789a6681b7cc25a28fd42dae9785298e2277b56864d1f75d995895ca74956"
+    },
+    "B": {
+      "bytes": 113540,
+      "path": "docs/reports/evidence/W38/boundaries.json",
+      "sha256": "4c0a168b1c14f506c7de1f7fc8ab3512e7acf1d48827c453ebcdcf0047f9ddd9"
+    },
+    "D": {
+      "bytes": 6837,
+      "path": "docs/reports/evidence/W38/differences.json",
+      "sha256": "f06342cc2847eee9ba7950ae375972f67c8edcd5cf3ce3469cc47b5fbe6dd5a1"
+    },
+    "F": {
+      "bytes": 145,
+      "path": "docs/reports/evidence/W38/replay/fixture_appendix.json",
+      "sha256": "12586d6cd80df74290761e92477316ad9ed7cd038cada9cf38ff6f02a277f293"
+    },
+    "J": {
+      "bytes": 50534,
+      "path": "docs/reports/evidence/W38/labels_join_report.json",
+      "sha256": "2106b0369b66e243b934b244d0f5c2926d6ec8672a8819579cab7fde0eacec2d"
+    },
+    "L": {
+      "bytes": 1224,
+      "path": "docs/reports/evidence/W38/runs/evaluation.txt",
+      "sha256": "5f8cc7b53ee169d4a5a81f44385ec16e2078381b013cf2dc72e652ec2dc31d58"
+    },
+    "M": {
+      "bytes": 19225,
+      "path": "docs/reports/evidence/W38/accuracy/confusion_matrices.json",
+      "sha256": "8dbf1276895d1d40bc886a52de91c5b9b157f7596296afe177ca1e234c858d3a"
+    },
+    "N": {
+      "bytes": 31887,
+      "path": "docs/reports/evidence/W38/number_gate.json",
+      "sha256": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912"
+    },
+    "R": {
+      "bytes": 19209,
+      "path": "docs/reports/evidence/W38/replay/checks.json",
+      "sha256": "c77ee2fec1dbb6bad3f38379630879d9b88e2013f157bb6110e062412915f98b"
+    },
+    "V": {
+      "bytes": 56516,
+      "path": "docs/reports/evidence/W38/verification.json",
+      "sha256": "6c276b5143865aa56fa29873018e5341c203098ee9f2e15d73912273c727555e"
+    },
+    "W45h": {
+      "bytes": 3994,
+      "path": "docs/reports/evidence/W45/task3_human_62698f3/w45_human_eval.json",
+      "sha256": "999c22687c29419ff6724262d3943c7f7bef719cc6b32bcaa33e5ebb7cf570c0"
+    },
+    "W45r": {
+      "bytes": 6123,
+      "path": "docs/reports/evidence/W45/task3_human_62698f3/w45_replay_checks.json",
+      "sha256": "8d29f33704d1c6997fd0e2046a2914bf2e9b108f5d04ce30ec9a055195724bbf"
+    },
+    "W47": {
+      "bytes": 15439,
+      "path": "docs/reports/evidence/W47/direction_metrics.json",
+      "sha256": "e1eb66e8418b01159fcef0cde4f3dfb253afabb036fe1ca05def1b77760ffed7"
+    },
+    "W48": {
+      "bytes": 47005,
+      "path": "docs/reports/evidence/W48/verification.json",
+      "sha256": "5a9ecc4c72e40931cab5ad1a6c0b6e6018154e1af9013e4f291ae7ef0c9f3a1f"
+    }
+  },
+  "report": {
+    "bytes": 18528,
+    "path": "docs/reports/W38_report.md",
+    "sha256": "01aa21e34dde38f7d5dcc9c45eea04fea52e6e0a2960fdb70f88efdab389359e"
+  },
+  "same_historical_metrics": {
+    "all_three_populations_equal_W47": true,
+    "full_row_model_agreement_equal_W45": {
+      "condition": true,
+      "direction": true,
+      "obligor": true
+    },
+    "pronoun_comparison_equal_W47": true,
+    "two_passes_match_W47": true
+  },
+  "task_verbatim_source": {
+    "bytes": 37552,
+    "path": "docs/plans/毕设-W38-Codex-开工指令-2026-11-17.md",
+    "sha256": "c012b77d14c1fe742c2ba9ed5ec88ad0fa6a2e1990e837adac0c45f720f737c5"
+  },
+  "verified_no_same_task_accuracy_at_zero_denominator": true
+}

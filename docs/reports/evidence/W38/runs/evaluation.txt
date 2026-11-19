@@ -1,0 +1,17 @@
+live-replay (exit 0, 11.721s)
+{"actual_model": "deepseek-flash", "pairs_total": 561, "pairs_with_recorded_response": 50, "pairs_fallback": 511, "replay_bytes_equal": true, "verified_existing_bytes": false}
+
+replay-verify (exit 0, 14.414s)
+{"actual_model": "deepseek-flash", "pairs_total": 561, "pairs_with_recorded_response": 50, "pairs_fallback": 511, "replay_bytes_equal": true, "verified_existing_bytes": true}
+
+accuracy-first (exit 0, 1.503s)
+{"actual_model": "deepseek-flash", "human_reviewed": 4, "same_task_human_rows": 0, "accuracy": null, "accuracy_status": "pending_human_labels", "verified_existing_bytes": false}
+
+accuracy-verify (exit 0, 1.727s)
+{"actual_model": "deepseek-flash", "human_reviewed": 4, "same_task_human_rows": 0, "accuracy": null, "accuracy_status": "pending_human_labels", "verified_existing_bytes": true}
+
+accuracy-final-verify (exit 0, 1.496s)
+{"actual_model": "deepseek-flash", "human_reviewed": 4, "same_task_human_rows": 0, "accuracy": null, "accuracy_status": "pending_human_labels", "verified_existing_bytes": true}
+
+legacy-stale-cache (exit 2, 12.297s)
+{"status": "input_error", "reason": "缺少与当前冻结提示词、实际模型及候选对绑定的真实响应", "details": []}

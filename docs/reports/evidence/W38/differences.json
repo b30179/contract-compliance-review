@@ -1,0 +1,169 @@
+{
+  "extra_commits_from_W48": [
+    "a673976 W38: 指令书基线同步到 W48 之后（HEAD 2f26722、回归 1469、缓存改 W45 的 26 条、冻结面 11 文件 5 目录、保护基线改 W48、剩余交付收口为人工基准接入口）"
+  ],
+  "opening_head": "a67397610373d31f3af580538dad40d888dd6d83",
+  "rows": [
+    {
+      "difference": "修订块的 HEAD 停在 W48",
+      "id": "D1",
+      "observed": "a673976，从 2f26722 多 1 笔指令提交",
+      "treatment": "按实测 HEAD 取基线；源码未被该指令提交修改。"
+    },
+    {
+      "difference": "同命令回归与归档对照",
+      "id": "D2",
+      "observed": "1469 / 1451；各 268 个子测试",
+      "treatment": "与 W48 数字一致；耗时取本轮命令日志。"
+    },
+    {
+      "difference": "数字门禁重跑",
+      "id": "D3",
+      "observed": "43 / 41 / 0 / 2",
+      "treatment": "活动检查加撤回为 total；前后 stdout 字节一致。"
+    },
+    {
+      "difference": "W48 两层保护集实算",
+      "id": "D4",
+      "observed": "164/76/240，本地 3,946,961,755 B",
+      "treatment": "成员、tracked SHA 与 local 元数据均匹配。"
+    },
+    {
+      "difference": "G4 引用的证据测试文件路径",
+      "id": "D5",
+      "observed": "tests/test_w37_evidence_match.py 不存在；tests/test_w47_evidence_match.py 与指定 SHA 一致",
+      "treatment": "保留字面差一项；实际对象内容通过，未改指令或补造文件。"
+    },
+    {
+      "difference": "G6 把命中位置与唯一缓存文件要求相等",
+      "id": "D6",
+      "observed": "50 个命中位置，26 个真实文件，差 24",
+      "treatment": "两种计数按来源保留；逐键核验均成立，字面 G6 未过。"
+    },
+    {
+      "difference": "W45 历史命中率与 W47 当前缓存是不同快照",
+      "id": "D7",
+      "observed": "W45 21 文件/40 命中/521 miss；W47 与本轮 26/50/511",
+      "treatment": "分别绑定 raw SHA，不从旧结果补新样本。"
+    },
+    {
+      "difference": "全行一致率与双方确定一致率",
+      "id": "D8",
+      "observed": "全行 35/47 / 29/47 / 39/47；双方确定 21/25 / 14/20 / 37/40",
+      "treatment": "保留 W45 全行口径，§3.3 的 agreement_rate 用双方确定分母。"
+    },
+    {
+      "difference": "旧 W45 human_eval 含跨任务 measured 字段",
+      "id": "D9",
+      "observed": "4 个跨任务位置，1 同值/3 异值；本轮同题 0",
+      "treatment": "只保留非同题分歧；方向准确率 pending。"
+    },
+    {
+      "difference": "§2.2 的示例输入是旧路径",
+      "id": "D10",
+      "observed": "当前主表与双列表 47/47 键唯一绑定，旧 W37 三张表只用于冻结核验",
+      "treatment": "CLI 支持形状探测；当前用 W45 cache 与 docs/labels。"
+    },
+    {
+      "difference": "原 W38 附录使用截至 W32 的复答不一致",
+      "id": "D11",
+      "observed": "旧 85 文件与当前提示词不绑定；本轮重放相等",
+      "treatment": "同缓存回放不是实时重复采样；历史不一致不外推。"
+    },
+    {
+      "difference": "保护继承来源和旧目录产出冲突",
+      "id": "D12",
+      "observed": "W48 无 inherited_authorized_modified；实测 4 个继承文件全匹配",
+      "treatment": "继承 W42 收据及 W41 批准提交；W37 只读，新证据只落 W38。"
+    },
+    {
+      "difference": "旧初版写真实响应 0，后补 W32 夜间缓存",
+      "id": "D13",
+      "observed": "旧 W32 85 个文件，当前提示词命中 0",
+      "treatment": "旧文件数独立保留，不能当现用来源。"
+    },
+    {
+      "difference": "缓存模型字段位置",
+      "id": "D14",
+      "observed": "当前 26 个文件的 provider_response.model 均为 deepseek-flash",
+      "treatment": "不读取顶层 actual_model；模型名不写死。"
+    },
+    {
+      "difference": "冻结 W32 replay() 默认 model=None",
+      "id": "D15",
+      "observed": "本轮实际模型已显式传入；actual_model_pending=0、cache_binding_mismatch=0",
+      "treatment": "调用 W32 evaluate_rows，复用 W45/W47 收据口径。"
+    },
+    {
+      "difference": "旧保护字面将本地产物混入逐字节集",
+      "id": "D16",
+      "observed": "164 SHA / 76 元数据；历史 238/239 为 false",
+      "treatment": "历史字段原样保留；不访问向量库内容。"
+    },
+    {
+      "difference": "旧 HEAD/回归从 W40/W42 多次推进",
+      "id": "D17",
+      "observed": "现在 a673976；回归 1469 / 1451",
+      "treatment": "按本轮同分母日志，不抄早期 1398/1413。"
+    },
+    {
+      "difference": "W42 历史与 W48 最新冻结目录数量不同",
+      "id": "D18",
+      "observed": "W48 7 文件/15 目录全部匹配",
+      "treatment": "另复算 W38 §0.6 的具体附加对象。"
+    },
+    {
+      "difference": "近版指令混列 W45 历史命中和 W47 当前缓存",
+      "id": "D19",
+      "observed": "在用 26 唯一文件、命中 50、miss 511",
+      "treatment": "W32 旧缓存实跑无绑定；W45 40/521 是另一次快照。"
+    },
+    {
+      "difference": "方向脚本由 W43/W45/W47 合法演进",
+      "id": "D20",
+      "observed": "299036757b778ae11b70f45d2ffb25431446e94d6bbabb92bfd546f176f70e00",
+      "treatment": "完全匹配修订 SHA；本轮未改。"
+    },
+    {
+      "difference": "保护口径由 W42 延续到 W48",
+      "id": "D21",
+      "observed": "164/76/240",
+      "treatment": "成员以 W48 收据为准，授权链按原历史证据。"
+    },
+    {
+      "difference": "旧人工 0 行与目前的任务范围",
+      "id": "D22",
+      "observed": "真实代词题 4 行，方向同任务 0；模型标注 47",
+      "treatment": "真人代词题和方向准确率分开。"
+    },
+    {
+      "difference": "回归基线为 W48 之后实测",
+      "id": "D23",
+      "observed": "1469 / 1451 → 1484 / 1466",
+      "treatment": "组合和裸跑分别比对。"
+    },
+    {
+      "difference": "G4 修订要求 11 个文件和五棵树",
+      "id": "D24",
+      "observed": "字面 10/11、5/5；实际冻结对象 11/11",
+      "treatment": "唯一差异为 D5 的错误路径。"
+    }
+  ],
+  "sources": [
+    {
+      "bytes": 47005,
+      "path": "docs/reports/evidence/W48/verification.json",
+      "sha256": "5a9ecc4c72e40931cab5ad1a6c0b6e6018154e1af9013e4f291ae7ef0c9f3a1f"
+    },
+    {
+      "bytes": 6123,
+      "path": "docs/reports/evidence/W45/task3_human_62698f3/w45_replay_checks.json",
+      "sha256": "8d29f33704d1c6997fd0e2046a2914bf2e9b108f5d04ce30ec9a055195724bbf"
+    },
+    {
+      "bytes": 15439,
+      "path": "docs/reports/evidence/W47/direction_metrics.json",
+      "sha256": "e1eb66e8418b01159fcef0cde4f3dfb253afabb036fe1ca05def1b77760ffed7"
+    }
+  ]
+}
