@@ -6,6 +6,15 @@ from the SQLAlchemy models in ``src/persistence/models.py`` (business) and
 ``schema_migrations``.  This script renders the same metadata as MySQL DDL so a
 reviewer can initialise an empty database without running the application.
 
+Manual import caveat: this file creates the tables only.  The rows of
+``schema_migrations`` (version/checksum/applied_at_utc) are written by the
+application itself at ``src/persistence/database.py``, so after a manual
+import the application still reports the schema as not initialised.  Keep the
+programmatic path (``scripts/bootstrap.py`` or the first start) as the normal
+way to initialise a database, and treat this file as the review/audit copy and
+the disaster-recovery reference.  The finding is recorded in the W50 audit at
+``docs/reports/evidence/W50/gaps.md``.
+
 Usage::
 
     python -B scripts/export_schema_sql.py --out docs/sql/schema.sql
@@ -77,8 +86,14 @@ def main(argv=None):
         "-- Regenerate after any model change:",
         "--   .venv\Scripts\python.exe -B scripts/export_schema_sql.py --out docs/sql/schema.sql",
         "-- The application itself creates the schema through SQLAlchemy and records",
-        "-- the applied version in schema_migrations; this file exists so an empty",
-        "-- database can be initialised by hand.",
+        "-- the applied version in schema_migrations (version/checksum/applied_at_utc",
+        "-- are written by the application at src/persistence/database.py).",
+        "-- Manual import caveat: importing this file creates the tables but does NOT",
+        "-- write those schema_migrations rows, so the application still asks for",
+        "-- initialisation afterwards.  Recommended path stays the programmatic one",
+        "-- (scripts/bootstrap.py or the first start); keep this file for review,",
+        "-- audit and disaster-recovery copy.  Recorded in the W50 audit:",
+        "-- docs/reports/evidence/W50/gaps.md",
         "-- Generated at %s" % dt.datetime.now().isoformat(timespec="seconds"),
         "-- Business model checksum: %s" % model_checksum(Base.metadata),
         "",

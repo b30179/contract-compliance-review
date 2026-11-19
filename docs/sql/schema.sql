@@ -5,9 +5,15 @@
 -- Regenerate after any model change:
 --   .venv\Scripts\python.exe -B scripts/export_schema_sql.py --out docs/sql/schema.sql
 -- The application itself creates the schema through SQLAlchemy and records
--- the applied version in schema_migrations; this file exists so an empty
--- database can be initialised by hand.
--- Generated at 2026-11-19T22:39:01
+-- the applied version in schema_migrations (version/checksum/applied_at_utc
+-- are written by the application at src/persistence/database.py).
+-- Manual import caveat: importing this file creates the tables but does NOT
+-- write those schema_migrations rows, so the application still asks for
+-- initialisation afterwards.  Recommended path stays the programmatic one
+-- (scripts/bootstrap.py or the first start); keep this file for review,
+-- audit and disaster-recovery copy.  Recorded in the W50 audit:
+-- docs/reports/evidence/W50/gaps.md
+-- Generated at 2026-11-19T23:31:01
 -- Business model checksum: ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0
 
 SET NAMES utf8mb4;
