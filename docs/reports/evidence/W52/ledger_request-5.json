@@ -1,0 +1,29 @@
+{
+  "status": "success",
+  "configured_model": "deepseek-flash",
+  "configured_provider": "deepseek",
+  "configured_protocol": "openai",
+  "authorization_scope": "W3.1",
+  "reserved_at_utc": "2026-11-20T07:43:09.093604+00:00",
+  "reserved_upper_cost_cny": "0.040984",
+  "reservation_is_actual_charge": false,
+  "pricing_basis": "DeepSeek官方人民币峰时Flash：未命中输入2元/百万token、输出8元/百万token；https://api-docs.deepseek.com/zh-cn/quick_start/pricing/，2026-10-22核对；UTF-8字节加1024输入上界，不计缓存/空闲优惠；仅预算预留，不是扣费。",
+  "model": "deepseek-flash",
+  "attempted_calls": 1,
+  "successful_calls": 1,
+  "usage": {
+    "prompt_tokens": 3999,
+    "completion_tokens": 929,
+    "total_tokens": 4928,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 876
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 3999
+  },
+  "failure_code": null,
+  "finished_at_utc": "2026-11-20T07:43:15.654407+00:00"
+}

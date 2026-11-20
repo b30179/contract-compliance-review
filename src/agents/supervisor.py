@@ -165,11 +165,18 @@ def _resolve_scenario(state: AgentState, *, stage: str) -> dict:
     """Select review policy while preserving the original source category."""
     update: dict = {}
     try:
-        decision = classify_scenario(
-            state.get("text", ""),
-            override=state.get("scenario_override") or "",
-            source_override=_source_override_label(state),
-        )
+        llm_requested = (os.environ.get("CONTRACT_REVIEW_SCENARIO_LLM") == "1"
+                         and not state.get("scenario_override")
+                         and not _source_override_label(state))
+        if llm_requested:
+            from .scenario_llm import classify_scenario_with_llm
+            decision = classify_scenario_with_llm(state.get("text", ""))
+        else:
+            decision = classify_scenario(
+                state.get("text", ""),
+                override=state.get("scenario_override") or "",
+                source_override=_source_override_label(state),
+            )
     except Exception as error:
         update["scenario"] = SCENARIO_UNRESOLVED
         update["scenario_method"] = "classification_error"
@@ -187,6 +194,8 @@ def _resolve_scenario(state: AgentState, *, stage: str) -> dict:
     update["scenario_evidence"] = decision.get("evidence", [])
     update["scenario_reason"] = decision.get("reason", "")
     update["scenario_policy"] = decision.get("policy", {})
+    update["scenario_llm"] = decision.get("llm") or {}
+    update["scenario_fallback_reason"] = decision.get("fallback_reason") or ""
     return update
 
 

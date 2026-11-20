@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-11-20T15:42:11+08:00",
+  "mode": "dry_run",
+  "pdf": {
+    "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-official-contracts\\originals\\67e646e941ecec12898cad9e.pdf",
+    "sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+    "pages": 22,
+    "chars_used": 6000,
+    "max_chars": 6000
+  },
+  "labels": [
+    "销售",
+    "采购",
+    "服务",
+    "雇佣",
+    "合作"
+  ],
+  "deterministic": {
+    "label": "未确定",
+    "method": "unresolved",
+    "confidence": 0.0,
+    "reason": "最高得分 0.0 低于阈值 3.0，未命中足够场景证据，拒绝硬分。"
+  },
+  "llm": {
+    "label": "销售",
+    "method": "llm_classification",
+    "confidence": 0.5,
+    "reason": "离线假响应",
+    "fallback_reason": null
+  },
+  "llm_evidence": [
+    {
+      "signal": "合同",
+      "source": "LLM 场景分类",
+      "weight": 0.5
+    }
+  ],
+  "agreement": false,
+  "elapsed_ms": 93,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "llm_meta": {
+    "attempted": true,
+    "succeeded": true,
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 10,
+      "completion_tokens": 10,
+      "total_tokens": 20
+    },
+    "latency_ms": 0,
+    "ledger_record": "request-1.json",
+    "input_upper_bytes": 18892,
+    "reserved_upper_cost_cny": "0.040984",
+    "prompt_sha256": "bffe00bcca98d9d0570795ca620ac29bd235423f0bf15cb39a2be556a3dafa4f",
+    "failure_code": null
+  },
+  "actual_cost_cny_from_usage": 0.0001,
+  "dry_run_ledger": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\w52-dryrun-ledger-154211",
+  "dry_run_ledger_cleaned": true
+}

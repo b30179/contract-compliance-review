@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-11-20T15:43:15+08:00",
+  "mode": "real_call",
+  "pdf": {
+    "path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\raw\\chinese_contracts\\beijing-official-contracts\\originals\\67e646e941ecec12898cad9e.pdf",
+    "sha256": "2ee91408addfd74a259c3c815c5e0979dd3df94960237fd89537cedc6573785f",
+    "pages": 22,
+    "chars_used": 6000,
+    "max_chars": 6000
+  },
+  "labels": [
+    "销售",
+    "采购",
+    "服务",
+    "雇佣",
+    "合作"
+  ],
+  "deterministic": {
+    "label": "未确定",
+    "method": "unresolved",
+    "confidence": 0.0,
+    "reason": "最高得分 0.0 低于阈值 3.0，未命中足够场景证据，拒绝硬分。"
+  },
+  "llm": {
+    "label": "服务",
+    "method": "llm_classification",
+    "confidence": 0.7,
+    "reason": "合同标题明确为建设工程施工专业承包合同，承包人按约定进行施工并承担缺陷维修责任，属于施工服务类合同。",
+    "fallback_reason": null
+  },
+  "llm_evidence": [
+    {
+      "signal": "北京市建设工程施工专业承包合同",
+      "source": "LLM 场景分类",
+      "weight": 0.7
+    }
+  ],
+  "agreement": false,
+  "elapsed_ms": 6610,
+  "external_requests": 1,
+  "provider_response_calls": 1,
+  "llm_meta": {
+    "attempted": true,
+    "succeeded": true,
+    "model": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3999,
+      "completion_tokens": 929,
+      "total_tokens": 4928,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 876
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 3999
+    },
+    "latency_ms": 6563,
+    "ledger_record": "request-5.json",
+    "input_upper_bytes": 18892,
+    "reserved_upper_cost_cny": "0.040984",
+    "prompt_sha256": "bffe00bcca98d9d0570795ca620ac29bd235423f0bf15cb39a2be556a3dafa4f",
+    "failure_code": null
+  },
+  "actual_cost_cny_from_usage": 0.01543
+}
