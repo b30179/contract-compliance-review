@@ -20,8 +20,7 @@ import zipfile
 
 from src.agents.clause_extractor import clause_extractor
 from src.agents.report_generator import report_generator
-from src.agents.rule_basis import advisory_basis, basis_text, finding_basis
-from src.agents.rule_statute_basis import attach_statute_basis
+from src.agents.rule_basis import advisory_basis, basis_text, enrich_findings, finding_basis
 from src.agents.supervisor import build_graph, configured_orchestration
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 from src.data_loader.documents import load_contract
@@ -477,9 +476,7 @@ class ReviewService:
                             + '\n'.join('> ' + line for line in state['text'].splitlines())}}
                 else:
                     raw_result = self._run_rules(state, emit)
-                    for finding in (raw_result.get("compliance_result") or {}).get("findings") or []:
-                        finding["basis"] = finding_basis(finding)
-                        finding["statute_basis"] = attach_statute_basis(finding)
+                    enrich_findings(raw_result)
                 if context_only:
                     displayed = copy.deepcopy(raw_result)
                     candidate_filter = {'policy': 'attachment_context_only', 'kept_candidate_count': 0,

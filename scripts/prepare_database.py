@@ -38,6 +38,8 @@ def prepare_database() -> None:
         print(f"[db] {created['statement']}", flush=True)
         print(f"[db] 业务结构 schema_version={migrated['schema_version']} "
               f"applied={migrated['applied']} tables={migrated['table_count']}", flush=True)
+        workflow = migrated["review_workflow"]
+        print(f"[db] 审查工作流 schema_version={workflow['schema_version']} applied={workflow['applied']}", flush=True)
     except StoreError as error:
         print(f"[db] 业务结构初始化失败（{error.code}）：{error.message}", flush=True)
         print("[db] 服务仍会启动，但登录/个人库/提醒不可用。", flush=True)

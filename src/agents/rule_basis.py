@@ -48,6 +48,17 @@ def finding_basis(finding: dict) -> dict:
             "source": {"path": CHECKER, "symbol": "evaluate_rules"}, "rules": entries}
 
 
+def enrich_findings(result: dict, *, include_basis: bool = True, include_statute_basis: bool = True) -> None:
+    """Attach the same post-review provenance to live and replayed findings."""
+    from .rule_statute_basis import attach_statute_basis
+
+    for finding in (result.get("compliance_result") or {}).get("findings") or []:
+        if include_basis:
+            finding["basis"] = finding_basis(finding)
+        if include_statute_basis:
+            finding["statute_basis"] = attach_statute_basis(finding)
+
+
 def advisory_basis() -> dict:
     return {"version": 1, "kind": "model_advisory", "category": "模型建议，待人工复核",
             "source": {"path": "src/services/advisory_policy.py", "symbol": "guard_advice"}, "rules": []}

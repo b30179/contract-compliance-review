@@ -17,6 +17,7 @@ from src.runtime import ROOT
 from src.persistence.database import Database, StoreError
 from src.services.review import ReviewService, ReviewError, MAX_FILE_BYTES
 from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
+from src.version_diff.service import ComparisonInputError
 
 
 def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None,
@@ -91,6 +92,10 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     @app.exception_handler(StoreError)
     async def store_error(_request, error):
         return JSONResponse(status_code=error.status_code, content={"detail": {"code": error.code, "message": error.message}})
+
+    @app.exception_handler(ComparisonInputError)
+    async def comparison_input_error(_request, error):
+        return JSONResponse(status_code=422, content={"detail": {"code": "invalid_comparison_inputs", "message": str(error)}})
 
     @app.exception_handler(ReviewError)
     async def review_error(_request, error):
@@ -228,6 +233,17 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def get_review(request: Request, review_id: str):
         return facade.get_review(request, review_id)
 
+    @app.get("/api/review/{review_id}/findings")
+    def finding_reviews(request: Request, review_id: str):
+        return facade.finding_reviews(request, review_id)
+
+    @app.put("/api/review/{review_id}/findings/{finding_id}/human-review")
+    def save_finding_review(request: Request, review_id: str, finding_id: int, payload: dict):
+        if set(payload) != {"note", "confirmed"}:
+            raise StoreError(422, "invalid_finding_review", "请仅提交人工意见与确认状态。")
+        return facade.save_finding_review(request, review_id, finding_id, payload["note"],
+                                          confirmed=payload["confirmed"])
+
     @app.post('/api/review/batch')
     def batch_review(request: Request, files: list[UploadFile] = File(...), roles: str = Form('{}'),
                      inspect_only: bool = Form(False)):
@@ -321,6 +337,12 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.add_obligation(request, payload.get("contract_id", ""), payload.get("description") or payload.get("content", ""),
                                      payload.get("due_date", ""), payload.get("source_note", ""))
 
+    @app.patch("/api/obligations/{obligation_id}")
+    def change_obligation(request: Request, obligation_id: str, payload: dict):
+        return facade.change_obligation(request, obligation_id, action=payload.get("action"),
+            expected_revision=payload.get("expected_revision"), due_date=payload.get("due_date"),
+            source_note=payload.get("source_note"))
+
     @app.get("/api/contracts/{contract_id}/due-date")
     def due_date_candidate(request: Request, contract_id: str, review_id: str = ""):
         return facade.due_date_candidate(request, contract_id, review_id or None)
@@ -329,10 +351,21 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def run_reminders(request: Request):
         return facade.run_reminders(request)
 
+    @app.get("/api/compare")
+    def saved_comparison(request: Request, left_id: str = "", right_id: str = ""):
+        if bool(left_id) != bool(right_id) or (left_id and left_id == right_id):
+            raise ComparisonInputError("请选择同一合同的两次不同审查。")
+        saved = facade.saved_comparison(request, left_id or None, right_id or None)
+        if saved is None:
+            raise StoreError(404, "comparison_not_found", "未找到当前身份可访问的已保存比较。")
+        return saved
+
     @app.post("/api/compare")
-    async def compare(request: Request):
-        payload = await request.json()
-        return facade.compare(request, left_id=payload.get("left_id", ""), right_id=payload.get("right_id", ""))
+    def compare(request: Request, payload: dict):
+        left, right = payload.get("left_id"), payload.get("right_id")
+        if not isinstance(left, str) or not isinstance(right, str):
+            raise ComparisonInputError("请选择同一合同的两次不同审查。")
+        return facade.compare(request, left_id=left, right_id=right)
 
     if with_ui:
         from src.ui.workspace import build_workspace

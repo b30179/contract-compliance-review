@@ -22,6 +22,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD = "/ui/01-dashboard/"
 
 
+def project_python(root: Path) -> Path:
+    isolated = root / ".runtime" / "venv"
+    python = isolated / "Scripts" / "python.exe"
+    if (isolated / ".contract-review-ready").is_file() and python.is_file():
+        return python
+    return root / ".venv" / "Scripts" / "python.exe"
+
+
 def address(root: Path, environment: dict[str, str]) -> tuple[str, int]:
     """Only read public bind settings; leave secret loading to start.bat."""
     settings = {key: environment.get(key, "") for key in
@@ -150,9 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         url = base_url(host, port)
         if args.timeout <= 0:
             raise ValueError("等待秒数必须大于 0。")
-        for relative in (".venv/Scripts/python.exe", "start.bat"):
-            if not (ROOT / relative).is_file():
-                raise RuntimeError("缺少 " + relative + "，请按交付运行手册准备项目环境。")
+        if not project_python(ROOT).is_file() or not (ROOT / "start.bat").is_file():
+            raise RuntimeError("缺少项目 Python 环境或 start.bat，请按运行手册准备环境。")
         if args.check:
             print("[启动检查] 项目启动文件齐全。", flush=True)
             print("[启动检查] 页面地址：" + url + DASHBOARD, flush=True)
@@ -173,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
                                      cwd=ROOT, creationflags=subprocess.CREATE_NEW_PROCESS_GROUP)
             wait_for_page(child, url, args.timeout)
             open_dashboard(url)
-            print("[启动] 页面已可访问；法规索引和 OCR 状态以工作台显示为准。", flush=True)
+            print("[启动] 工作台已打开。法规索引显示就绪后可审查；扫描件另请核对 OCR 状态。", flush=True)
             return child.wait()
     except KeyboardInterrupt:
         print("\n[启动] 正在停止本次启动的服务……", flush=True)

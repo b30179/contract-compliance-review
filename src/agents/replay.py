@@ -11,6 +11,7 @@ from pathlib import Path
 import time
 from typing import Any
 
+from .rule_basis import enrich_findings
 from .state import AgentState
 
 NODE_ORDER = ("supervisor", "clause_extractor", "compliance_checker", "aggregate",
@@ -108,9 +109,12 @@ def diff_lines(left: Any, right: Any, limit: int = 5) -> list[str]:
     """First differing lines of two payloads, so a mismatch explains itself."""
     if left == right:
         return []
-    if isinstance(left, dict) and isinstance(right, dict):
+    if isinstance(left, dict) and isinstance(right, dict) and (left.get("markdown") != right.get("markdown")):
         left_lines = str(left.get("markdown", "")).splitlines()
         right_lines = str(right.get("markdown", "")).splitlines()
+    elif isinstance(left, dict) and isinstance(right, dict):
+        return ["字段 " + key for key in sorted(left.keys() | right.keys())
+                if key not in left or key not in right or left[key] != right[key]][:limit]
     else:
         left_lines = str(left).splitlines()
         right_lines = str(right).splitlines()
@@ -272,6 +276,11 @@ def replay_review(path: str | Path, mode: str = "rule_based") -> dict[str, Any]:
     """Replay one archived review and compare node by node with the archive."""
     loaded = load_review_state(path)
     steps, replayed = run_stepwise_state(loaded["state"], mode=mode)
+    # Older archives predate one or both postprocessors. Match their schema
+    # while deriving current provenance from the replayed rules and candidates.
+    stored_findings = (loaded["stored"].get("compliance_result") or {}).get("findings") or []
+    enrich_findings(replayed, include_basis=any("basis" in finding for finding in stored_findings),
+                    include_statute_basis=any("statute_basis" in finding for finding in stored_findings))
     comparison = compare_states(loaded["stored"], replayed)
     return {"meta": loaded["meta"], "steps": steps, "comparison": comparison,
             "identical": all(row["equal"] for row in comparison),

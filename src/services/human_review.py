@@ -222,6 +222,14 @@ def advisory_items(result, *, persistent=False):
     return items
 
 
+def optional_human_review_store() -> HumanReviewStore | None:
+    """A missing or unreadable evaluation dataset affects only its own page."""
+    try:
+        return HumanReviewStore(DATASET)
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 class HumanReviewStore:
     def __init__(self, dataset=DATASET, csv_path=HUMAN_CSV, *, adoption_path=ADOPTION_LOG):
         self.dataset_path = Path(dataset); self.csv_path = Path(csv_path)

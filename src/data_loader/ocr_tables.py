@@ -3,7 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from importlib import metadata
 import threading,time
-from .ocr_runtime import OcrPreparing,OcrUnavailable,TABLE_MODEL_NAMES
+from .ocr_runtime import OcrPreparing,OcrUnavailable,TABLE_MODEL_NAMES,missing_ocr_models
 
 
 def validate_sdk():
@@ -95,9 +95,8 @@ class StructuralEngine:
             def load():
                 started=time.monotonic()
                 try:
-                    for name in TABLE_MODEL_NAMES:
-                        if not all((self.model_root/name/f).is_file() for f in ('inference.yml','inference.json','inference.pdiparams')):
-                            raise ValueError('表格模型未完整预置')
+                    if missing_ocr_models(self.model_root, TABLE_MODEL_NAMES):
+                        raise ValueError('表格模型未完整预置')
                     pipeline=self._factory()
                     if self._table_cancelled.is_set() or self._closed:
                         close=getattr(pipeline,'close',None)

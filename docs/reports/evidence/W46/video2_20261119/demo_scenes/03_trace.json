@@ -1,0 +1,36 @@
+{
+  "number": 3,
+  "key": "trace",
+  "title": "逐候选溯源与断网阅读",
+  "budget_minutes": 3,
+  "steps": [
+    "确认后下载离线 HTML",
+    "Chrome 断网打开",
+    "逐项核对候选面板"
+  ],
+  "inputs": [
+    "D:\\Yuki\\logs\\contract_pool_20261117\\files\\99e00c3082280c1a.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-z8agsjed\\project\\scripts\\w28_html_report.py"
+  ],
+  "status": "ok",
+  "failure": null,
+  "video_t_start": 113.03,
+  "html": {
+    "path": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-z8agsjed\\project\\.runtime\\w31\\worker\\offline.html",
+    "sha256": "dcf6c5ed4c17075b7e2bfef743b3c591b8bee75456d7fedf13ca47086ae0d21c",
+    "bytes": 145729
+  },
+  "offline": {
+    "navigator_online": false,
+    "external_requests": 0,
+    "resource_entries": 0,
+    "trace_panels": 92
+  },
+  "candidate_occurrences": 92,
+  "trace_panels": 92,
+  "findings_with_candidates": 16,
+  "findings_checked": 17,
+  "seconds": 3.052,
+  "video_t_end": 116.081,
+  "artifact": "docs/reports/evidence/W46/video2_20261119/demo_scenes/03_trace.json"
+}

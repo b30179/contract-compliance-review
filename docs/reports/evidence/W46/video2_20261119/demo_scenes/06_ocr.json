@@ -1,0 +1,133 @@
+{
+  "number": 6,
+  "key": "ocr",
+  "title": "扫描件 OCR",
+  "budget_minutes": 3,
+  "steps": [
+    "读指定扫描 PDF",
+    "调用本地产品 OCR",
+    "核对识别页、引擎和降级"
+  ],
+  "inputs": [
+    "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+    "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w46-demo-z8agsjed\\project\\src\\data_loader\\documents.py"
+  ],
+  "status": "ok",
+  "failure": null,
+  "video_t_start": 246.049,
+  "input_path": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\data\\scanned\\W11_public_contracts_20261105\\futian-social.pdf",
+  "input_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+  "total_pages": 5,
+  "text_layer_pages": 0,
+  "ocr_page_count": 5,
+  "ocr_pages": [
+    {
+      "page": 1,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "13ca39ce9d2597ec1f90257f9d60bec55ee1f1ba3e14fb620a639149e60281fa",
+      "fallback_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 2,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "c05592ac60c7683c12803be718bb603e7ca569eb72ae18111ca59858fa3b83af",
+      "fallback_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 3,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "00633387e777cd079ae172965290b20b9e405254710946ed3c017810c12431b6",
+      "fallback_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 4,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "a9acca804b32fd278dfda7b6d24cbec2234930d5cf75e8ee8414daa71cc97f00",
+      "fallback_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。"
+    },
+    {
+      "page": 5,
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "9f3047955e5ebdc99a2165e80b736d87fefba5e4f67f98dba2d632f9042ef07b",
+      "fallback_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。"
+    }
+  ],
+  "prewarm_seconds": 8.797,
+  "prewarm_runtime": {
+    "state": "degraded",
+    "message": "结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。",
+    "primary": "failed",
+    "fallback": "ready",
+    "primary_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "stopped",
+      "reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": 1.4369999999980791,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "seconds": 44.578,
+  "model_root": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-models",
+  "extra_libs": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\ocr-extras",
+  "ocr_cpu_threads": 4,
+  "prewarm_memory": {
+    "threshold_bytes": 425000000,
+    "observed_peak_bytes": 428625920,
+    "structure_stopped": true
+  },
+  "input_text_source": "ocr_only",
+  "recognized_characters": 2441,
+  "unreviewed_pages": [],
+  "runtime": {
+    "state": "degraded",
+    "message": "结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。",
+    "primary": "failed",
+    "fallback": "ready",
+    "primary_reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "stopped",
+      "reason": "演练预热进程峰值工作集之和 428625920 B 达到保护线，停止结构进程。",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": 1.4369999999980791,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "video_t_end": 300.288,
+  "artifact": "docs/reports/evidence/W46/video2_20261119/demo_scenes/06_ocr.json"
+}

@@ -44,7 +44,7 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath env.example -De
 
 仅在本机填写`.env`，不要覆盖已有配置、不要把值入库。必须核对的键名：`CONTRACT_REVIEW_HOST`、`CONTRACT_REVIEW_PORT`、`CONTRACT_REVIEW_DB_HOST`、`CONTRACT_REVIEW_DB_PORT`、`CONTRACT_REVIEW_DB_USER`、`CONTRACT_REVIEW_DB_NAME`、`CONTRACT_REVIEW_DB_PASSWORD`、`CONTRACT_REVIEW_JWT_SECRET`。OCR可选键见`env.example`；模型、预算和邮件键见[运行说明](docs/runtime.md)与对应源码，默认不授予外呼权限。
 
-双击根目录`一键启动.cmd`，或执行`cmd /d /c .\start.bat`；入口等待页面可访问后打开工作台。索引未就绪时按界面提示处理，不能把索引准备时间藏进单份审查时间。账户入口为`/account`，返回个人库路径为`/ui/08-auth-library/`。
+首次部署可用 Python 3.11 执行 `python -B scripts/bootstrap.py`。需要扫描件识别时加 `--with-ocr` 并按运行说明预置模型。验证通过的 `.runtime/venv` 会被自动用于启动。双击根目录 `一键启动.cmd` 打开工作台，也可执行 `cmd /d /c .\start.bat`。开始审查前查看法规索引状态。上传扫描件时还要核对 OCR 状态。账户入口为 `/account`，个人库路径为 `/ui/08-auth-library/`。 [运行说明](docs/runtime.md#环境准备与限制)
 
 本轮实际组合回归命令如下，在仓库外复制项目中执行，避免测试夹具或Chroma读写影响原项目；准备与复跑命令见附录。不要把裸跑数与组合数混比。
 

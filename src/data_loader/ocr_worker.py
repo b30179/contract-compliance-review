@@ -125,11 +125,11 @@ def make_engine(engine,config):
     if engine=='rapid':
         from rapidocr_onnxruntime import RapidOCR
         return RapidOCR(intra_op_num_threads=min(config['cpu_threads'],2),inter_op_num_threads=1)
-    from .ocr_runtime import MODEL_NAMES,BASE_MODEL_NAMES
+    from .ocr_runtime import MODEL_NAMES, BASE_MODEL_NAMES, missing_ocr_models
     directory=Path(config['model_root']).resolve()
-    for name in BASE_MODEL_NAMES:
-        if not all((directory/name/f).is_file() for f in ('inference.yml','inference.json','inference.pdiparams')):
-            raise ValueError('结构模型未完整预置：'+name)
+    missing = missing_ocr_models(directory, BASE_MODEL_NAMES)
+    if missing:
+        raise ValueError('结构模型未完整预置：' + '、'.join(missing))
     # Paddle's Windows C++ file loader cannot open Unicode absolute paths.
     # Change only this private worker's cwd; native model paths stay ASCII and
     # still refer to the verified project-local files. No junction/subst/cache copy.

@@ -5,14 +5,17 @@ from uuid import uuid4
 
 import gradio as gr
 from src.ui.layout import design_shell
-from src.services.human_review import ALL_BATCH, QUEUE_FILTERS, HumanReviewStore, annotation_zip
+from src.services.human_review import ALL_BATCH, QUEUE_FILTERS, annotation_zip, optional_human_review_store
 from src.ui.workspace import text
 
 
 def build_human_review_page(facade, store=None):
-    store=store or HumanReviewStore()
+    store = store if store is not None else optional_human_review_store()
     with gr.Blocks(title='人工复核工作台',analytics_enabled=False,fill_width=True) as page:
         with design_shell('human-review','人工复核工作台','核对评测语料中的版本差异，记录本人判定。未复核条目不计入人工评测。'):
+            if store is None:
+                gr.Markdown('复核台账不可用。请部署完整的 `data/eval/w11_version_pairs_complete.json` 后重启服务。')
+                return page
             progress=gr.HTML(elem_classes='od-html')
             batches = gr.State({})
             with gr.Column(elem_classes='od-panel'):

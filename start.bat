@@ -38,6 +38,13 @@ for /f "usebackq eol=# tokens=1,* delims==" %%A in (".env") do (
     if not "%%~A"=="" if not "%%~B"=="" if not defined %%~A set "%%~A=%%~B"
 )
 :env_done
+set CR_PYTHON="%~dp0.venv\Scripts\python.exe"
+set "CR_ISOLATED="
+if exist "%~dp0.runtime\venv\.contract-review-ready" if exist "%~dp0.runtime\venv\Scripts\python.exe" (
+    set CR_PYTHON="%~dp0.runtime\venv\Scripts\python.exe"
+    set "CR_ISOLATED=1"
+    goto venv_check
+)
 if /i "%~1"=="--check" goto venv_check
 
 rem ---- conda (optional now, no longer a hard requirement) ----
@@ -64,27 +71,29 @@ if errorlevel 1 (
 )
 
 :venv_check
-if not exist "%~dp0.venv\Scripts\python.exe" (
+if not exist %CR_PYTHON% (
     echo [W4] Project environment missing. Run with Python 3.11+: python -B scripts\bootstrap.py
     exit /b 1
 )
 if /i "%~1"=="--check" goto check_only
-call "%~dp0.venv\Scripts\activate.bat"
-if errorlevel 1 exit /b 1
+if not defined CR_ISOLATED (
+    call "%~dp0.venv\Scripts\activate.bat"
+    if errorlevel 1 exit /b 1
+)
 if not defined CONTRACT_REVIEW_PORT set "CONTRACT_REVIEW_PORT=17860"
 if not defined CONTRACT_REVIEW_HOST set "CONTRACT_REVIEW_HOST=127.0.0.1"
 
 rem ---- preflight: database / JWT / OCR / bind address ----
-"%~dp0.venv\Scripts\python.exe" -B scripts\preflight_env.py
+%CR_PYTHON% -B scripts\preflight_env.py
 rem Numbers verification is opt-in; failure stops before any database preparation.
 if "%CONTRACT_REVIEW_VERIFY_NUMBERS%"=="1" if errorlevel 1 exit /b 1
 rem ---- prepare database (create schema + migrate) before serving ----
-"%~dp0.venv\Scripts\python.exe" -B scripts\prepare_database.py
+%CR_PYTHON% -B scripts\prepare_database.py
 
 
-"%~dp0.venv\Scripts\python.exe" -B -m src.api.app
+%CR_PYTHON% -B -m src.api.app
 exit /b %errorlevel%
 
 :check_only
-"%~dp0.venv\Scripts\python.exe" -B scripts\preflight_env.py --check
+%CR_PYTHON% -B scripts\preflight_env.py --check
 exit /b %errorlevel%

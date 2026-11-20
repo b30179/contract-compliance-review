@@ -158,26 +158,23 @@ W3.1 回归实跑 `189 tests / OK`，含原180项，测试内部耗时71.731秒�
 不要额外设置 `PYTHONNOUSERSITE=1`：现有 Gradio 的 Brotli 包需要正常用户 site 搜索路径。
 W1 首次错误保存在 `docs/reports/evidence/start_attempt1.log`，不是当前启动失败。
 
-首次配置或重建依赖时，使用已有 Python 3.11+：
+首次配置或重建依赖时，使用已有的 64 位 Python 3.11。需要审查扫描件时加 `--with-ocr`。
 
 ```powershell
 & 'C:\Program Files\Python311\python.exe' -B scripts/bootstrap.py
+# 需要扫描件结构 OCR 时，执行下面这一种安装方式
+& 'C:\Program Files\Python311\python.exe' -B scripts/bootstrap.py --with-ocr
 ```
 
-脚本保留已有 `.venv`，缺失时以 `--system-site-packages --without-pip` 创建，在项目环境安装 `requirements.txt`。
-基础 Python 需已有 pip；缺依赖时需访问官方 PyPI。日志写 `docs/reports/evidence/bootstrap.log`，不安装全局包。
+脚本在 `.runtime/venv` 创建独立环境，安装项目清单并实跑 `pip check`。首次安装需访问官方 PyPI，过程记录在 `.runtime/bootstrap.log`。一键启动优先使用验证通过的独立环境。已有 `.venv` 仍可作启动回退；回退路径沿用原有可选 conda 激活。两种路径均使用自己的项目解释器。
 
-`start.bat` 先尝试激活 conda base（**可选**，找不到 conda 就跳过并继续），再激活项目 `.venv` 并显式使用项目 Python。
-本机 base Python 为 3.10.9，不能代替项目解释器。脚本通过 PATH 查找 conda，并有 `C:\ProgramData\anaconda3` 回退；
-换机器可设置 `CONDA_BAT` 为实际 `condabin\conda.bat`。
-conda 不再是硬依赖：没有 conda 的机器只要 `.venv` 就绪就能启动。
-启动前会跑 `scripts/preflight_env.py` 检查数据库、JWT、OCR 与监听配置。可在项目根目录单独运行：
+在项目根目录运行只读自检。
 
 ```bat
 cmd /d /c .\start.bat --check
 ```
 
-此入口使用与启动脚本相同的环境变量优先级，读取本机 MySQL 健康、业务表和认证 v2 结构，并检查 JWT 长度、监听参数与规则编排。数据库及认证可用且配置通过时返回 0，否则返回 1。匿名审查仍按其单独的运行条件使用。
+此入口使用与启动脚本相同的环境变量优先级。检查 MySQL、业务表、认证 v2、JWT、监听地址、编排与法规源文件。启用 OCR 后还检查结构 OCR SDK 和各模型文件。网页可访问后，仍需分别查看法规索引和表格 OCR 的就绪状态。可选的第十页复核台账缺件时，该页提示处理办法，其余页面仍可用。
 
 临时文件和 pip/Gradio/Hugging Face 缓存均进入项目 `.runtime`，关闭字节码、Gradio 统计与 LangSmith tracing。
 脚本只修改当前进程环境，不改系统配置。
@@ -186,6 +183,12 @@ Gradio 固定 6.19.0，主题与 CSS 放 `mount_gradio_app()` 或 `launch()`，�
 三Tab用 File、只读 Dataframe、Markdown 与折叠 JSON；风险分布是实际计数表。
 登录、个人合同库、履约提醒、版本与统计已在 W4–W5 实现，见上文环境变量总表的数据库与 JWT 两节。
 OCR 已实现但默认关闭；大型模型权重不进版本库，需预置到 `CONTRACT_REVIEW_OCR_MODEL_ROOT`。
+
+### 履约维护与恢复
+
+在「合同履约提醒」的「维护履约事项」中，选择本人或当前匿名会话的待履约事项，再更正日期、标记完成或取消。更正必须填写日期依据。事项变化进入既有审计记录，旧通知在页面标为历史。完成和取消后的事项不再进入新提醒。首页分别展示到期合同数和到期事项数。
+
+备份日常使用的 MySQL 库时，可用 `mysqldump --single-transaction --no-tablespaces --databases contract_review`，通过本机密码提示认证，并用 `--result-file` 指定受限目录中的新文件。恢复演练使用独立 MySQL 进程、新数据目录和回环端口。在 Windows 可用 `mysql.exe --default-character-set=utf8mb4 --binary-mode=1` 读取 SQL 文件作为标准输入。恢复后检查账户、合同与审查、履约状态和站内通知，并在应用启动后核对 `/api/health` 的 `scheduler.last_run`。应用每日 09:00 在运行中检查，到期窗口在启动后补检。
 
 ## 规则编排与回放
 

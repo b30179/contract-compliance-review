@@ -13,12 +13,14 @@ import threading
 
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import URL, make_url
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import StaticPool
+from sqlalchemy.schema import CreateTable
 
 from src.runtime import ROOT
 from .models import Base, SchemaMigration
+from .review_workflow import ReviewWorkflowBase, WORKFLOW_CHECKSUM, WORKFLOW_VERSION
 from .schema import model_checksum, schema_differences
 
 logger = logging.getLogger(__name__)
@@ -208,6 +210,8 @@ class Database:
                 message = message.replace(secret, "[REDACTED]")
             message = re.sub(r"([a-zA-Z][a-zA-Z0-9+.-]*://)[^\s/@]+(?::[^\s/@]*)?@", r"\1[REDACTED]@", message)
             logger.error("Database operation failed (%s): %s", type(original).__name__, message)
+            if isinstance(error, OperationalError) and getattr(original, "args", ())[:1] in ((1205,), (1213,)):
+                raise StoreError(503, "database_write_conflict", "数据库写入遇到并发冲突，请重试。") from None
             raise StoreError(503, "database_unavailable", "项目数据库暂不可用；匿名离线审查仍可使用。") from None
 
     def _schema_state(self, session) -> dict:
@@ -261,14 +265,52 @@ class Database:
                     session.add(SchemaMigration(version=METADATA_VERSION, checksum=plan["model_checksum"], applied_at_utc=utc_now()))
             return {**plan, "applied": plan["requires_apply"], "destructive": False}
 
+    @staticmethod
+    def review_workflow_ready(session, *, current=False) -> bool:
+        marker = session.get(SchemaMigration, WORKFLOW_VERSION, with_for_update=current)
+        if marker and marker.checksum != WORKFLOW_CHECKSUM:
+            raise StoreError(503, "review_workflow_checksum", "审查工作流迁移校验不符，请核对表结构。")
+        return marker is not None
+
+    def _migrate_review_workflow(self) -> dict:
+        with self.session() as session:
+            already_recorded = self.review_workflow_ready(session)
+        metadata = ReviewWorkflowBase.metadata
+        differences = schema_differences(self.engine, metadata)
+        if differences and (already_recorded or any(row["kind"] != "missing_table" for row in differences)):
+            raise StoreError(503, "review_workflow_migration_required",
+                             "审查工作流表结构需核对，未改写既有表：" + json.dumps(differences[:3], ensure_ascii=False))
+        if differences:
+            missing = {row["table"] for row in differences}
+            with self.engine.begin() as connection:
+                for table in metadata.sorted_tables:
+                    if table.name in missing:
+                        connection.execute(CreateTable(table, if_not_exists=True))
+            if schema_differences(self.engine, metadata):
+                raise StoreError(503, "review_workflow_migration_required", "新建的审查工作流表未通过结构核验。")
+        applied = False
+        if not already_recorded:
+            with self.session() as session:
+                try:
+                    with session.begin_nested():
+                        session.add(SchemaMigration(version=WORKFLOW_VERSION, checksum=WORKFLOW_CHECKSUM,
+                                                    applied_at_utc=utc_now()))
+                        session.flush()
+                        applied = True
+                except IntegrityError:
+                    # A second initializer may have recorded this verified schema.
+                    if not self.review_workflow_ready(session, current=True):
+                        raise
+        return {"schema_version": WORKFLOW_VERSION, "applied": applied}
+
     def migrate(self) -> dict:
         with self.write_lock:
             try:
                 names = set(inspect(self.engine).get_table_names())
                 fresh = not (set(Base.metadata.tables) & names)
                 if fresh:
-                    if any(name.startswith("auth_") for name in names):
-                        raise StoreError(503, "migration_required", "发现孤立认证表；拒绝自动重建业务结构。")
+                    if any(name.startswith("auth_") for name in names) or names.intersection(ReviewWorkflowBase.metadata.tables):
+                        raise StoreError(503, "migration_required", "发现缺少业务主表的扩展结构，拒绝自动重建。")
                     Base.metadata.create_all(self.engine)
                     self.validate_business_schema()
                     with self.session() as session:
@@ -277,7 +319,8 @@ class Database:
                     # Read the marker before any DDL; existing schemas are never patched by create_all.
                     self.business_schema_state()
                     self.validate_business_schema()
-                return {**self.business_schema_state(), "applied": fresh,
+                workflow = self._migrate_review_workflow()
+                return {**self.business_schema_state(), "applied": fresh, "review_workflow": workflow,
                         "table_count": len(Base.metadata.tables), "destructive": False}
             except StoreError:
                 raise

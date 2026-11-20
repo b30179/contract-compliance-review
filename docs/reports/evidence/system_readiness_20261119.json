@@ -1,0 +1,305 @@
+{
+  "recorded_at": "2026-11-19T17:05:29+08:00",
+  "audit_started_head": "c7bd07ddb4692b7add41433a9c2f48c619568556",
+  "reviewed_head": "4a1934a0f0d01eb856556705a8f44d9cafb20f6f",
+  "concurrent_head_change": "Only scripts/w46_demo_rehearsal.py changed between commits. Committed content matches the copy under test, up to line endings. Further uncommitted edits to this video helper were observed and left alone.",
+  "scope": "One fresh MySQL physical datadir and two loopback ports per run. Browser, DB and review corpus were isolated. No recorded external service calls or writes to the production repository data.",
+  "proposal_sha256": "1d9437d5146484ea8ad5edcd0a5e0965c6012eea44c959895142a39a0b0df3dd",
+  "official_assignment_sha256": "7bb8c3284639f5929b37c59e0fac27c9dda349151b2f82bf0b34919ab8d58930",
+  "runtime": {
+    "python": "3.11.9",
+    "fastapi": "0.136.0",
+    "gradio": "6.19.0",
+    "langgraph": "1.2.16",
+    "chromadb": "1.5.9",
+    "mysql": "9.5.0",
+    "pip_check_conflict_lines": 15,
+    "venv_system_site_packages": true
+  },
+  "targeted_pytest": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q",
+    "output_tail": "103 passed, 19 subtests passed in 42.05s",
+    "files": [
+      "test_review_graph.py",
+      "test_w10_agent_retry.py",
+      "test_w10_scenario.py",
+      "test_w25_scenario_focus_report.py",
+      "test_w10_replay.py",
+      "test_w4_due_date_api.py",
+      "test_w4_version_history.py",
+      "test_w16_notification_status.py",
+      "test_w9_wireless_table.py",
+      "test_w46b_ocr_scene.py",
+      "test_w44_auth_ui.py"
+    ]
+  },
+  "default_startup": {
+    "command_after_migration": ".venv\\Scripts\\python.exe -B -m src.api.app",
+    "migration_exit": 0,
+    "start_bat_check_exit": 0,
+    "launcher_check_exit": 0,
+    "minimal_copy_exit_before_http": 1,
+    "minimal_copy_missing_tracked_file": "data/eval/w11_version_pairs_complete.json",
+    "minimal_copy_self_check_passed": true,
+    "first_attempt_with_all_runtime_files": {
+      "status": "timed_out_in_test",
+      "seconds": 116.364,
+      "last_phase": "loading_native_libraries"
+    },
+    "independent_native_worker": {
+      "exit_code": 0,
+      "build_mode": "reused",
+      "reached_ready_in_seconds": 20.891
+    },
+    "retest_first_http": {
+      "status": "preparing",
+      "seconds": 36.979
+    },
+    "retest_ready_seconds": 56.711,
+    "retest_query_verified": true,
+    "retest_build_mode": "reused",
+    "actual_shortcut_browser_open_tested": false
+  },
+  "formal_snapshot_copy": {
+    "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+    "indexed_count": 23160,
+    "laws_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "review_date": "2026-11-19",
+    "verified_original_files": 7,
+    "original_files_unchanged": true,
+    "original_laws_unchanged": true
+  },
+  "desktop_pages": {
+    "dashboard": {
+      "status": 200,
+      "page": "/ui/01-dashboard/",
+      "identity_ui": true
+    },
+    "upload": {
+      "status": 200,
+      "page": "/ui/02-upload/",
+      "identity_ui": true
+    },
+    "review": {
+      "status": 200,
+      "page": "/ui/03-review/",
+      "identity_ui": true
+    },
+    "collaboration": {
+      "status": 200,
+      "page": "/ui/04-collaboration/",
+      "identity_ui": true
+    },
+    "report": {
+      "status": 200,
+      "page": "/ui/05-report/",
+      "identity_ui": true
+    },
+    "version-diff": {
+      "status": 200,
+      "page": "/ui/06-version-diff/",
+      "identity_ui": true
+    },
+    "analytics": {
+      "status": 200,
+      "page": "/ui/07-analytics/",
+      "identity_ui": true
+    },
+    "auth-library": {
+      "status": 200,
+      "page": "/ui/08-auth-library/",
+      "identity_ui": true
+    },
+    "obligation": {
+      "status": 200,
+      "page": "/ui/09-obligation/",
+      "identity_ui": true
+    },
+    "human-review": {
+      "status": 200,
+      "page": "/ui/10-human-review/",
+      "identity_ui": true
+    }
+  },
+  "public_browser_review": {
+    "template": "北京市预拌混凝土矿物掺合料采购合同",
+    "click_to_linked_report_seconds": 6.486,
+    "clauses": 13,
+    "candidate_occurrences": 39,
+    "type": null,
+    "scenario": "未确定",
+    "mode": "rule_based",
+    "persisted_owner": "anonymous",
+    "offline_html_http": 200,
+    "offline_html_bytes": 86857,
+    "llm_attempted_calls": 0,
+    "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548"
+  },
+  "account": {
+    "register_http": 200,
+    "claimed_record_http": 200,
+    "appeared_without_refresh": false,
+    "visible_after_manual_refresh": true,
+    "other_identity_http": 404,
+    "independent_login_http_in_separate_run": 200,
+    "first_claim_results_hidden_in_list_for_timeout_s": 30
+  },
+  "scenario": {
+    "implemented_rule_policies": [
+      "销售",
+      "采购",
+      "服务",
+      "雇佣",
+      "合作",
+      "租赁"
+    ],
+    "scope": "spotted public templates with preselected heading references, not independent lawyer accuracy",
+    "spot_checks": [
+      {
+        "title": "北京市茶叶买卖合同",
+        "reference": "标题为买卖（需区分交易角色）",
+        "actual": "销售",
+        "method": "text_evidence_v1"
+      },
+      {
+        "title": "北京市建设工程预拌砂浆采购合同（2021）",
+        "reference": "采购",
+        "actual": "未确定",
+        "method": "unresolved"
+      },
+      {
+        "title": "北京市市场场地租赁合同",
+        "reference": "租赁",
+        "actual": "租赁",
+        "method": "text_evidence_v1"
+      },
+      {
+        "title": "京津冀网络交易平台服务合同（2021）",
+        "reference": "服务",
+        "actual": "服务",
+        "method": "text_evidence_v1"
+      },
+      {
+        "title": "北京市商业办公房屋租赁合同",
+        "reference": "租赁",
+        "actual": "租赁",
+        "method": "text_evidence_v1"
+      },
+      {
+        "title": "北京市预拌混凝土矿物掺合料采购合同",
+        "reference": "采购",
+        "actual": "未确定",
+        "method": "unresolved"
+      }
+    ],
+    "validated_override": "服务",
+    "override_in_end_user_upload_form": false
+  },
+  "graph_replay": {
+    "steps": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "step_count": 6,
+    "compared_fields": 12,
+    "equal_fields": 11,
+    "different_fields": [
+      "compliance_result"
+    ],
+    "identical": false,
+    "provider_calls": 0,
+    "saved_review_byte_sha_unchanged": true,
+    "changed_leaf_count": 26,
+    "path_patterns": {
+      "compliance_result.findings.[].basis": 13,
+      "compliance_result.findings.[].statute_basis": 13
+    }
+  },
+  "versions": {
+    "correct_compare_http": 200,
+    "counts": {
+      "added": 0,
+      "removed": 0,
+      "modified": 2,
+      "unchanged": 2
+    },
+    "verification": {
+      "line_left_reconstructed": true,
+      "line_right_reconstructed": true,
+      "clause_left_order_preserved": true,
+      "clause_right_order_preserved": true
+    },
+    "cross_contract_selection_http": 500,
+    "saved_revisions": 2
+  },
+  "analytics": {
+    "reviewed_contracts": 2,
+    "review_count": 3,
+    "high_risk_contracts": 0,
+    "unknown_risk_contracts": 2
+  },
+  "obligations_and_reminders": {
+    "due_candidate_status": "extracted",
+    "no_autosave": true,
+    "created_first": 2,
+    "created_repeat": 0,
+    "reminder_duplicates": 2,
+    "notification_rows": 2,
+    "mail_status": "not_enabled",
+    "known_distinct_contracts": 1,
+    "dashboard_due_within_90": 2,
+    "process_schedule": "每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
+    "email_deliveries_verified": 0,
+    "after_restart": {
+      "same_review_id": true,
+      "obligations_preserved": 2,
+      "notifications_preserved": 2,
+      "catchup": {
+        "status": "success",
+        "actor": "startup_catchup",
+        "created_count": 0,
+        "checked_count": 2
+      }
+    }
+  },
+  "ocr": {
+    "scan_name": "futian-social.pdf",
+    "scan_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+    "requested_cpu_threads": 2,
+    "memory_guard_bytes": 1600000000,
+    "peak_live_sum_bytes": 1600561152,
+    "ocr_setting_enabled": false,
+    "image_pdf_http": 422,
+    "image_pdf_error": {
+      "code": "document_parse_failed",
+      "message": "合同读取失败：PDF 未提取到文字，可能是扫描件或空白页；OCR 兜底未启用或识别失败，不能将其当作已审查正文。"
+    },
+    "base_text_ready_s": 166.891,
+    "table_fully_ready": false,
+    "structure_guard_at_s": 176.0,
+    "parsed_scan": {
+      "status": "parsed",
+      "seconds": 48.438,
+      "source": "ocr_only",
+      "characters": 2441,
+      "engine_counts": {
+        "rapidocr_onnx": 5
+      },
+      "page_count": 5,
+      "structure_lost": true,
+      "pages_lost_structure": 5,
+      "table_count": 0,
+      "unreviewed_pages": []
+    }
+  },
+  "checks_on_disposing_test_services": {
+    "default_processes_stopped": true,
+    "initial_and_final_default_mysql_port_same_listener": true,
+    "concurrent_uncommitted_demo_script_edits_were_outside_test_scope": true,
+    "pre_audit_existing_untracked_entries": 9
+  }
+}

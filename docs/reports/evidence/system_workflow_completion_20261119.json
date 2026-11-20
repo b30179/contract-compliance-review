@@ -1,0 +1,159 @@
+{
+  "recorded_at": "2026-11-19T18:21:25+08:00",
+  "tested_from_head_with_working_tree_changes": "c7bd07ddb4692b7add41433a9c2f48c619568556",
+  "new_project_environment": {
+    "location": ".runtime/venv",
+    "enabled_paddle_ocr_group": true,
+    "pip_check": "No broken requirements found.",
+    "inherits_system_packages": false,
+    "project_preflight_exit": 0,
+    "real_shortcut_command_used": true,
+    "browser_open_hook": "Captures the URL from the real launcher; a controlled Chromium opens exactly that URL."
+  },
+  "test_regressions": {
+    "final_bare": "1476 passed, 268 subtests passed in 358.82s (0:05:58)",
+    "new_focused_clean_environment_compatibility": "41 passed, 1 warning in 40.74s",
+    "old_upload_callback_regression": "2 passed in 21.13s"
+  },
+  "startup": {
+    "first_http_seconds": 54.109,
+    "ready_seconds": 106.735,
+    "snapshot_status": "reused",
+    "ocr": {
+      "state": "ready",
+      "table": {
+        "state": "ready",
+        "reason": "全部表格模型已就绪",
+        "init_seconds": 18.1720000000023
+      },
+      "base": 37.75,
+      "full": 55.9220000000023
+    }
+  },
+  "pages": [
+    "/ui/01-dashboard/",
+    "/ui/02-upload/",
+    "/ui/03-review/",
+    "/ui/04-collaboration/",
+    "/ui/05-report/",
+    "/ui/06-version-diff/",
+    "/ui/07-analytics/",
+    "/ui/08-auth-library/",
+    "/ui/09-obligation/",
+    "/ui/10-human-review/"
+  ],
+  "manual_scene": {
+    "original_scenario": "未确定",
+    "corrected_scenario": "采购",
+    "method": "manual_selection",
+    "same_contract": true,
+    "llm_calls": 0
+  },
+  "auth_and_library": {
+    "registration_http": 200,
+    "claim_visible_without_manual_refresh": true,
+    "independent_identity_http": 404
+  },
+  "version_comparison": {
+    "same_group_loaded": true,
+    "cross_group_http": 422,
+    "message": "历史版本比较必须选择同一合同的两次真实审查。"
+  },
+  "obligations": {
+    "contract_count_at_start": 1,
+    "obligation_count_at_start": 2,
+    "corrected_revision": 2,
+    "completed_revision": 3,
+    "cancelled_revision": 2,
+    "terminal_new_notifications": 0
+  },
+  "ocr_browser_report": {
+    "seconds_to_report_table": 30.888,
+    "pages": 1,
+    "table_count": 1,
+    "table_shape": [
+      2,
+      5
+    ],
+    "sample_sha256": "d927935c6a5e728e07b79e8049f6f51d3c46e09028b42d32ce35fdd334aeefc6",
+    "body_matches_checked_rows": true,
+    "source_text_layer": false,
+    "html_report_http": 200,
+    "source_document": "baqis-microscope.pdf",
+    "original_pdf_page": 22,
+    "original_pdf_sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+    "source_image_visually_compared": true,
+    "comparison": "Recognized 2 by 5 grid and source cells equal ignoring spaces."
+  },
+  "independent_two_page_parser_probe": {
+    "source_pages": [
+      7,
+      22
+    ],
+    "table_count": 2,
+    "processing_seconds": 154.391,
+    "prewarm_seconds": 76.391,
+    "peak_conservative_process_tree_bytes": 2418872320,
+    "additional_synthetic_table_probe_status": "failed",
+    "additional_synthetic_time_budget_seconds": 120
+  },
+  "logical_backup": {
+    "backup_bytes": 3322565,
+    "backup_sha256": "435dc57e32518c44a14c801dbdab574a95da1f93fc73287fa34226e043024d6d"
+  },
+  "restore_and_startup_reminder": {
+    "backup_sha256": "435dc57e32518c44a14c801dbdab574a95da1f93fc73287fa34226e043024d6d",
+    "backup_bytes": 3322565,
+    "restore_exit": 0,
+    "restored_tables": 11,
+    "row_counts": {
+      "schema_migrations": 2,
+      "users": 1,
+      "contracts": 3,
+      "reviews": 4,
+      "review_findings": 33,
+      "obligations": 3,
+      "obligation_audits": 6,
+      "notifications": 2,
+      "auth_user_state": 1,
+      "auth_sessions": 1,
+      "auth_tokens": 1
+    },
+    "expected_workflow_counts_match": true,
+    "reviews_preserved": 4,
+    "obligations_preserved": 3,
+    "notifications_after_catchup": 3,
+    "catchup_created": 1,
+    "repeat_created": 0,
+    "foreign_session_http": 404,
+    "isolated_mysql_released": true,
+    "primary_listener_same": true
+  },
+  "history_mysql": {
+    "sort_buffer_bytes": 262144,
+    "old_shape_driver_error": 1038,
+    "updated_shape_latest_eligible": true,
+    "cross_owner_not_visible": true,
+    "sample_review_size_bytes": 1153123,
+    "isolated_listener_stopped": true
+  },
+  "replay": {
+    "equal_fields": 12,
+    "steps": 6
+  },
+  "acceptance_notes": [
+    "The browser run completed every UI gate and dumped the database.",
+    "After stopping the launcher tree, an immediate TCP check briefly saw the port; the next check found it closed.",
+    "The same dump was restored in a separate run. Row counts, obligation state and review ownership matched the observed fixture workflow."
+  ],
+  "data_isolation": {
+    "same_original_mysql_listener": true,
+    "no_original_business_db_writes": true,
+    "original_law_source_and_index_sha_unchanged": true,
+    "same_index_file_count": 7,
+    "reference_index_records": 23160,
+    "reference_index_fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+    "isolated_processes_stopped": true,
+    "external_model_and_smtp_disabled": true
+  }
+}

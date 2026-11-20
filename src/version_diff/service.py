@@ -21,6 +21,10 @@ MAX_CHARACTERS = 60_000
 MAX_CLAUSES = 150
 
 
+class ComparisonInputError(ValueError):
+    """A comparison precondition failed with a message suitable for users."""
+
+
 def _normalized(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
@@ -92,9 +96,9 @@ def compare_texts(left_text: str, right_text: str, *,
     if not isinstance(left_text, str) or not isinstance(right_text, str):
         raise TypeError("比较内容必须是文本。")
     if not left_text.strip() or not right_text.strip():
-        raise ValueError("两侧均需包含可比较的正文。")
+        raise ComparisonInputError("两侧均需包含可比较的正文。")
     if max(len(left_text), len(right_text)) > MAX_CHARACTERS:
-        raise ValueError("单侧正文超过 60,000 字符比较上限，未截短后继续。")
+        raise ComparisonInputError("单侧正文超过 60,000 字符比较上限，未截短后继续。")
     left_lines, right_lines = left_text.splitlines(keepends=True), right_text.splitlines(keepends=True)
     matcher = difflib.SequenceMatcher(None, left_lines, right_lines, autojunk=False)
     changes = {"equal": "unchanged", "insert": "added", "delete": "removed", "replace": "modified"}
@@ -105,7 +109,7 @@ def compare_texts(left_text: str, right_text: str, *,
     left_clauses = clause_extractor({"text": left_text, "mode": "rule_based"})["clauses"]
     right_clauses = clause_extractor({"text": right_text, "mode": "rule_based"})["clauses"]
     if max(len(left_clauses), len(right_clauses)) > MAX_CLAUSES:
-        raise ValueError("单侧超过 150 个结构段落比较上限，未仅比较前部。")
+        raise ComparisonInputError("单侧超过 150 个结构段落比较上限，未仅比较前部。")
     clause_matcher = difflib.SequenceMatcher(None,
         [_normalized(row["text"]) for row in left_clauses],
         [_normalized(row["text"]) for row in right_clauses], autojunk=False)
@@ -176,10 +180,12 @@ def compare_files(left: Path, right: Path) -> dict:
 def compare_reviews(left: dict, right: dict) -> dict:
     """The caller must first authorize both review records and their contract."""
     a, b = left.get("rule_result", {}), right.get("rule_result", {})
+    if left.get("review_id") and left.get("review_id") == right.get("review_id"):
+        raise ComparisonInputError("请选择同一合同的两次不同审查。")
     left_contract = left.get("db_contract_id") or a.get("contract_id")
     right_contract = right.get("db_contract_id") or b.get("contract_id")
     if not left_contract or left_contract != right_contract:
-        raise ValueError("历史版本比较必须选择同一合同的两次真实审查。")
+        raise ComparisonInputError("历史版本比较必须选择同一合同的两次真实审查。")
     result = compare_texts(a.get("text", ""), b.get("text", ""),
         left_findings=a.get("compliance_result", {}).get("findings", []),
         right_findings=b.get("compliance_result", {}).get("findings", []),

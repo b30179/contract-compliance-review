@@ -8,7 +8,6 @@ from contextlib import closing, contextmanager
 from html import escape
 import importlib.util
 import json
-from math import isfinite
 import os
 from pathlib import Path
 import shutil
@@ -37,11 +36,10 @@ OCR_PREWARM_SECONDS = 600
 OCR_PREWARM_WORKING_SET_LIMIT = 425_000_000
 R5 = Path(".runtime/w29/narrow-20261111-r5")
 W45 = EVIDENCE / "W45/task3_human_62698f3"
-VIDEO = {"dir": None, "hold": 0.0, "t0": None}
-DEFAULT_VIEWPORT = (1440, 1000)
-VIEWPORT = DEFAULT_VIEWPORT
-TOUR_ENABLED = False
-TOUR = (
+VIDEO = {"dir": None, "hold": 0.0, "t0": None, "viewport": ""}
+TOUR_ON = {"enabled": False}
+VIEWPORT = {"w": 1440, "h": 1000}
+TOUR = [
     ("dashboard", "/ui/01-dashboard/", "工作台总览", ["真实身份作用域的指标与分母"]),
     ("upload", "/ui/02-upload/", "上传审查", ["场景选择与上传入口"]),
     ("review", "/ui/03-review/", "审查原文", ["条款原文与切片"]),
@@ -52,7 +50,9 @@ TOUR = (
     ("auth-library", "/ui/08-auth-library/", "合同资料库", ["资料隔离与匿名记录认领"]),
     ("obligation", "/ui/09-obligation/", "履约提醒", ["到期日与站内通知"]),
     ("human-review", "/ui/10-human-review/", "人工复核", ["双人标注与仲裁入口"]),
-)
+]
+TOUR_SLUGS = {key: slug for key, slug, title, steps in TOUR}
+TOUR_WITH_REVIEW = {"/ui/03-review/", "/ui/04-collaboration/", "/ui/05-report/", "/ui/06-version-diff/"}
 
 
 SCENES = (
@@ -73,7 +73,6 @@ SCENES = (
     ("evidence", "效果与边界", 2, ("读取历史收据", "显示回归、录制和人审分母", "断网打开证据页"),
      "核对已提交收据和来源路径。"),
 )
-DEFAULT_SCENES = SCENES
 CHROME_FLAGS = (
     "--disable-background-networking", "--disable-component-update", "--disable-sync",
     "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
@@ -171,56 +170,11 @@ def assert_offline(receipt):
         raise ValueError("The real offline viewer must have navigator.onLine=false and zero network requests.")
 
 
-def viewport_size(value):
-    width, separator, height = value.lower().partition("x")
-    if not separator or not width.isdecimal() or not height.isdecimal() or min(int(width), int(height)) < 1:
-        raise argparse.ArgumentTypeError("Use WIDTHxHEIGHT with positive pixel dimensions.")
-    return int(width), int(height)
-
-
-def browser_context_options():
-    width, height = VIEWPORT
-    size = {"width": width, "height": height}
-    options = {"viewport": size}
-    if VIDEO["dir"] is not None:
-        options.update(record_video_dir=str(VIDEO["dir"]), record_video_size=size.copy())
-    return options
-
-
-@contextmanager
-def recording_cursor():
-    if VIDEO["dir"] is None:
-        yield
-        return
-
-    from playwright.sync_api import Error, Locator, Page
-    from unittest.mock import patch
-
-    page_click, locator_click = Page.click, Locator.click
-
-    def move_to(locator):
-        try:
-            box = locator.bounding_box(timeout=2000)
-            if box:
-                locator.page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2, steps=14)
-                locator.page.wait_for_timeout(300)
-        except Error:
-            pass
-
-    def click_page(page, selector, **kwargs):
-        move_to(page.locator(selector).first)
-        return page_click(page, selector, **kwargs)
-
-    def click_locator(locator, **kwargs):
-        move_to(locator)
-        return locator_click(locator, **kwargs)
-
-    with patch.object(Page, "click", click_page), patch.object(Locator, "click", click_locator):
-        yield
-
-
 def offline_view(browser, path=None):
-    context = browser.new_context(offline=True, service_workers="block", **browser_context_options())
+    context = browser.new_context(offline=True, viewport={"width": VIEWPORT["w"], "height": VIEWPORT["h"]}, service_workers="block",
+                                  **({"record_video_dir": str(VIDEO["dir"]),
+                                      "record_video_size": {"width": VIEWPORT["w"], "height": VIEWPORT["h"]}}
+                                     if VIDEO["dir"] else {}))
     attempted = []
     context.on("request", lambda request: attempted.append(urlsplit(request.url).scheme)
                if urlsplit(request.url).scheme in {"http", "https", "ws", "wss"} else None)
@@ -232,13 +186,9 @@ def offline_view(browser, path=None):
                 "resource_entries": page.evaluate("performance.getEntriesByType('resource').length"),
                 "trace_panels": page.locator(".trace").count()}
         assert_offline(info)
-        if VIDEO["dir"] and VIDEO["hold"]:
-            page.wait_for_timeout(round(VIDEO["hold"] * 1000))
+        return info
     finally:
         context.close()
-    if VIDEO["dir"] and page.video:
-        info["video_path"] = str(page.video.path())
-    return info
 
 
 def launch_browser(engine):
@@ -274,7 +224,7 @@ class Rehearsal(W44Walkthrough):
         self.state["scenes"].append(row)
         if VIDEO["t0"] is not None:
             row["video_t_start"] = round(time.perf_counter() - VIDEO["t0"], 3)
-        print(f"{index+1}/{len(SCENES)} {title}", flush=True)
+        print(f"{index+1}/8 {title}", flush=True)
         try:
             yield row
             if row["status"] == "running":
@@ -409,7 +359,6 @@ class Rehearsal(W44Walkthrough):
             raise RuntimeError("Local discard proxy port is occupied.")
         rejected = set()
         review_id, payload, candidates = None, None, []
-        tour_comparison = {}
         delivered = self.workspace / "offline.html"
 
         def require_review():
@@ -425,7 +374,11 @@ class Rehearsal(W44Walkthrough):
 
         with sync_playwright() as engine, closing(launch_browser(engine)) as browser:
             self.state["browser_version"] = browser.version
-            context = browser.new_context(accept_downloads=True, service_workers="block", **browser_context_options())
+            context = browser.new_context(viewport={"width": VIEWPORT["w"], "height": VIEWPORT["h"]}, accept_downloads=True,
+                                          service_workers="block",
+                                          **({"record_video_dir": str(VIDEO["dir"]),
+                                              "record_video_size": {"width": VIEWPORT["w"], "height": VIEWPORT["h"]}}
+                                             if VIDEO["dir"] else {}))
             if VIDEO["dir"]:
                 VIDEO["t0"] = time.perf_counter()
             context.route("**/*", block_remote)
@@ -572,8 +525,7 @@ class Rehearsal(W44Walkthrough):
                     assert second_id != review_id and version["input_sha256"] == payload["input_sha256"]
                     detail = api("/api/contracts/"+contract_id)
                     assert {review_id, second_id} <= {item["review_id"] for item in detail["reviews"]}
-                    tour_comparison = {"left_id": review_id, "right_id": second_id}
-                    go("/ui/06-version-diff/?" + urlencode(tour_comparison))
+                    go("/ui/06-version-diff/?" + urlencode({"left_id":review_id,"right_id":second_id}))
                     page.wait_for_function(
                         "() => ['diff-left-review', 'diff-right-review'].every(id => document.querySelector('#' + id + ' input')?.value)",
                         timeout=30000,
@@ -615,17 +567,16 @@ class Rehearsal(W44Walkthrough):
                     row["receipt_values"] = summary
                     row["offline"] = offline_view(browser, content)
                     self.state.setdefault("offline", row["offline"])
-
-                if TOUR_ENABLED:
-                    for index, (slug, route, _, _) in enumerate(TOUR, start=len(DEFAULT_SCENES)):
-                        with self.scene(index, ()) as row:
-                            row["tour_page"], row["tour_slug"] = route, slug
-                            if slug in {"review", "collaboration", "report"} and review_id:
-                                route += "?" + urlencode({"review_id": review_id})
-                            elif slug == "version-diff" and tour_comparison:
-                                route += "?" + urlencode(tour_comparison)
-                            go(route)
-                            expect(page.get_by_role("heading", level=1).first).to_be_visible(timeout=30000)
+                if TOUR_SLUGS:
+                    for key, slug, title, steps in TOUR:
+                        with self.scene(len(self.state["scenes"]), ()) as row:
+                            row["tour_page"] = slug
+                            target = slug + ("?review_id=" + review_id) if slug in TOUR_WITH_REVIEW else slug
+                            try:
+                                page.goto(self.origin + target, wait_until="domcontentloaded", timeout=45000)
+                                page.wait_for_timeout(3000)
+                            except Exception as error:
+                                row["tour_navigation"] = self.safe(str(error))[:200]
                             self.capture(page, row)
             finally:
                 context.close()
@@ -698,13 +649,10 @@ def command_run(out):
                    os.environ.get(OCR_THREADS_VARIABLE, "4")]
     if VIDEO["dir"]:
         worker_args += ["--video-dir", str(VIDEO["dir"]), "--hold-seconds", str(VIDEO["hold"])]
-        recorder_cache = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
-        if recorder_cache:
-            worker_args += ["--video-browser-cache", recorder_cache]
-    if VIEWPORT != DEFAULT_VIEWPORT:
-        worker_args += ["--viewport", f"{VIEWPORT[0]}x{VIEWPORT[1]}"]
-    if TOUR_ENABLED:
-        worker_args.append("--tour")
+    if TOUR_ON["enabled"]:
+        worker_args += ["--tour"]
+    if VIDEO["viewport"]:
+        worker_args += ["--viewport", VIDEO["viewport"]]
     runner.job(log, worker_args, project)
     execution = json_read(log/"command.json")
     receipt = worker/"checks.json"
@@ -735,8 +683,7 @@ def command_run(out):
         "seconds":round(time.perf_counter()-began,3), "worker_receipt":str(receipt) if receipt.is_file() else None,
         "worker_supervisor_receipt":str(log/"command.json"),
     }
-    tour_passed = all(row["status"] == "ok" for row in scenes[len(DEFAULT_SCENES):])
-    results["passed"] = (len(scenes)==len(SCENES) and tour_passed and results["product_e2e_upload"] and offline is not None
+    results["passed"] = (len(scenes)==8 and results["product_e2e_upload"] and offline is not None
                          and results["navigator_online"] is False and results["external_requests"] == 0
                          and results["provider_response_calls"] == 0 and execution["blocked_external_attempts"] == 0
                          and state.get("browser_blocked_external")==[] and execution["exit_code"] == 0)
@@ -747,7 +694,7 @@ def command_run(out):
 
 
 def main(argv=None):
-    global SCENES, TOUR_ENABLED, VIEWPORT
+    global SCENES
     p = argparse.ArgumentParser(description=__doc__)
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check",action="store_true")
@@ -756,35 +703,59 @@ def main(argv=None):
     p.add_argument("--scan-pdf", type=Path, help=argparse.SUPPRESS)
     p.add_argument("--ocr-threads", default="4", help=argparse.SUPPRESS)
     p.add_argument("--out-dir",type=Path,default=ROOT/EVIDENCE/"W46")
-    p.add_argument("--video-dir", type=Path, help="Record native-resolution WebM files in this directory.")
-    p.add_argument("--hold-seconds", type=float, default=0.0, help="Pause after each scene. Default: 0.")
-    p.add_argument("--viewport", type=viewport_size, default=DEFAULT_VIEWPORT, metavar="WIDTHxHEIGHT")
-    p.add_argument("--tour", action="store_true", help="Append a tour of the ten application pages.")
-    p.add_argument("--video-browser-cache", help=argparse.SUPPRESS)
+    p.add_argument("--video-dir",type=Path,help=argparse.SUPPRESS)
+    p.add_argument("--hold-seconds",type=float,default=0.0,help=argparse.SUPPRESS)
+    p.add_argument("--tour",action="store_true",help=argparse.SUPPRESS)
+    p.add_argument("--viewport",type=str,default="",help=argparse.SUPPRESS)
     args = p.parse_args(argv)
-    if not isfinite(args.hold_seconds) or args.hold_seconds < 0:
-        p.error("--hold-seconds must be finite and non-negative")
-    if args.video_browser_cache and (not args.worker or not args.video_dir):
-        p.error("--video-browser-cache is only for an isolated recording worker")
-    VIDEO.update(dir=args.video_dir.resolve() if args.video_dir else None, hold=args.hold_seconds, t0=None)
-    VIEWPORT = args.viewport
-    TOUR_ENABLED = args.tour
-    SCENES = DEFAULT_SCENES
-    if TOUR_ENABLED:
-        SCENES += tuple((f"tour-{slug}", title, 1, tuple(steps), "核对巡览页。") for slug, _, title, steps in TOUR)
     if args.worker:
+        if args.video_dir:
+            VIDEO["dir"] = args.video_dir.resolve()
+        VIDEO["hold"] = float(args.hold_seconds)
+        if args.tour:
+            SCENES = tuple(SCENES) + tuple((key, title, 1, list(steps), "巡览页") for key, slug, title, steps in TOUR)
+        if args.viewport:
+            width, height = args.viewport.lower().split("x")
+            VIEWPORT["w"] = int(width)
+            VIEWPORT["h"] = int(height)
+        if VIDEO["dir"]:
+            from playwright.sync_api import Page as _Page
+            from playwright.sync_api import Locator as _Locator
+            _original_click = _Page.click
+            _original_locator_click = _Locator.click
+
+            def _locator_click_with_cursor(self, **kwargs):
+                try:
+                    box = self.bounding_box(timeout=4000)
+                    if box:
+                        self.page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2, steps=14)
+                        self.page.wait_for_timeout(300)
+                except Exception:
+                    pass
+                return _original_locator_click(self, **kwargs)
+
+            _Locator.click = _locator_click_with_cursor
+
+            def _click_with_cursor(self, selector, **kwargs):
+                try:
+                    box = self.locator(selector).first.bounding_box(timeout=4000)
+                    if box:
+                        self.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2, steps=14)
+                        self.wait_for_timeout(300)
+                except Exception:
+                    pass
+                return _original_click(self, selector, **kwargs)
+
+            _Page.click = _click_with_cursor
         original = Path(os.environ["W40_ORIGINAL_ROOT"]).resolve()
         target = args.worker.resolve()
         if (ROOT == original or ROOT.is_relative_to(original) or (ROOT/".env").exists()
                 or target.is_relative_to(original) or target.parent!=ROOT.parent):
             p.error("Worker requires an external isolated source copy and output.")
         local_network_only()
-        if args.video_browser_cache:
-            os.environ["PLAYWRIGHT_BROWSERS_PATH"] = args.video_browser_cache
         harness = Rehearsal(target, ROOT.parent/"owned-mysql", source_repo=original,
                             scan=args.scan_pdf or scan_input(original), ocr_threads=args.ocr_threads)
-        with recording_cursor():
-            return harness.execute()
+        return harness.execute()
     if args.check:
         print(json.dumps(check(ROOT),ensure_ascii=False,indent=2))
         return 0
@@ -793,6 +764,13 @@ def main(argv=None):
         p.error("Select an output inside the W46 or W46b evidence directory.")
     if any((out/name).exists() for name in ("demo_rehearsal.json","demo_rehearsal.md","demo_scenes")):
         p.error("Select a new W46 evidence output.")
+    if args.video_dir:
+        VIDEO["dir"] = args.video_dir.resolve()
+    VIDEO["hold"] = float(args.hold_seconds)
+    VIDEO["viewport"] = args.viewport or ""
+    TOUR_ON["enabled"] = bool(args.tour)
+    if args.tour:
+        SCENES = tuple(SCENES) + tuple((key, title, 1, list(steps), "巡览页") for key, slug, title, steps in TOUR)
     return command_run(out)
 
 

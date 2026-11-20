@@ -89,6 +89,8 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath env.example -De
 
 应用启动时按 ORM 建表，并把已应用的版本写入 `schema_migrations`（字段 `version`、`checksum`、`applied_at_utc`）。已存在的表不会被 `create_all` 改写，因此升级前必须先备份。
 
+审查工作流迁移版本 4 由 `start.bat` 调用建库脚本时应用。它新增 `review_comparisons` 和 `finding_reviews`，沿用原有业务和认证迁移记录。版本比较页可回看已保存的左右版本结果，报告的「条款人工复核」页保存登录用户对本次条款的意见。
+
 ### 5.2 手工方式：使用建表脚本
 
 ```powershell
@@ -96,7 +98,7 @@ mysql -u root -p -e "CREATE DATABASE contract_review CHARACTER SET utf8mb4"
 cmd /d /c "mysql -u root -p contract_review < docs\sql\schema.sql"
 ```
 
-`docs/sql/schema.sql` 由 `scripts/export_schema_sql.py` 从 ORM 模型生成（业务表 `src/persistence/models.py`，认证表 `src/auth/models.py`），不是手写文件：
+`docs/sql/schema.sql` 由 `scripts/export_schema_sql.py` 从业务、认证和审查工作流 ORM 模型生成。
 
 ```powershell
 .\.venv\Scripts\python.exe -B scripts\export_schema_sql.py --out docs\sql\schema.sql
@@ -194,7 +196,7 @@ cmd /d /c .\start.bat          # 或双击根目录「一键启动.cmd」
 
 | 项目 | 取值 | 出处 |
 |---|---|---|
-| 建表脚本 | `docs/sql/schema.sql`（11 张表） | `scripts/export_schema_sql.py` |
+| 建表脚本 | `docs/sql/schema.sql`（13 张表） | `scripts/export_schema_sql.py` |
 | 索引总量上限 | 25,000 条 | `src/rag/index.py` |
 | 默认端口 | 17860 | `env.example` |
 | 回归基线 | 1499 passed / 268 subtests / 0 failed | `docs/reports/evidence/W49/e2e_recheck/rehearsal.json` |

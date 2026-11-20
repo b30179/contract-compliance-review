@@ -12,7 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from src.runtime import ROOT
 from src.auth.service import AuthService, Principal
 from src.persistence.database import Database, StoreError
-from src.persistence.repository import Repository
+from src.persistence.repository import Repository, candidate_obligation_id
 from src.services.review import ReviewError, ReviewService, MAX_FILE_BYTES, _validate_container
 
 ANON_COOKIE = "contract_anon"
@@ -173,6 +173,14 @@ class WorkspaceFacade:
             raise StoreError(404, "review_not_found", "未找到属于当前身份的审查记录。")
         return self.service.get(review_id)
 
+    def finding_reviews(self, request, review_id):
+        return {"review_id": review_id,
+                "items": self.repository.list_finding_reviews(self.principal(request), review_id)}
+
+    def save_finding_review(self, request, review_id, finding_id, note, *, confirmed=False):
+        return self.repository.save_finding_review(self.principal(request), review_id, finding_id, note,
+                                                    confirmed=confirmed)
+
     def direction_annotations(self, request, review_id):
         # Read the same saved, owner-scoped candidates. No retrieval or review rerun.
         payload = self.get_review(request, review_id)
@@ -272,16 +280,18 @@ class WorkspaceFacade:
             return {"charts": [], "summary": {}, "db_status": health, "message": error.message}
 
     def obligations(self, request):
+        from datetime import datetime
+        from src.notify.service import SHANGHAI, summarize_obligations
+
         health = self.database.health()
         try:
             principal = self.principal(request)
             items = self.repository.list_obligations(principal)
-            from zoneinfo import ZoneInfo
-            from datetime import datetime
-            today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+            today = datetime.now(SHANGHAI).date()
             counts = self.repository.obligation_metrics(principal, today=today)
             return {"items": items, "notifications": self.repository.list_notifications(principal),
                     "contracts": self.repository.list(principal), "metrics": counts,
+                    "expiring_contracts": summarize_obligations(items, today=today)["expiring_contracts"],
                     "identity": self.identity(request), "db_status": health,
                     "message": "日期仅来自有依据的人工录入；30/60/90天卡为累计范围，不可相加。"}
         except StoreError as error:
@@ -293,6 +303,10 @@ class WorkspaceFacade:
         return self.repository.save_obligation(self.principal(request), contract_id, description,
                                                due_date, source_note)
 
+    def change_obligation(self, request, obligation_id, *, action, expected_revision, due_date=None, source_note=None):
+        return self.repository.change_obligation(self.principal(request), obligation_id,
+            action=action, expected_revision=expected_revision, due_date=due_date, source_note=source_note)
+
     def obligation_candidates(self, request, review_id):
         from src.agents.obligation_candidates import extract_obligation_candidates
         result = self.get_review(request, review_id)
@@ -302,10 +316,10 @@ class WorkspaceFacade:
         contract = next((row for row in contracts if review_id in {r['review_id'] for r in row['reviews']}), None)
         if contract is None:
             raise StoreError(409, 'candidate_review_not_saved', '本次审查尚未入库，请先保存合同再加入履约。')
-        existing = self.repository.list_obligations(self.principal(request))
+        existing = {row["id"] for row in self.repository.list_obligations(self.principal(request))
+                    if row["contract_id"] == contract["id"]}
         for item in candidates['items']:
-            marker = 'candidate:' + item['id']
-            item['saved'] = any(row['contract_id'] == contract['id'] and marker in row['source_note'] for row in existing)
+            item['saved'] = candidate_obligation_id(contract['id'], item['id']) in existing
         return {**candidates, 'review_id': review_id, 'contract_id': contract['id'], 'persisted': False}
 
     def add_obligation_candidates(self, request, review_id, selections):
@@ -398,10 +412,33 @@ class WorkspaceFacade:
         self.repository.get(contract_id, self.principal(request), include_archived=True)
         return "/api/contracts/" + str(contract_id) + "/export?confirmed=true"
 
+    def saved_comparison(self, request, left_id=None, right_id=None):
+        return self.repository.get_comparison(self.principal(request, allow_fallback=True), left_id, right_id)
+
     def compare(self, request, left_id="", right_id="", left_path=None, right_path=None):
-        from src.version_diff.service import compare_files, compare_reviews
+        from src.version_diff.service import ComparisonInputError, compare_files, compare_reviews
         if left_id and right_id:
-            return compare_reviews(self.get_review(request, left_id), self.get_review(request, right_id))
+            try:
+                saved = self.saved_comparison(request, left_id, right_id)
+            except StoreError as error:
+                if error.status_code != 503:
+                    raise
+                saved = None
+            if saved is not None:
+                return saved
+            left, right = self.get_review(request, left_id), self.get_review(request, right_id)
+            result = compare_reviews(left, right)
+            if left.get("db_contract_id") and right.get("db_contract_id"):
+                try:
+                    saved = self.repository.save_comparison(self.principal(request), left_id, right_id, result)
+                except StoreError as error:
+                    if error.status_code != 503:
+                        raise
+                else:
+                    if saved is not None:
+                        return saved
+            return {**result, "comparison_saved": False,
+                    "comparison_save_message": "本次比较结果暂未保存。请核对原审查的入库状态和数据库迁移。"}
         if not left_path or not right_path:
             raise StoreError(422, "comparison_inputs_missing", "请选择两份真实文件或两次属于当前身份的审查。")
         # Native Gradio uploads and review archives are separate from source/config files.
@@ -416,7 +453,15 @@ class WorkspaceFacade:
                 raise StoreError(413, "file_too_large", "对比文件超过5 MiB。")
             _validate_container(path.read_bytes(), path.suffix.lower())
             paths.append(path)
-        return compare_files(*paths)
+        from src.data_loader.documents import DocumentOcrPreparing
+        try:
+            return compare_files(*paths)
+        except DocumentOcrPreparing as error:
+            raise StoreError(503, "comparison_ocr_preparing", str(error)) from None
+        except ComparisonInputError as error:
+            raise StoreError(422, "invalid_comparison_inputs", str(error)) from None
+        except ValueError:
+            raise StoreError(422, "comparison_file_unreadable", "请核对两个文件的正文、格式和扫描件 OCR 状态。") from None
 
     def overview(self, request):
         analytics = self.analytics(request)
@@ -425,7 +470,8 @@ class WorkspaceFacade:
         summary = analytics.get("summary") or {}
         metrics = {name: summary.get(name) for name in
                    ("reviewed_contracts", "review_count", "today_review_count", "high_risk_contracts")}
-        metrics["due_within_90"] = obligations["metrics"].get("within_90") if obligations["items"] else None
+        metrics["due_within_90"] = obligations.get("expiring_contracts") if obligations["items"] else None
+        metrics["due_obligations_within_90"] = obligations["metrics"].get("within_90") if obligations["items"] else None
         metrics["notification_count"] = len(obligations["notifications"]) if obligations["items"] else None
         return {"identity": self.identity(request), "db_status": self.database.health(), "metrics": metrics,
                 "contracts": library["items"][:5], "message": library["message"],

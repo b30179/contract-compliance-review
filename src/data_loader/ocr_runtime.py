@@ -19,6 +19,12 @@ MODEL_NAMES=('PP-DocLayout_plus-L','PP-OCRv5_mobile_det','PP-OCRv5_mobile_rec',
              'RT-DETR-L_wired_table_cell_det','RT-DETR-L_wireless_table_cell_det')
 BASE_MODEL_NAMES=MODEL_NAMES[:3]
 TABLE_MODEL_NAMES=MODEL_NAMES[3:]
+MODEL_FILES = ("inference.yml", "inference.json", "inference.pdiparams")
+
+
+def missing_ocr_models(root, names=MODEL_NAMES) -> list[str]:
+    directory = Path(root)
+    return [name for name in names if not all((directory / name / filename).is_file() for filename in MODEL_FILES)]
 
 
 class OcrUnavailable(RuntimeError):
