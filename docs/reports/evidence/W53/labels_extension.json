@@ -1,0 +1,187 @@
+{
+  "round": "W53",
+  "recorded_at": "2026-11-20T16:33:53+08:00",
+  "head_before_change": "25353ec1514db31c6d7ab766e78084526c9ecfb7",
+  "scenario_py_sha256_before": "d712b62123740a5e0609d038da876fb603b9526f139004f29535530d5a07dfcb",
+  "scenario_py_bytes_before": 20592,
+  "scenario_py_sha256_after": "9dc183865a74ad2e9e50090fe4439fa79ddeb6e3597d4ae58ca1a5f392435256",
+  "scenario_py_bytes_after": 31571,
+  "protected_file_exception": {
+    "path": "src/agents/scenario.py",
+    "owner_approval": "owner asked to expand the scenario label set (2026-11-20 16:05, private chat)",
+    "reason": "《题目》requires five LLM scenario classes; 施工/承揽/技术开发 etc. had no slot."
+  },
+  "default_labels": [
+    "销售",
+    "采购",
+    "服务",
+    "雇佣",
+    "合作",
+    "租赁",
+    "建设工程",
+    "承揽",
+    "技术开发",
+    "委托代理",
+    "运输物流",
+    "物业服务",
+    "借款融资"
+  ],
+  "default_label_count": 13,
+  "assignment_five": [
+    "销售",
+    "采购",
+    "服务",
+    "雇佣",
+    "合作"
+  ],
+  "product_extensions": [
+    "租赁",
+    "建设工程",
+    "承揽",
+    "技术开发",
+    "委托代理",
+    "运输物流",
+    "物业服务",
+    "借款融资"
+  ],
+  "forbidden_labels_absent": true,
+  "new_label_cases": [
+    {
+      "expected_label": "建设工程",
+      "title": "建设工程施工合同",
+      "label": "建设工程",
+      "method": "text_evidence_v1",
+      "confidence": 0.97,
+      "matched": true,
+      "reason": "标题命中「建设工程施工合同」，判定为「建设工程」场景。",
+      "policy_label": "建设工程",
+      "evidence_signals": [
+        "建设工程施工合同",
+        "发包人",
+        "工程款",
+        "竣工验收",
+        "质量保修",
+        "工程变更",
+        "签证",
+        "竣工结算"
+      ]
+    },
+    {
+      "expected_label": "承揽",
+      "title": "定作承揽合同",
+      "label": "承揽",
+      "method": "text_evidence_v1",
+      "confidence": 0.97,
+      "matched": true,
+      "reason": "标题命中「定作承揽合同」，判定为「承揽」场景。",
+      "policy_label": "承揽",
+      "evidence_signals": [
+        "定作承揽合同",
+        "定作人",
+        "工作成果",
+        "原材料",
+        "报酬",
+        "交付"
+      ]
+    },
+    {
+      "expected_label": "技术开发",
+      "title": "技术开发合同",
+      "label": "技术开发",
+      "method": "text_evidence_v1",
+      "confidence": 0.9143,
+      "matched": true,
+      "reason": "标题命中「技术开发合同」，判定为「技术开发」场景。正文另有「服务」相关证据，区分度 0.86。",
+      "policy_label": "技术开发",
+      "evidence_signals": [
+        "技术开发合同",
+        "研究开发方",
+        "技术指标",
+        "里程碑",
+        "知识产权归属",
+        "成果交付",
+        "研究开发"
+      ]
+    },
+    {
+      "expected_label": "委托代理",
+      "title": "委托代理合同",
+      "label": "委托代理",
+      "method": "text_evidence_v1",
+      "confidence": 0.97,
+      "matched": true,
+      "reason": "标题命中「委托代理合同」，判定为「委托代理」场景。",
+      "policy_label": "委托代理",
+      "evidence_signals": [
+        "委托代理合同",
+        "委托人",
+        "代理权限",
+        "转委托",
+        "佣金"
+      ]
+    },
+    {
+      "expected_label": "运输物流",
+      "title": "货物运输合同",
+      "label": "运输物流",
+      "method": "text_evidence_v1",
+      "confidence": 0.97,
+      "matched": true,
+      "reason": "标题命中「货物运输合同」，判定为「运输物流」场景。",
+      "policy_label": "运输物流",
+      "evidence_signals": [
+        "货物运输合同",
+        "托运人",
+        "运费",
+        "运输路线",
+        "货损",
+        "装卸",
+        "签收"
+      ]
+    },
+    {
+      "expected_label": "物业服务",
+      "title": "物业服务合同",
+      "label": "物业服务",
+      "method": "text_evidence_v1",
+      "confidence": 0.9294,
+      "matched": true,
+      "reason": "标题命中更具体的场景「物业服务」，泛化信号「服务」不参与竞争。 标题命中「物业服务合同」，判定为「物业服务」场景。正文另有「合作」相关证据，区分度 0.88。",
+      "policy_label": "物业服务",
+      "evidence_signals": [
+        "物业服务合同",
+        "物业服务人",
+        "物业费",
+        "业主大会",
+        "公共收益"
+      ]
+    },
+    {
+      "expected_label": "借款融资",
+      "title": "借款合同",
+      "label": "借款融资",
+      "method": "text_evidence_v1",
+      "confidence": 0.97,
+      "matched": true,
+      "reason": "标题命中「借款合同」，判定为「借款融资」场景。",
+      "policy_label": "借款融资",
+      "evidence_signals": [
+        "借款合同",
+        "借款人",
+        "利率",
+        "还款",
+        "担保",
+        "还款计划"
+      ]
+    }
+  ],
+  "all_new_labels_matched": true,
+  "policies_complete": true,
+  "regression_tail": "1535 passed, 302 subtests passed in 406.58s (0:06:46)",
+  "regression_passed": 1535,
+  "regression_subtests": 302,
+  "regression_failed": 0,
+  "regression_seconds": 406.58,
+  "llm_note": "W3.1 quota (5 requests) is exhausted; after the extension no further live LLM call was made.",
+  "external_requests": 0
+}

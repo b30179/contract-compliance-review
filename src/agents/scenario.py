@@ -1,8 +1,13 @@
-"""功能②五场景分类：标签集、证据分类器、校验层与场景政策。
+"""功能②合同类型分类：标签集、证据分类器、校验层与场景政策。
+
+标签集＝学院《题目》要求的五类（销售/采购/服务/雇佣/合作）＋产品扩展类（租赁、建设工程、
+承揽、技术开发、委托代理、运输物流、物业服务、借款融资），共 13 类。扩展原因与证据见
+docs/reports/W53_report.md：五类对施工、承揽、技术开发等常见合同没有对应格子，只能被塞进
+最接近的一类，标签语义被迫拉伸；扩展只影响审查政策侧重，不改变校验与报告流程。
 
 设计约束（来自 docs/reports/W3.1_report.md）:
   * 场景只选择审查政策(检索范围/规则侧重/提示词侧重)，不因为是某类合同就跳过校验或报告。
-  * 未知/低置信/无法判定 -> 「未确定」，绝不以「其他」冒充五类之一。
+  * 未知/低置信/无法判定 -> 「未确定」，绝不以「其他」冒充其中一类。
   * 原来源类别(type/original_type)与新预测(scenario*)分开记录，互不覆盖。
 
 本模块不做 LLM 调用、不依赖 langgraph、不读数据库：纯确定性文本证据打分，
@@ -17,7 +22,8 @@ from typing import Any
 
 
 SCENARIO_UNRESOLVED = "未确定"
-DEFAULT_SCENARIO_LABELS = ("销售", "采购", "服务", "雇佣", "合作", "租赁")
+DEFAULT_SCENARIO_LABELS = ("销售", "采购", "服务", "雇佣", "合作", "租赁", "建设工程", "承揽",
+                         "技术开发", "委托代理", "运输物流", "物业服务", "借款融资")
 LEGACY_TYPE_TO_SCENARIO = {"采购": "采购", "销售": "销售", "租赁": "租赁", "服务": "服务",
                            "劳务": "服务", "雇佣": "雇佣", "合作": "合作"}
 ENV_SCENARIO_LABELS = "CONTRACT_REVIEW_SCENARIO_LABELS"
@@ -68,6 +74,44 @@ SCENARIO_SIGNALS: dict[str, dict[str, list[str]]] = {
         "title": ["房屋租赁合同", "场地租赁合同", "设备租赁合同", "租赁合同", "租赁协议"],
         "stance": [r"出租方", r"出租人", r"承租方", r"承租人"],
         "topic": ["租金", "押金", "租赁期限", "租赁物", "房屋租赁", "出租"],
+    },
+    "建设工程": {
+        "title": ["建设工程施工合同", "建设工程合同", "建筑工程施工合同", "施工合同",
+                  "专业承包合同", "总承包合同", "施工协议"],
+        "stance": [r"发包人", r"发包方", r"承包人", r"分包人", r"工程承包方",
+                   r"(?:甲方|乙方)[^。；;\n]{0,10}(?:发包|承包)"],
+        "topic": ["工程款", "进度款", "竣工验收", "质量保修", "施工许可", "工程变更",
+                  "签证", "竣工结算"],
+    },
+    "承揽": {
+        "title": ["承揽合同", "加工承揽合同", "定作承揽合同", "定作合同", "承揽协议", "加工合同"],
+        "stance": [r"定作人", r"承揽人"],
+        "topic": ["工作成果", "定作物", "原材料", "加工费", "报酬", "交付"],
+    },
+    "技术开发": {
+        "title": ["技术开发合同", "委托开发合同", "技术合同", "研发合同", "技术合作协议"],
+        "stance": [r"研究开发方", r"委托开发方", r"开发方"],
+        "topic": ["技术指标", "里程碑", "知识产权归属", "成果交付", "验收标准", "研究开发"],
+    },
+    "委托代理": {
+        "title": ["委托代理合同", "委托代理协议", "代理协议", "居间合同", "中介服务合同"],
+        "stance": [r"委托人", r"受托代理人", r"代理人"],
+        "topic": ["代理权限", "委托事项", "转委托", "佣金", "居间"],
+    },
+    "运输物流": {
+        "title": ["运输合同", "货物运输合同", "物流合同", "仓储合同", "运输协议"],
+        "stance": [r"托运人", r"承运人", r"收货人"],
+        "topic": ["运费", "运输路线", "货损", "装卸", "仓储费", "签收"],
+    },
+    "物业服务": {
+        "title": ["物业服务合同", "物业管理合同", "物业服务协议", "保洁服务合同"],
+        "stance": [r"物业服务人", r"物业服务企业", r"业主委员会"],
+        "topic": ["物业费", "服务标准", "业主大会", "公共收益", "维修养护"],
+    },
+    "借款融资": {
+        "title": ["借款合同", "借款协议", "贷款合同", "融资协议", "授信协议"],
+        "stance": [r"借款人", r"出借人", r"贷款人"],
+        "topic": ["利率", "还款", "担保", "授信额度", "逾期利息", "还款计划"],
     },
 }
 
@@ -125,6 +169,69 @@ POLICIES: dict[str, dict[str, Any]] = {
         "prompt_focus": "复核视角为承租方：租赁物与用途、租期与续租、租金押金、维修与返还责任是否清晰。",
         "review_focus": "重点核对租赁物与用途、租期与租金调整、押金退还条件、维修与改动责任、到期返还标准。",
         "basis": "《民法典》合同编租赁合同章；租赁场景的核心风险在租赁物返还、押金与维修责任。",
+    },
+    "建设工程": {
+        "label": "建设工程",
+        "retrieval_terms": ["建设工程施工合同", "工程款支付", "竣工验收"],
+        "clause_keywords": ["发包人", "承包人", "工程款", "竣工验收", "质量保修"],
+        "focus_rule_ids": ["R-ABSOLUTE-EXEMPTION", "R-UNILATERAL-DISCRETION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为承包方：工程范围与工期、工程款支付节奏与结算、变更签证与竣工验收、质量保修责任是否清晰。",
+        "review_focus": "重点核对工程范围与工期约定、工程款比例与支付条件、变更签证与结算依据、竣工验收与质量保修期、连带与挂靠条款。",
+        "basis": "《民法典》合同编建设工程合同章与《建设工程质量管理条例》；建设工程场景的核心风险在工期与价款结算、变更签证与质量保修责任。",
+    },
+    "承揽": {
+        "label": "承揽",
+        "retrieval_terms": ["承揽合同", "工作成果交付", "报酬支付"],
+        "clause_keywords": ["定作人", "承揽人", "工作成果", "原材料", "报酬"],
+        "focus_rule_ids": ["R-UNILATERAL-DISCRETION", "R-ABSOLUTE-EXEMPTION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为承揽方：工作成果与交付标准、原材料与风险负担、报酬结算与验收是否可执行。",
+        "review_focus": "重点核对工作成果与验收标准、原材料提供与风险转移、报酬支付与结算节点、留置与解除权约定。",
+        "basis": "《民法典》合同编承揽合同章；承揽场景的核心风险在成果交付标准与原材料风险负担。",
+    },
+    "技术开发": {
+        "label": "技术开发",
+        "retrieval_terms": ["技术开发合同", "技术指标", "成果交付"],
+        "clause_keywords": ["研究开发方", "技术指标", "里程碑", "知识产权", "成果交付"],
+        "focus_rule_ids": ["R-UNILATERAL-DISCRETION", "R-ABSOLUTE-EXEMPTION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为委托方：技术指标与里程碑、失败风险与成果交付、知识产权归属与后续使用是否明确。",
+        "review_focus": "重点核对技术指标与验收办法、里程碑与阶段性交付、研发失败的风险分担、知识产权归属与许可范围、技术秘密与保密义务。",
+        "basis": "《民法典》合同编技术合同章与《反不正当竞争法》商业秘密条款；技术开发场景的核心风险在技术指标、失败风险与知识产权归属。",
+    },
+    "委托代理": {
+        "label": "委托代理",
+        "retrieval_terms": ["委托代理", "代理权限", "佣金结算"],
+        "clause_keywords": ["委托人", "受托代理人", "代理权限", "转委托", "佣金"],
+        "focus_rule_ids": ["R-UNILATERAL-DISCRETION", "R-ABSOLUTE-EXEMPTION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为委托人：代理权限范围与期限、越权与转委托的责任、佣金结算条件与纠纷承担是否清楚。",
+        "review_focus": "重点核对代理事项与权限范围、代理期限与终止、越权与转委托的责任分配、佣金或费用结算条件、保密与利益冲突条款。",
+        "basis": "《民法典》合同编委托合同章与代理制度相关规定；委托代理场景的核心风险在授权范围与责任归属。",
+    },
+    "运输物流": {
+        "label": "运输物流",
+        "retrieval_terms": ["货物运输", "运费结算", "货损责任"],
+        "clause_keywords": ["托运人", "承运人", "运费", "货损", "装卸"],
+        "focus_rule_ids": ["R-ABSOLUTE-EXEMPTION", "R-UNILATERAL-DISCRETION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为托运人：运输路线与时限、货损灭失责任与理赔、运费结算与异常费用是否清晰。",
+        "review_focus": "重点核对运输标的与路线时限、装卸责任与风险转移节点、货损灭失赔偿与免责上限、运费结算与滞期费、异常情形处理。",
+        "basis": "《民法典》合同编运输合同章与《道路交通安全法》相关条款；运输物流场景的核心风险在货损责任与风险转移节点。",
+    },
+    "物业服务": {
+        "label": "物业服务",
+        "retrieval_terms": ["物业服务合同", "物业费收取", "业主大会"],
+        "clause_keywords": ["物业服务人", "业主", "物业费", "服务标准", "业主大会"],
+        "focus_rule_ids": ["R-UNILATERAL-DISCRETION", "R-ABSOLUTE-EXEMPTION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为业主：服务内容与标准、物业费计收与欠费处理、公共收益与退出机制是否清楚。",
+        "review_focus": "重点核对服务项目与质量标准、物业费计收方式与调价程序、公共收益与维修资金使用、业主大会与解约退出机制。",
+        "basis": "《民法典》合同编物业服务合同章与《物业管理条例》；物业服务场景的核心风险在服务标准、费用与退出机制。",
+    },
+    "借款融资": {
+        "label": "借款融资",
+        "retrieval_terms": ["借款合同", "利率约定", "担保"],
+        "clause_keywords": ["借款人", "出借人", "利率", "还款", "担保"],
+        "focus_rule_ids": ["R-ABSOLUTE-EXEMPTION", "R-UNILATERAL-DISCRETION", "R-TEMPLATE-BLANK", "R-OLD-CONTRACT-LAW"],
+        "prompt_focus": "复核视角为借款人：利率与费用、还款安排与提前到期、担保与增信责任是否在法定限度内。",
+        "review_focus": "重点核对利率与综合费用是否超过司法保护上限、还款方式与提前到期条款、担保与增信安排、用途限制与违约责任、争议解决方式。",
+        "basis": "《民法典》合同编借款合同章与《最高人民法院关于审理民间借贷案件适用法律若干问题的规定》；借款融资场景的核心风险在利率上限、担保与提前到期。",
     },
     SCENARIO_UNRESOLVED: {
         "label": SCENARIO_UNRESOLVED,
@@ -341,9 +448,28 @@ def classify_scenario(text: str, *, override: Any = None, source_override: Any =
             "policy": policy_for(SCENARIO_UNRESOLVED),
         }
 
+    excluded_labels: set[str] = set()
     if len(title_signals) > 1:
-        return unresolved("标题同时命中多个场景（%s），无法确定唯一场景，拒绝硬分。"
-                          % "、".join(sorted(title_signals)))
+        # 更具体的标题信号优先：若某标签命中的信号被另一个标签命中的更长信号包含
+        # （例如「服务合同」被「物业服务合同」包含、「合作协议」被「技术合作协议」包含），
+        # 泛化标签不参与本轮竞争，也不作为区分度对比的对手。
+        for label_a, signal_a in title_signals.items():
+            for label_b, signal_b in title_signals.items():
+                if label_a == label_b:
+                    continue
+                if signal_a != signal_b and signal_a in signal_b and len(signal_a) < len(signal_b):
+                    excluded_labels.add(label_a)
+        specific = {label: signal for label, signal in title_signals.items()
+                    if label not in excluded_labels}
+        if len(specific) == 1:
+            chosen_signal_label = next(iter(specific))
+            notes.append("标题命中更具体的场景「%s」，泛化信号「%s」不参与竞争。"
+                         % (chosen_signal_label, "、".join(sorted(excluded_labels))))
+            title_signals = specific
+        else:
+            pool = specific or title_signals
+            return unresolved("标题同时命中多个场景（%s），无法确定唯一场景，拒绝硬分。"
+                              % "、".join(sorted(pool)))
     if effective < MIN_TEXT_CHARACTERS and not title_signals:
         return unresolved("正文有效字符仅 %d 个且标题未标明场景，证据不足，拒绝硬分。" % effective)
 
@@ -357,7 +483,8 @@ def classify_scenario(text: str, *, override: Any = None, source_override: Any =
     if title_signals:
         chosen = next(iter(title_signals))
         chosen_score = scores[chosen]
-        rivals = sorted(((label, value) for label, value in scores.items() if label != chosen),
+        rivals = sorted(((label, value) for label, value in scores.items()
+                         if label != chosen and label not in excluded_labels),
                         key=lambda item: (-item[1], item[0]))
         second_score = rivals[0][1] if rivals else 0.0
         second_label = rivals[0][0] if rivals else ""
