@@ -1,7 +1,7 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，HEAD `db07ae6`（`W53: 合同类型标签集扩展到 13 类（题目五类＋8 类产品扩展），新增标题特异性优先规则`）
+> git：分支 `main`，HEAD `0346fcb`（`W54: 落地文件化协作骨架（AGENTS/PROJECT/TASKS/DECISIONS 入库根目录）并同步打包排除`）；其父提交 `db07ae6` 为 `W53: 合同类型标签集扩展到 13 类（题目五类＋8 类产品扩展），新增标题特异性优先规则`
 > 采集口径：**2026-11-21 实测 / 静态核对**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
@@ -197,7 +197,7 @@
 
 | 项 | 数字 | 出处 |
 |---|---|---|
-| **当前基线** | **1535 passed / 302 subtests / 0 failed**（406.58 s） | `docs/reports/W53_report.md` L66–68；同口径也写在说明书 v9 §6.2、§6.7.2 |
+| **当前基线** | **1535 passed / 302 subtests / 0 failed**（406.58 s） | `docs/reports/W53_report.md` L66–68；同口径也写在说明书 v9 §6.2、§6.7.2。W54 落地后已现场复跑复验：`pytest -q tests docs/reports/evidence/W34/verification.py` ⇒ 1535 passed / 302 subtests / 0 failed（602.30 s） |
 | 裸跑（仅 `tests/`） | 1517 项 | 说明书 v9 §6.7.2 |
 | W52 | 1525 passed / 268 subtests / 0 failed（393.18 s） | 说明书 v9 §6.2 |
 | W51 | 1511 passed / 268 subtests / 0 failed（400.22 s） | 说明书 v9 §6.2 |
