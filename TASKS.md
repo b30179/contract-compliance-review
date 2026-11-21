@@ -1,0 +1,84 @@
+# TASKS.md · 任务台账
+
+> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（HEAD `db07ae6`，分支 `main`）
+> 维护规则见本文末尾「生命周期与规则」。约定见 [AGENTS.md](AGENTS.md)，事实基线见 [PROJECT.md](PROJECT.md)，前例决策见 [DECISIONS.md](DECISIONS.md)。
+> 本表只登记**当前仍然开放**的事项。已经决定不做的事不登记为待办（见 [DECISIONS.md](DECISIONS.md) D-3、D-4）。
+
+---
+
+## 1. 台账
+
+| ID | 名称 | 状态 | 负责人 | 验收标准 | 证据路径 |
+|---|---|---|---|---|---|
+| **T-01** | 说明书 §6.15 门禁口径更新为「现行 W27 门禁 PASS，11-09 legacy 口径作历史留档」 | Pending（草案已备） | Yuki | 说明书 §6.15 的措辞与仓库实测一致：现行口径写明 W27 `strict_admission PASS`（退出码 0），W22/W23 两行以「历史留档」标注为 11-09 旧口径，并保留「命中 5／漏判 8」「范围内 7 条命中 5／漏判 2」这两组历史数字但明确其不是当前状态 | 说明书：`D:\ZM\毕设模板与规范\说明书\毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-20-v9.docx` §6.15「规则改动的准入门禁与样本分域（2026-11-09）」<br>脚本：`scripts/w22_rule_gate.py`（W27 语料路径 L15、`CORPUS_DEFECT_IDS` L36、`strict_admission` 打印 L406、`--legacy-strict` L423）<br>收据：`docs/reports/evidence/W27/rule_gate_class_20261110/checks.json`、`docs/reports/evidence/W22/rule_gate_20261109/checks.json`<br>口径表：`docs/reports/W23_规则门禁分域说明_20261109.md` §「分域与实测」（W22 原口径行 / W23 分域行）<br>改写草案（2026-11-21 已备，**尚未写入 docx**）：`D:\Yuki\毕设工作区\说明书.15-口径更新草案-20261121.md`（表格改三行：W22/W23 标历史留档 + 新增 W27 现行行；首段补现行口径段；末段补实现现状；附四条口径纪律）。写入方式：另存 v10 不覆盖 v9，需主人拍板；**由 Yuki 执行写入（Codex 不动说明书 docx）** |
+| **T-02** | RS-06 / RS-10 两个 corpus_defect 处理 | Pending | 待定 | 两条缺陷各自要么在**语料**侧补全、要么在**规则**侧解决；处理后 W27 门禁仍 `strict_admission PASS`、in_scope misses=0、FP=0。**不得放宽正则**（放宽免责主体已被证明必然误报，见 [DECISIONS.md](DECISIONS.md) D-4） | 缺陷清单：`scripts/w22_rule_gate.py` L33–39（`CORPUS_DEFECT = "corpus_defect"` L33、L34–35「defect bucket is a ceiling, never a starting point…改名单要动这个文件，不动数据文件」、L36 `CORPUS_DEFECT_IDS = ("RS-06", "RS-10")`、L37 `IN_SCOPE_IDS`、L38 `OUT_OF_SCOPE_IDS`、L39 `REPAIRED_ID = "RS-06R"`）；校验处 L150、L154–155、L261–262、L279、L328<br>逐条理由：`docs/reports/W23_规则门禁分域说明_20261109.md` §「分域与实测」RS-06 / RS-10 行、L38、L50<br>补证规格与实测：`docs/reports/W23_绝对免责召回规格_20261109.md` §「组合实测」L17/L21、`docs/reports/W19_绝对免责限定条件规格_20261109.md` §「组合实测」L33–42、`docs/reports/W24_绝对免责条款级上下文_20261109.md` §「条款内的两段证据」L7 |
+| **T-03** | 方向判断层人工标注基准建立（当前唯一真缺口） | Pending | 待定 | 双人独立标注 + 仲裁完成；`accuracy` 由 `null` 变为有值、`accuracy_status` 由 `pending_human_labels` 变为已标注状态。标注规则：**不能**用模型输出或 CCL 近似映射回填 | 现状口径：`docs/reports/W38_report.md`、`docs/reports/evidence/W38/`、仓库根 `README.md`「LLM 实际状态」节<br>评测脚本：`scripts/w37_direction_human_eval.py`（只读真人标注）、`scripts/w45_direction_human_eval.py`、`scripts/w38_direction_accuracy.py`<br>评测台账：`data/eval/` 下方向标注 CSV（当前 `human_reviewed=0`） |
+| **T-04** | 分类准确率人工基准（13 类各 3~5 份标注样本） | Pending | 待定 | 13 个标签各有 3~5 份真实合同样本完成人工标注并可算分类准确率；在此之前**任何准确率数字都不报** | 边界说明：`docs/reports/W53_report.md` §5「未做与下一步」、§6「下一步候选」<br>标签集与判定：`src/agents/scenario.py`（`DEFAULT_SCENARIO_LABELS` 13 类）、`src/agents/scenario_llm.py`<br>现有用例：`tests/test_scenario_labels_extension.py` |
+| **T-05** | 每日语料采集流水线稳定性 | In Progress | 待定 | 采集任务每日 09:30 稳定产出；`docs/reports/evidence/W12/collector/<日期>/` 连续无缺；采集错误 0 条；**不改动产品规则集、不自动 commit** | 采集脚本：`scripts/w12_contract_collector.py`（docstring 口径 L2–L18；`main()` L261、argparse L263–L272；工作目录 `D:\Yuki\logs\contract_collector` L36）—— **脚本自身无定时器**，「每日 09:30」由外部 DSH 调度器触发<br>调度卡：DSH 任务卡 `7fbab2ce`（每日 09:30）与 `189a62da`（每日 13:30 补跑），见 `docs/reports/W13_下一步计划_20261109.md` §四「关机影响」L42、`docs/reports/W13_规则方向决策简报.md` L71<br>产物目录：`docs/reports/evidence/W12/collector/`（现有 2026-11-06 ~ 2026-11-21，**缺 11-19**；且 11-11 及以后各日目录在 git 里仍是未跟踪状态，仅 11-06 ~ 11-10 已入库）<br>采集面记录：`docs/reports/W13_合同语料台账.md` §三<br>**别与另一套调度混淆**：应用内履约到期检查走 APScheduler，每日 **09:00**（`src/notify/service.py` L191、L91），与采集的 09:30 无关 |
+| **T-06** | 文件化协作骨架落地（本 4 份文件） | Done | Yuki | `AGENTS.md` / `PROJECT.md` / `TASKS.md` / `DECISIONS.md` 四份文件已生成且互相可跳转，并按主人 2026-11-21 拍板**入库到仓库根目录**；`scripts/package_release.py` 排除清单已加入这四个文件名 ⇒ 三种交付包均不含它们；索引 `README.md` 与开工指令留在仓库外 `D:\Yuki\毕设工作区\协作骨架\` | 本目录四份文件<br>仓库侧现状：仓库根无 `AGENTS.md` / `CLAUDE.md` / `PROJECT.md` / `TASKS.md` / `DECISIONS.md`（已核）<br>永不入库原则：`项目文件/交付规划.md` §「永不在项目里的东西」、`scripts/package_release.py` L23–L36 排除清单<br>验收证据（2026-11-21 实测）：`python scripts/package_release.py --target all --dry-run` ⇒ github 5289 文件 / 849.4 MB、school 236 文件 / 1.8 MB、defense 236 文件 / 1.8 MB；脚本核对三包 `collect()` 结果中这四个文件名 leaked=[]<br>回归收据：`pytest -q tests docs/reports/evidence/W34/verification.py` ⇒ 1535 passed / 302 subtests / 0 failed（602.30s），与 `docs/reports/W53_report.md` L67 一致<br>门禁收据：`scripts/w22_rule_gate.py --out D:/Yuki/tmp/gate_w27_after_scaffold.json` ⇒ strict_admission PASS / exit 0 / in_scope 6/6 / controls FP=0 |
+| **T-07** | Codex→DSH 只读自动委派打通 | Pending | 待定 | Codex 能把**只读**任务（需求梳理 / 资料研究 / 独立代码审查 / 测试）自动委派给 DSH 并回收结果；DSH→Codex 保留手动流程作备用。**验证须等 Codex 账号额度在 2026-11-23 18:28 之后恢复**；额度未恢复前只做本地流程演练并如实标注未验证 | 分工决定：[DECISIONS.md](DECISIONS.md) D-1<br>环境事实：Codex 桌面版 0.171.0-alpha.13 可用；npm 版 0.144.5 过旧（`model_not_found`）；custom provider `new.sharedchat.cc` 被 Cloudflare 403；DSH headless profile 需显式注入 `MINIMAX1_API_KEY`（provider `minimax1` / model `MiniMax-M3.1-Flash`） |
+| **T-08** | 仓库文档口径滞后于实现（2026-11-21 新发现） | Pending | 待定 | 下列各处与实测对齐：`README.md` L56（1443 → 1535/302）、`docs/deployment.md` L166 与 L202（1499 → 1535/302）、`docs/deployment.md` L79（场景标签 6 类 → 13 类）、`scripts/package_release.py` L179（`--target <A\|B\|C>` → `github/school/defense/all`）、L178（补「任务书」到排除清单）。改 `README.md` 与 `docs/deployment.md` 属 **L3（对外口径）**，等主人批准再动。其中 `scripts/package_release.py` L178–L179 两项已于 2026-11-21 随 T-06 一并修好（用法提示改为 `github/school/defense/all`，「永不带」清单补上协作脚手架四份文件） | 差异全表：[PROJECT.md](PROJECT.md) §7「已知口径差异」（共 9 条，第 1/2/3/7/8 条属本条范围）<br>现行数字出处：`docs/reports/W53_report.md` L66–68；`src/agents/scenario.py` L25–26<br>打包器：`scripts/package_release.py` L178–L179、L23–L32 |
+
+> T-01 ~ T-07 是 2026-11-21 主人给定的既有待办；**T-08 是本次核验新发现的**（仓库里几处文档与实测不一致），单列以便主人决定要不要收进主线。
+>
+> T-06 已 **Done**（2026-11-21）：四份文件已生成、已入库仓库根目录；`scripts/package_release.py` 的 `COMMON_EXCLUDE_NAME` 已含四个文件名，且根级 `files` 也走 `excluded()` 判定；`--target all --dry-run` 实测三包均不含这四份。索引与开工指令仍留在仓库外 `D:\Yuki\毕设工作区\协作骨架\`。
+
+---
+
+## 2. 状态取值
+
+| 状态 | 含义 |
+|---|---|
+| Pending | 已登记，未开工 |
+| In Progress | 有主负责人在推进 |
+| Review | 产物已出，等审；审的人与做的**不是同一人** |
+| Done | 验收标准已满足，且证据路径可核 |
+
+---
+
+## 3. 生命周期与规则
+
+### 3.1 流转
+
+```
+Pending ──认领(指定主负责人)──▶ In Progress ──产物+收据齐备──▶ Review ──验收通过──▶ Done
+   ▲                              │                              │
+   └──────────── 验收不通过，退回 ─┴──────────────────────────────┘
+```
+
+- 状态只能单向前进，Review 退回直接回到 In Progress，不新开条目。
+- Done 的条目不再出现在本表正文，只在必要时作为历史条目保留一行并标注 Done。
+- 同一件事不重复登记。需要换负责人的，更新负责人字段并在备注里写交接日期。
+
+### 3.2 单一负责人
+
+- 每条任务**有且只有一个**主负责人，对三件事负责：验收标准是否被真的满足、结论是否基于真实证据、收据是否完整。
+- 负责人可以换，换了要留交接记录。
+- 需要多方参与时，其余参与方写在备注里，不并列成负责人。
+
+### 3.3 验收门槛客观化
+
+- 验收标准必须**能被一条命令或一个文件核对**，不能是「质量良好」「基本可用」这类主观描述。
+- 合格线写成数字、退出码或文件存在性。例：T-01 的验收是「说明书 §6.15 的措辞与 `scripts/w22_rule_gate.py` 的现行实测一致」；T-03 的验收是「`accuracy` 不再为 `null`」。
+- 门槛未达要如实记为未达。**不把已知缺口改称通过**（这是 `docs/reports/W22_规则改动准入门禁_20261109.md` 的原话，也是仓库一贯口径）。
+
+### 3.4 变更分级：L1 / L2 自动，L3 需审批
+
+| 级别 | 范围 | 谁批 | 附加要求 |
+|---|---|---|---|
+| **L1** | 只读核查、取证、写文档与报告；不改实现与产品行为 | 自动 | 不写仓库文件时无需收据；写了要列改动清单 |
+| **L2** | 改实现、改规则、改测试、加新脚本；不改对外口径、不动受保护路径 | 自动 | 必须跑 pytest + `scripts/w22_rule_gate.py` + 数字门禁，三份收据齐备；受保护路径清单见 [AGENTS.md](AGENTS.md) §2.1 |
+| **L3** | 改对外口径（说明书／答辩数字）、动受保护路径、动正式库 3306、动环境与凭据与模型配置、改交付范围与打包内容、删除既有文件 | **需主人批准** | 批准前不动；批准后把批准人、时间、范围写进收据 |
+
+- 级别有疑问时**按高一级处理**。
+- L2 做完发现触及 L3，**停下来**并把改动拆出来单独立项。
+- 任务卡（`docs/plans/毕设-W*-Codex-开工指令-*.md`）自带的允许清单比本表更严时，以任务卡为准。
+
+### 3.5 防循环
+
+- **委派深度上限 2 层**（Codex → DSH → 回到 Codex）。第 3 层委派不发起，直接在上一层解决或上报。
+- **同一任务不重复委派**。DSH 已经交过的东西不再派第二遍。
+- **失败即上报，不重试到底**。同一命令连续失败 2 次就停下来写清现象与已排除的原因，不做第 3 次。
+- **任务卡不重叠**。同时在跑的任务卡不得改同一批文件；派工前先看 `git status` 与当前 HEAD。
+- **额度是硬约束**。外部调用失败且原因指向额度/凭据时，立刻停手并记录剩余额度与恢复时间，不要用改口径的方式绕过。
+- **未验证就写未验证**。委派出去的事，没拿到带出处的产物就记 `pending`，不记 Done。
