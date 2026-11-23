@@ -76,7 +76,7 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath env.example -De
 | 邮件 | `CONTRACT_REVIEW_SMTP_ENABLED` 与 `_APPROVED` | 0 | 两个开关必须同时为 1 才会真的发信，默认不外呼 |
 | 邮件 | `_HOST` / `_PORT` / `_FROM` / `_USERNAME` / `_PASSWORD` / `_SECURITY` / `_TIMEOUT_SECONDS` | 空 | 未配置时状态显示「未配置」，不发信 |
 | 通用建议 | `CONTRACT_REVIEW_LLM_PROVIDER` / `_ENABLED` / `_APPROVED` / `_API_KEY` | 关闭 | 不配置时走真实离线规则，不发任何模型请求 |
-| 场景 | `CONTRACT_REVIEW_SCENARIO_LABELS` | 销售,采购,服务,雇佣,合作,租赁 | 只决定按哪套政策审，不改来源类别、风险分与法条清单 |
+| 场景 | `CONTRACT_REVIEW_SCENARIO_LABELS` | 销售,采购,服务,雇佣,合作,租赁,建设工程,承揽,技术开发,委托代理,运输物流,物业服务,借款融资 | 只决定按哪套政策审，不改来源类别、风险分与法条清单 |
 | 编排 | `CONTRACT_REVIEW_AGENT_ORCHESTRATION` | sequential | 改 parallel 时抽取与场景识别并发 |
 
 ### 4.3 全部留空的后果
@@ -163,7 +163,7 @@ cmd /d /c .\start.bat          # 或双击根目录「一键启动.cmd」
 .\.venv\Scripts\python.exe -B scripts\w13_verify_numbers.py --format json
 ```
 
-当前基线：1499 passed、268 subtests passed、0 failed；数字守门 matches=41、mismatches=0、withdrawn=2。
+当前基线：1535 passed、302 subtests passed、0 failed；数字守门 matches=41、mismatches=0、withdrawn=2。
 
 必须使用仓库 `.venv` 的解释器：用系统 Python 跑会因为缺少 `grandalf` 而产生与本系统无关的失败（`langchain_core` 的图形绘制依赖）。
 
@@ -199,7 +199,7 @@ cmd /d /c .\start.bat          # 或双击根目录「一键启动.cmd」
 | 建表脚本 | `docs/sql/schema.sql`（13 张表） | `scripts/export_schema_sql.py` |
 | 索引总量上限 | 25,000 条 | `src/rag/index.py` |
 | 默认端口 | 17860 | `env.example` |
-| 回归基线 | 1499 passed / 268 subtests / 0 failed | `docs/reports/evidence/W49/e2e_recheck/rehearsal.json` |
+| 回归基线 | 1535 passed / 302 subtests / 0 failed | `docs/reports/W53_report.md` L66 |
 | 数字守门 | 43 项，matches 41 / mismatches 0 / withdrawn 2 | `scripts/w13_verify_numbers.py` |
 | 真机验收 | 独占 MySQL + 真实 Chrome，外部请求 0 | 同上，`docs/reports/evidence/W49/e2e_recheck/` |
 
