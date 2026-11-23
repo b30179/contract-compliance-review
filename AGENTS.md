@@ -179,3 +179,16 @@
 | 原始证据与收据 | `docs/reports/evidence/W*/` |
 | 交付形态与永不入库清单 | `项目文件/交付规划.md` |
 | 怎么装、怎么跑 | 仓库根 `README.md`、`docs/runtime.md` |
+| 长期记忆写哪个 bank、怎么写 | 本文件 §9 |
+
+---
+
+## 9. 长期记忆（Hindsight）
+
+- **长期记忆一律写进 bank `yuki`**：不要新建 bank，也不要往 `default` 写。
+- 调 Hindsight 工具时**必须显式传 `bank_id="yuki"`**。不传参数会落到会话私有的 session bank —— 写是写了，但别的会话检索不到，等于没共享。
+- 写入前先 `recall` 查重，同一条事实别反复灌。
+- 分工别搞混：**仓库四份文件仍是「事实」的定义处**（PROJECT.md / TASKS.md / DECISIONS.md / AGENTS.md）；Hindsight 只放跨会话的偏好、约定、里程碑、踩坑，**不放会变的基线数字**（那些以 PROJECT.md 为准）。
+- DSH 侧五个 profile（web / desktop / headless / bili-duty / bridge-test）都已挂 `mcp-hindsight`，端点 `http://127.0.0.1:18088/mcp`，服务端 `hindsight-mcp-server 0.9.0`。
+- 2026-11-24 现状：bank `yuki` 约 19.9 万条（`last_write_at` 2026-11-23T16:40:18Z）；另有 `default`（280 条，2026-11-09 后无人写），**不要再往 default 写**。
+- 派活给 DSH（`【DSH_TASK】`）时带上 `memory_bank: yuki`，对方才知道往哪个 bank 写。
