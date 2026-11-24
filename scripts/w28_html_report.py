@@ -65,6 +65,8 @@ def _not_later(value, as_of):
 
 
 def _citation_trace(query, candidate, cmap, as_of):
+    if cmap is None:
+        return "引用映射文件缺失，未重新解析", None, {}
     title = candidate.get("law_title") or candidate.get("law_name") or ""
     number = candidate.get("article_number") or candidate.get("article_no") or ""
     family = family_key(title)
@@ -193,8 +195,12 @@ def render_html(payload, citation_map=None):
     if state.get("errors"):
         sections.append(f'<section><h2>阶段故障</h2><pre>{escape(unescape(failure_markdown(state)))}</pre></section>')
     if findings:
-        if citation_map is None:
-            citation_map, _ = load_citation_map()
+        if citation_map is None and any(finding.get("candidates") for finding in findings):
+            try:
+                citation_map, _ = load_citation_map()
+            except FileNotFoundError:
+                # 保留审查时实际记录的候选和溯源，本次导出跳过引用重新解析。
+                pass
         sections.extend(finding_html(finding, index, citation_map, compliance.get("rag") or {})
                         for index, finding in enumerate(findings, 1))
     else:

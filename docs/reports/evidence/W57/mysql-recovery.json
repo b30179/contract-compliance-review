@@ -1,0 +1,60 @@
+{
+  "formal_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "probe_interval_seconds": 10,
+  "http": "TestClient /api/health",
+  "port": 5389,
+  "init_command": [
+    "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+    "--no-defaults",
+    "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+    "--datadir=D:\\Yuki\\tmp\\codex-w57-mysql-hu23dy5c\\mysql-data",
+    "--innodb-flush-log-at-trx-commit=2",
+    "--skip-log-bin",
+    "--console",
+    "--initialize-insecure"
+  ],
+  "start_command": [
+    "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+    "--no-defaults",
+    "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+    "--datadir=D:\\Yuki\\tmp\\codex-w57-mysql-hu23dy5c\\mysql-data",
+    "--innodb-flush-log-at-trx-commit=2",
+    "--skip-log-bin",
+    "--console",
+    "--port=5389",
+    "--bind-address=127.0.0.1",
+    "--mysqlx=OFF",
+    "--pid-file=D:\\Yuki\\tmp\\codex-w57-mysql-hu23dy5c\\mysqld.pid"
+  ],
+  "data_directory": "D:\\Yuki\\tmp\\codex-w57-mysql-hu23dy5c\\mysql-data",
+  "verified_pids": [
+    1020,
+    25928
+  ],
+  "mysql_version": "9.5.0",
+  "notifications_before": 0,
+  "startup": {
+    "database": "unavailable",
+    "running": false
+  },
+  "recovered": {
+    "database": "ready",
+    "running": true,
+    "actor": "startup_catchup",
+    "created_count": 1,
+    "status": "success",
+    "seconds_after_mysql_ready": 8.28
+  },
+  "notifications_after": 1,
+  "repeat": {
+    "created": 0,
+    "duplicates": 1,
+    "rows": 1
+  },
+  "scheduler_stopped": true,
+  "passed": true,
+  "port_closed": true,
+  "temporary_directory_removed": true
+}

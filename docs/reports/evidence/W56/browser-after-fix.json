@@ -1,0 +1,1293 @@
+{
+  "recorded_at": "2026-11-24T12:17:07.379417+08:00",
+  "head": "a42696cf34db8528daf471f6e6c3dea13a83343c",
+  "command": [
+    "D:\\Yuki\\毕设工作区\\W56-主链路复验\\probe_browser_fixed.py",
+    "--worker",
+    "D:\\Yuki\\tmp\\w50-audit-h4vwncc1"
+  ],
+  "scope": "W50 owned MySQL, current-source audit and clean Git startup",
+  "base": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql",
+  "project": "D:\\Yuki\\tmp\\w50-audit-h4vwncc1\\project",
+  "db_port": 12911,
+  "app_port": 12912,
+  "steps": [
+    {
+      "step": "初始化本轮独占 MySQL 数据目录",
+      "command": [
+        "mysqld --no-defaults --initialize-insecure"
+      ],
+      "started_at": "2026-11-24T12:17:22.640599+08:00",
+      "status": "ok",
+      "result": {
+        "command": [
+          "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+          "--no-defaults",
+          "--initialize-insecure",
+          "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+          "--datadir=D:\\Yuki\\tmp\\w50-audit-h4vwncc1\\owned-mysql\\mysql-data",
+          "--console"
+        ],
+        "exit_code": 0,
+        "output": "",
+        "error_output": "2026-11-24T04:17:22.802040Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.\n2026-11-24T04:17:22.826542Z 0 [System] [MY-013169] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe (mysqld 9.5.0) initializing of server in progress as process 14972\n2026-11-24T04:17:23.154865Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.\n2026-11-24T04:17:37.882446Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.\n2026-11-24T04:18:14.313724Z 5 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.\n2026-11-24T04:18:58.908554Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.\n"
+      },
+      "ended_at": "2026-11-24T12:18:58.938523+08:00",
+      "seconds": 96.298
+    },
+    {
+      "step": "启动 MySQL 并验证端口、数据目录和进程归属",
+      "command": [
+        "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+        "--no-defaults",
+        "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+        "--datadir=D:\\Yuki\\tmp\\w50-audit-h4vwncc1\\owned-mysql\\mysql-data",
+        "--bind-address=127.0.0.1",
+        "--port=12911",
+        "--mysqlx=OFF",
+        "--pid-file=D:\\Yuki\\tmp\\w50-audit-h4vwncc1\\owned-mysql\\mysql.pid",
+        "--console"
+      ],
+      "started_at": "2026-11-24T12:18:58.940596+08:00",
+      "status": "ok",
+      "identity": {
+        "datadir": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql-data",
+        "port": 12911
+      },
+      "pid": 30748,
+      "ended_at": "2026-11-24T12:19:19.126424+08:00",
+      "seconds": 20.186
+    },
+    {
+      "step": "停止独占 MySQL",
+      "command": [
+        "SELECT @@datadir, @@port",
+        "SHUTDOWN",
+        "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)"
+      ],
+      "started_at": "2026-11-24T12:25:02.516566+08:00",
+      "status": "ok",
+      "pid": 30748,
+      "identity": {
+        "datadir": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql-data",
+        "port": 12911
+      },
+      "exit_code": 0,
+      "listeners_after": [],
+      "ended_at": "2026-11-24T12:25:06.631059+08:00",
+      "seconds": 4.115
+    }
+  ],
+  "completed": false,
+  "exit_code": null,
+  "errors": [],
+  "isolation": {
+    "reserved_primary_port": 3306,
+    "listener_query": "Windows GetExtendedTcpTable(TCP_TABLE_OWNER_PID_LISTENER, IPv4/IPv6)",
+    "primary_port_observation": "Windows 监听表，只读取操作系统状态",
+    "mysql_connections_checked": [
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      },
+      {
+        "endpoint": "127.0.0.1:12911",
+        "pid": 34092,
+        "launch_pid": 30748,
+        "pid_file": "D:/Yuki/tmp/w50-audit-h4vwncc1/owned-mysql/mysql.pid",
+        "parent_pid": 30748,
+        "parent_query": [
+          "powershell.exe",
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "Get-CimInstance Win32_Process -Filter \"ProcessId=34092\" -ErrorAction Stop | Select-Object -ExpandProperty ParentProcessId"
+        ]
+      }
+    ]
+  },
+  "workspace": "D:/Yuki/tmp/w50-audit-h4vwncc1/project/.runtime/w31/receipt",
+  "capture": "Playwright page.screenshot + complete step/service/MySQL/request logs; no video dependency",
+  "shots": [],
+  "expected_actual": [],
+  "dependencies": {
+    "PyMySQL": "1.2.3",
+    "playwright": "1.58.0",
+    "gradio": "6.19.0",
+    "fastapi": "0.136.0",
+    "uvicorn": "0.45.0",
+    "chromadb": "1.5.9"
+  },
+  "source_hashes": {
+    "scripts/w31_delivery_walkthrough.py": "89574919a00ecfb5777ce4adc7b57dba3cb5afa771c40a5a518ab616867d9f49",
+    "scripts/w31_e2e_server.py": "7fed02f62228b43c5087adbb1b2e9a9f24e249a09bf81e097d7494a87a6a23b6",
+    "src/api/workspace.py": "a8f819ffcd8387f2cdd24704dfdf77bd38e9e8531bd1902f0150bb79076d4902",
+    "src/ui/workspace.py": "99206872b28bdb388733004db81d3fe60ec21313ba56d5380659a9554aeeda68",
+    "src/rag/index.py": "6c023c41a4c678fb6cdee003d3e81dbdb1140782daeb56d55fb7d7d3ffca22ac",
+    "src/rag/ranking.py": "eb856a4d57f4162a933c568cbc1ca0daeed6b22dbc0383f6d316f599d4577d3e",
+    "src/rag/law_names.py": "95eee3946bc4e428c2c97eb2eca326e61991fcfa92345fee103d8f199a8d35d5",
+    "src/ui/app.py": "8788c59e83554e233735e7dd181aae21ef6644b761336fec012995b51ff1c502",
+    "src/ui/account_bar.py": "8e6d1894ae53522b2269e5405ab9634569a88a326e7d7d93331a7eae3adb92e5",
+    "src/api/account.py": "56eb0557cae5ac17c02db190acc7d90278945c938529c56d27323f9e6b9a379d",
+    "src/services/direction.py": "299036757b778ae11b70f45d2ffb25431446e94d6bbabb92bfd546f176f70e00",
+    "scripts/w44_e2e_walkthrough.py": "5cb9ebf6f55a391db1c06103f67f60ce65bea0c631b32a1f4d415ca832ef7ede",
+    "scripts/w44_e2e_server.py": "c433e2a655ba14e21309ec1a63f690cf5e323685acc92f1b789d3f5d137f6a61"
+  },
+  "database": "contract_review_e2e_694836e079df112b",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "no_original_env": true,
+  "index_provenance": "existing r5 2026-11-01 snapshot, physical verification copy, no index build",
+  "paths": {
+    "01-游客上传与报告": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:21:11+08:00",
+      "before": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 3,
+        "users": 0
+      },
+      "after": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 0
+      },
+      "screenshots": [
+        {
+          "path": "screenshots/01-guest-report.png",
+          "url": "http://127.0.0.1:12912/ui/05-report/?review_id=37b5defd-3e4c-4f99-8f62-5e9b0f588727",
+          "visible": "W56-隔离采购合同-v1.txt",
+          "sha256": "b2c37903a783eb3d62032ba303f92d50c87b20f479ae33f64338c978be4fc902",
+          "bytes": 202170
+        },
+        {
+          "path": "screenshots/s1-04-report.png",
+          "url": "http://127.0.0.1:12912/ui/05-report/?review_id=37b5defd-3e4c-4f99-8f62-5e9b0f588727",
+          "visible": "结果标识",
+          "sha256": "b2c37903a783eb3d62032ba303f92d50c87b20f479ae33f64338c978be4fc902",
+          "bytes": 202170
+        },
+        {
+          "path": "screenshots/s1-05-offline.png",
+          "url": "file:///D:/Yuki/tmp/w50-audit-h4vwncc1/receipt/exports/review.html",
+          "visible": "报告",
+          "sha256": "51809df4f7e948a93bc32c05974e0eed03f8a1788f56ee15b3c18f2c2d43fc8a",
+          "bytes": 76442
+        }
+      ],
+      "steps": [],
+      "checks": {
+        "review_id": "37b5defd-3e4c-4f99-8f62-5e9b0f588727",
+        "clause_count": 4,
+        "findings": 4,
+        "candidate_occurrences": 18,
+        "scenario": "采购",
+        "attempted_calls": 0,
+        "exports": [
+          {
+            "path": "exports/review.md",
+            "sha256": "9572ef7237e0920533ca4ece90fbdcd789b5603402eab845370ef821b6b8ee06",
+            "bytes": 18356
+          },
+          {
+            "path": "exports/review.html",
+            "sha256": "178814f30c02b9f4f01addd07df891122b9abdf40896b3e00cf419954f0fdacd",
+            "bytes": 25229
+          }
+        ],
+        "missing_citation_map_export": true
+      },
+      "table_delta": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 0,
+        "users": 0
+      },
+      "completed_at": "2026-11-24T12:21:38+08:00"
+    },
+    "02-认领后退出并重新登录": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:21:38+08:00",
+      "before": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 0
+      },
+      "after": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "screenshots": [
+        {
+          "path": "screenshots/02-claim.png",
+          "url": "http://127.0.0.1:12912/ui/08-auth-library/",
+          "visible": "认领完成",
+          "sha256": "332a1c4afbe9b54d15cc10c7da4e771fe77360e7f93dfe4b0298876af758607a",
+          "bytes": 103808
+        }
+      ],
+      "steps": [],
+      "checks": {
+        "owner_report_http": 200,
+        "other_report_http": 404,
+        "other_contract_http": 404
+      },
+      "table_delta": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 0,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 0,
+        "users": 2
+      },
+      "completed_at": "2026-11-24T12:21:54+08:00"
+    },
+    "03-版本保存与对比历史": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:21:54+08:00",
+      "before": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "after": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "screenshots": [
+        {
+          "path": "screenshots/03-diff.png",
+          "url": "http://127.0.0.1:12912/ui/06-version-diff/?left_id=37b5defd-3e4c-4f99-8f62-5e9b0f588727&right_id=3f318aa4-9847-4d5c-a577-6c638870a290",
+          "visible": "修改",
+          "sha256": "73055be64245e38c68d343e287327682bc126bc839aa03fbdf2eb54dfa1e5c44",
+          "bytes": 114609
+        },
+        {
+          "path": "screenshots/04-diff-reopened.png",
+          "url": "http://127.0.0.1:12912/ui/06-version-diff/?left_id=37b5defd-3e4c-4f99-8f62-5e9b0f588727&right_id=3f318aa4-9847-4d5c-a577-6c638870a290",
+          "visible": "修改",
+          "sha256": "0dd01263588cb8cf3208db1f08f0b0adcb64a7ae083990bc180373a81a5cc62b",
+          "bytes": 112300
+        }
+      ],
+      "steps": [],
+      "checks": {
+        "versions": [
+          {
+            "id": "37b5defd-3e4c-4f99-8f62-5e9b0f588727",
+            "contract_id": "6afcdaa9-61cf-43a1-841d-9b2274c6923b",
+            "review_sequence": 1,
+            "input_sha256": "955e0aadd191e29641b60696a27056783c37598a11a4a81285abfa43d7e716c9",
+            "owner_kind": "user",
+            "owner_id": "0327cedc-249f-434a-8420-267036a958bc",
+            "title": "W56-隔离采购合同-v1",
+            "status": "success"
+          },
+          {
+            "id": "3f318aa4-9847-4d5c-a577-6c638870a290",
+            "contract_id": "6afcdaa9-61cf-43a1-841d-9b2274c6923b",
+            "review_sequence": 2,
+            "input_sha256": "71eb4fbc8c96ed17b4f402f7f8f0abc26f9b5e9dd3edca5549aa714fdaa00c30",
+            "owner_kind": "user",
+            "owner_id": "0327cedc-249f-434a-8420-267036a958bc",
+            "title": "W56-隔离采购合同-v1",
+            "status": "success"
+          }
+        ],
+        "forward": {
+          "added": 0,
+          "removed": 0,
+          "modified": 1,
+          "unchanged": 3
+        },
+        "reverse": {
+          "added": 0,
+          "removed": 0,
+          "modified": 1,
+          "unchanged": 3
+        },
+        "cross_account_http": 404,
+        "saved_after_reload": true
+      },
+      "table_delta": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 2,
+        "review_findings": 4,
+        "reviews": 1,
+        "schema_migrations": 0,
+        "users": 0
+      },
+      "completed_at": "2026-11-24T12:22:11+08:00"
+    },
+    "04-条款人工复核": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:22:11+08:00",
+      "before": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "after": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "screenshots": [
+        {
+          "path": "screenshots/05-finding.png",
+          "url": "http://127.0.0.1:12912/ui/05-report/?review_id=37b5defd-3e4c-4f99-8f62-5e9b0f588727",
+          "visible": "人工意见已保存",
+          "sha256": "05d91e53608a2f2354864e6de869d42da3f9bec6c745d9baf8b56953694b1361",
+          "bytes": 97630
+        }
+      ],
+      "steps": [],
+      "checks": {
+        "finding_id": 1,
+        "status": "reviewed",
+        "other_http": 404
+      },
+      "table_delta": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "finding_reviews": 1,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 0,
+        "users": 0
+      },
+      "completed_at": "2026-11-24T12:22:20+08:00"
+    },
+    "05-履约窗口、幂等与统计": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:22:20+08:00",
+      "before": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "after": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 5,
+        "obligation_audits": 9,
+        "obligations": 6,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "screenshots": [
+        {
+          "path": "screenshots/06-reminders.png",
+          "url": "http://127.0.0.1:12912/ui/09-obligation/",
+          "visible": "W56窗口30天",
+          "sha256": "76c15afe7dcdfe9be229c0540314a810b52cdb73a2e77942d83d8dd6431e98fb",
+          "bytes": 165340
+        },
+        {
+          "path": "screenshots/07-metrics.png",
+          "url": "http://127.0.0.1:12912/ui/01-dashboard/",
+          "visible": "有审查结果的合同",
+          "sha256": "29d9cc561e76b900a20b54dee9c1a1440f20596fb1bf0db52b39dc0aba0aae56",
+          "bytes": 128654
+        }
+      ],
+      "steps": [],
+      "checks": {
+        "metrics": {
+          "reviewed_contracts": 1,
+          "review_count": 2,
+          "today_review_count": 2,
+          "high_risk_contracts": 0,
+          "due_within_90": 1,
+          "due_obligations_within_90": 5,
+          "notification_count": 5
+        },
+        "notices": [
+          {
+            "obligation_id": "2f99b0d3-3dcc-4678-b452-c405379c13e8",
+            "threshold": 30,
+            "revision": 1
+          },
+          {
+            "obligation_id": "5bae487f-aba9-4a26-89ec-9596c7bb16ed",
+            "threshold": 90,
+            "revision": 1
+          },
+          {
+            "obligation_id": "b637d88d-3ed2-4d73-9195-9d14391b281f",
+            "threshold": 60,
+            "revision": 1
+          },
+          {
+            "obligation_id": "c0bdbe04-a010-480c-9ab3-01f853a813d6",
+            "threshold": 60,
+            "revision": 1
+          },
+          {
+            "obligation_id": "d18427ea-b328-481b-86c6-e7b05b37de1c",
+            "threshold": 90,
+            "revision": 1
+          }
+        ],
+        "first_run": {
+          "status": "success",
+          "as_of": "2026-11-24",
+          "actor": "manual",
+          "checked_count": 6,
+          "candidate_count": 5,
+          "created_count": 5,
+          "duplicate_or_changed_count": 0,
+          "outside_window_or_unconfirmed_count": 1,
+          "channel": "in_app",
+          "source": "database obligations",
+          "mail_status": {
+            "status": "not_enabled",
+            "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+          },
+          "created_obligation_ids": [
+            "2f99b0d3-3dcc-4678-b452-c405379c13e8",
+            "b637d88d-3ed2-4d73-9195-9d14391b281f",
+            "c0bdbe04-a010-480c-9ab3-01f853a813d6",
+            "d18427ea-b328-481b-86c6-e7b05b37de1c",
+            "5bae487f-aba9-4a26-89ec-9596c7bb16ed"
+          ],
+          "email_accepted_count": 0,
+          "email_failed_count": 0,
+          "email_duplicate_or_changed_count": 0,
+          "email_unverified_count": 0,
+          "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+          "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+          "completed_at_utc": "2026-11-24T04:22:24.911509+00:00"
+        },
+        "repeat_run": {
+          "status": "success",
+          "as_of": "2026-11-24",
+          "actor": "manual",
+          "checked_count": 6,
+          "candidate_count": 5,
+          "created_count": 0,
+          "duplicate_or_changed_count": 5,
+          "outside_window_or_unconfirmed_count": 1,
+          "channel": "in_app",
+          "source": "database obligations",
+          "mail_status": {
+            "status": "not_enabled",
+            "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+          },
+          "created_obligation_ids": [],
+          "email_accepted_count": 0,
+          "email_failed_count": 0,
+          "email_duplicate_or_changed_count": 0,
+          "email_unverified_count": 0,
+          "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+          "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+          "completed_at_utc": "2026-11-24T04:22:24.980419+00:00"
+        },
+        "revision_status": [
+          "open",
+          "completed",
+          "cancelled"
+        ],
+        "stale_http": 409,
+        "other_http": 404
+      },
+      "table_delta": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "finding_reviews": 0,
+        "notifications": 5,
+        "obligation_audits": 9,
+        "obligations": 6,
+        "review_comparisons": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 0,
+        "users": 0
+      },
+      "completed_at": "2026-11-24T12:22:34+08:00"
+    },
+    "06-扫描件停用提示": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:22:34+08:00",
+      "before": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 5,
+        "obligation_audits": 9,
+        "obligations": 6,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "after": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 5,
+        "obligation_audits": 9,
+        "obligations": 6,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "screenshots": [],
+      "steps": [],
+      "checks": {
+        "source_sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+        "source_page": 22,
+        "http": 422,
+        "disposition": "已验证 OCR 关闭时的响应；结构识别单独进程取证",
+        "detail": "{\"detail\":{\"code\":\"document_parse_failed\",\"message\":\"合同读取失败：PDF 未提取到文字，可能是扫描件或空白页；OCR 兜底未启用或识别失败，不能将其当作已审查正文。\"}}"
+      },
+      "table_delta": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 0,
+        "users": 0
+      },
+      "completed_at": "2026-11-24T12:22:40+08:00"
+    },
+    "07-重启后回看与补检": {
+      "status": "pass",
+      "started_at": "2026-11-24T12:22:40+08:00",
+      "before": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 5,
+        "obligation_audits": 9,
+        "obligations": 6,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "after": {
+        "auth_sessions": 3,
+        "auth_tokens": 3,
+        "auth_user_state": 2,
+        "contracts": 1,
+        "finding_reviews": 1,
+        "notifications": 5,
+        "obligation_audits": 9,
+        "obligations": 6,
+        "review_comparisons": 2,
+        "review_findings": 8,
+        "reviews": 2,
+        "schema_migrations": 3,
+        "users": 2
+      },
+      "screenshots": [],
+      "steps": [],
+      "checks": {
+        "notices": 5,
+        "repeated": 0,
+        "review_reopened": true
+      },
+      "table_delta": {
+        "auth_sessions": 0,
+        "auth_tokens": 0,
+        "auth_user_state": 0,
+        "contracts": 0,
+        "finding_reviews": 0,
+        "notifications": 0,
+        "obligation_audits": 0,
+        "obligations": 0,
+        "review_comparisons": 0,
+        "review_findings": 0,
+        "reviews": 0,
+        "schema_migrations": 0,
+        "users": 0
+      },
+      "completed_at": "2026-11-24T12:24:26+08:00"
+    }
+  },
+  "schema_review": {},
+  "fresh": {},
+  "primary_listeners_before": [
+    {
+      "endpoint": "0.0.0.0:3306",
+      "pid": 8512
+    },
+    {
+      "endpoint": "[::]:3306",
+      "pid": 8512
+    }
+  ],
+  "browser_external_attempts": [],
+  "normal_schema_before": [],
+  "workflow_schema": "contract_review",
+  "native_launches": [
+    {
+      "first_health": "preparing",
+      "target": "http://127.0.0.1:12912/ui/01-dashboard/",
+      "health": {
+        "status": "ready",
+        "message": "当日法规索引已就绪，可以上传合同。",
+        "as_of": "2026-11-24",
+        "indexed_count": 23160,
+        "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+        "build_mode": "reused",
+        "built_as_of": "2026-11-01",
+        "worker_pid": 36696,
+        "resource_controls": {
+          "cpu_affinity_mask": 1,
+          "logical_cpu_limit": 1,
+          "priority": "below_normal"
+        },
+        "preparation_seconds": 29.393123,
+        "database": {
+          "status": "ready",
+          "configured": true,
+          "schema_version": 1,
+          "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+          "message": "项目数据库已就绪。",
+          "backend": "mysql"
+        },
+        "mode": "auto",
+        "mode_label": "模型未授权或不可用时使用真实离线规则",
+        "scheduler": {
+          "running": true,
+          "schedule": "每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
+          "last_run": {
+            "status": "success",
+            "as_of": "2026-11-24",
+            "actor": "startup_catchup",
+            "checked_count": 0,
+            "candidate_count": 0,
+            "created_count": 0,
+            "duplicate_or_changed_count": 0,
+            "outside_window_or_unconfirmed_count": 0,
+            "channel": "in_app",
+            "source": "database obligations",
+            "mail_status": {
+              "status": "not_enabled",
+              "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+            },
+            "created_obligation_ids": [],
+            "email_accepted_count": 0,
+            "email_failed_count": 0,
+            "email_duplicate_or_changed_count": 0,
+            "email_unverified_count": 0,
+            "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+            "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+            "completed_at_utc": "2026-11-24T04:20:39.941495+00:00"
+          },
+          "mail_status": {
+            "status": "not_enabled",
+            "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+          }
+        }
+      }
+    },
+    {
+      "first_health": "preparing",
+      "target": "http://127.0.0.1:12912/ui/01-dashboard/",
+      "health": {
+        "status": "ready",
+        "message": "当日法规索引已就绪，可以上传合同。",
+        "as_of": "2026-11-24",
+        "indexed_count": 23160,
+        "fingerprint": "77b9dca1e83dbc29765edffce0b8d58c14ffb828435fde21107e9e2df17f3a5a",
+        "build_mode": "reused",
+        "built_as_of": "2026-11-01",
+        "worker_pid": 35184,
+        "resource_controls": {
+          "cpu_affinity_mask": 1,
+          "logical_cpu_limit": 1,
+          "priority": "below_normal"
+        },
+        "preparation_seconds": 19.160553,
+        "database": {
+          "status": "ready",
+          "configured": true,
+          "schema_version": 1,
+          "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+          "message": "项目数据库已就绪。",
+          "backend": "mysql"
+        },
+        "mode": "auto",
+        "mode_label": "模型未授权或不可用时使用真实离线规则",
+        "scheduler": {
+          "running": true,
+          "schedule": "每日09:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
+          "last_run": {
+            "status": "success",
+            "as_of": "2026-11-24",
+            "actor": "startup_catchup",
+            "checked_count": 4,
+            "candidate_count": 3,
+            "created_count": 0,
+            "duplicate_or_changed_count": 3,
+            "outside_window_or_unconfirmed_count": 1,
+            "channel": "in_app",
+            "source": "database obligations",
+            "mail_status": {
+              "status": "not_enabled",
+              "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+            },
+            "created_obligation_ids": [],
+            "email_accepted_count": 0,
+            "email_failed_count": 0,
+            "email_duplicate_or_changed_count": 0,
+            "email_unverified_count": 0,
+            "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+            "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+            "completed_at_utc": "2026-11-24T04:23:55.593027+00:00"
+          },
+          "mail_status": {
+            "status": "not_enabled",
+            "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+          }
+        }
+      }
+    }
+  ],
+  "test_dates": {
+    "source": "测试合同",
+    "run_clock": "2026-11-24",
+    "due": "2026-12-24"
+  },
+  "offline": {
+    "navigator_onLine": false,
+    "console_errors": [],
+    "markdown_utf8_readable": true
+  },
+  "process_stopped": {
+    "audit_app": true,
+    "mysql": true
+  },
+  "cleanup_ports": {
+    "app": [],
+    "db": []
+  },
+  "mysql_log_tail": [
+    "2026-11-24T04:18:59.072229Z 0 [System] [MY-015015] [Server] MySQL Server - start.",
+    "2026-11-24T04:18:59.245661Z 0 [System] [MY-010116] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe (mysqld 9.5.0) starting as process 34092",
+    "2026-11-24T04:18:59.245682Z 0 [System] [MY-015590] [Server] MySQL Server has access to 12 logical CPUs.",
+    "2026-11-24T04:18:59.245698Z 0 [System] [MY-015590] [Server] MySQL Server has access to 17047195648 bytes of physical memory.",
+    "2026-11-24T04:18:59.338548Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.",
+    "2026-11-24T04:19:12.738735Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.",
+    "2026-11-24T04:19:17.611790Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.",
+    "2026-11-24T04:19:17.690399Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.",
+    "2026-11-24T04:19:17.869317Z 0 [System] [MY-010931] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe: ready for connections. Version: '9.5.0'  socket: ''  port: 12911  MySQL Community Server - GPL.",
+    "2026-11-24T04:25:05.211116Z 42 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 9.5.0).",
+    "2026-11-24T04:25:05.211412Z 0 [System] [MY-013105] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe: Normal shutdown.",
+    "2026-11-24T04:25:06.403984Z 0 [System] [MY-010910] [Server] C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe: Shutdown complete (mysqld 9.5.0)  MySQL Community Server - GPL.",
+    "2026-11-24T04:25:06.404053Z 0 [System] [MY-015016] [Server] MySQL Server - end."
+  ],
+  "worker_exit_code": 0,
+  "formal_untouched": true,
+  "blocked_external_or_primary_attempts": [],
+  "launch_log": [
+    "[启动] 正在启动合同合规审查系统，页面可访问后自动打开浏览器。",
+    "[启动] 此窗口显示服务日志；按 Ctrl+C 停止本次启动的系统。",
+    "[自检] OCR 未启用；文字层读取仍可用。",
+    "[db] database.health=ready auth=ready",
+    "[启动] 工作台地址：http://127.0.0.1:12912/ui/01-dashboard/",
+    "[启动] 工作台已打开。法规索引显示就绪后可审查；扫描件另请核对 OCR 状态。",
+    "[启动] 正在启动合同合规审查系统，页面可访问后自动打开浏览器。",
+    "[启动] 此窗口显示服务日志；按 Ctrl+C 停止本次启动的系统。",
+    "[自检] OCR 未启用；文字层读取仍可用。",
+    "[db] database.health=ready auth=ready",
+    "[启动] 工作台地址：http://127.0.0.1:12912/ui/01-dashboard/",
+    "[启动] 工作台已打开。法规索引显示就绪后可审查；扫描件另请核对 OCR 状态。"
+  ],
+  "cleanup_temp": true
+}

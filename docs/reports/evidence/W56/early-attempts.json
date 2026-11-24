@@ -1,0 +1,125 @@
+{
+  "w49_no_browser": {
+    "errors": [
+      {
+        "step": "启动 MySQL 并验证端口、数据目录和进程归属",
+        "type": "TimeoutError",
+        "message": "本轮独占 MySQL 监听未就绪"
+      },
+      {
+        "type": "TimeoutError",
+        "message": "本轮独占 MySQL 监听未就绪"
+      },
+      {
+        "step": "停止独占 MySQL",
+        "type": "ConnectionRefusedError",
+        "message": "等待本轮 MySQL 监听。"
+      },
+      {
+        "type": "ConnectionRefusedError",
+        "message": "等待本轮 MySQL 监听。"
+      }
+    ],
+    "cleanup_ports": {
+      "app": [],
+      "db": []
+    },
+    "cleanup_temp": {
+      "owned_temp_root": "D:\\Yuki\\毕设工作区\\W56-主链路复验\\w49-e2e-uhgtbsol",
+      "verified_absent": true
+    },
+    "owned_processes_stopped": true,
+    "source": "w49-before/rehearsal.json"
+  },
+  "native_first": {
+    "errors": [
+      {
+        "step": "启动 MySQL 并验证端口、数据目录和进程归属",
+        "type": "TimeoutError",
+        "message": "本轮独占 MySQL 监听未就绪"
+      },
+      {
+        "type": "TimeoutError",
+        "message": "本轮独占 MySQL 监听未就绪"
+      },
+      {
+        "step": "停止独占 MySQL",
+        "type": "ConnectionRefusedError",
+        "message": "等待本轮 MySQL 监听。"
+      },
+      {
+        "step": "cleanup",
+        "message": "等待本轮 MySQL 监听。"
+      }
+    ],
+    "cleanup_ports": {
+      "app": [],
+      "db": []
+    },
+    "cleanup_temp": true,
+    "formal_untouched": true,
+    "blocked_external_or_primary_attempts": [],
+    "source": "native-before/workflow.json"
+  },
+  "native_short_path": {
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "标准快捷启动未在时限内进入可审查状态"
+      },
+      {
+        "step": "cleanup",
+        "message": "(2013, 'Lost connection to MySQL server during query (The read operation timed out)')"
+      }
+    ],
+    "cleanup_ports": {
+      "app": [],
+      "db": []
+    },
+    "cleanup_temp": true,
+    "formal_untouched": true,
+    "blocked_external_or_primary_attempts": [],
+    "source": "native-ascii/workflow.json"
+  },
+  "native_prefixed_schema": {
+    "errors": [
+      {
+        "type": "RuntimeError",
+        "message": "标准快捷启动未进入可审查状态，进程退出码=1"
+      },
+      {
+        "step": "cleanup",
+        "message": "(2013, 'Lost connection to MySQL server during query (The read operation timed out)')"
+      }
+    ],
+    "cleanup_ports": {
+      "app": [],
+      "db": []
+    },
+    "cleanup_temp": true,
+    "formal_untouched": true,
+    "blocked_external_or_primary_attempts": [],
+    "source": "native-diagnostic/workflow.json"
+  },
+  "native_extra_bootstrap": {
+    "errors": [
+      {
+        "step": "用已授权的隔离库工厂执行现有迁移",
+        "type": "StoreError",
+        "message": "项目表初始化失败；请检查 MySQL 连接。"
+      },
+      {
+        "type": "StoreError",
+        "message": "项目表初始化失败；请检查 MySQL 连接。"
+      }
+    ],
+    "cleanup_ports": {
+      "app": [],
+      "db": []
+    },
+    "cleanup_temp": true,
+    "formal_untouched": true,
+    "blocked_external_or_primary_attempts": [],
+    "source": "real-entry/workflow.json"
+  }
+}

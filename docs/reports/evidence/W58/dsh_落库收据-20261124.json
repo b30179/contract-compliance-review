@@ -1,0 +1,160 @@
+{
+  "receipt_id": "W58-dsh-20261124",
+  "role": "DSH 线（Yuki）",
+  "date": "2026-11-24",
+  "scope": "按主人 seq 644 指示：把给 Codex 看的材料放进仓库内 Codex 会读的位置，一次 commit 落库",
+  "owner_approval": {
+    "seq": 644,
+    "quote": "可以，还有你要给codex看的文件放到一个codex会去读的地方就可以了，不用每一个都发给我",
+    "approved_items": [
+      "21 项未跟踪文件入库",
+      "TASKS.md 的 T-08 行回填提交号 a42696c",
+      "T-05 的 STALLED 告警交 Codex 补"
+    ]
+  },
+  "files_changed_by_dsh": [
+    {
+      "path": "docs/plans/毕设-W58-Codex-开工指令-2026-11-24.md",
+      "action": "new",
+      "bytes": 16409,
+      "note": "给 Codex 的开工指令，编号最高故被 AGENTS.md §0 第 3 步取到"
+    },
+    {
+      "path": "docs/reports/evidence/W58/dsh_方向判断标尺-盲标输入-20条-20261124.csv",
+      "action": "new",
+      "bytes": 5436,
+      "rows": 20,
+      "columns": [
+        "sample_id",
+        "dataset",
+        "clause_index",
+        "clause_text",
+        "candidate_record_id",
+        "law_title",
+        "article_number"
+      ],
+      "provenance": "docs/reports/evidence/W32/cache_replay/direction_spotcheck.csv 前 7 列逐格导出，逐格比对 diff=0；无任何标签"
+    },
+    {
+      "path": "docs/reports/evidence/W58/dsh_方向判断标尺-口径卡-20261124.md",
+      "action": "new",
+      "bytes": 4092,
+      "note": "枚举 + 八条判定规则 + 输出列格式；不含任何具体条目的标签"
+    },
+    {
+      "path": "TASKS.md",
+      "action": "edit",
+      "changes": [
+        "T-03 负责人 待定 -> Yuki；证据路径补第一路标尺与盲标输入/口径卡",
+        "T-05 负责人 待定 -> Codex（交接 2026-11-24）；验收列已含 scanned_new==0 的 STALLED 告警",
+        "T-08 证据路径补提交号 a42696c",
+        "T-09 证据路径补 DSH 线独立审查发现的 4 项残留缺口 B-1..B-4",
+        "T-10 证据路径补 DSH 线独立审查发现的 2 项调度缺陷 C-1/C-2",
+        "新增 T-11 候选条文配准修复（方向评测的分母质量），负责人 Codex",
+        "表下补三条交接备注（T-03/T-05/T-11）"
+      ]
+    },
+    {
+      "path": "DECISIONS.md",
+      "action": "edit",
+      "changes": [
+        "新增 D-8（2026-11-24）：方向标尺三处仲裁定稿 + 双盲标注分工 + 候选配准先行",
+        "附表补 D-8 一行"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "action": "edit",
+      "changes": [
+        "§0 第 3 步的任务卡指针 W50 -> W58，并说明 W51–W57 只有报告",
+        "补一句：docs/plans/README.md 的「已归档」只指 W9 副本，不是整个目录",
+        "页首基线 db07ae6 -> a42696c（实际 HEAD）"
+      ]
+    },
+    {
+      "path": "PROJECT.md",
+      "action": "edit",
+      "changes": [
+        "页首 git 基线 0346fcb -> a42696c，并补 14b0186 / 3e75870 的说明"
+      ]
+    },
+    {
+      "path": "TASKS.md",
+      "action": "edit",
+      "extra": "页首基线 db07ae6 -> a42696c",
+      "changes": [
+        "T-03 负责人 待定 -> Yuki；证据路径补第一路标尺与盲标输入/口径卡",
+        "T-05 负责人 待定 -> Codex（交接 2026-11-24）；验收列已含 scanned_new==0 的 STALLED 告警",
+        "T-08 证据路径补提交号 a42696c",
+        "T-09 证据路径补 DSH 线独立审查发现的 4 项残留缺口 B-1..B-4",
+        "T-10 证据路径补 DSH 线独立审查发现的 2 项调度缺陷 C-1/C-2",
+        "新增 T-11 候选条文配准修复（方向评测的分母质量），负责人 Codex",
+        "表下补三条交接备注（T-03/T-05/T-11）"
+      ]
+    }
+  ],
+  "files_committed_from_codex_workspace": [
+    "scripts/w28_html_report.py (W56)",
+    "tests/test_w29_html_trace.py (W56)",
+    "src/api/workspace.py (W57)",
+    "src/notify/service.py (W57)",
+    "tests/test_reminder_startup_recovery.py (W57)",
+    "docs/reports/W55_report.md, W56_report.md, W57_report.md",
+    "docs/reports/collector_2026-11-24_20261124_000702_957086.md",
+    "docs/reports/evidence/W55/**, W56/**, W57/**",
+    "docs/reports/evidence/W12/collector/2026-11-11 .. 2026-11-24 各日目录"
+  ],
+  "commands": [
+    ".venv\\Scripts\\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py",
+    ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py --out D:/Yuki/tmp/w57_review/rule-gate.json",
+    ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json"
+  ],
+  "before_after": {
+    "regression": {
+      "baseline": "1535 passed / 302 subtests / 0 failed",
+      "now": "1540 passed / 302 subtests / 0 failed",
+      "delta": "+5 测试（Codex 新增：W56 1 个 + W57 4 个），失败数不变",
+      "elapsed": "555.54s (0:09:15)",
+      "log": "D:\\Yuki\\tmp\\full_regress_w58_20261124.log"
+    },
+    "rule_gate": {
+      "exit_code": 0,
+      "strict_admission": "PASS",
+      "strict_hits": 6,
+      "strict_samples": 8,
+      "controls": "FP=0 TN=24 new_controls=18",
+      "corpus_defect": ["RS-06", "RS-10"]
+    },
+    "number_gate": {
+      "exit_code": 0
+    },
+    "collector": {
+      "2026-11-24": {
+        "scanned_new": 1,
+        "duplicates": 226,
+        "errors": 0,
+        "stalled_field": "未实现（T-05，已交 Codex）"
+      }
+    }
+  },
+  "known_gaps_found_by_dsh_review": {
+    "W56": [
+      "B-1 render_html 的 except 只捕 FileNotFoundError：坏 JSON / 缺 version 键 / CitationMap 实体冲突仍 500",
+      "B-2 src/api/workspace.py:282 裸调 load_citation_map：显式传缺失 citation_map_path 仍 500",
+      "B-3 scripts/package_release.py 的 school/defense 档 dirs 只有 ['src','tests']，交付包不含引用映射，w31/w32/w44 三个脚本在交付包里必 500",
+      "B-4 CLI 缺映射时 rc=2 且不产出 HTML"
+    ],
+    "W57": [
+      "C-1 database.health() 抛非 StoreError 时 retry_reminder_startup 未兜住，异常冒到 lifespan finally 的 await reminder_retry，关闭应用抛 RuntimeError",
+      "C-2 run_once 长期 partial 时 scheduler.start() 提前 return，重试协程每 10 秒空转一次 run_once（探针 0.5 秒 11 次）"
+    ]
+  },
+  "not_done": [
+    "未 push（AGENTS.md B3，主人本次只说入库）",
+    "第一路标尺标签（yuki_* 列）仍在仓库外 D:\\Yuki\\毕设工作区\\v3-方向标尺\\，等 Codex 盲标完成后才比对，避免泄题",
+    "11-19 采集证据目录仍缺（未补跑），已写进 W58 卡 §5 由 Codex 处理",
+    "候选配准修复未动 src/rag/**（受保护路径），只立了 T-11 条目"
+  ],
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

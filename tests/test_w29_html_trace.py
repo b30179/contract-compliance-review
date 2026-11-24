@@ -36,6 +36,21 @@ def test_citation_trace_preserves_query_rank_similarity_and_confirmation(query, 
         assert token in html
 
 
+def test_missing_citation_map_keeps_offline_report_and_marks_unresolved_trace(monkeypatch):
+    def missing_map():
+        raise FileNotFoundError("测试夹具缺少引用映射")
+
+    monkeypatch.setattr(exporter, "load_citation_map", missing_map)
+    state = snapshot("依照《保险法》第17条。", "中华人民共和国保险法", "第十七条")
+    html = exporter.render_html(state)
+    assert "引用映射文件缺失，未重新解析" in html
+    assert "中华人民共和国保险法 第十七条" in html
+    assert "公开候选条文。" in html
+    assert "b" * 64 in html
+    assert "是否适用需人工确认" in html
+    assert "直配（同一标题与条号）" not in html
+
+
 def test_scenario_extra_displays_saved_query_without_guessing_original_rank():
     state = snapshot("原文依照本合同。", "中华人民共和国民法典", "第六条")
     candidates = state["compliance_result"]["findings"][0]["candidates"]

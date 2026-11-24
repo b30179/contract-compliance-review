@@ -1,0 +1,33 @@
+{
+  "clone": "D:\\Yuki\\tmp\\codex-w57-595nsj0w\\repo",
+  "owned_temp_root": "D:\\Yuki\\tmp\\codex-w57-595nsj0w",
+  "head": "a42696cf34db8528daf471f6e6c3dea13a83343c",
+  "dirty_baseline": [
+    "TASKS.md",
+    "scripts/w28_html_report.py",
+    "tests/test_w29_html_trace.py"
+  ],
+  "commands": {
+    "combined": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "docs/reports/evidence/W34/verification.py"
+    ],
+    "rules": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w22_rule_gate.py"
+    ],
+    "numbers": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "cwd": "D:\\Yuki\\tmp\\codex-w57-595nsj0w\\after",
+  "commands": {
+    "pytest-after.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "docs/reports/evidence/W34/verification.py"
+    ],
+    "pytest-recovery-after.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_reminder_startup_recovery.py",
+      "tests/test_w5_reminders.py",
+      "tests/test_w16_notification_status.py"
+    ],
+    "rule-gate.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w22_rule_gate.py",
+      "--out",
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W57\\rule-gate.json"
+    ],
+    "number-gate.json": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ]
+  },
+  "exit_codes": {
+    "pytest-after.log": 1,
+    "pytest-recovery-after.log": 0,
+    "rule-gate.log": 0,
+    "number-gate.json": 0
+  }
+}

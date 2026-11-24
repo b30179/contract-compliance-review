@@ -184,6 +184,8 @@ class ReminderService:
         """Cron runs only while this application process is running."""
         if self._scheduler is not None and self._scheduler.running:
             return self.status()
+        if self.run_once(actor="startup_catchup")["status"] != "success":
+            return self.status()
         from apscheduler.schedulers.background import BackgroundScheduler
         from apscheduler.triggers.cron import CronTrigger
 
@@ -191,7 +193,6 @@ class ReminderService:
         scheduler.add_job(self.run_once, CronTrigger(hour=self.hour, minute=0, timezone="Asia/Shanghai"),
                           id="contract-review-in-app-obligations", replace_existing=True,
                           max_instances=1, coalesce=True, misfire_grace_time=3600)
-        self.run_once(actor="startup_catchup")
         scheduler.start()
         self._scheduler = scheduler
         return self.status()

@@ -1,0 +1,43 @@
+{
+  "guest": {
+    "kind": "anonymous",
+    "review_id": "393bfdf2-f6dc-4f17-9652-dff62aebd226",
+    "clauses": 4,
+    "persisted": true
+  },
+  "account": {
+    "claimed": true,
+    "relogin": true,
+    "peer_review": 404,
+    "peer_contract": 404
+  },
+  "versions": {
+    "counts": {
+      "added": 0,
+      "removed": 0,
+      "modified": 1,
+      "unchanged": 3
+    },
+    "reopened": true,
+    "peer_compare": 404
+  },
+  "finding": {
+    "id": 9,
+    "persisted_status": "reviewed"
+  },
+  "reminders": {
+    "initial_created": 5,
+    "repeat_created": 0,
+    "status_after_complete": "completed",
+    "metrics": {
+      "reviewed_contracts": 1,
+      "review_count": 2,
+      "today_review_count": 2,
+      "high_risk_contracts": 0,
+      "due_within_90": 1,
+      "due_obligations_within_90": 5,
+      "notification_count": 5
+    }
+  },
+  "status": "pass"
+}

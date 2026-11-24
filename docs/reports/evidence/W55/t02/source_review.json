@@ -1,0 +1,147 @@
+{
+  "task_id": "T-02",
+  "owner": "Codex",
+  "checked_at": "2026-11-23T23:01:43.354596+08:00",
+  "status": "pending_original_clauses",
+  "sources_inspected": [
+    {
+      "path": "docs/reports/evidence/W23/exemption_recall_20261109/samples.json",
+      "present": true,
+      "sha256": "4c22454aa1a2e982e162a958b6c16550e4a9701f9a90d0d2efe39b58c185ab86"
+    },
+    {
+      "path": "docs/reports/evidence/W27/rule_gate_class_20261110/retrieval_log.json",
+      "present": true,
+      "sha256": "315288fef09bb526d7b708592a168b8d6a31d93417420dd81c2435cec9b7eef9"
+    },
+    {
+      "path": "D:/Yuki/logs/w27_original_clauses/RS-06-jilin.txt",
+      "present": true,
+      "sha256": "80e3f59f6dd8d70e8ac315138d0742745cf065ee6afbdacda8e293122885623b"
+    },
+    {
+      "path": "D:/Yuki/logs/w27_original_clauses/RS-10-thepaper.txt",
+      "present": true,
+      "sha256": "4b79cd66807455d10b58daa8bbdea5b3775bbda35e52cdcf55f621d37c679fdb"
+    },
+    {
+      "path": "D:/Yuki/logs/w27_original_clauses/RS-10-hnxfw.txt",
+      "present": true,
+      "sha256": "c99741dac07378d603ce3a8200d73c96dceb3f1cfab07eadd940c61485f7cb33"
+    },
+    {
+      "path": "D:/Yuki/logs/w27_original_clauses/rs06r_raw.html",
+      "present": true,
+      "sha256": "36759d113464ca13cacfc31f761f49dec4299e33059d485cd4e4d5759e18daa4"
+    },
+    {
+      "path": "docs/reports/evidence/W27/rule_gate_class_20261110/rs06r_source.txt",
+      "present": true,
+      "sha256": "3a535c0502c5fa22373c4b3b0f688c865d1d1a24f04fe29d69cfa37b2f2f1183"
+    },
+    {
+      "path": "D:/Yuki/projects/_w27_review/RS-06_original_clause.txt",
+      "present": true,
+      "sha256": "f83575e8ad4f58b02a5aebdb5438e6b6dc0538880e6526e7a82d1776538cb6df"
+    }
+  ],
+  "cases": [
+    {
+      "id": "RS-06",
+      "frozen_scope": "corpus_defect",
+      "case_public_url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+      "archived_public_context": {
+        "heading": "庭审过程",
+        "locator": "保险人抗辩，疾病列举及不应赔付出自同一句",
+        "response_sha256": "5013b1b858a7f6fdc8a2bd61049a6f0325bc12f6772183c90ec25f8189c2f734"
+      },
+      "frozen_excerpt_sha256": "5a30cb5da32a32496e38c59cc09c1a148a77c9ac8a2b9aae9791278abd4d6b6f",
+      "rule_evaluation_on_frozen_excerpt": {
+        "rule_ids": [],
+        "matches": 0,
+        "all_evidence_offsets_verified": true
+      },
+      "historical_retrieval_result": {
+        "url": "http://sft.jl.gov.cn/jlspfw/jasf/202409/t20240929_8981305.html",
+        "result": "ok",
+        "body_local": "D:/Yuki/logs/w27_original_clauses/RS-06-jilin.txt",
+        "note": "案件正文取回成功，但页面未给出该免责条款完整条款正文"
+      },
+      "original_contract_clause": "pending",
+      "required_input": "吉林学生保险个案所用保单的免责主句和对应疾病列举项",
+      "recall_measured_on_original_contract_clause": false
+    },
+    {
+      "id": "RS-10",
+      "frozen_scope": "corpus_defect",
+      "case_public_url": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html",
+      "archived_public_context": {
+        "heading": "裁判摘要",
+        "locator": "同页基本案情中的保险人答辩，法院摘要与答辩指向同一车辆匹配约定",
+        "response_sha256": "caa00612df8ff7c220af9d065fdf4337e8808734a522757affb830b00d77992e"
+      },
+      "frozen_excerpt_sha256": "76e5b272e1295f9725917b13a25b9480cd9f7974ac9a6245765c2d2b5c72ba5a",
+      "rule_evaluation_on_frozen_excerpt": {
+        "rule_ids": [],
+        "matches": 0,
+        "all_evidence_offsets_verified": true
+      },
+      "historical_retrieval_result": {
+        "url": "http://sdcourt.gov.cn/taxtfy/368956/368957/1509209/index.html",
+        "result": "failed",
+        "error": "RemoteDisconnected: Remote end closed connection",
+        "other_attempts": [
+          {
+            "url": "https://m.thepaper.cn/newsDetail_forward_24601935",
+            "result": "shell_only"
+          },
+          {
+            "url": "http://www.hnxfw.org.cn/anli/7706.html",
+            "result": "other_case"
+          },
+          {
+            "url": "https://www.zhongmin.cn/news/detail_3764.html",
+            "result": "reasoning_only"
+          }
+        ]
+      },
+      "original_contract_clause": "pending",
+      "required_input": "新泰案所用保险合同特别约定全文及拒赔动作所在句",
+      "recall_measured_on_original_contract_clause": false
+    }
+  ],
+  "independent_positive_control": {
+    "id": "RS-06R",
+    "same_case": false,
+    "source_url": "https://cdn-tos.baohuaxia.com/obj/ies-hotsoon-draft/insurance_agreement/e8070647-8db4-4379-b699-64ed3fff60bc.html",
+    "raw_sha256_matches": true,
+    "excerpt_sha256_matches": true,
+    "excerpt_normalized_substring_found": true,
+    "rule_evaluation": {
+      "rule_ids": [
+        "R-ABSOLUTE-EXEMPTION"
+      ],
+      "matches": 1,
+      "all_evidence_offsets_verified": true
+    }
+  },
+  "same_document_negative_control": {
+    "id": "CT-W27-01",
+    "rule_evaluation": {
+      "rule_ids": [],
+      "matches": 0,
+      "all_evidence_offsets_verified": true
+    }
+  },
+  "frozen_file_sha256": {
+    "src/agents/compliance_checker.py": "c36831216857dcf5f992cca68b277d0c8d47549de15fe9c18c42c913bfc49ff9",
+    "scripts/w22_rule_gate.py": "f7e13bc7df6638733d8ba8711ca696b05837f14d9ac1ccf44317f1d099a5ca0e",
+    "docs/reports/evidence/W27/rule_gate_class_20261110/samples.json": "91f530588352e9c17d3764bed19293d86190dbdbd972a6c6934eb377be54556c",
+    "docs/reports/evidence/W27/rule_gate_class_20261110/controls.json": "7e774c28993d742d56b0dacd809c7685bc9f5c3c58da64ab5019566e81003eb7",
+    "docs/reports/evidence/W27/rule_gate_class_20261110/checks.json": "465319dd50d122f696db70b0ab6d443255d2b16c9304d2f44011d04bb1fe5d4d",
+    "docs/reports/evidence/W22/rule_gate_20261109/samples.json": "40a9a1d61b7fde76f1e0562d28c80c86950a3ab93d27c9907bd4470eefec3de0",
+    "docs/reports/evidence/W23/rule_gate_scope_20261109/samples.json": "819beb93b54b09bb60be15249f674f33b8ce3105ca76cdabd5a7f3a498d6ed1b"
+  },
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

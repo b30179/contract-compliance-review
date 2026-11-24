@@ -1,0 +1,168 @@
+{
+  "round": "W57",
+  "task": "T-10",
+  "owner": "Codex",
+  "status": "Review",
+  "head": "a42696cf34db8528daf471f6e6c3dea13a83343c",
+  "changed_paths": [
+    "TASKS.md",
+    "src/api/workspace.py",
+    "src/notify/service.py",
+    "tests/test_reminder_startup_recovery.py",
+    "docs/reports/W57_report.md",
+    "docs/reports/evidence/W57/"
+  ],
+  "existing_changes_preserved": true,
+  "pytest": {
+    "before": {
+      "passed": 1535,
+      "subtests": 302,
+      "failed": 1,
+      "seconds": 787.68,
+      "failed_tests": [
+        "tests/test_w3_llm.py::LLMTests::test_rule_mode_cli_default_is_offline_and_no_keys_in_output"
+      ],
+      "log": "pytest-before.log"
+    },
+    "after": {
+      "passed": 1539,
+      "subtests": 302,
+      "failed": 1,
+      "seconds": 651.68,
+      "failed_tests": [
+        "tests/test_w3_llm.py::LLMTests::test_rule_mode_cli_default_is_offline_and_no_keys_in_output"
+      ],
+      "log": "pytest-after.log"
+    },
+    "commands": {
+      "pytest-after.log": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "pytest-recovery-after.log": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_reminder_startup_recovery.py",
+        "tests/test_w5_reminders.py",
+        "tests/test_w16_notification_status.py"
+      ],
+      "rule-gate.log": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w22_rule_gate.py",
+        "--out",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W57\\rule-gate.json"
+      ],
+      "number-gate.json": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ]
+    },
+    "recovery_before": {
+      "passed": 1,
+      "subtests": 0,
+      "failed": 3,
+      "seconds": 42.13,
+      "failed_tests": [
+        "..\\test_reminder_startup_recovery.py::test_configured_database_recovers_without_app_restart",
+        "..\\test_reminder_startup_recovery.py::test_failed_startup_scan_retries_even_after_successful_health_probe",
+        "..\\test_reminder_startup_recovery.py::test_shutdown_ends_pending_retries_before_database_recovers"
+      ],
+      "log": "pytest-recovery-before.log"
+    },
+    "recovery_after": {
+      "passed": 33,
+      "subtests": 7,
+      "failed": 0,
+      "seconds": 44.59,
+      "failed_tests": [],
+      "log": "pytest-recovery-after.log"
+    },
+    "legacy_cli_fixture_rechecks": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_w3_llm.py::LLMTests::test_rule_mode_cli_default_is_offline_and_no_keys_in_output"
+      ],
+      "cwd": {
+        "before": "D:\\Yuki\\tmp\\codex-w57-595nsj0w\\repo",
+        "after": "D:\\Yuki\\tmp\\codex-w57-595nsj0w\\after"
+      },
+      "exit_codes": {
+        "before": 0,
+        "after": 0
+      },
+      "fixture_change": "ASCII-only .pth in owned disposable clones"
+    },
+    "shared_error": "GBK decoding of a non-ASCII .pth in both disposable validation environments.",
+    "combined_suite_rerun_with_corrected_fixture": false
+  },
+  "gates": {
+    "rule_gate": "strict_admission PASS",
+    "rule_log": "rule-gate.log",
+    "rule_receipt": "rule-gate.json",
+    "number_gate": {
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "mysql": {
+    "receipt": "mysql-recovery.json",
+    "passed": true,
+    "formal_connections": 0,
+    "first_init_failed": "60 second timeout before isolated MySQL initialization ended.",
+    "initial_process_probe_failed": "Windows mysqld listener PID differs from launcher PID; child and datadir subsequently verified."
+  },
+  "antigravity": {
+    "local_receipt": "D:\\Yuki\\毕设工作区\\协作骨架\\Antigravity-W57-reminder-2026-11-24.json",
+    "delegate_invocations": 1,
+    "successful_response_envelopes": 1,
+    "scope": "synthetic regression cases outside repository"
+  },
+  "product_external_requests": 0,
+  "product_provider_response_calls": 0,
+  "owned_test_directories_removed": true,
+  "pending": [
+    "cross-day running check",
+    "database outage after recurring scheduler starts",
+    "real SMTP delivery",
+    "complex scan to offline HTML end-to-end"
+  ],
+  "evidence_sha256": {
+    "execution.json": "fdce98442f5b757ccf63e538e93939ce2e1d40047d236f34661f8475a9454400",
+    "git-after.txt": "a012400d903061250be24a67856dcc1570c93c8d551bc9ffb9e3384883ef0c97",
+    "git-before.txt": "611fe3432d2f6b0f4a31d720a67e6691e77bcccb57cae1244da406cb9912a549",
+    "mysql-init-retry.log": "28e37a715d6fa8530f801401677787c598da240cd861a55c78531be1e1d2173f",
+    "mysql-init.log": "a01a5b5dd22d4dbb55b79d1b73cfb042e481468c20da235a626274bc5faa0e22",
+    "mysql-initial-start.log": "9da38f1f5b592dc66a254d014aa181ee0d7934b6fe749b08a4b660f6fefa3fd1",
+    "mysql-recovery-start.log": "bfc6573cd7457d607f8a171f66f454cd6192748f11b034789f877cb3f068edf0",
+    "mysql-recovery.json": "25602743a28094761151151f0f1aed8c797a38197bc2b3c5f695d0070de84d4e",
+    "number-gate.json": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "pytest-after.log": "246dbe6a2bd5e630d76bc0f46c04f7c7a896f99cfe95899aba3cc1a38948263e",
+    "pytest-before.log": "52113f105c2e8235fc3fdc6ae821d10aaeedc6be45034ae336e58f9105e15736",
+    "pytest-cli-fixture-after.log": "0f14f738843c7237dad59b78ccbe07e5a925c81bf5d88e2a39add274fae5e890",
+    "pytest-cli-fixture-before.log": "5ab03b02e0f5cc121e49a5db31843a5a4643e269f8c52a603febc55f07ab70ed",
+    "pytest-cli-fixture.json": "ae403dfda1ca7208430f35e17bba9b20812a4aa65bd586200037417f24f689db",
+    "pytest-recovery-after.log": "282989322f71f2731a18de7fce9f878cf5b4e7f3da10807ac3d63c30db403a0c",
+    "pytest-recovery-before.log": "bc8778085e90ae6182c82ca881836a81020f6f56ec7aec68ba397e017cd1864e",
+    "rule-gate.json": "465319dd50d122f696db70b0ab6d443255d2b16c9304d2f44011d04bb1fe5d4d",
+    "rule-gate.log": "91bbc3d567b4e7b30d6a00a210c0d1f9863acbe8e1bc2fc9e962a94c56b0b0d1",
+    "setup.json": "b90389c14c1961af42562df9226369a2090ea3655a730173ece9814bc1261991"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "task": "T-09",
+  "round": "W56",
+  "owner": "Codex",
+  "head": "a42696cf34db8528daf471f6e6c3dea13a83343c",
+  "tracked_changes": [
+    "TASKS.md",
+    "scripts/w28_html_report.py",
+    "tests/test_w29_html_trace.py"
+  ],
+  "report": "docs/reports/W56_report.md",
+  "evidence": "docs/reports/evidence/W56",
+  "command_combined": ".venv\\Scripts\\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py",
+  "command_targeted": ".venv\\Scripts\\python.exe -B -m pytest -q tests/test_w28_html_report.py tests/test_w29_html_trace.py tests/test_w31_html_download.py",
+  "command_rule_gate_before": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py --out \"D:/Yuki/毕设工作区/W56-主链路复验/rule-gate.json\"",
+  "command_rule_gate_after": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py --out docs/reports/evidence/W56/rule-gate-after.json",
+  "command_number_gate": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+  "command_browser_after": ".venv\\Scripts\\python.exe -B -X utf8 \"D:/Yuki/毕设工作区/W56-主链路复验/probe_browser_fixed.py\" browser-fixed",
+  "pytest": {
+    "before": {
+      "passed": 1535,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 566.13,
+      "stdout_tail": "1535 passed, 302 subtests passed in 566.13s (0:09:26)",
+      "path": "pytest-combined.log",
+      "exit_code": 0
+    },
+    "after": {
+      "passed": 1536,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 471.93,
+      "stdout_tail": "1536 passed, 302 subtests passed in 471.93s (0:07:51)",
+      "path": "pytest-combined-after.log",
+      "exit_code": 0
+    },
+    "targeted": {
+      "passed": 16,
+      "failed": 0,
+      "seconds": 19.74,
+      "path": "pytest-export-after.log"
+    }
+  },
+  "rule_gate": {
+    "before": "PASS",
+    "after": "PASS",
+    "exit_code": 0,
+    "in_scope": {
+      "hits": 6,
+      "misses": 0,
+      "samples": 6
+    },
+    "control_false_positives": 0,
+    "control_count": 24
+  },
+  "number_gate": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2,
+    "exit_code": 0
+  },
+  "workflow": {
+    "paths_passed": 7,
+    "worker_exit_code": 0,
+    "formal_untouched": true,
+    "primary_listener_observed": {
+      "port": 3306,
+      "pid_before": 8512,
+      "pid_after": 8512
+    },
+    "app_stopped": true,
+    "db_stopped": true,
+    "cleanup_ports": {
+      "app": [],
+      "db": []
+    },
+    "cleanup_temp": true,
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "navigator_onLine": false
+  },
+  "pending": [
+    "启用结构 OCR 后从工作台上传更复杂扫描件并导出报告",
+    "真实后台服务跨日运行与邮件实投递",
+    "双人方向标注和分类效果基准"
+  ],
+  "fixture_failures": [
+    "Git 归档初跑欠语料与解释器夹具，不能代表产品基线",
+    "隔离 MySQL/启动准备的中间失败见 early-attempts.json",
+    "首次浏览器的坐标点击和统计卡预期文案需校正，见 browser-before-fix.json"
+  ],
+  "artifact_sha256": {
+    "actual-replay.json": "5bb01a1f5d20ddc5b60f7389206cab101d231736b971e5fc46ce41bd4d84e9a9",
+    "api-followup.json": "f1993306fee0ff453dc69bb8c0168aa22bbdb7da1c7f9e9e5b1e280f011fa166",
+    "browser-after-fix.json": "f254cda3935dcbc2d0f9cfa74b3e27b9518eec669edca744ab94eca4978323a1",
+    "browser-before-fix.json": "300b48cdfa411c5f90b12783f7638be7117d5a2f1fed52759425ab6ea4813844",
+    "early-attempts.json": "94356c8cc4a7f80dad30b58f8a47c805b43fe593bd16d19fdfbd69ecf72d56c6",
+    "exports/review.html": "178814f30c02b9f4f01addd07df891122b9abdf40896b3e00cf419954f0fdacd",
+    "exports/review.md": "9572ef7237e0920533ca4ece90fbdcd789b5603402eab845370ef821b6b8ee06",
+    "html-http-before-after.json": "8a6c6db96aa56406755e5fd1704670247910a8db5aa821884731a71ee3048c27",
+    "number-gate-after.json": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "number-gate.json": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "ocr-component.json": "c1e856deba8d9cf4d2bbc8f29ba40fd1654307bf5c2a1be4adca0320ef7446a7",
+    "ocr-structure-recheck.json": "33a5f6112723adf2c0574fd1b43ad7799fc2c26cbdd36e8d93d77b0dfead992d",
+    "pytest-combined-after.log": "0eba2919da427722402a0e8ed2f9cbbb8b114a6d44d1ada8eee3862cfe3c2e8c",
+    "pytest-combined.log": "e5f695f913478dd9422389a96137b5b25c388bab280d22939e4626d66e7fd71e",
+    "pytest-export-after.log": "046089762726533ef15a65ef3a649170970d0795d00121e2cbe4df89c06baf4a",
+    "pytest-workflow.log": "af39779856657477b1d4fbd9021c3b21fed1701c6369545332900ea9464f2999",
+    "reminder-clock-fixture.json": "49a2838ad6fce88dbb56a907f4cec7cc2776950c8dde24a481bea199ad579c7c",
+    "rule-gate-after.json": "465319dd50d122f696db70b0ab6d443255d2b16c9304d2f44011d04bb1fe5d4d",
+    "rule-gate-after.log": "91bbc3d567b4e7b30d6a00a210c0d1f9863acbe8e1bc2fc9e962a94c56b0b0d1",
+    "rule-gate.json": "465319dd50d122f696db70b0ab6d443255d2b16c9304d2f44011d04bb1fe5d4d",
+    "rule-gate.log": "91bbc3d567b4e7b30d6a00a210c0d1f9863acbe8e1bc2fc9e962a94c56b0b0d1",
+    "scenario-and-citation.json": "1c0fd457fe68c52a776af9a7947a231d6244469bf4afb0b404f1031b43e94b9e",
+    "screenshots/01-guest-report.png": "b2c37903a783eb3d62032ba303f92d50c87b20f479ae33f64338c978be4fc902",
+    "screenshots/02-claim.png": "332a1c4afbe9b54d15cc10c7da4e771fe77360e7f93dfe4b0298876af758607a",
+    "screenshots/03-diff.png": "73055be64245e38c68d343e287327682bc126bc839aa03fbdf2eb54dfa1e5c44",
+    "screenshots/04-diff-reopened.png": "0dd01263588cb8cf3208db1f08f0b0adcb64a7ae083990bc180373a81a5cc62b",
+    "screenshots/05-finding.png": "05d91e53608a2f2354864e6de869d42da3f9bec6c745d9baf8b56953694b1361",
+    "screenshots/06-reminders.png": "76c15afe7dcdfe9be229c0540314a810b52cdb73a2e77942d83d8dd6431e98fb",
+    "screenshots/07-metrics.png": "29d9cc561e76b900a20b54dee9c1a1440f20596fb1bf0db52b39dc0aba0aae56",
+    "screenshots/s1-04-report.png": "b2c37903a783eb3d62032ba303f92d50c87b20f479ae33f64338c978be4fc902",
+    "screenshots/s1-05-offline.png": "51809df4f7e948a93bc32c05974e0eed03f8a1788f56ee15b3c18f2c2d43fc8a",
+    "ui-first-diagnostic.json": "b8183c4be59f6b32806a574fc083e447dd12fd3a426f3b973851360be9bcf2c8"
+  }
+}

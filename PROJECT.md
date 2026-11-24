@@ -1,7 +1,7 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，HEAD `0346fcb`（`W54: 落地文件化协作骨架（AGENTS/PROJECT/TASKS/DECISIONS 入库根目录）并同步打包排除`）；其父提交 `db07ae6` 为 `W53: 合同类型标签集扩展到 13 类（题目五类＋8 类产品扩展），新增标题特异性优先规则`
+> git：分支 `main`，基线 `a42696c`（`T-08 口径对齐：README/deployment 回归基线统一为 1535 passed / 302 subtests（W53_report.md L66），场景默认标签改 13 类；台账 T-08 转 Done 并附改前改后提案`）；其父 `14b0186` 为 `T-01 台账：说明书 §6.15 v10 已写入（2026-11-24）`；再父 `3e75870` 为 `W55 前提：AGENTS.md 补长期记忆约定（§9：bank yuki）+ 台账补登 T-05 去饱和任务单与 11-22/23/24 实测`；协作骨架四份文件自 `0346fcb`（W54）入库根目录
 > 采集口径：**2026-11-21 实测 / 静态核对**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 

@@ -1,6 +1,6 @@
 # AGENTS.md · 仓库级工作约定
 
-> 适用范围：`D:\ZM\基于多Agent协作的合同合规审查系统`（本仓库，git HEAD `db07ae6`，分支 `main`）
+> 适用范围：`D:\ZM\基于多Agent协作的合同合规审查系统`（本仓库，git 基线 `a42696c`，分支 `main`）
 > 面向对象：在本仓库干活的编码 Agent（当前为 Codex）。人类同事的口径同样以此为准。
 > 配套文件：[PROJECT.md](PROJECT.md)（事实）· [TASKS.md](TASKS.md)（台账）· [DECISIONS.md](DECISIONS.md)（决策）
 > 位置：**仓库根目录**（2026-11-21 主人拍板入库）——本文件是协作脚手架，**不进任何交付包**（`scripts/package_release.py` 排除清单里有这四个文件名）。
@@ -12,9 +12,10 @@
 
 1. 读本文件。
 2. 读 [PROJECT.md](PROJECT.md) 拿到当前基线数字（别凭记忆）。
-3. 读 `docs/plans/` 里**编号最高**的任务卡。目录里目前最高是 W50：
-   `docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md`。
-   W51–W53 只有报告（`docs/reports/W51_report.md` 等），没有任务卡 —— 说明这三轮是**事后补的**，不再有开工指令可依。
+3. 读 `docs/plans/` 里**编号最高**的任务卡。目录里目前最高是 W58：
+   `docs/plans/毕设-W58-Codex-开工指令-2026-11-24.md`（方向标尺盲标 + W56/W57 残留缺口 + 采集 STALLED 告警）。
+   W51–W57 只有报告（`docs/reports/W51_report.md` 等），没有任务卡 —— 说明这几轮是**事后补的**，其缺口由 W58 卡接住。
+   `docs/plans/README.md` 里「已归档」指的是 2026-10-30 的 W9 副本，**不是**整个目录：编号最高的那张卡就是本轮指令。
 4. 查 [TASKS.md](TASKS.md) 里有没有自己这条任务；查 [DECISIONS.md](DECISIONS.md) 有没有相关前例决策。
 5. 认领任务时明确写下：**谁是这轮的主负责人**。
 

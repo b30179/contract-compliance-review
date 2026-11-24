@@ -1,0 +1,61 @@
+{
+  "scope": "SQLite 内存夹具，通过 today 注入日期；每次新建 ReminderService；未模拟后台进程跨日常驻",
+  "runs": [
+    {
+      "offset": 0,
+      "as_of": "2026-10-29",
+      "window": null,
+      "created_count": 0
+    },
+    {
+      "offset": 1,
+      "as_of": "2026-10-30",
+      "window": 90,
+      "created_count": 1
+    },
+    {
+      "offset": 1,
+      "as_of": "2026-10-30",
+      "window": 90,
+      "created_count": 0
+    },
+    {
+      "offset": 31,
+      "as_of": "2026-11-29",
+      "window": 60,
+      "created_count": 1
+    },
+    {
+      "offset": 61,
+      "as_of": "2026-12-29",
+      "window": 30,
+      "created_count": 1
+    },
+    {
+      "offset": 91,
+      "as_of": "2027-01-28",
+      "window": 30,
+      "created_count": 0
+    },
+    {
+      "offset": 92,
+      "as_of": "2027-01-29",
+      "window": -1,
+      "created_count": 1
+    },
+    {
+      "offset": 92,
+      "as_of": "2027-01-29",
+      "window": -1,
+      "created_count": 0
+    }
+  ],
+  "recorded_windows": [
+    -1,
+    30,
+    60,
+    90
+  ],
+  "after_complete_created": 0,
+  "smtp_attempts": 0
+}

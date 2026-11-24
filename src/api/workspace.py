@@ -1,6 +1,7 @@
 """W4 production HTTP boundary: one identity policy for API and Gradio."""
 from __future__ import annotations
 
+import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import json
@@ -20,6 +21,9 @@ from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
 from src.version_diff.service import ComparisonInputError
 
 
+REMINDER_RETRY_SECONDS = 10
+
+
 def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None,
                          citation_map_path=None, direction_service=None):
     from src.api.app import UploadBodyLimit
@@ -31,9 +35,24 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     from src.notify.service import ReminderService
     scheduler = ReminderService(facade.repository)
 
+    async def retry_reminder_startup(shutdown):
+        while not shutdown.is_set():
+            try:
+                await asyncio.wait_for(shutdown.wait(), timeout=REMINDER_RETRY_SECONDS)
+                return
+            except TimeoutError:
+                pass
+            state = await asyncio.to_thread(database.health)
+            if state.get("status") == "ready" and not shutdown.is_set():
+                status = await asyncio.to_thread(scheduler.start)
+                if status["running"]:
+                    return
+
     @asynccontextmanager
     async def lifespan(_app):
         ocr=None
+        reminder_shutdown = asyncio.Event()
+        reminder_retry = None
         if prepare:
             service.start_preparation()
             from src.data_loader.ocr_runtime import get_ocr_runtime, OcrUnavailable
@@ -41,15 +60,23 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                 ocr=get_ocr_runtime();ocr.start()
             except OcrUnavailable:
                 pass  # Explicit OCR status remains available; text layers still work.
-        if database.health().get("status") == "ready":
-            scheduler.start()
         try:
+            database_status = await asyncio.to_thread(database.health)
+            if database_status.get("status") == "ready":
+                await asyncio.to_thread(scheduler.start)
+            if database_status.get("configured") and not scheduler.status()["running"]:
+                reminder_retry = asyncio.create_task(retry_reminder_startup(reminder_shutdown))
             yield
         finally:
-            if ocr is not None:ocr.close()
-            scheduler.stop()
-            if prepare:
-                service.stop_preparation()
+            reminder_shutdown.set()
+            try:
+                if reminder_retry is not None:
+                    await reminder_retry
+            finally:
+                scheduler.stop()
+                if ocr is not None:ocr.close()
+                if prepare:
+                    service.stop_preparation()
 
     app = FastAPI(title="合同合规审查工作台", version="W4", lifespan=lifespan,
                   docs_url=None, redoc_url=None)

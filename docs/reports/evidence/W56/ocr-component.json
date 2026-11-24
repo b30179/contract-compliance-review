@@ -1,0 +1,55 @@
+{
+  "source": "baqis-microscope.pdf",
+  "page": 22,
+  "sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+  "scope": "真实公开原页的组件验收",
+  "has_text_layer": false,
+  "runtime": {
+    "state": "degraded",
+    "message": "结构OCR不可用，RapidOCR可降级；未做版面还原，表格结构会丢失。",
+    "primary": "failed",
+    "fallback": "ready",
+    "primary_reason": "OCR后台加载超时，未自动重试",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "stopped",
+      "reason": "OCR后台加载超时，未自动重试",
+      "init_seconds": null
+    },
+    "init_seconds": {
+      "structure": null,
+      "rapid": 16.359999999999673,
+      "table": null
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": null,
+    "process_start_to_full_ready_seconds": null,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "ready_seconds": 180.203,
+  "text_source": "ocr_only",
+  "pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "2663db05827637d05e0a5d393057ebc1421949ccb6da6f153f62da79b3ce988d",
+      "layout_audit": null,
+      "fallback_reason": "OCR后台加载超时，未自动重试"
+    }
+  ],
+  "tables": [],
+  "text_length": 60,
+  "blocked_external_attempts": [],
+  "seconds": 191.203
+}

@@ -1,0 +1,275 @@
+{
+  "source": "baqis-microscope.pdf",
+  "page": 22,
+  "sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+  "scope": "真实公开原页的组件验收",
+  "has_text_layer": false,
+  "runtime": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 25.578999999999724
+    },
+    "init_seconds": {
+      "structure": 96.875,
+      "rapid": 11.59400000000096,
+      "table": 25.578999999999724
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 97.23400000000038,
+    "process_start_to_full_ready_seconds": 122.8130000000001,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "ready_seconds": 124.297,
+  "text_source": "ocr_only",
+  "pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "renderer": "pypdfium2",
+      "dpi": 200,
+      "rendered_image_sha256": "2663db05827637d05e0a5d393057ebc1421949ccb6da6f153f62da79b3ce988d",
+      "layout_audit": [
+        {
+          "page": 1,
+          "stage": "layout_backfill",
+          "status": "complete",
+          "accepted": [],
+          "decisions": [
+            {
+              "index": 0,
+              "reason": "covered_geometry",
+              "text": "附件1"
+            },
+            {
+              "index": 1,
+              "reason": "covered_geometry",
+              "text": "货物/服务清单一览表"
+            },
+            {
+              "index": 2,
+              "reason": "inside_table",
+              "text": "序号"
+            },
+            {
+              "index": 3,
+              "reason": "inside_table",
+              "text": "名称"
+            },
+            {
+              "index": 4,
+              "reason": "inside_table",
+              "text": "规格"
+            },
+            {
+              "index": 5,
+              "reason": "inside_table",
+              "text": "数量（单位）"
+            },
+            {
+              "index": 6,
+              "reason": "inside_table",
+              "text": "备注"
+            },
+            {
+              "index": 7,
+              "reason": "inside_table",
+              "text": "扫描电子显微镜"
+            },
+            {
+              "index": 8,
+              "reason": "inside_table",
+              "text": "GeminiSEM460"
+            },
+            {
+              "index": 9,
+              "reason": "inside_table",
+              "text": "1套"
+            },
+            {
+              "index": 10,
+              "reason": "inside_table",
+              "text": "1"
+            },
+            {
+              "index": 11,
+              "reason": "punctuation_only_noise",
+              "text": "/"
+            },
+            {
+              "index": 12,
+              "reason": "covered_geometry",
+              "text": "19"
+            },
+            {
+              "index": 13,
+              "reason": "empty",
+              "text": ""
+            }
+          ],
+          "unresolved_count": 0,
+          "consistency": [],
+          "candidate_count": 14
+        },
+        {
+          "page": 0,
+          "stage": "deskew",
+          "applied": true,
+          "angle": 0.4,
+          "reason": "estimated",
+          "sharpness": 0.5292,
+          "text_ratio": 0.014775
+        },
+        {
+          "stage": "ocr_component_share",
+          "parent_available": true,
+          "available": true,
+          "targets": [
+            {
+              "stage": "ocr_component_share_target",
+              "target": "_pipeline",
+              "required": true,
+              "available": true,
+              "status": "injected"
+            },
+            {
+              "stage": "ocr_component_share_target",
+              "target": "wrapper_compatibility",
+              "required": false,
+              "available": true,
+              "status": "already_available"
+            }
+          ],
+          "device_compatibility": "not_verified"
+        }
+      ],
+      "fallback_reason": null
+    }
+  ],
+  "tables": [
+    {
+      "html": "<html><body><table><tr><td>序号</td><td>名称</td><td>规格</td><td>数量（单位）</td><td>备注</td></tr><tr><td>1</td><td>扫描电子显微镜</td><td>GeminiSEM460</td><td>1套</td><td>/</td></tr></table></body></html>",
+      "rows": [
+        [
+          "序号",
+          "名称",
+          "规格",
+          "数量（单位）",
+          "备注"
+        ],
+        [
+          "1",
+          "扫描电子显微镜",
+          "GeminiSEM460",
+          "1套",
+          "/"
+        ]
+      ],
+      "cells": [
+        {
+          "row": 0,
+          "text": "序号",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 0,
+          "text": "名称",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 0,
+          "text": "规格",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 0,
+          "text": "数量（单位）",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 0,
+          "text": "备注",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 1,
+          "text": "1",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 1,
+          "text": "扫描电子显微镜",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 1,
+          "text": "GeminiSEM460",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 1,
+          "text": "1套",
+          "rowspan": 1,
+          "colspan": 1
+        },
+        {
+          "row": 1,
+          "text": "/",
+          "rowspan": 1,
+          "colspan": 1
+        }
+      ],
+      "verified": false,
+      "page": 1,
+      "engine": "pp_structure_v3_mobile"
+    }
+  ],
+  "text_length": 67,
+  "blocked_external_attempts": [],
+  "seconds": 148.578,
+  "source_visual_check": {
+    "manual_transcription": [
+      [
+        "序号",
+        "名称",
+        "规格",
+        "数量（单位）",
+        "备注"
+      ],
+      [
+        "1",
+        "扫描电子显微镜",
+        "GeminiSEM 460",
+        "1 套",
+        "/"
+      ]
+    ],
+    "matched_cells": 10,
+    "total_cells": 10,
+    "normalization": "仅忽略空白",
+    "source_png": "仓库外 OCR 取证目录中的 source-page.png"
+  }
+}

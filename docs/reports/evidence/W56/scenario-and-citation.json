@@ -1,0 +1,48 @@
+{
+  "stage": "complete",
+  "classification": [
+    {
+      "scenario": "未确定",
+      "scenario_method": "unresolved",
+      "reason": "正文有效字符仅 43 个且标题未标明场景，证据不足，拒绝硬分。",
+      "policy": "未确定",
+      "review_id": "dd8b533a-6d61-43b5-95c9-bfb1ba7780a6",
+      "attempted_calls": 0
+    },
+    {
+      "scenario": "服务",
+      "scenario_method": "manual_selection",
+      "reason": "人工指定场景，按该场景的审查政策执行；场景只决定审查侧重，不替代合规判断。",
+      "policy": "服务",
+      "review_id": "d31bd2b7-41dd-4484-80a5-9742c19be285",
+      "attempted_calls": 0
+    }
+  ],
+  "citation": {
+    "candidate_occurrences": 1,
+    "first_candidate_fields": [
+      "article_number",
+      "as_of",
+      "bigram_overlap_count",
+      "candidate_only",
+      "law_metadata",
+      "law_ref",
+      "law_title",
+      "matched_bigrams",
+      "raw_fields",
+      "record_id",
+      "similarity",
+      "source",
+      "source_fingerprint",
+      "text"
+    ],
+    "event_names": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ]
+  }
+}
