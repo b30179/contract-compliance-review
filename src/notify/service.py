@@ -11,6 +11,7 @@ from src.notify.mail import safe_mail_failure_reason
 
 SHANGHAI = timezone(timedelta(hours=8))
 MAIL_STATUS = {"status": "not_enabled", "reason": "本轮仅站内提醒；SMTP未配置或未获明确发送授权，未发送邮件。"}
+DAILY_REMINDER_JOB_ID = "contract-review-in-app-obligations"
 
 
 class ReminderRepository(Protocol):
@@ -85,6 +86,13 @@ def summarize_obligations(obligations: list[dict], *, today: date | None = None)
             "source_obligation_ids": [row["id"] for row in active]}
 
 
+def reminder_run_summary(result: dict | None) -> dict | None:
+    """返回检查摘要，省略业务记录标识符。"""
+    if not isinstance(result, dict):
+        return None
+    return {key: value for key, value in result.items() if key != "created_obligation_ids"}
+
+
 class ReminderService:
     """Manual callers supply Principal; only internal cron may use None."""
 
@@ -100,6 +108,7 @@ class ReminderService:
         self._scheduler = None
         self._lock = threading.Lock()
         self._last_run = None
+        self._consecutive_partial_runs = 0
 
     def _mail_status(self):
         try:
@@ -177,32 +186,80 @@ class ReminderService:
                 result["message"] = ("提醒检查未全部完成，数据库或通知记账暂不可用；已写入站内通知保留。"
                                      "邮件可能已尝试发送，待人工核对，不自动重试；不将未知结果记为成功。")
             result["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
+            if result["status"] == "partial":
+                self._consecutive_partial_runs += 1
+            else:
+                self._consecutive_partial_runs = 0
             self._last_run = result
             return result
+
+    def retry_delay_seconds(self, *, base_seconds: float = 10, partial_base_seconds: float = 60,
+                            partial_max_seconds: float = 600) -> float:
+        """partial 状态下采用指数退避，避免按固定短周期重复扫描。"""
+        if self._last_run and self._last_run.get("status") == "partial" and self._consecutive_partial_runs > 0:
+            delay = partial_base_seconds
+            for _ in range(self._consecutive_partial_runs - 1):
+                if delay >= partial_max_seconds:
+                    break
+                delay *= 2
+            return min(delay, partial_max_seconds)
+        return base_seconds
+
+    def _run_scheduled(self, scheduler):
+        if self._scheduler is not scheduler:
+            return None
+        result = self.run_once(actor="scheduler")
+        if result["status"] in {"unavailable", "partial"} and self._scheduler is scheduler:
+            # 只提前同一 Cron 作业的下次执行时间，继续由其限制单实例并恢复每日时刻。
+            retry_at = datetime.now(timezone.utc) + timedelta(seconds=self.retry_delay_seconds())
+            job = scheduler.get_job(DAILY_REMINDER_JOB_ID)
+            if job is not None and job.next_run_time is not None and retry_at < job.next_run_time:
+                from apscheduler.jobstores.base import JobLookupError
+
+                try:
+                    job.modify(next_run_time=retry_at)
+                except JobLookupError:
+                    if self._scheduler is scheduler:
+                        raise
+        return result
 
     def start(self) -> dict:
         """Cron runs only while this application process is running."""
         if self._scheduler is not None and self._scheduler.running:
             return self.status()
-        if self.run_once(actor="startup_catchup")["status"] != "success":
+        run_result = self.run_once(actor="startup_catchup")
+        if run_result is not self._last_run:
+            # 兼容直接 monkeypatch run_once 的外部测试探针，同步记录 partial 退避状态。
+            self._last_run = run_result
+            if isinstance(run_result, dict) and run_result.get("status") == "partial":
+                self._consecutive_partial_runs += 1
+            else:
+                self._consecutive_partial_runs = 0
+        if not isinstance(run_result, dict) or run_result.get("status") != "success":
             return self.status()
         from apscheduler.schedulers.background import BackgroundScheduler
         from apscheduler.triggers.cron import CronTrigger
 
         scheduler = BackgroundScheduler(timezone="Asia/Shanghai")
-        scheduler.add_job(self.run_once, CronTrigger(hour=self.hour, minute=0, timezone="Asia/Shanghai"),
-                          id="contract-review-in-app-obligations", replace_existing=True,
+        scheduler.add_job(self._run_scheduled, CronTrigger(hour=self.hour, minute=0, timezone="Asia/Shanghai"),
+                          args=(scheduler,), id=DAILY_REMINDER_JOB_ID, replace_existing=True,
                           max_instances=1, coalesce=True, misfire_grace_time=3600)
-        scheduler.start()
         self._scheduler = scheduler
+        try:
+            scheduler.start()
+        except Exception:
+            self.stop()
+            raise
         return self.status()
 
     def stop(self) -> None:
-        if self._scheduler is not None and self._scheduler.running:
-            self._scheduler.shutdown(wait=False)
+        scheduler = self._scheduler
         self._scheduler = None
+        if scheduler is not None and scheduler.running:
+            scheduler.shutdown(wait=False)
 
     def status(self) -> dict:
         return {"running": bool(self._scheduler is not None and self._scheduler.running),
-                "schedule": f"每日{self.hour:02d}:00 Asia/Shanghai；启动补检+手动触发；进程停止后不运行。",
-                "last_run": self._last_run, "mail_status": self._mail_status()}
+                "schedule": f"每日{self.hour:02d}:00 Asia/Shanghai。支持启动补检、失败后补检和手动触发，关闭服务后停止。",
+                "last_run": reminder_run_summary(self._last_run), "mail_status": self._mail_status(),
+                "consecutive_partial_runs": self._consecutive_partial_runs}

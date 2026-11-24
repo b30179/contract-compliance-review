@@ -5,6 +5,7 @@ import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 import json
+import logging
 from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -21,7 +22,10 @@ from src.services.workspace import WorkspaceFacade, ANON_COOKIE, AUTH_COOKIE
 from src.version_diff.service import ComparisonInputError
 
 
+LOGGER = logging.getLogger(__name__)
 REMINDER_RETRY_SECONDS = 10
+REMINDER_PARTIAL_RETRY_SECONDS = 60
+REMINDER_PARTIAL_MAX_RETRY_SECONDS = 600
 
 
 def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None,
@@ -32,20 +36,39 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     facade = WorkspaceFacade(service, database)
     facade.human_review_store = human_review_store
     facade.direction_service = direction_service
-    from src.notify.service import ReminderService
-    scheduler = ReminderService(facade.repository)
+    scheduler = facade.reminders
+
+    def _database_configured() -> bool:
+        return bool(getattr(database, "_url", None) is not None or getattr(database, "fixture", False))
 
     async def retry_reminder_startup(shutdown):
         while not shutdown.is_set():
+            delay = scheduler.retry_delay_seconds(
+                base_seconds=REMINDER_RETRY_SECONDS,
+                partial_base_seconds=REMINDER_PARTIAL_RETRY_SECONDS,
+                partial_max_seconds=REMINDER_PARTIAL_MAX_RETRY_SECONDS,
+            )
             try:
-                await asyncio.wait_for(shutdown.wait(), timeout=REMINDER_RETRY_SECONDS)
+                await asyncio.wait_for(shutdown.wait(), timeout=delay)
                 return
             except TimeoutError:
                 pass
-            state = await asyncio.to_thread(database.health)
-            if state.get("status") == "ready" and not shutdown.is_set():
-                status = await asyncio.to_thread(scheduler.start)
-                if status["running"]:
+            if shutdown.is_set():
+                return
+            try:
+                state = await asyncio.to_thread(database.health)
+            except Exception as error:
+                LOGGER.warning("履约调度恢复检查数据库健康失败，将继续重试（%s）: %s",
+                               type(error).__name__, error)
+                continue
+            if isinstance(state, dict) and state.get("status") == "ready" and not shutdown.is_set():
+                try:
+                    status = await asyncio.to_thread(scheduler.start)
+                except Exception as error:
+                    LOGGER.warning("履约调度恢复启动失败，将继续重试（%s）: %s",
+                                   type(error).__name__, error)
+                    continue
+                if status.get("running"):
                     return
 
     @asynccontextmanager
@@ -61,17 +84,31 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             except OcrUnavailable:
                 pass  # Explicit OCR status remains available; text layers still work.
         try:
-            database_status = await asyncio.to_thread(database.health)
-            if database_status.get("status") == "ready":
-                await asyncio.to_thread(scheduler.start)
-            if database_status.get("configured") and not scheduler.status()["running"]:
+            database_status = {"status": "unavailable", "configured": _database_configured()}
+            try:
+                database_status = await asyncio.to_thread(database.health)
+            except Exception as error:
+                LOGGER.warning("应用启动阶段检查数据库健康异常，将在后台重试履约调度（%s）: %s",
+                               type(error).__name__, error)
+            if isinstance(database_status, dict) and database_status.get("status") == "ready":
+                try:
+                    await asyncio.to_thread(scheduler.start)
+                except Exception as error:
+                    LOGGER.warning("应用启动阶段履约补检或调度启动异常，将在后台重试（%s）: %s",
+                                   type(error).__name__, error)
+            configured = (bool(database_status.get("configured"))
+                          if isinstance(database_status, dict) else _database_configured())
+            if configured and not scheduler.status()["running"]:
                 reminder_retry = asyncio.create_task(retry_reminder_startup(reminder_shutdown))
             yield
         finally:
             reminder_shutdown.set()
             try:
                 if reminder_retry is not None:
-                    await reminder_retry
+                    try:
+                        await reminder_retry
+                    except Exception:
+                        LOGGER.exception("履约调度恢复任务退出异常")
             finally:
                 scheduler.stop()
                 if ocr is not None:ocr.close()
@@ -304,10 +341,13 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def html_report(request: Request, review_id: str):
         # Same owner check as every saved-review read; never expose a Gradio file path.
         payload = facade.get_review(request, review_id)
-        from scripts.w28_html_report import render_html, CSP
-        from src.rag.citation import load_citation_map
-        citation_map = load_citation_map(citation_map_path)[0] if citation_map_path else None
-        return Response(render_html(payload, citation_map), media_type="text/html; charset=utf-8",
+        from scripts.w28_html_report import render_html, CSP, safe_load_citation_map
+        if citation_map_path:
+            citation_map = safe_load_citation_map(citation_map_path)
+            html = render_html(payload, citation_map, allow_default_map=False)
+        else:
+            html = render_html(payload)
+        return Response(html, media_type="text/html; charset=utf-8",
                         headers={"Content-Disposition": 'attachment; filename="review-' + review_id + '.html"',
                                  "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff",
                                  "Cache-Control": "no-store"})

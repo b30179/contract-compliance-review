@@ -1,0 +1,103 @@
+{
+  "source_sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+  "source_name": "baqis-microscope.pdf",
+  "source_pages": [
+    22,
+    23
+  ],
+  "source_url": "https://www.baqis.ac.cn/upload/file/20230321/8377a5c8f4734a4bb00eff91050a54dd.pdf",
+  "database": "isolated in-memory SQLite",
+  "formal_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "ocr_local": true,
+  "text_layer_pages": 0,
+  "submitted_pdf_sha256": "40481dab95f081c5cca000d0615c50c7709a902355ae4c4e02470ca0954c908a",
+  "submitted_bytes": 119986,
+  "fixture_indexed_laws": 3,
+  "ocr_prewarm_state": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 31.84400000000096
+    },
+    "init_seconds": {
+      "structure": 78.75,
+      "rapid": 2.8590000000003783,
+      "table": 31.84400000000096
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 79.46800000000076,
+    "process_start_to_full_ready_seconds": 111.32800000000134,
+    "startup_budgets": {
+      "base_seconds": 280.0,
+      "table_seconds": 160.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "ocr_wait_seconds": 111.72,
+  "upload": {
+    "status": 200,
+    "seconds": 50.53,
+    "persisted": "true"
+  },
+  "persisted_ocr_fields_identical": [
+    "input_ocr_pages",
+    "input_ocr_tables",
+    "input_warnings",
+    "input_text_source",
+    "structure_lost"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "rendered_image_sha256": "2663db05827637d05e0a5d393057ebc1421949ccb6da6f153f62da79b3ce988d"
+    },
+    {
+      "page": 2,
+      "source": "ocr",
+      "engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "rendered_image_sha256": "d8f0d1c55908364f2ff812b142ec697aa9675923453388c071d8e3160f6b1fac"
+    }
+  ],
+  "tables": [
+    {
+      "page": 1,
+      "rows": 2,
+      "cols_max": 5,
+      "merged_cells": 0
+    }
+  ],
+  "metadata_warnings_count": 7,
+  "rule_only_call_count": 0,
+  "online": {
+    "ocr_tables": 1,
+    "warnings_found": 7,
+    "grid_sha256": "e9e15debf53f33099ee7e9b838eebfd2ac23ee12b017b09078d66f4120d0403f"
+  },
+  "offline": {
+    "http_status": 200,
+    "navigator_online": false,
+    "ocr_tables": 1,
+    "same_grid_as_online": true,
+    "warnings_found": 7,
+    "sha256": "9681ab68c5748132b84ce7940f1dfe0430d2b9e6da22489a78e85e7777a973a3"
+  },
+  "blocked_external_browser_hosts": [],
+  "repeat_export_same_bytes": true,
+  "ocr_parity_passed": true,
+  "app_thread_stopped": true
+}

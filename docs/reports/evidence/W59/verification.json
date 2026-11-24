@@ -1,0 +1,116 @@
+{
+  "head": "382bad6fe2cc821caa63c223a6bef9a4169683f0",
+  "task": "T-09",
+  "owner": "Codex",
+  "status": "Review",
+  "changed_paths": [
+    "src/ui/ocr_tables.py",
+    "src/ui/workspace.py",
+    "scripts/w28_html_report.py",
+    "tests/test_w29_html_trace.py",
+    "TASKS.md",
+    "docs/reports/W59_report.md",
+    "docs/reports/evidence/W59/"
+  ],
+  "pytest": {
+    "before": {
+      "passed": 1554,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 473.78,
+      "log": "pytest.log"
+    },
+    "before_log": "../W58/independent_recheck/pytest.log",
+    "after": {
+      "passed": 1556,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 479.49,
+      "log": "pytest.log"
+    },
+    "targeted": {
+      "passed": 29,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 40.17,
+      "log": "pytest-ocr.log"
+    }
+  },
+  "commands": {
+    "pytest.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "docs/reports/evidence/W34/verification.py"
+    ],
+    "pytest-ocr.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_w29_html_trace.py",
+      "tests/test_w31_html_download.py",
+      "tests/test_workflow_completion.py"
+    ],
+    "rule.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "scripts/w22_rule_gate.py",
+      "--out",
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W59\\rule.json"
+    ],
+    "numbers.json": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ]
+  },
+  "exit_codes": {
+    "pytest.log": 0,
+    "pytest-ocr.log": 0,
+    "rule.log": 0,
+    "numbers.json": 0
+  },
+  "rule_gate": "strict_admission PASS",
+  "number_gate": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "real_ocr": "ocr-browser.json",
+  "ocr_comparison": "ocr-comparison.json",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "owned_application_and_suite_roots_removed": true,
+  "pending": [
+    "real scanned table with merges across pages",
+    "actual OCR fallback through browser upload"
+  ],
+  "existing_w58_source_changes_preserved": true,
+  "artifact_sha256": {
+    "execution.json": "65d3a22d0be1c502c34f175ad1be0722fbcaf49651cb741eb64af05690c1d62c",
+    "git-after.txt": "bbad8c5c7bbd531da24a0af7cdf11093f0e592a93bede7b21acd9c7882d5aa96",
+    "numbers.json": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "ocr-browser.json": "8df1674ffa43ab7319bf5434a79de5af0ad30077411d474489c3e59b8044c160",
+    "ocr-browser.log": "99f2397a95c8e37789406acee433af509689c038e5532a9778359b0bd5f4e30f",
+    "ocr-comparison.json": "a3b6f8ef55c3ad7e174b106b355757bc1169d1c5753ab5e50dc6bd95d508e017",
+    "ocr-execution.json": "1489a397c47054047069d01df1573aeed3b2d1519dfc975015f0db6f08f89d3a",
+    "pytest-ocr.log": "eeb94bf525dd95d0b8b43b8cddd8349dfadb53729b20442959daadb719ceba1a",
+    "pytest.log": "c379a2918d3828ace3023e653f2ec3613cf3851328cd380af54628f329ff9871",
+    "rule.json": "249d4fb8b3cef9c883c628ac3ab98967e452f5b3b0172353556f01f52b6f7a95",
+    "rule.log": "91bbc3d567b4e7b30d6a00a210c0d1f9863acbe8e1bc2fc9e962a94c56b0b0d1",
+    "setup.json": "822755ccc995f0f8275164831604ddb49d01d217a9ffdcb3ed451ed6a20eb182"
+  }
+}

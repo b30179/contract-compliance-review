@@ -1,8 +1,8 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，基线 `a42696c`（`T-08 口径对齐：README/deployment 回归基线统一为 1535 passed / 302 subtests（W53_report.md L66），场景默认标签改 13 类；台账 T-08 转 Done 并附改前改后提案`）；其父 `14b0186` 为 `T-01 台账：说明书 §6.15 v10 已写入（2026-11-24）`；再父 `3e75870` 为 `W55 前提：AGENTS.md 补长期记忆约定（§9：bank yuki）+ 台账补登 T-05 去饱和任务单与 11-22/23/24 实测`；协作骨架四份文件自 `0346fcb`（W54）入库根目录
-> 采集口径：**2026-11-21 实测 / 静态核对**。数字随代码变动，改完请同步本页。
+> git：分支 `main`，基于 `382bad6` 叠加 W58/W59/W60 成果；W54 协作骨架四份文件自 `0346fcb` 入库根目录
+> 采集口径：**2026-11-24 实测收口（W60 基线 `1559 passed / 302 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
 ---
@@ -71,13 +71,13 @@
 
 ### 3.2 `tests/` —— 单元与集成回归
 
-- **148 个 `test_*.py`**（当前 `tests/` 下）。
+- **149 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
 - 统一回归命令（必须用仓库 venv）：
   ```powershell
   .venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
   ```
   出处：仓库根 `README.md` L52；`docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md` L15（并注明「系统 python 缺 grandalf 会假失败」）。
-- 裸跑（仅 `tests/`）当前 **1517 项**（W53 轮次实测，见说明书 v9 §6.7.2）。裸跑数与组合数**不可混比**（`README.md` L49）。
+- 组合回归最新收口为 **1559 passed / 302 subtests / 0 failed**（W60 实测）；历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
 
 ### 3.3 `scripts/` —— 复现、采集、评测与隔离验收
 
@@ -115,15 +115,15 @@
 
 | 路径 | 内容 |
 |---|---|
-| `docs/plans/` | 各轮开工指令（任务卡）。当前最高 **W50**；W51–W53 只有报告，没有卡 |
+| `docs/plans/` | 各轮开工指令（任务卡）。当前最高 **W58**（`毕设-W58-Codex-开工指令-2026-11-24.md`）；W51–W57、W59–W60 只有报告，没有卡 |
 | `docs/reports/` | 各轮人读报告（`W*_report.md`）+ **证据收据目录 `evidence/W*/`** |
-| `docs/reports/evidence/` | 每轮的 JSON 收据、截图、日志。W12–W53 基本齐备 |
+| `docs/reports/evidence/` | 每轮的 JSON 收据、截图、日志。W12–W60 基本齐备 |
 | `docs/design/` | Open Design 原静态稿、产品样式与本地字体 |
 | `docs/appendix/` | 系统与实验全记录附录 |
 | `docs/labels/`、`docs/sql/`、`docs/ci/`、`docs/w4-fixes-20261028/` | 标签集、SQL、CI、修复归档 |
 | `docs/runtime.md`、`docs/deployment.md`、`docs/data_schema.md`、`docs/ocr_runtime.md`、`docs/交付运行手册.md` | 运行与部署说明 |
 
-**注意 `docs/plans/README.md` 已过时**：它写着「plans/ 已归档，不要按这里的指令执行」，并且只提到 W9、把「现在有效的下一轮计划书」指向仓库外的 `D:\Yuki\projects\毕设-W10-Codex-开工指令-2026-11-02.md`。但目录里实际已有 W13–W50 的卡（2026-11-06 ~ 2026-11-19），且 W50 卡就是最近一轮的实际施工单。**以目录里编号最高的卡为准**，README 的归档声明只对 W9 那份副本成立。
+**注意 `docs/plans/README.md` 已过时**：它写着「plans/ 已归档，不要按这里的指令执行」，并且只提到 W9、把「现在有效的下一轮计划书」指向仓库外的 `D:\Yuki\projects\毕设-W10-Codex-开工指令-2026-11-02.md`。但目录里实际已有 W13–W58 的卡（2026-11-06 ~ 2026-11-24），且 W58 卡就是最近一张施工单。**以目录里编号最高的卡为准**，README 的归档声明只对 W9 那份副本成立。
 
 ### 3.6 `项目文件/` —— 研究类文档（入库）
 
@@ -140,7 +140,7 @@
 | 用途 | 路径 |
 |---|---|
 | **仓库根** | `D:\ZM\基于多Agent协作的合同合规审查系统` |
-| **任务卡** | `docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md`（编号最高） |
+| **任务卡** | `docs/plans/毕设-W58-Codex-开工指令-2026-11-24.md`（编号最高） |
 | **轮次报告** | `docs/reports/W*_report.md` |
 | **证据目录** | `docs/reports/evidence/W<轮次>/` —— 例：`evidence/W27/rule_gate_class_20261110/`、`evidence/W53/labels_extension.json` |
 | **门禁收据（W27，现行）** | `docs/reports/evidence/W27/rule_gate_class_20261110/checks.json` |
@@ -197,12 +197,15 @@
 
 | 项 | 数字 | 出处 |
 |---|---|---|
-| **当前基线** | **1535 passed / 302 subtests / 0 failed**（406.58 s） | `docs/reports/W53_report.md` L66–68；同口径也写在说明书 v9 §6.2、§6.7.2。W54 落地后已现场复跑复验：`pytest -q tests docs/reports/evidence/W34/verification.py` ⇒ 1535 passed / 302 subtests / 0 failed（602.30 s） |
-| 裸跑（仅 `tests/`） | 1517 项 | 说明书 v9 §6.7.2 |
-| W52 | 1525 passed / 268 subtests / 0 failed（393.18 s） | 说明书 v9 §6.2 |
-| W51 | 1511 passed / 268 subtests / 0 failed（400.22 s） | 说明书 v9 §6.2 |
+| **当前基线** | **1559 passed / 302 subtests / 0 failed**（561.22 s） | `docs/reports/W60_report.md`、`docs/reports/evidence/W60/pytest-final.log` |
+| W59（在线/离线 OCR 表格） | 1556 passed / 302 subtests / 0 failed（479.49 s） | `docs/reports/W59_report.md`、`docs/reports/evidence/W59/verification.json` |
+| W58（盲标/W56-57 缺口/采集/换行/图表） | 1554 passed / 302 subtests / 0 failed（458.81 s） | `docs/reports/W58_report.md` |
+| W53（13 类场景扩展） | 1535 passed / 302 subtests / 0 failed（406.58 s） | `docs/reports/W53_report.md` L66–68；说明书 v10 §6.2、§6.7.2 |
+| 裸跑（仅 `tests/`，W53 历史） | 1517 项 | 说明书 v10 §6.7.2 |
+| W52 | 1525 passed / 268 subtests / 0 failed（393.18 s） | 说明书 v9/v10 §6.2 |
+| W51 | 1511 passed / 268 subtests / 0 failed（400.22 s） | 说明书 v9/v10 §6.2 |
 | 2026-11-19 功能补齐复验 | 1476 passed / 268 subtests passed | `docs/reports/系统功能补齐与复验_20261119.md` L25 |
-| 历史（归档，不作当前基线） | 662 / 663 / 681 / 950 / 1037 / 1243 / 1484 等 | 说明书 v9 §6.7.2 |
+| 历史（归档，不作当前基线） | 662 / 663 / 681 / 950 / 1037 / 1243 / 1484 等 | 说明书 v9/v10 §6.7.2 |
 
 子测试从 268 → 302 的原因：标签集 6 类 → 13 类后，两处按标签集循环的既有测试各多出 7 个子用例，加上新增文件的 20 个子用例（`docs/reports/W53_report.md` L67–68）。
 
@@ -274,11 +277,11 @@
 
 | # | 差异 | 位置 | 处理 |
 |---|---|---|---|
-| 1 | **仓库根 `README.md` L56 仍写「当前（W46 收尾）：1443 passed / 268 subtests」**，而当前基线是 1535 / 302 | `README.md` L56 vs `docs/reports/W53_report.md` L66 | 文档滞后于实现。说明书 v9 §6.2 已是 1535 / 302。改 `README.md` 属 L3（对外口径），需主人批准 → 建议立条目处理 |
-| 2 | **`docs/deployment.md` L166 / L202 登记的「当前基线」是 1499 passed / 268 subtests**（W50 收尾口径） | `docs/deployment.md` L166、L202 vs `docs/reports/W53_report.md` L66 | 同上，比第 1 条新，但仍落后两个轮次 |
-| 3 | **`docs/deployment.md` L79 仍写默认场景标签为 6 类**（销售,采购,服务,雇佣,合作,租赁），未随 W53 更新为 13 类 | `docs/deployment.md` L79 vs `src/agents/scenario.py` L25–26 | 同上 |
-| 4 | `docs/plans/README.md` 声明「plans/ 已归档，不要按这里的指令执行」，但目录里已有 W13–W50 的卡 | `docs/plans/README.md` L1–L3、L19–L22 | README 过时（写于 W10 时期）。以目录里编号最高的卡为准 |
-| 5 | 说明书 §6.15 只列 W22 / W23 两轮门禁，未写 W27 现行 PASS | 说明书 v9 §6.15 | → [TASKS.md](TASKS.md) **T-01**；2026-11-21 已出改写草案 `D:\Yuki\毕设工作区\说明书.15-口径更新草案-20261121.md`，等主人拍板后写入 docx v10（不覆盖 v9） |
+| 1 | **仓库根 `README.md` L56 仍写「当前（W46 收尾）：1443 passed / 268 subtests」**，而当前基线是 1535 / 302 | `README.md` L56 vs `docs/reports/W53_report.md` L66 | **已修（T-08 提交 `a42696c`）**：已同步至 `1535 / 302`；后续 W58–W60 升至 `1559 / 302` 待统一对齐 |
+| 2 | **`docs/deployment.md` L166 / L202 登记的「当前基线」是 1499 passed / 268 subtests**（W50 收尾口径） | `docs/deployment.md` L166、L202 vs `docs/reports/W53_report.md` L66 | **已修（T-08 提交 `a42696c`）**：同上 |
+| 3 | **`docs/deployment.md` L79 仍写默认场景标签为 6 类**（销售,采购,服务,雇佣,合作,租赁），未随 W53 更新为 13 类 | `docs/deployment.md` L79 vs `src/agents/scenario.py` L25–26 | **已修（T-08 提交 `a42696c`）**：已同步为 13 类 |
+| 4 | `docs/plans/README.md` 声明「plans/ 已归档，不要按这里的指令执行」，但目录里已有 W13–W58 的卡 | `docs/plans/README.md` L1–L3、L19–L22 | README 过时（写于 W10 时期）。以目录里编号最高的卡为准 |
+| 5 | 说明书 §6.15 只列 W22 / W23 两轮门禁，未写 W27 现行 PASS | 说明书 v9 §6.15 | **v10 已写入待复核（T-01）**：`D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-24-v10.docx`（另需在 v11 同步 W56–W60 新进展） |
 | 6 | `docs/reports/系统使用验收与开题对照_20261119.md` L39 说「六类文本规则」，现已是 13 类 | 该文件 L39 vs `docs/reports/W53_report.md` §2 | 历史验收报告按当时的实现描述，保留原样；对外引用用最新轮次 |
 | 7 | **`scripts/package_release.py` 的用法提示与实际参数曾不一致**：L179 打印 `--target <A\|B\|C>`，实际取值是 `github` / `school` / `defense` / `all` | `scripts/package_release.py` L179 vs L185 | **已修（2026-11-21）**：提示改为 `--target <github\|school\|defense\|all>` |
 | 8 | **`scripts/package_release.py` L178 打印「永不带：话术 / 任务书 / …」，但排除代码里没有「任务书」这一项** | `scripts/package_release.py` L178 vs L23–L36 | **部分修（2026-11-21）**：协作脚手架四份（AGENTS/PROJECT/TASKS/DECISIONS）已进代码排除清单；「任务书」仍靠人工不放进仓库，代码不拦 |

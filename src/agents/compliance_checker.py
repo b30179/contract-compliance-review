@@ -184,6 +184,21 @@ def _daily_percent(match: re.Match[str]) -> float:
     return float(whole + point + fraction) / 10
 
 
+_DAILY_SENTENCE_BREAK = re.compile(
+    r"[。；;！？!?]|(?:\r?\n[ \t]*){2,}|\r?\n(?=[ \t]*(?:第[一二三四五六七八九十百0-9]+条|[（(]?[一二三四五六七八九十0-9]+[）)、.]))"
+)
+
+
+def _daily_penalty_sentence(text: str, start: int, end: int) -> str:
+    """提取每日违约金命中所在句；允许句内单次 PDF 排版软换行，但保留标点、空行与条号边界。"""
+    sentence_start = 0
+    for sep in _DAILY_SENTENCE_BREAK.finditer(text, 0, start):
+        sentence_start = sep.end()
+    after = _DAILY_SENTENCE_BREAK.search(text, end)
+    sentence_end = after.start() if after else len(text)
+    return text[sentence_start:sentence_end]
+
+
 def evaluate_rules(text: str, start_offset: int = 0, *, article_parts=()) -> list[dict]:
     """Return exact original evidence spans and public fixed weights."""
     matches = []
@@ -199,13 +214,8 @@ def evaluate_rules(text: str, start_offset: int = 0, *, article_parts=()) -> lis
                     r"(?:不得|不能|不可|禁止|不予|无权).{0,10}(?:享有|保留|随时|任意)", match.group()):
                 continue
             if rule["rule_id"] == "R-DAILY-PENALTY":
-                sentence_start = max(text.rfind(char, 0, match.start()) for char in "。；;\n") + 1
-                sentence_end = len(text)
-                for char in "。；;\n":
-                    end = text.find(char, match.end())
-                    if end >= 0:
-                        sentence_end = min(sentence_end, end)
-                if "违约金" not in text[sentence_start:sentence_end]:
+                sentence = _daily_penalty_sentence(text, match.start(), match.end())
+                if "违约金" not in re.sub(r"\s+", "", sentence):
                     continue
                 daily_percent = _daily_percent(match)
                 if daily_percent <= 0.1:

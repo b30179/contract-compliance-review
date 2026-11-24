@@ -18,6 +18,8 @@ def penalty(text, offset=0):
     ("每日按合同金额０．５％支付违约金。", "０．５％", 0.5),
     ("每日按合同金额0．５ %支付违约金。", "0．５ %", 0.5),
     ("每日按合同金额0.5％支付违约金。", "0.5％", 0.5),
+    ("每逾期一日，乙方按逾期金额的0.3%向甲方支付\n违约金。", "0.3%", 0.3),
+    ("每日按合同总额的0.5%支付违\n约金。", "0.5%", 0.5),
 ])
 def test_daily_penalty_preserves_raw_notation(text, literal, percent):
     hit, = penalty(text, offset=13)
@@ -38,6 +40,9 @@ def test_daily_penalty_preserves_raw_notation(text, literal, percent):
     "每日按金额0.5 %。违约金另行约定。",
     "每日记录工时。另按金额0.5%支付违约金。",
     "每逾期一天，乙方按逾期金额的千分之五支付滞纳金。",
+    "第一条 每日按金额0.5%计息\n第二条 违约金另行约定。",
+    "每日收益率0.5%\n\n违约金按合同约定。",
+    "1. 每日按金额0.5%计息\n2. 违约金另行约定。",
 ])
 def test_at_or_below_threshold_or_without_same_sentence_penalty_is_rejected(text):
     assert penalty(text) == []

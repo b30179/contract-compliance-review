@@ -684,8 +684,24 @@ class Repository:
                 notice.message += '（发送失败：' + reason + '）'
             return True
 
+    @staticmethod
+    def _notification_due_date(notice, obligation, snapshot):
+        if notice.revision == obligation.revision:
+            return obligation.due_date.isoformat()
+        if not isinstance(snapshot, dict) or not isinstance(snapshot.get("due_date"), str):
+            return None
+        try:
+            return date.fromisoformat(snapshot["due_date"]).isoformat()
+        except ValueError:
+            return None
+
     def list_notifications(self, principal):
-        statement = self.scope(select(Notification, Obligation, Contract)
+        # 按通知的修订号取审计快照，历史日期缺失时保留未知。
+        snapshot = (select(ObligationAudit.after_json)
+                    .where(ObligationAudit.obligation_id == Notification.obligation_id,
+                           ObligationAudit.revision == Notification.revision)
+                    .order_by(ObligationAudit.id.desc()).limit(1).correlate(Notification).scalar_subquery())
+        statement = self.scope(select(Notification, Obligation, Contract, snapshot)
             .join(Obligation, Notification.obligation_id == Obligation.id)
             .join(Contract, Obligation.contract_id == Contract.id), principal)
         with self.db.session() as session:
@@ -694,5 +710,7 @@ class Repository:
                 "revision": notice.revision, "threshold": notice.threshold,
                 "threshold_days": "已逾期（持久值-1）" if notice.threshold == -1 else notice.threshold,
                 "channel": notice.channel, "status": notice.status, "message": notice.message,
-                "due_date": obligation.due_date.isoformat(), "created_at_utc": notice.created_at_utc}
-                for notice, obligation, contract in session.execute(statement.order_by(Notification.created_at_utc.desc()))]
+                "due_date": self._notification_due_date(notice, obligation, snapshot),
+                "created_at_utc": notice.created_at_utc}
+                for notice, obligation, contract, snapshot in
+                session.execute(statement.order_by(Notification.created_at_utc.desc()))]

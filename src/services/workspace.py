@@ -1,6 +1,7 @@
 """Shared owner-scoped W4 use cases for both HTTP and native Gradio callbacks."""
 from __future__ import annotations
 
+from collections import OrderedDict
 from copy import deepcopy
 from pathlib import Path
 import threading
@@ -11,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from src.runtime import ROOT
 from src.auth.service import AuthService, Principal
+from src.notify.service import ReminderService, reminder_run_summary
 from src.persistence.database import Database, StoreError
 from src.persistence.repository import Repository, candidate_obligation_id
 from src.services.review import ReviewError, ReviewService, MAX_FILE_BYTES, _validate_container
@@ -18,6 +20,7 @@ from src.services.review import ReviewError, ReviewService, MAX_FILE_BYTES, _val
 ANON_COOKIE = "contract_anon"
 AUTH_COOKIE = "contract_auth"
 MEMORY_RETENTION_NOTICE = "暂存于本次会话内存，进程重启即失效；如需长期保留请登录后再审一次。"
+MAX_MANUAL_REMINDER_SUMMARIES = 128
 
 
 class WorkspaceFacade:
@@ -25,11 +28,13 @@ class WorkspaceFacade:
         self.service = review_service
         self.database = database
         self.repository = Repository(database)
+        self.reminders = ReminderService(self.repository)
         self.auth = AuthService(database)
         self._lock = threading.RLock()
         self._owners: dict[str, Principal] = {}
         self._recent: dict[Principal, list[str]] = {}
         self._pending: dict[str, dict] = {}
+        self._manual_reminder_runs: OrderedDict[Principal, dict] = OrderedDict()
         self.persistence_metrics: dict[str, dict] = {}
         self.human_review_store = None
         self.direction_service = None
@@ -284,8 +289,11 @@ class WorkspaceFacade:
         from src.notify.service import SHANGHAI, summarize_obligations
 
         health = self.database.health()
+        last_manual_run = None
         try:
             principal = self.principal(request)
+            with self._lock:
+                last_manual_run = deepcopy(self._manual_reminder_runs.get(principal))
             items = self.repository.list_obligations(principal)
             today = datetime.now(SHANGHAI).date()
             counts = self.repository.obligation_metrics(principal, today=today)
@@ -293,11 +301,13 @@ class WorkspaceFacade:
                     "contracts": self.repository.list(principal), "metrics": counts,
                     "expiring_contracts": summarize_obligations(items, today=today)["expiring_contracts"],
                     "identity": self.identity(request), "db_status": health,
+                    "last_manual_run": last_manual_run, "scheduler": self.reminders.status(),
                     "message": "日期仅来自有依据的人工录入；30/60/90天卡为累计范围，不可相加。"}
         except StoreError as error:
             return {"items": [], "notifications": [], "contracts": [],
                     "metrics": {key: None for key in ("within_30", "within_60", "within_90", "expired")},
-                    "identity": self.identity(request), "db_status": health, "message": error.message}
+                    "identity": self.identity(request), "db_status": health, "message": error.message,
+                    "last_manual_run": last_manual_run, "scheduler": self.reminders.status()}
 
     def add_obligation(self, request, contract_id, description, due_date, source_note):
         return self.repository.save_obligation(self.principal(request), contract_id, description,
@@ -372,8 +382,16 @@ class WorkspaceFacade:
                 "persisted": False, "confirmation_required": True}
 
     def run_reminders(self, request):
-        from src.notify.service import ReminderService
-        return ReminderService(self.repository).run_once(principal=self.principal(request), actor="manual")
+        principal = self.principal(request)
+        result = ReminderService(self.repository).run_once(principal=principal, actor="manual")
+        with self._lock:
+            previous = self._manual_reminder_runs.get(principal)
+            if previous is None or result["completed_at_utc"] >= previous["completed_at_utc"]:
+                self._manual_reminder_runs[principal] = reminder_run_summary(result)
+                self._manual_reminder_runs.move_to_end(principal)
+                if len(self._manual_reminder_runs) > MAX_MANUAL_REMINDER_SUMMARIES:
+                    self._manual_reminder_runs.popitem(last=False)
+        return result
 
     def claim(self, request):
         user = self.principal(request)

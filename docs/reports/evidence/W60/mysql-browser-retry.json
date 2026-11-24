@@ -1,0 +1,38 @@
+{
+  "mysql_init": [
+    "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+    "--no-defaults",
+    "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+    "--datadir=D:\\Yuki\\tmp\\codex-w60-browser-zb5w2te2\\mysql-data",
+    "--innodb-flush-log-at-trx-commit=2",
+    "--skip-log-bin",
+    "--console",
+    "--initialize-insecure"
+  ],
+  "mysql_start": [
+    "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+    "--no-defaults",
+    "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+    "--datadir=D:\\Yuki\\tmp\\codex-w60-browser-zb5w2te2\\mysql-data",
+    "--innodb-flush-log-at-trx-commit=2",
+    "--skip-log-bin",
+    "--console",
+    "--port=4624",
+    "--bind-address=127.0.0.1",
+    "--mysqlx=OFF",
+    "--pid-file=D:\\Yuki\\tmp\\codex-w60-browser-zb5w2te2\\mysqld.pid"
+  ],
+  "database_port": 4624,
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "mysql_version": "9.5.0",
+  "mysql_listener_pid": 31756,
+  "fixture_schema_connection_timeout_seconds": 20,
+  "app_port": 9843,
+  "passed": false,
+  "error_type": "TimeoutError",
+  "error": "Locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"#obligation-trigger\").get_by_role(\"button\")\n",
+  "mysql_port_closed": true,
+  "app_thread_stopped": true
+}

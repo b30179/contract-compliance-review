@@ -55,7 +55,11 @@ TARGETS = {
     'school': {
         'desc': '学校提交包（说明书 + 源码 + 题目定稿）',
         'dirs': ['src', 'tests'],
-        'files': ['README.md', 'requirements.txt', 'start.bat'],
+        'files': [
+            'README.md', 'requirements.txt', 'start.bat',
+            'docs/reports/evidence/W29/citation_map_20261110/citation_map.json',
+            'docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json',
+        ],
         'data_allow': ['README.md', 'raw/_missing.md'],
         'extra_docs': ['docs/答辩材料/毕业设计说明书.docx',
                        'docs/答辩材料/毕业设计说明书.pdf'],
@@ -65,7 +69,11 @@ TARGETS = {
     'defense': {
         'desc': '答辩包（PPT + 视频 + 说明书 + 源码）',
         'dirs': ['src', 'tests'],
-        'files': ['README.md', 'requirements.txt', 'start.bat'],
+        'files': [
+            'README.md', 'requirements.txt', 'start.bat',
+            'docs/reports/evidence/W29/citation_map_20261110/citation_map.json',
+            'docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json',
+        ],
         'data_allow': ['README.md', 'raw/_missing.md'],
         'extra_docs': ['docs/答辩材料'],
         'max_mb': 500,

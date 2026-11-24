@@ -1,0 +1,64 @@
+{
+  "clock": "explicit synthetic dates, accelerated next run time on original APScheduler cron job",
+  "cron_timezone": "Asia/Shanghai",
+  "hour": 9,
+  "minute": 0,
+  "tested": [
+    {
+      "fixture_days_remaining": 91,
+      "created_count": 0,
+      "duplicate_count": 0
+    },
+    {
+      "fixture_days_remaining": 90,
+      "created_count": 1,
+      "duplicate_count": 0
+    },
+    {
+      "fixture_days_remaining": 61,
+      "created_count": 0,
+      "duplicate_count": 1
+    },
+    {
+      "fixture_days_remaining": 60,
+      "created_count": 1,
+      "duplicate_count": 0
+    },
+    {
+      "fixture_days_remaining": 31,
+      "created_count": 0,
+      "duplicate_count": 1
+    },
+    {
+      "fixture_days_remaining": 30,
+      "created_count": 1,
+      "duplicate_count": 0
+    },
+    {
+      "fixture_days_remaining": 0,
+      "created_count": 0,
+      "duplicate_count": 1
+    },
+    {
+      "fixture_days_remaining": -1,
+      "created_count": 1,
+      "duplicate_count": 0
+    },
+    {
+      "fixture_days_remaining": -2,
+      "created_count": 0,
+      "duplicate_count": 1
+    }
+  ],
+  "rows": 4,
+  "windows": [
+    -1,
+    30,
+    60,
+    90
+  ],
+  "scheduler_stopped": true,
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

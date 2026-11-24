@@ -1,5 +1,5 @@
 """Exercise the audit's regressions without using business records or native models."""
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from importlib.metadata import PackageNotFoundError
 import json
 
@@ -17,7 +17,7 @@ from src.persistence.models import ObligationAudit
 from src.services import human_review
 from src.services.review import ReviewService
 from src.services.workspace import ANON_COOKIE
-from src.ui.workspace import comparable_contracts, notification_table, ocr_tables_html
+from src.ui.workspace import comparable_contracts, notification_table, ocr_tables_html, reminder_run_status
 from tests.test_w4_persistence import fixture_result
 from tests.test_w10_replay import checked, extracted, REVIEW_DATE, TEXT
 
@@ -73,6 +73,7 @@ def test_obligation_changes_keep_owner_history_and_only_open_items_eligible(work
     assert owner.post("/api/reminders/run").json()["checked_count"] == 0
     notifications = owner.get("/api/obligations").json()["notifications"]
     assert len(notifications) == 2
+    assert {row["due_date"] for row in notifications} == {due}
     assert notification_table(notifications, open_revisions={}).count("历史记录") == 2
     with facade.database.session() as session:
         revisions = list(session.scalars(select(ObligationAudit).where(
@@ -80,6 +81,70 @@ def test_obligation_changes_keep_owner_history_and_only_open_items_eligible(work
         assert [row.revision for row in revisions] == [1, 2, 3]
         assert revisions[1].before_json["due_date"] == due
         assert revisions[1].after_json["source_note"] == correction["source_note"]
+
+
+def test_notification_dates_follow_revisions_and_missing_history_is_unknown(workspace):
+    owner, other, facade, principal = workspace
+    repo = facade.repository
+    contract = repo.save_review(fixture_result(), principal)["id"]
+    row = repo.save_obligation(principal, contract, "隔离夹具验收", "2031-01-02", "原日期依据")
+    assert repo.insert_notification_if_absent(row["id"], 1, 30)
+    repo.change_obligation(principal, row["id"], action="reschedule", expected_revision=1,
+                           due_date="2031-02-03", source_note="改期依据")
+    assert repo.insert_notification_if_absent(row["id"], 2, 30)
+    url = "/api/obligations"
+    def dates():
+        return {note["revision"]: note["due_date"] for note in owner.get(url).json()["notifications"]}
+    assert dates() == {1: "2031-01-02", 2: "2031-02-03"}
+    assert other.get(url).json()["notifications"] == []
+    with facade.database.session() as session:
+        audit = session.scalars(select(ObligationAudit).where(
+            ObligationAudit.obligation_id == row["id"], ObligationAudit.revision == 1)).one()
+        audit.after_json = {}
+    assert dates() == {1: None, 2: "2031-02-03"}
+    assert "日期待核" in notification_table(owner.get(url).json()["notifications"], open_revisions={row["id"]: 2})
+
+
+def test_manual_check_refresh_is_private_and_does_not_replace_automatic_status(workspace):
+    owner, other, facade, principal = workspace
+    today = datetime.now(SHANGHAI).date()
+    contract = facade.repository.save_review(fixture_result(), principal)["id"]
+    item = facade.repository.save_obligation(principal, contract, "隔离履约事项", today.isoformat(), "测试依据")
+    automatic = facade.reminders.run_once(actor="startup_catchup", today=today)
+    assert automatic["created_obligation_ids"] == [item["id"]]
+    auto_summary = other.get("/api/health").json()["scheduler"]["last_run"]
+    assert auto_summary["actor"] == "startup_catchup"
+    assert "created_obligation_ids" not in auto_summary
+
+    manual = owner.post("/api/reminders/run").raise_for_status().json()
+    assert manual["actor"] == "manual" and manual["duplicate_or_changed_count"] == 1
+    owner_data = owner.get("/api/obligations").raise_for_status().json()
+    assert owner_data["last_manual_run"]["completed_at_utc"] == manual["completed_at_utc"]
+    assert "created_obligation_ids" not in owner_data["last_manual_run"]
+    assert owner_data["scheduler"]["last_run"] == auto_summary
+    stranger = other.get("/api/obligations").raise_for_status().json()
+    assert stranger["last_manual_run"] is None and stranger["notifications"] == []
+    assert other.get("/api/health").json()["scheduler"]["last_run"] == auto_summary
+    assert "最近启动补检" in reminder_run_status(owner_data)
+    assert "最近手动检查" in reminder_run_status(owner_data)
+    assert "暂无当前身份的手动检查记录" in reminder_run_status(stranger)
+
+
+def test_automatic_reminders_across_calendar_windows_do_not_duplicate(workspace):
+    _, _, facade, principal = workspace
+    repo = facade.repository
+    contract = repo.save_review(fixture_result(), principal)["id"]
+    due = date(2031, 5, 7)
+    repo.save_obligation(principal, contract, "隔离跨日事项", due.isoformat(), "测试依据")
+    day_offsets = (91, 90, 61, 60, 31, 30, 0, -1, -2)
+    results = [
+        facade.reminders.run_once(today=due - timedelta(days=days), actor="scheduler")
+        for days in day_offsets
+    ]
+    assert [run["created_count"] for run in results] == [0, 1, 0, 1, 0, 1, 0, 1, 0]
+    notices = repo.list_notifications(principal)
+    assert len(notices) == 4 and {notice["threshold"] for notice in notices} == {90, 60, 30, -1}
+    assert {notice["due_date"] for notice in notices} == {due.isoformat()}
 
 
 def test_comparison_scope_and_input_responses(workspace):

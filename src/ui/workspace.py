@@ -15,6 +15,7 @@ import gradio as gr
 from src.ui.app import collaboration_view, mount_identity_bar, report_layers, report_view
 from src.ui.account_bar import ACCOUNT_JS, auth_forms
 from src.ui.layout import NAVIGATION, design_shell
+from src.ui.ocr_tables import ocr_tables_html
 from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
 from src.agents.risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state_label, risk_score_state_note,
@@ -170,35 +171,6 @@ def table(headers: list[str], rows: list[list[Any]], *, message="暂无数据", 
                                    for i, value in enumerate(row)] for row in rows], message=message, kind=kind)
 
 
-def ocr_tables_html(rule: dict) -> str:
-    rendered = []
-    for dataset in rule.get("input_ocr_tables") or []:
-        rows = dataset.get("rows") or []
-        cells = dataset.get("cells") or []
-        if not rows:
-            continue
-        by_row: dict[int, list[str]] = {}
-        for cell in cells:
-            row, height, width = cell.get("row"), cell.get("rowspan"), cell.get("colspan")
-            if (type(row) is not int or not 0 <= row < len(rows)
-                    or type(height) is not int or not 1 <= height <= 200
-                    or type(width) is not int or not 1 <= width <= 50):
-                continue
-            by_row.setdefault(row, []).append(
-                f'<td rowspan="{height}" colspan="{width}">{text(cell.get("text"))}</td>')
-        if sum(map(len, by_row.values())) != len(cells) or not by_row:
-            by_row = {index: ['<td>' + text(value) + '</td>' for value in row]
-                      for index, row in enumerate(rows)}
-        grid = "".join('<tr>' + "".join(by_row.get(index, [])) + '</tr>' for index in range(len(rows)))
-        rendered.append('<div class="data-table-wrap"><table class="data-table"><caption>第 '
-                        + text(dataset.get("page")) + ' 页 · OCR 表格</caption><tbody>'
-                        + grid + '</tbody></table></div>')
-    if not rendered:
-        return ""
-    return ('<details class="od-scope-note"><summary>识别表格（待复核） · ' + str(len(rendered)) + ' 张</summary>'
-            + notice("请对照原件核对行列、合并单元格和归属。") + "".join(rendered) + '</details>')
-
-
 def notification_table(items: list[dict], *, ready=True, open_revisions: dict | None = None) -> str:
     labels = {'created_in_app': '站内提醒', 'accepted_by_smtp': '已发送（不代表已投递到收件箱）',
               'failed_not_retried': '发送失败', 'pending': '发送结果待确认（不自动重试）'}
@@ -210,10 +182,27 @@ def notification_table(items: list[dict], *, ready=True, open_revisions: dict | 
             label = '历史记录 · ' + label
         pill = 'status-stub' if status in {'failed_not_retried', 'pending'} else ''
         rows.append([text(item.get('created_at_utc')), text(item.get('threshold_days', item.get('threshold'))),
+                     text(item.get('due_date') or '日期待核'),
                      '<span class="status-pill ' + pill + '">' + text(label) + '</span>',
                      text(item.get('channel')), text(item.get('message'))])
-    return _table_markup(['生成时间', '窗口天数', '状态', '渠道', '消息'], rows,
+    return _table_markup(['生成时间', '窗口天数', '通知记录到期日', '状态', '渠道', '消息'], rows,
                          message='暂无站内通知。' if ready else '站内通知暂不可读。', kind='standard')
+
+
+def reminder_run_status(data: dict) -> str:
+    scheduler = data.get("scheduler") or {}
+    automatic = scheduler.get("last_run")
+    auto_label = "自动调度运行中" if scheduler.get("running") else "自动调度当前未运行"
+    if automatic:
+        actor = "启动补检" if automatic.get("actor") == "startup_catchup" else "定时检查"
+        outcome = {"success": "已完成", "partial": "部分完成", "unavailable": "暂不可用"}
+        auto_label += f"。最近{actor} {outcome.get(automatic.get('status'), '状态待核')}，" \
+                      f"完成时间（UTC）{automatic.get('completed_at_utc') or '待核'}"
+    manual = data.get("last_manual_run")
+    if not manual:
+        return notice(auto_label + "。") + notice("本进程暂无当前身份的手动检查记录。")
+    return (notice(auto_label + "。") + notice("最近手动检查（当前身份，本进程）：" + manual["message"])
+            + details("查看手动检查结果和时间", manual))
 
 
 def metric_cards(items: list[tuple[str, Any, str]]) -> str:
@@ -995,10 +984,12 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 open_revisions = {item["id"]: item["revision"] for item in items
                                   if item.get("status") == "open" and item.get("id")}
                 ready = (data.get("db_status") or {}).get("status") == "ready"
-                return (database_notice(data), cards, table(["合同", "履约事项", "到期日", "日期来源", "依据", "状态"], rows,
+                return (database_notice(data), cards,
+                        table(["合同", "履约事项", "到期日", "日期来源", "依据", "状态"], rows,
                                                             message="暂无履约事项。可在「录入履约事项」中填写已核对的日期。"
                                                             if ready else "履约记录暂不可读。"),
                         notification_table(data.get("notifications", []), ready=ready, open_revisions=open_revisions),
+                        reminder_run_status(data),
                         gr.Dropdown(choices=library_choices({"items": data.get("contracts", [])}), value=None),
                         gr.Dropdown(choices=active_items, value=None))
 
@@ -1010,9 +1001,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 return notice(data.get("message", "履约事项已保存，列表已更新。")), *views, gr.skip(), refreshed_items
 
             def trigger_reminders(request: gr.Request):
-                data = _invoke(facade, "run_reminders", request)
+                _invoke(facade, "run_reminders", request)
                 *views, _, _ = load_obligations(request)
-                return notice(data["message"]) + details("实际调度返回", data), *views, gr.skip(), gr.skip()
+                return *views, gr.skip(), gr.skip()
 
             def load_edit_item(identifier, request: gr.Request):
                 if identifier:
@@ -1037,7 +1028,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 return (notice(f"{label}。当前版本 {updated['revision']}。"), *views, gr.skip(), refreshed_items,
                         {}, "", "", "", False)
 
-            outputs = [status, metrics, listing, notifications, contract, managed]
+            outputs = [status, metrics, listing, notifications, run_status, contract, managed]
             page.load(load_obligations, None, outputs, api_name=False)
             refresh.click(load_obligations, None, outputs, api_name=False)
             def extract_date_fields(selected_contract, request: gr.Request):
@@ -1051,7 +1042,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             extract_date.click(extract_date_fields, contract,
                                [date_candidate, description, due, note, operation], api_name=False)
             save.click(save_obligation, [contract, description, due, note, date_candidate], [operation, *outputs], api_name=False)
-            trigger.click(trigger_reminders, None, [run_status, *outputs], api_name=False)
+            trigger.click(trigger_reminders, None, outputs, api_name=False)
             managed.input(load_edit_item, managed,
                           [managed_state, managed_summary, corrected_due, corrected_note, confirmed, change_notice], api_name=False)
             action.input(lambda value: gr.Group(visible=value == "reschedule"), action, corrected_date_fields,

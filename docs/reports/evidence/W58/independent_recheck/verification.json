@@ -1,0 +1,54 @@
+{
+  "head": "382bad6fe2cc821caa63c223a6bef9a4169683f0",
+  "scope": "Independent re-run of existing W58 working tree; no product source edits.",
+  "pytest": {
+    "passed": 1554,
+    "subtests": 302,
+    "failed": 0,
+    "seconds": 473.78,
+    "log": "pytest.log"
+  },
+  "strict_admission": "PASS",
+  "rule_gate": "rule.json",
+  "numbers": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "package_dry_run": {
+    "command": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "scripts/package_release.py",
+      "--target",
+      "all",
+      "--dry-run"
+    ],
+    "exit_code": 0,
+    "school_files": 239,
+    "defense_files": 239,
+    "log": "package-dry-run.log"
+  },
+  "source_sha256_unchanged": true,
+  "commands_and_exit_codes": "execution.json",
+  "blind_check": "blind-structure.json",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "owned_temp_root_removed": true,
+  "artifact_sha256": {
+    "blind-structure.json": "f1d602352bf29f6bd20459eb89d390daf4899db80f2176d5af7a8d28c06548c2",
+    "execution.json": "39c4546f2b5d0a73967a7ce6c0bf4cecdbadf6e9ddf0eac7523d26ec756fd7eb",
+    "git-after.txt": "a9db9c6f55a907a3fbdb0e9bad7540f734342d8fb7fa9323d3984c51f4669a71",
+    "git-before.txt": "d1ee63ae8de970b6a1cc330d020c0ecd4a561be9e2c023c30c7aa08955f469fb",
+    "numbers.json": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "package-dry-run.log": "7adba0ac90d5aed1db53e31408e56ebd1cf4e589ac3c8c469324cdb422454667",
+    "pytest.log": "112868165c3ff5a196591224e961d0ae1a5ad9dd86a3599d1e879d3843201697",
+    "rule.json": "249d4fb8b3cef9c883c628ac3ab98967e452f5b3b0172353556f01f52b6f7a95",
+    "rule.log": "91bbc3d567b4e7b30d6a00a210c0d1f9863acbe8e1bc2fc9e962a94c56b0b0d1",
+    "setup.json": "d17ac7a5f7d6d0a1bdf0b3021f8953aeb087569bdaed006ff12d5e9c274b76eb"
+  }
+}

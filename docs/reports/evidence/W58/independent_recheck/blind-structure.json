@@ -1,0 +1,29 @@
+{
+  "rows": 20,
+  "unique_texts": 15,
+  "headers_valid": true,
+  "nonempty_exact_evidence": 17,
+  "enum_valid": 20,
+  "duplicate_pairs_consistent": 5,
+  "empty_evidence_rows_with_non_unknown_label": [
+    {
+      "sample_id": "B-RS-06",
+      "labels": [
+        "不确定",
+        "不确定",
+        "不成立"
+      ]
+    },
+    {
+      "sample_id": "D-005",
+      "labels": [
+        "不确定",
+        "不确定",
+        "不成立"
+      ]
+    }
+  ],
+  "interpretation_pending": "W58 rubric rules 3 and 5 meet here: candidate unrelated, original lacks complete obligation. Confirm precedence in review.",
+  "first_label_source_accessed": false,
+  "agreement_measured": false
+}

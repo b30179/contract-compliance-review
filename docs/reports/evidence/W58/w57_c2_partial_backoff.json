@@ -1,0 +1,15 @@
+{
+  "probe": "W57 C-2 partial run_once call count comparison in 0.50s window",
+  "base_retry_seconds": 0.02,
+  "before_fixed_retry_seconds": 0.02,
+  "before_calls_in_0_5s": 16,
+  "after_partial_base_seconds": 0.12,
+  "after_partial_max_seconds": 0.48,
+  "after_calls_in_0_5s": 3,
+  "reduction_ratio": 0.8125,
+  "production_defaults": {
+    "REMINDER_RETRY_SECONDS": 10,
+    "REMINDER_PARTIAL_RETRY_SECONDS": 60,
+    "REMINDER_PARTIAL_MAX_RETRY_SECONDS": 600
+  }
+}

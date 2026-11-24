@@ -179,6 +179,16 @@ class AnalyticsTests(unittest.TestCase):
         row["status"] = "error"
         self.assertEqual(build_analytics([row])["summary"]["review_count"], 0)
 
+    def test_contract_types_chart_prefers_identified_scenario_over_default_other(self):
+        identified = review("test-a", "c-1", "2026-10-22T03:00:00+00:00", kind="其他")
+        identified["rule_result"]["scenario"] = "采购"
+        uncertain = review("test-b", "c-2", "2026-10-22T04:00:00+00:00", kind="其他")
+        uncertain["rule_result"]["scenario"] = "未确定"
+        legacy = review("test-c", "c-3", "2026-10-22T05:00:00+00:00", kind="服务")
+        result = build_analytics([identified, uncertain, legacy], today=date(2026, 10, 22))
+        series = {item["label"]: item["value"] for item in result["charts"][3]["series"]}
+        self.assertEqual(series, {"采购": 1, "未确定": 1, "服务": 1})
+
 
 class FakeReminderRepository:
     """Isolated protocol fixture; never connects to or seeds a business DB."""

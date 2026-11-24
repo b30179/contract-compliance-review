@@ -28,7 +28,7 @@ import subprocess
 import sys
 import time
 import traceback
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,7 +47,13 @@ CNINFO_HEADERS = [
     "-H", "Referer: http://www.cninfo.com.cn/new/commonUrl?url=disclosure/list/notice",
     "-H", "X-Requested-With: XMLHttpRequest",
 ]
-DEFAULT_KEYWORDS = ["采购合同", "重大合同", "服务合同", "框架协议", "补充协议", "销售合同"]
+DEFAULT_KEYWORDS = [
+    "采购合同", "重大合同", "服务合同", "框架协议", "补充协议", "销售合同",
+    "租赁合同", "劳务合同", "承揽合同", "咨询合同", "技术开发", "设备采购",
+    "物资采购", "运维服务", "建设工程", "借款合同",
+]
+DEFAULT_PAGES_PER_KEY = 3
+DEFAULT_WINDOW_DAYS = 30
 POLICY_TERMS_URLS = Path(r"D:\Yuki\logs\policyterms\urls.txt")
 PUBLIC_SOURCES = (
     {"source": "cpic_official_terms", "category": "insurance_terms", "document_kind": "public_policy_terms",
@@ -130,13 +136,24 @@ def pdf_profile(path: Path, max_pages: int = 30) -> tuple[int, int]:
 # ---------------------------------------------------------------- 采集
 
 
-def cninfo_candidates(keywords: list[str], pages_per_key: int = 2) -> list[dict]:
+def rolling_se_date(today: date | None = None, window_days: int = DEFAULT_WINDOW_DAYS) -> str:
+    """生成巨潮接口滚动日期窗口（YYYY-MM-DD~YYYY-MM-DD）；<=0 时留空。"""
+    if window_days <= 0:
+        return ""
+    end = today or date.today()
+    start = end - timedelta(days=window_days)
+    return f"{start.isoformat()}~{end.isoformat()}"
+
+
+def cninfo_candidates(keywords: list[str], pages_per_key: int = DEFAULT_PAGES_PER_KEY, *,
+                      window_days: int = DEFAULT_WINDOW_DAYS, today: date | None = None) -> list[dict]:
     found: list[dict] = []
+    se_date = rolling_se_date(today=today, window_days=window_days)
     for key in keywords:
         for page in range(1, pages_per_key + 1):
             body = "&".join([
                 "pageNum=%d" % page, "pageSize=30", "column=szse", "tabName=fulltext",
-                "searchkey=%s" % key, "seDate=", "sortName=", "sortType=", "isHLtitle=true",
+                "searchkey=%s" % key, "seDate=%s" % se_date, "sortName=", "sortType=", "isHLtitle=true",
             ])
             proc = curl([*CNINFO_HEADERS, "-X", "POST", CNINFO_API, "--data-raw", body], timeout=40)
             try:
@@ -146,7 +163,7 @@ def cninfo_candidates(keywords: list[str], pages_per_key: int = 2) -> list[dict]
             for item in data.get("announcements") or []:
                 title = (item.get("announcementTitle") or "").replace("<em>", "").replace("</em>", "")
                 adjunct = item.get("adjunctUrl") or ""
-                if "合同" not in title or not adjunct.lower().endswith(".pdf"):
+                if not any(token in title for token in ("合同", "协议")) or not adjunct.lower().endswith(".pdf"):
                     continue
                 found.append({
                     "source": "cninfo",
@@ -264,6 +281,8 @@ def main() -> int:
     parser.add_argument("--max-new", type=int, default=12, help="单轮最多处理的新扫描件数量")
     parser.add_argument("--ocr-pages", type=int, default=20, help="每份文件最多 OCR 页数")
     parser.add_argument("--keywords", default=",".join(DEFAULT_KEYWORDS))
+    parser.add_argument("--pages-per-key", type=int, default=DEFAULT_PAGES_PER_KEY, help="每个关键词抓取页数")
+    parser.add_argument("--window-days", type=int, default=DEFAULT_WINDOW_DAYS, help="巨潮检索滚动天数窗口（<=0表示不限）")
     parser.add_argument("--dry-run", action="store_true", help="只采集不 OCR")
     parser.add_argument("--sources", choices=("all", "legacy", "extensions"), default="all")
     parser.add_argument("--work-dir", type=Path, help="新的仓库外本机工作目录；沿用既有 SHA 去重")
@@ -285,13 +304,18 @@ def main() -> int:
     state = load_state(args.state_file)
     known = state.setdefault("known", {})
     today = date.today().isoformat()
+    keywords = [k for k in args.keywords.split(",") if k]
+    se_date = rolling_se_date(window_days=args.window_days)
     run = {"date": today, "started": datetime.now().isoformat(timespec="seconds"),
-           "keywords": args.keywords.split(","), "scanned_new": [], "text_docs": [], "errors": [],
+           "keywords": keywords, "pages_per_key": args.pages_per_key,
+           "window_days": args.window_days, "se_date": se_date,
+           "scanned_new": [], "text_docs": [], "errors": [],
            "duplicate_docs": [], "sources": args.sources,
            "state_seed_sha256": sha256(args.state_file) if args.state_file.is_file() else None,
            "notify_enabled": not args.no_notify and not args.dry_run}
 
-    candidates = cninfo_candidates([k for k in args.keywords.split(",") if k]) if args.sources != "extensions" else []
+    candidates = (cninfo_candidates(keywords, pages_per_key=args.pages_per_key, window_days=args.window_days)
+                  if args.sources != "extensions" else [])
     if args.sources != "legacy":
         candidates.extend(public_candidates())
     seen_urls = set()
@@ -392,20 +416,54 @@ def main() -> int:
                 hit["matched_text"] = snippet[:80] + "..."
     # --- 补丁结束 ---
 
-    (target / "run.json").write_bytes(json.dumps(run, ensure_ascii=False, indent=1).encode("utf-8"))
-    (target / "checks.json").write_bytes(json.dumps({
-        "date": today, "keywords": run["keywords"], "scanned_new": len(run["scanned_new"]),
-        "text_docs": len(run["text_docs"]), "policy_terms": len(policy),
-        "errors": len(run["errors"]), "dry_run": args.dry_run,
-        "duplicates": len(run["duplicate_docs"]), "sources": args.sources,
+    scanned_count = len(run["scanned_new"])
+    text_count = len(run["text_docs"])
+    dup_count = len(run["duplicate_docs"])
+    err_count = len(run["errors"])
+    stalled = scanned_count == 0
+    if stalled:
+        if not seen_urls:
+            stalled_reason = f"未获取任何候选 PDF（keywords={len(keywords)}, se_date={se_date or '空'}, errors={err_count}）"
+        else:
+            stalled_reason = (f"本轮未发现新增图像型扫描件（unique_urls={len(seen_urls)}, duplicates={dup_count}, "
+                              f"text_docs={text_count}, errors={err_count}）")
+    else:
+        stalled_reason = None
+    low_yield_reason = None
+    if 0 < scanned_count < 3:
+        low_yield_reason = (f"本轮新增扫描件 {scanned_count} 份（<3），其余候选中 text_docs={text_count}, "
+                            f"duplicates={dup_count}, errors={err_count}")
+    params_info = {
+        "keywords_count": len(keywords),
+        "pages_per_key": args.pages_per_key,
+        "window_days": args.window_days,
+        "se_date": se_date,
+        "candidates_fetched": len(candidates),
+        "unique_urls": len(seen_urls),
+        "max_new": args.max_new,
+    }
+    checks_payload = {
+        "date": today, "status": "STALLED" if stalled else "OK", "stalled": stalled,
+        "stalled_reason": stalled_reason, "low_yield_reason": low_yield_reason,
+        "params": params_info, "keywords": run["keywords"], "scanned_new": scanned_count,
+        "text_docs": text_count, "policy_terms": len(policy),
+        "errors": err_count, "dry_run": args.dry_run,
+        "duplicates": dup_count, "sources": args.sources,
         "notification_sent": False if args.no_notify or args.dry_run else None,
         "caveats": ["命中不等于条款违法，法律定性仍需人工复核",
                     "标签一律来自法院认定、律师核查或监管处罚，未使用模型自评标签",
                     "第三方 PDF 原文不入仓库，只保存指标与来源指纹",
                     "仓库不存档任何正文，命中片段超过 80 字截断并留哈希"],
-    }, ensure_ascii=False, indent=1).encode("utf-8"))
+    }
+    (target / "run.json").write_bytes(json.dumps(run, ensure_ascii=False, indent=1).encode("utf-8"))
+    (target / "checks.json").write_bytes(json.dumps(checks_payload, ensure_ascii=False, indent=1).encode("utf-8"))
+    if stalled:
+        (target / "STALLED").write_bytes(json.dumps({
+            "status": "STALLED", "date": today, "stalled_reason": stalled_reason, "params": params_info,
+        }, ensure_ascii=False, indent=1).encode("utf-8"))
+        print(json.dumps({"stage": "stalled", "status": "STALLED", "stalled_reason": stalled_reason,
+                          "params": params_info}, ensure_ascii=False), flush=True)
 
-    summary = "采集 %d 份新扫描件 / %d 份带文字层文件" % (len(run["scanned_new"]), len(run["text_docs"]))
     hits_total = 0
     for item in run["scanned_new"]:
         ocr = item.get("ocr") or {}
@@ -427,9 +485,9 @@ def main() -> int:
         if not args.no_notify:
             notify("合同语料采集：新增 %d 份扫描件，OCR 完成，现行规则命中 %d 处。细节在本轮采集报告。"
                    % (len(run["scanned_new"]), hits_total))
-    print(json.dumps({"stage": "done", "scanned_new": len(run["scanned_new"]),
-                      "text_docs": len(run["text_docs"]), "hits": hits_total,
-                      "errors": len(run["errors"])}, ensure_ascii=False), flush=True)
+    print(json.dumps({"stage": "done", "status": "STALLED" if stalled else "OK", "stalled": stalled,
+                      "scanned_new": scanned_count, "text_docs": text_count, "hits": hits_total,
+                      "errors": err_count}, ensure_ascii=False), flush=True)
     return 0
 
 

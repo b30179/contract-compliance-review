@@ -43,6 +43,18 @@ def _level(row: dict) -> str:
     return next((level for level in LEVELS[:-1] if level in values), "未判定")
 
 
+def _contract_category(row: dict) -> str:
+    """优先使用已识别场景 scenario，未确定或缺失时回退 type。"""
+    rule_result = row.get("rule_result") or {}
+    scenario = str(rule_result.get("scenario") or "").strip()
+    kind = str(rule_result.get("type") or "").strip()
+    if scenario and scenario != "未确定":
+        return scenario
+    if kind and kind != "其他":
+        return kind
+    return scenario or kind or "未分类"
+
+
 def _risk_score_notes(rows: list[dict]) -> list[dict]:
     observed = {review_risk_score_state(row)[0] for row in rows}
     return [{"state": state_id, "label": risk_score_state_label(state_id),
@@ -150,10 +162,10 @@ review modes retain every actual successful review UUID, including re-reviews.
     trend["risk_score_states"] = _risk_score_notes(trend_sources)
     trend.update(observed_date_count=len(trend_series), required_date_count=2,
                  additional_distinct_dates_required=max(0, 2 - len(trend_series)))
-    contract_types = Counter(row.get("rule_result", {}).get("type") or "未分类" for row in latest_rows)
+    contract_types = Counter(_contract_category(row) for row in latest_rows)
     contract_chart = chart("contract_types", "有审查结果的合同类型", len(latest_rows), "份有审查结果的合同（合同ID去重）",
         latest_rows, [{"label": label, "value": count} for label, count in sorted(contract_types.items())],
-        policy="每合同在筛选范围内最新审查的type；当前来源/弱规则分类，不冒充LLM五场景识别。")
+        policy="每合同在筛选范围内最新审查的场景/类型（优先取已识别scenario，未确定或缺失时回退type）；当前以规则信号识别为主，不冒充LLM结论。")
     modes = Counter(row.get("mode") or "unknown" for row in rows)
     mode_names = {"rule_based": "真实规则", "llm_assisted": "规则+LLM辅助", "unknown": "模式未知"}
     mode_chart = chart("review_modes", "真实审查模式分布", len(rows), "次成功审查（review UUID去重）",

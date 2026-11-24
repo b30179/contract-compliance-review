@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from datetime import date
 from html import escape, unescape
 import json
+import logging
 from pathlib import Path
 import sys
 
@@ -17,6 +18,23 @@ from src.agents.report_generator import (
 from src.agents.rule_basis import basis_text, context_evidence_lines, finding_basis
 from scripts.w28_retrieval_gate import article_key
 from src.rag.citation import CITATION, DEFAULT_CITATION_MAP, family_key, load_citation_map, resolve_reference, title_key
+from src.ui.ocr_tables import ocr_tables_html
+
+LOGGER = logging.getLogger(__name__)
+_CITATION_MAP_ERRORS = (OSError, json.JSONDecodeError, KeyError, ValueError, TypeError, AttributeError)
+
+
+def safe_load_citation_map(path=None):
+    """Load a citation map, falling back to None with warning log when missing or invalid."""
+    try:
+        # 兼容无参 monkeypatch（如测试夹具），未传 path 时保留无参调用。
+        loaded = load_citation_map() if path is None else load_citation_map(path)
+        return loaded[0]
+    except _CITATION_MAP_ERRORS as error:
+        target = DEFAULT_CITATION_MAP if path is None else path
+        LOGGER.warning("引用映射不可用，跳过引用重新解析（path=%s, error_type=%s）: %s",
+                       target, type(error).__name__, error)
+        return None
 
 CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
 STYLE = """
@@ -39,6 +57,12 @@ ol, ul { padding-left: 1.55rem; }
 .trace { margin: 0.65rem 0; padding: 10px 14px; background: #f2f6fc; border-radius: 6px; }
 .trace dt { font-weight: 600; }
 .trace dd { margin: 0 0 0.45rem; overflow-wrap: anywhere; }
+.ocr-review summary { cursor: pointer; font-weight: 600; }
+.ocr-review .source-note { color: #4c5e76; }
+.ocr-review .data-table-wrap { overflow-x: auto; margin-top: 1rem; }
+.ocr-review table { width: 100%; border-collapse: collapse; }
+.ocr-review caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; }
+.ocr-review td { padding: 8px 12px; border: 1px solid #d6dfec; vertical-align: top; white-space: pre-wrap; }
 footer { color: #4c5e76; }
 @media print { :root { background: white; } main { padding: 0; } article { break-inside: avoid; } }
 """
@@ -171,7 +195,7 @@ def finding_html(finding, ordinal, cmap, rag):
     return "\n".join([*rows, "</article>"])
 
 
-def render_html(payload, citation_map=None):
+def render_html(payload, citation_map=None, *, allow_default_map=True):
     if not isinstance(payload, dict):
         raise ValueError("输入须为审查 state 或包含 rule_result 的 JSON 对象")
     state = payload.get("rule_result", payload)
@@ -188,19 +212,22 @@ def render_html(payload, citation_map=None):
         f'<p class="muted">审查日期 {date} · {field(result.get("message"))}</p>'
         f'<p class="muted">来源 {source_lines(state.get("source") or {})}</p></header>',
         f'<section><h2>风险摘要</h2><ul>{summary}</ul><p>复核状态 <strong>未复核</strong></p></section>',
+    ]
+    tables = ocr_tables_html(state)
+    warnings = "".join(f"<li>{field(warning)}</li>" for warning in state.get("input_warnings") or ())
+    if tables or warnings:
+        warning_list = f"<ul>{warnings}</ul>" if warnings else ""
+        sections.append(f'<section class="ocr-review"><h2>文档识别提示</h2>{warning_list}{tables}</section>')
+    sections.append(
         '<section><h2>检索边界与免责说明</h2>'
         f'<p>{field(LAW_CURRENCY_NOTICE)}</p><p>{field(CANDIDATE_LAW_NOTICE)}</p>'
-        '<p>系统提供候选法条依据，是否适用需人工确认。绝对免责命中仅为规则信号，需结合完整合同和事实复核。</p></section>',
-    ]
+        '<p>系统提供候选法条依据，是否适用需人工确认。绝对免责命中仅为规则信号，需结合完整合同和事实复核。</p></section>'
+    )
     if state.get("errors"):
         sections.append(f'<section><h2>阶段故障</h2><pre>{escape(unescape(failure_markdown(state)))}</pre></section>')
     if findings:
-        if citation_map is None and any(finding.get("candidates") for finding in findings):
-            try:
-                citation_map, _ = load_citation_map()
-            except FileNotFoundError:
-                # 保留审查时实际记录的候选和溯源，本次导出跳过引用重新解析。
-                pass
+        if citation_map is None and allow_default_map and any(finding.get("candidates") for finding in findings):
+            citation_map = safe_load_citation_map()
         sections.extend(finding_html(finding, index, citation_map, compliance.get("rag") or {})
                         for index, finding in enumerate(findings, 1))
     else:
@@ -225,11 +252,21 @@ def main(argv=None):
     try:
         if not root.is_relative_to(ROOT) or not target.is_relative_to(root) or target.suffix.lower() != ".html":
             raise ValueError("输出须为 .runtime/reports 内的新 .html 文件")
-        citation_map, _ = load_citation_map(args.citation_map)
-        html = render_html(json.loads(args.state.read_bytes()), citation_map)
+        map_error = None
+        try:
+            citation_map, _ = load_citation_map(args.citation_map)
+        except _CITATION_MAP_ERRORS as error:
+            map_error = error
+            citation_map = None
+            LOGGER.warning("CLI 导出引用映射不可用，降级导出未重新解析的离线报告（path=%s, error_type=%s）: %s",
+                           args.citation_map, type(error).__name__, error)
+        html = render_html(json.loads(args.state.read_bytes()), citation_map, allow_default_map=False)
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("xb") as stream:
             stream.write(html.encode("utf-8"))
+        if map_error is not None:
+            print(f"offline report error: {map_error}", file=sys.stderr)
+            return 2
         print(target.as_posix())
         return 0
     except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:

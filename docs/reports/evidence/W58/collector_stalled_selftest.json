@@ -1,0 +1,66 @@
+{
+  "selftest": "PASS",
+  "rc": 0,
+  "checks": {
+    "date": "2026-11-24",
+    "status": "STALLED",
+    "stalled": true,
+    "stalled_reason": "未获取任何候选 PDF（keywords=16, se_date=2026-10-25~2026-11-24, errors=0）",
+    "low_yield_reason": null,
+    "params": {
+      "keywords_count": 16,
+      "pages_per_key": 3,
+      "window_days": 30,
+      "se_date": "2026-10-25~2026-11-24",
+      "candidates_fetched": 0,
+      "unique_urls": 0,
+      "max_new": 12
+    },
+    "keywords": [
+      "采购合同",
+      "重大合同",
+      "服务合同",
+      "框架协议",
+      "补充协议",
+      "销售合同",
+      "租赁合同",
+      "劳务合同",
+      "承揽合同",
+      "咨询合同",
+      "技术开发",
+      "设备采购",
+      "物资采购",
+      "运维服务",
+      "建设工程",
+      "借款合同"
+    ],
+    "scanned_new": 0,
+    "text_docs": 0,
+    "policy_terms": 0,
+    "errors": 0,
+    "dry_run": true,
+    "duplicates": 0,
+    "sources": "all",
+    "notification_sent": false,
+    "caveats": [
+      "命中不等于条款违法，法律定性仍需人工复核",
+      "标签一律来自法院认定、律师核查或监管处罚，未使用模型自评标签",
+      "第三方 PDF 原文不入仓库，只保存指标与来源指纹",
+      "仓库不存档任何正文，命中片段超过 80 字截断并留哈希"
+    ]
+  },
+  "stalled_marker": {
+    "status": "STALLED",
+    "date": "2026-11-24",
+    "stalled_reason": "未获取任何候选 PDF（keywords=16, se_date=2026-10-25~2026-11-24, errors=0）",
+    "params": {
+      "keywords_count": 16,
+      "pages_per_key": 3,
+      "window_days": 30,
+      "se_date": "2026-10-25~2026-11-24",
+      "candidates_fetched": 0,
+      "unique_urls": 0,
+      "max_new": 12
+    }
+  }
+}

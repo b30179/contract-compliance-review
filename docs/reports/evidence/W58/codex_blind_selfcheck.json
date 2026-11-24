@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "input_csv": "docs/reports/evidence/W58/dsh_方向判断标尺-盲标输入-20条-20261124.csv",
+  "output_csv": "docs/reports/evidence/W58/codex_方向判断独立标注-20条-20261124.csv",
+  "row_count": 20,
+  "columns": [
+    "sample_id",
+    "codex_obligor",
+    "codex_direction",
+    "codex_condition",
+    "codex_evidence",
+    "codex_note"
+  ],
+  "evidence_exact_substring_all_pass": true,
+  "evidence_failures": [],
+  "enum_all_valid": true,
+  "enum_failures": [],
+  "db_duplicate_pairs_checked": 5,
+  "db_duplicate_pairs_consistent": true,
+  "db_mismatches": [],
+  "forbidden_verdict_words_in_notes": []
+}
