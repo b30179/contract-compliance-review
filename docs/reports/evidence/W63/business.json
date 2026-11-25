@@ -1,0 +1,264 @@
+{
+  "status": "passed",
+  "launches": {
+    "initial": {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "一键启动.cmd",
+        "--timeout",
+        "330"
+      ],
+      "port": 1075,
+      "mysql_port": 14302,
+      "cmd_pid": 23160,
+      "seconds": 73.33,
+      "indexed_laws": 512,
+      "build_mode": "fresh",
+      "scheduler_last_run": "success",
+      "schema_versions": [
+        1,
+        2,
+        4
+      ],
+      "explicit_migration_recheck": false
+    },
+    "restart": {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "一键启动.cmd",
+        "--timeout",
+        "330"
+      ],
+      "port": 1254,
+      "mysql_port": 14302,
+      "cmd_pid": 31828,
+      "seconds": 48.23,
+      "indexed_laws": 512,
+      "build_mode": "reused",
+      "scheduler_last_run": "success",
+      "schema_versions": [
+        1,
+        2,
+        4
+      ],
+      "explicit_migration_recheck": false
+    },
+    "restored": {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "一键启动.cmd",
+        "--timeout",
+        "330"
+      ],
+      "port": 12022,
+      "mysql_port": 14303,
+      "cmd_pid": 37552,
+      "seconds": 39.7,
+      "indexed_laws": 512,
+      "build_mode": "reused",
+      "scheduler_last_run": "success",
+      "schema_versions": [
+        1,
+        2,
+        4
+      ],
+      "explicit_migration_recheck": false
+    }
+  },
+  "closed_app_ports": {
+    "initial": true,
+    "restart": true,
+    "restored": true
+  },
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "scope": "同机干净副本、复用已装依赖，按本机真实法规的固定子集验证业务和恢复",
+  "law_source_sha256": "fffaa82932ce404c2c1840f52cd6fccc55f3530a8a5be3f7d16711e3cd2d0971",
+  "law_original_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+  "full_law_corpus": false,
+  "initialize": {
+    "command": [
+      "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+      "--no-defaults",
+      "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+      "--datadir=D:\\Yuki\\tmp\\codex-w63-restore-f6x42ian\\codex-w62-overnight-w63-source\\mysql-data",
+      "--initialize-insecure",
+      "--console",
+      "--skip-log-bin",
+      "--innodb-flush-log-at-trx-commit=2",
+      "--sync-binlog=0",
+      "--innodb-doublewrite=OFF"
+    ],
+    "exit_code": 0
+  },
+  "isolated_mysql_options": [
+    "--skip-log-bin",
+    "--innodb-doublewrite=OFF",
+    "--innodb-flush-log-at-trx-commit=2",
+    "--sync-binlog=0"
+  ],
+  "source_mysql": {
+    "pid": 32532,
+    "port": 14302,
+    "version": "9.5.0",
+    "empty_instance_id": "4ac89f8d-e824-11f1-a60a-0250820b2383"
+  },
+  "business": {
+    "guest_persisted": true,
+    "explicit_claim": true,
+    "peer_before_restart_http": 404,
+    "reviews": 2,
+    "comparison_counts": {
+      "added": 0,
+      "removed": 0,
+      "modified": 4,
+      "unchanged": 0
+    },
+    "obligations": 1,
+    "notification_first": 1,
+    "notification_repeat": 0,
+    "report_digests": {
+      "html": "eac4f7c61027d8d88378d304cdb3879a31bd82fc5fdd38c7beb700f837bc4afc",
+      "markdown": "564a656f25c75298081e2d8f52c812b16ced0efa19f9b69d9d09516a225a7af6"
+    }
+  },
+  "source_mysql_restarted": {
+    "pid": 17068,
+    "port": 14302,
+    "version": "9.5.0"
+  },
+  "restart_readback": {
+    "library_and_report_visible": true,
+    "two_reviews": true,
+    "rightful_owner": true,
+    "comparison": true,
+    "obligation_and_notification": true,
+    "peer_http": 404,
+    "html_unchanged": true,
+    "markdown_before_restoring_files": 200,
+    "markdown_http_after_files": 200,
+    "markdown_unchanged": true
+  },
+  "dump": {
+    "command": [
+      "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqldump.EXE",
+      "--no-defaults",
+      "--protocol=TCP",
+      "--host=127.0.0.1",
+      "--port=14302",
+      "--user=root",
+      "--default-character-set=utf8mb4",
+      "--single-transaction",
+      "--no-tablespaces",
+      "--set-gtid-purged=OFF",
+      "--databases",
+      "contract_review",
+      "--result-file=D:\\Yuki\\tmp\\codex-w63-restore-f6x42ian\\contract_review.sql"
+    ],
+    "exit_code": 0,
+    "bytes": 319958,
+    "sha256": "7485494aaf0cca1f86ed1a4ca85f0265badb011652a95f52fc3b148bc4642344"
+  },
+  "file_backup": {
+    "files": 6,
+    "sha256": "b1ef83ab2c64de360d56d2481ceefc3bf40b2059c587611d71452d6a6a385623"
+  },
+  "target_mysql": {
+    "pid": 6604,
+    "port": 14303,
+    "version": "9.5.0",
+    "empty_instance_id": "0d6daeb5-e825-11f1-bb9e-0250820b2383"
+  },
+  "restore": {
+    "command": [
+      "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysql.EXE",
+      "--no-defaults",
+      "--protocol=TCP",
+      "--host=127.0.0.1",
+      "--port=14303",
+      "--user=root",
+      "--default-character-set=utf8mb4",
+      "--binary-mode=1"
+    ],
+    "exit_code": 0,
+    "before_app_all_tables_equal": true,
+    "tables": {
+      "auth_sessions": {
+        "rows": 4,
+        "sha256": "88bcd92eefde3864bf9c13b0aacb3d6572286e296e13694837f933806ab501da"
+      },
+      "auth_tokens": {
+        "rows": 4,
+        "sha256": "ef19ed65074361aae565baffa5fce6f414de33294e74fdf38d78e9dc59d5d09b"
+      },
+      "auth_user_state": {
+        "rows": 2,
+        "sha256": "3981bbe3ea75edd201ea8fb352df8fae7564b3a61e53adac7c645331df69589f"
+      },
+      "contracts": {
+        "rows": 1,
+        "sha256": "c5dab42d1015ace298ead6147420e08f1375db8dfc2d64a3f02d3c55b2a16f65"
+      },
+      "finding_reviews": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "notifications": {
+        "rows": 1,
+        "sha256": "90100c202438d45203f26c0e63fa39f2dd76c4b24a5b8805ccef06dbc1a96470"
+      },
+      "obligation_audits": {
+        "rows": 1,
+        "sha256": "0b07753ce35cb9d2c77886c768d88ea455d12d1d4a934c1a900d26597b594dcb"
+      },
+      "obligations": {
+        "rows": 1,
+        "sha256": "ad8f751a7d2ca71d94acd5198ef35d41489661b967028bd442dd1d7db80ccc4b"
+      },
+      "review_comparisons": {
+        "rows": 1,
+        "sha256": "ad84ee4efe358d1ecfdb656a2c5d2c19ef45c16b1628164a364008f52e0ab7b4"
+      },
+      "review_findings": {
+        "rows": 8,
+        "sha256": "1411f2862532ab5b0394d5feca6bccbec83b8017f3d5089593ef67021e1a2384"
+      },
+      "reviews": {
+        "rows": 2,
+        "sha256": "ed344840318962b97dc44e15840213b878fd517a29695ab8ed48da711825c14d"
+      },
+      "schema_migrations": {
+        "rows": 3,
+        "sha256": "3b38c3eff09a3e34708a5c74330b0480bc80400f151ac79c946fe9b6df2d0169"
+      },
+      "users": {
+        "rows": 2,
+        "sha256": "718205a4c5aedf62d98d56a27c972810141e40b61356e4e668585b6831a58d33"
+      }
+    }
+  },
+  "restore_readback": {
+    "library_and_report_visible": true,
+    "two_reviews": true,
+    "rightful_owner": true,
+    "comparison": true,
+    "obligation_and_notification": true,
+    "peer_http": 404,
+    "html_unchanged": true,
+    "markdown_before_restoring_files": 404,
+    "markdown_http_after_files": 200,
+    "markdown_unchanged": true
+  },
+  "mysql_listeners_closed": [
+    true,
+    true
+  ],
+  "owned_scratch_removed": true
+}

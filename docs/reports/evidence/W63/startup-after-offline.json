@@ -1,0 +1,36 @@
+{
+  "scope": "模拟本地时间，真实启动补检与隔离 SQLite 去重，整晚未运行定时触发",
+  "before_shutdown": "2026-11-24T20:00:00+08:00",
+  "planned_missed_time": "2026-11-25T09:00:00+08:00",
+  "next_launch": "2026-11-25T13:00:00+08:00",
+  "before_shutdown_result": {
+    "actor": "startup_catchup",
+    "status": "success",
+    "as_of": "2026-11-24",
+    "created_count": 2,
+    "duplicate_or_changed_count": 0
+  },
+  "after_startup": {
+    "actor": "startup_catchup",
+    "status": "success",
+    "as_of": "2026-11-25",
+    "created_count": 2,
+    "duplicate_or_changed_count": 0
+  },
+  "repeat_startup": {
+    "actor": "startup_catchup",
+    "status": "success",
+    "as_of": "2026-11-25",
+    "created_count": 0,
+    "duplicate_or_changed_count": 2
+  },
+  "stored_thresholds": [
+    -1,
+    30,
+    30,
+    60
+  ],
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0
+}

@@ -1,0 +1,17 @@
+{
+  "status": "failed",
+  "launches": {},
+  "closed_app_ports": {},
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "scope": "同一台 Windows 的干净副本，复用本机已装依赖，使用完整法规源在副本内构建索引",
+  "law_source_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+  "error": "Command '['C:\\\\Program Files\\\\MySQL\\\\MySQL Server 9.5\\\\bin\\\\mysqld.exe', '--no-defaults', '--basedir=C:\\\\Program Files\\\\MySQL\\\\MySQL Server 9.5', '--datadir=D:\\\\Yuki\\\\tmp\\\\codex-w63-restore-xrfr_inn\\\\codex-w62-overnight-w63-source\\\\mysql-data', '--initialize-insecure', '--console']' timed out after 150.0 seconds",
+  "error_type": "TimeoutExpired",
+  "mysql_listeners_closed": [
+    true,
+    true
+  ],
+  "owned_scratch_removed": true
+}
