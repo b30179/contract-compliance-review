@@ -1,0 +1,165 @@
+{
+  "tasks": {
+    "T-09": "Review",
+    "T-10": "Review",
+    "T-03": "Pending"
+  },
+  "engineering_owner": "Codex",
+  "head": "104697438f268e1aa95a550cf7444fa440710553",
+  "tracked_paths": [
+    "PROJECT.md",
+    "TASKS.md",
+    "scripts/launch_project.py",
+    "src/api/workspace.py",
+    "src/notify/service.py",
+    "tests/test_project_launcher.py",
+    "tests/test_reminder_startup_recovery.py"
+  ],
+  "evidence_path": "docs/reports/evidence/W62",
+  "pytest": {
+    "before": {
+      "passed": 1563,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 554.57,
+      "log": "pytest.log",
+      "receipt": "../W61/verification.json",
+      "checkout_head": "104697438f268e1aa95a550cf7444fa440710553"
+    },
+    "after": {
+      "passed": 1565,
+      "subtests": 302,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 570.51
+    },
+    "targeted": {
+      "passed": 25,
+      "subtests": 0,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 35.67
+    },
+    "preparatory_replays": {
+      "pytest-before.log": {
+        "passed": 1533,
+        "subtests": 302,
+        "failed": 19,
+        "skipped": 11,
+        "seconds": 563.36
+      },
+      "pytest-after.log": {
+        "passed": 1562,
+        "subtests": 302,
+        "failed": 2,
+        "skipped": 0,
+        "seconds": 678.53
+      },
+      "pytest-final.log": {
+        "passed": 1564,
+        "subtests": 302,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 601.7
+      }
+    },
+    "preparatory_replays_note": "依次为缺本地夹具的 Git 归档、漏原始库存文件和子进程虚拟环境的副本、启动器修复前的有效基线。"
+  },
+  "commands": {
+    "all": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "exit_code": 0
+    },
+    "targeted": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_project_launcher.py",
+        "tests/test_reminder_startup_recovery.py"
+      ],
+      "exit_code": 0
+    },
+    "rule": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w22_rule_gate.py",
+        "--out",
+        "D:\\Yuki\\tmp\\codex-w62-mwl4cxcm\\rule-final.json"
+      ],
+      "exit_code": 0
+    },
+    "numbers": {
+      "command": [
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ],
+      "exit_code": 0
+    }
+  },
+  "source_sha256": {
+    "scripts/launch_project.py": "3663f77ef726920ae53b175ec1a01fe65c3e7a48219b51bc0357904cad348429",
+    "tests/test_project_launcher.py": "def323188461677ea629b1130c4b22d084500502431be3c9422de37ccb446579",
+    "src/notify/service.py": "dcb2b8c5ba91522f372110de1e05d9364a57186b40a86d81486640f11519867f",
+    "src/api/workspace.py": "90b60e80eb860eb7e7966aa6db0861f18874cd750fd98fe4e37b860fb9a63f51",
+    "tests/test_reminder_startup_recovery.py": "18c0ca7c162777541cf039f10d9dbb04a4567a1e3cd68e81b1c48cc0002290ff"
+  },
+  "strict_admission": "PASS",
+  "numbers": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "reproductions": {
+    "shutdown": "shutdown-before.log",
+    "repeated_partial": "partial-before.log",
+    "launcher_protocol": "launch-before.log"
+  },
+  "browser": {
+    "real_ocr_fallback": "ocr-fallback.json",
+    "image_only_continued_tables": "ocr-continuation.json",
+    "clean_checkout_guest_launch": "clean-launch-verified.json"
+  },
+  "overnight": {
+    "status_at_handoff": "waiting",
+    "next_fire": "2026-11-25T09:00:00+08:00",
+    "live_receipt": "overnight.json"
+  },
+  "collaboration": {
+    "dsh_attempted": 3,
+    "dsh_valid_responses": 2,
+    "dsh_worktrees_removed": 3,
+    "antigravity_synthetic_attempted": 1,
+    "antigravity_synthetic_valid_responses": 0,
+    "direction_conflict_receipt": "direction-disagreement.json"
+  },
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "measurement_scope": "产品验收，协作调用另计。",
+  "commits_created": 0,
+  "pushes": 0,
+  "pending": [
+    "自然 09:00 观测",
+    "原生扫描续表",
+    "新电脑安装与当前修订的 MySQL 快捷启动",
+    "SMTP 实投递",
+    "方向人工仲裁"
+  ],
+  "owned_regression_runs_removed": true
+}

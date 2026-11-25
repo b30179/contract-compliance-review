@@ -1,0 +1,73 @@
+{
+  "status": "cancelled",
+  "observer_pid": 7884,
+  "clock": "Asia/Shanghai",
+  "started": "2026-11-24T21:58:33.136109+08:00",
+  "actual_clock": true,
+  "isolated_mysql_settings": {
+    "innodb_flush_log_at_trx_commit": 2,
+    "sync_binlog": 0
+  },
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "first_mysql": {
+    "pid": 36824,
+    "port": 4189,
+    "version": "9.5.0"
+  },
+  "startup": {
+    "running": true,
+    "schedule": "每日09:00 Asia/Shanghai。支持启动补检、失败后补检和手动触发，关闭服务后停止。",
+    "last_run": {
+      "status": "success",
+      "as_of": "2026-11-24",
+      "actor": "startup_catchup",
+      "checked_count": 3,
+      "candidate_count": 3,
+      "created_count": 3,
+      "duplicate_or_changed_count": 0,
+      "outside_window_or_unconfirmed_count": 0,
+      "channel": "in_app",
+      "source": "database obligations",
+      "mail_status": {
+        "status": "not_enabled",
+        "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+      },
+      "email_accepted_count": 0,
+      "email_failed_count": 0,
+      "email_duplicate_or_changed_count": 0,
+      "email_unverified_count": 0,
+      "threshold_policy": "分段窗口30/60/90；逾期单列，持久值-1；同义务/修订/窗口/渠道只预留一次发送。",
+      "message": "站内提醒检查已完成；重复通知未再次创建。SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。",
+      "completed_at_utc": "2026-11-24T13:59:50.402806+00:00"
+    },
+    "mail_status": {
+      "status": "not_enabled",
+      "reason": "SMTP未配置、配置无效或未获明确发送授权；降级为站内提醒，未发送邮件。"
+    },
+    "consecutive_partial_runs": 0
+  },
+  "before": [
+    [
+      "2026-11-24",
+      30
+    ],
+    [
+      "2026-12-04",
+      30
+    ],
+    [
+      "2026-12-25",
+      60
+    ]
+  ],
+  "planned_natural_trigger": "2026-11-25T09:00:00+08:00",
+  "reason": "用户或负责人停止隔离观测",
+  "ended": "2026-11-25T00:56:42.558307+08:00",
+  "blocked_network": 0,
+  "app_scheduler_stopped": true,
+  "mysql_process_stopped": true,
+  "listener_closed": true,
+  "owned_datadir_removed": true
+}

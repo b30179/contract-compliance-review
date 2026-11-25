@@ -1,0 +1,78 @@
+{
+  "scope": "两路 Agent 预标差异核算，仅供 Yuki 复核与人工仲裁",
+  "accuracy": null,
+  "hashes": {
+    "yuki_v1": "7e782a0c92a75c10612a53eb4664b2f345cba8d339b27a6689c393511798cde2",
+    "codex_w58": "cb8b91f905e07e5e860a5cd7e0c32e34e79cfc5564cc4ad1d00d7ac9d7d0830a",
+    "blind_input": "1d05fdc85b779975d62803353b7ecf2de80c07f293e43e2dfa04bea45029b6fc"
+  },
+  "row_level": {
+    "count": 20,
+    "by_field": {
+      "obligor": 17,
+      "direction": 16,
+      "condition": 17
+    },
+    "all_fields": 14
+  },
+  "group_level": {
+    "count": 15,
+    "by_field": {
+      "obligor": 13,
+      "direction": 12,
+      "condition": 12
+    },
+    "all_fields": 10
+  },
+  "group_inconsistent": [],
+  "conflicts": [
+    {
+      "sample_id": "C-01",
+      "group": 1,
+      "fields": [
+        "condition"
+      ]
+    },
+    {
+      "sample_id": "C-02",
+      "group": 2,
+      "fields": [
+        "direction"
+      ]
+    },
+    {
+      "sample_id": "A-caixin-001-00",
+      "group": 5,
+      "fields": [
+        "obligor",
+        "direction",
+        "condition"
+      ]
+    },
+    {
+      "sample_id": "A-caixin-005-00",
+      "group": 9,
+      "fields": [
+        "condition"
+      ]
+    },
+    {
+      "sample_id": "B-RS-02",
+      "group": 12,
+      "fields": [
+        "obligor",
+        "direction"
+      ]
+    },
+    {
+      "sample_id": "D-002",
+      "group": 12,
+      "fields": [
+        "obligor",
+        "direction"
+      ]
+    }
+  ],
+  "candidate_rows_adjudicated": 0,
+  "ds_review_task_id": "ds_20261124_r0lma03"
+}

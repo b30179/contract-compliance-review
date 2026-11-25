@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-11-24T23:08:15+08:00",
+  "owner": "Antigravity",
+  "avoidance_note": "本轮严格仅写入 docs/reports/evidence/antigravity_synthetic/ 及仓库外两份对照/修订草案文档；未修改 src/**、scripts/**、tests/**、PROJECT.md、TASKS.md、DECISIONS.md、AGENTS.md、docs/labels/** 及 W61/W62/T04 目录。",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "commits_created": 0,
+  "commands": [
+    {
+      "name": "synthetic_exception_suite_13_cases",
+      "command": ".venv\\Scripts\\python.exe -B -m pytest -q docs/reports/evidence/antigravity_synthetic/test_synthetic_exception_paths.py",
+      "exit_code": 0,
+      "passed": 13,
+      "failed": 0,
+      "seconds": 9.68
+    },
+    {
+      "name": "w62_related_regression",
+      "command": ".venv\\Scripts\\python.exe -B -m pytest -q tests/test_reminder_startup_recovery.py tests/test_project_launcher.py tests/test_w29_html_trace.py",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "seconds": 42.74
+    },
+    {
+      "name": "w22_rule_gate",
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "strict_admission": "PASS",
+      "in_scope": "6/6",
+      "controls": "FP=0 TN=24 new_controls=18"
+    },
+    {
+      "name": "w13_number_gate",
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  ],
+  "artifacts_sha256": {
+    "docs/reports/evidence/antigravity_synthetic/test_synthetic_exception_paths.py": "f61a783d48aacd5eeb84fe7ada5cc18ca50ce09fc1f930a83311d0542198bdf0",
+    "docs/reports/evidence/antigravity_synthetic/exception_findings.json": "d139a52e4416f88e8a622e2e81ebf13392a8a0d5e659bfc032777af882d7351c",
+    "docs/reports/evidence/antigravity_synthetic/w62_independent_review.md": "b1132a8afa78864ae6169a96c8bdf8967e129ab64317074698f590dbea6973fc",
+    "D:\\Yuki\\毕设工作区\\v3-方向标尺\\T03-6条冲突仲裁对照卡-20261124.md": "c6d03ba9a67b3c373ae59e63bbc542842a7c7a3c65c4792b147e6ea6e77fa077",
+    "D:\\Yuki\\毕设工作区\\说明书-v10到v11-修订草案-20261124.md": "6ea4ffa565d1718ff290c481f575c151f6099d988e96c3cb3db2a60c068fcf20"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "dispatch": "DSH 经现有桥接，只读。方向核对仅发送样本编号、分组及字段枚举。",
+  "requested": 3,
+  "successful": 2,
+  "items": [
+    {
+      "task_id": "ds_20261124_qcllk01",
+      "status": "escalated_to_codex",
+      "duration_ms": 103985,
+      "exit_code": 1,
+      "failure_type": "timeout",
+      "changed_files": [],
+      "tests": {
+        "ran": false,
+        "passed": null,
+        "summary": ""
+      },
+      "summary": "- Status: **failed**\n- Agent ID: `bridge-review`\n- Baseline: `104697438f268e1aa95a550cf7444fa440710553`\n- Started: 2026-11-24T13:28:09.317Z\n- Finished: 2026-11-24T13:29:51.962Z\n- Exit code: 124\n- Failure type: timeout\n- Deadline: 2026-11-24T13:29:49.316Z\n- Isolated worktree: `C:\\Users\\MrMW\\AppData\\Local\\CodexDshAgents\\runs\\20261124T132809Z-4648f2\\worktrees\\bridge-review`",
+      "report": "C:\\Users\\MrMW\\AppData\\Local\\CodexDshAgents\\runs\\20261124T132809Z-4648f2\\agents\\bridge-review\\REPORT.md"
+    },
+    {
+      "task_id": "ds_20261124_ql0c102",
+      "status": "success",
+      "duration_ms": 74076,
+      "exit_code": 0,
+      "failure_type": null,
+      "changed_files": [],
+      "tests": {
+        "ran": false,
+        "passed": null,
+        "summary": "No test execution reported."
+      },
+      "summary": "结论：关闭时已经进入 run_once 的在途作业会继续跑完，不会被取消；stop() 只阻止后续调度与重排。 既有测试 test_shutdown_cancels_pending_daily_retry 只覆盖“尚未启动的待重试”被取消，未覆盖在途（正在 run_once）状态。 W61 单一正确性复核产出：1 条发现（中）。",
+      "report": "C:\\Users\\MrMW\\AppData\\Local\\CodexDshAgents\\runs\\20261124T133441Z-2138fb\\agents\\bridge-review\\REPORT.md"
+    },
+    {
+      "task_id": "ds_20261124_r0lma03",
+      "status": "success",
+      "duration_ms": 91759,
+      "exit_code": 0,
+      "failure_type": null,
+      "changed_files": [],
+      "tests": {
+        "ran": false,
+        "passed": null,
+        "summary": "No test execution reported."
+      },
+      "summary": "输入规模：20 行样本 → 15 个分组（组 1–10 各 1 行；组 11–15 各 2 行，成员为 B-RS-0x 与 D-00x，两行在两路标注上完全相同）。",
+      "report": "C:\\Users\\MrMW\\AppData\\Local\\CodexDshAgents\\runs\\20261124T134648Z-a7e17f\\agents\\bridge-review\\REPORT.md"
+    }
+  ]
+}

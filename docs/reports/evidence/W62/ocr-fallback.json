@@ -1,0 +1,95 @@
+{
+  "sample": "baqis-microscope.pdf",
+  "source_sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+  "source_pages": [
+    22,
+    23
+  ],
+  "source_url": "https://www.baqis.ac.cn/upload/file/20230321/8377a5c8f4734a4bb00eff91050a54dd.pdf",
+  "injection": "第二页的结构工作进程调用抛出受控异常，RapidOCR 工作进程正常执行",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "submitted_sha256": "40481dab95f081c5cca000d0615c50c7709a902355ae4c4e02470ca0954c908a",
+  "ocr_ready": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 27.67199999999866
+    },
+    "init_seconds": {
+      "structure": 69.09300000000076,
+      "rapid": 1.875,
+      "table": 27.67199999999866
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 69.60900000000402,
+    "process_start_to_full_ready_seconds": 97.28100000000268,
+    "startup_budgets": {
+      "base_seconds": 280.0,
+      "table_seconds": 180.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "upload_http_status": 200,
+  "upload_seconds": 78.31,
+  "pages": [
+    {
+      "page": 1,
+      "source": "ocr",
+      "engine": "pp_structure_v3_mobile",
+      "structure_lost": false,
+      "rendered_image_sha256": "2663db05827637d05e0a5d393057ebc1421949ccb6da6f153f62da79b3ce988d",
+      "fallback_reason": null
+    },
+    {
+      "page": 2,
+      "source": "ocr",
+      "engine": "rapidocr_onnx",
+      "structure_lost": true,
+      "rendered_image_sha256": "d8f0d1c55908364f2ff812b142ec697aa9675923453388c071d8e3160f6b1fac",
+      "fallback_reason": "验收探针：仅第2页结构识别不可用"
+    }
+  ],
+  "structure_call_count": 2,
+  "persisted_fields": [
+    "input_text_source",
+    "structure_lost",
+    "input_ocr_pages",
+    "input_ocr_tables",
+    "input_warnings"
+  ],
+  "report": {
+    "online_tables": 1,
+    "warnings": 6,
+    "same_offline_tables": true,
+    "offline_warnings": 6,
+    "navigator_online": false,
+    "html_sha256": "12ad5be1a2fd0b98a818d41450a0266fe81eb5449cd4aa499632252727928679"
+  },
+  "recovery": {
+    "forced_failure_http": 422,
+    "failed_attempt_preserved_library": true,
+    "retry_http": 200,
+    "new_review": true,
+    "old_export_identical": true,
+    "retry_page_engines": [
+      "pp_structure_v3_mobile",
+      "pp_structure_v3_mobile"
+    ]
+  },
+  "blocked_browser_hosts": [],
+  "status": "passed",
+  "server_stopped": true,
+  "ocr_workers_stopped": true,
+  "blocked_network": 0
+}

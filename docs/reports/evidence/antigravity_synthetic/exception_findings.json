@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-11-24",
+  "owner": "Antigravity",
+  "scope": "基于合成案例的异常路径、恢复与退化核对（全离线、零正式库写入、零外部模型调用）",
+  "avoidance_note": "为避让正在运行的 Codex W62（docs/reports/evidence/W62/overnight_probe.py），本套件与收据暂落于 docs/reports/evidence/antigravity_synthetic/，未改动 src/**、scripts/**、tests/**。",
+  "code_findings_for_codex_decision": [
+    {
+      "id": "A1",
+      "status": "resolved_in_w62",
+      "severity": "medium_high",
+      "title": "partial 状态下第 2 轮因前序通知已去重而再次失败时，状态翻转为 unavailable 并清零退避计数",
+      "file": "src/notify/service.py",
+      "lines": "182-206",
+      "mechanism": "旧代码第 185 行仅判断 result['created_count']，第 2 轮前序义务去重后再次失败会翻为 unavailable 并把退避归零。",
+      "w62_fix": "Codex W62 已在 src/notify/service.py:187-188 改用 processed = result['created_count'] or result['duplicate_or_changed_count'] 修复，退避由 60s 升至 120s。",
+      "repro_test": "docs/reports/evidence/antigravity_synthetic/test_synthetic_exception_paths.py::test_a1_repeat_failure_after_first_row_dedupe_preserves_partial_backoff"
+    },
+    {
+      "id": "A2",
+      "status": "open_low_priority",
+      "severity": "low_medium",
+      "title": "手动检查成功会覆盖全局 _last_run 并重置后台 scheduler 的 _consecutive_partial_runs",
+      "file": "src/notify/service.py",
+      "lines": "189-193",
+      "mechanism": "后台 scheduler 处于连续 partial 退避期间，直接复用的同一 ReminderService 实例若收到 actor='manual' 成功会归零 _consecutive_partial_runs；但经 W62 核实，线上手动检查 HTTP 接口为每次请求单独构造服务实例（src/services/workspace.py），常规链路不共享后台调度对象。",
+      "repro_test": "docs/reports/evidence/antigravity_synthetic/test_synthetic_exception_paths.py::test_a2_manual_run_success_clears_scheduler_partial_backoff_state",
+      "suggested_direction": "可保留观察；若后续合并服务实例，可限定仅 actor in {'scheduler', 'startup_catchup'} 更新退避计数。"
+    }
+  ],
+  "verified_defensive_paths": [
+    {
+      "id": "A3",
+      "module": "src/notify/service.py & src/notify/mail.py",
+      "summary": "SMTP 拒绝（accepted=False）、send() 抛含敏感凭证异常、以及已发送但 finish_email_notification 写库失败时的安全脱敏、不重发与 partial 人工核对提示均已验证。",
+      "test": "test_a3_smtp_rejected_exception_and_finish_bookkeeping_failure_never_auto_retry"
+    },
+    {
+      "id": "A4",
+      "module": "src/notify/service.py",
+      "summary": "跨日窗口 31->30->0->-1 切换与同窗去重准确，且 _run_scheduled 执行期间遇 stop() 不误调用 job.modify。",
+      "test": "test_a4_cross_day_threshold_boundaries_and_scheduler_stop_race"
+    },
+    {
+      "id": "B1",
+      "module": "src/data_loader/documents.py & src/ui/ocr_tables.py & scripts/w28_html_report.py",
+      "summary": "4 页合成混合 PDF（文字层、短页眉+图像合并、结构 OCR 表格降级纯文本、RapidOCR 降级）在线表格片段与离线 HTML 报告逐项一致且 XSS 字符已转义。",
+      "test": "test_b1_mixed_pdf_header_merge_table_degraded_and_rapid_fallback_consistent_html"
+    },
+    {
+      "id": "B2",
+      "module": "src/data_loader/documents.py",
+      "summary": "20 页 OCR 上限、8,000,000 单页像素上限与 DocumentOcrPreparing（review_completed=False, queue_state='warming_not_submitted'）阻断均按预期触发。",
+      "test": "test_b2_ocr_page_limit_pixel_limit_and_preparing_blocks_review_completion"
+    },
+    {
+      "id": "B3",
+      "module": "src/data_loader/ocr_tables.py",
+      "summary": "StructuralEngine 在表格预热中/取消失败后遇表格页阻断，在 ready 下遇 AttributeError 自动降级为 use_table_recognition=False 并记录原因。",
+      "test": "test_b3_structural_engine_attribute_error_degrades_to_plain_text_and_cancels_cleanly"
+    },
+    {
+      "id": "B4",
+      "module": "src/ui/ocr_tables.py & scripts/w28_html_report.py",
+      "summary": "OCR 表格 cells 出现越界行、rowspan>200、colspan>50 或数量不匹配时安全回退为纯 rows 渲染，在线与离线一致且转义 HTML 标签。",
+      "test": "test_b4_malformed_ocr_table_cells_fallback_to_plain_rows_consistently"
+    },
+    {
+      "id": "B5",
+      "module": "src/data_loader/documents.py",
+      "summary": "W62 补齐场景 1：2 页续表第 1 页结构 OCR 重建合并单元格、第 2 页降级 RapidOCR 时仅保留第 1 页单页表格与逐页引擎状态，不伪造跨页拼接。",
+      "test": "test_b5_continued_table_partial_ocr_preserves_page_geometry_without_cross_page_merge"
+    },
+    {
+      "id": "B6",
+      "module": "src/persistence/repository.py & src/ui/ocr_tables.py & scripts/w28_html_report.py",
+      "summary": "W62 补齐场景 2：存入隔离 SQLite 的 2 页部分降级存档在断网上下文重开离线 HTML，表格、页码与警告完整保留且重复导出字节一致。",
+      "test": "test_b6_continued_table_stored_report_reopened_offline_preserves_tables_and_warnings"
+    },
+    {
+      "id": "B7",
+      "module": "src/persistence/repository.py & src/services/review.py & scripts/w28_html_report.py",
+      "summary": "W62 补齐场景 3：结构 OCR 恢复后主动重审生成独立 review_id 与双页独立表格，原降级审查存档及离线 HTML 字节 SHA-256 保持不变。",
+      "test": "test_b7_intentional_rereview_after_ocr_recovery_creates_new_review_and_keeps_earlier_unchanged"
+    },
+    {
+      "id": "C1",
+      "module": "src/services/batch_review.py",
+      "summary": "ZIP/PDF 混传拦截、../ 路径穿越拦截，以及同 ZIP 包内正常 PDF / 损坏 PDF / .docx 成员的独立隔离失败验证通过。",
+      "test": "test_c1_batch_upload_rejects_mixed_zip_traversal_and_isolates_corrupt_member"
+    },
+    {
+      "id": "C2",
+      "module": "scripts/launch_project.py",
+      "summary": "非 UTF-8 .env、非整数端口、启动子进程提前退出与 webbrowser 异常回退提示均符合预期。",
+      "test": "test_c2_launcher_rejects_non_utf8_env_non_integer_port_and_handles_early_child_exit"
+    }
+  ]
+}

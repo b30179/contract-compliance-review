@@ -1,0 +1,23 @@
+{
+  "status": "failed",
+  "observer_pid": 21260,
+  "clock": "Asia/Shanghai",
+  "started": "2026-11-24T21:53:56.019039+08:00",
+  "actual_clock": true,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "first_mysql": {
+    "pid": 32660,
+    "port": 8773,
+    "version": "9.5.0"
+  },
+  "error_type": "StoreError",
+  "error": "项目表初始化失败；请检查 MySQL 连接。",
+  "ended": "2026-11-24T21:55:41.454486+08:00",
+  "blocked_network": 0,
+  "app_scheduler_stopped": true,
+  "mysql_process_stopped": true,
+  "listener_closed": true,
+  "owned_datadir_removed": true
+}

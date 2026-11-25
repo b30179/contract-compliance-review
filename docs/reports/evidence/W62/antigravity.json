@@ -1,0 +1,38 @@
+{
+  "command": [
+    "C:\\Users\\MrMW\\AppData\\Local\\agy\\bin\\agy.EXE",
+    "--print",
+    "Use no tools. Use only this synthetic acceptance scenario: a two-page scanned document has a continued table. Page one is reconstructed with merged cells and page two's structure engine fails; the fallback returns text only. Give three short user-path tests for partial OCR, re-opening a stored report offline, and intentional re-review after recovery. Preserve the page number, distinguish page-level geometry from cross-page inference, and keep earlier reviews unchanged. Return structured JSON only. Do not access or assume any actual project details.",
+    "--mode",
+    "plan",
+    "--sandbox",
+    "--disable-slash-commands",
+    "--settings",
+    "settings.json",
+    "--output-format",
+    "json",
+    "--json-schema",
+    "schema.json",
+    "--print-timeout",
+    "100s"
+  ],
+  "synthetic_only": true,
+  "provider_requests_attempted": 1,
+  "permissions": {
+    "permissions": {
+      "deny": [
+        "read_file(*)",
+        "write_file(*)",
+        "command(*)",
+        "unsandboxed(*)",
+        "mcp(*)",
+        "read_url(*)",
+        "execute_url(*)"
+      ]
+    }
+  },
+  "exit_code": null,
+  "error": "subprocess timeout",
+  "elapsed_seconds": 120.34,
+  "owned_scratch_removed": true
+}
