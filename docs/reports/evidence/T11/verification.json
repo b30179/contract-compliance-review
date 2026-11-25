@@ -1,0 +1,78 @@
+{
+  "task": "T-11",
+  "owner_for_this_implementation": "Antigravity (authorized by owner at 2026-11-25T00:05+08:00 to unlock src/rag/**; TASKS.md not modified to avoid conflict)",
+  "l3_authorization": {
+    "approved_by": "主人",
+    "approved_at": "2026-11-25T00:05:34+08:00",
+    "scope": "仅解锁 src/rag/** 实施 T-11（有界先验 + 全域法条正文查询 + 独立文本去重）与 docs/reports/evidence/T11/** 证据落盘；绝不代替人工仲裁 T-03"
+  },
+  "allowed_paths_touched": [
+    "src/rag/ranking.py",
+    "src/rag/corpus_lookup.py",
+    "docs/reports/evidence/T11/test_t11_candidate_alignment.py",
+    "docs/reports/evidence/T11/t11_before_after_eval.json",
+    "docs/reports/evidence/T11/verification.json"
+  ],
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "new_index_builds": 0,
+  "commits_created": 0,
+  "commands": [
+    {
+      "name": "rag_and_t11_pytest_suite",
+      "command": ".venv\\Scripts\\python.exe -B -m pytest -q docs/reports/evidence/T11/test_t11_candidate_alignment.py docs/reports/evidence/antigravity_synthetic/test_synthetic_exception_paths.py docs/reports/evidence/W34/verification.py tests/test_rag.py tests/test_w28_retrieval_gate.py tests/test_w29_citation.py tests/test_w29_html_trace.py tests/test_w30_ranking.py tests/test_w31_law_priority.py tests/test_w33_article_priority.py tests/test_w34b_accounting.py tests/test_w34b_domain_tier.py tests/test_w34c_accounting.py tests/test_w34c_domain_tier.py tests/test_w36_statute_basis.py tests/test_w36_statute_report.py tests/test_w36_statute_service.py",
+      "exit_code": 0,
+      "passed": 187,
+      "subtests": 9,
+      "failed": 0,
+      "seconds": 118.52
+    },
+    {
+      "name": "t11_before_after_eval",
+      "command": "inline Python using docs/reports/evidence/W34/evaluate.py + scripts/w28_retrieval_gate.read_only_retriever on r5 and w34",
+      "exit_code": 0,
+      "receipt": "docs/reports/evidence/T11/t11_before_after_eval.json",
+      "G1_before": {"hit_at_3": 22, "mrr": 0.4157608695652173},
+      "G1_after": {"hit_at_3": 23, "hit_at_5": 23, "hit_at_10": 24, "mrr": 0.42028985507246375},
+      "G2_W34c_floor": {"hit_at_3": 62, "mrr": 0.8565656565656566},
+      "G2_after": {"hit_at_1": 54, "hit_at_3": 62, "hit_at_5": 63, "hit_at_10": 63, "mrr": 0.8792929292929293},
+      "lookup_coverage": "13/13",
+      "dedup_w58": "20 -> 15"
+    },
+    {
+      "name": "w22_rule_gate",
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "strict_admission": "PASS",
+      "in_scope": "6/6",
+      "controls": "FP=0 TN=24 new_controls=18"
+    },
+    {
+      "name": "w13_number_gate",
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "total": 43,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    {
+      "name": "package_release_school_dry_run",
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target school --dry-run",
+      "exit_code": 0,
+      "school_files": 241,
+      "school_size": "2.0 MB"
+    }
+  ],
+  "artifacts_sha256": {
+    "src/rag/ranking.py": "845372fbeb554642e7b2ac1055f01b95aca9d06458e8505715648c2a0cfed540",
+    "src/rag/corpus_lookup.py": "2d6907f9f457c3005cc832069ae05467f5f7c9666dadd6c74a30caf297f3b968",
+    "docs/reports/evidence/T11/test_t11_candidate_alignment.py": "eb579d7bba825d07919d891a0d9282024a73827d984e319c6e582cebf75cf081",
+    "docs/reports/evidence/T11/t11_before_after_eval.json": "10602eab8b4c9ed2e408dd2e086836a7294a40d3476800582eef1c266a284b7e"
+  },
+  "notes": [
+    "本轮未主动重判任何 T-03 人工方向标签；T-03 准确率仍待主人仲裁 T03-6条冲突仲裁对照卡后得出。",
+    "W32 15 条独立文本中仍有条款与保险险种正文相似度天然低于海商法/专项规章的情况（如 A-caixin-005 对应海商法 264），属字符 n-gram 词法固有边界，后续如需彻底解决需另行授权启用语义重排。"
+  ]
+}

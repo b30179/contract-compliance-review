@@ -1,0 +1,409 @@
+{
+  "task": "T-11",
+  "prior_lexical_ratio_cap": 0.35,
+  "w34c_baseline_before": {
+    "G1": {
+      "hit_at_1": 16,
+      "hit_at_3": 22,
+      "hit_at_10": 24,
+      "mrr": 0.4157608695652173
+    },
+    "G2": {
+      "hit_at_1": 55,
+      "hit_at_3": 62,
+      "hit_at_10": 63,
+      "mrr": 0.8868686868686869
+    },
+    "G2_W34c_observed_floor": {
+      "hit_at_3": 62,
+      "mrr": 0.8565656565656566
+    }
+  },
+  "r5_after_prior_law": {
+    "G1": {
+      "hit_at_1": 16,
+      "hit_at_3": 23,
+      "hit_at_5": 23,
+      "hit_at_10": 24,
+      "mrr": 0.42028985507246375
+    },
+    "G2": {
+      "hit_at_1": 54,
+      "hit_at_3": 62,
+      "hit_at_5": 63,
+      "hit_at_10": 63,
+      "mrr": 0.8792929292929293
+    },
+    "zero_regression_G1_passed": true,
+    "zero_regression_G2_passed": true
+  },
+  "dedup_w58_20_rows": {
+    "input_count": 20,
+    "unique_count": 15,
+    "duplicate_count": 5,
+    "duplicate_groups": [
+      [
+        "B-RS-01",
+        "D-001"
+      ],
+      [
+        "B-RS-02",
+        "D-002"
+      ],
+      [
+        "B-RS-03",
+        "D-003"
+      ],
+      [
+        "B-RS-04",
+        "D-004"
+      ],
+      [
+        "B-RS-06",
+        "D-005"
+      ]
+    ]
+  },
+  "candidate_text_lookup_coverage": {
+    "requested": 13,
+    "found": 13,
+    "missing": [],
+    "yuki_regulation_sources": {
+      "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50": "D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/w34/narrow-20261114-v1/data/processed/laws.jsonl"
+    }
+  },
+  "w32_15_unique_after_r5": [
+    {
+      "sample_id": "C-01",
+      "baseline_record_id": "china-law:1978",
+      "baseline_law": "中华人民共和国保险法 第三十七条",
+      "top1_record_id": "china-law:1978",
+      "top1_law": "中华人民共和国保险法 第三十七条",
+      "top1_similarity": 0.231351,
+      "top1_prior_bonus": 0.0809727,
+      "top1_prior_bonus_raw": 0.17333333,
+      "top1_score": 0.31232327
+    },
+    {
+      "sample_id": "C-02",
+      "baseline_record_id": "china-law:1958",
+      "baseline_law": "中华人民共和国保险法 第十七条",
+      "top1_record_id": "china-law:1958",
+      "top1_law": "中华人民共和国保险法 第十七条",
+      "top1_similarity": 0.649039,
+      "top1_prior_bonus": 0.22716355,
+      "top1_prior_bonus_raw": 0.28,
+      "top1_score": 0.87620229
+    },
+    {
+      "sample_id": "C-03",
+      "baseline_record_id": "china-law:13599",
+      "baseline_law": "中华人民共和国民法典 第五百六十条",
+      "top1_record_id": "china-law:11059",
+      "top1_law": "中华人民共和国招标投标法 第六十条",
+      "top1_similarity": 0.245292,
+      "top1_prior_bonus": 0.04,
+      "top1_prior_bonus_raw": 0.04,
+      "top1_score": 0.28529251
+    },
+    {
+      "sample_id": "A-caixin-000-00",
+      "baseline_record_id": "china-law:1954",
+      "baseline_law": "中华人民共和国保险法 第十三条",
+      "top1_record_id": "china-law:1954",
+      "top1_law": "中华人民共和国保险法 第十三条",
+      "top1_similarity": 0.280445,
+      "top1_prior_bonus": 0.09815563,
+      "top1_prior_bonus_raw": 0.17333333,
+      "top1_score": 0.37860027
+    },
+    {
+      "sample_id": "A-caixin-001-00",
+      "baseline_record_id": "china-law:1953",
+      "baseline_law": "中华人民共和国保险法 第十二条",
+      "top1_record_id": "china-law:1953",
+      "top1_law": "中华人民共和国保险法 第十二条",
+      "top1_similarity": 0.446212,
+      "top1_prior_bonus": 0.12,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.56621158
+    },
+    {
+      "sample_id": "A-caixin-002-00",
+      "baseline_record_id": "china-law:1954",
+      "baseline_law": "中华人民共和国保险法 第十三条",
+      "top1_record_id": "china-law:1954",
+      "top1_law": "中华人民共和国保险法 第十三条",
+      "top1_similarity": 0.350135,
+      "top1_prior_bonus": 0.12254709,
+      "top1_prior_bonus_raw": 0.17333333,
+      "top1_score": 0.47268164
+    },
+    {
+      "sample_id": "A-caixin-003-00",
+      "baseline_record_id": "china-law:1990",
+      "baseline_law": "中华人民共和国保险法 第四十九条",
+      "top1_record_id": "china-law:1990",
+      "top1_law": "中华人民共和国保险法 第四十九条",
+      "top1_similarity": 0.299387,
+      "top1_prior_bonus": 0.10478558,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.40417299
+    },
+    {
+      "sample_id": "A-caixin-004-00",
+      "baseline_record_id": "china-law:1957",
+      "baseline_law": "中华人民共和国保险法 第十六条",
+      "top1_record_id": "china-law:1957",
+      "top1_law": "中华人民共和国保险法 第十六条",
+      "top1_similarity": 0.404548,
+      "top1_prior_bonus": 0.14159188,
+      "top1_prior_bonus_raw": 0.152,
+      "top1_score": 0.54614007
+    },
+    {
+      "sample_id": "A-caixin-005-00",
+      "baseline_record_id": "china-law:2000",
+      "baseline_law": "中华人民共和国保险法 第五十九条",
+      "top1_record_id": "china-law:16640",
+      "top1_law": "中华人民共和国海商法 第二百六十四条",
+      "top1_similarity": 0.301072,
+      "top1_prior_bonus": 0.10537524,
+      "top1_prior_bonus_raw": 0.16,
+      "top1_score": 0.40644735
+    },
+    {
+      "sample_id": "A-caixin-006-00",
+      "baseline_record_id": "china-law:1990",
+      "baseline_law": "中华人民共和国保险法 第四十九条",
+      "top1_record_id": "china-law:1988",
+      "top1_law": "中华人民共和国保险法 第四十七条",
+      "top1_similarity": 0.29954,
+      "top1_prior_bonus": 0.10483883,
+      "top1_prior_bonus_raw": 0.2,
+      "top1_score": 0.40437832
+    },
+    {
+      "sample_id": "B-RS-01",
+      "baseline_record_id": "china-law:2076",
+      "baseline_law": "中华人民共和国保险法 第一百三十五条",
+      "top1_record_id": "china-law:2076",
+      "top1_law": "中华人民共和国保险法 第一百三十五条",
+      "top1_similarity": 0.192665,
+      "top1_prior_bonus": 0.06743283,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.26009804
+    },
+    {
+      "sample_id": "B-RS-02",
+      "baseline_record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+      "baseline_law": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二） 第九条",
+      "top1_record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+      "top1_law": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二） 第九条",
+      "top1_similarity": 0.583201,
+      "top1_prior_bonus": 0.20412041,
+      "top1_prior_bonus_raw": 0.22666667,
+      "top1_score": 0.78732157
+    },
+    {
+      "sample_id": "B-RS-03",
+      "baseline_record_id": "china-law:1986",
+      "baseline_law": "中华人民共和国保险法 第四十五条",
+      "top1_record_id": "china-law:2002",
+      "top1_law": "中华人民共和国保险法 第六十一条",
+      "top1_similarity": 0.354197,
+      "top1_prior_bonus": 0.12,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.47419694
+    },
+    {
+      "sample_id": "B-RS-04",
+      "baseline_record_id": "china-law:2041",
+      "baseline_law": "中华人民共和国保险法 第一百条",
+      "top1_record_id": "china-law:2041",
+      "top1_law": "中华人民共和国保险法 第一百条",
+      "top1_similarity": 0.205704,
+      "top1_prior_bonus": 0.07199623,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.27769977
+    },
+    {
+      "sample_id": "B-RS-06",
+      "baseline_record_id": "china-law:2006",
+      "baseline_law": "中华人民共和国保险法 第六十五条",
+      "top1_record_id": "china-law:2006",
+      "top1_law": "中华人民共和国保险法 第六十五条",
+      "top1_similarity": 0.253213,
+      "top1_prior_bonus": 0.08862452,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.34183747
+    }
+  ],
+  "w32_15_unique_after_w34": [
+    {
+      "sample_id": "C-01",
+      "baseline_record_id": "china-law:1978",
+      "baseline_law": "中华人民共和国保险法 第三十七条",
+      "top1_record_id": "yuki-regulation:75e72a47bf46286093714b7f6eddfeda",
+      "top1_law": "机动车交通事故责任强制保险条例 第十七条",
+      "top1_similarity": 0.240569,
+      "top1_prior_bonus": 0.08419926,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.3247686
+    },
+    {
+      "sample_id": "C-02",
+      "baseline_record_id": "china-law:1958",
+      "baseline_law": "中华人民共和国保险法 第十七条",
+      "top1_record_id": "china-law:1958",
+      "top1_law": "中华人民共和国保险法 第十七条",
+      "top1_similarity": 0.649039,
+      "top1_prior_bonus": 0.22716355,
+      "top1_prior_bonus_raw": 0.28,
+      "top1_score": 0.87620229
+    },
+    {
+      "sample_id": "C-03",
+      "baseline_record_id": "china-law:13599",
+      "baseline_law": "中华人民共和国民法典 第五百六十条",
+      "top1_record_id": "china-law:11059",
+      "top1_law": "中华人民共和国招标投标法 第六十条",
+      "top1_similarity": 0.245292,
+      "top1_prior_bonus": 0.04,
+      "top1_prior_bonus_raw": 0.04,
+      "top1_score": 0.28529251
+    },
+    {
+      "sample_id": "A-caixin-000-00",
+      "baseline_record_id": "china-law:1954",
+      "baseline_law": "中华人民共和国保险法 第十三条",
+      "top1_record_id": "china-law:1954",
+      "top1_law": "中华人民共和国保险法 第十三条",
+      "top1_similarity": 0.280445,
+      "top1_prior_bonus": 0.09815563,
+      "top1_prior_bonus_raw": 0.17333333,
+      "top1_score": 0.37860027
+    },
+    {
+      "sample_id": "A-caixin-001-00",
+      "baseline_record_id": "china-law:1953",
+      "baseline_law": "中华人民共和国保险法 第十二条",
+      "top1_record_id": "china-law:1953",
+      "top1_law": "中华人民共和国保险法 第十二条",
+      "top1_similarity": 0.446212,
+      "top1_prior_bonus": 0.12,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.56621158
+    },
+    {
+      "sample_id": "A-caixin-002-00",
+      "baseline_record_id": "china-law:1954",
+      "baseline_law": "中华人民共和国保险法 第十三条",
+      "top1_record_id": "china-law:1954",
+      "top1_law": "中华人民共和国保险法 第十三条",
+      "top1_similarity": 0.350135,
+      "top1_prior_bonus": 0.12254709,
+      "top1_prior_bonus_raw": 0.17333333,
+      "top1_score": 0.47268164
+    },
+    {
+      "sample_id": "A-caixin-003-00",
+      "baseline_record_id": "china-law:1990",
+      "baseline_law": "中华人民共和国保险法 第四十九条",
+      "top1_record_id": "yuki-regulation:ac01f875dadd3c553db6a6eb3a3208a9",
+      "top1_law": "保险销售行为管理办法 第三十六条",
+      "top1_similarity": 0.307106,
+      "top1_prior_bonus": 0.10748708,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.41459304
+    },
+    {
+      "sample_id": "A-caixin-004-00",
+      "baseline_record_id": "china-law:1957",
+      "baseline_law": "中华人民共和国保险法 第十六条",
+      "top1_record_id": "china-law:1957",
+      "top1_law": "中华人民共和国保险法 第十六条",
+      "top1_similarity": 0.404548,
+      "top1_prior_bonus": 0.14159188,
+      "top1_prior_bonus_raw": 0.152,
+      "top1_score": 0.54614007
+    },
+    {
+      "sample_id": "A-caixin-005-00",
+      "baseline_record_id": "china-law:2000",
+      "baseline_law": "中华人民共和国保险法 第五十九条",
+      "top1_record_id": "china-law:16640",
+      "top1_law": "中华人民共和国海商法 第二百六十四条",
+      "top1_similarity": 0.301072,
+      "top1_prior_bonus": 0.10537524,
+      "top1_prior_bonus_raw": 0.16,
+      "top1_score": 0.40644735
+    },
+    {
+      "sample_id": "A-caixin-006-00",
+      "baseline_record_id": "china-law:1990",
+      "baseline_law": "中华人民共和国保险法 第四十九条",
+      "top1_record_id": "yuki-regulation:4f4414b5c9229560417823a45bc7820a",
+      "top1_law": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三） 第十六条",
+      "top1_similarity": 0.320339,
+      "top1_prior_bonus": 0.11211873,
+      "top1_prior_bonus_raw": 0.17333333,
+      "top1_score": 0.43245795
+    },
+    {
+      "sample_id": "B-RS-01",
+      "baseline_record_id": "china-law:2076",
+      "baseline_law": "中华人民共和国保险法 第一百三十五条",
+      "top1_record_id": "yuki-regulation:53ff94e1b86fdd286f74a5ceff3bca55",
+      "top1_law": "财产保险公司保险条款和保险费率管理办法 第十八条",
+      "top1_similarity": 0.209021,
+      "top1_prior_bonus": 0.07315718,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.28217769
+    },
+    {
+      "sample_id": "B-RS-02",
+      "baseline_record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+      "baseline_law": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二） 第九条",
+      "top1_record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+      "top1_law": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二） 第九条",
+      "top1_similarity": 0.583201,
+      "top1_prior_bonus": 0.20412041,
+      "top1_prior_bonus_raw": 0.22666667,
+      "top1_score": 0.78732157
+    },
+    {
+      "sample_id": "B-RS-03",
+      "baseline_record_id": "china-law:1986",
+      "baseline_law": "中华人民共和国保险法 第四十五条",
+      "top1_record_id": "china-law:2002",
+      "top1_law": "中华人民共和国保险法 第六十一条",
+      "top1_similarity": 0.354197,
+      "top1_prior_bonus": 0.12,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.47419694
+    },
+    {
+      "sample_id": "B-RS-04",
+      "baseline_record_id": "china-law:2041",
+      "baseline_law": "中华人民共和国保险法 第一百条",
+      "top1_record_id": "yuki-regulation:e201f431b8289ef219ce13e54ffa44f9",
+      "top1_law": "保险公司控股股东管理办法 第二十四条",
+      "top1_similarity": 0.306548,
+      "top1_prior_bonus": 0.10729177,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.41383967
+    },
+    {
+      "sample_id": "B-RS-06",
+      "baseline_record_id": "china-law:2006",
+      "baseline_law": "中华人民共和国保险法 第六十五条",
+      "top1_record_id": "yuki-regulation:72627b737e7d902e72175606319807ae",
+      "top1_law": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三） 第十四条",
+      "top1_similarity": 0.268654,
+      "top1_prior_bonus": 0.09402899,
+      "top1_prior_bonus_raw": 0.12,
+      "top1_score": 0.36268324
+    }
+  ]
+}

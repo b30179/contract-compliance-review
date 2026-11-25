@@ -1,0 +1,77 @@
+{
+  "task": "T-04",
+  "generated_at": "2026-11-24",
+  "note": "纯盲标 CSV 不含任何预测/原始分类列，且未写入 docs/labels/；分类器分布统计仅写入本诊断 JSON 供覆盖分析。",
+  "source_corpus": "data/processed/contracts.jsonl",
+  "template_count": 58,
+  "datasets": {
+    "beijing-market-contracts": 57,
+    "beijing-official-contracts": 1
+  },
+  "blind_csv": {
+    "path": "docs/reports/evidence/T04/t04_chinese_templates_blind_58.csv",
+    "encoding": "utf-8-sig",
+    "row_count": 58,
+    "columns": [
+      "blind_id",
+      "record_id",
+      "dataset",
+      "title",
+      "text_char_len",
+      "text_excerpt_head",
+      "text_excerpt_tail",
+      "gold_label",
+      "secondary_label",
+      "ambiguous_flag",
+      "annotator_note"
+    ],
+    "forbidden_columns_present": [],
+    "sha256": "b0d08b472a867eb49815b9889731efea51d51d477ea9cbe7f1226dd47d9a08cb"
+  },
+  "valid_labels_13": [
+    "销售",
+    "采购",
+    "服务",
+    "雇佣",
+    "合作",
+    "租赁",
+    "建设工程",
+    "承揽",
+    "技术开发",
+    "委托代理",
+    "运输物流",
+    "物业服务",
+    "借款融资"
+  ],
+  "unresolved_bucket": "未确定",
+  "deterministic_classifier_distribution": {
+    "销售": 3,
+    "采购": 0,
+    "服务": 5,
+    "雇佣": 1,
+    "合作": 0,
+    "租赁": 4,
+    "建设工程": 3,
+    "承揽": 2,
+    "技术开发": 0,
+    "委托代理": 1,
+    "运输物流": 1,
+    "物业服务": 0,
+    "借款融资": 0,
+    "未确定": 38
+  },
+  "zero_hit_classes": [
+    "采购",
+    "合作",
+    "技术开发",
+    "物业服务",
+    "借款融资"
+  ],
+  "low_hit_classes_1_to_2": [
+    "雇佣",
+    "承揽",
+    "委托代理",
+    "运输物流"
+  ],
+  "unresolved_count": 38
+}
