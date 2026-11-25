@@ -1,0 +1,78 @@
+{
+  "head": "104697438f268e1aa95a550cf7444fa440710553",
+  "before": {
+    "failed": 0,
+    "passed": 1565,
+    "seconds": 418.85,
+    "subtests": 302
+  },
+  "after": {
+    "failed": 0,
+    "passed": 1568,
+    "seconds": 414.21,
+    "subtests": 302
+  },
+  "gates": {
+    "pytest": {
+      "args": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests",
+        "docs/reports/evidence/W34/verification.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 421.83,
+      "log": "after-release-pytest.log"
+    },
+    "rule": {
+      "args": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w22_rule_gate.py",
+        "--out",
+        "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W65\\after-release-rule.json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 8.3,
+      "log": "after-release-rule.log"
+    },
+    "numbers": {
+      "args": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "scripts/w13_verify_numbers.py",
+        "--format",
+        "json"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.56,
+      "log": "after-release-numbers.log"
+    }
+  },
+  "numbers": {
+    "matches": 41,
+    "checks": 43,
+    "withdrawn": 2,
+    "mismatches": 0
+  },
+  "rule": "strict_admission PASS",
+  "application_files": [
+    "src/api/account.py",
+    "src/api/workspace.py",
+    "src/ui/account.css",
+    "src/ui/account_bar.py",
+    "src/ui/layout.py",
+    "src/ui/navigation.py",
+    "src/ui/workbench.css",
+    "src/ui/workspace.py"
+  ],
+  "current_browser_and_pytest_source_files_matching": 87,
+  "scratch_removed": {
+    "final": true,
+    "before": true,
+    "browser": true
+  }
+}
