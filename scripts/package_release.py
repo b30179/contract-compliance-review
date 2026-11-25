@@ -33,6 +33,8 @@ COMMON_EXCLUDE_NAME = {
     'package_release.py',   # 打包器自己不进包
     # 协作脚手架：入库给 Codex 读，但不是毕设产物，三种交付包都不含（2026-11-21 D-7）
     'AGENTS.md', 'PROJECT.md', 'TASKS.md', 'DECISIONS.md',
+    # 口径快照：AGENTS.md 的易过期配套件（2026-11-25 重构），同样永不入包
+    '口径快照.md',
 }
 
 TARGETS = {
@@ -187,7 +189,7 @@ def show_list():
                 print(f'        - {a}  ({k})')
         print(f'    体积上限: {cfg["max_mb"]} MB')
     print('\n  ' + '=' * 72)
-    print('  永不带：话术 / 任务书 / AGENTS.md / PROJECT.md / TASKS.md / DECISIONS.md / .venv / __pycache__ / *.log / *.bak')
+    print('  永不带：话术 / 任务书 / AGENTS.md / PROJECT.md / TASKS.md / DECISIONS.md / 口径快照.md / .venv / __pycache__ / *.log / *.bak')
     print('  命令：python scripts\\package_release.py --target <github|school|defense|all> [--build]')
     print('  规划：项目文件\\交付规划.md')
 
