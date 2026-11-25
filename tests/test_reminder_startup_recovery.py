@@ -1,5 +1,6 @@
 """履约调度启动与恢复测试，仅使用隔离 SQLite 和站内通知。"""
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from queue import Empty, Queue
 from threading import Event
@@ -333,6 +334,14 @@ def test_daily_partial_uses_backoff_and_recovers_only_missing_rows(reminder_app,
         assert 60 <= elapsed < 64
         assert _notification_count(app, owner) == 2
 
+        _bring_forward_daily_check(scheduler)
+        repeated = _scheduled_result(events)
+        assert (repeated["status"], repeated["created_count"], repeated["duplicate_or_changed_count"]) == ("partial", 0, 2)
+        elapsed = (scheduler.get_job(DAILY_REMINDER_JOB_ID).next_run_time
+                   - datetime.fromisoformat(repeated["completed_at_utc"])).total_seconds()
+        assert 120 <= elapsed < 124
+        assert _notification_count(app, owner) == 2
+
         monkeypatch.setattr(repo, "insert_notification_if_absent", original_insert)
         _bring_forward_daily_check(scheduler)
         result = _scheduled_result(events)
@@ -364,6 +373,56 @@ def test_shutdown_cancels_pending_daily_retry(reminder_app, monkeypatch):
     with pytest.raises(Empty):
         events.get(timeout=remaining + 0.25)
     assert _notification_count(app, owner) == 1
+
+
+def test_shutdown_drains_inflight_daily_check(reminder_app, monkeypatch):
+    app, _, owner = reminder_app
+    service = app.state.reminders
+    repo = app.state.workspace.repository
+    ready, close_requested, closing, closed = Event(), Event(), Event(), Event()
+    insert_started, allow_insert = Event(), Event()
+    original_insert = repo.insert_notification_if_absent
+    original_stop = service.stop
+
+    def insert(*args, **kwargs):
+        insert_started.set()
+        if not allow_insert.wait(8):
+            raise TimeoutError("测试未释放隔离通知写入")
+        return original_insert(*args, **kwargs)
+
+    def stop():
+        closing.set()
+        original_stop()
+
+    def serve():
+        with TestClient(app):
+            ready.set()
+            assert close_requested.wait(8)
+        closed.set()
+
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        serving = executor.submit(serve)
+        try:
+            assert ready.wait(8)
+            first = repo.list_obligations(owner)[0]
+            repo.save_obligation(owner, first["contract_id"], "关停时在途事项",
+                                 first["due_date"], "测试日期依据")
+            monkeypatch.setattr(repo, "insert_notification_if_absent", insert)
+            monkeypatch.setattr(service, "stop", stop)
+            scheduler, events = _scheduled_events(service)
+            _bring_forward_daily_check(scheduler)
+            assert insert_started.wait(8)
+            close_requested.set()
+            assert closing.wait(8)
+            assert not closed.wait(0.35), "应用已关闭，但调度仍在等待写入通知"
+        finally:
+            allow_insert.set()
+            close_requested.set()
+        serving.result(timeout=8)
+        assert closed.is_set()
+        assert _scheduled_result(events)["created_count"] == 1
+        assert not scheduler.running
+        assert _notification_count(app, owner) == 2
 
 
 def test_partial_backoff_stays_capped_during_prolonged_failure(reminder_app):

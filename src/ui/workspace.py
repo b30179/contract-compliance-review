@@ -12,9 +12,10 @@ from urllib.parse import quote, urlencode
 
 import gradio as gr
 
-from src.ui.app import collaboration_view, mount_identity_bar, report_layers, report_view
-from src.ui.account_bar import ACCOUNT_JS, auth_forms
-from src.ui.layout import NAVIGATION, design_shell
+from src.ui.app import collaboration_view, report_layers, report_view
+from src.ui.account_bar import account_link
+from src.ui.layout import design_shell
+from src.ui.navigation import LIBRARY_PATH, NAVIGATION
 from src.ui.ocr_tables import ocr_tables_html
 from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
 from src.agents.risk_state import (
@@ -311,6 +312,52 @@ def report_link(review_id: str) -> str:
     return review_page_link("report", review_id)
 
 
+def claim_link(review_id=None) -> str:
+    params = {"tab": "claim"}
+    if review_id:
+        params["review_id"] = review_id
+    return LIBRARY_PATH + "?" + urlencode(params)
+
+
+def workspace_action(href: str, label: str, *, primary=False) -> str:
+    return '<a class="btn btn-' + ('primary' if primary else 'secondary') + '" href="' + text(href) + '">' + text(label) + '</a>'
+
+
+def review_library_action(facade, request, review_id):
+    identity = facade.identity(request) if hasattr(facade, "identity") else {}
+    if identity.get("kind") == "anonymous":
+        return workspace_action(account_link(target=claim_link(review_id)), "保存到我的资料库")
+    if identity.get("kind") == "user":
+        return workspace_action(LIBRARY_PATH, "打开我的合同资料库")
+    return ""
+
+
+def library_access(identity, review_id=None, *, claim=False):
+    kind = identity.get("kind")
+    if kind == "anonymous":
+        explanation = ("登录后可手动把本浏览器的游客记录转入自己的账户。" if claim
+                       else "此处显示本浏览器的游客记录。可直接继续审查，也可登录后确认认领。")
+        action = workspace_action(account_link(target=claim_link(review_id) if claim else LIBRARY_PATH),
+                                  "登录 / 注册", primary=claim)
+    elif kind == "user":
+        count = identity.get("claimable_contracts")
+        if claim:
+            explanation = (f"此浏览器有 {count} 份已入库的游客合同待认领。" if count
+                           else "当前未显示已入库的待认领合同。若有暂存的本次会话记录，确认后会先补写再认领。")
+            if count is None:
+                explanation = "待认领的合同数量暂不可读。"
+            explanation += " 请确认当前登录的是要保存这批记录的账户。"
+            action = ""
+        elif count:
+            explanation = f"当前账户的合同与报告在下方。另有 {count} 份本浏览器的游客合同可认领。"
+            action = workspace_action(claim_link(review_id), "查看待认领记录")
+        else:
+            return ""
+    else:
+        return notice("暂时无法确认当前身份，请刷新页面或重新登录。") if claim else ""
+    return '<div class="od-next-step">' + notice(explanation) + action + '</div>'
+
+
 def review_actions(review_id: str, links: tuple[tuple[str, str], ...], *, primary=True) -> str:
     if not review_id:
         return ""
@@ -394,7 +441,6 @@ def _current(facade, request):
 @contextmanager
 def _blocks(title):
     with gr.Blocks(analytics_enabled=False, title=title + "｜合同合规审查系统", fill_width=True) as page:
-        mount_identity_bar()
         yield page
 
 
@@ -427,7 +473,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                        ("有审查结果的合同", m.get("reviewed_contracts"), "按合同标识去重"),
                                        ("90天内到期合同", m.get("due_within_90"), "按待履约事项所属合同去重"),
                                        ("规则高风险", m.get("high_risk_contracts"), "未判定不计为低风险")])
-                return (database_notice(data), values, contract_table(data),
+                return (database_notice(data) + library_access(data.get("identity") or {}), values, contract_table(data),
                         '<p class="source-note">90天内到期事项：<span class="numeric">' + text(m.get("due_obligations_within_90"))
                         + '</span> · 站内通知：<span class="numeric">' + text(m.get("notification_count"))
                         + '</span>。无到期日期时不推断临期状态。</p>', data)
@@ -489,6 +535,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + ''.join(notice(warning) for warning in rule.get('input_warnings') or [])
                         + review_actions(rid, (("report", "查看本次合规报告"), ("review", "阅读本次原文"),
                                                ("collaboration", "查看协作结果")))
+                        + review_library_action(facade, request, rid)
                         + notice("审查标识：" + str(rid)) + '</section>', str(rule.get("text", "")))
 
             page.load(load_upload, None, [status, contract_id], api_name=False)
@@ -670,7 +717,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         if layer.differences else "", view.markdown,
                         view.review_id, gr.Checkbox(value=False, interactive=bool(view.review_id)), "", badges,
                         gr.Button(interactive=False), history_notice_html(result) + review_actions(view.review_id, (
-                            ("review", "核对本次原文"), ("collaboration", "查看本次协作")), primary=False))
+                            ("review", "核对本次原文"), ("collaboration", "查看本次协作")), primary=False)
+                        + review_library_action(facade, request, view.review_id))
 
             def export_report(selected_review, confirmed, request: gr.Request):
                 if not confirmed:
@@ -823,9 +871,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
         with design_shell("auth-library", "合同资料库", "按标题、类型或日期查找合同，从列表直接打开最新审查报告。"):
             _index_status(facade, page, "auth-library")
             status = gr.HTML(elem_id="library-status", elem_classes="od-html")
-            session_refresh = gr.Button("同步账户资料", visible="hidden", elem_id="library-session-refresh")
-            with gr.Tabs(elem_classes="od-tabs", elem_id="workspace-library-tabs"):
+            with gr.Tabs(elem_classes="od-tabs", elem_id="workspace-library-tabs") as tabs:
                 with gr.Tab("合同列表", id="contracts"):
+                    library_hint = gr.HTML(elem_id="library-account-hint", elem_classes="od-html")
                     with gr.Column(elem_classes="od-panel"):
                         with gr.Row(elem_classes="od-form-toolbar"):
                             query = gr.Textbox(label="标题或合同标识", elem_id="library-query")
@@ -850,25 +898,30 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                 confirm_delete = gr.Checkbox(label="确认删除所选合同的业务归档（不删除原文件）", value=False, elem_id="library-delete-confirm")
                                 delete = gr.Button("删除所选归档", variant="stop", size="sm", scale=0, elem_id="library-delete")
                             operation = gr.HTML(elem_id="library-operation", elem_classes="od-html")
-                with gr.Tab("登录/注册", id="account"):
-                    gr.HTML(auth_forms(), js_on_load=ACCOUNT_JS, elem_id="workspace-auth-forms", elem_classes="od-html")
-                    gr.HTML('<a href="/account" class="btn btn-secondary">打开独立账户页</a>', elem_classes="od-html")
                 with gr.Tab("认领匿名记录", id="claim"):
                     with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 认领本浏览器的匿名记录\n登录后可以把当前匿名会话的记录转到本人账户。")
-                        claim_confirm = gr.Checkbox(label="确认将当前匿名会话记录认领到已登录账户", value=False, elem_id="library-claim-confirm")
-                        with gr.Row(elem_classes="od-compact-actions"):
-                            claim = gr.Button("认领当前匿名记录", size="md", scale=0, elem_id="library-claim")
+                        gr.Markdown("## 认领本浏览器的匿名记录")
+                        claim_hint = gr.HTML(pending(), elem_id="library-claim-hint", elem_classes="od-html")
+                        with gr.Group(visible=False) as claim_form:
+                            claim_confirm = gr.Checkbox(label="确认将当前匿名会话记录认领到已登录账户", value=False, elem_id="library-claim-confirm")
+                            with gr.Row(elem_classes="od-compact-actions"):
+                                claim = gr.Button("认领当前匿名记录", variant="primary", interactive=False, size="md", scale=0, elem_id="library-claim")
                         claim_result = gr.HTML(elem_id="library-claim-result", elem_classes="od-html")
 
             def load_library(request: gr.Request):
-                return filter_library("", "", "", "", request)
+                select_claim = request.query_params.get("tab") == "claim"
+                return (*filter_library("", "", "", "", request), gr.Tabs(selected="claim" if select_claim else "contracts"))
 
             def filter_library(q, selected_kind, date_from, date_to, request: gr.Request):
                 data = _invoke(facade, "library", request, query=q, contract_type=selected_kind,
                                date_from=date_from, date_to=date_to)
-                return (database_notice(data), contract_table(data, filtered=any((q, selected_kind, date_from, date_to))),
-                        gr.Dropdown(choices=library_choices(data), value=None), False, False, "", "")
+                identity = data.get("identity") or {}
+                review_id = request.query_params.get("review_id")
+                return (database_notice(data),
+                        contract_table(data, filtered=any((q, selected_kind, date_from, date_to))),
+                        gr.Dropdown(choices=library_choices(data), value=None), False, False, "", "",
+                        library_access(identity, review_id),
+                        library_access(identity, review_id, claim=True), gr.Group(visible=identity.get("kind") == "user"))
 
             def show_contract(contract, request: gr.Request):
                 data = _invoke(facade, "library", request)
@@ -899,17 +952,22 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 data = _invoke(facade, "claim", request)
                 if data.get("status") in {"pending", "not_claimed"}:
                     return notice(data["message"]), False, *(gr.skip() for _ in outputs)
-                message = f"认领完成，转入 {data['claimed_contracts']} 份合同、{data['claimed_reviews']} 条审查。合同列表已刷新。"
-                return notice(message), False, *filter_library(q, selected_kind, date_from, date_to, request)
+                contracts, reviews = data["claimed_contracts"], data["claimed_reviews"]
+                message = (f"认领完成，转入 {contracts} 份合同、{reviews} 条审查。" if contracts or reviews
+                           else "当前没有可转入的匿名记录。")
+                actions = workspace_action(LIBRARY_PATH, "查看我的合同列表", primary=True)
+                review_id = request.query_params.get("review_id")
+                if reviews and review_id:
+                    actions += workspace_action(report_link(review_id), "返回刚才的报告")
+                result = '<div role="status">' + notice(message) + '<div class="od-actions">' + actions + '</div></div>'
+                return result, False, *filter_library(q, selected_kind, date_from, date_to, request)
 
-            def refresh_library_session(q, selected_kind, date_from, date_to, request: gr.Request):
-                return (*filter_library(q, selected_kind, date_from, date_to, request), False, "")
-
-            outputs = [status, listing, selected, confirm_delete, confirm_export, detail, operation]
+            outputs = [status, listing, selected, confirm_delete, confirm_export, detail, operation,
+                       library_hint, claim_hint, claim_form]
             filters = [query, kind, after, before]
-            page.load(load_library, None, outputs, api_name=False)
+            page.load(load_library, None, [*outputs, tabs], api_name=False)
             gr.on([search.click, query.submit], filter_library, filters, outputs, api_name=False)
-            session_refresh.click(refresh_library_session, filters, [*outputs, claim_confirm, claim_result], api_name=False)
+            claim_confirm.change(lambda confirmed: gr.Button(interactive=confirmed), claim_confirm, claim, queue=False, api_name=False)
             selected.input(lambda: (False, False, "", ""), None, [confirm_delete, confirm_export, detail, operation],
                            queue=False, api_name=False)
             view_button.click(show_contract, selected, detail, api_name=False)
@@ -1053,10 +1111,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
     pages[PAGE_PATHS["obligation"]] = page
     if include_human_review:
         from src.ui.human_review import build_human_review_page
-        page = build_human_review_page(facade, human_review_store)
-        with page:
-            mount_identity_bar()
-        pages[PAGE_PATHS['human-review']] = page
+        pages[PAGE_PATHS['human-review']] = build_human_review_page(facade, human_review_store)
     return pages
 
 

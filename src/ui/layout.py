@@ -7,20 +7,11 @@ from pathlib import Path
 
 import gradio as gr
 
+from src.ui.account_bar import IDENTITY_HTML, IDENTITY_JS
+from src.ui.navigation import NAVIGATION
+
 ROOT = Path(__file__).resolve().parents[2]
 DESIGN_CSS = (ROOT / "docs/design/components/styles.css").read_text(encoding="utf-8")
-NAVIGATION = (
-    ("dashboard", "/ui/01-dashboard/", "工作台总览"),
-    ("upload", "/ui/02-upload/", "上传审查"),
-    ("review", "/ui/03-review/", "审查原文"),
-    ("collaboration", "/ui/04-collaboration/", "协作审查"),
-    ("report", "/ui/05-report/", "合规报告"),
-    ("version-diff", "/ui/06-version-diff/", "版本对比"),
-    ("analytics", "/ui/07-analytics/", "审查统计"),
-    ("auth-library", "/ui/08-auth-library/", "合同资料库"),
-    ("obligation", "/ui/09-obligation/", "履约提醒"),
-    ("human-review", "/ui/10-human-review/", "人工复核"),
-)
 
 # Keep the archived prototype styles intact. The live overrides are scoped to
 # the native Gradio shell and use the same locally served fonts and palette.
@@ -109,13 +100,18 @@ def design_shell(active: str, title: str, lead: str, *,
     topbar_extra = '<span class="tag">' + escape(status) + '</span>' if status else ""
     if active not in {"dashboard", "upload"} and available is None:
         topbar_extra += f'<a class="btn btn-quiet" href="{entries["upload"][0]}">新建审查</a>'
+    has_identity = available is None
+    if has_identity:
+        topbar_extra += IDENTITY_HTML
     with gr.Row(elem_id="od-shell"):
         gr.HTML(sidebar_html(active, available=available), elem_classes="od-sidebar-container")
         with gr.Column(scale=1, min_width=0, elem_id="od-main"):
             gr.HTML('<header class="topbar"><nav class="breadcrumb" aria-label="当前位置">'
                     + '<span>' + escape(section) + '</span><span aria-hidden="true">/</span>'
                     + '<strong aria-current="page">' + escape(entries[active][1]) + '</strong></nav>'
-                    + '<div class="topbar-meta">' + topbar_extra + '</div></header>', elem_classes="od-topbar")
+                    + '<div class="topbar-meta">' + topbar_extra + '</div></header>',
+                    elem_classes="od-topbar", elem_id="workspace-identity" if has_identity else None,
+                    js_on_load=IDENTITY_JS if has_identity else None)
             with gr.Column(elem_id="od-page"):
                 gr.HTML('<header class="page-head"><div><h1 id="workspace-heading" tabindex="-1">'
                         + escape(title) + '</h1><p class="page-lead">' + escape(lead)

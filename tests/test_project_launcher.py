@@ -16,12 +16,15 @@ from scripts import launch_project as launcher
 
 
 @contextmanager
-def fixture_server(*, project=True, redirect=False):
+def fixture_server(*, project=True, redirect=False, malformed_health=False):
     hits = []
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             hits.append(self.path)
+            if malformed_health and self.path == "/api/health":
+                self.wfile.write(b"not an HTTP response\r\n")
+                return
             if redirect and self.path == "/api/health":
                 self.send_response(302)
                 self.send_header("Location", "/unexpected")
@@ -76,6 +79,11 @@ class ProjectLauncherTests(unittest.TestCase):
 
     def test_health_redirect_is_not_followed(self):
         with fixture_server(redirect=True) as (port, hits):
+            self.assertFalse(launcher.project_available(launcher.base_url("127.0.0.1", port)))
+            self.assertEqual(hits, ["/api/health"])
+
+    def test_malformed_health_is_treated_as_unready(self):
+        with fixture_server(malformed_health=True) as (port, hits):
             self.assertFalse(launcher.project_available(launcher.base_url("127.0.0.1", port)))
             self.assertEqual(hits, ["/api/health"])
 

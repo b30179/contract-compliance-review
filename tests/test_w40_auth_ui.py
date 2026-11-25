@@ -72,7 +72,7 @@ def test_new_account_entry_does_not_make_security_operations_public(client):
     assert response.status_code==401
 
 
-def test_native_workspace_separates_auth_from_claim_and_has_identity_components():
+def test_native_workspace_keeps_claim_separate_from_the_account_page():
     from src.ui.workspace import build_workspace,PAGE_PATHS
     from tests.test_w4_readiness_ui import FixtureFacade
     pages=build_workspace(FixtureFacade(),include_human_review=True)
@@ -81,5 +81,4 @@ def test_native_workspace_separates_auth_from_claim_and_has_identity_components(
         assert any(item['props'].get('elem_id')=='workspace-identity' for item in components)
     components=pages[PAGE_PATHS['auth-library']].config['components']
     labels={item['props'].get('label') for item in components if item['type']=='tabitem'}
-    assert {'登录/注册','认领匿名记录'}<=labels
-    assert '账户与认领' not in labels
+    assert labels == {'合同列表', '认领匿名记录'}

@@ -1,5 +1,7 @@
 """Offline checks for the HTML and existing session endpoints used by W44."""
 
+import secrets
+
 from bs4 import BeautifulSoup
 
 from src.ui.workspace import PAGE_PATHS, build_workspace
@@ -24,8 +26,6 @@ def test_account_alias_exposes_same_page_forms_and_maintenance(client):
 
 
 def test_browser_json_registration_and_login_keep_the_existing_cookie_contract(client):
-    import secrets
-
     credentials = {"login": "w44-fixture@example.invalid", "password": secrets.token_urlsafe(24)}
     assert client.get("/api/auth/me").json()["kind"] == "anonymous"
 
@@ -44,16 +44,51 @@ def test_browser_json_registration_and_login_keep_the_existing_cookie_contract(c
     assert client.get("/api/auth/me").json()["email"] == credentials["login"]
 
 
-def test_library_keeps_account_and_claim_ids_separate_and_mounts_shared_panel():
+def test_library_uses_separate_claim_panel_and_shared_account_entry():
     library = build_workspace(FixtureFacade())[PAGE_PATHS["auth-library"]]
     components = library.config["components"]
     tabs = {item["props"]["id"]: item["props"]["label"] for item in components if item["type"] == "tabitem"}
-    assert tabs == {"contracts": "合同列表", "account": "登录/注册", "claim": "认领匿名记录"}
+    assert tabs == {"contracts": "合同列表", "claim": "认领匿名记录"}
+    props = {item["props"].get("elem_id"): item["props"] for item in components}
+    assert "workspace-auth-forms" not in props
+    assert BeautifulSoup(props["workspace-identity"]["value"], "html.parser").select_one("[data-identity-link]")["href"] == "/account"
+    assert props["library-claim"]["interactive"] is False
 
-    panel = next(item["props"] for item in components if item["props"].get("elem_id") == "workspace-auth-forms")
-    page = BeautifulSoup(panel["value"], "html.parser")
-    assert page.select_one("[data-account-status]")
-    assert page.select_one("#email-verification")
-    assert page.select_one("#password-recovery")
-    assert panel["js_on_load"]
-    assert any(item["props"].get("elem_id") == "library-session-refresh" for item in components)
+
+def test_mode_switch_and_native_error_keep_claim_context(client):
+    target = "/ui/08-auth-library/?tab=claim&review_id=fixture-review"
+    login = BeautifulSoup(client.get("/account", params={"next": target}).text, "html.parser")
+    assert login.select_one(".account-mode [aria-current]").text == "登录"
+    assert login.select_one("form[action='/api/auth/register']").has_attr("hidden")
+    register_url = login.select_one(".account-mode a:last-child")["href"]
+    page = BeautifulSoup(client.get(register_url).text, "html.parser")
+    assert page.select_one(".account-mode [aria-current]").text == "注册"
+    assert page.select_one("form[action='/api/auth/register'] [name=next]")["value"] == target
+    values = {"from_account": "1", "login": "missing@example.invalid", "password": secrets.token_urlsafe(24), "next": target}
+    response = client.post("/api/auth/login", data=values)
+    assert response.status_code == 401
+    error = BeautifulSoup(response.text, "html.parser")
+    assert error.select_one("[role=alert]").text == "邮箱或密码不正确。"
+    assert error.select_one("#login-email")["value"] == values["login"]
+    assert error.select_one("#login-password").get("value") is None
+    assert values["password"] not in response.text
+    assert error.select_one("form[action='/api/auth/login'] [name=next]")["value"] == target
+
+
+def test_native_success_and_signed_in_account_keep_claim_destination(client):
+    target = "/ui/08-auth-library/?tab=claim&review_id=fixture-review"
+    response = client.post("/api/auth/register", data={"from_account": "1", "login": "w65@example.invalid",
+        "password": secrets.token_urlsafe(24), "next": target}, follow_redirects=False)
+    assert response.status_code == 303 and response.headers["location"] == target
+    page = BeautifulSoup(client.get("/account", params={"next": target}).text, "html.parser")
+    assert page.select_one("[data-guest-forms]").has_attr("hidden")
+    assert page.select_one("[data-member-panel] a")["href"] == target
+
+
+def test_native_account_continue_stays_within_workspace_pages():
+    from src.api.account import account_target
+
+    for invalid in ("https://example.invalid/ui/", "//example.invalid/", "/ui/../account",
+                    "/ui/08-auth-library/\\other", "/ui/08-auth-library/\r\n"):
+        assert account_target(invalid) == "/ui/08-auth-library/"
+    assert account_target("/ui/05-report?review_id=fixture-review&unused=ignored") == "/ui/05-report/?review_id=fixture-review"

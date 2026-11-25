@@ -110,7 +110,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                     except Exception:
                         LOGGER.exception("履约调度恢复任务退出异常")
             finally:
-                scheduler.stop()
+                await asyncio.to_thread(scheduler.stop)
                 if ocr is not None:ocr.close()
                 if prepare:
                     service.stop_preparation()
@@ -224,15 +224,16 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         except Exception:
             raise StoreError(422, "invalid_auth_form", "账号表单格式无效。")
 
+    from src.api.account import REFRESH_COOKIE, account_target, register_account_routes, render_account_page
+
+    def wants_auth_json(request):
+        return any("application/json" in request.headers.get(name, "") for name in ("accept", "content-type"))
+
     def auth_response(request, result, payload, *, force_json=False):
-        json_mode = force_json or "application/json" in request.headers.get("accept", "") or "application/json" in request.headers.get("content-type", "")
-        if json_mode:
+        if force_json or wants_auth_json(request):
             response = JSONResponse({"user": jsonable_encoder(result["user"]), "expires_in": result["expires_in"]})
         else:
-            target = str(payload.get("next") or "/ui/08-auth-library/")
-            if not target.startswith("/ui/") or target.startswith("//") or "\r" in target or "\n" in target:
-                target = "/ui/08-auth-library/"
-            response = RedirectResponse(target, status_code=303)
+            response = RedirectResponse(account_target(payload.get("next")), status_code=303)
         secure = request.url.scheme == "https"
         response.set_cookie(AUTH_COOKIE, result["access_token"], httponly=True, samesite="lax", path="/", max_age=result["expires_in"], secure=secure)
         from src.api.account import REFRESH_COOKIE
@@ -244,21 +245,29 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         response.headers["Cache-Control"] = "no-store"
         return response
 
+    async def submit_credentials(request, mode, authenticate):
+        payload = await credentials(request)
+        email = payload.get("login") or payload.get("email") or ""
+        try:
+            result = authenticate(email, payload.get("password") or "")
+        except StoreError as error:
+            if payload.get("from_account") != "1" or wants_auth_json(request):
+                raise
+            return render_account_page(mode=mode, target=payload.get("next"), error=error.message,
+                                       email=email[:254] if isinstance(email, str) else "",
+                                       status_code=error.status_code)
+        return auth_response(request, result, payload)
+
     @app.post("/api/auth/register")
     async def register(request: Request):
-        payload = await credentials(request)
-        result = facade.auth.register(payload.get("login") or payload.get("email") or "", payload.get("password") or "")
-        return auth_response(request, result, payload)
+        return await submit_credentials(request, "register", facade.auth.register)
 
     @app.post("/api/auth/login")
     async def login(request: Request):
-        payload = await credentials(request)
-        result = facade.auth.login(payload.get("login") or payload.get("email") or "", payload.get("password") or "")
-        return auth_response(request, result, payload)
+        return await submit_credentials(request, "login", facade.auth.login)
 
     @app.post("/api/auth/logout")
     def logout(request: Request):
-        from src.api.account import REFRESH_COOKIE
         facade.auth.logout(request.cookies.get(AUTH_COOKIE), request.cookies.get(REFRESH_COOKIE))
         response = RedirectResponse("/ui/08-auth-library/", status_code=303)
         response.delete_cookie(AUTH_COOKIE, path="/")
@@ -266,7 +275,6 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         response.headers["Cache-Control"] = "no-store"
         return response
 
-    from src.api.account import register_account_routes
     register_account_routes(app, facade, credentials, auth_response)
 
     @app.post("/api/auth/claim")

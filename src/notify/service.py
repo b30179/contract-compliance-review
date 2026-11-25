@@ -107,6 +107,7 @@ class ReminderService:
         self.hour = hour
         self._scheduler = None
         self._lock = threading.Lock()
+        self._scheduled_run_lock = threading.Lock()
         self._last_run = None
         self._consecutive_partial_runs = 0
 
@@ -182,7 +183,9 @@ class ReminderService:
             except Exception:
                 # Database exceptions can contain connection details. Do not
                 # return their text through a public callback or evidence file.
-                result["status"] = "partial" if result["created_count"] else "unavailable"
+                # 已去重也代表本轮处理了候选。后续写入仍失败时继续部分失败的退避。
+                processed = result["created_count"] or result["duplicate_or_changed_count"]
+                result["status"] = "partial" if processed else "unavailable"
                 result["message"] = ("提醒检查未全部完成，数据库或通知记账暂不可用；已写入站内通知保留。"
                                      "邮件可能已尝试发送，待人工核对，不自动重试；不将未知结果记为成功。")
             result["completed_at_utc"] = datetime.now(timezone.utc).isoformat()
@@ -206,22 +209,17 @@ class ReminderService:
         return base_seconds
 
     def _run_scheduled(self, scheduler):
-        if self._scheduler is not scheduler:
-            return None
-        result = self.run_once(actor="scheduler")
-        if result["status"] in {"unavailable", "partial"} and self._scheduler is scheduler:
-            # 只提前同一 Cron 作业的下次执行时间，继续由其限制单实例并恢复每日时刻。
-            retry_at = datetime.now(timezone.utc) + timedelta(seconds=self.retry_delay_seconds())
-            job = scheduler.get_job(DAILY_REMINDER_JOB_ID)
-            if job is not None and job.next_run_time is not None and retry_at < job.next_run_time:
-                from apscheduler.jobstores.base import JobLookupError
-
-                try:
+        with self._scheduled_run_lock:
+            if self._scheduler is not scheduler:
+                return None
+            result = self.run_once(actor="scheduler")
+            if result["status"] in {"unavailable", "partial"} and self._scheduler is scheduler:
+                # 只提前同一 Cron 作业的下次执行时间，继续由其限制单实例并恢复每日时刻。
+                retry_at = datetime.now(timezone.utc) + timedelta(seconds=self.retry_delay_seconds())
+                job = scheduler.get_job(DAILY_REMINDER_JOB_ID)
+                if job is not None and job.next_run_time is not None and retry_at < job.next_run_time:
                     job.modify(next_run_time=retry_at)
-                except JobLookupError:
-                    if self._scheduler is scheduler:
-                        raise
-        return result
+            return result
 
     def start(self) -> dict:
         """Cron runs only while this application process is running."""
@@ -256,7 +254,9 @@ class ReminderService:
         scheduler = self._scheduler
         self._scheduler = None
         if scheduler is not None and scheduler.running:
-            scheduler.shutdown(wait=False)
+            # 已进入的补检可以完成本轮记账；后续回调会检查调度器归属并直接返回。
+            with self._scheduled_run_lock:
+                scheduler.shutdown(wait=False)
 
     def status(self) -> dict:
         return {"running": bool(self._scheduler is not None and self._scheduler.running),

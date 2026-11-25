@@ -1,4 +1,18 @@
-"""Shared same-origin controls for the workspace and the standalone account page."""
+"""工作台身份条及统一账户页的同源会话交互。"""
+
+from html import escape
+from urllib.parse import urlencode
+
+from src.ui.navigation import LIBRARY_PATH
+
+
+def account_link(*, mode="login", target=LIBRARY_PATH):
+    params = {}
+    if mode == "register":
+        params["mode"] = "register"
+    if target != LIBRARY_PATH:
+        params["next"] = target
+    return "/account" + ("?" + urlencode(params) if params else "")
 
 _IDENTITY_STYLE = """
 <style>
@@ -15,14 +29,12 @@ _IDENTITY_STYLE = """
 
 IDENTITY_HTML = _IDENTITY_STYLE + """<nav class="account-identity" aria-label="当前账户" data-account-identity>
 <span data-identity-name role="status" aria-live="polite">正在读取身份</span>
-<span aria-hidden="true">·</span>
 <a href="/account" data-identity-link>登录 / 注册</a>
 <form action="/api/auth/logout" method="post" hidden data-identity-logout><button type="submit">退出</button></form>
 <span data-identity-message role="status" aria-live="polite" hidden></span>
 </nav>"""
 
-# Only the server's HttpOnly cookies carry the session. The browser event
-# carries the public identity returned by /me so separate blocks update together.
+# 登录态继续使用服务端 HttpOnly Cookie。浏览器仅传递 /me 的公开身份。
 _SESSION_JS = r"""
 const sessionChange = 'contract-review:account-changed';
 async function readIdentity() {
@@ -53,31 +65,24 @@ function showStatus(target, message) {
 function publishIdentity(identity) {
   window.dispatchEvent(new CustomEvent(sessionChange, {detail:identity}));
 }
-function wireSessionForm(form, status) {
+function wireLogout(form, status) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const submit = form.querySelector('button[type="submit"]');
     if (submit.disabled) return;
-    const password = form.elements.namedItem('password');
-    const login = form.elements.namedItem('login');
-    const path = form.getAttribute('action');
-    const loggingOut = path === '/api/auth/logout';
     submit.disabled = true;
     showStatus(status, '');
     try {
-      await postAccount(path, loggingOut ? {} : {login:login.value, password:password.value});
+      await postAccount(form.getAttribute('action'));
       const identity = await readIdentity();
-      if (identity.kind !== (loggingOut ? 'anonymous' : 'user')) {
+      if (identity.kind !== 'anonymous') {
         throw new Error('会话状态暂未更新，请重试。');
       }
       publishIdentity(identity);
-      if (status.hasAttribute('data-account-status')) {
-        showStatus(status, loggingOut ? '已退出登录。' : (path.endsWith('/register') ? '注册成功，已登录。' : '已登录。'));
-      }
+      showStatus(status, '已退出登录。');
     } catch (error) {
       showStatus(status, error instanceof SyntaxError ? '请求暂未完成，请重试。' : error.message);
     } finally {
-      if (password) password.value = '';
       submit.disabled = false;
     }
   });
@@ -92,30 +97,17 @@ const nav = element.querySelector('[data-account-identity]');
 const label = nav.querySelector('[data-identity-name]');
 const link = nav.querySelector('[data-identity-link]');
 const logout = nav.querySelector('[data-identity-logout]');
-wireSessionForm(logout, nav.querySelector('[data-identity-message]'));
+wireLogout(logout, nav.querySelector('[data-identity-message]'));
 
 let lastIdentity;
 let requestNumber = 0;
 function resetWorkspaceView() {
-  const libraryRefresh = root.querySelector('#library-session-refresh button, button#library-session-refresh');
-  if (libraryRefresh) {
-    libraryRefresh.click();
-    return;
-  }
-  // Legacy pages have no in-place loader for every panel. Stop showing the
-  // previous identity's workspace without reloading the current document.
   const content = root.querySelector('#od-page, #review-tabs');
-  if (!content || content.inert) return;
-  content.inert = true;
-  content.style.display = 'none';
-  const notice = document.createElement('p');
-  notice.setAttribute('role', 'status');
-  notice.textContent = '身份已更新。';
-  const library = document.createElement('a');
-  library.href = '/ui/08-auth-library/';
-  library.textContent = '打开合同资料库';
-  notice.append(' ', library);
-  content.before(notice);
+  if (content) {
+    content.hidden = true;
+    content.inert = true;
+    location.replace('/ui/08-auth-library/');
+  }
 }
 function renderIdentity(identity) {
   const user = identity.kind === 'user';
@@ -126,6 +118,7 @@ function renderIdentity(identity) {
   if (user) label.title = identity.email;
   else label.removeAttribute('title');
   link.textContent = user ? '账户管理' : '登录 / 注册';
+  link.href = user ? '/account/security' : '/account';
   logout.hidden = !user;
   if (changed) resetWorkspaceView();
 }
@@ -140,30 +133,9 @@ async function refreshIdentity() {
     label.textContent = '身份暂不可确认';
     label.removeAttribute('title');
     link.textContent = '登录 / 注册';
+    link.href = '/account';
     logout.hidden = true;
   }
-}
-function placeIdentity() {
-  const target = root.querySelector('.topbar-meta');
-  const libraryPage = location.pathname.replace(/\/$/, '') === '/ui/08-auth-library';
-  const tabs = root.querySelector('#workspace-library-tabs');
-  if (tabs) {
-    // Preserve the original Gradio label in the config and the account id.
-    // The rendered tab exposes the current label to keyboard/AT and visitors.
-    for (const tab of tabs.querySelectorAll('[role="tab"]')) {
-      if (tab.textContent.trim() === '登录/注册') tab.textContent = '账户';
-    }
-  }
-  if (!target) return false;
-  if (nav.parentNode !== target) target.append(nav);
-  return !libraryPage || Boolean(tabs && Array.from(tabs.querySelectorAll('[role="tab"]')).some(
-    tab => tab.textContent.trim() === '账户'
-  ));
-}
-if (element.id !== 'account-identity' && !placeIdentity()) {
-  const observer = new MutationObserver(() => { if (placeIdentity()) observer.disconnect(); });
-  observer.observe(root, {childList:true,subtree:true});
-  setTimeout(() => observer.disconnect(), 10000);
 }
 window.addEventListener(sessionChange, event => {
   if (!nav.isConnected) return;
@@ -175,24 +147,8 @@ window.addEventListener('pageshow', refreshIdentity);
 refreshIdentity();
 """
 
-_CONTROLS_STYLE = """
-<style>
-.account-controls .account-forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px}
-.account-controls .od-native-form,.account-controls details{border:1px solid #cbd5e1;border-radius:9px;background:#fff;padding:18px;margin:0}
-.account-controls details{margin-top:12px}
-.account-controls summary{cursor:pointer;color:#1e3a8a;font-weight:650}
-.account-controls h3{margin:0 0 12px;color:#0f172a}
-.account-controls label{display:block;margin:10px 0;color:#1e293b;font-weight:550}
-.account-controls input:not([type=hidden]){display:block;width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #64748b;border-radius:6px;background:#fff;color:#0f172a;font:inherit}
-.account-controls .btn{margin-top:6px}
-.account-controls [data-account-status]{margin:.75em 0;color:#334155}
-.account-controls [data-session-logout]{margin:.6em 0}
-.account-controls .helper{font-size:14px;color:#475569}
-</style>
-"""
-
 _MAINTENANCE_HTML = """
-<details id="email-verification"><summary>邮箱验证</summary>
+<details id="email-verification" {guest_hidden}><summary>邮箱验证</summary>
 <button id="request-verify" class="btn btn-secondary" type="button">向已登录账户发送验证链接</button>
 <form id="verify"><label>邮件中的验证令牌<input id="verify-token" autocomplete="off" required></label>
 <button class="btn btn-primary" type="submit">确认邮箱验证</button></form></details>
@@ -204,27 +160,50 @@ _MAINTENANCE_HTML = """
 <button class="btn btn-primary" type="submit">重置密码</button></form></details>
 <details id="session-renewal"><summary>登录续期</summary>
 <button id="refresh" class="btn btn-secondary" type="button">尝试续期登录</button></details>
-<p class="helper">验证和重置链接通过已配置的邮件通道送达。</p>
+<p id="status" role="status" aria-live="polite" data-account-status hidden></p>
 """
 
 
-def auth_forms() -> str:
+def auth_forms(*, mode, target, member, error="", email="") -> str:
     def form(action, label, autocomplete):
+        selected = action == mode
+        hint = '<small id="password-hint">8 到 128 个字符</small>' if action == "register" else ""
+        description = ' aria-describedby="password-hint"' if hint else ""
         return (
-            f'<form class="od-native-form" action="/api/auth/{action}" method="post" data-session-form>'
-            '<input type="hidden" name="next" value="/ui/08-auth-library/">'
-            f'<h3>{label}</h3><label>登录名<input name="login" required autocomplete="username" maxlength="254"></label>'
-            f'<label>密码<input type="password" name="password" required autocomplete="{autocomplete}" '
-            f'minlength="8" maxlength="128"></label><button class="btn btn-primary" type="submit">{label}</button></form>'
+            f'<form class="od-native-form" action="/api/auth/{action}" method="post" data-session-form'
+            + ('' if selected else ' hidden') + '>'
+            f'<input type="hidden" name="next" value="{escape(target)}">'
+            '<input type="hidden" name="from_account" value="1">'
+            f'<label for="{action}-email">邮箱</label>'
+            f'<input id="{action}-email" name="login" inputmode="email" required autocomplete="username" '
+            f'maxlength="254" value="{escape(email if selected else "")}">'
+            f'<label for="{action}-password">密码</label>{hint}'
+            f'<input id="{action}-password" type="password" name="password" required '
+            f'autocomplete="{autocomplete}" minlength="8" maxlength="128"{description}>'
+            f'<button class="btn btn-primary" type="submit">{label}</button></form>'
         )
+    tabs = ''.join(
+        f'<a href="{escape(account_link(mode=action, target=target))}"'
+        + (' aria-current="page"' if mode == action else '') + f'>{label}</a>'
+        for action, label in (("login", "登录"), ("register", "注册"))
+    )
+    title = "登录账户" if mode == "login" else "创建账户"
+    error_html = f'<p class="account-error" role="alert">{escape(error)}</p>' if error else ""
+    claim_next = target.startswith(LIBRARY_PATH + "?tab=claim")
+    after_login = ("继续认领记录" if claim_next else "进入合同资料库"
+                   if target == LIBRARY_PATH else "继续使用工作台")
     return (
-        _CONTROLS_STYLE + '<section class="account-controls" aria-label="账户操作">'
-        '<div class="account-forms" data-guest-forms>' + form("login", "登录", "current-password")
-        + form("register", "注册", "new-password") + '</div>'
-        '<form action="/api/auth/logout" method="post" data-session-form data-session-logout hidden>'
-        '<button class="btn btn-secondary" type="submit">退出登录</button></form>'
-        '<p id="status" role="status" aria-live="polite" data-account-status hidden></p>'
-        + _MAINTENANCE_HTML + '</section>'
+        '<section class="account-controls" aria-label="账户操作">'
+        f'<div data-guest-forms{" hidden" if member else ""}>'
+        f'<h1>{title}</h1><nav class="account-mode" aria-label="账户操作方式">{tabs}</nav>'
+        + error_html + form("login", "登录", "current-password") + form("register", "注册", "new-password") + '</div>'
+        f'<div data-member-panel{"" if member else " hidden"}>'
+        '<h1>账户管理</h1><p>当前账户可查看自己的合同与审查报告。</p>'
+        f'<a class="btn btn-primary" href="{escape(target)}">{after_login}</a>'
+        '<form action="/api/auth/logout" method="post" data-session-form data-session-logout>'
+        '<button class="btn btn-secondary" type="submit">退出登录</button></form></div>'
+        '<section class="account-maintenance" aria-label="账户维护">'
+        + _MAINTENANCE_HTML.format(guest_hidden="" if member else "hidden") + '</section></section>'
     )
 
 
@@ -234,12 +213,14 @@ element.dataset.accountReady = '1';
 const field = id => element.querySelector('#'+id);
 const status = field('status');
 const guests = element.querySelector('[data-guest-forms]');
-const logout = element.querySelector('[data-session-logout]');
+const member = element.querySelector('[data-member-panel]');
+const verify = field('email-verification');
+wireLogout(element.querySelector('[data-session-logout]'), status);
 function renderControls(identity) {
   guests.hidden = identity.kind === 'user';
-  logout.hidden = !guests.hidden;
+  member.hidden = !guests.hidden;
+  verify.hidden = !guests.hidden && !verify.open;
 }
-for (const form of element.querySelectorAll('form[data-session-form]')) wireSessionForm(form, status);
 let controlsRequest = 0;
 window.addEventListener(sessionChange, event => {
   if (!element.isConnected) return;
@@ -260,7 +241,9 @@ syncControls();
 const fragment = new URLSearchParams(location.hash.slice(1));
 const verification = fragment.get('purpose') === 'email_verify';
 if (element.id === 'account-controls' && fragment.get('token')) {
-  field(verification ? 'email-verification' : 'password-recovery').open = true;
+  const panel = field(verification ? 'email-verification' : 'password-recovery');
+  panel.hidden = false;
+  panel.open = true;
   field(verification ? 'verify-token' : 'reset-token').value = fragment.get('token');
   history.replaceState(null, '', location.pathname + location.search);
 }

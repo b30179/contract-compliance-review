@@ -32,6 +32,14 @@
 > T-11 于 2026-11-24 由 Yuki 新登记：方向评测的分母（候选条文配准）先修再谈准确率与扩量；改动落在受保护路径 `src/rag/**`，需负责人确认后再动。
 > T-09 由 Codex 继续负责，W59 补齐离线 HTML 的 OCR 表格和识别提示。相同两页扫描件的在线与离线报告各保留 1 张表格和 7 条提示，逐格一致。真实跨页合并表格和主动降级的浏览器整链复验仍待补，状态保留 Review。 [W59 报告](docs/reports/W59_report.md)
 > T-10 由 Codex 继续负责，W60 修复历史通知日期并分开显示手动、自动检查。独占 MySQL 与真实浏览器已验证，实际定时作业以加速时钟验证跨窗去重。常驻期间的定时检查故障恢复后仍缺自动补检，状态保留 Review。 [W60 报告](docs/reports/W60_report.md)
+> T-10 的 W61 已补齐运行中每日检查失败后的自动补检。独占 MySQL 在应用保持运行时停库再起，恢复后补出 1 条，重复扫描新增 0 条。真实过夜常驻和 SMTP 实投递仍待验，状态保留 Review。 [W61 报告](docs/reports/W61_report.md)
+> T-09、T-10 的 W62 由 Codex 继续负责。隔离实测的关停在途记账和连续部分失败已修复，真实扫描页的 RapidOCR 降级与重审已复验。待真实跨页续表样本与自然 09:00 观测终态，保留 Review。 [W62 报告](docs/reports/W62_report.md)
+> T-03 的主负责人仍为 Yuki。W62 收到 DSH 的冲突清单，已按行与独立文本重算并保留差异。等待人工仲裁，方向 `accuracy` 仍为 `null`。 [差异收据](docs/reports/evidence/W62/direction-disagreement.json)
+> T-09 的 W63 由 Codex 主负责。512 条真实法规的干净副本通过快捷启动、源库及应用重启、独立 MySQL 恢复和两账户归属核对。实测完整备份需要 SQL 与 `data/reviews/`。完整法规冷启动和不同电脑全新安装继续待验，保留 Review。 [W63 报告](docs/reports/W63_report.md)
+> T-09 的 W64 由 Codex 主负责。本机隔离副本从空库准备独立 MySQL，认证版本 2 就绪，从空索引目录构建完整本机法规源的 23,160 条准入记录，并通过公开合同上传、入库、报告读取和两种导出。不同电脑从零安装仍待验，保留 Review。 [W64 报告](docs/reports/W64_report.md)
+> T-09 的 W65 由 Codex 主负责。更新账户入口与合同归属流程。验收为游客能读本次报告、登录或注册保留认领去向、确认后可回到原报告，且其他账户不能读取。隔离 Chrome 验收通过，T-09 整体保持 Review。 [W65 报告](docs/reports/W65_report.md)
+> T-09 的 W66 由 Codex 主负责。本地子 Agent 独立复核顶栏样式与键盘跳转。隔离 Chrome 复验首页和上传页的登录按钮、顶栏空白及 Tab/Enter 操作通过。T-09 整体保持 Review。 [W66 报告](docs/reports/W66_report.md)
+> T-09 的 W67 由 Codex 主负责。复验 10 个业务页面、账户入口、七项开题功能、异常处理、独占 MySQL 的重启与备份恢复。学校和答辩包缺启动依赖、软归档缺历史回看、日期候选在事项留空时可入库，列为优先修正。T-09 整体保持 Review。 [W67 报告](docs/reports/W67_report.md)
 
 ---
 

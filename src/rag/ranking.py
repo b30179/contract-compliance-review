@@ -10,6 +10,9 @@ from src.rag.citation import family_key
 from src.rag.article_priority import article_key,literal_article_references,ARTICLE_PRIORITY_PARAMETERS
 from src.rag.domain_tier import domain_order,domain_trace
 
+# 软先验（主题与领域加分）相对词法相似度的比例上限，防止低词法相似候选仅靠宽泛先验反超强词法命中。
+PRIOR_LEXICAL_RATIO_CAP = 0.35
+
 # Fixed generic vocabulary, declared before running either evaluation set.
 TOPICS = (
     ("免责", "责任免除", "免除责任", "除外责任", "不承担责任"),
@@ -119,10 +122,14 @@ class PriorRanking:
         query_domains=sum(1<<i for i,x in enumerate(DOMAINS) if x in text)
         titles={self.titles.get(family_key(m)) for m in re.findall(r'《([^《》]{2,80})》',text)}
         def overlap(a,b):return (a&b).bit_count()/(a|b).bit_count() if a and b else 0.0
-        boosts=np.array([0.16*overlap(query_topics,int(p[2]))+
-                         0.08*overlap(query_topics,int(p[3]))+
-                         (0.12 if query_domains & int(p[1]) else 0.0)+
-                         (0.18 if int(p[0]) in titles else 0.0) for p in self.profiles])
+        soft_boosts=np.array([0.16*overlap(query_topics,int(p[2]))+
+                              0.08*overlap(query_topics,int(p[3]))+
+                              (0.12 if query_domains & int(p[1]) else 0.0) for p in self.profiles],
+                             dtype=np.float32)
+        title_boosts=np.array([0.18 if int(p[0]) in titles else 0.0 for p in self.profiles],
+                              dtype=np.float32)
+        raw_boosts=soft_boosts+title_boosts
+        boosts=np.minimum(soft_boosts,PRIOR_LEXICAL_RATIO_CAP*lexical)+title_boosts
         score=lexical+boosts
         # Exact source-text lookups retain their natural first position.
         score[lexical>=0.999]=2.0+lexical[lexical>=0.999]
@@ -159,7 +166,10 @@ class PriorRanking:
                 if len(terms & _bigrams(row['text']))<MIN_BIGRAM_OVERLAP:continue
                 output.append(candidate(row,lexical[pos],terms,retriever,
                     {'backend':'topic-prior-v1','score':round(float(score[pos]),8),
-                     'prior_bonus':round(float(boosts[pos]),8),'recall_scope':'all_eligible_records',
+                     'prior_bonus':round(float(boosts[pos]),8),
+                     'prior_bonus_raw':round(float(raw_boosts[pos]),8),
+                     'prior_lexical_cap_ratio':PRIOR_LEXICAL_RATIO_CAP,
+                     'recall_scope':'all_eligible_records',
                      **({'backend':'topic-prior-law-article-v1','law_name':law_audit,
                          'law_tier':int(tier[pos]) if tier is not None else None,
                          'literal_articles':article_references,

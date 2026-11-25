@@ -1,8 +1,8 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，基于 `382bad6` 叠加 W58/W59/W60 成果；W54 协作骨架四份文件自 `0346fcb` 入库根目录
-> 采集口径：**2026-11-24 实测收口（W60 基线 `1559 passed / 302 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
+> git：分支 `main`，`1046974` 包含 W58–W60 成果与 W61 调度源码及用例。W62 改动在工作区。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
+> 采集口径：**2026-11-24 实测（W62 `1565 passed / 302 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
 ---
@@ -77,7 +77,7 @@
   .venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
   ```
   出处：仓库根 `README.md` L52；`docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md` L15（并注明「系统 python 缺 grandalf 会假失败」）。
-- 组合回归最新收口为 **1559 passed / 302 subtests / 0 failed**（W60 实测）；历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
+- 组合回归最新收口为 **1565 passed / 302 subtests / 0 failed**（[W62 收据](docs/reports/evidence/W62/verification.json)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
 
 ### 3.3 `scripts/` —— 复现、采集、评测与隔离验收
 
@@ -115,9 +115,9 @@
 
 | 路径 | 内容 |
 |---|---|
-| `docs/plans/` | 各轮开工指令（任务卡）。当前最高 **W58**（`毕设-W58-Codex-开工指令-2026-11-24.md`）；W51–W57、W59–W60 只有报告，没有卡 |
+| `docs/plans/` | 各轮开工指令（任务卡）。当前最高 **W58**（`毕设-W58-Codex-开工指令-2026-11-24.md`），W51–W57、W59–W61 使用轮次报告 |
 | `docs/reports/` | 各轮人读报告（`W*_report.md`）+ **证据收据目录 `evidence/W*/`** |
-| `docs/reports/evidence/` | 每轮的 JSON 收据、截图、日志。W12–W60 基本齐备 |
+| `docs/reports/evidence/` | 每轮的 JSON 收据、截图、日志。W12–W61 基本齐备 |
 | `docs/design/` | Open Design 原静态稿、产品样式与本地字体 |
 | `docs/appendix/` | 系统与实验全记录附录 |
 | `docs/labels/`、`docs/sql/`、`docs/ci/`、`docs/w4-fixes-20261028/` | 标签集、SQL、CI、修复归档 |
@@ -197,7 +197,10 @@
 
 | 项 | 数字 | 出处 |
 |---|---|---|
-| **当前基线** | **1559 passed / 302 subtests / 0 failed**（561.22 s） | `docs/reports/W60_report.md`、`docs/reports/evidence/W60/pytest-final.log` |
+| **当前工作区基线（W66）** | **1568 passed / 302 subtests / 0 failed**（355.26 s） | `docs/reports/W66_report.md`、`docs/reports/evidence/W66/verification.json` |
+| W65（账户与认领） | 1568 passed / 302 subtests / 0 failed（414.21 s） | `docs/reports/W65_report.md`、`docs/reports/evidence/W65/verification.json` |
+| W62（提醒恢复） | 1565 passed / 302 subtests / 0 failed（570.51 s） | `docs/reports/W62_report.md`、`docs/reports/evidence/W62/pytest.log` |
+| W60（通知追溯与跨日） | 1559 passed / 302 subtests / 0 failed（561.22 s） | `docs/reports/W60_report.md`、`docs/reports/evidence/W60/pytest-final.log` |
 | W59（在线/离线 OCR 表格） | 1556 passed / 302 subtests / 0 failed（479.49 s） | `docs/reports/W59_report.md`、`docs/reports/evidence/W59/verification.json` |
 | W58（盲标/W56-57 缺口/采集/换行/图表） | 1554 passed / 302 subtests / 0 failed（458.81 s） | `docs/reports/W58_report.md` |
 | W53（13 类场景扩展） | 1535 passed / 302 subtests / 0 failed（406.58 s） | `docs/reports/W53_report.md` L66–68；说明书 v10 §6.2、§6.7.2 |

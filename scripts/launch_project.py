@@ -6,6 +6,7 @@ from contextlib import contextmanager
 import ctypes
 from ctypes import wintypes
 import hashlib
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -78,7 +79,7 @@ def project_available(url: str) -> bool:
         with opener.open(Request(url + DASHBOARD), timeout=2) as response:
             html = response.read(2 * 1024 * 1024).decode("utf-8")
         return "合同合规审查" in html and "gradio_config" in html
-    except (OSError, URLError, ValueError, UnicodeError):
+    except (OSError, HTTPException, URLError, ValueError, UnicodeError):
         return False
 
 

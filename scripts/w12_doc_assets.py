@@ -54,6 +54,8 @@ def model_rows():
     return tables,columns
 
 def source_assets():
+    from src.ui.navigation import NAVIGATION
+
     tables,columns=model_rows();routes=[];sources={}
     paths=sorted((ROOT/'src/api').glob('*.py'))+[ROOT/'src/ui/layout.py']
     for p in paths:
@@ -88,9 +90,7 @@ def source_assets():
                 if target.is_file():
                     dest=target.parent.relative_to(ROOT).as_posix()
                     if parent!=dest:edges.add((parent,dest));layers.add(dest)
-    navtree=ast.parse((ROOT/'src/ui/layout.py').read_text('utf-8'))
-    nav=next(ast.literal_eval(n.value) for n in navtree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='NAVIGATION' for t in n.targets))
-    return dict(tables=tables,columns=columns,http_endpoints=routes,agent_nodes=nodes,agent_node_sources=node_sources,state_fields=fields,page_paths=nav,
+    return dict(tables=tables,columns=columns,http_endpoints=routes,agent_nodes=nodes,agent_node_sources=node_sources,state_fields=fields,page_paths=NAVIGATION,
                 import_layers=sorted(layers),import_edges=sorted(edges),source_sha256=sources,
                 scope='All source-declared custom HTTP routes in src/api plus public font route; legacy and workspace separated. Gradio/Starlette generated internals are framework routes, not custom business endpoints.')
 
