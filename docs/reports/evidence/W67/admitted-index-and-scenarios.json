@@ -1,0 +1,47 @@
+{
+  "raw_first_512_rejected": {
+    "unknown_validity_or_unsupported_source": 512
+  },
+  "admitted_sample": 512,
+  "exit_code": 0,
+  "index": {
+    "status": "ready",
+    "message": "当日法规索引已就绪，可以上传合同。",
+    "as_of": "2026-11-25",
+    "indexed_count": 512,
+    "fingerprint": "c0d070bb2469d925078e424b0bf4ae773f1a2818553b7ab738fc7ed7f160a2de",
+    "preparation_seconds": 19.401788
+  },
+  "scenarios": [
+    {
+      "expected": "销售",
+      "predicted": "销售",
+      "method": "text_evidence_v1"
+    },
+    {
+      "expected": "采购",
+      "predicted": "采购",
+      "method": "text_evidence_v1"
+    },
+    {
+      "expected": "服务",
+      "predicted": "服务",
+      "method": "text_evidence_v1"
+    },
+    {
+      "expected": "雇佣",
+      "predicted": "雇佣",
+      "method": "text_evidence_v1"
+    },
+    {
+      "expected": "合作",
+      "predicted": "合作",
+      "method": "text_evidence_v1"
+    },
+    {
+      "expected": "租赁",
+      "predicted": "租赁",
+      "method": "text_evidence_v1"
+    }
+  ]
+}

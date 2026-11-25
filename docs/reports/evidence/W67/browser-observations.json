@@ -1,0 +1,88 @@
+{
+  "workspacePages": 10,
+  "accountPage": true,
+  "entryGuest": true,
+  "emptyUpload": "请先选择合同文件。",
+  "guestReportFacts": {
+    "clauses": 5,
+    "riskSignals": {
+      "middle": 1,
+      "unassessed": 4
+    },
+    "downloadRequiresConfirmation": true,
+    "markdownLink": true,
+    "htmlLink": true
+  },
+  "auth": {
+    "invalidLogin": "邮箱或密码不正确。",
+    "registered": true,
+    "claimDisabledBeforeConfirm": true,
+    "claimedContracts": 1,
+    "claimedReviews": 1,
+    "returnToSameReport": true,
+    "logoutGuestEmpty": true,
+    "reloginOwnedList": true
+  },
+  "compare": {
+    "browserVersions": 2,
+    "changedClauses": 1,
+    "reopened": true
+  },
+  "stats": {
+    "contractCount": 1,
+    "reviews": 2,
+    "title": "每日返回审查结果的合同数",
+    "displayedUnit": "次成功返回结果"
+  },
+  "library": {
+    "recognizedScenario": "采购",
+    "displayedType": "其他",
+    "filterByScenarioReturnedNone": true
+  },
+  "reminders": {
+    "foundDate": "2026-12-15",
+    "blankItemAutoSavedCandidate": true,
+    "clearOnSelectObserved": true,
+    "retryDate": "2027-01-09",
+    "revision": 2,
+    "windows": [
+      30,
+      60
+    ],
+    "historicalDateRetained": true
+  },
+  "keyboard": {
+    "clip": "inset(50%)",
+    "enterFocused": "workspace-heading"
+  },
+  "colors": {
+    "light": {
+      "fg": [
+        100,
+        116,
+        139
+      ],
+      "bg": [
+        255,
+        255,
+        255
+      ]
+    },
+    "dark": {
+      "fg": [
+        226,
+        232,
+        240
+      ],
+      "bg": [
+        255,
+        255,
+        255
+      ]
+    }
+  },
+  "evaluationReview": {
+    "emptyStoreMessage": "复核台账不可用。",
+    "configuredFixtureRequired": true
+  }
+}

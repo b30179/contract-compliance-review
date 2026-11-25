@@ -1,0 +1,36 @@
+{
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_calls": 0,
+  "source": {
+    "pid": 37992,
+    "port": 6746,
+    "version": "9.5.0"
+  },
+  "mysql_restarted": {
+    "pid": 7800,
+    "port": 6746,
+    "version": "9.5.0"
+  },
+  "owned_report_after_service_db_restart": true,
+  "backup_bytes": 69349,
+  "target": {
+    "pid": 31880,
+    "port": 6747,
+    "version": "9.5.0"
+  },
+  "restored_accounts": true,
+  "restored_report_matches": true,
+  "guest_denied": true,
+  "status": "pass",
+  "ports": [
+    {
+      "port": 6746,
+      "closed": true
+    },
+    {
+      "port": 6747,
+      "closed": true
+    }
+  ]
+}

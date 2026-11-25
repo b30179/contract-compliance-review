@@ -1,0 +1,170 @@
+{
+  "scope": "隔离 MySQL HTTP 接口",
+  "cases": [
+    {
+      "name": "健康检查、认证迁移和全部实际页面",
+      "status": "pass",
+      "result": {
+        "index": "ready",
+        "db": "ready",
+        "auth": "ready",
+        "routes": {
+          "/ui/01-dashboard/": 200,
+          "/ui/02-upload/": 200,
+          "/ui/03-review/": 200,
+          "/ui/04-collaboration/": 200,
+          "/ui/05-report/": 200,
+          "/ui/06-version-diff/": 200,
+          "/ui/07-analytics/": 200,
+          "/ui/08-auth-library/": 200,
+          "/ui/09-obligation/": 200,
+          "/ui/10-human-review/": 200,
+          "/account": 200,
+          "/account/security": 200
+        }
+      }
+    },
+    {
+      "name": "游客可匿名使用且认领须登录",
+      "status": "pass",
+      "result": {
+        "identity": "anonymous",
+        "guest_claim": 401,
+        "guest_library_items": 0
+      }
+    },
+    {
+      "name": "无效注册及错误密码明确拒绝",
+      "status": "pass",
+      "result": {
+        "invalid_email": 422,
+        "invalid_login": 401,
+        "page_retry": true
+      }
+    },
+    {
+      "name": "游客 TXT → 场景路由 → 多 Agent 审查 → MySQL 入库",
+      "status": "pass",
+      "result": {
+        "scenario": "采购",
+        "method": "text_evidence_v1",
+        "findings": 5,
+        "risk_score_state": null,
+        "extraction": "success",
+        "report": "success"
+      }
+    },
+    {
+      "name": "原报告在线回读、Markdown 与离线 HTML 导出",
+      "status": "pass",
+      "result": {
+        "md_bytes": 8317,
+        "html_bytes": 6522,
+        "csp": true
+      }
+    },
+    {
+      "name": "注册前后归属、手动认领、不重复转移及账户隔离",
+      "status": "pass",
+      "result": {
+        "claimed": {
+          "claimed_contracts": 1,
+          "claimed_reviews": 1
+        },
+        "repeat": {
+          "claimed_contracts": 0,
+          "claimed_reviews": 0
+        },
+        "duplicate_registration": 409
+      }
+    },
+    {
+      "name": "上传异常、超 5 MiB 与关闭 OCR 的扫描件",
+      "status": "failed",
+      "error": "AssertionError",
+      "detail": "POST /api/review HTTP 415 unsupported_format; 预期 (422,)"
+    },
+    {
+      "name": "DOCX 与有文字层 PDF 的内容抽取",
+      "status": "failed",
+      "error": "AssertionError",
+      "detail": ""
+    },
+    {
+      "name": "同内容提示、新版沿用合同、双向比较和保存回读",
+      "status": "pass",
+      "result": {
+        "repeat_hint": true,
+        "override": "manual_selection",
+        "counts": {
+          "added": 0,
+          "removed": 0,
+          "modified": 1,
+          "unchanged": 4
+        },
+        "readback": true
+      }
+    },
+    {
+      "name": "看板、风险统计及零数据账户",
+      "status": "pass",
+      "result": {
+        "owner_reviews": 5,
+        "peer_reviews": 0,
+        "overview_metrics": {
+          "reviewed_contracts": 3,
+          "review_count": 5,
+          "today_review_count": 5,
+          "high_risk_contracts": 0,
+          "due_within_90": null,
+          "due_obligations_within_90": null,
+          "notification_count": null
+        }
+      }
+    },
+    {
+      "name": "人工复核意见保存、确认和权限校验",
+      "status": "pass",
+      "result": {
+        "items": 5,
+        "saved": true,
+        "ownership": 404
+      }
+    },
+    {
+      "name": "履约候选、日期与依据校验、重复提交和通知去重",
+      "status": "pass",
+      "result": {
+        "date_candidate": {
+          "status": "extracted",
+          "due_date": "2026-12-15",
+          "persisted": false
+        },
+        "first": 1,
+        "repeat": 0,
+        "peer_notices": 0
+      }
+    },
+    {
+      "name": "合同导出确认、软归档、既有报告留档",
+      "status": "failed",
+      "error": "AssertionError",
+      "detail": "GET /api/review/e15b5186-dc3b-49dd-a0f7-b7f40c941ff6 HTTP 404 record_not_found; 预期 (200,)"
+    },
+    {
+      "name": "自动审查模型关停降级与方向层无虚假准确率",
+      "status": "failed",
+      "error": "AssertionError",
+      "detail": ""
+    },
+    {
+      "name": "续期、退出与重新登录",
+      "status": "pass",
+      "result": {
+        "refresh": true,
+        "logout_guest": true,
+        "relogin": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_calls": 0,
+  "source": {
+    "pid": 33872,
+    "port": 14329,
+    "version": "9.5.0"
+  },
+  "mysql_restarted": {
+    "pid": 40952,
+    "port": 14329,
+    "version": "9.5.0"
+  },
+  "owned_report_after_service_db_restart": true,
+  "backup_bytes": 69779,
+  "target": {
+    "pid": 22080,
+    "port": 14330,
+    "version": "9.5.0"
+  },
+  "status": "failed",
+  "error_type": "CalledProcessError",
+  "error": "Command '['C:\\\\Program Files\\\\MySQL\\\\MySQL Server 9.5\\\\bin\\\\mysql.exe', '--no-defaults', '--protocol=TCP', '--host=127.0.0.1', '--port=14330', '--user=root', 'contract_review_e2e_b0c3126fbec14791902036ec1974bd97']' returned non-zero exit status 1.",
+  "ports": [
+    {
+      "port": 14329,
+      "closed": true
+    },
+    {
+      "port": 14330,
+      "closed": true
+    }
+  ]
+}

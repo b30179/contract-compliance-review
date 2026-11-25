@@ -1,0 +1,56 @@
+{
+  "scope": "打包器实际收集规则，投影至启动依赖；未生成交付包",
+  "targets": {
+    "school": {
+      "files_checked": {
+        "src/ui/layout.py": true,
+        "src/ui/account.css": true,
+        "docs/design/components/styles.css": false,
+        "docs/design/components/fonts/InterVariable.woff2": false,
+        "scripts/bootstrap.py": false,
+        "scripts/prepare_database.py": false,
+        "scripts/launch_project.py": false,
+        "env.example": false,
+        "一键启动.cmd": false,
+        "start.bat": true,
+        "docs/runtime.md": false
+      },
+      "layout_import_exit_code": 1,
+      "layout_import_tail": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\Yuki\\\\tmp\\\\codex-w67-package-md6r1eeo\\\\school\\\\docs\\\\design\\\\components\\\\styles.css'"
+    },
+    "defense": {
+      "files_checked": {
+        "src/ui/layout.py": true,
+        "src/ui/account.css": true,
+        "docs/design/components/styles.css": false,
+        "docs/design/components/fonts/InterVariable.woff2": false,
+        "scripts/bootstrap.py": false,
+        "scripts/prepare_database.py": false,
+        "scripts/launch_project.py": false,
+        "env.example": false,
+        "一键启动.cmd": false,
+        "start.bat": true,
+        "docs/runtime.md": false
+      },
+      "layout_import_exit_code": 1,
+      "layout_import_tail": "FileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\Yuki\\\\tmp\\\\codex-w67-package-md6r1eeo\\\\defense\\\\docs\\\\design\\\\components\\\\styles.css'"
+    },
+    "github": {
+      "files_checked": {
+        "src/ui/layout.py": true,
+        "src/ui/account.css": true,
+        "docs/design/components/styles.css": true,
+        "docs/design/components/fonts/InterVariable.woff2": true,
+        "scripts/bootstrap.py": true,
+        "scripts/prepare_database.py": true,
+        "scripts/launch_project.py": true,
+        "env.example": false,
+        "一键启动.cmd": false,
+        "start.bat": true,
+        "docs/runtime.md": true
+      },
+      "layout_import_exit_code": 0,
+      "layout_import_tail": "True"
+    }
+  }
+}
