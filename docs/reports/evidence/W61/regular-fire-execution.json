@@ -1,0 +1,12 @@
+{
+  "command": [
+    "D:\\ZM\\\u57fa\u4e8e\u591aAgent\u534f\u4f5c\u7684\u5408\u540c\u5408\u89c4\u5ba1\u67e5\u7cfb\u7edf\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-c",
+    "from datetime import datetime, timedelta, timezone\nfrom queue import Queue\nimport json, os\nfrom pathlib import Path\nfrom apscheduler.events import EVENT_JOB_EXECUTED, EVENT_JOB_ERROR\nfrom src.notify.service import DAILY_REMINDER_JOB_ID, ReminderService\nfrom src.persistence import StoreError\n\nclass FixtureRepository:\n    available=True\n    def list_active_obligations(self, principal=None):\n        if not self.available:\n            raise StoreError(503,\"database_unavailable\",\"isolated fixture\")\n        return []\n\nrepository=FixtureRepository()\nservice=ReminderService(repository)\nevents=Queue()\ntry:\n    assert service.start()[\"running\"]\n    scheduler=service._scheduler\n    scheduler.add_listener(events.put,EVENT_JOB_EXECUTED|EVENT_JOB_ERROR)\n    regular=scheduler.get_job(DAILY_REMINDER_JOB_ID).next_run_time\n    repository.available=False\n    service.retry_delay_seconds=lambda: 86401\n    scheduler.modify_job(DAILY_REMINDER_JOB_ID,next_run_time=datetime.now(timezone.utc)+timedelta(milliseconds=200))\n    event=events.get(timeout=10)\n    assert event.exception is None and event.retval[\"status\"]==\"unavailable\"\n    actual=scheduler.get_job(DAILY_REMINDER_JOB_ID).next_run_time\n    assert actual==regular and len(scheduler.get_jobs())==1\nfinally:\n    service.stop()\nwith Path(os.environ[\"W61_EDGE_RECEIPT\"]).open(\"x\",encoding=\"utf-8\") as log:\n    json.dump({\"next_regular_preserved\":actual==regular,\"regular_time\":actual.isoformat(),\n               \"scope\":\"accelerated real APScheduler job; retry delay deliberately exceeded next regular fire\",\n               \"scheduled_jobs\":1,\"external_requests\":0,\"provider_response_calls\":0},log,indent=2)"
+  ],
+  "cwd": "D:\\Yuki\\tmp\\codex-w61-suite-3l0_mw6o\\repo",
+  "exit_code": 0
+}

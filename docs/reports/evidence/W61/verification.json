@@ -1,0 +1,129 @@
+{
+  "task": "T-10",
+  "owner": "Codex",
+  "status": "Review",
+  "checkout_head": "104697438f268e1aa95a550cf7444fa440710553",
+  "suite_snapshot_head": "382bad6fe2cc821caa63c223a6bef9a4169683f0",
+  "changed_paths": [
+    "src/notify/service.py",
+    "tests/test_reminder_startup_recovery.py",
+    "PROJECT.md",
+    "TASKS.md",
+    "docs/reports/W61_report.md",
+    "docs/reports/evidence/W61/"
+  ],
+  "source_parity": "source-parity.json",
+  "head_transition_during_run": true,
+  "commits_created_by_this_execution": 0,
+  "pytest": {
+    "before": {
+      "passed": 1559,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 561.22,
+      "log": "pytest-final.log"
+    },
+    "before_log": "../W60/pytest-final.log",
+    "after": {
+      "passed": 1563,
+      "subtests": 302,
+      "failed": 0,
+      "seconds": 554.57,
+      "log": "pytest.log"
+    },
+    "targeted": {
+      "passed": 57,
+      "subtests": 7,
+      "failed": 0,
+      "seconds": 64.13,
+      "log": "pytest-reminders.log"
+    }
+  },
+  "commands": {
+    "pytest.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests",
+      "docs/reports/evidence/W34/verification.py"
+    ],
+    "pytest-reminders.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/test_workflow_completion.py",
+      "tests/test_w5_reminders.py",
+      "tests/test_w16_notification_status.py",
+      "tests/test_reminder_startup_recovery.py",
+      "tests/test_w15_due_queries.py"
+    ],
+    "rule.log": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "scripts/w22_rule_gate.py",
+      "--out",
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W61\\rule.json"
+    ],
+    "numbers.json": [
+      "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.venv\\Scripts\\python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "scripts/w13_verify_numbers.py",
+      "--format",
+      "json"
+    ]
+  },
+  "exit_codes": {
+    "pytest-reminders.log": 0,
+    "pytest.log": 0,
+    "rule.log": 0,
+    "numbers.json": 0
+  },
+  "strict_admission": "PASS",
+  "number_gate": {
+    "total": 43,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "mysql": "mysql-daily-recovery.json",
+  "mysql_cleanup": "mysql-cleanup.json",
+  "schedule_precedence": "regular-fire-preserved.json",
+  "owned_suite_root_removed": true,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "formal_db_connections": 0,
+  "pending": [
+    "Continuous overnight process acceptance",
+    "Live SMTP delivery"
+  ],
+  "artifact_sha256": {
+    "execution.json": "3039f20a7a8b55442b154cfbba652ee5ce05f06035fa05730254e68c680cee87",
+    "git-after.txt": "075ac0c9bedbbd05de6b39a5f451494583d5241c84b4f7588c2fcb398e86ce54",
+    "mysql-cleanup.json": "3d33600b2c03e6ddecb7128d06430dcffe9fc5d1440966ae6d49ffe3c1c2a552",
+    "mysql-daily-recovery.json": "cc6e379e0e7c8c2b2abfebea7749edafeb3b83021bff4b30965222278f33f20e",
+    "mysql-daily-recovery.log": "cbeb84ad677437ad3a0d3b33e524d24941bc1537c7b5298440ddaac0b16a26e7",
+    "mysql-execution.json": "0ec050259cfa82d17b8fa433e3310bb197447172d6adbedc23eee66c69a07855",
+    "mysql-first-start.log": "07cf70c67d976c4e5bb73ac265bb02abf8343c4a5fa836242421af7444fbe51f",
+    "mysql-init.log": "9a587df5e8228d1f7120d2c6aaa125bca559c446af453b68428bc02f1e5430d6",
+    "mysql-recovered-start.log": "e26e3c5dc32a26c96e49c5adbe13f9259f350a7f8c3b5dad2ab5ed836e14b4be",
+    "mysql-setup.json": "12dde26cb251337ebdf7bb57ea9fb339d7137c948110790d5a1904bf5ebb7c3a",
+    "numbers.json": "7a90e048fd70ca221eaf1f01990a55fc02c42b5698ff4e6cf7a7c01ecda2c912",
+    "pytest-reminders.log": "c65a3d1e9ecd7a244ada707a5f58168fc57df4c3ad3329772b3f8c8d30abb942",
+    "pytest.log": "632e124ee0ad77e81bdd105249be63166ea04897024418fd6a2b8313eb97e34c",
+    "regular-fire-execution.json": "fea26289921a4f84d9d1bff45084bce4bb8404834577277da80ccb295ed3806b",
+    "regular-fire-preserved.json": "96326fc84ef384261ea413a12be0874bb220397d18c21162ab0b71b083466a33",
+    "regular-fire.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rule.json": "249d4fb8b3cef9c883c628ac3ab98967e452f5b3b0172353556f01f52b6f7a95",
+    "rule.log": "91bbc3d567b4e7b30d6a00a210c0d1f9863acbe8e1bc2fc9e962a94c56b0b0d1",
+    "setup.json": "0d816fe46ed4e05255c048b4a7acb78b4a26abb670a09ce65628a6be2f8d1a6f",
+    "source-parity.json": "0c92e7a211b3ac2ca44a9c25aed72f5a744f3e7eb0f7afdfffcf74979a120bbf"
+  }
+}
