@@ -48,12 +48,17 @@ CNINFO_HEADERS = [
     "-H", "X-Requested-With: XMLHttpRequest",
 ]
 DEFAULT_KEYWORDS = [
-    "采购合同", "重大合同", "服务合同", "框架协议", "补充协议", "销售合同",
-    "租赁合同", "劳务合同", "承揽合同", "咨询合同", "技术开发", "设备采购",
-    "物资采购", "运维服务", "建设工程", "借款合同",
+    "法律意见书", "担保", "承包合同", "采购合同", "重大合同", "服务合同",
+    "框架协议", "补充协议", "销售合同", "租赁合同", "劳务合同", "承揽合同",
+    "咨询合同", "技术开发", "设备采购", "物资采购", "运维服务", "建设工程",
+    "借款合同",
 ]
 DEFAULT_PAGES_PER_KEY = 3
-DEFAULT_WINDOW_DAYS = 30
+DEFAULT_WINDOW_DAYS = 14
+DEFAULT_MAX_DOWNLOADS = 150
+# 深翻关键词：实测只有「法律意见书」在第 3 页以后仍有命中（90 天窗口探到第 13 页），
+# 其余关键词第 2~3 页即空 ⇒ 统一 pages-per-key 会把请求预算浪费在空页上。
+DEFAULT_KEYWORD_PAGES = {"法律意见书": 13}
 POLICY_TERMS_URLS = Path(r"D:\Yuki\logs\policyterms\urls.txt")
 PUBLIC_SOURCES = (
     {"source": "cpic_official_terms", "category": "insurance_terms", "document_kind": "public_policy_terms",
@@ -146,33 +151,66 @@ def rolling_se_date(today: date | None = None, window_days: int = DEFAULT_WINDOW
 
 
 def cninfo_candidates(keywords: list[str], pages_per_key: int = DEFAULT_PAGES_PER_KEY, *,
-                      window_days: int = DEFAULT_WINDOW_DAYS, today: date | None = None) -> list[dict]:
+                      window_days: int = DEFAULT_WINDOW_DAYS, today: date | None = None,
+                      errors: list[dict] | None = None, request_counter: list[int] | None = None,
+                      keyword_pages: dict[str, int] | None = None, search_retries: int = 1,
+                      retry_counter: list[int] | None = None) -> list[dict]:
     found: list[dict] = []
     se_date = rolling_se_date(today=today, window_days=window_days)
     for key in keywords:
-        for page in range(1, pages_per_key + 1):
+        depth = (keyword_pages or {}).get(key, pages_per_key)
+        for page in range(1, depth + 1):
             body = "&".join([
                 "pageNum=%d" % page, "pageSize=30", "column=szse", "tabName=fulltext",
                 "searchkey=%s" % key, "seDate=%s" % se_date, "sortName=", "sortType=", "isHLtitle=true",
             ])
-            proc = curl([*CNINFO_HEADERS, "-X", "POST", CNINFO_API, "--data-raw", body], timeout=40)
-            try:
-                data = json.loads(proc.stdout)
-            except Exception:  # noqa: BLE001
+            announcements = None
+            last_exc: Exception | None = None
+            for attempt in range(max(0, search_retries) + 1):
+                try:
+                    if request_counter is not None:
+                        request_counter[0] += 1
+                    proc = curl([*CNINFO_HEADERS, "-X", "POST", CNINFO_API, "--data-raw", body], timeout=40)
+                    data = json.loads(proc.stdout)
+                    if proc.returncode != 0:
+                        raise ValueError("curl returncode=%s" % proc.returncode)
+                    announcements = data.get("announcements")
+                    if announcements is not None and not isinstance(announcements, list):
+                        raise ValueError("announcements 字段格式异常")
+                    last_exc = None
+                    break
+                except Exception as exc:  # noqa: BLE001
+                    last_exc = exc
+                    if attempt < max(0, search_retries):
+                        if retry_counter is not None:
+                            retry_counter[0] += 1
+                        time.sleep(2 + attempt * 3)
+            if last_exc is not None:
+                if errors is not None:
+                    errors.append({"stage": "search", "keyword": key, "page": page,
+                                   "error": "%s: %s" % (type(last_exc).__name__, last_exc)})
                 continue
-            for item in data.get("announcements") or []:
-                title = (item.get("announcementTitle") or "").replace("<em>", "").replace("</em>", "")
-                adjunct = item.get("adjunctUrl") or ""
-                if not any(token in title for token in ("合同", "协议")) or not adjunct.lower().endswith(".pdf"):
-                    continue
-                found.append({
-                    "source": "cninfo",
-                    "keyword": key,
-                    "title": title,
-                    "company": item.get("secName") or item.get("secCode") or "",
-                    "url": "http://static.cninfo.com.cn/" + adjunct.lstrip("/"),
-                    "published": item.get("announcementTime") or "",
-                })
+            for item in announcements or []:
+                try:
+                    title = (item.get("announcementTitle") or "").replace("<em>", "").replace("</em>", "")
+                    adjunct = item.get("adjunctUrl") or ""
+                    is_contract = any(token in title for token in ("合同", "协议"))
+                    is_legal_opinion = key == "法律意见书" and "法律意见书" in title
+                    if not (is_contract or is_legal_opinion) or not adjunct.lower().endswith(".pdf"):
+                        continue
+                    found.append({
+                        "source": "cninfo",
+                        "keyword": key,
+                        "title": title,
+                        "document_kind": "legal_opinion" if is_legal_opinion else "contract",
+                        "company": item.get("secName") or item.get("secCode") or "",
+                        "url": "http://static.cninfo.com.cn/" + adjunct.lstrip("/"),
+                        "published": item.get("announcementTime") or "",
+                    })
+                except Exception as exc:  # noqa: BLE001
+                    if errors is not None:
+                        errors.append({"stage": "search", "keyword": key, "page": page,
+                                       "error": "%s: %s" % (type(exc).__name__, exc)})
     return found
 
 
@@ -182,6 +220,40 @@ def download(url: str, dest: Path, timeout: int = 90) -> bool:
         return False
     with dest.open("rb") as stream:
         return stream.read(5) == b"%PDF-"
+
+
+def historical_scored_documents(evidence_root: Path = EVIDENCE) -> dict[str, str]:
+    """读取已归档扫描件的完整 URL 与 SHA，用于下载前排除已评分文件。"""
+    documents = {}
+    for receipt in evidence_root.rglob("run.json"):
+        try:
+            run = json.loads(receipt.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for item in run.get("scanned_new", []):
+            if item.get("url") and item.get("sha256"):
+                documents[item["url"]] = item["sha256"]
+    return documents
+
+
+def historical_documents(evidence_root: Path = EVIDENCE) -> dict[str, str]:
+    """读取历史收据里的 URL 与 SHA 索引，用于下载前跳过已处理过的文件。"""
+    documents = {}
+    for receipt in evidence_root.rglob("run.json"):
+        try:
+            run = json.loads(receipt.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for bucket in ("scanned_new", "text_docs", "duplicate_docs"):
+            for item in run.get(bucket) or []:
+                if item.get("url") and item.get("sha256"):
+                    documents[item["url"]] = item["sha256"]
+    return documents
+
+
+def recent_scanned_summary(runs: list[dict], limit: int = 20) -> tuple[int, int]:
+    recent = runs[-limit:]
+    return len(recent), sum(int(item.get("scanned_new", 0)) for item in recent)
 
 
 # ---------------------------------------------------------------- OCR 与评测
@@ -279,9 +351,12 @@ def main() -> int:
     global WORK, POOL
     parser = argparse.ArgumentParser()
     parser.add_argument("--max-new", type=int, default=12, help="单轮最多处理的新扫描件数量")
+    parser.add_argument("--max-downloads", type=int, default=DEFAULT_MAX_DOWNLOADS, help="单轮最多尝试下载的 PDF 数量")
     parser.add_argument("--ocr-pages", type=int, default=20, help="每份文件最多 OCR 页数")
     parser.add_argument("--keywords", default=",".join(DEFAULT_KEYWORDS))
     parser.add_argument("--pages-per-key", type=int, default=DEFAULT_PAGES_PER_KEY, help="每个关键词抓取页数")
+    parser.add_argument("--keyword-pages", default="", help="按关键词单独指定页数，形如 法律意见书:13（覆盖 pages-per-key）")
+    parser.add_argument("--search-retries", type=int, default=1, help="检索失败重试次数（退避 2s/5s）")
     parser.add_argument("--window-days", type=int, default=DEFAULT_WINDOW_DAYS, help="巨潮检索滚动天数窗口（<=0表示不限）")
     parser.add_argument("--dry-run", action="store_true", help="只采集不 OCR")
     parser.add_argument("--sources", choices=("all", "legacy", "extensions"), default="all")
@@ -305,34 +380,76 @@ def main() -> int:
     known = state.setdefault("known", {})
     today = date.today().isoformat()
     keywords = [k for k in args.keywords.split(",") if k]
+    keyword_pages: dict[str, int] = {}
+    for item in args.keyword_pages.split(","):
+        name, _, pages = item.partition(":")
+        if name.strip() and pages.strip().isdigit():
+            keyword_pages[name.strip()] = max(1, int(pages.strip()))
+    for name, pages in DEFAULT_KEYWORD_PAGES.items():
+        keyword_pages.setdefault(name, pages)
     se_date = rolling_se_date(window_days=args.window_days)
     run = {"date": today, "started": datetime.now().isoformat(timespec="seconds"),
            "keywords": keywords, "pages_per_key": args.pages_per_key,
+           "keyword_pages": keyword_pages, "search_retries": args.search_retries,
+           "search_retries_used": 0,
            "window_days": args.window_days, "se_date": se_date,
            "scanned_new": [], "text_docs": [], "errors": [],
            "duplicate_docs": [], "sources": args.sources,
+           "legal_opinions": [], "contract_docs": [], "download_attempts": 0,
            "state_seed_sha256": sha256(args.state_file) if args.state_file.is_file() else None,
            "notify_enabled": not args.no_notify and not args.dry_run}
 
-    candidates = (cninfo_candidates(keywords, pages_per_key=args.pages_per_key, window_days=args.window_days)
+    search_request_counter = [0]
+    search_retry_counter = [0]
+    candidates = (cninfo_candidates(keywords, pages_per_key=args.pages_per_key, window_days=args.window_days,
+                                    errors=run["errors"], request_counter=search_request_counter,
+                                    keyword_pages=keyword_pages, search_retries=args.search_retries,
+                                    retry_counter=search_retry_counter)
                   if args.sources != "extensions" else [])
+    run["search_retries_used"] = search_retry_counter[0]
     if args.sources != "legacy":
         candidates.extend(public_candidates())
+    unique_candidates = []
     seen_urls = set()
     for item in candidates:
         if item["url"] in seen_urls:
             continue
         seen_urls.add(item["url"])
+        unique_candidates.append(item)
+    unique_url_count = len(seen_urls)
+    scored_documents = historical_scored_documents()
+    seen_documents = historical_documents()
+    known_urls = {meta.get("url") for meta in known.values() if isinstance(meta, dict) and meta.get("url")}
+    stop_reason = "candidates_exhausted"
+    for item in unique_candidates:
         if len(run["scanned_new"]) >= args.max_new:
+            stop_reason = "max_new_reached"
             break
+        if run["download_attempts"] >= args.max_downloads:
+            stop_reason = "max_downloads_reached"
+            break
+        if scored_documents.get(item["url"]):
+            run["duplicate_docs"].append({"url": item["url"], "sha256": scored_documents[item["url"]],
+                                           "source": item["source"], "reason": "historically_scored"})
+            continue
+        if item["url"] in seen_documents or item["url"] in known_urls:
+            digest = seen_documents.get(item["url"])
+            run["duplicate_docs"].append({"url": item["url"], "sha256": digest,
+                                           "source": item["source"], "reason": "historically_seen"})
+            continue
         dest = POOL / (hashlib.sha256(item["url"].encode()).hexdigest()[:16] + "_" + label + ".pdf")
         try:
+            run["download_attempts"] += 1
             if not download(item["url"], dest):
                 run["errors"].append({"url": item["url"], "error": "download failed"})
                 continue
             digest = sha256(dest)
             if digest in known:
-                run["duplicate_docs"].append({"url": item["url"], "sha256": digest, "source": item["source"]})
+                run["duplicate_docs"].append({"url": item["url"], "sha256": digest, "source": item["source"],
+                                               "reason": "duplicate_sha"})
+                if isinstance(known[digest], dict):
+                    known[digest].setdefault("url", item["url"])
+                known_urls.add(item["url"])
                 continue
             pages, chars = pdf_profile(dest)
             item.update({"sha256": digest, "pages": pages, "text_chars": chars,
@@ -344,15 +461,21 @@ def main() -> int:
                 if not has_image_pages(dest):
                     run["errors"].append({"url": item["url"], "error": "少文字但没有图像页，不认作扫描件"})
                     continue
-                # 图像页扫描件：真实扫描合同候选
+                # 图像页扫描件：新增扫描文档候选
                 run["scanned_new"].append(item)
+                (run["legal_opinions"] if item.get("document_kind") == "legal_opinion"
+                 else run["contract_docs"]).append(item)
                 known[digest] = {"title": item["title"], "source": item["source"], "date": today,
-                                 "pages": pages, "kind": "scanned"}
+                                 "pages": pages, "kind": "scanned", "url": item["url"]}
+                known_urls.add(item["url"])
             else:
                 item["kind"] = "text"
                 run["text_docs"].append(item)
+                (run["legal_opinions"] if item.get("document_kind") == "legal_opinion"
+                 else run["contract_docs"]).append(item)
                 known[digest] = {"title": item["title"], "source": item["source"], "date": today,
-                                 "pages": pages, "kind": "text"}
+                                 "pages": pages, "kind": "text", "url": item["url"]}
+                known_urls.add(item["url"])
         except Exception as exc:  # noqa: BLE001
             run["errors"].append({"url": item.get("url", ""), "error": "%s: %s" % (type(exc).__name__, exc)})
 
@@ -365,7 +488,12 @@ def main() -> int:
             name, url = line.split("|", 1)
             dest = POOL / ("policy_" + hashlib.sha256(url.strip().encode()).hexdigest()[:16] + "_" + label + ".pdf")
             try:
+                if run["download_attempts"] >= args.max_downloads:
+                    stop_reason = "max_downloads_reached"
+                    break
+                run["download_attempts"] += 1
                 if not download(url.strip(), dest, timeout=90):
+                    run["errors"].append({"url": url.strip(), "error": "download failed"})
                     continue
                 digest = sha256(dest)
                 policy.append({"name": name.strip(), "url": url.strip(), "sha256": digest,
@@ -375,6 +503,9 @@ def main() -> int:
             except Exception as exc:  # noqa: BLE001
                 run["errors"].append({"url": url.strip(), "error": "%s: %s" % (type(exc).__name__, exc)})
     run["policy_terms"] = policy
+    run["stop_reason"] = stop_reason
+    run["external_requests"] = search_request_counter[0] + run["download_attempts"]
+    run["provider_response_calls"] = 0
 
     if not args.dry_run:
         for item in run["scanned_new"]:
@@ -390,6 +521,7 @@ def main() -> int:
     state.setdefault("runs", []).append({"date": today, "finished": run["finished"],
                                          "scanned_new": len(run["scanned_new"]),
                                          "text_docs": len(run["text_docs"])})
+    history_runs, history_scanned = recent_scanned_summary(state["runs"])
     save_state(state, WORK / "state.json" if args.work_dir else STATE)
 
     # --- 仓库只留指标：任何正文一律剥离，命中片段超过 80 字截断并留哈希 ---
@@ -422,31 +554,44 @@ def main() -> int:
     err_count = len(run["errors"])
     stalled = scanned_count == 0
     if stalled:
-        if not seen_urls:
-            stalled_reason = f"未获取任何候选 PDF（keywords={len(keywords)}, se_date={se_date or '空'}, errors={err_count}）"
+        history_message = f"本轮无新扫描件（近 {history_runs} 轮共 {history_scanned} 份）"
+        if not unique_url_count:
+            stalled_reason = (f"{history_message}；未获取任何候选 PDF（keywords={len(keywords)}, "
+                              f"se_date={se_date or '空'}, errors={err_count}）")
         else:
-            stalled_reason = (f"本轮未发现新增图像型扫描件（unique_urls={len(seen_urls)}, duplicates={dup_count}, "
-                              f"text_docs={text_count}, errors={err_count}）")
+            stalled_reason = (f"{history_message}；本轮未发现新增图像型扫描件（unique_urls={unique_url_count}, "
+                              f"duplicates={dup_count}, text_docs={text_count}, errors={err_count}）")
     else:
         stalled_reason = None
     low_yield_reason = None
     if 0 < scanned_count < 3:
         low_yield_reason = (f"本轮新增扫描件 {scanned_count} 份（<3），其余候选中 text_docs={text_count}, "
                             f"duplicates={dup_count}, errors={err_count}")
+    classified_pdf_count = len(run["text_docs"]) + len(run["scanned_new"])
+    density = (scanned_count / classified_pdf_count) if classified_pdf_count else None
     params_info = {
         "keywords_count": len(keywords),
         "pages_per_key": args.pages_per_key,
         "window_days": args.window_days,
         "se_date": se_date,
         "candidates_fetched": len(candidates),
-        "unique_urls": len(seen_urls),
+        "unique_urls": unique_url_count,
         "max_new": args.max_new,
+        "max_downloads": args.max_downloads,
+        "download_attempts": run["download_attempts"],
+        "stop_reason": stop_reason,
     }
     checks_payload = {
         "date": today, "status": "STALLED" if stalled else "OK", "stalled": stalled,
+        "external_requests": run["external_requests"], "provider_response_calls": run["provider_response_calls"],
         "stalled_reason": stalled_reason, "low_yield_reason": low_yield_reason,
         "params": params_info, "keywords": run["keywords"], "scanned_new": scanned_count,
         "text_docs": text_count, "policy_terms": len(policy),
+        "legal_opinions": len(run["legal_opinions"]), "contract_docs": len(run["contract_docs"]),
+        "classified_new_pdfs": classified_pdf_count,
+        "scanned_density": {"numerator": scanned_count, "denominator": classified_pdf_count,
+                            "ratio": density, "status": "pending" if density is None else "measured"},
+        "recent_scanned_history": {"runs": history_runs, "scanned_new": history_scanned},
         "errors": err_count, "dry_run": args.dry_run,
         "duplicates": dup_count, "sources": args.sources,
         "notification_sent": False if args.no_notify or args.dry_run else None,

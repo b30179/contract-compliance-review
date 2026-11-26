@@ -1,0 +1,69 @@
+{
+ "date": "2026-11-26",
+ "status": "OK",
+ "stalled": false,
+ "external_requests": 408,
+ "provider_response_calls": 0,
+ "stalled_reason": null,
+ "low_yield_reason": null,
+ "params": {
+  "keywords_count": 19,
+  "pages_per_key": 12,
+  "window_days": 180,
+  "se_date": "2026-05-30~2026-11-26",
+  "candidates_fetched": 1184,
+  "unique_urls": 1121,
+  "max_new": 12,
+  "max_downloads": 180,
+  "download_attempts": 180,
+  "stop_reason": "max_downloads_reached"
+ },
+ "keywords": [
+  "法律意见书",
+  "担保",
+  "承包合同",
+  "采购合同",
+  "重大合同",
+  "服务合同",
+  "框架协议",
+  "补充协议",
+  "销售合同",
+  "租赁合同",
+  "劳务合同",
+  "承揽合同",
+  "咨询合同",
+  "技术开发",
+  "设备采购",
+  "物资采购",
+  "运维服务",
+  "建设工程",
+  "借款合同"
+ ],
+ "scanned_new": 7,
+ "text_docs": 172,
+ "policy_terms": 0,
+ "legal_opinions": 80,
+ "contract_docs": 99,
+ "classified_new_pdfs": 179,
+ "scanned_density": {
+  "numerator": 7,
+  "denominator": 179,
+  "ratio": 0.03910614525139665,
+  "status": "measured"
+ },
+ "recent_scanned_history": {
+  "runs": 20,
+  "scanned_new": 41
+ },
+ "errors": 0,
+ "dry_run": true,
+ "duplicates": 549,
+ "sources": "all",
+ "notification_sent": false,
+ "caveats": [
+  "命中不等于条款违法，法律定性仍需人工复核",
+  "标签一律来自法院认定、律师核查或监管处罚，未使用模型自评标签",
+  "第三方 PDF 原文不入仓库，只保存指标与来源指纹",
+  "仓库不存档任何正文，命中片段超过 80 字截断并留哈希"
+ ]
+}
