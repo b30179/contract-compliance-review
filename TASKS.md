@@ -1,6 +1,6 @@
 # TASKS.md · 任务台账
 
-> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（基线 `6c6e94a`，分支 `main`）
+> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（基线 `007240d`，分支 `main`）
 > 维护规则见本文末尾「生命周期与规则」。约定见 [AGENTS.md](AGENTS.md)，事实基线见 [PROJECT.md](PROJECT.md)，前例决策见 [DECISIONS.md](DECISIONS.md)。
 > 本表只登记**当前仍然开放**的事项。已经决定不做的事不登记为待办（见 [DECISIONS.md](DECISIONS.md) D-3、D-4）。
 
@@ -51,6 +51,7 @@
 > W74–W77（2026-11-27，Codex 主负责）：已完成交付打包补全（W74）、多 Agent 协同链条（完备性/立场/质检/自定义红线/交叉仲裁）与批注 Word 导出（W75–W76，`3374ca8`），以及 W77 `/favicon.ico` 控制台清零（9 页 0 报错/0 横向溢出）、二稿谈判成效对比导出（HTML/DOCX）、拓扑交互联动、大文件/旧 `.doc` 本地预处理 CLI（`scripts/prepare_contract_file.py`）与本机 OCR 4 份扫描件全链路实测；全量组合回归 `1633 passed / 305 subtests / 0 failed`。[W77 报告](docs/reports/W77_report.md) [W77 收据](docs/reports/evidence/W77/verification.json)
 > W78（2026-11-27，Codex 主负责，获主人明确授权真调线上模型）：升级为「大模型驱动（语义风险深审 + 立场改写 + 质检辩论仲裁并发三专员）+ 规则/RAG 护栏校验」多 Agent 架构（默认关闭以保持离线确定性零破坏，`CONTRACT_REVIEW_AGENT_LLM_ENABLED=1` 开启），并将语义风险与可直接替换修订条款/退让底线接入拓扑面板、合规报告与批注 Word 导出；实测 DeepSeek `deepseek-chat` 跑通 2 份真实合同 A/B 对比（护栏通过率 `100%`，`provider_response_calls=6`），Edge 9 页 0 报错/0 横向溢出，全量组合回归 `1648 passed / 305 subtests / 0 failed`。[W78 报告](docs/reports/W78_report.md) [W78 收据](docs/reports/evidence/W78/verification.json)
 > W79（2026-11-27，Codex 主负责）：在真实隔离 MySQL 9.5 + 120 条法规 Chroma 索引 + 真实 Uvicorn + 真实线上 DeepSeek + 真实 Edge 浏览器（9 页 1366×900）下完成十大业务场景全方位真机验收；过程中首轮真库复现并彻底修复 `src/persistence/repository.py` 在含大 `result_json` 排序时触发 MySQL `1038 Out of sort memory` 的真实产品缺陷（新增 `tests/test_w79_mysql_sort_buffer_fix.py`），复测全部 `10/10` 场景与截图视觉检查通过，全量组合回归 `1650 passed / 305 subtests / 0 failed`。[W79 报告](docs/reports/W79_acceptance_report.md) [W79 收据](docs/reports/evidence/W79/verification.json)
+> W80（2026-11-28，Codex 主负责）：完成第一批真实使用体验打磨——全面去除 UI 工程调试字段（隐藏 Python dict/源码路径/`持久值-1`/`in_app`/`manual`/UTC 微秒并全部转为本地时间与中文业务标签，同步修复 `unified_diff` 末行粘连）；上传页在云模型就绪时默认展示「智能模式 + 多专家并发协同」及环境能力徽章并新增 4 步进度条；实现报告页与协作页职责去重及统计页指数说明去重，并对未人工指定类型的合同展示识别场景标签；在隔离 MySQL 9.5 + 真实 DeepSeek + Edge 下复跑 `10/10` 验收与 9 页截图核验通过，全量组合回归 `1655 passed / 305 subtests / 0 failed`。[W80 报告](docs/reports/W80_ui_polish_report.md) [W80 收据](docs/reports/evidence/W80/verification.json)
 
 ---
 

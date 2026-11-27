@@ -74,6 +74,80 @@ class ReportView:
     preview: str
 
 
+_PHASE_STATUS_LABELS = {
+    "success": "已完成",
+    "skipped": "已跳过",
+    "error": "执行异常",
+    "empty": "无条款",
+    "partial": "部分完成",
+    "disabled": "未启用",
+    "failed": "执行失败",
+}
+
+
+def _phase_status_label(value: Any) -> str:
+    """将内部阶段状态英文枚举转为中文说明。"""
+    raw = str(value or "").strip()
+    if not raw:
+        return "未知（未返回）"
+    return _PHASE_STATUS_LABELS.get(raw.lower(), raw)
+
+
+def _format_coverage(cov: Any) -> str:
+    """将模型覆盖范围字典格式化为可读中文。"""
+    if not isinstance(cov, dict):
+        return _markdown_text(cov)
+    provided = cov.get("provided_clauses")
+    total = cov.get("total_clauses")
+    omitted = cov.get("omitted_clause_indices") or []
+    budget = cov.get("budget_characters")
+    if provided is not None and total is not None:
+        base = f"已提交 {provided}/{total} 个条款"
+        if isinstance(omitted, list) and omitted:
+            base += f"（受字符预算限制省略 {len(omitted)} 条）"
+        elif budget:
+            base += f"（字符上限 {budget:,} 字，未截断）"
+        return base
+    return _markdown_text(cov.get("meaning") or "已完成当前条款范围扫描。")
+
+
+def _format_cache_usage(cache: Any) -> str:
+    """将供应商缓存统计字典格式化为可读中文。"""
+    if not isinstance(cache, dict):
+        return _markdown_text(cache)
+    hit = cache.get("prompt_cache_hit_tokens", cache.get("cache_hit_tokens"))
+    miss = cache.get("prompt_cache_miss_tokens", cache.get("cache_miss_tokens"))
+    parts = []
+    if hit is not None:
+        parts.append(f"命中 {hit} token")
+    if miss is not None:
+        parts.append(f"未命中 {miss} token")
+    if parts:
+        return "、".join(parts) + "（已计入输入 Token，不重复相加）"
+    return "已统计在输入 Token 内"
+
+
+def _format_timing_breakdown(timing: Any) -> str:
+    """将耗时明细字典格式化为可读中文。"""
+    if not isinstance(timing, dict):
+        return _markdown_text(timing)
+    total = timing.get("total_seconds")
+    llm_s = timing.get("llm_seconds")
+    rule_s = timing.get("rule_seconds")
+    other_s = timing.get("other_seconds")
+    if isinstance(total, (int, float)):
+        segments = []
+        if isinstance(llm_s, (int, float)):
+            segments.append(f"大模型 {float(llm_s):.2f} 秒")
+        if isinstance(rule_s, (int, float)):
+            segments.append(f"规则与 RAG {float(rule_s):.2f} 秒")
+        if isinstance(other_s, (int, float)):
+            segments.append(f"落盘整理 {float(other_s):.2f} 秒")
+        tail = f"（{' · '.join(segments)}）" if segments else ""
+        return f"总计 {float(total):.2f} 秒{tail}"
+    return "已记录"
+
+
 def _risk_index_display(result: dict[str, Any]) -> str:
     state_id, score = review_risk_score_state(result)
     label = risk_score_state_label(state_id)
@@ -139,13 +213,13 @@ def report_view(result: dict[str, Any]) -> ReportView:
     if attempted and any(usage.get(key) is None for key in ("prompt_tokens", "completion_tokens", "total_tokens")):
         llm_metadata += "\n\n响应未提供的 token 保持未知，未作估算。"
     if llm.get("coverage"):
-        llm_metadata += "\n\n覆盖范围：" + _markdown_text(llm["coverage"])
+        llm_metadata += "\n\n覆盖范围：" + _format_coverage(llm["coverage"])
     if llm.get("cache_usage"):
-        llm_metadata += "\n\n供应商缓存计数（已包含在输入token，不重复相加）：" + _markdown_text(llm["cache_usage"])
+        llm_metadata += "\n\n缓存命中：" + _format_cache_usage(llm["cache_usage"])
     if result.get("timing_breakdown"):
-        llm_metadata += "\n\n实际分项用时：" + _markdown_text(result["timing_breakdown"])
+        llm_metadata += "\n\n实际分项用时：" + _format_timing_breakdown(result["timing_breakdown"])
     if llm.get("suggestions"):
-        llm_metadata += "\n\n模型建议出处：" + _markdown_text(basis_text(advisory_basis())) + "。"
+        llm_metadata += "\n\n模型建议出处：模型辅助建议（经规则/RAG 护栏校验，待人工复核；源码口径已归档于技术详情）。"
     llm_rows = []
     for item in llm.get("suggestions") or []:
         index = _integer(item.get("clause_index"))
@@ -241,7 +315,7 @@ def collaboration_view(result: dict[str, Any] | None = None) -> CollaborationVie
     compliance = rule.get("compliance_result") or {}
     report = rule.get("report_result") or {}
     def status(item):
-        return _markdown_text(item.get("status") or "未知（未返回）")
+        return _phase_status_label(item.get("status"))
     def message(item):
         return _markdown_text(item.get("message") or "未提供阶段说明。")
     clauses = extraction.get("clauses")
@@ -252,12 +326,20 @@ def collaboration_view(result: dict[str, Any] | None = None) -> CollaborationVie
     report_label = ("故障报告已生成，审查未完成" if report.get("status") == "error" else
                     "已有报告正文，仍需人工复核") if generated else "尚未生成"
     source = rule.get("source") or {}
+    raw_type = str(rule.get("type") or "").strip()
+    scenario = str(rule.get("scenario") or "").strip()
+    if (not raw_type or raw_type == "其他") and scenario and scenario not in {"未记录", "未确定"}:
+        display_type = f"{scenario}（自动识别）"
+    else:
+        display_type = raw_type or "未提供"
+    dataset = str(source.get("dataset") or "").strip()
+    display_dataset = "本次上传合同" if dataset in {"local-user-input", "user_upload", ""} else dataset
     input_summary = (
         f"**本次文件：** {_markdown_text(result.get('filename', '未提供'))}  \n"
         f"**审查标识：** {_markdown_text(result.get('review_id', '未提供'))}  \n"
         f"**合同标识：** {_markdown_text(rule.get('contract_id', '未提供'))} · "
-        f"**类型：** {_markdown_text(rule.get('type', '未提供'))}  \n"
-        f"**资料来源：** {_markdown_text(source.get('dataset', '未提供'))}\n\n"
+        f"**类型：** {_markdown_text(display_type)}  \n"
+        f"**资料来源：** {_markdown_text(display_dataset)}\n\n"
         "以下三卡来自本次原始规则图返回；图后的 LLM 服务独立显示，不将模型用量摊给规则节点。"
     )
     llm = result.get("llm_result") or {}

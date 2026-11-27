@@ -39,6 +39,134 @@ from src.version_diff.service import ComparisonInputError
 
 PAGE_PATHS = {key: path for key, path, _ in NAVIGATION}
 OBLIGATION_STATUS = {"open": "待履约", "completed": "已完成", "cancelled": "已取消"}
+_PHASE_STATUS_LABELS = {
+    "success": "已完成",
+    "skipped": "已跳过",
+    "error": "执行异常",
+    "empty": "无条款",
+    "partial": "部分完成",
+    "disabled": "未启用",
+    "failed": "执行失败",
+}
+_CHANNEL_LABELS = {
+    "in_app": "站内通知",
+    "smtp": "邮件通知",
+    "email": "邮件通知",
+}
+_SOURCE_KIND_LABELS = {
+    "manual": "人工核验录入",
+    "candidate": "正文抽取核验",
+}
+
+
+def _default_review_mode(facade) -> tuple[str, bool]:
+    """当环境已就绪云端大模型密钥且启用多 Agent 运行时，默认使用智能模式。"""
+    service = getattr(facade, "service", None)
+    cfg = getattr(service, "llm_runtime_config", None) if service is not None else None
+    if cfg is None:
+        try:
+            from src.services.llm_engine import LLMRuntimeConfig
+            cfg = LLMRuntimeConfig.from_environment()
+        except Exception:
+            cfg = None
+    if cfg is not None and getattr(cfg, "enabled", False) and bool(getattr(cfg, "api_key", None)):
+        return "auto", True
+    try:
+        from src.services.llm import LLMConfig
+        legacy_cfg = LLMConfig.from_environment(read_key=False)
+        if legacy_cfg.enabled and legacy_cfg.approved and legacy_cfg.approval_problem() is None:
+            return "auto", True
+    except Exception:
+        pass
+    return "rule_based", False
+
+
+def _env_status_badges(facade) -> str:
+    """生成上传页右侧直观的云模型与 OCR 状态徽章。"""
+    _, cloud_ready = _default_review_mode(facade)
+    ocr_enabled = False
+    try:
+        from src.data_loader.ocr_runtime import ocr_status
+        st = ocr_status()
+        ocr_enabled = bool(st.get("enabled") or st.get("available"))
+        ocr_label = "本机 OCR 已开启" if ocr_enabled else "本机 OCR 未开启"
+    except Exception:
+        ocr_label = "本机 OCR 待核"
+    cloud_cls = "status-ready" if cloud_ready else "status-stub"
+    cloud_text = "云端大模型多 Agent 已就绪" if cloud_ready else "当前仅离线规则可用"
+    ocr_cls = "status-ready" if ocr_enabled else "status-stub"
+    return (
+        '<div class="od-env-badges" aria-label="能力状态">'
+        f'<span class="status-pill {cloud_cls}">{cloud_text}</span>'
+        f'<span class="status-pill {ocr_cls}">{ocr_label}</span>'
+        '</div>'
+    )
+
+
+UPLOAD_PROGRESS_JS = """
+(() => {
+  if (typeof element === "undefined" || !element || typeof document === "undefined") return;
+  let timer = null;
+  const clearTimer = () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
+  const renderProgress = (seconds, modeText) => {
+    const steps = [
+      "1. 解析合同正文与结构切分",
+      "2. 规则红线与本地法规 RAG 检索",
+      "3. 多 Agent 并发审查与语义深审",
+      "4. 护栏核验与生成审查报告"
+    ];
+    const activeIdx = seconds < 2 ? 0 : seconds < 5 ? 1 : seconds < 14 ? 2 : 3;
+    const isAuto = /智能|auto|大模型/i.test(modeText || "");
+    const hint = isAuto
+      ? "正在调用多 Agent 与云端大模型深度审查（通常约 15–20 秒），请稍候…"
+      : "正在执行本地规则与专家协同审查，请稍候…";
+    element.innerHTML = `
+      <div class="od-upload-progress" role="status" aria-live="polite">
+        <div class="od-upload-progress-head">
+          <strong>${hint}</strong>
+          <span class="numeric">已耗时 ${seconds} 秒</span>
+        </div>
+        <div class="od-progress-steps">
+          ${steps.map((label, idx) => {
+            const cls = idx < activeIdx ? "is-done" : idx === activeIdx ? "is-active" : "";
+            return `<div class="od-progress-step ${cls}">${label}</div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  };
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("#workspace-review-submit");
+    if (!btn) return;
+    const fileBox = document.querySelector("#workspace-contract-file");
+    const fileText = fileBox ? (fileBox.innerText || "") : "";
+    const hasFile = Boolean(
+      fileBox && (
+        fileBox.querySelector(".file-preview, table, a[download]")
+        || /\\.(txt|docx|pdf)\\b/i.test(fileText)
+      )
+    );
+    if (!hasFile) return;
+    clearTimer();
+    const startedAt = Date.now();
+    const modeEl = document.querySelector("#workspace-review-mode");
+    const modeText = modeEl ? (modeEl.innerText || "") : "";
+    renderProgress(0, modeText);
+    timer = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+      renderProgress(elapsed, modeText);
+    }, 500);
+  });
+  if (typeof watch === "function") {
+    watch("value", () => clearTimer());
+  }
+})();
+""".strip()
 
 
 def text(value: Any) -> str:
@@ -98,7 +226,13 @@ def advisory_panel(facade, request, result):
         except Exception:
             history = {'records': [], 'revision': 'unavailable', 'skipped_rows': [],
                        'message': '建议采纳台账暂不可读；审查结果仍可查看，未改任何记录。'}
-    return render_advisory(result, history=history)
+    llm_ma = result.get("llm_multi_agent") if isinstance(result, dict) else None
+    has_active_ma = (
+        isinstance(llm_ma, dict)
+        and llm_ma.get("status") in {"success", "partial"}
+        and bool(llm_ma.get("semantic_findings") or llm_ma.get("rewrites"))
+    )
+    return render_advisory(result, history=history, collapsed=has_active_ma)
 
 
 def _readiness(facade, *, start_if_needed=True) -> dict:
@@ -183,6 +317,46 @@ def table(headers: list[str], rows: list[list[Any]], *, message="暂无数据", 
                                    for i, value in enumerate(row)] for row in rows], message=message, kind=kind)
 
 
+def _threshold_label(value: Any) -> str:
+    """将通知窗口值映射为可读中文，隐藏内部持久值-1。"""
+    if value == -1 or str(value) == "-1":
+        return "已逾期"
+    text_val = str(value or "").strip()
+    if "已逾期" in text_val:
+        return "已逾期"
+    if text_val.isdigit():
+        return f"{text_val} 天"
+    return text_val or "—"
+
+
+def local_time_text(value: Any, *, include_seconds: bool = False) -> str:
+    """将 ISO UTC 时间戳转换为本地时间文本（不含微秒与时区后缀）。"""
+    if not value:
+        return "—"
+    try:
+        stamp = datetime.fromisoformat(str(value))
+    except ValueError:
+        return str(value)
+    if stamp.tzinfo is None:
+        return str(value)
+    fmt = "%Y-%m-%d %H:%M:%S" if include_seconds else "%Y-%m-%d %H:%M"
+    return stamp.astimezone().strftime(fmt)
+
+
+def local_time(value: Any, *, include_seconds: bool = False) -> str:
+    """渲染本地时区时间标签，同时在 title 中保留原始 UTC 供追溯。"""
+    try:
+        stamp = datetime.fromisoformat(str(value))
+    except ValueError:
+        return text(value)
+    if stamp.tzinfo is None:
+        return text(value)
+    original = text(value)
+    fmt = "%Y-%m-%d %H:%M:%S" if include_seconds else "%Y-%m-%d %H:%M"
+    return ('<time class="numeric" datetime="' + original + '" title="UTC：' + original + '">'
+            + stamp.astimezone().strftime(fmt) + '</time>')
+
+
 def notification_table(items: list[dict], *, ready=True, open_revisions: dict | None = None) -> str:
     labels = {'created_in_app': '站内提醒', 'accepted_by_smtp': '已发送（不代表已投递到收件箱）',
               'failed_not_retried': '发送失败', 'pending': '发送结果待确认（不自动重试）'}
@@ -193,11 +367,14 @@ def notification_table(items: list[dict], *, ready=True, open_revisions: dict | 
         if open_revisions is not None and open_revisions.get(item["obligation_id"]) != item["revision"]:
             label = '历史记录 · ' + label
         pill = 'status-stub' if status in {'failed_not_retried', 'pending'} else ''
-        rows.append([text(item.get('created_at_utc')), text(item.get('threshold_days', item.get('threshold'))),
+        channel_raw = str(item.get('channel') or '')
+        channel_label = _CHANNEL_LABELS.get(channel_raw, channel_raw or '—')
+        rows.append([local_time(item.get('created_at_utc'), include_seconds=True),
+                     text(_threshold_label(item.get('threshold_days', item.get('threshold')))),
                      text(item.get('due_date') or '日期待核'),
                      '<span class="status-pill ' + pill + '">' + text(label) + '</span>',
-                     text(item.get('channel')), text(item.get('message'))])
-    return _table_markup(['生成时间', '窗口天数', '通知记录到期日', '状态', '渠道', '消息'], rows,
+                     text(channel_label), text(item.get('message'))])
+    return _table_markup(['生成时间', '提醒窗口', '通知记录到期日', '状态', '通知渠道', '消息'], rows,
                          message='暂无站内通知。' if ready else '站内通知暂不可读。', kind='standard')
 
 
@@ -208,8 +385,9 @@ def reminder_run_status(data: dict) -> str:
     if automatic:
         actor = "启动补检" if automatic.get("actor") == "startup_catchup" else "定时检查"
         outcome = {"success": "已完成", "partial": "部分完成", "unavailable": "暂不可用"}
+        completed = local_time_text(automatic.get("completed_at_utc"), include_seconds=True)
         auto_label += f"。最近{actor} {outcome.get(automatic.get('status'), '状态待核')}，" \
-                      f"完成时间（UTC）{automatic.get('completed_at_utc') or '待核'}"
+                      f"完成时间 {completed if completed != '—' else '待核'}"
     manual = data.get("last_manual_run")
     if not manual:
         return notice(auto_label + "。") + notice("本进程暂无当前身份的手动检查记录。")
@@ -260,16 +438,22 @@ def contract_table(data: dict, *, filtered=False, archived=False) -> str:
         latest = item.get("latest_review_id")
         link = (LIBRARY_PATH + "?" + urlencode({"tab": "archive", "review_id": latest})
                 if archived else report_link(latest)) if latest else None
+        raw_kind = str(item.get("contract_type") or "").strip()
+        scenario = str(item.get("latest_review_scenario") or "").strip()
+        if raw_kind in {"", "其他"} and scenario and scenario not in {"未记录", "未确定"}:
+            kind_cell = '<span class="tag od-tag-auto">' + text(scenario) + ' · 自动识别</span>'
+        else:
+            kind_cell = text(raw_kind or "其他")
         cells.append([
-            '<strong>' + text(item.get("title")) + '</strong><div class="table-id">' + text(item.get("id")) + '</div>',
-            text(item.get("contract_type")),
-            text(item.get("latest_review_scenario") or "未记录"),
-            utc_time(item.get("archived_at_utc" if archived else "created_at_utc")),
+            '<strong title="合同标识：' + text(item.get("id")) + '">' + text(item.get("title")) + '</strong>',
+            kind_cell,
+            text(scenario or "未记录"),
+            local_time(item.get("archived_at_utc" if archived else "created_at_utc")),
             '<span class="numeric">' + text(item.get("review_count")) + '</span>',
             ('<a class="od-inline-link" href="' + text(link) + '">查看报告</a>') if link else '—',
         ])
-    date_label = "归档时间（UTC）" if archived else "创建时间（UTC）"
-    return _table_markup(["合同名称／标识", "归档类型", "最新审查场景", date_label, "审查次数", "操作"], cells,
+    date_label = "归档时间" if archived else "创建时间"
+    return _table_markup(["合同名称", "归档类型", "最新审查场景", date_label, "审查次数", "操作"], cells,
                          message="暂无入库合同。", kind="contract")
 
 
@@ -462,7 +646,7 @@ def protected_link(url: str, label: str) -> str:
     return '<a class="btn btn-primary" href="' + escape(url, quote=True) + '">' + text(label) + '</a>'
 
 
-def chart_html(chart: dict) -> str:
+def chart_html(chart: dict, *, show_risk_states: bool = True) -> str:
     denominator = chart.get("denominator")
     title = chart.get("title", "统计图")
     measurement_unit = chart.get("measurement_unit")
@@ -501,7 +685,7 @@ def chart_html(chart: dict) -> str:
             for label, value, display_value in valid) + '</div>'
     provenance = {key: chart.get(key) for key in ("id", "denominator", "unit", "filter", "source_review_ids", "status")}
     explanation = ""
-    if risk_states:
+    if show_risk_states and risk_states:
         explanation = ('<div class="od-scope-note"><strong>合同规则指数状态</strong><ul>'
                        + ''.join('<li><strong>' + text(item["label"]) + '</strong>：' + text(item["note"])
                                  + '</li>' for item in risk_states) + '</ul></div>')
@@ -573,6 +757,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
     pages[PAGE_PATHS["dashboard"]] = page
 
     with _blocks("上传审查") as page:
+        default_mode, cloud_ready = _default_review_mode(facade)
         with design_shell("upload", "上传合同并审查", "选择一份合同、确认审查模式，完成后打开本次报告。"):
             _index_status(facade, page, "upload")
             status = gr.HTML(elem_id="upload-identity", elem_classes="od-html")
@@ -581,7 +766,13 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     gr.Markdown("## 审查设置\n支持 TXT、DOCX、PDF；单份不超过 5 MiB。")
                     upload = gr.File(label="选择合同文件", file_types=[".txt", ".docx", ".pdf"], type="filepath",
                                      height=130, elem_id="workspace-contract-file")
-                    mode = gr.Dropdown(label="审查模式", choices=[("仅离线规则", "rule_based"), ("自动：有授权时追加模型建议", "auto")], value="rule_based", elem_id="workspace-review-mode")
+                    mode = gr.Dropdown(
+                        label="审查模式",
+                        choices=[("智能模式（规则/RAG + 大模型多 Agent）", "auto"), ("仅离线规则", "rule_based")],
+                        value=default_mode,
+                        info="智能模式在云模型就绪时开启多专员深审与立场改写；无密钥或仅需本地快审时可切回「仅离线规则」。",
+                        elem_id="workspace-review-mode",
+                    )
                     with gr.Accordion("关联已有合同版本（可选）", open=False, elem_id="upload-version-options"):
                         contract_id = gr.Dropdown(label="保存为已有合同的新版本（可选）", choices=[], value=None,
                                                   elem_id="upload-contract-id")
@@ -596,18 +787,26 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         info="决定风险聚焦优先级、双方违约对等性核查与带批注 Word 的谈判改稿方向。",
                         elem_id="workspace-review-stance")
                     orchestration = gr.Dropdown(
-                        label="多 Agent 编排模式", value="sequential",
-                        choices=[("顺序基线 sequential（默认）", "sequential"), ("多专家三路并行 multi_specialist", "multi_specialist")],
-                        info="multi_specialist 将并发调度条款抽取、场景路由与完备性缺失检查，再汇合合规与立场分析。",
+                        label="多 Agent 编排模式", value="multi_specialist",
+                        choices=[("多专家并发协同（推荐）", "multi_specialist"), ("顺序基线", "sequential")],
+                        info="多专家并发协同将并行调度条款抽取、场景路由、完备性与立场分析并交叉仲裁。",
                         elem_id="workspace-review-orchestration")
                     with gr.Row(elem_classes="od-compact-actions"):
                         start = gr.Button("解析并开始审查", variant="primary", size="md", scale=0, elem_id="workspace-review-submit")
-                    output = gr.HTML(notice("尚未开始。"), elem_id="workspace-review-result", elem_classes="od-html")
+                    output = gr.HTML(notice("尚未开始。"), elem_id="workspace-review-result", elem_classes="od-html",
+                                     js_on_load=UPLOAD_PROGRESS_JS)
                 with gr.Column(min_width=0, elem_classes="od-side-stack"):
                     with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 审查模式与隐私\n**仅离线规则**是默认选项，不请求云模型。\n\n**自动模式**有授权及预算时，可启动大模型驱动多 Agent（语义深审 + 立场改写 + 仲裁护栏），会向云模型发送合同正文、条款及有限候选法规。")
+                        gr.Markdown("## 审查模式与隐私")
+                        gr.HTML(_env_status_badges(facade), elem_classes="od-html")
+                        mode_note = (
+                            "检测到云端大模型已就绪，默认已为您选择 **智能模式 + 多专家并发协同**，会向云模型发送合同正文、条款及有限候选法规进行深审、立场改写与护栏仲裁；切回 **仅离线规则** 则不请求云模型。"
+                            if cloud_ready else
+                            "当前未检测到云端大模型密钥，默认采用 **仅离线规则 + 多专家并发协同**，全部在本地完成，不请求云模型；配置云模型后可在上方开启大模型深度审查。"
+                        )
+                        gr.Markdown(mode_note)
                     with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 文件与识别\nPDF 优先提取文字层；扫描件按本机配置使用 OCR。识别质量受清晰度和版式影响，请对照原件核验文字与表格。当前 OCR 状态见上方服务详情。\n\n建议扫描件以 150 DPI 灰度/JPEG 导出控制在 5 MiB 以内；旧版 `.doc` 文件请先在 Word/WPS 中另存为 `.docx` 后上传。")
+                        gr.Markdown("## 文件与识别\nPDF 优先提取文字层；扫描件按本机配置使用 OCR。识别质量受清晰度和版式影响，请对照原件核验文字与表格。\n\n建议扫描件以 150 DPI 灰度/JPEG 导出控制在 5 MiB 以内；旧版 `.doc` 文件请先在 Word/WPS 中另存为 `.docx` 后上传。")
             with gr.Accordion("查看本次解析原文", open=False):
                 preview = gr.Textbox(label="实际解析原文", lines=12, interactive=False, elem_id="workspace-source-preview")
             with gr.Accordion("我的自定义红线清单（按当前身份隔离保存）", open=False, elem_id="workspace-custom-rules"):
@@ -660,7 +859,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 return database_notice(data), gr.Dropdown(choices=library_choices(data), value=None)
 
             def submit_upload(path, selected_mode, selected_contract, request: gr.Request,
-                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="sequential"):
+                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="multi_specialist"):
                 if not path:
                     raise gr.Error("请先选择合同文件。")
                 overrides = {"scenario_override": selected_scenario} if selected_scenario not in (None, "auto") else {}
@@ -737,8 +936,12 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                            + review_actions(view.review_id, (("report", "打开本次报告"), ("collaboration", "查看协作结果")))
                            + ocr_tables_html(rule))
                 phases = (("条款抽取", "extraction_result"), ("合规校验", "compliance_result"), ("报告生成", "report_result"))
-                states = table(["阶段", "状态"], [[label, (rule.get(key) or {}).get("status")] for label, key in phases],
-                               kind="risk")
+                states = table(
+                    ["阶段", "状态"],
+                    [[label, _PHASE_STATUS_LABELS.get(str((rule.get(key) or {}).get("status") or "").lower(), (rule.get(key) or {}).get("status"))]
+                     for label, key in phases],
+                    kind="risk",
+                )
                 return (content, states + risk_state_notice(result) + notice(result.get("mode_label")),
                         table(["等级", "条款数"], view.risk_rows, kind="risk", risk_column=0,
                               message="暂无可显示的条款级规则信号分布。"), rule)
@@ -759,7 +962,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
             arbitration = gr.HTML(render_arbitration_matrix(None), elem_id="workspace-collaboration-arbitration",
                                   elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
-            llm_ma_collab_panel = gr.HTML(render_llm_multi_agent_panel(None),
+            llm_ma_collab_panel = gr.HTML(render_llm_multi_agent_panel(None, view="collaboration"),
                                           elem_id="workspace-collaboration-llm-multi-agent", elem_classes="od-html")
             cards, payloads = [], []
             with gr.Row(elem_classes="specialist-grid"):
@@ -797,8 +1000,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 try:
                     current_result = _current(facade, request)
                 except gr.Error:
-                    return render_arbitration_matrix(None), render_llm_multi_agent_panel(None)
-                return render_arbitration_matrix(current_result), render_llm_multi_agent_panel(current_result)
+                    return render_arbitration_matrix(None), render_llm_multi_agent_panel(None, view="collaboration")
+                return render_arbitration_matrix(current_result), render_llm_multi_agent_panel(current_result, view="collaboration")
 
             outputs = [summary, topology, *cards, *payloads, events, llm, llm_json]
             page.load(load_collaboration, None, outputs, api_name=False)
@@ -836,7 +1039,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 with gr.Tab("模型建议", id="suggestions"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
                         llm_summary = gr.Markdown()
-                        llm_ma_report_panel = gr.HTML(render_llm_multi_agent_panel(None),
+                        llm_ma_report_panel = gr.HTML(render_llm_multi_agent_panel(None, view="report"),
                                                       elem_id="workspace-report-llm-multi-agent", elem_classes="od-html")
                         suggestions = gr.HTML(render_advisory({}), elem_id="workspace-report-llm", elem_classes="od-html",
                                               js_on_load=ADVISORY_ACTIONS_JS)
@@ -866,7 +1069,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 )
 
             def load_report(request: gr.Request):
-                selected_tab = "finding-review" if request.query_params.get("tab") == "finding-review" else "signals"
+                requested_tab = request.query_params.get("tab")
+                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions"} else "signals"
                 tabs_update = gr.Tabs(selected=selected_tab)
                 try:
                     result = _current(facade, request)
@@ -938,10 +1142,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 try:
                     current = _current(facade, request)
                 except gr.Error:
-                    return "", render_llm_multi_agent_panel(None)
+                    return "", render_llm_multi_agent_panel(None, view="report")
                 return (
                     render_completeness_and_stance_panel(current) if current else "",
-                    render_llm_multi_agent_panel(current),
+                    render_llm_multi_agent_panel(current, view="report"),
                 )
 
             outputs = [summary, raw_table, raw, filtering, shown_table, llm_summary, suggestions, differences,
@@ -1057,9 +1261,18 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             def load_analytics(request: gr.Request):
                 data = _invoke(facade, "analytics", request)
                 actual = data.get("charts") or []
-                return (database_notice(data), *[chart_html(actual[i]) if i < len(actual)
-                                                else empty("统计暂不可读", data.get("message") or "请刷新后重试。")
-                                                for i in range(5)])
+                rendered_charts = []
+                shown_risk_states = False
+                for i in range(5):
+                    if i < len(actual):
+                        chart_obj = actual[i]
+                        has_states = bool(chart_obj.get("risk_score_states"))
+                        rendered_charts.append(chart_html(chart_obj, show_risk_states=not shown_risk_states))
+                        if has_states:
+                            shown_risk_states = True
+                    else:
+                        rendered_charts.append(empty("统计暂不可读", data.get("message") or "请刷新后重试。"))
+                return (database_notice(data), *rendered_charts)
 
             page.load(load_analytics, None, [status, *charts], api_name=False)
             refresh.click(load_analytics, None, [status, *charts], api_name=False)
@@ -1323,7 +1536,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                       ("已过期", m.get("expired"), "不推断未录入日期")])
                 items = data.get("items", [])
                 rows = [[item.get("contract_title", item.get("contract_id")), item.get("description", item.get("content")),
-                         item.get("due_date"), item.get("source_kind"), item.get("source_note"),
+                         item.get("due_date"),
+                         _SOURCE_KIND_LABELS.get(str(item.get("source_kind") or ""), item.get("source_kind")),
+                         item.get("source_note"),
                          OBLIGATION_STATUS.get(item.get("status"), "状态未确认")] for item in items]
                 active_records = {item["id"]: item for item in items
                                   if item.get("status") == "open" and item.get("id")}

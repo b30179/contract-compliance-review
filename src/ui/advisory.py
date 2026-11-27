@@ -144,13 +144,17 @@ def render_adoption_history(history, review_id):
     return ''.join(parts)
 
 
-def render_advisory(result, *, config=None, history=None):
+def render_advisory(result, *, config=None, history=None, collapsed: bool = False):
     config = config or LLMConfig.from_environment(read_key=False)
-    status = ('未启用（作者未开启）' if not config.enabled else
-              '尚未获得独立授权，未调用模型' if not config.approved else '当前配置已授权；本次结果以实际调用记录为准')
+    llm_ma = result.get("llm_multi_agent") if isinstance(result, dict) else None
+    has_active_ma = isinstance(llm_ma, dict) and llm_ma.get("status") in {"success", "partial"}
+    status = ('当前配置已授权；本次结果以实际调用记录为准' if config.approved else
+              '当前由大模型多 Agent 运行时驱动（已通过规则/RAG 护栏校验，待人工确认）' if has_active_ma else
+              '未启用（作者未开启）' if not config.enabled else
+              '尚未获得独立授权，未调用模型')
     parts = ['<section class="od-scope-note" aria-label="LLM辅助建议状态"><strong>' + escape(status)
              + '</strong><p>模型建议独立于规则分数，均待人工确认；以下若有建议，来自所选审查存档。</p></section>']
-    persistent = (config.enabled and config.approved and config.approval_problem() is None
+    persistent = ((has_active_ma or (config.enabled and config.approved and config.approval_problem() is None))
                   and history is not None and history.get('revision') not in {'login_required', 'unavailable'})
     items = advice_items(result, persistent=persistent)
     if not items:
@@ -177,7 +181,15 @@ def render_advisory(result, *, config=None, history=None):
                   '<div class="od-toolbar"><button type="button" class="btn" data-advisory-action="adopted" aria-pressed="false">已采纳</button>'
                   '<button type="button" class="btn" data-advisory-action="rejected" aria-pressed="false">不采纳</button></div>',
                   '<p role="status" data-advisory-decision>待人工确认</p></article>']
-    return ''.join(parts) + render_adoption_history(history, result.get('review_id'))
+    body = ''.join(parts) + render_adoption_history(history, result.get('review_id'))
+    if collapsed:
+        return (
+            '<details class="od-legacy-advisory">'
+            f'<summary>展开逐条采纳勾选与采纳台账（共 {len(items)} 条）</summary>'
+            f'<div class="od-legacy-advisory-body">{body}</div>'
+            '</details>'
+        )
+    return body
 
 
 def verified_evidence_span(rule, query):

@@ -127,7 +127,7 @@ class W31Tests(unittest.TestCase):
         rule['report_result']={'status':'error','markdown':'故障报告'};rule['events']=['supervisor','clause_extractor']
         r['llm_result']={'status':'failed','attempted_calls':1,'usage':{},'failure_code':'TimeoutError'}
         card=collaboration_view(r)
-        self.assertIn('success',card.extractor)
+        self.assertIn('已完成',card.extractor)
         self.assertIn('故障报告',card.reporter)
         self.assertEqual(card.events,'supervisor\nclause_extractor')
         self.assertIn('TimeoutError',card.llm_summary)

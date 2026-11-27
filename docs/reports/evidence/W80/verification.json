@@ -1,0 +1,134 @@
+{
+  "round": "W80",
+  "date": "2026-11-28",
+  "branch": "main",
+  "baseline_commit": "007240d",
+  "owner": "Codex",
+  "scope": [
+    "全站 UI 去工程味：隐藏 Python dict 原文、源码路径与内部持久值-1，统一中文标签与本地时间显示",
+    "上传页默认配置升级：云模型就绪时默认选中智能模式与多专家并发协同，展示云模型/OCR 徽章并增加 4 步进度条",
+    "协作审查与合规报告页职责分工去重，统计页合同规则指数说明去重，自动展示识别场景归档标签",
+    "修复 version_diff 末行无换行符时 unified_diff 粘连问题并映射中文规则名称"
+  ],
+  "files": [
+    {
+      "path": "src/services/review.py",
+      "bytes": 48661,
+      "sha256": "774bcd393dea0606cbf5ed71200905835f4b0f3cb0b9ec6b7fd56afcb739dab9"
+    },
+    {
+      "path": "src/ui/app.py",
+      "bytes": 33055,
+      "sha256": "b81929337e641a0c1f819bdd8b9a8b482661357ee5f7925473c2ecba3240590e"
+    },
+    {
+      "path": "src/ui/advisory.py",
+      "bytes": 13330,
+      "sha256": "b436693db798828e2e57eb45aa1f3b85ecae34b2d810cbe3506af958e70f4da9"
+    },
+    {
+      "path": "src/ui/collaboration_viz.py",
+      "bytes": 57048,
+      "sha256": "b137432dde4ffec5ffbd132129e4ce85e2e39b817cbd3dedf57edf53c893fb7c"
+    },
+    {
+      "path": "src/ui/obligation_candidates.py",
+      "bytes": 2907,
+      "sha256": "e1f96cefc2e99190be32598301313a88b3411ca78f215196452b524d3013f1ab"
+    },
+    {
+      "path": "src/ui/workbench.css",
+      "bytes": 33958,
+      "sha256": "427a9e5996429511267b6b19d132c556aa5949831e6b2a450655e43f557dd9ae"
+    },
+    {
+      "path": "src/ui/workspace.py",
+      "bytes": 114201,
+      "sha256": "4ebdb52ea1b2cde014f9bef34414bdccf1fedc9c500e34a1b81ee38120edcc4f"
+    },
+    {
+      "path": "src/version_diff/revision_report.py",
+      "bytes": 27232,
+      "sha256": "2ff923a89c093ce125028128d8463dfdc276da7d98c0add0f1972444397a44ff"
+    },
+    {
+      "path": "src/version_diff/service.py",
+      "bytes": 11024,
+      "sha256": "0e5cbbab244c4ec2b2eb3963dfc9ad3f4276100298b57260c7b5a6c4c3d57d35"
+    },
+    {
+      "path": "tests/test_w31.py",
+      "bytes": 8501,
+      "sha256": "93a8d773b7bcb297211d95c7a923b514dd61bca6dcb83ceab96405e599ddeb2b"
+    },
+    {
+      "path": "tests/test_w80_ui_polish_and_defaults.py",
+      "bytes": 13642,
+      "sha256": "c355907df97f70141a461141aa2d82b109d68cdc122706864b1508971867dfc4"
+    }
+  ],
+  "acceptance_evidence": "docs/reports/evidence/W80/acceptance.json",
+  "acceptance_summary": {
+    "all_passed": true,
+    "elapsed_seconds": 140.443,
+    "temp_dir_cleaned": true,
+    "mysql_port_isolated": 9437,
+    "app_port": 9718,
+    "seeded_laws": 120,
+    "real_deepseek_calls": 6,
+    "browser_pages": 9,
+    "browser_console_errors": 0,
+    "browser_page_errors": 0,
+    "browser_horizontal_overflow": false
+  },
+  "regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "test_file_count": 162,
+    "before_w79": {
+      "passed": 1650,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after_w80": {
+      "passed": 1655,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 404.21
+    }
+  },
+  "guards": {
+    "official_3306_touched": false,
+    "formal_index_touched": false,
+    "dotenv_modified": false,
+    "protected_files_modified": []
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "status": "PASS",
+      "strict_admission": "PASS",
+      "in_scope_hits": 6,
+      "in_scope_misses": 0,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "new_controls": 18
+    },
+    "w13_verify_numbers": {
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "package_release_dry_run": {
+      "exit_code": 0,
+      "school_mb": 35.1,
+      "school_files": 299,
+      "school_pass": true,
+      "defense_mb": 35.1,
+      "defense_files": 299,
+      "defense_pass": true,
+      "github_mb": 874.1,
+      "github_files": 5724,
+      "github_over_500mb_limit": true
+    }
+  }
+}

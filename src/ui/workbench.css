@@ -758,3 +758,107 @@ body:has(#od-shell) { min-width: 0; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+#od-page .od-tag-auto {
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  border: 1px solid color-mix(in srgb, var(--brand-blue) 28%, transparent);
+  font-weight: 600;
+}
+
+#od-page .od-env-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+#od-page .od-upload-progress {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--brand-blue) 28%, var(--od-divider));
+  border-left: 4px solid var(--brand-blue);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+}
+
+#od-page .od-upload-progress-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+#od-page .od-progress-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#od-page .od-progress-step {
+  padding: 7px 9px;
+  border: 1px solid var(--od-divider);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--body);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+#od-page .od-progress-step.is-done {
+  border-color: color-mix(in srgb, var(--brand-green) 45%, var(--od-divider));
+  background: var(--brand-green-soft);
+  color: var(--brand-green);
+  font-weight: 600;
+}
+
+#od-page .od-progress-step.is-active {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-blue) 14%, transparent);
+}
+
+#od-page .od-llm-ma-crosslink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand-blue) 26%, var(--od-divider));
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+#od-page .od-legacy-advisory {
+  margin-top: 14px;
+  border: 1px solid var(--od-divider);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  padding: 10px 14px;
+}
+
+#od-page .od-legacy-advisory > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--brand-blue);
+}
+
+#od-page .od-legacy-advisory-body {
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  #od-page .od-progress-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

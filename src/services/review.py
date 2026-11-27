@@ -685,7 +685,11 @@ class ReviewService:
                 "llm_seconds": round(llm_finished - llm_started, 6),
                 "other_seconds": round(measured_finished - llm_finished, 6),
                 "total_seconds": round(total, 6), "under_30_seconds": total < 30,
-                "llm_budget_seconds": round(max(0.0, remaining), 6) if deepseek else 8.0,
+                "llm_budget_seconds": (
+                    round(float(runtime_config.timeout_seconds), 6)
+                    if use_runtime_ma and isinstance(runtime_config, LLMRuntimeConfig)
+                    else (round(max(0.0, remaining), 6) if deepseek else 8.0)
+                ),
                 "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"}
             # Only this invocation's newly created result receives its measured metadata.
             with (folder / "result.json").open("w", encoding="utf-8", newline="\n") as stream:

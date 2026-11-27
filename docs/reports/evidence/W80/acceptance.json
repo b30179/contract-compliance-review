@@ -1,0 +1,338 @@
+{
+  "task": "W79-full-system-acceptance",
+  "created_at_utc": "2026-11-27T16:32:50.130738+00:00",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "scenarios": {
+    "health_and_favicon": {
+      "passed": true,
+      "health_status": 200,
+      "favicon_status": 200,
+      "db_health": {
+        "status": "ready",
+        "configured": true,
+        "schema_version": 1,
+        "model_checksum": "ad2943428d5fbf26844dbae814018afa4b7ae2984bac07fd7d337002d57616d0",
+        "message": "项目数据库已就绪。",
+        "backend": "mysql"
+      }
+    },
+    "guest_register_claim_isolation": {
+      "passed": true,
+      "claim_result": {
+        "claimed_contracts": 1,
+        "claimed_reviews": 1
+      },
+      "claimed_contract_id": "fee7f727-1758-4116-a3a8-e25448ed9ea9",
+      "peer_denied_statuses": {
+        "review": 404,
+        "docx": 404,
+        "contract": 404
+      }
+    },
+    "real_deepseek_multi_agent": {
+      "passed": true,
+      "mysql_persisted_reviews": 2,
+      "cases": [
+        {
+          "filename": "01_综合五规则触发_销售合同.docx",
+          "http_status": 200,
+          "x_persisted": "true",
+          "review_id": "192a4781-ba72-47d8-ae18-afc38353524c",
+          "llm_status": "success",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "external_requests": 3,
+          "provider_response_calls": 3,
+          "semantic_findings_count": 5,
+          "rewrites_count": 5,
+          "guardrail_audit": {
+            "total_raw_items": 10,
+            "verified_items": 10,
+            "rejected_count": 0,
+            "stripped_citations_count": 0,
+            "softened_overreaches_count": 0,
+            "grounding_pass_rate": 1.0,
+            "rejected_items": [],
+            "stripped_citations": []
+          },
+          "usage": {
+            "prompt_tokens": 8121,
+            "completion_tokens": 3022,
+            "total_tokens": 11143
+          }
+        },
+        {
+          "filename": "P020191129401345965439.docx",
+          "http_status": 200,
+          "x_persisted": "true",
+          "review_id": "86febd01-aa55-43ca-a047-d92063ea1506",
+          "llm_status": "success",
+          "provider": "deepseek",
+          "model": "deepseek-flash",
+          "external_requests": 3,
+          "provider_response_calls": 3,
+          "semantic_findings_count": 6,
+          "rewrites_count": 5,
+          "guardrail_audit": {
+            "total_raw_items": 11,
+            "verified_items": 11,
+            "rejected_count": 0,
+            "stripped_citations_count": 0,
+            "softened_overreaches_count": 0,
+            "grounding_pass_rate": 1.0,
+            "rejected_items": [],
+            "stripped_citations": []
+          },
+          "usage": {
+            "prompt_tokens": 9287,
+            "completion_tokens": 3062,
+            "total_tokens": 12349
+          }
+        }
+      ]
+    },
+    "custom_rules_human_review_and_exports": {
+      "passed": true,
+      "custom_rule_count": 1,
+      "human_review_status": 200,
+      "export_statuses": {
+        "md": 200,
+        "html": 200,
+        "docx": 200,
+        "checklist": 200
+      },
+      "docx_validation": {
+        "valid": true,
+        "bytes": 46462,
+        "has_document_xml": true,
+        "has_comments_xml": true,
+        "comment_count": 20,
+        "authors": [
+          "合规与立场专家",
+          "多Agent审查总览",
+          "立场改写Agent（已过原文护栏）",
+          "语义风险Agent（已过RAG护栏）",
+          "质检复核专家"
+        ],
+        "has_rewrite_comments": true,
+        "has_table": true,
+        "has_revision_table": true
+      }
+    },
+    "version_diff_export_and_isolation": {
+      "passed": true,
+      "compare_status": 200,
+      "export_html_status": 200,
+      "export_docx_status": 200,
+      "peer_compare_denied": 404
+    },
+    "obligations_and_reminders_dedup": {
+      "passed": true,
+      "due_probe_status": "extracted",
+      "due_probe_date": "2026-12-12",
+      "metrics": {
+        "within_30": 1,
+        "within_60": 1,
+        "within_90": 1,
+        "expired": 1
+      },
+      "run1_created": 2,
+      "run2_created": 0,
+      "notification_count": 2
+    },
+    "batch_and_error_boundaries": {
+      "passed": true,
+      "batch_status": 200,
+      "batch_overview": {
+        "file_count": 4,
+        "ok_count": 2,
+        "failed_count": 2,
+        "known_page_count": 2,
+        "unknown_page_files": 2,
+        "total_hit_count": 5,
+        "primary": "01_主合同_综合五规则触发.pdf"
+      },
+      "boundary_checks": {
+        "异常_不支持格式.xyz": {
+          "status": 415,
+          "expected": 415,
+          "detail": {
+            "code": "unsupported_format",
+            "message": "仅支持 UTF-8 TXT、DOCX 和有文字层的 PDF。"
+          }
+        },
+        "异常_空文件.txt": {
+          "status": 422,
+          "expected": 422,
+          "detail": {
+            "code": "empty_file",
+            "message": "上传文件为空，请选择包含合同正文的文件。"
+          }
+        },
+        "异常_损坏PDF.pdf": {
+          "status": 422,
+          "expected": 422,
+          "detail": {
+            "code": "invalid_pdf",
+            "message": "PDF 文件损坏，无法读取正文。"
+          }
+        },
+        "异常_加密PDF.pdf": {
+          "status": 422,
+          "expected": 422,
+          "detail": {
+            "code": "encrypted_pdf",
+            "message": "PDF 已加密，请提供可读取的文字版合同。"
+          }
+        }
+      }
+    },
+    "archive_and_readonly_export": {
+      "passed": true,
+      "archive_delete_status": 200,
+      "removed_from_active": true,
+      "present_in_archived": true,
+      "archived_export_statuses": {
+        "md": 200,
+        "html": 200,
+        "docx": 200
+      },
+      "peer_denied": 404
+    },
+    "browser_9pages_and_w78_interactions": {
+      "passed": true,
+      "collab_panel_and_topology_click_ok": true,
+      "report_ma_panel_visible": true,
+      "db_ui_checks": {
+        "01-dashboard": {
+          "no_unavailable_banner": true,
+          "no_empty_db_banner": true,
+          "shows_real_contracts": true
+        },
+        "06-version-diff": {
+          "no_unavailable_banner": true,
+          "no_empty_db_banner": true,
+          "shows_real_contracts": true
+        },
+        "08-auth-library": {
+          "no_unavailable_banner": true,
+          "no_empty_db_banner": true,
+          "shows_real_contracts": true
+        }
+      },
+      "pages": [
+        {
+          "page_key": "01-dashboard",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\01-dashboard.png"
+        },
+        {
+          "page_key": "02-upload",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\02-upload.png"
+        },
+        {
+          "page_key": "03-review",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\03-review.png"
+        },
+        {
+          "page_key": "04-collaboration",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\04-collaboration.png"
+        },
+        {
+          "page_key": "05-report",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\05-report.png"
+        },
+        {
+          "page_key": "06-version-diff",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\06-version-diff.png"
+        },
+        {
+          "page_key": "07-analytics",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\07-analytics.png"
+        },
+        {
+          "page_key": "08-auth-library",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\08-auth-library.png"
+        },
+        {
+          "page_key": "09-reminders",
+          "http_status": 200,
+          "console_errors": [],
+          "page_errors": [],
+          "horizontal_overflow": false,
+          "scroll_width": 1366,
+          "client_width": 1366,
+          "screenshot": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\docs\\reports\\evidence\\W80\\screenshots\\09-reminders.png"
+        }
+      ]
+    },
+    "local_prep_cli": {
+      "passed": true,
+      "doc_cli_returncode": 0,
+      "doc_upload_http_status": 200,
+      "doc_cli_message": "{\"ok\": true, \"converter\": \"word_com\", \"src_path\": \"D:\\\\ZM\\\\基于多Agent协作的合同合规审查系统\\\\.runtime\\\\tests\\\\w79-acceptance-fh95napq\\\\prep\\\\P020191129399501063388.doc\", \"dst_path\": \"D:\\\\ZM\\\\基于多Agent协作的合同合规审查系统\\\\.",
+      "oversized_pdf_bytes": 5763897,
+      "compressed_pdf_bytes": 3196229,
+      "compressed_image_pdf_upload_status_without_ocr": 422
+    }
+  },
+  "all_passed": true,
+  "infrastructure": {
+    "mysql_port": 9437,
+    "mysql_datadir_isolated": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w79-mysql-5kqovbd6\\mysql-data",
+    "app_port": 9718,
+    "seeded_laws": 120,
+    "indexed_count": 120
+  },
+  "elapsed_seconds": 140.443,
+  "temp_dir_cleaned": true
+}

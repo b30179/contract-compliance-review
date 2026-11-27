@@ -60,6 +60,37 @@ def _esc(value: Any) -> str:
     return escape(str(value if value is not None else ""), quote=True)
 
 
+_HUMANIZE_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("R-OLD-CONTRACT-LAW", "旧《合同法》引用"),
+    ("R-ABSOLUTE-EXEMPTION", "绝对免责条款"),
+    ("R-UNILATERAL-DISCRETION", "单方解释或任意解除权"),
+    ("R-DAILY-PENALTY", "日违约金偏高（>0.1%）"),
+    ("R-TEMPLATE-BLANK", "合同关键字段留白未填"),
+    ("multi_specialist", "多专家并发协同"),
+    ("sequential", "顺序基线"),
+    ("text_evidence_v1", "正文规则匹配"),
+    ("text_evidence_v0", "正文规则匹配"),
+    ("manual_selection", "人工选择场景"),
+    ("direct_risk", "直指我方风险"),
+    ("counterparty_side", "相对方侧重"),
+    ("Critic质检(rule_llm_divergence/", "质检仲裁（规则与模型分歧·"),
+    ("Critic调和(rule_llm_divergence/", "质检仲裁（规则与模型分歧·"),
+)
+
+
+def _humanize_collab_text(value: Any) -> str:
+    """将协作面板中的内部规则编码、英文枚举和路由标签转换为中文业务表达。"""
+    if value is None:
+        return ""
+    text = str(value)
+    for raw, zh in _HUMANIZE_REPLACEMENTS:
+        if raw in text:
+            text = text.replace(raw, zh)
+    if text.startswith("质检仲裁（") and text.endswith(")"):
+        text = text[:-1] + "）"
+    return text
+
+
 def _status_badge(status: str) -> str:
     """渲染统一的状态徽章。"""
     mapping = {
@@ -356,18 +387,18 @@ def render_collaboration_topology(result: dict[str, Any] | None) -> str:
             elapsed = "同图内联"
         attempts = f" · 尝试 {node['attempts']} 次" if node.get("attempts") else ""
         cards_html.append(
-            f'<article class="od-collab-card" id="{_esc(card_id)}" data-stage="{_esc(stage)}" data-status="{_esc(status)}">'
+            f'<article class="od-collab-card" id="{_esc(card_id)}" data-stage="{_esc(stage)}" data-status="{_esc(status)}" title="节点标识：{_esc(stage)}">'
             '<div class="od-collab-card-head">'
             f'<strong>{idx}. {_esc(role)}</strong>'
             f'{_status_badge(status)}</div>'
-            f'<div class="od-collab-card-meta">节点：<code>{_esc(stage)}</code> · {_esc(elapsed)}{_esc(attempts)}</div>'
-            f'<div class="od-collab-card-summary">{_esc(node.get("summary"))}</div>'
+            f'<div class="od-collab-card-meta">耗时：{_esc(elapsed)}{_esc(attempts)}</div>'
+            f'<div class="od-collab-card-summary">{_esc(_humanize_collab_text(node.get("summary")))}</div>'
             '</article>'
         )
 
     svg = _build_topology_svg(has_custom_rules=has_custom_rules, has_critic=has_critic)
     llm_strip = _render_llm_flow_strip(llm_nodes)
-    adv_items = "".join(f"<li>{_esc(item)}</li>" for item in advantages)
+    adv_items = "".join(f"<li>{_esc(_humanize_collab_text(item))}</li>" for item in advantages)
 
     custom_hits = cross.get("custom_rule_hits", cross.get("custom_rules_hits"))
     custom_metric_html = (
@@ -376,7 +407,7 @@ def render_collaboration_topology(result: dict[str, Any] | None) -> str:
     )
     metrics_bar = (
         '<div class="od-collab-metrics">'
-        f'<span>编排模式：<strong>{_esc(collab.get("orchestration"))}</strong></span>'
+        f'<span>编排模式：<strong>{_esc(_humanize_collab_text(collab.get("orchestration")))}</strong></span>'
         f'<span>｜ 切分条款：<strong>{_esc(cross.get("extracted_clauses", 0))}</strong></span>'
         f'<span>｜ 红线命中：<strong>{_esc(cross.get("rule_hit_clauses", 0))}</strong></span>'
         f'{custom_metric_html}'
@@ -621,12 +652,12 @@ def render_arbitration_matrix(result: dict[str, Any] | None) -> str:
 
         body_rows.append(
             '<tr>'
-            f'<td>{_esc(dim)}</td>'
-            f'<td>{_esc(cat)}</td>'
-            f'<td>{_esc(target)}{actions_html}</td>'
-            f'<td>{_esc(signals)}</td>'
-            f'<td>{_esc(verdict)}</td>'
-            f'<td>{_esc(action)}</td>'
+            f'<td>{_esc(_humanize_collab_text(dim))}</td>'
+            f'<td>{_esc(_humanize_collab_text(cat))}</td>'
+            f'<td>{_esc(_humanize_collab_text(target))}{actions_html}</td>'
+            f'<td>{_esc(_humanize_collab_text(signals))}</td>'
+            f'<td>{_esc(_humanize_collab_text(verdict))}</td>'
+            f'<td>{_esc(_humanize_collab_text(action))}</td>'
             '</tr>'
         )
 
@@ -914,7 +945,7 @@ def _format_usage(usage: Any) -> str:
     return "Token：" + ("（".join(parts) + "）" if len(parts) == 2 else (parts[0] if parts else "—"))
 
 
-def render_llm_multi_agent_panel(result: dict[str, Any] | None) -> str:
+def render_llm_multi_agent_panel(result: dict[str, Any] | None, *, view: str = "full") -> str:
     """渲染“大模型驱动多 Agent + 规则/RAG 护栏”深度审查、立场改写与质检仲裁面板。"""
     llm_ma = result.get("llm_multi_agent") if isinstance(result, dict) else None
     raw_status = str(llm_ma.get("status") or "").strip().lower() if isinstance(llm_ma, dict) else ""
@@ -933,9 +964,8 @@ def render_llm_multi_agent_panel(result: dict[str, Any] | None) -> str:
             f'{_llm_ma_status_badge("disabled")}'
             '</div>'
             '<p class="source-note" style="margin:6px 0 0 0;">'
-            '当前处于离线确定性底座模式（规则引擎 + 本地 RAG + 确定性多专家协作）。'
-            '配置 <code>CONTRACT_REVIEW_AGENT_LLM_ENABLED=1</code> 后可开启“大模型驱动多 Agent + 规则/RAG 护栏”'
-            '（涵盖规则之外语义深审、可执行立场改写建议与质检仲裁策略）。'
+            '本次仅执行离线确定性底座（规则引擎 + 本地 RAG + 确定性多专家协作）。'
+            '在上传页选择「智能模式」且云模型可用时，将自动开启“大模型驱动多 Agent + 规则/RAG 护栏”深度审查与可执行改写。'
             '</p>'
             '</div>'
             '</section>'
@@ -1126,12 +1156,39 @@ def render_llm_multi_agent_panel(result: dict[str, Any] | None) -> str:
     disclaimer = str(llm_ma.get("disclaimer") or "以上结果由大模型多 Agent 生成并经过规则/RAG 护栏校验，仅供参考，需由人工复核确认。")
     disclaimer_html = f'<p class="source-note od-llm-ma-disclaimer">{_esc(disclaimer)}</p>'
 
+    review_id = str(result.get("review_id") or "").strip() if isinstance(result, dict) else ""
+    if view == "collaboration":
+        report_query = urlencode({"review_id": review_id, "tab": "suggestions"}) if review_id else "tab=suggestions"
+        cross_nav = (
+            '<div class="od-llm-ma-crosslink">'
+            f'<span>本次共产出 <strong>{len(semantic_findings)}</strong> 项语义深审与 '
+            f'<strong>{len(rewrites)}</strong> 条可直接替换的立场改写条款。</span>'
+            f'<a class="btn btn-primary" href="/ui/05-report/?{_esc(report_query)}">前往合规报告查看深审与改写明细 →</a>'
+            '</div>'
+        )
+        sections_html = cross_nav + judge_section
+    elif view == "report":
+        collab_query = urlencode({"review_id": review_id}) if review_id else ""
+        collab_href = f"/ui/04-collaboration/?{collab_query}" if collab_query else "/ui/04-collaboration/"
+        compact_judge = (
+            '<div class="od-llm-ma-section">'
+            '<h3>③ 综合仲裁结论</h3>'
+            '<div class="od-llm-ma-judge">'
+            + (f'<div class="od-llm-ma-field"><strong>综合结论：</strong>{_esc(exec_summary)}</div>' if exec_summary else "")
+            + priorities_html
+            + (f'<div class="od-llm-ma-field"><strong>谈判策略：</strong>{_esc(neg_strategy)}</div>' if neg_strategy else "")
+            + f'<div class="od-llm-ma-crosslink"><span>如需核对规则与模型的逐条分歧及多 Agent 协同过程：</span>'
+              f'<a class="btn btn-secondary" href="{_esc(collab_href)}">查看完整协作拓扑与分歧仲裁 →</a></div>'
+            '</div></div>'
+        )
+        sections_html = semantic_section + rewrites_section + compact_judge
+    else:
+        sections_html = semantic_section + rewrites_section + judge_section
+
     return (
         '<section class="od-panel od-llm-ma-panel" aria-label="大模型多 Agent 深度审查">'
         + header_html
-        + semantic_section
-        + rewrites_section
-        + judge_section
+        + sections_html
         + disclaimer_html
         + '</section>'
     )

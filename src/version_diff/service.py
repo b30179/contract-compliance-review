@@ -155,11 +155,13 @@ def compare_texts(left_text: str, right_text: str, *,
     def metadata(text: str, clauses: list, label: str) -> dict:
         return {"label": label, "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
                 "character_count": len(text), "clause_count": len(clauses)}
+    diff_lines = list(difflib.unified_diff(left_lines, right_lines, fromfile=left_label, tofile=right_label))
+    unified_text = "".join(line if line.endswith("\n") else line + "\n" for line in diff_lines)
     return {"left": metadata(left_text, left_clauses, left_label),
             "right": metadata(right_text, right_clauses, right_label),
             "line_diff": line_diff, "clause_diff": clause_diff,
             "counts": {name: counts.get(name, 0) for name in ("added", "removed", "modified", "unchanged")},
-            "unified_diff": "".join(difflib.unified_diff(left_lines, right_lines, fromfile=left_label, tofile=right_label)),
+            "unified_diff": unified_text,
             "verification": verification,
             "comparison_scope": "extracted_text; 不推定合同修订历史、签署时间或法律效果",
             "warnings": ["条款对齐使用原结构边界、空白归一化匹配和顺序约束；修改匹配需人工复核。",

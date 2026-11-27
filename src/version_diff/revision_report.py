@@ -23,6 +23,21 @@ _CHANGE_LABELS = {
     "modified": "修改",
     "unchanged": "未变",
 }
+_RULE_DISPLAY_NAMES = {
+    "R-OLD-CONTRACT-LAW": "旧《合同法》引用",
+    "R-ABSOLUTE-EXEMPTION": "绝对免责条款",
+    "R-UNILATERAL-DISCRETION": "单方解释或任意解除权",
+    "R-DAILY-PENALTY": "日违约金偏高（>0.1%）",
+    "R-TEMPLATE-BLANK": "合同关键字段留白未填",
+}
+
+
+def _format_rule_labels(rule_ids: list[str] | None, empty_text: str = "无") -> str:
+    """将内部规则编码翻译为法务可读的中文规则名。"""
+    cleaned = [str(item).strip() for item in (rule_ids or []) if str(item).strip()]
+    if not cleaned:
+        return empty_text
+    return "、".join(_RULE_DISPLAY_NAMES.get(rid, rid) for rid in cleaned)
 
 
 def _clean_xml_text(value: Any) -> str:
@@ -197,11 +212,11 @@ def _build_summary(
     )
     effects: list[str] = []
     if resolved_rule_ids:
-        effects.append(f"消除 {len(resolved_rule_ids)} 项红线（{'、'.join(resolved_rule_ids)}）")
+        effects.append(f"消除 {len(resolved_rule_ids)} 项红线（{_format_rule_labels(resolved_rule_ids)}）")
     else:
         effects.append("未消除既有红线")
     if new_rule_ids:
-        effects.append(f"新增 {len(new_rule_ids)} 项红线（{'、'.join(new_rule_ids)}）")
+        effects.append(f"新增 {len(new_rule_ids)} 项红线（{_format_rule_labels(new_rule_ids)}）")
     if filled_clauses:
         effects.append(f"补齐 {len(filled_clauses)} 项必备条款（{'、'.join(filled_clauses)}）")
     else:
@@ -332,12 +347,21 @@ def render_revision_impact_html(impact: dict) -> str:
     source_label = "已保存审查记录" if rule_source == "saved_review" else "即时文本规则预览"
     left_score = data.get("left_risk_score")
     right_score = data.get("right_risk_score")
-    score_text = (
-        f"{left_score if left_score is not None else '未判定'} → "
-        f"{right_score if right_score is not None else '未判定'}"
-        f"（变化：{_format_delta(data.get('risk_score_delta'))}）"
-    )
-    stance_delta = _format_delta(data.get("stance_direct_risk_delta"))
+    remaining_rules = data.get("remaining_rule_ids") or []
+    delta_val = data.get("risk_score_delta")
+    if left_score is not None and right_score is not None:
+        score_text = f"{left_score} → {right_score}（变化：{_format_delta(delta_val)}）"
+    elif left_score is not None and right_score is None and not remaining_rules:
+        score_text = f"{left_score} → 无红线命中（原红线已消除）"
+    elif left_score is None and right_score is None:
+        score_text = "双侧均未命中固定红线"
+    else:
+        score_text = (
+            f"{left_score if left_score is not None else '未命中固定红线'} → "
+            f"{right_score if right_score is not None else '未命中固定红线'}"
+        )
+    raw_stance_delta = data.get("stance_direct_risk_delta")
+    stance_delta = "暂无双侧立场基准" if raw_stance_delta is None else _format_delta(raw_stance_delta)
     scenario = str(data.get("scenario") or "通用")
     summary = str(data.get("summary") or "暂无二稿成效摘要。")
 
@@ -355,11 +379,11 @@ def render_revision_impact_html(impact: dict) -> str:
         '</div>'
         '<dl class="od-impact-grid">'
         '<div><dt>已消除红线规则</dt>'
-        f'<dd class="od-good">{_esc(_format_list(data.get("resolved_rule_ids")))}</dd></div>'
+        f'<dd class="od-good">{_esc(_format_rule_labels(data.get("resolved_rule_ids")))}</dd></div>'
         '<div><dt>新版新增红线规则</dt>'
-        f'<dd class="od-warn">{_esc(_format_list(data.get("new_rule_ids")))}</dd></div>'
+        f'<dd class="od-warn">{_esc(_format_rule_labels(data.get("new_rule_ids")))}</dd></div>'
         '<div><dt>仍留存红线规则</dt>'
-        f'<dd>{_esc(_format_list(data.get("remaining_rule_ids")))}</dd></div>'
+        f'<dd>{_esc(_format_rule_labels(data.get("remaining_rule_ids")))}</dd></div>'
         '<div><dt>规则风险最高权值变化</dt>'
         f'<dd>{_esc(score_text)}</dd></div>'
         '<div><dt>已补齐必备条款</dt>'
