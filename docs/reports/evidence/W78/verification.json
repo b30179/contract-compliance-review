@@ -1,0 +1,194 @@
+{
+  "round": "W78",
+  "date": "2026-11-27",
+  "branch": "main",
+  "baseline_commit": "5d189d9",
+  "owner": "Codex",
+  "scope": [
+    "新增独立通用 OpenAI 兼容 JSON 运行时 src/services/llm_engine.py（严格开关默认关闭、凭据脱敏、事件循环安全执行）",
+    "新增大模型驱动并发三专员与确定性规则/RAG 护栏管线 src/agents/llm_specialists.py（语义风险深审 + 立场改写 + 质检辩论仲裁）",
+    "接入 ReviewService(mode='auto') 与 supervisor 协作汇总（含向后兼容旧 llm_result 映射，不影响既有离线测试）",
+    "升级拓扑看板、独立大模型多 Agent 展示面板与原生批注/谈判对照表 Word 导出（含退让底线与可直接替换修订条款）",
+    "完成真实线上大模型（DeepSeek deepseek-chat）A/B 全链路实测与脱敏收据落盘"
+  ],
+  "files": [
+    {
+      "path": "src/services/llm_engine.py",
+      "bytes": 19624,
+      "sha256": "e3d2eb36b2bfdbb1b6121de8771127f7610eb81bcd06158bee83522490ce1fba"
+    },
+    {
+      "path": "src/agents/llm_specialists.py",
+      "bytes": 48471,
+      "sha256": "617ba7d6f5c28950ee91d1b9fcaf95d95869276518179fea97b32682081d6081"
+    },
+    {
+      "path": "src/services/review.py",
+      "bytes": 48455,
+      "sha256": "1a90e7f9668d878921616a58221bf466fdca4892e59d610458134936eee5acf8"
+    },
+    {
+      "path": "src/agents/supervisor.py",
+      "bytes": 32572,
+      "sha256": "0380b297d7651de26fbeb6228b3f3b8156fa8007c10033b441743b359e7c357a"
+    },
+    {
+      "path": "src/ui/collaboration_viz.py",
+      "bytes": 53787,
+      "sha256": "d1ffeb6242aa511bd9a4daf77758f2bfd60bd46d27f5c7085829e96204eff94d"
+    },
+    {
+      "path": "src/ui/workbench.css",
+      "bytes": 31600,
+      "sha256": "853c3d704bf30f7f0d339c1f87310966424ff43029ce55c1255fe38b1acfd141"
+    },
+    {
+      "path": "src/ui/workspace.py",
+      "bytes": 105110,
+      "sha256": "668160f4d6fce074aa62c628bf663fecf9d896692272927e3cd37fd0a6205412"
+    },
+    {
+      "path": "src/services/docx_export.py",
+      "bytes": 34718,
+      "sha256": "72605565351815af9246974920ed4bcb13edc29593d7bfa8be92e0e2a94d75b4"
+    },
+    {
+      "path": "scripts/w78_real_llm_multi_agent_e2e.py",
+      "bytes": 39306,
+      "sha256": "dca7170db8e73bf5a9418a7f960eff50f74cf6175ab01cfc9309f7ce20ca0cdf"
+    },
+    {
+      "path": "tests/test_w78_llm_multi_agent.py",
+      "bytes": 35980,
+      "sha256": "11aeb597f4a2ac789e07ca0b5c93d298c9812ba31100a46e73868dcf68fdeaf8"
+    },
+    {
+      "path": "tests/test_w78_e2e_script_smoke.py",
+      "bytes": 13931,
+      "sha256": "b1d02f9e452e022988327c0547ce563a8b34714c00cb2212ee2c8203670a27c9"
+    }
+  ],
+  "regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "test_file_count": 160,
+    "before_w77": {
+      "passed": 1633,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after_w78": {
+      "passed": 1648,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 510.56
+    }
+  },
+  "live_llm_e2e": {
+    "authorized_by_user": true,
+    "evidence": "docs/reports/evidence/W78/real_llm_multi_agent_e2e.json",
+    "status": "success",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "total_external_requests": 6,
+    "total_provider_response_calls": 6,
+    "contracts": [
+      {
+        "filename": "01_综合五规则触发_销售合同.docx",
+        "stance": "party_b",
+        "baseline_rule_hits": 5,
+        "llm_semantic_findings": 5,
+        "llm_rewrites": 5,
+        "guardrail_pass_rate": 1.0,
+        "rejected_count": 0,
+        "usage": {
+          "prompt_tokens": 6832,
+          "completion_tokens": 3128,
+          "total_tokens": 9960
+        },
+        "elapsed_seconds": {
+          "baseline": 1.093,
+          "llm_auto": 18.735
+        },
+        "docx_export": {
+          "path": "D:\\Yuki\\毕设工作区\\测试数据包\\01-规则与13类场景合同\\示例LLM多Agent产出_销售合同_乙方立场_带批注改写.docx",
+          "bytes": 46487,
+          "comment_count": 19,
+          "has_table": true,
+          "has_revision_table": true,
+          "has_rewrite_comments": true
+        }
+      },
+      {
+        "filename": "03_服务合同.docx",
+        "stance": "party_a",
+        "baseline_rule_hits": 0,
+        "llm_semantic_findings": 3,
+        "llm_rewrites": 5,
+        "guardrail_pass_rate": 1.0,
+        "rejected_count": 0,
+        "usage": {
+          "prompt_tokens": 4022,
+          "completion_tokens": 2244,
+          "total_tokens": 6266
+        },
+        "elapsed_seconds": {
+          "baseline": 0.969,
+          "llm_auto": 16.485
+        }
+      }
+    ]
+  },
+  "browser_audit": {
+    "evidence": "docs/reports/evidence/W78/browser_audit.json",
+    "page_count": 9,
+    "all_http_200": true,
+    "total_console_errors": 0,
+    "total_page_errors": 0,
+    "any_horizontal_overflow": false,
+    "docx_export": {
+      "has_comments_xml": true,
+      "xml_parseable": true,
+      "comment_count": 6,
+      "byte_size": 40353
+    }
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "result": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "new_controls": 18
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "school_files": 297,
+      "school_mb": 35.0,
+      "school_limit_mb": 200,
+      "defense_files": 297,
+      "defense_mb": 35.0,
+      "defense_limit_mb": 500,
+      "github_files": 5694,
+      "github_mb": 865.0,
+      "github_limit_mb": 500,
+      "github_note": "按主人要求维持 500 MB 上限不作调整"
+    }
+  },
+  "guards": {
+    "official_db_connections": 0,
+    "formal_index_writes": 0,
+    "protected_files_modified": [],
+    "dotenv_modified": false
+  }
+}

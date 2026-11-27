@@ -176,7 +176,7 @@ def _display_result(rule_result: dict) -> tuple[dict, dict]:
 class ReviewService:
     """One local process, one index-preparation job, one review at a time."""
 
-    def __init__(self, root: Path = ROOT, adviser=None):
+    def __init__(self, root: Path = ROOT, adviser=None, llm_runtime_config=None):
         self.root = Path(root).resolve()
         if not self.root.is_relative_to(ROOT) or self.root.is_relative_to(ROOT / "data/raw"):
             raise ValueError("审查服务目录必须位于本项目内且不能是 data/raw。")
@@ -186,6 +186,7 @@ class ReviewService:
         self.laws_path = self.root / "data/processed/laws.jsonl"
         self.index_path = self.root / "data/indexes/laws-chroma"
         self.adviser = adviser
+        self.llm_runtime_config = llm_runtime_config
         self._state_lock = threading.RLock()
         self._prepare_lock = threading.Lock()
         self._review_lock = threading.Lock()
@@ -509,16 +510,28 @@ class ReviewService:
                 raise ReviewError(500, "review_failed", "审查链路异常，未完成合同审查。") from error
             emit("附件原文解析完成，未作主合同风险判断" if context_only else "商务法律主题候选筛选完成")
             from .llm import LLMAdviser, LLMConfig, render_advisory_markdown
+            from .llm_engine import LLMRuntimeConfig
+            from src.agents.llm_specialists import (
+                build_compatible_llm_result,
+                render_llm_multi_agent_markdown,
+                run_llm_multi_agent_pipeline,
+            )
 
             rule_elapsed = time.perf_counter() - started
             llm_started = time.monotonic()
             template_blank = (raw_result.get("extraction_result") or {}).get("template_blank")
             blank_input = isinstance(template_blank, dict) and template_blank.get("is_mostly_blank") is True
-            public_config = None if blank_input or context_only else (LLMConfig.from_environment(read_key=False) if self.adviser is None
+            runtime_config = (
+                None if blank_input or context_only or mode != "auto" or self.adviser is not None
+                else (self.llm_runtime_config if self.llm_runtime_config is not None else LLMRuntimeConfig.from_environment())
+            )
+            use_runtime_ma = bool(isinstance(runtime_config, LLMRuntimeConfig) and runtime_config.enabled)
+            llm_multi_agent = None
+            public_config = None if blank_input or context_only or use_runtime_ma else (LLMConfig.from_environment(read_key=False) if self.adviser is None
                              else getattr(self.adviser, "config", None))
             deepseek = isinstance(public_config, LLMConfig) and public_config.provider == "deepseek"
             remaining = min(24.0, 28.0 - rule_elapsed)
-            skip_for_time = mode == "auto" and (remaining < 1.0 if deepseek else rule_elapsed >= 19)
+            skip_for_time = (not use_runtime_ma) and mode == "auto" and (remaining < 1.0 if deepseek else rule_elapsed >= 19)
             if context_only:
                 advice = {'status': 'skipped', 'model': None, 'suggestions': [], 'attempted_calls': 0,
                           'successful_calls': 0, 'mode_label': '附件仅解析原文',
@@ -529,6 +542,22 @@ class ReviewService:
                           "failure_code": "template_blank_no_request", "attempted_calls": 0, "successful_calls": 0,
                           "provider_response_calls": 0, "usage": {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0},
                           "suggestions": [], "coverage": {}, "disclaimer": "请补全合同后再审查。"}
+            elif use_runtime_ma:
+                base_collab = run_specialist_collaboration(
+                    raw_result,
+                    stance=normalized_stance,
+                    custom_rules=custom_rules,
+                )
+                llm_multi_agent = run_llm_multi_agent_pipeline(
+                    raw_result,
+                    displayed_result=displayed,
+                    stance=normalized_stance,
+                    completeness_result=base_collab.get("completeness_result"),
+                    stance_result=base_collab.get("stance_result"),
+                    custom_rules_result=base_collab.get("custom_rules_result"),
+                    config=runtime_config,
+                )
+                advice = build_compatible_llm_result(llm_multi_agent)
             elif skip_for_time:
                 # Skip before constructing the adviser or reading its key configuration.
                 # The completed rule graph remains intact; this is not a timed-out LLM call.
@@ -560,6 +589,7 @@ class ReviewService:
             from .advisory_policy import guard_advice
             advice = guard_advice(advice)
             emit("附件仅解析，未发起LLM请求" if context_only else "模板未补全，未发起LLM辅助复核" if blank_input else
+                 "大模型驱动多 Agent + 规则/RAG 护栏复核完成" if use_runtime_ma and advice.get("status") == "success" else
                  "LLM 辅助复核完成" if advice.get("status") == "success" else "已使用真实离线规则结果；LLM 未成功启用")
             markdown = displayed.get("report_result", {}).get("markdown") or "审查报告未生成，不能据此判断合同合规。\n"
             if not context_only:
@@ -568,6 +598,8 @@ class ReviewService:
                          f"剔除 {candidate_filter['removed_candidate_count']} 条次其他法律主题候选。"
                          "原始 W2 结果完整保留于 rule_result；本筛选不代表已确认法律适用。\n")
             markdown += "\n" + render_advisory_markdown(advice)
+            if llm_multi_agent is not None:
+                markdown += "\n\n" + render_llm_multi_agent_markdown(llm_multi_agent)
             if advice.get("suggestions"):
                 markdown += "\n模型建议出处：" + basis_text(advisory_basis()) + "。\n"
             if context_only:
@@ -586,6 +618,7 @@ class ReviewService:
                     stance=normalized_stance,
                     custom_rules=custom_rules,
                     llm_result=advice,
+                    llm_multi_agent=llm_multi_agent,
                 )
             if not context_only and not blank_input:
                 comp_res = collab.get("completeness_result") or {}
@@ -632,6 +665,7 @@ class ReviewService:
                        "assessment_status": "attachment_context_only" if context_only else "skipped_template_blank" if blank_input else
                                             "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
                       "candidate_filter": candidate_filter, "llm_result": advice,
+                      "llm_multi_agent": llm_multi_agent,
                       "obligation_candidates": review_obligation_candidates(raw_result),
                       "report_markdown": markdown, "progress": progress}
             if history_message:

@@ -19,6 +19,7 @@ from src.ui.collaboration_viz import (
     render_arbitration_matrix,
     render_collaboration_topology,
     render_completeness_and_stance_panel,
+    render_llm_multi_agent_panel,
 )
 from src.ui.layout import design_shell
 from src.ui.navigation import LIBRARY_PATH, NAVIGATION
@@ -604,7 +605,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     output = gr.HTML(notice("尚未开始。"), elem_id="workspace-review-result", elem_classes="od-html")
                 with gr.Column(min_width=0, elem_classes="od-side-stack"):
                     with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 审查模式与隐私\n**仅离线规则**是默认选项，不请求云模型。\n\n**自动模式**有授权及预算时，会向云模型发送完整合同正文、条款及有限候选法规。")
+                        gr.Markdown("## 审查模式与隐私\n**仅离线规则**是默认选项，不请求云模型。\n\n**自动模式**有授权及预算时，可启动大模型驱动多 Agent（语义深审 + 立场改写 + 仲裁护栏），会向云模型发送合同正文、条款及有限候选法规。")
                     with gr.Column(elem_classes="od-panel"):
                         gr.Markdown("## 文件与识别\nPDF 优先提取文字层；扫描件按本机配置使用 OCR。识别质量受清晰度和版式影响，请对照原件核验文字与表格。当前 OCR 状态见上方服务详情。\n\n建议扫描件以 150 DPI 灰度/JPEG 导出控制在 5 MiB 以内；旧版 `.doc` 文件请先在 Word/WPS 中另存为 `.docx` 后上传。")
             with gr.Accordion("查看本次解析原文", open=False):
@@ -758,6 +759,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
             arbitration = gr.HTML(render_arbitration_matrix(None), elem_id="workspace-collaboration-arbitration",
                                   elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
+            llm_ma_collab_panel = gr.HTML(render_llm_multi_agent_panel(None),
+                                          elem_id="workspace-collaboration-llm-multi-agent", elem_classes="od-html")
             cards, payloads = [], []
             with gr.Row(elem_classes="specialist-grid"):
                 for key, heading in (("extractor", "1 · 条款抽取"), ("compliance", "2 · 合规校验"), ("reporter", "3 · 报告生成")):
@@ -794,14 +797,14 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 try:
                     current_result = _current(facade, request)
                 except gr.Error:
-                    return render_arbitration_matrix(None)
-                return render_arbitration_matrix(current_result)
+                    return render_arbitration_matrix(None), render_llm_multi_agent_panel(None)
+                return render_arbitration_matrix(current_result), render_llm_multi_agent_panel(current_result)
 
             outputs = [summary, topology, *cards, *payloads, events, llm, llm_json]
             page.load(load_collaboration, None, outputs, api_name=False)
             refresh.click(load_collaboration, None, outputs, api_name=False)
-            page.load(load_arbitration, None, arbitration, api_name=False)
-            refresh.click(load_arbitration, None, arbitration, api_name=False)
+            page.load(load_arbitration, None, [arbitration, llm_ma_collab_panel], api_name=False)
+            refresh.click(load_arbitration, None, [arbitration, llm_ma_collab_panel], api_name=False)
     pages[PAGE_PATHS["collaboration"]] = page
 
     with _blocks("合规报告") as page:
@@ -833,6 +836,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 with gr.Tab("模型建议", id="suggestions"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
                         llm_summary = gr.Markdown()
+                        llm_ma_report_panel = gr.HTML(render_llm_multi_agent_panel(None),
+                                                      elem_id="workspace-report-llm-multi-agent", elem_classes="od-html")
                         suggestions = gr.HTML(render_advisory({}), elem_id="workspace-report-llm", elem_classes="od-html",
                                               js_on_load=ADVISORY_ACTIONS_JS)
                         adoption_export = gr.Button('导出采纳台账 JSON／CSV', size='sm',
@@ -933,15 +938,18 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 try:
                     current = _current(facade, request)
                 except gr.Error:
-                    return ""
-                return render_completeness_and_stance_panel(current) if current else ""
+                    return "", render_llm_multi_agent_panel(None)
+                return (
+                    render_completeness_and_stance_panel(current) if current else "",
+                    render_llm_multi_agent_panel(current),
+                )
 
             outputs = [summary, raw_table, raw, filtering, shown_table, llm_summary, suggestions, differences,
                        markdown, review_id, confirm, download, risk, export, context_links, priority, report_tabs, *finding_outputs]
             page.load(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
             refresh.click(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
-            page.load(load_multi_agent, None, multi_agent_panel, api_name=False)
-            refresh.click(load_multi_agent, None, multi_agent_panel, api_name=False)
+            page.load(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel], api_name=False)
+            refresh.click(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel], api_name=False)
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
             export.click(export_report, [review_id, confirm], download, api_name=False)

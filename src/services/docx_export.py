@@ -124,6 +124,31 @@ def _extract_critic_flag(flag: Any, clause_text_by_idx: dict[int, str]) -> dict[
     }
 
 
+def _extract_llm_multi_agent_payload(
+    result: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """提取已通过规则/RAG 护栏校验的大模型多 Agent 语义风险与立场改写列表。"""
+    llm_ma = result.get("llm_multi_agent")
+    if not isinstance(llm_ma, dict) or not llm_ma:
+        return [], []
+    status = str(llm_ma.get("status") or "").strip().lower()
+    if status == "disabled" or llm_ma.get("enabled") is False:
+        return [], []
+
+    def _passed_guardrail(item: Any) -> bool:
+        if not isinstance(item, dict):
+            return False
+        if item.get("guardrail_rejected") is True:
+            return False
+        if str(item.get("guardrail_status") or "").strip().lower() == "rejected":
+            return False
+        return True
+
+    semantic_findings = [item for item in (llm_ma.get("semantic_findings") or []) if _passed_guardrail(item)]
+    rewrites = [item for item in (llm_ma.get("rewrites") or []) if _passed_guardrail(item)]
+    return semantic_findings, rewrites
+
+
 def _collect_comments(
     result: dict[str, Any],
     finding_reviews: list[dict[str, Any]] | None = None,
@@ -151,6 +176,7 @@ def _collect_comments(
             clause_text_by_idx.setdefault(pos, str(clause.get("text") or ""))
 
     critic_flags = [_extract_critic_flag(f, clause_text_by_idx) for f in raw_flags]
+    llm_semantic_findings, llm_rewrites = _extract_llm_multi_agent_payload(result)
 
     tip_by_clause: dict[int, dict[str, Any]] = {}
     for row in stance_res.get("focused_findings") or []:
@@ -186,6 +212,10 @@ def _collect_comments(
     if critic_flags:
         critic_brief = "；".join(item["title"] for item in critic_flags)
         overview_lines.append(f"质检分歧提示（{len(critic_flags)} 项）：{critic_brief}")
+    if llm_semantic_findings or llm_rewrites:
+        overview_lines.append(
+            f"大模型多Agent补充（已过护栏）：语义风险 {len(llm_semantic_findings)} 项，立场改写建议 {len(llm_rewrites)} 项"
+        )
 
     comments.append({
         "target_text": "",
@@ -247,6 +277,66 @@ def _collect_comments(
             "target_text": flag_item["target_text"],
             "author": "质检复核专家",
             "text": "\n".join(f_lines),
+        })
+
+    for item in llm_semantic_findings:
+        c_idx = item.get("clause_index")
+        clause_prefix = f" · 条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+        risk_title = str(item.get("risk_title") or "语义风险提示").strip()
+        risk_level = str(item.get("risk_level") or "中").strip()
+        category = str(item.get("category") or "").strip()
+        evidence = str(item.get("evidence") or "").strip()
+        analysis = str(item.get("analysis") or "").strip()
+        law_ids = "、".join(str(x) for x in (item.get("law_record_ids") or []) if x not in (None, ""))
+        neg_note = str(item.get("negotiation_note") or "").strip()
+
+        s_lines = [f"【语义风险{clause_prefix} · 等级：{risk_level}】{risk_title}"]
+        if category:
+            s_lines.append(f"风险类别：{category}")
+        if evidence:
+            s_lines.append(f"原文依据：{evidence}")
+        if analysis:
+            s_lines.append(f"风险分析：{analysis}")
+        if law_ids:
+            s_lines.append(f"核验法条：{law_ids}")
+        if neg_note:
+            s_lines.append(f"谈判建议：{neg_note}")
+
+        target = evidence
+        if not target and isinstance(c_idx, int) and not isinstance(c_idx, bool):
+            target = clause_text_by_idx.get(c_idx, "")
+        comments.append({
+            "target_text": target,
+            "author": "语义风险Agent（已过RAG护栏）",
+            "text": "\n".join(s_lines),
+        })
+
+    for rw in llm_rewrites:
+        c_idx = rw.get("clause_index")
+        clause_prefix = f" · 条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+        target_label = str(rw.get("target_label") or "立场改写建议").strip()
+        excerpt = str(rw.get("original_excerpt") or "").strip()
+        proposed = str(rw.get("proposed_clause") or "").strip()
+        rationale = str(rw.get("rationale") or "").strip()
+        compromise = str(rw.get("fallback_compromise") or "").strip()
+
+        r_lines = [f"【立场改写{clause_prefix}】{target_label}"]
+        if excerpt:
+            r_lines.append(f"原条款摘录：{excerpt}")
+        r_lines.append(f"【建议改写条款】{proposed or '（待补充具体改写文本）'}")
+        if rationale:
+            r_lines.append(f"改写理由：{rationale}")
+        r_lines.append(f"【退让底线】{compromise or '暂未提供，请结合商业底线人工确认。'}")
+
+        target = excerpt
+        if not target and isinstance(c_idx, int) and not isinstance(c_idx, bool):
+            target = clause_text_by_idx.get(c_idx, "")
+        if not target:
+            target = target_label
+        comments.append({
+            "target_text": target,
+            "author": "立场改写Agent（已过原文护栏）",
+            "text": "\n".join(r_lines),
         })
 
     return comments
@@ -444,6 +534,58 @@ def _collect_revision_rows(
         col2 = flag_item["detail"]
         col3 = flag_item["suggestion"] or "建议人工重点核对专家分歧点并确认最终结论。"
         rows.append((col1, col2, col3))
+
+    # 5. 大模型多 Agent 语义风险与立场改写建议（已过护栏）
+    llm_semantic_findings, llm_rewrites = _extract_llm_multi_agent_payload(result)
+    for item in llm_semantic_findings:
+        c_idx = item.get("clause_index")
+        clause_part = f" · 条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+        risk_title = str(item.get("risk_title") or "语义风险").strip()
+        risk_level = str(item.get("risk_level") or "中").strip()
+        category = str(item.get("category") or "").strip()
+        cat_part = f" [{category}]" if category else ""
+        col1 = f"语义风险{clause_part}（{risk_level}风险）：{risk_title}{cat_part}"
+
+        col2_lines: list[str] = []
+        evidence = str(item.get("evidence") or "").strip()
+        analysis = str(item.get("analysis") or "").strip()
+        law_ids = "、".join(str(x) for x in (item.get("law_record_ids") or []) if x not in (None, ""))
+        if evidence:
+            col2_lines.append(f"原文依据：{evidence}")
+        if analysis:
+            col2_lines.append(f"深审分析：{analysis}")
+        if law_ids:
+            col2_lines.append(f"核验法条：{law_ids}")
+        if not col2_lines:
+            col2_lines.append(risk_title)
+
+        neg_note = str(item.get("negotiation_note") or "").strip()
+        col3 = f"谈判建议：{neg_note}" if neg_note else "建议结合语义风险分析进行人工复核并调整条款表述。"
+        rows.append((col1, "\n".join(col2_lines), col3))
+
+    for rw in llm_rewrites:
+        c_idx = rw.get("clause_index")
+        clause_part = f" · 条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+        target_label = str(rw.get("target_label") or "立场改写条款").strip()
+        col1 = f"立场改写{clause_part}：{target_label}"
+
+        col2_lines = []
+        excerpt = str(rw.get("original_excerpt") or "").strip()
+        rationale = str(rw.get("rationale") or "").strip()
+        if excerpt:
+            col2_lines.append(f"原条款摘录：{excerpt}")
+        if rationale:
+            col2_lines.append(f"改写理由：{rationale}")
+        if not col2_lines:
+            col2_lines.append("基于我方立场建议优化条款表述。")
+
+        proposed = str(rw.get("proposed_clause") or "").strip()
+        compromise = str(rw.get("fallback_compromise") or "").strip()
+        col3_lines = [
+            f"建议改写条款：{proposed or '（待补充具体改写文本）'}",
+            f"退让底线：{compromise or '暂未提供，建议由法务与业务结合商业底线人工确认。'}",
+        ]
+        rows.append((col1, "\n".join(col2_lines), "\n".join(col3_lines)))
 
     if not rows:
         rows.append((

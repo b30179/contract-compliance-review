@@ -243,7 +243,8 @@ _SPECIALIST_ROLES = (
 
 
 def build_collaboration_summary(state: dict, extra_timings: list[dict] | None = None,
-                                extra_errors: list[dict] | None = None) -> dict:
+                                extra_errors: list[dict] | None = None,
+                                llm_multi_agent: dict | None = None) -> dict:
     """汇总多 Agent 并行调度、容错隔离与交叉印证产出。"""
     timings = list(state.get("timings") or []) + list(extra_timings or [])
     timing_map: dict[str, dict] = {}
@@ -314,6 +315,26 @@ def build_collaboration_summary(state: dict, extra_timings: list[dict] | None = 
             "attempts": crt.get("attempts"),
             "summary": critic_res.get("summary") or "未执行质检核验",
         })
+    ma = llm_multi_agent if isinstance(llm_multi_agent, dict) else state.get("llm_multi_agent")
+    llm_semantic_count = 0
+    llm_rewrite_count = 0
+    guardrail_rejected_count = 0
+    if isinstance(ma, dict) and ma.get("enabled"):
+        agents_map = ma.get("agents") or {}
+        for stage_key in ("llm_semantic_risk", "llm_stance_redline", "llm_critic_judge", "rag_evidence_guardrail"):
+            node = agents_map.get(stage_key)
+            if isinstance(node, dict):
+                specialists.append({
+                    "stage": stage_key,
+                    "role": node.get("role") or stage_key,
+                    "status": node.get("status") or "skipped",
+                    "elapsed_ms": node.get("elapsed_ms"),
+                    "attempts": 1,
+                    "summary": node.get("summary") or "",
+                })
+        llm_semantic_count = len(ma.get("semantic_findings") or [])
+        llm_rewrite_count = len(ma.get("rewrites") or [])
+        guardrail_rejected_count = int((ma.get("guardrail_audit") or {}).get("rejected_count") or 0)
     missing_count = int(completeness.get("missing_count") or 0)
     high_priority = int(stance.get("high_priority_count") or 0)
     asymmetry_count = len(stance.get("asymmetry_alerts") or [])
@@ -329,6 +350,9 @@ def build_collaboration_summary(state: dict, extra_timings: list[dict] | None = 
         "custom_rule_hits": custom_hit_count,
         "critic_flags": critic_flag_count,
         "isolated_stage_errors": len(errors),
+        "llm_semantic_risks": llm_semantic_count,
+        "llm_rewrites": llm_rewrite_count,
+        "guardrail_rejected": guardrail_rejected_count,
     }
     advantages = [
         f"职责拆解：{len(specialists)} 类专职节点分担切分、场景路由、缺失排查、规则/RAG 校验、立场聚焦、红线复核与汇总，状态互不串写。",
@@ -376,6 +400,7 @@ def run_specialist_collaboration(
     stance: str = "neutral",
     custom_rules: list[dict] | None = None,
     llm_result: dict | None = None,
+    llm_multi_agent: dict | None = None,
 ) -> dict:
     """在保留原始 rule_result 契约不变的前提下，运行并补充完备性、立场、自定义红线、质检与交叉仲裁结果。"""
     from src.agents.critic_auditor import build_arbitration_matrix, critique_review
@@ -386,6 +411,8 @@ def run_specialist_collaboration(
     state_view["stance"] = normalized_stance
     if llm_result is not None:
         state_view["llm_result"] = llm_result
+    if llm_multi_agent is not None:
+        state_view["llm_multi_agent"] = llm_multi_agent
     extra_timings: list[dict] = []
     extra_errors: list[dict] = []
 
@@ -448,6 +475,7 @@ def run_specialist_collaboration(
         state_view,
         extra_timings=extra_timings,
         extra_errors=extra_errors,
+        llm_multi_agent=llm_multi_agent,
     )
     return {
         "stance": normalized_stance,

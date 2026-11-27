@@ -1,0 +1,292 @@
+{
+  "task": "W78-real-llm-multi-agent-e2e",
+  "timestamp_utc": "2026-11-27T14:01:58.556915+00:00",
+  "contracts_dir": "D:\\Yuki\\毕设工作区\\测试数据包\\01-规则与13类场景合同",
+  "missing_contracts": [],
+  "candidates_discovered": [
+    {
+      "enabled": true,
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com/v1",
+      "has_api_key": true,
+      "key_length": 35,
+      "key_sha256_prefix": "e120c843"
+    },
+    {
+      "enabled": true,
+      "provider": "minimax",
+      "model": "MiniMax-M2.7",
+      "base_url": "https://api.minimaxi.com/v1",
+      "has_api_key": true,
+      "key_length": 125,
+      "key_sha256_prefix": "7a1a5825"
+    }
+  ],
+  "selected_candidate": {
+    "enabled": true,
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com/v1",
+    "has_api_key": true,
+    "key_length": 35,
+    "key_sha256_prefix": "e120c843"
+  },
+  "candidate_attempts": [
+    {
+      "candidate": {
+        "enabled": true,
+        "provider": "deepseek",
+        "model": "deepseek-chat",
+        "base_url": "https://api.deepseek.com/v1",
+        "has_api_key": true,
+        "key_length": 35,
+        "key_sha256_prefix": "e120c843"
+      },
+      "status": "success",
+      "error": null,
+      "comparisons": [
+        {
+          "contract_name": "01_综合五规则触发_销售合同.docx",
+          "stance": "party_b",
+          "orchestration": "multi_specialist",
+          "baseline_rule_hit_count": 5,
+          "baseline_rule_total_matches": 5,
+          "baseline_risk_score": 80,
+          "baseline_elapsed_seconds": 1.093,
+          "llm_rule_hit_count": 5,
+          "llm_rule_total_matches": 5,
+          "llm_risk_score": 80,
+          "llm_mode": "llm_assisted",
+          "llm_mode_label": "真实规则 + 多Agent大模型深度复核（待人工确认）",
+          "llm_status": "success",
+          "llm_failure_code": null,
+          "llm_fallback_reason": null,
+          "llm_semantic_findings_count": 5,
+          "llm_rewrites_count": 5,
+          "guardrail_audit": {
+            "has_explicit_guardrail_audit": true,
+            "total_raw_items": 10,
+            "verified_items": 10,
+            "checked_count": 10,
+            "passed_count": 10,
+            "rejected_count": 0,
+            "stripped_citations_count": 0,
+            "softened_overreaches_count": 0,
+            "grounding_pass_rate": 1.0,
+            "downgraded_count": 0,
+            "critic_verdict": "存在分歧需人工裁决",
+            "critic_flag_count": 3,
+            "summary": "质检反思完成：共核验 20 项信号，检出 3 项异常或分歧（存在分歧需人工裁决）。"
+          },
+          "provider_response_calls": 3,
+          "external_requests": 3,
+          "usage": {
+            "prompt_tokens": 6832,
+            "completion_tokens": 3128,
+            "total_tokens": 9960
+          },
+          "elapsed_seconds": {
+            "baseline": 1.093,
+            "llm_auto": 18.735
+          },
+          "ab_deltas": {
+            "semantic_findings_gain": 5,
+            "rewrites_gain": 5,
+            "elapsed_delta_seconds": 17.642
+          },
+          "docx_export": {
+            "valid": true,
+            "has_comments_xml": true,
+            "has_document_xml": true,
+            "comment_count": 19,
+            "has_table": true,
+            "has_revision_table": true,
+            "has_rewrite_comments": true
+          }
+        },
+        {
+          "contract_name": "03_服务合同.docx",
+          "stance": "party_a",
+          "orchestration": "multi_specialist",
+          "baseline_rule_hit_count": 0,
+          "baseline_rule_total_matches": 0,
+          "baseline_risk_score": null,
+          "baseline_elapsed_seconds": 0.969,
+          "llm_rule_hit_count": 0,
+          "llm_rule_total_matches": 0,
+          "llm_risk_score": null,
+          "llm_mode": "llm_assisted",
+          "llm_mode_label": "真实规则 + 多Agent大模型深度复核（待人工确认）",
+          "llm_status": "success",
+          "llm_failure_code": null,
+          "llm_fallback_reason": null,
+          "llm_semantic_findings_count": 3,
+          "llm_rewrites_count": 5,
+          "guardrail_audit": {
+            "has_explicit_guardrail_audit": true,
+            "total_raw_items": 8,
+            "verified_items": 8,
+            "checked_count": 8,
+            "passed_count": 8,
+            "rejected_count": 0,
+            "stripped_citations_count": 0,
+            "softened_overreaches_count": 0,
+            "grounding_pass_rate": 1.0,
+            "downgraded_count": 0,
+            "critic_verdict": "存在分歧需人工裁决",
+            "critic_flag_count": 1,
+            "summary": "质检反思完成：共核验 9 项信号，检出 1 项异常或分歧（存在分歧需人工裁决）。"
+          },
+          "provider_response_calls": 3,
+          "external_requests": 3,
+          "usage": {
+            "prompt_tokens": 4022,
+            "completion_tokens": 2244,
+            "total_tokens": 6266
+          },
+          "elapsed_seconds": {
+            "baseline": 0.969,
+            "llm_auto": 16.485
+          },
+          "ab_deltas": {
+            "semantic_findings_gain": 3,
+            "rewrites_gain": 5,
+            "elapsed_delta_seconds": 15.516
+          },
+          "docx_export": null
+        }
+      ]
+    }
+  ],
+  "ab_comparisons": [
+    {
+      "contract_name": "01_综合五规则触发_销售合同.docx",
+      "stance": "party_b",
+      "orchestration": "multi_specialist",
+      "baseline_rule_hit_count": 5,
+      "baseline_rule_total_matches": 5,
+      "baseline_risk_score": 80,
+      "baseline_elapsed_seconds": 1.093,
+      "llm_rule_hit_count": 5,
+      "llm_rule_total_matches": 5,
+      "llm_risk_score": 80,
+      "llm_mode": "llm_assisted",
+      "llm_mode_label": "真实规则 + 多Agent大模型深度复核（待人工确认）",
+      "llm_status": "success",
+      "llm_failure_code": null,
+      "llm_fallback_reason": null,
+      "llm_semantic_findings_count": 5,
+      "llm_rewrites_count": 5,
+      "guardrail_audit": {
+        "has_explicit_guardrail_audit": true,
+        "total_raw_items": 10,
+        "verified_items": 10,
+        "checked_count": 10,
+        "passed_count": 10,
+        "rejected_count": 0,
+        "stripped_citations_count": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0,
+        "downgraded_count": 0,
+        "critic_verdict": "存在分歧需人工裁决",
+        "critic_flag_count": 3,
+        "summary": "质检反思完成：共核验 20 项信号，检出 3 项异常或分歧（存在分歧需人工裁决）。"
+      },
+      "provider_response_calls": 3,
+      "external_requests": 3,
+      "usage": {
+        "prompt_tokens": 6832,
+        "completion_tokens": 3128,
+        "total_tokens": 9960
+      },
+      "elapsed_seconds": {
+        "baseline": 1.093,
+        "llm_auto": 18.735
+      },
+      "ab_deltas": {
+        "semantic_findings_gain": 5,
+        "rewrites_gain": 5,
+        "elapsed_delta_seconds": 17.642
+      },
+      "docx_export": {
+        "valid": true,
+        "has_comments_xml": true,
+        "has_document_xml": true,
+        "comment_count": 19,
+        "has_table": true,
+        "has_revision_table": true,
+        "has_rewrite_comments": true
+      }
+    },
+    {
+      "contract_name": "03_服务合同.docx",
+      "stance": "party_a",
+      "orchestration": "multi_specialist",
+      "baseline_rule_hit_count": 0,
+      "baseline_rule_total_matches": 0,
+      "baseline_risk_score": null,
+      "baseline_elapsed_seconds": 0.969,
+      "llm_rule_hit_count": 0,
+      "llm_rule_total_matches": 0,
+      "llm_risk_score": null,
+      "llm_mode": "llm_assisted",
+      "llm_mode_label": "真实规则 + 多Agent大模型深度复核（待人工确认）",
+      "llm_status": "success",
+      "llm_failure_code": null,
+      "llm_fallback_reason": null,
+      "llm_semantic_findings_count": 3,
+      "llm_rewrites_count": 5,
+      "guardrail_audit": {
+        "has_explicit_guardrail_audit": true,
+        "total_raw_items": 8,
+        "verified_items": 8,
+        "checked_count": 8,
+        "passed_count": 8,
+        "rejected_count": 0,
+        "stripped_citations_count": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0,
+        "downgraded_count": 0,
+        "critic_verdict": "存在分歧需人工裁决",
+        "critic_flag_count": 1,
+        "summary": "质检反思完成：共核验 9 项信号，检出 1 项异常或分歧（存在分歧需人工裁决）。"
+      },
+      "provider_response_calls": 3,
+      "external_requests": 3,
+      "usage": {
+        "prompt_tokens": 4022,
+        "completion_tokens": 2244,
+        "total_tokens": 6266
+      },
+      "elapsed_seconds": {
+        "baseline": 0.969,
+        "llm_auto": 16.485
+      },
+      "ab_deltas": {
+        "semantic_findings_gain": 3,
+        "rewrites_gain": 5,
+        "elapsed_delta_seconds": 15.516
+      },
+      "docx_export": null
+    }
+  ],
+  "exported_sample_docx": {
+    "path": "D:\\Yuki\\毕设工作区\\测试数据包\\01-规则与13类场景合同\\示例LLM多Agent产出_销售合同_乙方立场_带批注改写.docx",
+    "bytes": 46487,
+    "validation": {
+      "valid": true,
+      "has_comments_xml": true,
+      "has_document_xml": true,
+      "comment_count": 19,
+      "has_table": true,
+      "has_revision_table": true,
+      "has_rewrite_comments": true
+    }
+  },
+  "official_db_access": 0,
+  "formal_index_writes": 0,
+  "status": "success",
+  "elapsed_seconds": 41.144944,
+  "sandbox_laws_seeded": 1
+}

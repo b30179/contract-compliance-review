@@ -76,6 +76,8 @@ def _status_badge(status: str) -> str:
         "warning": ("需关注", "#b45309", "#fffbeb"),
         "fail": ("存在分歧", "#b91c1c", "#fef2f2"),
         "failed": ("存在分歧", "#b91c1c", "#fef2f2"),
+        "partial": ("部分完成", "#b45309", "#fffbeb"),
+        "disabled": ("未启用", "#475569", "#f8fafc"),
         "pending": ("待运行", "#475569", "#f8fafc"),
     }
     normalized = str(status or "").strip().lower()
@@ -217,8 +219,95 @@ def _build_topology_svg(*, has_custom_rules: bool, has_critic: bool) -> str:
     )
 
 
+_LLM_AGENT_STAGES: tuple[str, ...] = (
+    "llm_semantic_risk",
+    "llm_stance_redline",
+    "llm_critic_judge",
+    "rag_evidence_guardrail",
+)
+
+_LLM_AGENT_DEFAULT_ROLES: dict[str, str] = {
+    "llm_semantic_risk": "语义风险深审 Agent",
+    "llm_stance_redline": "立场改写 Agent",
+    "llm_critic_judge": "质检辩论仲裁 Agent",
+    "rag_evidence_guardrail": "规则/RAG 护栏校验",
+}
+
+
+def _collect_llm_topology_nodes(
+    result: dict[str, Any],
+    raw_specialists: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """提取大模型驱动多 Agent 与护栏校验节点，保持有序且去重。"""
+    nodes_by_stage: dict[str, dict[str, Any]] = {}
+    extra_order: list[str] = []
+
+    for item in raw_specialists:
+        stage = str(item.get("stage") or "").strip()
+        if stage in _LLM_AGENT_STAGES:
+            merged = dict(item)
+            if not str(merged.get("role") or "").strip():
+                merged["role"] = _LLM_AGENT_DEFAULT_ROLES[stage]
+            nodes_by_stage[stage] = merged
+            if stage not in extra_order:
+                extra_order.append(stage)
+
+    llm_ma = result.get("llm_multi_agent")
+    if isinstance(llm_ma, dict) and llm_ma:
+        ma_status = str(llm_ma.get("status") or "").strip().lower()
+        agents_map = llm_ma.get("agents")
+        if ma_status != "disabled" and isinstance(agents_map, dict):
+            for stage, info in agents_map.items():
+                stage_key = str(stage or "").strip()
+                if stage_key not in _LLM_AGENT_STAGES or not isinstance(info, dict):
+                    continue
+                existing = nodes_by_stage.get(stage_key, {})
+                merged = {
+                    "stage": stage_key,
+                    "role": str(info.get("role") or existing.get("role") or _LLM_AGENT_DEFAULT_ROLES[stage_key]),
+                    "status": str(info.get("status") or existing.get("status") or "pending"),
+                    "elapsed_ms": info.get("elapsed_ms") if info.get("elapsed_ms") is not None else existing.get("elapsed_ms"),
+                    "attempts": info.get("attempts") if info.get("attempts") is not None else existing.get("attempts"),
+                    "summary": info.get("summary") or existing.get("summary") or "",
+                }
+                nodes_by_stage[stage_key] = merged
+                if stage_key not in extra_order:
+                    extra_order.append(stage_key)
+
+    ordered: list[dict[str, Any]] = []
+    for stage in _LLM_AGENT_STAGES:
+        if stage in nodes_by_stage:
+            ordered.append(nodes_by_stage[stage])
+    for stage in extra_order:
+        if stage not in _LLM_AGENT_STAGES and stage in nodes_by_stage:
+            ordered.append(nodes_by_stage[stage])
+    return ordered
+
+
+def _render_llm_flow_strip(llm_nodes: list[dict[str, Any]]) -> str:
+    """当存在大模型多 Agent 节点时，在拓扑图下方渲染可交互定位的增强协作条。"""
+    if not llm_nodes:
+        return ""
+    chips = []
+    for node in llm_nodes:
+        stage = str(node.get("stage") or "")
+        role = str(node.get("role") or _LLM_AGENT_DEFAULT_ROLES.get(stage, stage))
+        status = str(node.get("status") or "pending")
+        chips.append(
+            f'<button type="button" class="od-collab-llm-chip" data-locate-stage="{_esc(stage)}">'
+            f'<span>{_esc(role)}</span>{_status_badge(status)}'
+            '</button>'
+        )
+    return (
+        '<div class="od-collab-llm-strip" aria-label="大模型多 Agent 增强协作链路">'
+        '<span class="od-collab-llm-title">大模型深度审查与护栏链路：</span>'
+        + "".join(chips)
+        + '</div>'
+    )
+
+
 def render_collaboration_topology(result: dict[str, Any] | None) -> str:
-    """渲染多 Agent 协作 DAG 拓扑图、分阶段耗时、状态卡片（最多 8 类角色）与交叉印证要点。"""
+    """渲染多 Agent 协作 DAG 拓扑图、分阶段耗时、状态卡片（底座最多 8 类角色 + 可选大模型扩展节点）与交叉印证要点。"""
     if not result:
         return (
             '<div class="od-panel od-collab-viz" style="padding:14px;border:1px dashed #cbd5e1;border-radius:10px;">'
@@ -234,26 +323,37 @@ def render_collaboration_topology(result: dict[str, Any] | None) -> str:
         )["collaboration_summary"]
 
     raw_specialists = [node for node in (collab.get("specialists") or []) if isinstance(node, dict)]
-    specialists = raw_specialists[:8]
+    base_specialists = [
+        node for node in raw_specialists
+        if str(node.get("stage") or "").strip() not in _LLM_AGENT_STAGES
+    ][:8]
+    llm_nodes = _collect_llm_topology_nodes(result, raw_specialists)
+    specialists = base_specialists + llm_nodes
     cross = collab.get("cross_check") or {}
     advantages = collab.get("advantages") or []
 
     has_custom_rules = any(
         _is_custom_rules_stage(str(n.get("stage") or ""), str(n.get("role") or ""))
-        for n in specialists
+        for n in base_specialists
     )
     has_critic = any(
         _is_critic_stage(str(n.get("stage") or ""), str(n.get("role") or ""))
-        for n in specialists
+        for n in base_specialists
     )
 
     cards_html = []
     for idx, node in enumerate(specialists, 1):
         stage = str(node.get("stage") or "")
         card_id = f"collab-card-{stage}" if stage else f"collab-card-stage-{idx}"
-        role = str(node.get("role") or stage or f"专家 {idx}")
+        role = str(node.get("role") or _LLM_AGENT_DEFAULT_ROLES.get(stage) or stage or f"专家 {idx}")
         status = str(node.get("status") or "")
-        elapsed = f"{node['elapsed_ms']} ms" if node.get("elapsed_ms") is not None else "同图内联"
+        elapsed_val = node.get("elapsed_ms")
+        if isinstance(elapsed_val, (int, float)) and not isinstance(elapsed_val, bool):
+            elapsed = f"{elapsed_val:.1f} ms" if stage in _LLM_AGENT_STAGES else f"{elapsed_val} ms"
+        elif elapsed_val is not None:
+            elapsed = f"{elapsed_val} ms"
+        else:
+            elapsed = "同图内联"
         attempts = f" · 尝试 {node['attempts']} 次" if node.get("attempts") else ""
         cards_html.append(
             f'<article class="od-collab-card" id="{_esc(card_id)}" data-stage="{_esc(stage)}" data-status="{_esc(status)}">'
@@ -266,6 +366,7 @@ def render_collaboration_topology(result: dict[str, Any] | None) -> str:
         )
 
     svg = _build_topology_svg(has_custom_rules=has_custom_rules, has_critic=has_critic)
+    llm_strip = _render_llm_flow_strip(llm_nodes)
     adv_items = "".join(f"<li>{_esc(item)}</li>" for item in advantages)
 
     custom_hits = cross.get("custom_rule_hits", cross.get("custom_rules_hits"))
@@ -288,6 +389,7 @@ def render_collaboration_topology(result: dict[str, Any] | None) -> str:
         '<section class="od-panel od-collab-viz" aria-label="多 Agent 协作拓扑">'
         '<h2 style="margin-top:0;">多 Agent 协同工作流与交叉印证</h2>'
         + svg
+        + llm_strip
         + metrics_bar
         + '<div class="od-collab-cards">'
         + "".join(cards_html)
@@ -753,4 +855,283 @@ def render_completeness_and_stance_panel(result: dict[str, Any] | None) -> str:
         '<section class="od-panel" id="multi-agent-panel" aria-label="多 Agent 立场与完备性分析">'
         '<h2 style="margin-top:0;">多 Agent 立场焦点与必备条款排查</h2>'
         + header + checklist_html + focused_html + alert_html + custom_rules_html + critic_html + '</section>'
+    )
+
+
+def _llm_ma_status_badge(status: str) -> str:
+    """渲染大模型多 Agent 总状态徽章。"""
+    mapping = {
+        "success": ("已完成", "#0f766e", "#f0fdfa"),
+        "partial": ("部分完成", "#b45309", "#fffbeb"),
+        "failed": ("执行失败", "#b91c1c", "#fef2f2"),
+        "disabled": ("未启用", "#475569", "#f8fafc"),
+    }
+    normalized = str(status or "").strip().lower()
+    label, color, bg = mapping.get(normalized, (str(status or "未知状态"), "#334155", "#f8fafc"))
+    return (
+        f'<span class="od-collab-badge" style="display:inline-block;padding:2px 8px;border-radius:999px;'
+        f'font-size:12px;font-weight:600;color:{color};background:{bg};border:1px solid {color}33;">'
+        f'{_esc(label)}</span>'
+    )
+
+
+def _risk_level_badge(level: str) -> str:
+    """渲染语义风险等级徽章（高/中/低）。"""
+    text = str(level or "中").strip()
+    if "高" in text:
+        color, bg = "#b91c1c", "#fef2f2"
+    elif "低" in text:
+        color, bg = "#0f766e", "#f0fdfa"
+    else:
+        color, bg = "#b45309", "#fffbeb"
+    return (
+        f'<span class="od-llm-ma-risk-badge" style="display:inline-block;padding:2px 8px;border-radius:999px;'
+        f'font-size:12px;font-weight:700;color:{color};background:{bg};border:1px solid {color}33;">'
+        f'{_esc(text)}风险</span>'
+    )
+
+
+def _format_pass_rate(rate: Any) -> str:
+    """将护栏校验通过率（0~1 小数或 0~100 数值）统一格式化为百分比字符串。"""
+    if not isinstance(rate, (int, float)) or isinstance(rate, bool):
+        return "—"
+    pct = rate * 100.0 if 0.0 <= float(rate) <= 1.0 else float(rate)
+    return f"{pct:.1f}%"
+
+
+def _format_usage(usage: Any) -> str:
+    """格式化模型耗时与 Token 用量摘要。"""
+    if not isinstance(usage, dict):
+        return "Token：—"
+    total = usage.get("total_tokens")
+    prompt = usage.get("prompt_tokens")
+    completion = usage.get("completion_tokens")
+    parts: list[str] = []
+    if total is not None:
+        parts.append(f"总计 {total}")
+    if prompt is not None or completion is not None:
+        parts.append(f"输入 {prompt if prompt is not None else '—'} / 输出 {completion if completion is not None else '—'}")
+    return "Token：" + ("（".join(parts) + "）" if len(parts) == 2 else (parts[0] if parts else "—"))
+
+
+def render_llm_multi_agent_panel(result: dict[str, Any] | None) -> str:
+    """渲染“大模型驱动多 Agent + 规则/RAG 护栏”深度审查、立场改写与质检仲裁面板。"""
+    llm_ma = result.get("llm_multi_agent") if isinstance(result, dict) else None
+    raw_status = str(llm_ma.get("status") or "").strip().lower() if isinstance(llm_ma, dict) else ""
+    is_disabled = (
+        not isinstance(llm_ma, dict)
+        or not llm_ma
+        or raw_status == "disabled"
+        or (llm_ma.get("enabled") is False and raw_status not in ("partial", "failed", "success"))
+    )
+    if is_disabled:
+        return (
+            '<section class="od-panel od-llm-ma-panel is-disabled" aria-label="大模型多 Agent 深度审查">'
+            '<div class="od-llm-ma-header">'
+            '<div class="od-llm-ma-title-row">'
+            '<h2 style="margin:0;">大模型驱动多 Agent 深度审查</h2>'
+            f'{_llm_ma_status_badge("disabled")}'
+            '</div>'
+            '<p class="source-note" style="margin:6px 0 0 0;">'
+            '当前处于离线确定性底座模式（规则引擎 + 本地 RAG + 确定性多专家协作）。'
+            '配置 <code>CONTRACT_REVIEW_AGENT_LLM_ENABLED=1</code> 后可开启“大模型驱动多 Agent + 规则/RAG 护栏”'
+            '（涵盖规则之外语义深审、可执行立场改写建议与质检仲裁策略）。'
+            '</p>'
+            '</div>'
+            '</section>'
+        )
+
+    status = raw_status or ("success" if llm_ma.get("enabled") else "partial")
+    mode_label = str(llm_ma.get("mode_label") or "大模型驱动多 Agent + 规则/RAG 护栏（待人工确认）")
+    provider = str(llm_ma.get("provider") or "—")
+    model = str(llm_ma.get("model") or "—")
+    stance_label = str(llm_ma.get("stance_label") or "中立审查")
+    elapsed_raw = llm_ma.get("elapsed_seconds")
+    elapsed_text = f"{float(elapsed_raw):.2f} s" if isinstance(elapsed_raw, (int, float)) and not isinstance(elapsed_raw, bool) else "—"
+    usage_text = _format_usage(llm_ma.get("usage"))
+
+    audit = llm_ma.get("guardrail_audit") if isinstance(llm_ma.get("guardrail_audit"), dict) else {}
+    total_raw = audit.get("total_raw_items", 0)
+    verified = audit.get("verified_items", 0)
+    rejected = audit.get("rejected_count", 0)
+    stripped = audit.get("stripped_citations_count", 0)
+    softened = audit.get("softened_overreaches_count", 0)
+    pass_rate = _format_pass_rate(audit.get("grounding_pass_rate"))
+
+    header_html = (
+        '<div class="od-llm-ma-header">'
+        '<div class="od-llm-ma-title-row">'
+        f'<h2 style="margin:0;">{_esc(mode_label)}</h2>'
+        f'{_llm_ma_status_badge(status)}'
+        '</div>'
+        '<div class="od-llm-ma-meta">'
+        f'<span>模型：<strong>{_esc(provider)} / {_esc(model)}</strong></span>'
+        f'<span>立场：<strong>{_esc(stance_label)}</strong></span>'
+        f'<span>耗时：<strong>{_esc(elapsed_text)}</strong></span>'
+        f'<span>{_esc(usage_text)}</span>'
+        '</div>'
+        '<div class="od-llm-ma-guardrail" aria-label="规则与 RAG 护栏校验审计">'
+        f'<span>原文/RAG 校验通过率：<strong>{_esc(pass_rate)}</strong>（{_esc(verified)}/{_esc(total_raw)}）</span>'
+        f'<span>拦截无依据幻觉：<strong>{_esc(rejected)}</strong> 条</span>'
+        f'<span>剥离编造法条：<strong>{_esc(stripped)}</strong> 条</span>'
+        f'<span>越权措辞柔化：<strong>{_esc(softened)}</strong> 处</span>'
+        '</div>'
+        '</div>'
+    )
+
+    # ① 语义风险深审
+    semantic_findings = [
+        item for item in (llm_ma.get("semantic_findings") or [])
+        if isinstance(item, dict)
+    ]
+    semantic_cards: list[str] = []
+    for item in semantic_findings:
+        c_idx = item.get("clause_index")
+        clause_tag = f"条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else "全局/跨条款"
+        risk_title = str(item.get("risk_title") or "未命名语义风险")
+        risk_level = str(item.get("risk_level") or "中")
+        category = str(item.get("category") or "")
+        evidence = str(item.get("evidence") or "")
+        analysis = str(item.get("analysis") or "")
+        law_ids = [str(x) for x in (item.get("law_record_ids") or []) if x not in (None, "")]
+        neg_note = str(item.get("negotiation_note") or "")
+        cat_html = f'<span class="od-llm-ma-tag">{_esc(category)}</span>' if category else ""
+        law_html = (
+            f'<div class="od-llm-ma-field"><strong>护栏核验法条 ID：</strong><code>{_esc("、".join(law_ids))}</code></div>'
+            if law_ids else ""
+        )
+        ev_html = f'<div class="od-llm-ma-field"><strong>原文证据：</strong>{_esc(evidence)}</div>' if evidence else ""
+        an_html = f'<div class="od-llm-ma-field"><strong>深审分析：</strong>{_esc(analysis)}</div>' if analysis else ""
+        neg_html = f'<div class="od-llm-ma-field"><strong>谈判建议：</strong>{_esc(neg_note)}</div>' if neg_note else ""
+        semantic_cards.append(
+            '<article class="od-llm-ma-card">'
+            '<div class="od-llm-ma-card-head">'
+            f'<div class="od-llm-ma-card-title"><span class="od-llm-ma-clause-chip">{_esc(clause_tag)}</span>'
+            f'<strong>{_esc(risk_title)}</strong>{cat_html}</div>'
+            f'{_risk_level_badge(risk_level)}'
+            '</div>'
+            f'{ev_html}{an_html}{law_html}{neg_html}'
+            '</article>'
+        )
+    semantic_section = (
+        '<div class="od-llm-ma-section">'
+        '<h3>① 语义风险深审（规则之外隐蔽风险）</h3>'
+        + (
+            f'<div class="od-llm-ma-grid">{"".join(semantic_cards)}</div>'
+            if semantic_cards else
+            '<p class="source-note">本次未新增通过护栏校验的规则外语义风险项。</p>'
+        )
+        + '</div>'
+    )
+
+    # ② 立场改写建议
+    rewrites = [
+        item for item in (llm_ma.get("rewrites") or [])
+        if isinstance(item, dict)
+    ]
+    rewrite_cards: list[str] = []
+    for rw in rewrites:
+        c_idx = rw.get("clause_index")
+        clause_prefix = f"条款 {c_idx + 1} · " if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+        target_label = str(rw.get("target_label") or "待修订条款")
+        excerpt = str(rw.get("original_excerpt") or "")
+        proposed = str(rw.get("proposed_clause") or "")
+        rationale = str(rw.get("rationale") or "")
+        compromise = str(rw.get("fallback_compromise") or "")
+
+        excerpt_html = f'<div class="od-llm-ma-field"><strong>原条款摘录：</strong>{_esc(excerpt)}</div>' if excerpt else ""
+        proposed_html = (
+            '<div class="od-llm-ma-rewrite-box">'
+            '<div class="od-llm-ma-box-label">可直接替换条款正文</div>'
+            f'<pre class="od-llm-ma-clause-pre">{_esc(proposed)}</pre>'
+            '</div>'
+        )
+        rationale_html = f'<div class="od-llm-ma-field"><strong>改写依据：</strong>{_esc(rationale)}</div>' if rationale else ""
+        compromise_html = (
+            '<div class="od-llm-ma-compromise">'
+            f'<strong>退让底线：</strong>{_esc(compromise)}'
+            '</div>'
+            if compromise else ""
+        )
+        rewrite_cards.append(
+            '<article class="od-llm-ma-card">'
+            '<div class="od-llm-ma-card-head">'
+            f'<strong>{_esc(clause_prefix + target_label)}</strong>'
+            '</div>'
+            f'{excerpt_html}{proposed_html}{rationale_html}{compromise_html}'
+            '</article>'
+        )
+    rewrites_section = (
+        '<div class="od-llm-ma-section">'
+        '<h3>② 立场改写建议（可直接替换条款）</h3>'
+        + (
+            f'<div class="od-llm-ma-grid">{"".join(rewrite_cards)}</div>'
+            if rewrite_cards else
+            '<p class="source-note">本次未生成通过原文护栏校验的可替换改写条款。</p>'
+        )
+        + '</div>'
+    )
+
+    # ③ 质检仲裁官策略与规则/模型分歧解决
+    judge = llm_ma.get("judge_summary") if isinstance(llm_ma.get("judge_summary"), dict) else {}
+    exec_summary = str(judge.get("executive_summary") or "")
+    top_priorities = [str(p) for p in (judge.get("top_priorities") or []) if p not in (None, "")]
+    disagreements = [d for d in (judge.get("disagreements") or []) if isinstance(d, dict)]
+    neg_strategy = str(judge.get("negotiation_strategy") or "")
+
+    priorities_html = (
+        '<div class="od-llm-ma-field"><strong>优先处理事项：</strong>'
+        '<ol class="od-llm-ma-list">'
+        + "".join(f'<li>{_esc(p)}</li>' for p in top_priorities)
+        + '</ol></div>'
+        if top_priorities else ""
+    )
+    disagreement_items: list[str] = []
+    for d in disagreements:
+        topic = str(d.get("topic") or "分歧议题")
+        rule_view = str(d.get("rule_view") or "—")
+        llm_view = str(d.get("llm_view") or "—")
+        resolution = str(d.get("resolution") or "—")
+        disagreement_items.append(
+            '<li class="od-llm-ma-disagreement-item">'
+            f'<div><strong>{_esc(topic)}</strong></div>'
+            f'<div class="od-llm-ma-diff-line"><span>规则视角：{_esc(rule_view)}</span>'
+            f'<span> vs 模型视角：{_esc(llm_view)}</span></div>'
+            f'<div class="od-llm-ma-resolution">仲裁结论：{_esc(resolution)}</div>'
+            '</li>'
+        )
+    disagreements_html = (
+        '<div class="od-llm-ma-field"><strong>规则 / 模型分歧仲裁：</strong>'
+        '<ul class="od-llm-ma-disagreements">'
+        + "".join(disagreement_items)
+        + '</ul></div>'
+        if disagreement_items else ""
+    )
+    judge_section = (
+        '<div class="od-llm-ma-section">'
+        '<h3>③ 质检仲裁官策略与规则/模型分歧解决</h3>'
+        '<div class="od-llm-ma-judge">'
+        + (f'<div class="od-llm-ma-field"><strong>综合仲裁摘要：</strong>{_esc(exec_summary)}</div>' if exec_summary else "")
+        + priorities_html
+        + disagreements_html
+        + (f'<div class="od-llm-ma-field"><strong>谈判策略建议：</strong>{_esc(neg_strategy)}</div>' if neg_strategy else "")
+        + (
+            '<p class="source-note">暂无质检仲裁策略明细。</p>'
+            if not (exec_summary or top_priorities or disagreement_items or neg_strategy) else ""
+        )
+        + '</div>'
+        + '</div>'
+    )
+
+    disclaimer = str(llm_ma.get("disclaimer") or "以上结果由大模型多 Agent 生成并经过规则/RAG 护栏校验，仅供参考，需由人工复核确认。")
+    disclaimer_html = f'<p class="source-note od-llm-ma-disclaimer">{_esc(disclaimer)}</p>'
+
+    return (
+        '<section class="od-panel od-llm-ma-panel" aria-label="大模型多 Agent 深度审查">'
+        + header_html
+        + semantic_section
+        + rewrites_section
+        + judge_section
+        + disclaimer_html
+        + '</section>'
     )

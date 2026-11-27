@@ -1,8 +1,8 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，`3374ca8` 包含 W74–W76 里程碑成果；W77 在本轮验证后本地提交入库。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
-> 采集口径：**2026-11-27 实测（W77 `1633 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
+> git：分支 `main`，`5d189d9` 包含 W77 里程碑成果（`3374ca8` 含 W74–W76）；W78 在本轮验证后本地提交入库。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
+> 采集口径：**2026-11-27 实测（W78 `1648 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
 ---
@@ -54,11 +54,11 @@
 
 | 子目录 | 职责 | 关键文件 |
 |---|---|---|
-| `src/agents/` | LangGraph 节点与规则链路 | **`compliance_checker.py`（规则引擎，`RULES` / `evaluate_rules`）**、`supervisor.py`（编排与交叉仲裁）、`clause_extractor.py`（条款抽取）、`completeness_auditor.py`（完备性审计）、`stance_auditor.py`（立场对抗审计）、`critic_auditor.py`（质检复核）、`report_generator.py`（报告生成）、`scenario.py`（场景策略与 13 类标签集）、`scenario_llm.py`（LLM 分类层）、`state.py`、`replay.py`（回放）、`risk_state.py`、`rule_basis.py`、`rule_statute_basis.py`、`obligation_candidates.py`、`template_blank.py` |
+| `src/agents/` | LangGraph 节点与规则链路 | **`compliance_checker.py`（规则引擎，`RULES` / `evaluate_rules`）**、`supervisor.py`（编排与交叉仲裁）、`llm_specialists.py`（大模型三专员协同与规则/RAG 护栏）、`clause_extractor.py`（条款抽取）、`completeness_auditor.py`（完备性审计）、`stance_auditor.py`（立场对抗审计）、`critic_auditor.py`（质检复核）、`report_generator.py`（报告生成）、`scenario.py`（场景策略与 13 类标签集）、`scenario_llm.py`（LLM 分类层）、`state.py`、`replay.py`（回放）、`risk_state.py`、`rule_basis.py`、`rule_statute_basis.py`、`obligation_candidates.py`、`template_blank.py` |
 | `src/api/` | FastAPI 应用装配与路由 | `app.py`、`routes.py`、`workspace.py`、`account.py` |
 | `src/ui/` | 原生 Gradio 页面 | 工作台页面（`workspace.py` 挂载入口见 `docs/reports/系统使用验收与开题对照_20261119.md` L26 的 `src/api/workspace.py#L338` 引用） |
 | `src/auth/` | 认证与账户 | `models.py`、`security.py`、`service.py` |
-| `src/services/` | 业务服务 | `review.py`、`direction.py`（方向判断层）、`due_dates.py`（履约到期）、`human_review.py`（人工复核台账）、`custom_rules.py`（自定义红线规则）、`docx_export.py`（批注 Word 导出）、`finding_review_report.py`、`analytics.py`、`llm.py`、`batch_review.py`、`advisory_policy.py`、`parties.py`、`review_history.py`、`workspace.py`、`index_worker.py` |
+| `src/services/` | 业务服务 | `review.py`、`llm_engine.py`（多 Agent 大模型运行时）、`direction.py`（方向判断层）、`due_dates.py`（履约到期）、`human_review.py`（人工复核台账）、`custom_rules.py`（自定义红线规则）、`docx_export.py`（批注与改写对照表 Word 导出）、`finding_review_report.py`、`analytics.py`、`llm.py`、`batch_review.py`、`advisory_policy.py`、`parties.py`、`review_history.py`、`workspace.py`、`index_worker.py` |
 | `src/rag/` | 候选检索与快照筛选 | 规则链路、依据挂载、本地候选检索（`README.md` L123） |
 | `src/agents/rule_basis.py` | **不重跑规则**，只按已记录的 `rule_id` 反查规则的出处/类别/样本参照（规则依据溯源表） | docstring：「Describe provenance from recorded rule hits without evaluating text again.」 |
 | `src/agents/rule_statute_basis.py` | **不评估规则、不做检索**，只从冻结映射表 `docs/reports/evidence/W36/rule_basis_map.json` 读出与规则 ID 关联的法条线索 | docstring：「Read rule-associated statute clues without evaluating rules or retrieval.」 |
@@ -71,13 +71,13 @@
 
 ### 3.2 `tests/` —— 单元与集成回归
 
-- **158 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
+- **160 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
 - 统一回归命令（必须用仓库 venv）：
   ```powershell
   .venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
   ```
   出处：仓库根 `README.md` L52；`docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md` L15（并注明「系统 python 缺 grandalf 会假失败」）。
-- 组合回归最新收口为 **1633 passed / 305 subtests / 0 failed**（[W77 收据](docs/reports/evidence/W77/verification.json)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
+- 组合回归最新收口为 **1648 passed / 305 subtests / 0 failed**（[W78 收据](docs/reports/evidence/W78/verification.json)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
 
 ### 3.3 `scripts/` —— 复现、采集、评测与隔离验收
 
