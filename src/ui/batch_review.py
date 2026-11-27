@@ -48,7 +48,32 @@ function showManifest(items, editable) {
       select.value=item.role; td.append(select);
     } else { td.textContent = item.role; }
     cell(tr,item.inferred ? 'inferred（待核对）' : '用户指定');
-    cell(tr,item.error || item.reason || (editable ? '待审查' : item.status));
+    const reasonText = item.error || item.reason || (editable ? '待审查' : item.status);
+    const statusCell = cell(tr, reasonText);
+    const guideText = String(item.error || item.reason || '');
+    if (guideText.includes('单件入口') || /OCR/i.test(guideText)) {
+      const guideBtn = document.createElement('button');
+      guideBtn.type = 'button';
+      guideBtn.className = 'od-batch-guide-btn';
+      guideBtn.textContent = '去单件审查';
+      guideBtn.addEventListener('click', () => {
+        const target = document.querySelector('#workspace-contract-file');
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const focusTarget = target.querySelector('input, button, [tabindex]') || target;
+        if (focusTarget === target && !target.hasAttribute('tabindex')) {
+          target.setAttribute('tabindex', '-1');
+        }
+        if (typeof focusTarget.focus === 'function') {
+          try {
+            focusTarget.focus({ preventScroll: true });
+          } catch (_err) {
+            focusTarget.focus();
+          }
+        }
+      });
+      statusCell.append(' ', guideBtn);
+    }
     cell(tr,item.risk_score); cell(tr,item.hit_count); table.append(tr);
   }
   manifest.append(table);

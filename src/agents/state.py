@@ -79,7 +79,8 @@ class AgentState(TypedDict, total=False):
     language: str
     document_status: str
     mode: Literal["offline_stub", "rule_based"]
-    orchestration: Literal["sequential", "parallel"]
+    orchestration: Literal["sequential", "parallel", "multi_specialist"]
+    stance: str
     review_date: str
     laws_path: str
     rag_index_path: str
@@ -98,6 +99,12 @@ class AgentState(TypedDict, total=False):
     review_summary: dict[str, Any]
     extraction_result: ExtractionResult
     compliance_result: ComplianceResult
+    completeness_result: dict[str, Any]
+    stance_result: dict[str, Any]
+    custom_rules_result: dict[str, Any]
+    critic_result: dict[str, Any]
+    arbitration_matrix: dict[str, Any]
+    collaboration_summary: dict[str, Any]
     report_result: ReportResult
     events: Annotated[list[str], operator.add]
     errors: Annotated[list[dict[str, Any]], operator.add]

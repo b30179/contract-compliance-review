@@ -1,0 +1,659 @@
+"""带原生 Word 批注（OOXML comments）的 .docx 审查稿导出。"""
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from io import BytesIO
+import re
+from typing import Any
+from xml.etree import ElementTree as ET
+import zipfile
+
+from docx import Document
+
+
+_W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+_R_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
+_CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
+_XML_NS = "http://www.w3.org/XML/1998/namespace"
+_COMMENTS_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments"
+_COMMENTS_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml"
+_INVALID_XML_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+ET.register_namespace("w", _W_NS)
+ET.register_namespace("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships")
+
+
+def _clean_xml_text(value: Any) -> str:
+    return _INVALID_XML_CHARS.sub("", str(value or ""))
+
+
+def _compact(value: str) -> str:
+    return re.sub(r"\s+", "", value or "")
+
+
+def _w(tag: str) -> str:
+    return f"{{{_W_NS}}}{tag}"
+
+
+def _fallback_docx_bytes(result: dict[str, Any]) -> bytes:
+    """当原文件为 TXT/PDF 或不可读取时，从提取正文重建标准 .docx 容器。"""
+    doc = Document()
+    filename = str(result.get("filename") or "合同审查稿")
+    doc.add_heading(filename, level=1)
+    rule = result.get("rule_result") or {}
+    text = str(rule.get("text") or "").strip()
+    if text:
+        for line in text.splitlines():
+            if line.strip():
+                doc.add_paragraph(line)
+    else:
+        clauses = (rule.get("extraction_result") or {}).get("clauses") or []
+        if clauses:
+            for clause in clauses:
+                snippet = str(clause.get("text") or "").strip()
+                if snippet:
+                    doc.add_paragraph(snippet)
+        else:
+            doc.add_paragraph("（无可用合同正文，请结合原始审查报告与证据核对。）")
+    buf = BytesIO()
+    doc.save(buf)
+    return buf.getvalue()
+
+
+_CRITIC_KIND_LABELS = {
+    "overreach_claim": "越权断言拦截",
+    "missing_or_invalid_evidence": "溯源要素缺失",
+    "rule_llm_divergence": "规则与模型分歧",
+    "missing_human_fallback_notice": "缺少人工复核提醒",
+}
+
+
+def _extract_critic_flag(flag: Any, clause_text_by_idx: dict[int, str]) -> dict[str, str]:
+    """将质检分歧项（dict 或 str）规范化为统一展示字典。"""
+    if isinstance(flag, dict):
+        raw_kind = str(flag.get("kind") or "").strip()
+        kind_label = _CRITIC_KIND_LABELS.get(raw_kind, raw_kind)
+        title = str(
+            flag.get("title")
+            or flag.get("dimension")
+            or flag.get("label")
+            or flag.get("category")
+            or flag.get("rule_id")
+            or flag.get("type")
+            or kind_label
+            or "质检分歧"
+        ).strip()
+        detail = str(
+            flag.get("detail")
+            or flag.get("reason")
+            or flag.get("message")
+            or flag.get("issue")
+            or flag.get("description")
+            or flag.get("summary")
+            or title
+        ).strip()
+        suggestion = str(
+            flag.get("suggestion")
+            or flag.get("advice")
+            or flag.get("recommendation")
+            or ""
+        ).strip()
+        severity = str(flag.get("severity") or flag.get("risk_level") or "").strip()
+        target_text = str(
+            flag.get("text")
+            or flag.get("excerpt")
+            or flag.get("clause_text")
+            or ""
+        ).strip()
+        if not target_text and isinstance(flag.get("clause_index"), int):
+            target_text = clause_text_by_idx.get(flag["clause_index"], "")
+        return {
+            "title": title,
+            "detail": detail,
+            "suggestion": suggestion,
+            "severity": severity,
+            "target_text": target_text,
+        }
+    text = str(flag or "").strip()
+    return {
+        "title": text or "质检分歧",
+        "detail": text or "质检节点提示存在复核分歧。",
+        "suggestion": "",
+        "severity": "",
+        "target_text": "",
+    }
+
+
+def _collect_comments(
+    result: dict[str, Any],
+    finding_reviews: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """整理总览批注与条款级风险/立场/自定义红线/质检/人工复核批注列表。"""
+    displayed = result.get("display_rule_result") or result.get("rule_result") or {}
+    compliance = displayed.get("compliance_result") or {}
+    findings = compliance.get("findings") or []
+    rule = result.get("rule_result") or {}
+    completeness = result.get("completeness_result") or {}
+    stance_res = result.get("stance_result") or {}
+    custom_res = result.get("custom_rules_result") or {}
+    custom_matches = [m for m in (custom_res.get("matches") or []) if isinstance(m, dict)]
+    critic_res = result.get("critic_result") or {}
+    raw_flags = [f for f in (critic_res.get("flags") or []) if f is not None]
+
+    clause_text_by_idx: dict[int, str] = {}
+    for pos, finding in enumerate(findings):
+        if isinstance(finding, dict):
+            idx = finding.get("clause_index")
+            c_idx = idx if isinstance(idx, int) else pos
+            clause_text_by_idx[c_idx] = str(finding.get("text") or "")
+    for pos, clause in enumerate((rule.get("extraction_result") or {}).get("clauses") or []):
+        if isinstance(clause, dict):
+            clause_text_by_idx.setdefault(pos, str(clause.get("text") or ""))
+
+    critic_flags = [_extract_critic_flag(f, clause_text_by_idx) for f in raw_flags]
+
+    tip_by_clause: dict[int, dict[str, Any]] = {}
+    for row in stance_res.get("focused_findings") or []:
+        idx = row.get("clause_index")
+        if isinstance(idx, int):
+            tip_by_clause[idx] = row
+
+    human_by_clause: dict[int, dict[str, Any]] = {}
+    for item in finding_reviews or []:
+        idx = item.get("clause_index")
+        note = str(item.get("note") or "").strip()
+        if isinstance(idx, int) and note:
+            human_by_clause[idx] = item
+
+    comments: list[dict[str, Any]] = []
+    overview_lines = [
+        f"【合规审查总览】文件：{result.get('filename') or '未命名'}",
+        f"识别场景：{rule.get('scenario') or '通用'} ｜ 审查立场：{stance_res.get('stance_label') or '中立审查'}",
+        f"规则风险分值：{compliance.get('risk_score') if compliance.get('risk_score') is not None else '未判定'}（命中规则不等于违法认定，请人工复核）",
+    ]
+    missing_labels = completeness.get("missing_labels") or []
+    if missing_labels:
+        overview_lines.append("必备条款疑似缺失：" + "、".join(str(x) for x in missing_labels))
+    asymmetry = stance_res.get("asymmetry_alerts") or []
+    if asymmetry:
+        overview_lines.append("对等性提示：" + "；".join(str(a.get("title") or "") for a in asymmetry))
+    if custom_matches:
+        custom_brief = "；".join(
+            f"{m.get('name') or m.get('rule_id') or '自定义规则'}({m.get('matched_keyword') or '-'})"
+            for m in custom_matches
+        )
+        overview_lines.append(f"自定义红线命中（{len(custom_matches)} 项）：{custom_brief}")
+    if critic_flags:
+        critic_brief = "；".join(item["title"] for item in critic_flags)
+        overview_lines.append(f"质检分歧提示（{len(critic_flags)} 项）：{critic_brief}")
+
+    comments.append({
+        "target_text": "",
+        "author": "多Agent审查总览",
+        "text": "\n".join(overview_lines),
+    })
+
+    for pos, finding in enumerate(findings):
+        if not isinstance(finding, dict):
+            continue
+        c_idx = finding.get("clause_index")
+        clause_id = c_idx if isinstance(c_idx, int) else pos
+        matched = finding.get("matched_rules") or []
+        human = human_by_clause.get(clause_id)
+        if not matched and not human:
+            continue
+        lines = [f"【条款 {clause_id + 1} · 风险等级：{finding.get('risk_level', '未判定')}】"]
+        if matched:
+            rule_ids = "、".join(str(m.get("rule_id") or "") for m in matched if m.get("rule_id"))
+            lines.append(f"命中规则：{rule_ids}")
+        if finding.get("opinion"):
+            lines.append(f"合规复核线索：{finding['opinion']}")
+        stance_tip = tip_by_clause.get(clause_id)
+        if stance_tip and stance_tip.get("negotiation_tip"):
+            lines.append(f"立场建议（{stance_res.get('stance_label', '中立')}）：{stance_tip['negotiation_tip']}")
+        if human:
+            lines.append(f"人工复核意见：{human['note']}")
+        comments.append({
+            "target_text": str(finding.get("text") or ""),
+            "author": "合规与立场专家",
+            "text": "\n".join(lines),
+        })
+
+    for match in custom_matches:
+        c_lines = [
+            f"【自定义红线 · 风险等级：{match.get('risk_level') or '中'}】{match.get('name') or '自定义规则'}"
+        ]
+        if match.get("matched_keyword"):
+            c_lines.append(f"命中关键词：{match['matched_keyword']}")
+        if match.get("excerpt"):
+            c_lines.append(f"原文片段：{match['excerpt']}")
+        if match.get("advice"):
+            c_lines.append(f"修改建议：{match['advice']}")
+        comments.append({
+            "target_text": str(match.get("excerpt") or match.get("matched_keyword") or ""),
+            "author": "自定义红线规则",
+            "text": "\n".join(c_lines),
+        })
+
+    for flag_item in critic_flags:
+        f_lines = [f"【质检分歧 · {flag_item['title']}】"]
+        if flag_item["severity"]:
+            f_lines[0] = f"【质检分歧（{flag_item['severity']}）· {flag_item['title']}】"
+        if flag_item["detail"]:
+            f_lines.append(f"分歧说明：{flag_item['detail']}")
+        if flag_item["suggestion"]:
+            f_lines.append(f"复核建议：{flag_item['suggestion']}")
+        comments.append({
+            "target_text": flag_item["target_text"],
+            "author": "质检复核专家",
+            "text": "\n".join(f_lines),
+        })
+
+    return comments
+
+
+def _match_paragraph(paragraphs: list[ET.Element], para_texts: list[str], target_text: str) -> int:
+    if not paragraphs:
+        return 0
+    needle = _compact(target_text)
+    if not needle:
+        return 0
+    short = needle[:48]
+    for idx, ptext in enumerate(para_texts):
+        if needle in ptext or (len(short) >= 8 and short in ptext):
+            return idx
+    probe = needle[:16]
+    if len(probe) >= 6:
+        for idx, ptext in enumerate(para_texts):
+            if probe in ptext:
+                return idx
+    return 0
+
+
+def _ensure_comments_content_type(ct_xml: bytes) -> bytes:
+    root = ET.fromstring(ct_xml)
+    if root.tag.startswith("{"):
+        ns = root.tag[1:].split("}", 1)[0]
+        ET.register_namespace("", ns)
+    for elem in root:
+        if elem.tag.endswith("Override") and elem.attrib.get("PartName") == "/word/comments.xml":
+            return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    override_tag = f"{{{_CT_NS}}}Override" if root.tag.startswith("{") else "Override"
+    elem = ET.Element(override_tag, {
+        "PartName": "/word/comments.xml",
+        "ContentType": _COMMENTS_CONTENT_TYPE,
+    })
+    root.append(elem)
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _ensure_comments_relationship(rels_xml: bytes | None) -> bytes:
+    if rels_xml is None:
+        root = ET.Element(f"{{{_R_REL_NS}}}Relationships")
+        ET.register_namespace("", _R_REL_NS)
+    else:
+        root = ET.fromstring(rels_xml)
+        if root.tag.startswith("{"):
+            ET.register_namespace("", root.tag[1:].split("}", 1)[0])
+    existing_ids = set()
+    for elem in root:
+        if elem.attrib.get("Type") == _COMMENTS_REL_TYPE:
+            return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+        if "Id" in elem.attrib:
+            existing_ids.add(elem.attrib["Id"])
+    idx = 1
+    while f"rIdComments{idx}" in existing_ids:
+        idx += 1
+    rel_tag = f"{{{_R_REL_NS}}}Relationship" if root.tag.startswith("{") else "Relationship"
+    root.append(ET.Element(rel_tag, {
+        "Id": f"rIdComments{idx}",
+        "Type": _COMMENTS_REL_TYPE,
+        "Target": "comments.xml",
+    }))
+    return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def _collect_revision_rows(
+    result: dict[str, Any],
+    finding_reviews: list[dict[str, Any]] | None = None,
+) -> list[tuple[str, str, str]]:
+    """整理谈判修改建议对照表的数据行（条款/维度、风险与立场说明、建议改写与人工复核意见）。"""
+    displayed = result.get("display_rule_result") or result.get("rule_result") or {}
+    compliance = displayed.get("compliance_result") or {}
+    findings = compliance.get("findings") or []
+    rule = result.get("rule_result") or {}
+    completeness = result.get("completeness_result") or {}
+    stance_res = result.get("stance_result") or {}
+    custom_res = result.get("custom_rules_result") or {}
+    custom_matches = [m for m in (custom_res.get("matches") or []) if isinstance(m, dict)]
+    critic_res = result.get("critic_result") or {}
+    raw_flags = [f for f in (critic_res.get("flags") or []) if f is not None]
+
+    clause_text_by_idx: dict[int, str] = {}
+    for pos, finding in enumerate(findings):
+        if isinstance(finding, dict):
+            idx = finding.get("clause_index")
+            c_idx = idx if isinstance(idx, int) else pos
+            clause_text_by_idx[c_idx] = str(finding.get("text") or "")
+    for pos, clause in enumerate((rule.get("extraction_result") or {}).get("clauses") or []):
+        if isinstance(clause, dict):
+            clause_text_by_idx.setdefault(pos, str(clause.get("text") or ""))
+
+    tip_by_clause: dict[int, dict[str, Any]] = {}
+    for row in stance_res.get("focused_findings") or []:
+        if isinstance(row, dict) and isinstance(row.get("clause_index"), int):
+            tip_by_clause[row["clause_index"]] = row
+
+    human_by_clause: dict[int, dict[str, Any]] = {}
+    for item in finding_reviews or []:
+        if not isinstance(item, dict):
+            continue
+        idx = item.get("clause_index")
+        note = str(item.get("note") or "").strip()
+        if isinstance(idx, int) and note:
+            human_by_clause[idx] = item
+
+    rows: list[tuple[str, str, str]] = []
+    handled_clauses: set[int] = set()
+
+    # 1. 命中红线条款 + 人工复核意见
+    for pos, finding in enumerate(findings):
+        if not isinstance(finding, dict):
+            continue
+        c_idx = finding.get("clause_index")
+        clause_id = c_idx if isinstance(c_idx, int) else pos
+        matched = finding.get("matched_rules") or []
+        human = human_by_clause.get(clause_id)
+        if not matched and not human:
+            continue
+        handled_clauses.add(clause_id)
+
+        snippet = re.sub(r"\s+", " ", str(finding.get("text") or "")).strip()
+        if len(snippet) > 80:
+            snippet = snippet[:80] + "…"
+        col1_lines = [f"条款 {clause_id + 1}（{finding.get('risk_level', '未判定')}风险）"]
+        if snippet:
+            col1_lines.append(f"原文：{snippet}")
+
+        col2_lines: list[str] = []
+        if matched:
+            rule_ids = "、".join(str(m.get("rule_id") or "") for m in matched if isinstance(m, dict) and m.get("rule_id"))
+            if rule_ids:
+                col2_lines.append(f"命中规则：{rule_ids}")
+        if finding.get("opinion"):
+            col2_lines.append(f"合规线索：{finding['opinion']}")
+        stance_tip = tip_by_clause.get(clause_id)
+        if stance_tip and stance_tip.get("negotiation_tip"):
+            col2_lines.append(f"立场建议（{stance_res.get('stance_label', '中立')}）：{stance_tip['negotiation_tip']}")
+        if not col2_lines:
+            col2_lines.append("存在人工复核标注，请核对条款风险与立场影响。")
+
+        col3_lines: list[str] = []
+        if human:
+            col3_lines.append(f"人工复核意见：{human['note']}")
+        if stance_tip and stance_tip.get("negotiation_tip"):
+            col3_lines.append(f"谈判改写方向：{stance_tip['negotiation_tip']}")
+        if not col3_lines:
+            col3_lines.append("建议结合交易地位与业务需求修改条款表述并人工复核。")
+
+        rows.append(("\n".join(col1_lines), "\n".join(col2_lines), "\n".join(col3_lines)))
+
+    for clause_id in sorted(human_by_clause):
+        if clause_id in handled_clauses:
+            continue
+        human = human_by_clause[clause_id]
+        snippet = re.sub(r"\s+", " ", clause_text_by_idx.get(clause_id, "")).strip()
+        if len(snippet) > 80:
+            snippet = snippet[:80] + "…"
+        col1 = f"条款 {clause_id + 1}（人工复核）" + (f"\n原文：{snippet}" if snippet else "")
+        rows.append((col1, "人工复核标注条款", f"人工复核意见：{human['note']}"))
+
+    # 2. 自定义红线命中
+    for match in custom_matches:
+        col1 = f"自定义红线：{match.get('name') or match.get('rule_id') or '未命名规则'}（{match.get('risk_level') or '中'}风险）"
+        col2_lines = [f"命中关键词：{match.get('matched_keyword') or '-'}"]
+        if match.get("excerpt"):
+            col2_lines.append(f"原文片段：{match['excerpt']}")
+        col3 = str(match.get("advice") or "建议对照内部红线清单修改对应条款并人工复核。")
+        rows.append((col1, "\n".join(col2_lines), col3))
+
+    # 3. 缺失必备条款
+    missing_items = [
+        item for item in (completeness.get("items") or [])
+        if isinstance(item, dict) and item.get("status") == "missing"
+    ]
+    if missing_items:
+        for item in missing_items:
+            label = str(item.get("label") or item.get("key") or "必备条款")
+            risk_hint = str(item.get("risk_hint") or "当前场景必备条款疑似缺失，可能引起权责或履约争议。")
+            suggestion = str(item.get("suggestion") or "建议补充完整条款并与业务、法务团队确认。")
+            rows.append((f"缺失必备条款：{label}", risk_hint, suggestion))
+    else:
+        for label in completeness.get("missing_labels") or []:
+            rows.append((
+                f"缺失必备条款：{label}",
+                "当前场景必备条款疑似缺失，可能引起权责或履约争议。",
+                "建议补充完善对应条款并由法务与业务团队复核。",
+            ))
+
+    # 4. 质检分歧项
+    for raw_flag in raw_flags:
+        flag_item = _extract_critic_flag(raw_flag, clause_text_by_idx)
+        sev = f"（{flag_item['severity']}）" if flag_item["severity"] else ""
+        col1 = f"质检分歧{sev}：{flag_item['title']}"
+        col2 = flag_item["detail"]
+        col3 = flag_item["suggestion"] or "建议人工重点核对专家分歧点并确认最终结论。"
+        rows.append((col1, col2, col3))
+
+    if not rows:
+        rows.append((
+            "审查结论",
+            "本合同未检出红线或待补全项，仍需人工复核。",
+            "建议结合具体交易背景、商业条件与主体资质做最终人工确认。",
+        ))
+    return rows
+
+
+def _make_table_cell(
+    text: str,
+    width_dxa: int,
+    *,
+    is_header: bool = False,
+) -> ET.Element:
+    """构建标准 OOXML <w:tc> 单元格元素。"""
+    tc = ET.Element(_w("tc"))
+    tc_pr = ET.SubElement(tc, _w("tcPr"))
+    ET.SubElement(tc_pr, _w("tcW"), {_w("w"): str(width_dxa), _w("type"): "dxa"})
+    if is_header:
+        ET.SubElement(tc_pr, _w("shd"), {
+            _w("val"): "clear",
+            _w("color"): "auto",
+            _w("fill"): "EEF2F7",
+        })
+    lines = _clean_xml_text(text).splitlines() or [""]
+    for line in lines:
+        p = ET.SubElement(tc, _w("p"))
+        p_pr = ET.SubElement(p, _w("pPr"))
+        ET.SubElement(p_pr, _w("spacing"), {_w("before"): "40", _w("after"): "40"})
+        r = ET.SubElement(p, _w("r"))
+        if is_header:
+            r_pr = ET.SubElement(r, _w("rPr"))
+            ET.SubElement(r_pr, _w("b"))
+        t = ET.SubElement(r, _w("t"), {f"{{{_XML_NS}}}space": "preserve"})
+        t.text = line
+    return tc
+
+
+def _build_revision_appendix_elements(rows: list[tuple[str, str, str]]) -> list[ET.Element]:
+    """生成分页符、标题「谈判修改建议对照表」以及规范 OOXML <w:tbl> 元素列表。"""
+    # 分页符段落
+    page_break_p = ET.Element(_w("p"))
+    pb_run = ET.SubElement(page_break_p, _w("r"))
+    ET.SubElement(pb_run, _w("br"), {_w("type"): "page"})
+
+    # 标题段落
+    title_p = ET.Element(_w("p"))
+    title_p_pr = ET.SubElement(title_p, _w("pPr"))
+    ET.SubElement(title_p_pr, _w("spacing"), {_w("before"): "120", _w("after"): "120"})
+    title_r = ET.SubElement(title_p, _w("r"))
+    title_r_pr = ET.SubElement(title_r, _w("rPr"))
+    ET.SubElement(title_r_pr, _w("b"))
+    ET.SubElement(title_r_pr, _w("sz"), {_w("val"): "28"})
+    title_t = ET.SubElement(title_r, _w("t"))
+    title_t.text = "谈判修改建议对照表"
+
+    # 表格与边框、列宽定义
+    col_widths = (2200, 3400, 3400)
+    tbl = ET.Element(_w("tbl"))
+    tbl_pr = ET.SubElement(tbl, _w("tblPr"))
+    ET.SubElement(tbl_pr, _w("tblW"), {_w("w"): str(sum(col_widths)), _w("type"): "dxa"})
+    borders = ET.SubElement(tbl_pr, _w("tblBorders"))
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        ET.SubElement(borders, _w(edge), {
+            _w("val"): "single",
+            _w("sz"): "4",
+            _w("space"): "0",
+            _w("color"): "BFBFBF",
+        })
+    ET.SubElement(tbl_pr, _w("tblLayout"), {_w("type"): "fixed"})
+
+    tbl_grid = ET.SubElement(tbl, _w("tblGrid"))
+    for width in col_widths:
+        ET.SubElement(tbl_grid, _w("gridCol"), {_w("w"): str(width)})
+
+    headers = ("条款/维度", "风险与立场说明", "建议改写与人工复核意见")
+    header_tr = ET.SubElement(tbl, _w("tr"))
+    for header_text, width in zip(headers, col_widths):
+        header_tr.append(_make_table_cell(header_text, width, is_header=True))
+
+    for row in rows:
+        tr = ET.SubElement(tbl, _w("tr"))
+        for cell_text, width in zip(row, col_widths):
+            tr.append(_make_table_cell(cell_text, width, is_header=False))
+
+    return [page_break_p, title_p, tbl]
+
+
+def _append_before_sect_pr(body: ET.Element, elements: list[ET.Element]) -> None:
+    """将元素插入 <w:body> 末尾（若存在 <w:sectPr> 则插在其之前）。"""
+    sect_pr_idx: int | None = None
+    for idx, child in enumerate(list(body)):
+        if child.tag == _w("sectPr"):
+            sect_pr_idx = idx
+    if sect_pr_idx is None:
+        for elem in elements:
+            body.append(elem)
+    else:
+        for offset, elem in enumerate(elements):
+            body.insert(sect_pr_idx + offset, elem)
+
+
+def _inject_comments_into_docx(
+    docx_bytes: bytes,
+    comments: list[dict[str, Any]],
+    *,
+    appendix_rows: list[tuple[str, str, str]] | None = None,
+) -> bytes:
+    """将批注与可选谈判对照表安全注入合法 .docx ZIP 包并补全 OOXML 声明与关系。"""
+    src_buf = BytesIO(docx_bytes)
+    with zipfile.ZipFile(src_buf, "r") as zin:
+        entries = {name: zin.read(name) for name in zin.namelist()}
+
+    doc_root = ET.fromstring(entries["word/document.xml"])
+    body = doc_root.find(_w("body"))
+    if body is None:
+        return docx_bytes
+    paragraphs = body.findall(_w("p"))
+    if not paragraphs:
+        p = ET.Element(_w("p"))
+        _append_before_sect_pr(body, [p])
+        paragraphs = [p]
+    para_texts = [
+        _compact("".join(t.text or "" for t in p.iter(_w("t"))))
+        for p in paragraphs
+    ]
+
+    existing_ids: list[int] = []
+    comments_root: ET.Element
+    if "word/comments.xml" in entries:
+        comments_root = ET.fromstring(entries["word/comments.xml"])
+        for elem in comments_root.findall(_w("comment")):
+            raw_id = elem.attrib.get(_w("id")) or elem.attrib.get("id")
+            if raw_id and str(raw_id).isdigit():
+                existing_ids.append(int(raw_id))
+    else:
+        comments_root = ET.Element(_w("comments"))
+
+    next_id = (max(existing_ids) + 1) if existing_ids else 0
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    for spec in comments:
+        cid = str(next_id)
+        next_id += 1
+        p_idx = _match_paragraph(paragraphs, para_texts, spec["target_text"])
+        target_p = paragraphs[p_idx]
+
+        # Insert commentRangeStart right after w:pPr (if present) or at index 0
+        insert_pos = 1 if (len(target_p) > 0 and target_p[0].tag == _w("pPr")) else 0
+        range_start = ET.Element(_w("commentRangeStart"), {_w("id"): cid})
+        target_p.insert(insert_pos, range_start)
+        target_p.append(ET.Element(_w("commentRangeEnd"), {_w("id"): cid}))
+        ref_run = ET.Element(_w("r"))
+        ref_run.append(ET.Element(_w("commentReference"), {_w("id"): cid}))
+        target_p.append(ref_run)
+
+        c_elem = ET.SubElement(
+            comments_root,
+            _w("comment"),
+            {
+                _w("id"): cid,
+                _w("author"): _clean_xml_text(spec["author"]),
+                _w("date"): now_iso,
+                _w("initials"): "CR",
+            },
+        )
+        for line in _clean_xml_text(spec["text"]).splitlines() or [""]:
+            cp = ET.SubElement(c_elem, _w("p"))
+            cr = ET.SubElement(cp, _w("r"))
+            ct = ET.SubElement(cr, _w("t"), {f"{{{_XML_NS}}}space": "preserve"})
+            ct.text = line
+
+    if appendix_rows is not None:
+        appendix_elements = _build_revision_appendix_elements(appendix_rows)
+        _append_before_sect_pr(body, appendix_elements)
+
+    entries["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)
+    entries["word/comments.xml"] = ET.tostring(comments_root, encoding="utf-8", xml_declaration=True)
+    if "[Content_Types].xml" in entries:
+        entries["[Content_Types].xml"] = _ensure_comments_content_type(entries["[Content_Types].xml"])
+    rels_key = "word/_rels/document.xml.rels"
+    entries[rels_key] = _ensure_comments_relationship(entries.get(rels_key))
+
+    out_buf = BytesIO()
+    with zipfile.ZipFile(out_buf, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, content in entries.items():
+            zout.writestr(name, content)
+    return out_buf.getvalue()
+
+
+def build_annotated_docx(
+    result: dict[str, Any],
+    *,
+    source_docx_bytes: bytes | None = None,
+    finding_reviews: list[dict[str, Any]] | None = None,
+    include_revision_appendix: bool = True,
+) -> bytes:
+    """为审查结果构建带原生 Word 批注（Comments）及可选谈判修改对照表的 .docx 字节流。"""
+    base_bytes = source_docx_bytes
+    if base_bytes is not None:
+        try:
+            with zipfile.ZipFile(BytesIO(base_bytes), "r") as zf:
+                if "word/document.xml" not in zf.namelist():
+                    base_bytes = None
+        except Exception:
+            base_bytes = None
+    if base_bytes is None:
+        base_bytes = _fallback_docx_bytes(result)
+    comments = _collect_comments(result, finding_reviews=finding_reviews)
+    appendix_rows = _collect_revision_rows(result, finding_reviews=finding_reviews) if include_revision_appendix else None
+    return _inject_comments_into_docx(base_bytes, comments, appendix_rows=appendix_rows)

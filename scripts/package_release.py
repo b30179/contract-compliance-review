@@ -37,11 +37,51 @@ COMMON_EXCLUDE_NAME = {
     '口径快照.md',
 }
 
+RUNTIME_FILES = [
+    'README.md',
+    'requirements.txt',
+    'requirements-ocr.txt',
+    'start.bat',
+    '一键启动.cmd',
+    'env.example',
+    'docs/runtime.md',
+    'docs/deployment.md',
+    'docs/design/components/styles.css',
+    'docs/design/components/fonts/InterVariable.woff2',
+    'docs/design/components/fonts/SourceHanSansSC-Regular.otf',
+    'docs/design/components/fonts/SourceHanSansSC-Bold.otf',
+    'docs/design/components/fonts/Inter-OFL.txt',
+    'docs/design/components/fonts/SourceHanSansSC-OFL.txt',
+    'docs/design/components/fonts/manifest.json',
+    'docs/reports/evidence/W29/citation_map_20261110/citation_map.json',
+    'docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json',
+    'docs/reports/evidence/W36/rule_basis_map.json',
+    'docs/reports/evidence/W19/recall_corpus_20261109/samples.json',
+    'docs/reports/evidence/W22/rule_gate_20261109/samples.json',
+    'scripts/bootstrap.py',
+    'scripts/ci_local.py',
+    'scripts/launch_project.py',
+    'scripts/migrate_w15_schema.py',
+    'scripts/migrate_w5_auth.py',
+    'scripts/preflight_env.py',
+    'scripts/prepare_database.py',
+    'scripts/verify_w4_round3.py',
+    'scripts/verify_w5_runtime.py',
+    'scripts/w11_eval_version_diff.py',
+    'scripts/w12_risk_clause_bench.py',
+    'scripts/w13_desensitize.py',
+    'scripts/w14_audit_refs.py',
+    'scripts/w14_check_docx_tables.py',
+    'scripts/w14_ci_probe.py',
+    'scripts/w28_html_report.py',
+    'scripts/w28_retrieval_gate.py',
+]
+
 TARGETS = {
     'github': {
         'desc': 'GitHub 公开仓库（源码 + 精简数据 + 文档 + PPT/视频）',
         'dirs': ['src', 'tests', 'docs', '项目文件', 'scripts'],
-        'files': ['README.md', 'requirements.txt', 'start.bat', '.gitignore'],
+        'files': ['README.md', 'requirements.txt', 'requirements-ocr.txt', 'start.bat', '一键启动.cmd', 'env.example', '.gitignore'],
         'data_allow': [
             'README.md',
             # 法规库 —— 主人说合理
@@ -57,11 +97,7 @@ TARGETS = {
     'school': {
         'desc': '学校提交包（说明书 + 源码 + 题目定稿）',
         'dirs': ['src', 'tests'],
-        'files': [
-            'README.md', 'requirements.txt', 'start.bat',
-            'docs/reports/evidence/W29/citation_map_20261110/citation_map.json',
-            'docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json',
-        ],
+        'files': list(RUNTIME_FILES),
         'data_allow': ['README.md', 'raw/_missing.md'],
         'extra_docs': ['docs/答辩材料/毕业设计说明书.docx',
                        'docs/答辩材料/毕业设计说明书.pdf'],
@@ -71,11 +107,7 @@ TARGETS = {
     'defense': {
         'desc': '答辩包（PPT + 视频 + 说明书 + 源码）',
         'dirs': ['src', 'tests'],
-        'files': [
-            'README.md', 'requirements.txt', 'start.bat',
-            'docs/reports/evidence/W29/citation_map_20261110/citation_map.json',
-            'docs/reports/evidence/W29/citation_map_20261111_v3_r5/citation_map.json',
-        ],
+        'files': list(RUNTIME_FILES),
         'data_allow': ['README.md', 'raw/_missing.md'],
         'extra_docs': ['docs/答辩材料'],
         'max_mb': 500,

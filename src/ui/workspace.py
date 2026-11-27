@@ -14,6 +14,11 @@ import gradio as gr
 
 from src.ui.app import collaboration_view, report_layers, report_view
 from src.ui.account_bar import account_link
+from src.ui.collaboration_viz import (
+    render_arbitration_matrix,
+    render_collaboration_topology,
+    render_completeness_and_stance_panel,
+)
 from src.ui.layout import design_shell
 from src.ui.navigation import LIBRARY_PATH, NAVIGATION
 from src.ui.ocr_tables import ocr_tables_html
@@ -458,8 +463,10 @@ def protected_link(url: str, label: str) -> str:
 def chart_html(chart: dict) -> str:
     denominator = chart.get("denominator")
     title = chart.get("title", "统计图")
+    measurement_unit = chart.get("measurement_unit")
+    unit_extra = f" · 图表数值：{text(measurement_unit)}" if measurement_unit else ""
     head = '<div class="panel-head"><div><h2>' + text(title) + '</h2><p class="panel-subtitle">分母：' + text(
-        denominator) + ' · 单位：' + text(chart.get("unit")) + '</p></div></div>'
+        denominator) + ' · 单位：' + text(chart.get("unit")) + unit_extra + '</p></div></div>'
     risk_states = chart.get("risk_score_states") or []
     if chart.get("status") != "ready" or not denominator:
         empty_title = "样本不足" if chart.get("status") == "insufficient" else "暂无数据"
@@ -473,17 +480,23 @@ def chart_html(chart: dict) -> str:
         flattened = []
         for item in series:
             if isinstance(item.get("values"), dict):
-                flattened.extend((str(item.get("label")) + " · " + str(key), value) for key, value in item["values"].items())
+                flattened.extend((str(item.get("label")) + " · " + str(key), value, None)
+                                 for key, value in item["values"].items())
             else:
-                flattened.append((item.get("label"), item.get("value")))
-        valid = [(label, value) for label, value in flattened if isinstance(value, (int, float))
-                 and not isinstance(value, bool) and value >= 0]
-        maximum = max((value for _, value in valid), default=0)
+                review_count = item.get("review_count")
+                display_value = (f"{item.get('value')} 份合同 / {review_count} 次审查"
+                                 if isinstance(review_count, int) and not isinstance(review_count, bool)
+                                 else None)
+                flattened.append((item.get("label"), item.get("value"), display_value))
+        valid = [(label, value, display_value) for label, value, display_value in flattened
+                 if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0]
+        maximum = max((value for _, value, _ in valid), default=0)
         content = '<div class="chart">' + ''.join(
             '<div class="bar-row"><span class="bar-label">' + text(label) + '</span>'
             '<div class="bar-track"><div class="bar" style="width:' + str(0 if not maximum else round(value / maximum * 100, 4))
-            + '%;min-width:0"></div></div><span class="bar-value">' + text(value) + '</span></div>'
-            for label, value in valid) + '</div>'
+            + '%;min-width:0"></div></div><span class="bar-value">'
+            + text(display_value if display_value is not None else value) + '</span></div>'
+            for label, value, display_value in valid) + '</div>'
     provenance = {key: chart.get(key) for key in ("id", "denominator", "unit", "filter", "source_review_ids", "status")}
     explanation = ""
     if risk_states:
@@ -575,6 +588,16 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         choices=[("自动识别", "auto"), *((label, label) for label in allowed_scenario_labels())],
                         info="销售按供方视角，采购按采购方视角。未确定时可选择实际场景后重新审查。",
                         elem_id="workspace-review-scenario")
+                    stance = gr.Dropdown(
+                        label="我方审查立场", value="neutral",
+                        choices=[("中立审查（默认）", "neutral"), ("我方为甲方", "party_a"), ("我方为乙方", "party_b")],
+                        info="决定风险聚焦优先级、双方违约对等性核查与带批注 Word 的谈判改稿方向。",
+                        elem_id="workspace-review-stance")
+                    orchestration = gr.Dropdown(
+                        label="多 Agent 编排模式", value="sequential",
+                        choices=[("顺序基线 sequential（默认）", "sequential"), ("多专家三路并行 multi_specialist", "multi_specialist")],
+                        info="multi_specialist 将并发调度条款抽取、场景路由与完备性缺失检查，再汇合合规与立场分析。",
+                        elem_id="workspace-review-orchestration")
                     with gr.Row(elem_classes="od-compact-actions"):
                         start = gr.Button("解析并开始审查", variant="primary", size="md", scale=0, elem_id="workspace-review-submit")
                     output = gr.HTML(notice("尚未开始。"), elem_id="workspace-review-result", elem_classes="od-html")
@@ -582,20 +605,65 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     with gr.Column(elem_classes="od-panel"):
                         gr.Markdown("## 审查模式与隐私\n**仅离线规则**是默认选项，不请求云模型。\n\n**自动模式**有授权及预算时，会向云模型发送完整合同正文、条款及有限候选法规。")
                     with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 文件与识别\nPDF 优先提取文字层；扫描件按本机配置使用 OCR。识别质量受清晰度和版式影响，请对照原件核验文字与表格。当前 OCR 状态见上方服务详情。")
+                        gr.Markdown("## 文件与识别\nPDF 优先提取文字层；扫描件按本机配置使用 OCR。识别质量受清晰度和版式影响，请对照原件核验文字与表格。当前 OCR 状态见上方服务详情。\n\n建议扫描件以 150 DPI 灰度/JPEG 导出控制在 5 MiB 以内；旧版 `.doc` 文件请先在 Word/WPS 中另存为 `.docx` 后上传。")
             with gr.Accordion("查看本次解析原文", open=False):
                 preview = gr.Textbox(label="实际解析原文", lines=12, interactive=False, elem_id="workspace-source-preview")
+            with gr.Accordion("我的自定义红线清单（按当前身份隔离保存）", open=False, elem_id="workspace-custom-rules"):
+                gr.Markdown("无需修改系统默认规则；可添加业务关注关键词（逗号或顿号分隔）或导入商事预设，上传审查时将并行扫描并入交叉仲裁。")
+                with gr.Row(elem_classes="od-grid-2"):
+                    rule_name = gr.Textbox(label="红线名称", placeholder="例如：账期超过60天预警", elem_id="custom-rule-name")
+                    rule_keywords = gr.Textbox(label="触发关键词（逗号/顿号分隔）", placeholder="90天、120天、半年后付款", elem_id="custom-rule-keywords")
+                with gr.Row(elem_classes="od-grid-2"):
+                    rule_risk = gr.Dropdown(label="提醒等级", choices=[("高", "高"), ("中", "中"), ("低", "低")], value="中", elem_id="custom-rule-risk")
+                    rule_advice = gr.Textbox(label="改稿建议（可选）", placeholder="例如：争取将验收后付款压缩至30日内", elem_id="custom-rule-advice")
+                with gr.Row(elem_classes="od-compact-actions"):
+                    rule_add = gr.Button("添加自定义红线", variant="primary", size="sm", scale=0, elem_id="custom-rule-add")
+                    rule_presets = gr.Button("一键导入4条商事预设", size="sm", scale=0, elem_id="custom-rule-presets")
+                rule_list_html = gr.HTML(empty("暂无自定义红线", "可上方手动添加，或一键导入 4 条商事预设。"), elem_id="custom-rule-table", elem_classes="od-custom-rules")
+                with gr.Row(elem_classes="od-form-toolbar"):
+                    rule_delete_select = gr.Dropdown(label="选择要移除的自定义红线", choices=[], value=None, elem_id="custom-rule-delete-select")
+                    rule_delete_btn = gr.Button("删除所选红线", size="sm", scale=0, elem_id="custom-rule-delete-btn")
+
+            def _render_custom_rules_state(items: list[dict]):
+                choices = [(f"{item['name']}（{item['risk_level']}）", item["id"]) for item in items]
+                if not items:
+                    return empty("暂无自定义红线", "可上方手动添加，或一键导入 4 条商事预设。"), gr.Dropdown(choices=[], value=None)
+                rows = [
+                    [item["name"], item["risk_level"], "、".join(item.get("keywords") or []), item.get("advice") or "—"]
+                    for item in items
+                ]
+                return table(["红线名称", "等级", "关键词", "改稿建议"], rows, kind="risk", risk_column=1), gr.Dropdown(choices=choices, value=None)
+
+            def load_custom_rules(request: gr.Request):
+                data = _invoke(facade, "list_custom_rules", request)
+                return _render_custom_rules_state(data.get("items") or [])
+
+            def create_custom_rule_ui(name, keywords, level, advice, request: gr.Request):
+                data = _invoke(facade, "add_custom_rule", request, name or "", keywords or "", risk_level=level or "中", advice=advice or "")
+                html_out, dd_out = _render_custom_rules_state(data.get("items") or [])
+                return html_out, dd_out, "", "", ""
+
+            def import_preset_rules_ui(request: gr.Request):
+                data = _invoke(facade, "add_custom_rule_presets", request)
+                return _render_custom_rules_state(data.get("items") or [])
+
+            def remove_custom_rule_ui(rule_id, request: gr.Request):
+                if not rule_id:
+                    raise gr.Error("请先选择要移除的自定义红线。")
+                data = _invoke(facade, "delete_custom_rule", request, rule_id)
+                return _render_custom_rules_state(data.get("items") or [])
 
             def load_upload(request: gr.Request):
                 data = _invoke(facade, "library", request)
                 return database_notice(data), gr.Dropdown(choices=library_choices(data), value=None)
 
-            def submit_upload(path, selected_mode, selected_contract, request: gr.Request, selected_scenario="auto"):
+            def submit_upload(path, selected_mode, selected_contract, request: gr.Request,
+                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="sequential"):
                 if not path:
                     raise gr.Error("请先选择合同文件。")
                 overrides = {"scenario_override": selected_scenario} if selected_scenario not in (None, "auto") else {}
                 result = _invoke(facade, "upload", request, path, mode=selected_mode, contract_id=selected_contract or None,
-                                 **overrides)
+                                 stance=selected_stance or "neutral", orchestration=selected_orchestration or "", **overrides)
                 rule = result.get("rule_result") or {}
                 rid = result["review_id"]
                 scenario_text = "本次审查场景：" + str(rule.get("scenario") or "未确定")
@@ -603,10 +671,16 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     scenario_text += "（人工选择）"
                 if rule.get("scenario_reason"):
                     scenario_text += "。 " + str(rule["scenario_reason"])
+                stance_info = result.get("stance_result") or {}
+                comp_info = result.get("completeness_result") or {}
+                collab_summary = stance_info.get("summary") or ""
+                if comp_info.get("summary"):
+                    collab_summary = (collab_summary + "；" if collab_summary else "") + comp_info["summary"]
                 return ('<section class="od-upload-result" aria-label="本次审查结果">'
                         + template_blank_notice(result) + history_notice_html(result)
                         + '<p role="status"><strong>本次审查已返回</strong> · 请人工复核</p>'
                         + notice(scenario_text)
+                        + (notice(collab_summary) if collab_summary else "")
                         + ''.join(notice(warning) for warning in rule.get('input_warnings') or [])
                         + review_actions(rid, (("report", "查看本次合规报告"), ("review", "阅读本次原文"),
                                                ("collaboration", "查看协作结果")))
@@ -614,7 +688,12 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + notice("审查标识：" + str(rid)) + '</section>', str(rule.get("text", "")))
 
             page.load(load_upload, None, [status, contract_id], api_name=False)
-            start.click(submit_upload, [upload, mode, contract_id, scenario], [output, preview],
+            page.load(load_custom_rules, None, [rule_list_html, rule_delete_select], api_name=False)
+            rule_add.click(create_custom_rule_ui, [rule_name, rule_keywords, rule_risk, rule_advice],
+                           [rule_list_html, rule_delete_select, rule_name, rule_keywords, rule_advice], api_name=False)
+            rule_presets.click(import_preset_rules_ui, None, [rule_list_html, rule_delete_select], api_name=False)
+            rule_delete_btn.click(remove_custom_rule_ui, rule_delete_select, [rule_list_html, rule_delete_select], api_name=False)
+            start.click(submit_upload, [upload, mode, contract_id, scenario, stance, orchestration], [output, preview],
                         api_name=False, concurrency_limit=1)
             from src.ui.batch_review import mount_batch_review
             mount_batch_review()
@@ -674,6 +753,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             with gr.Row(elem_classes="od-compact-actions"):
                 refresh = gr.Button("刷新协作结果", size="sm", scale=0, elem_id="collaboration-refresh")
             summary = gr.Markdown(collaboration_view().input_summary, elem_id="collaboration-current-input", elem_classes="od-panel")
+            topology = gr.HTML(render_collaboration_topology(None), elem_id="workspace-collaboration-topology", elem_classes="od-html")
+            arbitration = gr.HTML(render_arbitration_matrix(None), elem_id="workspace-collaboration-arbitration", elem_classes="od-html")
             cards, payloads = [], []
             with gr.Row(elem_classes="specialist-grid"):
                 for key, heading in (("extractor", "1 · 条款抽取"), ("compliance", "2 · 合规校验"), ("reporter", "3 · 报告生成")):
@@ -692,20 +773,32 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             def load_collaboration(request: gr.Request):
                 try:
-                    view = collaboration_view(_current(facade, request))
+                    current_result = _current(facade, request)
+                    view = collaboration_view(current_result)
                 except gr.Error as error:
                     message = "审查记录读取失败：" + error.message
                     waiting = "**状态：读取失败**\n\n" + text(message)
                     unavailable = {"status": "unavailable", "message": error.message}
-                    return (text(message), waiting, waiting, waiting, unavailable, unavailable, unavailable,
+                    return (text(message), render_collaboration_topology(None),
+                            waiting, waiting, waiting, unavailable, unavailable, unavailable,
                             "当前未取得实际运行事件。", "当前未取得模型调用记录。", unavailable)
-                return (view.input_summary, view.extractor, view.compliance, view.reporter,
+                return (view.input_summary, render_collaboration_topology(current_result),
+                        view.extractor, view.compliance, view.reporter,
                         view.extractor_json, view.compliance_json, view.reporter_json,
                         view.events, view.llm_summary, view.llm_json)
 
-            outputs = [summary, *cards, *payloads, events, llm, llm_json]
+            def load_arbitration(request: gr.Request):
+                try:
+                    current_result = _current(facade, request)
+                except gr.Error:
+                    return render_arbitration_matrix(None)
+                return render_arbitration_matrix(current_result)
+
+            outputs = [summary, topology, *cards, *payloads, events, llm, llm_json]
             page.load(load_collaboration, None, outputs, api_name=False)
             refresh.click(load_collaboration, None, outputs, api_name=False)
+            page.load(load_arbitration, None, arbitration, api_name=False)
+            refresh.click(load_arbitration, None, arbitration, api_name=False)
     pages[PAGE_PATHS["collaboration"]] = page
 
     with _blocks("合规报告") as page:
@@ -721,7 +814,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         context_links = gr.HTML(elem_classes="od-html")
                         refresh = gr.Button("读取当前结果", size="sm", scale=0, elem_id="report-refresh")
                 with gr.Column(elem_classes="od-panel", min_width=0):
-                    gr.Markdown("## 导出本次报告\n可下载 Markdown，或含候选溯源、可断网阅读的 HTML。")
+                    gr.Markdown("## 导出本次报告\n可下载 Markdown、含候选溯源可断网阅读的 HTML，或带原生批注与谈判修改对照表的 Word（`.docx`）。")
                     review_id = gr.State("")
                     confirm = gr.Checkbox(label="我确认导出当前审查的真实报告", value=False, interactive=False,
                                           elem_id="report-export-confirm")
@@ -733,6 +826,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         gr.Markdown("## 商务主题条款")
                         filtering = gr.Markdown()
                         shown_table = gr.HTML(pending(), elem_id="workspace-report-display", elem_classes="od-html")
+                        multi_agent_panel = gr.HTML("", elem_id="workspace-report-multi-agent", elem_classes="od-html")
                 with gr.Tab("模型建议", id="suggestions"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
                         llm_summary = gr.Markdown()
@@ -812,7 +906,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 prefix = "/api/review/" + quote(selected_review, safe="")
                 return ('<div class="od-actions">'
                         + protected_link(prefix + "/report", "下载真实 Markdown 报告")
-                        + protected_link(prefix + "/report.html", "下载离线 HTML 报告") + '</div>')
+                        + protected_link(prefix + "/report.html", "下载离线 HTML 报告")
+                        + protected_link(prefix + "/report.docx", "下载带批注 Word 审查稿（.docx）") + '</div>')
 
             def read_direction(selected_review, request: gr.Request):
                 if not selected_review:
@@ -831,10 +926,19 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 return ('<a class="btn" download="llm-adoption-log.zip" href="data:application/zip;base64,'
                         + payload + '">下载建议采纳台账（不计人工复核完成数）</a>')
 
+            def load_multi_agent(request: gr.Request):
+                try:
+                    current = _current(facade, request)
+                except gr.Error:
+                    return ""
+                return render_completeness_and_stance_panel(current) if current else ""
+
             outputs = [summary, raw_table, raw, filtering, shown_table, llm_summary, suggestions, differences,
                        markdown, review_id, confirm, download, risk, export, context_links, priority, report_tabs, *finding_outputs]
             page.load(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
             refresh.click(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
+            page.load(load_multi_agent, None, multi_agent_panel, api_name=False)
+            refresh.click(load_multi_agent, None, multi_agent_panel, api_name=False)
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
             export.click(export_report, [review_id, confirm], download, api_name=False)
@@ -981,7 +1085,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                 confirm_export = gr.Checkbox(label="确认导出所选合同资料", value=False, elem_id="library-export-confirm")
                                 export = gr.Button("准备合同导出", size="sm", scale=0, elem_id="library-export")
                             with gr.Row(elem_classes="od-toolbar"):
-                                confirm_delete = gr.Checkbox(label="确认归档。原文件和历史保留，未完成事项停止生成新提醒。", value=False, elem_id="library-delete-confirm")
+                                confirm_delete = gr.Checkbox(label="确认归档。原文件、历史审查与已有通知记录保留，未完成事项停止生成新提醒。", value=False, elem_id="library-delete-confirm")
                                 delete = gr.Button("归档所选合同", size="sm", scale=0, elem_id="library-delete")
                             operation = gr.HTML(elem_id="library-operation", elem_classes="od-html")
                 with gr.Tab("已归档", id="archive") as archive_tab:
@@ -1068,7 +1172,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 path = "/api/review/" + quote(str(identifier), safe="")
                 downloads = (notice("已归档 · 历史审查，只读")
                              + protected_link(path + "/report?archived=true", "下载 Markdown 报告")
-                             + protected_link(path + "/report.html?archived=true", "下载 HTML 报告"))
+                             + protected_link(path + "/report.html?archived=true", "下载 HTML 报告")
+                             + protected_link(path + "/report.docx?archived=true", "下载带批注 Word 审查稿（.docx）"))
                 rule = result.get("rule_result") or {}
                 query = request.query_params if request.query_params.get("review_id") == identifier else {}
                 original = render_pdf_evidence(result, query, LIBRARY_PATH, archived=True) + ocr_tables_html(rule)

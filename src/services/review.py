@@ -23,7 +23,8 @@ import zipfile
 from src.agents.clause_extractor import clause_extractor
 from src.agents.report_generator import report_generator
 from src.agents.rule_basis import advisory_basis, basis_text, enrich_findings, finding_basis
-from src.agents.supervisor import build_graph, configured_orchestration
+from src.agents.stance_auditor import normalize_stance
+from src.agents.supervisor import ORCHESTRATIONS, build_graph, configured_orchestration, run_specialist_collaboration
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 from src.data_loader.documents import load_contract
 from src.rag.index import LawRetriever, build_index, prepared_snapshot
@@ -47,7 +48,9 @@ STAGE_LABELS = {
     "supervisor": "审查任务已调度",
     "scenario_router": "合同场景识别完成",
     "clause_extractor": "条款抽取阶段完成",
+    "completeness_auditor": "必备条款完备性检查完成",
     "compliance_checker": "规则校验与候选法条检索阶段完成",
+    "stance_auditor": "我方立场与对等性分析完成",
     "aggregate": "规则结果汇聚完成",
     "report_generator": "规则报告生成阶段完成",
     "finalize": "规则链路结束",
@@ -362,7 +365,8 @@ class ReviewService:
         return state
 
     def review_path(self, path: str | Path, mode: str = "auto", on_progress: Callable[[str], None] | None = None,
-                    scenario_override: str = "", *, history_lookup=None) -> dict:
+                    scenario_override: str = "", stance: str = "neutral", orchestration: str = "",
+                    custom_rules: list[dict] | None = None, *, history_lookup=None) -> dict:
         path = Path(path).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise ReviewError(422, "invalid_upload_path", "上传文件必须存在于项目的受控目录。")
@@ -373,13 +377,16 @@ class ReviewService:
         except OSError as error:
             raise ReviewError(422, "upload_read_failed", "上传文件已失效或无法读取，请重新上传。") from error
         return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress,
-                                 scenario_override=scenario_override, history_lookup=history_lookup)
+                                 scenario_override=scenario_override, stance=stance,
+                                 orchestration=orchestration, custom_rules=custom_rules,
+                                 history_lookup=history_lookup)
 
     def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
         result = copy.deepcopy(state)
         with prepared_snapshot(self._index_manifest, self.laws_path, self.index_path):
-            if state.get("orchestration") == "parallel":
-                graph = build_graph("rule_based", orchestration="parallel")
+            orchestration = state.get("orchestration")
+            if orchestration in {"parallel", "multi_specialist"}:
+                graph = build_graph("rule_based", orchestration=orchestration)
                 for channel, payload in graph.stream(state, stream_mode=["updates", "values"]):
                     if channel == "values":
                         # Save the graph's merged state. Parallel updates may arrive in either order.
@@ -407,21 +414,32 @@ class ReviewService:
 
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
                      on_progress: Callable[[str], None] | None = None,
-                     scenario_override: str = "", *, allow_ocr=True,
+                     scenario_override: str = "", stance: str = "neutral", orchestration: str = "",
+                     custom_rules: list[dict] | None = None, *, allow_ocr=True,
                      package_role=None, role_inferred=False, _review_id=None, history_lookup=None) -> dict:
         started = time.perf_counter()
         measured_started = time.monotonic()
         if mode not in {"auto", "rule_based"}:
             raise ReviewError(422, "invalid_mode", "审查模式仅支持 auto 或 rule_based。")
+        try:
+            normalized_stance = normalize_stance(stance)
+        except ValueError as error:
+            raise ReviewError(422, "invalid_stance", str(error)) from None
         if package_role not in {None, 'primary', 'attachment', 'supplement'}:
             raise ReviewError(422, 'invalid_package_role', '合同包角色不合法。')
         context_only = package_role == 'attachment'
         if not isinstance(data, bytes):
             raise ReviewError(422, "invalid_upload", "上传内容必须是文件字节。")
-        try:
-            orchestration = configured_orchestration()
-        except ValueError as error:
-            raise ReviewError(503, "invalid_orchestration", str(error)) from None
+        requested_orch = str(orchestration or "").strip().lower()
+        if requested_orch:
+            if requested_orch not in ORCHESTRATIONS:
+                raise ReviewError(422, "invalid_orchestration", "编排模式仅支持 sequential、parallel 或 multi_specialist。")
+            orchestration_plan = requested_orch
+        else:
+            try:
+                orchestration_plan = configured_orchestration()
+            except ValueError as error:
+                raise ReviewError(503, "invalid_orchestration", str(error)) from None
         name, suffix = _filename(filename)
         _validate_container(data, suffix)
         ready = self._ready_or_raise()
@@ -458,9 +476,9 @@ class ReviewService:
                 raise ReviewError(413, "text_too_long", "合同正文超过 60,000 字符上限。")
             if state.get("source", {}).get("dataset") == "local-user-input":
                 state["title"] = Path(name).stem
-            state.update(mode="rule_based", orchestration=orchestration, review_date=ready["as_of"], laws_path=str(self.laws_path),
+            state.update(mode="rule_based", orchestration=orchestration_plan, review_date=ready["as_of"], laws_path=str(self.laws_path),
                          rag_index_path=str(self.index_path), top_k=3, events=[], errors=[], timings=[],
-                         scenario_override=str(scenario_override or ""))
+                         scenario_override=str(scenario_override or ""), stance=normalized_stance)
             emit("合同正文读取完成")
             # Bound retrieval work before entering the unchanged W2 graph.
             # This is a structural preflight; W2 performs its own extraction again.
@@ -552,6 +570,42 @@ class ReviewService:
             markdown += "\n" + render_advisory_markdown(advice)
             if advice.get("suggestions"):
                 markdown += "\n模型建议出处：" + basis_text(advisory_basis()) + "。\n"
+            if context_only:
+                collab = {
+                    "stance": normalized_stance,
+                    "completeness_result": {"status": "skipped", "summary": "附件仅解析原文，跳过完备性检查。", "items": [], "missing_labels": [], "total_items": 0, "present_count": 0, "missing_count": 0},
+                    "stance_result": {"status": "skipped", "stance": normalized_stance, "summary": "附件仅解析原文，跳过立场分析。", "focused_findings": [], "asymmetry_alerts": [], "high_priority_count": 0},
+                    "custom_rules_result": {"status": "skipped", "total_rules": 0, "matched_count": 0, "matches": [], "summary": "附件仅解析原文，跳过自定义红线检查。"},
+                    "critic_result": {"status": "skipped", "checked_count": 0, "flags": [], "quality_verdict": "通过核验", "summary": "附件仅解析原文，跳过质检核验。", "message": "已跳过。"},
+                    "arbitration_matrix": {"consensus_high_priority": [], "complementary_gaps": [], "conflicts_for_human": [], "rows": [], "counts": {"consensus_high_priority": 0, "complementary_gaps": 0, "conflicts_for_human": 0, "total": 0}, "summary": "附件仅解析原文。"},
+                    "collaboration_summary": None,
+                }
+            else:
+                collab = run_specialist_collaboration(
+                    raw_result,
+                    stance=normalized_stance,
+                    custom_rules=custom_rules,
+                    llm_result=advice,
+                )
+            if not context_only and not blank_input:
+                comp_res = collab.get("completeness_result") or {}
+                stance_res = collab.get("stance_result") or {}
+                custom_res = collab.get("custom_rules_result") or {}
+                critic_res = collab.get("critic_result") or {}
+                arb_res = collab.get("arbitration_matrix") or {}
+                markdown += "\n\n## 多 Agent 协作摘要（立场、完备性与交叉仲裁）\n\n"
+                if comp_res.get("summary"):
+                    markdown += f"- 必备条款检查：{comp_res['summary']}\n"
+                if stance_res.get("summary"):
+                    markdown += f"- 我方立场分析：{stance_res['summary']}\n"
+                if custom_res.get("summary") and custom_res.get("status") == "success":
+                    markdown += f"- 自定义红线扫描：{custom_res['summary']}\n"
+                if critic_res.get("summary"):
+                    markdown += f"- 质检反思核验：{critic_res['summary']}\n"
+                if arb_res.get("summary"):
+                    markdown += f"- 交叉仲裁结论：{arb_res['summary']}\n"
+                for alert in stance_res.get("asymmetry_alerts") or []:
+                    markdown += f"- 对等性提示：{alert.get('title', '')} — {alert.get('suggestion', '')}\n"
             input_sha256 = hashlib.sha256(data).hexdigest()
             history = history_lookup(input_sha256) if history_lookup is not None and not context_only else None
             from .review_history import report_with_history, same_content_message
@@ -565,6 +619,13 @@ class ReviewService:
                       "mode": "llm_assisted" if advice.get("status") == "success" else "rule_based",
                       "mode_label": advice.get("mode_label", "真实离线规则审查"),
                       "fallback_reason": advice.get("fallback_reason"), "filename": name,
+                      "stance": collab["stance"],
+                      "completeness_result": collab["completeness_result"],
+                      "stance_result": collab["stance_result"],
+                      "custom_rules_result": collab["custom_rules_result"],
+                      "critic_result": collab["critic_result"],
+                      "arbitration_matrix": collab["arbitration_matrix"],
+                      "collaboration_summary": collab["collaboration_summary"],
                       "created_at_utc": _utc_now(), "elapsed_seconds": round(time.perf_counter() - started, 6),
                       "input_sha256": input_sha256,
                        "rule_result": raw_result, "display_rule_result": displayed, "template_blank": template_blank,
@@ -663,3 +724,22 @@ class ReviewService:
             raise ReviewError(422, "pdf_preview_failed", "这一页无法生成预览，请用原 PDF 核对。") from None
         finally:
             self._review_lock.release()
+
+    def original_input_bytes(self, review_id: str, expected_sha256: str | None) -> tuple[str, bytes] | None:
+        """只读读取已完成审查的原始上传文件并核验 SHA-256 指纹，供带批注 Word 导出使用。"""
+        if not expected_sha256:
+            return None
+        folder = self._folder(review_id)
+        for suffix in (".docx", ".pdf", ".txt"):
+            candidate = folder / ("input" + suffix)
+            try:
+                resolved = candidate.resolve(strict=True)
+                if resolved.parent != folder or not resolved.is_file():
+                    continue
+                with resolved.open("rb") as stream:
+                    data = stream.read(MAX_FILE_BYTES + 1)
+                if len(data) <= MAX_FILE_BYTES and hashlib.sha256(data).hexdigest() == expected_sha256:
+                    return suffix, data
+            except OSError:
+                continue
+        return None

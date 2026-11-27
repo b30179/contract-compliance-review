@@ -1,0 +1,116 @@
+{
+  "task_id": "W75",
+  "owner": "Codex",
+  "date": "2026-11-27",
+  "start_head": "c86b1ee",
+  "scope": "第一梯队实用增强（必备条款缺失核查、我方甲方/乙方立场切换与违约对等性检查、带原生 Word 批注 .docx 导出）及多 Agent 协作显性化（multi_specialist 并行 DAG 与协作拓扑看板）。",
+  "files": [
+    "src/agents/completeness_auditor.py",
+    "src/agents/stance_auditor.py",
+    "src/agents/state.py",
+    "src/agents/supervisor.py",
+    "src/services/docx_export.py",
+    "src/services/review.py",
+    "src/services/workspace.py",
+    "src/api/workspace.py",
+    "src/ui/collaboration_viz.py",
+    "src/ui/workspace.py",
+    "tests/test_w75_multi_agent_and_docx.py",
+    "docs/reports/W75_report.md",
+    "docs/reports/evidence/W75/verification.json"
+  ],
+  "file_sha256": {
+    "src/agents/completeness_auditor.py": "b17d22ec1b4d857633c60ed4cef5d7a8ed5331900e811e3f80dbe18225bf3997",
+    "src/agents/stance_auditor.py": "40411d9b7c936900cf52c697d3b832b6ddc7e2d06ae3521f587c0c6b0a4f27e6",
+    "src/agents/state.py": "2aa5e3fe6d0706120b9f3b5cfc53d6d16be5a504917dd8a6ae0ab21e7e8f6668",
+    "src/agents/supervisor.py": "8ac96cb59ea7c538dd1d88e0354db4d4c2ab7fd653d7c164317d9208a7a1d80d",
+    "src/services/docx_export.py": "88d54efa6c6a891fe22ad88f52ae26733e4116e382b7c6b5bb39a7204878e863",
+    "src/services/review.py": "0ab29daee52020c3e767874274ac1aaaf470898203a8117c9ea7519951754402",
+    "src/services/workspace.py": "8ba0398da57d02278bdc53ca900234f5d4376191debfaa4df8d09be7350d96ff",
+    "src/api/workspace.py": "ab54119f4659b06c390a622c6a5d88ee4ae1bb7d0a869913a7e6437ef57d5846",
+    "src/ui/collaboration_viz.py": "15c14ecbae04cb22efdbc376b6401ff6694dedb542ab700468736748848bf1a3",
+    "src/ui/workspace.py": "cb275a900a31ec7c4efc1e977f39f424e1ba146588d2467d19f884abc29ede95",
+    "tests/test_w75_multi_agent_and_docx.py": "c6b35c061e30dd18badfb7bf8950aa0af817a53ccfcaced316cdbaa7d432d3a0"
+  },
+  "targeted": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q tests/test_w31.py tests/test_w3_service.py tests/test_w4_readiness_ui.py tests/test_w75_multi_agent_and_docx.py",
+    "passed": 56,
+    "subtests": 32,
+    "failed": 0,
+    "seconds": 52.27,
+    "exit_code": 0
+  },
+  "regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "passed": 1592,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 458.98,
+      "receipt": "docs/reports/evidence/W74/verification.json"
+    },
+    "after": {
+      "passed": 1598,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 540.46,
+      "exit_code": 0,
+      "stdout": "1598 passed, 305 subtests passed in 540.46s (0:09:00)"
+    }
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "mode": "w27",
+    "corpus_sha256": "2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611",
+    "strict_admission": "PASS",
+    "in_scope_hits": 6,
+    "in_scope_misses": 0,
+    "controls_fp": 0,
+    "controls_tn": 24,
+    "strict_hits": 6,
+    "strict_samples": 8,
+    "new_controls": 18
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  },
+  "package_dry_run": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+    "exit_code": 0,
+    "targets": {
+      "github": {
+        "files": 5635,
+        "mb": 857.7,
+        "max_mb": 500,
+        "within_limit": false
+      },
+      "school": {
+        "files": 283,
+        "mb": 34.7,
+        "max_mb": 200,
+        "within_limit": true
+      },
+      "defense": {
+        "files": 283,
+        "mb": 34.7,
+        "max_mb": 500,
+        "within_limit": true
+      }
+    }
+  },
+  "cleanup": {
+    "runtime_tests_w75_remaining": []
+  },
+  "constraints": {
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "formal_db_connections": 0,
+    "commits_created": 0,
+    "pushes": 0
+  }
+}

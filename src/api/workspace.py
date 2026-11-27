@@ -283,13 +283,13 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.post("/api/review")
     def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form(""),
-               scenario: str = Form("")):
+               scenario: str = Form(""), stance: str = Form("neutral"), orchestration: str = Form("")):
         try:
             data = file.file.read(MAX_FILE_BYTES + 1)
             if len(data) > MAX_FILE_BYTES:
                 raise StoreError(413, "file_too_large", "文件超过5 MiB上限。")
             result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None,
-                                         scenario_override=scenario)
+                                         scenario_override=scenario, stance=stance, orchestration=orchestration)
             meta = facade.persistence_metrics.get(result["review_id"], {})
             # Persistence is mutable operational metadata, outside the immutable review snapshot.
             response = JSONResponse(jsonable_encoder(result))
@@ -393,6 +393,29 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                                  "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff",
                                  "Cache-Control": "no-store"})
 
+    @app.get("/api/review/{review_id}/report.docx")
+    def docx_report(request: Request, review_id: str, archived: bool = False):
+        payload = get_review(request, review_id, archived)
+        from src.services.docx_export import build_annotated_docx
+
+        human_items = None
+        try:
+            human_items = facade.finding_reviews(request, review_id, archived=archived).get("items")
+        except StoreError:
+            human_items = None
+        original = service.original_input_bytes(review_id, payload.get("input_sha256"))
+        source_docx = original[1] if original and original[0] == ".docx" else None
+        content = build_annotated_docx(payload, source_docx_bytes=source_docx, finding_reviews=human_items)
+        return Response(
+            content,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="review-{review_id}-annotated.docx"',
+                "Cache-Control": "private, no-store",
+                "X-Content-Type-Options": "nosniff",
+            },
+        )
+
     @app.get('/api/review/{review_id}/direction')
     def direction_annotations(request: Request, review_id: str):
         return facade.direction_annotations(request, review_id)
@@ -430,6 +453,34 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     @app.get("/api/analytics")
     def analytics(request: Request):
         return facade.analytics(request)
+
+    @app.get("/api/custom-rules")
+    def list_custom_rules(request: Request):
+        return facade.list_custom_rules(request)
+
+    @app.post("/api/custom-rules")
+    async def create_custom_rule(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            raise StoreError(422, "invalid_custom_rule", "请提交有效的 JSON 红线配置。") from None
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_custom_rule", "红线配置必须为 JSON 对象。")
+        return facade.add_custom_rule(
+            request,
+            str(payload.get("name") or ""),
+            payload.get("keywords") or "",
+            risk_level=str(payload.get("risk_level") or "中"),
+            advice=str(payload.get("advice") or ""),
+        )
+
+    @app.post("/api/custom-rules/presets")
+    def create_preset_custom_rules(request: Request):
+        return facade.add_custom_rule_presets(request)
+
+    @app.delete("/api/custom-rules/{rule_id}")
+    def remove_custom_rule(request: Request, rule_id: str):
+        return facade.delete_custom_rule(request, rule_id)
 
     @app.get("/api/dashboard")
     def dashboard(request: Request):

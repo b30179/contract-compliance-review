@@ -1,0 +1,286 @@
+{
+  "experiment": "w76_ablation",
+  "created_at_utc": "2026-11-27T11:34:58.009059+00:00",
+  "isolated_sandbox": "D:\\ZM\\基于多Agent协作的合同合规审查系统\\.runtime\\tests\\w76-ablation-c6q96usr",
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "official_db_access": 0,
+  "review_bytes_accepts_orchestration_param": true,
+  "sequential": {
+    "orchestration": "sequential",
+    "review_id": "e508813c-5605-47d3-bc76-0b0f583290bb",
+    "status": "success",
+    "elapsed_seconds": 0.980969,
+    "service_elapsed_seconds": 0.969,
+    "timing_breakdown": {
+      "rule_seconds": 0.938,
+      "llm_seconds": 0.0,
+      "other_seconds": 0.031,
+      "total_seconds": 0.969,
+      "under_30_seconds": true,
+      "llm_budget_seconds": 24.0,
+      "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+    },
+    "event_count": 6,
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "parallel_branches": [],
+    "parallel_branch_count": 0,
+    "stage_timings": [
+      {
+        "stage": "clause_extractor",
+        "started_at_utc": "2026-11-27T11:34:56.644334+00:00",
+        "elapsed_seconds": 0.000594,
+        "attempts": 1
+      },
+      {
+        "stage": "compliance_checker",
+        "started_at_utc": "2026-11-27T11:34:56.646343+00:00",
+        "elapsed_seconds": 0.263171,
+        "attempts": 1
+      },
+      {
+        "stage": "report_generator",
+        "started_at_utc": "2026-11-27T11:34:56.910888+00:00",
+        "elapsed_seconds": 0.003954,
+        "attempts": 1
+      }
+    ],
+    "rule_risk_score": 80,
+    "completeness_missing_count": 3,
+    "stance_high_priority_count": 3,
+    "asymmetry_alert_count": 1,
+    "graph_nodes": [
+      "__start__",
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "report_generator",
+      "aggregate",
+      "finalize",
+      "__end__"
+    ]
+  },
+  "multi_specialist": {
+    "orchestration": "multi_specialist",
+    "review_id": "9e74a5bc-fa05-48dd-9c42-456e93e413ea",
+    "status": "success",
+    "elapsed_seconds": 1.042409,
+    "service_elapsed_seconds": 1.031,
+    "timing_breakdown": {
+      "rule_seconds": 1.031,
+      "llm_seconds": 0.0,
+      "other_seconds": 0.0,
+      "total_seconds": 1.031,
+      "under_30_seconds": true,
+      "llm_budget_seconds": 24.0,
+      "meaning": "规则含入口验证、输入保存/解析、预检、图和筛选；总计含主要报告/JSON落盘。最后计时元数据回写及HTTP/浏览器调度另计，浏览器点击到报告独立测量。"
+    },
+    "event_count": 9,
+    "events": [
+      "supervisor",
+      "clause_extractor",
+      "completeness_auditor",
+      "scenario_router",
+      "compliance_checker",
+      "stance_auditor",
+      "aggregate",
+      "report_generator",
+      "finalize"
+    ],
+    "parallel_branches": [
+      "clause_extractor",
+      "scenario_router",
+      "completeness_auditor"
+    ],
+    "parallel_branch_count": 3,
+    "stage_timings": [
+      {
+        "stage": "clause_extractor",
+        "started_at_utc": "2026-11-27T11:34:57.653915+00:00",
+        "elapsed_seconds": 0.000695,
+        "attempts": 1
+      },
+      {
+        "stage": "completeness_auditor",
+        "started_at_utc": "2026-11-27T11:34:57.654919+00:00",
+        "elapsed_seconds": 0.00044,
+        "attempts": 1
+      },
+      {
+        "stage": "scenario_router",
+        "started_at_utc": "2026-11-27T11:34:57.655916+00:00",
+        "elapsed_seconds": 0.000304
+      },
+      {
+        "stage": "compliance_checker",
+        "started_at_utc": "2026-11-27T11:34:57.657918+00:00",
+        "elapsed_seconds": 0.315191,
+        "attempts": 1
+      },
+      {
+        "stage": "stance_auditor",
+        "started_at_utc": "2026-11-27T11:34:57.973901+00:00",
+        "elapsed_seconds": 0.000224,
+        "attempts": 1
+      },
+      {
+        "stage": "report_generator",
+        "started_at_utc": "2026-11-27T11:34:57.974935+00:00",
+        "elapsed_seconds": 0.003771,
+        "attempts": 1
+      }
+    ],
+    "rule_risk_score": 80,
+    "completeness_missing_count": 3,
+    "stance_high_priority_count": 3,
+    "asymmetry_alert_count": 1,
+    "graph_nodes": [
+      "__start__",
+      "supervisor",
+      "clause_extractor",
+      "compliance_checker",
+      "report_generator",
+      "aggregate",
+      "finalize",
+      "scenario_router",
+      "completeness_auditor",
+      "stance_auditor",
+      "__end__"
+    ]
+  },
+  "orchestration_delta": {
+    "event_count_diff": 3,
+    "parallel_branch_count": 3,
+    "elapsed_diff_seconds": 0.06144
+  },
+  "coverage_comparison": {
+    "baseline_rules_only": {
+      "rule_hit_clauses": 5,
+      "rule_hit_count": 5,
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION",
+        "R-DAILY-PENALTY",
+        "R-OLD-CONTRACT-LAW",
+        "R-TEMPLATE-BLANK",
+        "R-UNILATERAL-DISCRETION"
+      ],
+      "completeness_missing_count": 0,
+      "stance_high_priority_count": 0,
+      "asymmetry_alert_count": 0,
+      "custom_rule_hit_count": 0,
+      "critic_reflection_count": 0,
+      "covered_dimensions": [
+        "base_compliance_rules"
+      ],
+      "dimension_count": 1,
+      "total_signals": 5
+    },
+    "multi_specialist_full": {
+      "scenario": "销售",
+      "stance": "party_b",
+      "rule_hit_clauses": 5,
+      "rule_hit_count": 5,
+      "matched_rule_ids": [
+        "R-ABSOLUTE-EXEMPTION",
+        "R-DAILY-PENALTY",
+        "R-OLD-CONTRACT-LAW",
+        "R-TEMPLATE-BLANK",
+        "R-UNILATERAL-DISCRETION"
+      ],
+      "completeness_missing_count": 3,
+      "completeness_missing_labels": [
+        "交付与验收标准/期限",
+        "质量标准与质保/售后",
+        "争议解决与管辖法院/仲裁"
+      ],
+      "stance_high_priority_count": 3,
+      "asymmetry_alert_count": 1,
+      "asymmetry_alerts": [
+        {
+          "kind": "asymmetry_breach",
+          "priority": "高",
+          "title": "违约责任表述疑似单向倾斜（仅明确乙方违约）",
+          "detail": "正文共出现 1 处仅针对乙方的违约/逾期/赔付条款，未检出针对甲方违约的对等责任条款。",
+          "suggestion": "建议核对是否需补充甲方逾期付款、逾期验收或无故解约的对等违约责任。"
+        }
+      ],
+      "custom_rules": {
+        "status": "available",
+        "available": true,
+        "hit_count": 2,
+        "matches": [
+          {
+            "rule_id": "preset-payment-over-60d",
+            "name": "账期超过 60 天预警",
+            "risk_level": "中",
+            "matched_keyword": "90天",
+            "excerpt": "开具正规发票。 第六条 账期与续约：双方结算采用90天账期，合同期满前双方未书面提出异议的，本合同自动续约一年。",
+            "start_offset": 273,
+            "end_offset": 276,
+            "advice": "建议核对收付款账期，争取将账期缩短至 60 日以内或约定分期预付款与逾期利息。"
+          },
+          {
+            "rule_id": "preset-auto-renewal",
+            "name": "自动续约默认顺延预警",
+            "risk_level": "低",
+            "matched_keyword": "自动续约",
+            "excerpt": "0天账期，合同期满前双方未书面提出异议的，本合同自动续约一年。",
+            "start_offset": 298,
+            "end_offset": 302,
+            "advice": "建议将自动顺延修改为双方书面确认后续签，或明确到期前书面异议终止机制及通知期限。"
+          }
+        ],
+        "summary": "自定义红线扫描完成：共核对 4 条规则，命中 2 项。",
+        "contract_probe_keywords": [
+          "自动续约",
+          "90天账期",
+          "90天",
+          "账期"
+        ]
+      },
+      "critic_auditor": {
+        "status": "available",
+        "available": true,
+        "checked_count": 18,
+        "flag_count": 0,
+        "reflection_count": 18,
+        "quality_verdict": "通过核验",
+        "flags": [],
+        "summary": "质检反思完成：共核验 18 项信号，未发现越权断言、溯源缺失或等级分歧（通过核验）。"
+      },
+      "arbitration_matrix_counts": {
+        "consensus_high_priority": 3,
+        "complementary_gaps": 6,
+        "conflicts_for_human": 0,
+        "total": 9
+      },
+      "covered_dimensions": [
+        "base_compliance_rules",
+        "completeness_audit",
+        "stance_direct_focus",
+        "breach_asymmetry",
+        "custom_rules",
+        "critic_reflection"
+      ],
+      "dimension_count": 6,
+      "total_signals": 14
+    },
+    "delta": {
+      "incremental_signals": 9,
+      "dimension_increment": 5,
+      "completeness_missing_added": 3,
+      "stance_high_priority_added": 3,
+      "asymmetry_alerts_added": 1,
+      "custom_rules_added": 2,
+      "critic_checked_signals": 18,
+      "critic_reflections_added": 0
+    }
+  }
+}

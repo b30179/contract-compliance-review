@@ -139,13 +139,47 @@ class WorkspaceFacade:
 
         return lookup
 
+    def _custom_rules_store(self):
+        from src.services.custom_rules import CustomRuleStore
+        return CustomRuleStore(self.service.root)
+
+    def list_custom_rules(self, request):
+        principal = self.principal(request, allow_fallback=True)
+        return {"items": self._custom_rules_store().list_rules(principal)}
+
+    def add_custom_rule(self, request, name: str, keywords, risk_level: str = "中", advice: str = ""):
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            rule = self._custom_rules_store().add_rule(principal, name, keywords, risk_level=risk_level, advice=advice)
+        except ValueError as error:
+            raise StoreError(422, "invalid_custom_rule", str(error)) from None
+        return {"item": rule, "items": self._custom_rules_store().list_rules(principal)}
+
+    def add_custom_rule_presets(self, request):
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            items = self._custom_rules_store().add_presets(principal)
+        except ValueError as error:
+            raise StoreError(422, "invalid_custom_rule", str(error)) from None
+        return {"items": items}
+
+    def delete_custom_rule(self, request, rule_id: str):
+        principal = self.principal(request, allow_fallback=True)
+        deleted = self._custom_rules_store().delete_rule(principal, rule_id)
+        if not deleted:
+            raise StoreError(404, "custom_rule_not_found", "未找到当前身份下的该条自定义红线。")
+        return {"deleted": True, "items": self._custom_rules_store().list_rules(principal)}
+
     def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None,
-               scenario_override=""):
+               scenario_override="", stance="neutral", orchestration=""):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)  # Check ownership before running expensive rules.
+        custom_rules = self._custom_rules_store().list_rules(principal)
         result = self.service.review_path(path, mode=mode, on_progress=on_progress,
                                           scenario_override=scenario_override,
+                                          stance=stance, orchestration=orchestration,
+                                          custom_rules=custom_rules,
                                           history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
         if on_progress:
@@ -153,12 +187,15 @@ class WorkspaceFacade:
         return result
 
     def review_bytes(self, request, data, filename, mode="rule_based", contract_id=None,
-                     scenario_override=""):
+                     scenario_override="", stance="neutral", orchestration=""):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)
+        custom_rules = self._custom_rules_store().list_rules(principal)
         result = self.service.review_bytes(data, filename, mode=mode,
                                            scenario_override=scenario_override,
+                                           stance=stance, orchestration=orchestration,
+                                           custom_rules=custom_rules,
                                            history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
         return result

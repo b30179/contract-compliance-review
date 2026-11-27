@@ -1,0 +1,130 @@
+{
+  "task_id": "W76",
+  "owner": "Codex",
+  "date": "2026-11-27",
+  "start_head": "c86b1ee",
+  "scope": "多子 Agent 并行全线打磨：质检反思专家(Critic)、四方交叉仲裁矩阵、轻量级个人自定义红线清单、带谈判对照表 Word 导出、8 角色协作看板与 CSS 响应式精修、批量单件转审引导、以及消融对比实验与真实 Edge 9 页浏览器巡检。",
+  "subagents": [
+    {"role": "Critic & Arbitration Builder", "conversation_id": "57ec6fd3-99c0-4f6a-8aba-6f87bc42c0d9", "tests_passed": 6},
+    {"role": "Custom Rules & Docx Builder", "conversation_id": "28a73b1b-d02c-44cc-a285-9df566eb03d6", "tests_passed": 5},
+    {"role": "UI Viz & CSS Polish Builder", "conversation_id": "8def378a-4044-4c2c-a350-f9b693776f97", "tests_passed": 7},
+    {"role": "Ablation & Browser Audit Builder", "conversation_id": "556eab02-9e7c-41be-9b8b-e0586384ee01", "tests_passed": 1}
+  ],
+  "files": [
+    "src/agents/critic_auditor.py",
+    "src/agents/completeness_auditor.py",
+    "src/agents/state.py",
+    "src/agents/supervisor.py",
+    "src/services/custom_rules.py",
+    "src/services/docx_export.py",
+    "src/services/review.py",
+    "src/services/workspace.py",
+    "src/api/workspace.py",
+    "src/ui/collaboration_viz.py",
+    "src/ui/batch_review.py",
+    "src/ui/workbench.css",
+    "src/ui/workspace.py",
+    "scripts/w76_ablation_and_browser_audit.py",
+    "tests/test_w76_critic_and_arbitration.py",
+    "tests/test_w76_custom_rules_and_docx_table.py",
+    "tests/test_w76_ui_visual_and_batch_guide.py",
+    "tests/test_w76_ablation_smoke.py",
+    "docs/reports/W76_report.md",
+    "docs/reports/evidence/W76/verification.json",
+    "docs/reports/evidence/W76/ablation.json",
+    "docs/reports/evidence/W76/browser_audit.json"
+  ],
+  "file_sha256": {
+    "src/agents/critic_auditor.py": "a9cd89a9cc9d2954f6c18be44187b168a7c3278d158c86a444a174e9299f1e3b",
+    "src/agents/completeness_auditor.py": "cbd6860ddb2f541ad8bf91cebede29bb60e08fe10cde90cc1dbee0d7622b40ac",
+    "src/agents/state.py": "de6ffd8cef155d908c4c64909ce6ee5578217526dfee91d3f11e4077d02f9464",
+    "src/agents/supervisor.py": "4372f456ea13a84090bcfced425e972ce2bb7f7fc920344da262bc271d6e08d6",
+    "src/services/custom_rules.py": "76a0414484f4a2160fb13c3850a84cd4eeeb79fb0c9192783af3eaab8341f30f",
+    "src/services/docx_export.py": "99e722d57b28fbbc4ad79ff4e5d85d981ddca4cb0c220062523dcca098133483",
+    "src/services/review.py": "a4d934b870ccacef9218bb3048f60569d034ed3fbd73034d0d3d107b487eaeb6",
+    "src/services/workspace.py": "d2eee0f5a6216bde9990d0b300dba84935ec76fef20477b6706a86adbd259e32",
+    "src/api/workspace.py": "dbca1affa482fa9b29bc95568fcaa11acdf7643f8d4bf2d9a6b5efe6332aee60",
+    "src/ui/collaboration_viz.py": "4269a6a862f2e8020bc032ccff1a17d9aa3586d10a274a58bfd03d7269053be",
+    "src/ui/batch_review.py": "da4cbc7c2064070dc6406578b2b79c13e20b872b1e6f162e45ca99fc0c655581",
+    "src/ui/workbench.css": "b71fe493a2c0d8154fa2534efa0d40f042fbcdfdf881adb03c4e7741ec6b6512",
+    "src/ui/workspace.py": "0f6abcf2346ffd9f62e26e9d1bd1743b93352cdff148153a9b3ecde7aaa43248",
+    "scripts/w76_ablation_and_browser_audit.py": "332a9595d234cb231168d116b9b56b8557176f6cf358160e5435dae5af18f0fc",
+    "tests/test_w76_critic_and_arbitration.py": "fcfc0cab0cbdd30c9eaeb0d2b78623915192613aa2cfc3bd7b7be5dff2c9c010",
+    "tests/test_w76_custom_rules_and_docx_table.py": "2fbe2bca4f14252c873aaf0e39ddb1a6039606c1370a48222b8a859ba1387bf",
+    "tests/test_w76_ui_visual_and_batch_guide.py": "161ef0ad176458bb2286e21cd9d9ea005ad86b5e62f097e5040a4c84dd3699ef",
+    "tests/test_w76_ablation_smoke.py": "98a9d8b6aa60aacd996cd07a1e8aff785f4a31bb65e461dedcaad3eb53414809"
+  },
+  "ablation": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w76_ablation_and_browser_audit.py --mode ablation --out docs/reports/evidence/W76/ablation.json",
+    "receipt": "docs/reports/evidence/W76/ablation.json",
+    "sequential": {"event_count": 6, "parallel_branch_count": 0, "elapsed_seconds": 0.980969, "completeness_missing_count": 3},
+    "multi_specialist": {"event_count": 9, "parallel_branch_count": 3, "elapsed_seconds": 1.042409, "completeness_missing_count": 3},
+    "baseline_vs_full": {"baseline_dimensions": 1, "baseline_signals": 5, "full_dimensions": 6, "full_signals": 14, "critic_checked_count": 18}
+  },
+  "browser_audit": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w76_ablation_and_browser_audit.py --mode browser-audit --out docs/reports/evidence/W76/browser_audit.json --screenshot-dir docs/reports/evidence/W76/screenshots --sample-docx-out \"D:\\Yuki\\毕设工作区\\测试数据包\\01-规则与13类场景合同\\示例产出_带批注与谈判对照表_销售合同.docx\"",
+    "receipt": "docs/reports/evidence/W76/browser_audit.json",
+    "page_count": 9,
+    "all_http_200": true,
+    "total_console_errors": 1,
+    "total_page_errors": 0,
+    "any_horizontal_overflow": false,
+    "docx_export": {"has_comments_xml": true, "xml_parseable": true, "comment_count": 6, "byte_size": 40354}
+  },
+  "regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "passed": 1598,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 540.46,
+      "receipt": "docs/reports/evidence/W75/verification.json"
+    },
+    "after": {
+      "passed": 1617,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 487.81,
+      "exit_code": 0,
+      "stdout": "1617 passed, 305 subtests passed in 487.81s (0:08:07)"
+    }
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "mode": "w27",
+    "corpus_sha256": "2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611",
+    "strict_admission": "PASS",
+    "in_scope_hits": 6,
+    "in_scope_misses": 0,
+    "controls_fp": 0,
+    "controls_tn": 24,
+    "new_controls": 18
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  },
+  "package_dry_run": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+    "exit_code": 0,
+    "targets": {
+      "github": {"files": 5655, "mb": 860.2, "max_mb": 500, "within_limit": false},
+      "school": {"files": 289, "mb": 34.8, "max_mb": 200, "within_limit": true},
+      "defense": {"files": 289, "mb": 34.8, "max_mb": 500, "within_limit": true}
+    }
+  },
+  "cleanup": {
+    "runtime_tests_w76_remaining": []
+  },
+  "constraints": {
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "formal_db_connections": 0,
+    "commits_created": 0,
+    "pushes": 0
+  }
+}

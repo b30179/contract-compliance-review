@@ -17,9 +17,11 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from .clause_extractor import clause_extractor
+from .completeness_auditor import completeness_auditor
 from .compliance_checker import compliance_checker
 from .report_generator import failure_markdown, report_generator
 from .scenario import SCENARIO_UNRESOLVED, classify_scenario, policy_for
+from .stance_auditor import normalize_stance, stance_auditor
 from .state import AgentState
 from .template_blank import TEMPLATE_BLANK_NOTICE
 
@@ -30,10 +32,15 @@ def supervisor(state: AgentState) -> dict:
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ORCHESTRATIONS = ("sequential", "parallel")
+ORCHESTRATIONS = ("sequential", "parallel", "multi_specialist")
 ORCHESTRATION_ENV = "CONTRACT_REVIEW_AGENT_ORCHESTRATION"
-RESULT_KEYS = {"clause_extractor": "extraction_result", "compliance_checker": "compliance_result",
-               "report_generator": "report_result"}
+RESULT_KEYS = {
+    "clause_extractor": "extraction_result",
+    "compliance_checker": "compliance_result",
+    "completeness_auditor": "completeness_result",
+    "stance_auditor": "stance_result",
+    "report_generator": "report_result",
+}
 
 
 def _error_update(name: str, error: Exception) -> dict:
@@ -43,6 +50,10 @@ def _error_update(name: str, error: Exception) -> dict:
         result["clauses"] = []
     elif name == "compliance_checker":
         result.update(findings=[], risk_score=None, risk_score_scale=None, law_ref=[])
+    elif name == "completeness_auditor":
+        result.update(items=[], missing_labels=[], total_items=0, present_count=0, missing_count=0)
+    elif name == "stance_auditor":
+        result.update(focused_findings=[], asymmetry_alerts=[], high_priority_count=0)
     else:
         result["markdown"] = None
     update = {RESULT_KEYS[name]: result, "events": [name],
@@ -152,7 +163,7 @@ def _source_override_label(state: AgentState) -> str:
 def configured_orchestration() -> str:
     plan = os.environ.get(ORCHESTRATION_ENV, "").strip().lower() or "sequential"
     if plan not in ORCHESTRATIONS:
-        raise ValueError(f"{ORCHESTRATION_ENV} 必须为 sequential 或 parallel。")
+        raise ValueError(f"{ORCHESTRATION_ENV} 必须为 sequential、parallel 或 multi_specialist。")
     return plan
 
 
@@ -207,6 +218,10 @@ def _parallel_supervisor(_state: AgentState) -> dict:
     return _initial_rule_state("parallel")
 
 
+def _multi_specialist_supervisor(_state: AgentState) -> dict:
+    return _initial_rule_state("multi_specialist")
+
+
 def _scenario_router(state: AgentState) -> dict:
     started = time.perf_counter()
     began_at = datetime.now(timezone.utc).isoformat()
@@ -215,6 +230,234 @@ def _scenario_router(state: AgentState) -> dict:
     update["timings"] = [{"stage": "scenario_router", "started_at_utc": began_at,
                           "elapsed_seconds": round(time.perf_counter() - started, 6)}]
     return update
+
+
+_SPECIALIST_ROLES = (
+    ("clause_extractor", "条款结构化抽取"),
+    ("scenario_router", "合同场景路由与视角选择"),
+    ("completeness_auditor", "必备条款缺失核查"),
+    ("compliance_checker", "红线规则校验与法规检索"),
+    ("stance_auditor", "我方立场聚焦与对等性分析"),
+    ("report_generator", "溯源证据报告汇总"),
+)
+
+
+def build_collaboration_summary(state: dict, extra_timings: list[dict] | None = None,
+                                extra_errors: list[dict] | None = None) -> dict:
+    """汇总多 Agent 并行调度、容错隔离与交叉印证产出。"""
+    timings = list(state.get("timings") or []) + list(extra_timings or [])
+    timing_map: dict[str, dict] = {}
+    for row in timings:
+        stage = row.get("stage")
+        if stage:
+            timing_map[stage] = row
+    extraction = state.get("extraction_result") or {}
+    compliance = state.get("compliance_result") or {}
+    completeness = state.get("completeness_result") or {}
+    stance = state.get("stance_result") or {}
+    report = state.get("report_result") or {}
+    findings = compliance.get("findings") or []
+    rule_hit_count = sum(1 for item in findings if item.get("matched_rules"))
+    specialists: list[dict] = []
+    for stage, role in _SPECIALIST_ROLES:
+        t_info = timing_map.get(stage, {})
+        elapsed_ms = round(float(t_info.get("elapsed_seconds", 0.0)) * 1000.0, 2) if t_info else None
+        attempts = t_info.get("attempts")
+        if stage == "clause_extractor":
+            status = extraction.get("status") or ("success" if state.get("clauses") else "pending")
+            summary_text = f"切分 {len(extraction.get('clauses') or [])} 个条款"
+        elif stage == "scenario_router":
+            status = "error" if state.get("scenario_method") == "classification_error" else (
+                "success" if state.get("scenario") else "inline"
+            )
+            summary_text = f"识别场景「{state.get('scenario') or '通用'}」（{state.get('scenario_method') or '内联路由'}）"
+        elif stage == "completeness_auditor":
+            status = completeness.get("status") or "pending"
+            summary_text = completeness.get("summary") or "未执行完备性核查"
+        elif stage == "compliance_checker":
+            status = compliance.get("status") or "pending"
+            summary_text = f"核验 {len(findings)} 段，命中红线 {rule_hit_count} 段"
+        elif stage == "stance_auditor":
+            status = stance.get("status") or "pending"
+            summary_text = stance.get("summary") or "未执行立场分析"
+        else:
+            status = report.get("status") or "pending"
+            summary_text = "已生成溯源证据报告" if report.get("markdown") else "未生成报告"
+        specialists.append({
+            "stage": stage,
+            "role": role,
+            "status": status,
+            "elapsed_ms": elapsed_ms,
+            "attempts": attempts,
+            "summary": summary_text,
+        })
+    errors = list(state.get("errors") or []) + list(extra_errors or [])
+    custom_res = state.get("custom_rules_result")
+    if isinstance(custom_res, dict):
+        ct = timing_map.get("custom_rules", {})
+        specialists.append({
+            "stage": "custom_rules",
+            "role": "自定义红线扫描",
+            "status": custom_res.get("status") or "skipped",
+            "elapsed_ms": round(float(ct.get("elapsed_seconds", 0.0)) * 1000.0, 2) if ct else None,
+            "attempts": ct.get("attempts"),
+            "summary": custom_res.get("summary") or "未配置自定义红线",
+        })
+    critic_res = state.get("critic_result")
+    if isinstance(critic_res, dict):
+        crt = timing_map.get("critic_auditor", {})
+        specialists.append({
+            "stage": "critic_auditor",
+            "role": "质检反思与冲突核验",
+            "status": critic_res.get("status") or "skipped",
+            "elapsed_ms": round(float(crt.get("elapsed_seconds", 0.0)) * 1000.0, 2) if crt else None,
+            "attempts": crt.get("attempts"),
+            "summary": critic_res.get("summary") or "未执行质检核验",
+        })
+    missing_count = int(completeness.get("missing_count") or 0)
+    high_priority = int(stance.get("high_priority_count") or 0)
+    asymmetry_count = len(stance.get("asymmetry_alerts") or [])
+    custom_hit_count = int((custom_res or {}).get("matched_count") or 0)
+    critic_flag_count = len((critic_res or {}).get("flags") or [])
+    orchestration = str(state.get("orchestration") or "sequential")
+    cross_check = {
+        "extracted_clauses": len(extraction.get("clauses") or []),
+        "rule_hit_clauses": rule_hit_count,
+        "missing_essential_clauses": missing_count,
+        "direct_stance_risks": high_priority,
+        "asymmetry_alerts": asymmetry_count,
+        "custom_rule_hits": custom_hit_count,
+        "critic_flags": critic_flag_count,
+        "isolated_stage_errors": len(errors),
+    }
+    advantages = [
+        f"职责拆解：{len(specialists)} 类专职节点分担切分、场景路由、缺失排查、规则/RAG 校验、立场聚焦、红线复核与汇总，状态互不串写。",
+        f"真并行与容错：条款抽取、场景路由与必备条款缺失排查可独立并发，单节点异常由 _guard 退回显式降级而不崩溃整单（本单异常节点 {len(errors)} 个）。",
+        f"交叉印证：规则红线命中 {rule_hit_count} 处之外，完备性专家检出漏项 {missing_count} 项、立场专家聚焦直指我方风险 {high_priority} 项及失衡提示 {asymmetry_count} 项（自定义红线命中 {custom_hit_count} 项，质检分歧 {critic_flag_count} 项）。",
+    ]
+    return {
+        "orchestration": orchestration,
+        "parallel_branches": ["clause_extractor", "scenario_router", "completeness_auditor"] if orchestration == "multi_specialist" else (
+            ["clause_extractor", "scenario_router"] if orchestration == "parallel" else []
+        ),
+        "specialists": specialists,
+        "cross_check": cross_check,
+        "advantages": advantages,
+    }
+
+
+def _run_isolated_post_stage(name: str, fn: Callable[[dict], dict], state_view: dict) -> tuple[dict, list[dict], list[dict]]:
+    """使用 monotonic 计时执行图外补全节点，避免干扰外层对 time.perf_counter 的单元测试桩。"""
+    started = time.monotonic()
+    began_at = datetime.now(timezone.utc).isoformat()
+    try:
+        update = fn(state_view)
+        errors: list[dict] = []
+    except Exception as error:
+        if name in RESULT_KEYS:
+            update = _error_update(name, error)
+            errors = list(update.get("errors") or [])
+        else:
+            message = str(error)
+            errors = [{"stage": name, "error_type": type(error).__name__, "message": message}]
+            update = {"errors": errors, "status": "error", "message": message}
+    timings = [{
+        "stage": name,
+        "started_at_utc": began_at,
+        "elapsed_seconds": round(max(0.0, time.monotonic() - started), 6),
+        "attempts": 1,
+    }]
+    return update, timings, errors
+
+
+def run_specialist_collaboration(
+    raw_result: dict,
+    *,
+    stance: str = "neutral",
+    custom_rules: list[dict] | None = None,
+    llm_result: dict | None = None,
+) -> dict:
+    """在保留原始 rule_result 契约不变的前提下，运行并补充完备性、立场、自定义红线、质检与交叉仲裁结果。"""
+    from src.agents.critic_auditor import build_arbitration_matrix, critique_review
+    from src.services.custom_rules import evaluate_custom_rules
+
+    normalized_stance = normalize_stance(stance)
+    state_view = dict(raw_result)
+    state_view["stance"] = normalized_stance
+    if llm_result is not None:
+        state_view["llm_result"] = llm_result
+    extra_timings: list[dict] = []
+    extra_errors: list[dict] = []
+
+    completeness = raw_result.get("completeness_result")
+    if not isinstance(completeness, dict):
+        comp_update, t_list, e_list = _run_isolated_post_stage("completeness_auditor", completeness_auditor, state_view)
+        completeness = comp_update["completeness_result"]
+        state_view["completeness_result"] = completeness
+        extra_timings.extend(t_list)
+        extra_errors.extend(e_list)
+
+    stance_res = raw_result.get("stance_result")
+    if not isinstance(stance_res, dict) or stance_res.get("stance") != normalized_stance:
+        stance_update, t_list, e_list = _run_isolated_post_stage("stance_auditor", stance_auditor, state_view)
+        stance_res = stance_update["stance_result"]
+        state_view["stance_result"] = stance_res
+        extra_timings.extend(t_list)
+        extra_errors.extend(e_list)
+
+    template_blank = ((raw_result.get("extraction_result") or {}).get("template_blank") or {}).get("is_mostly_blank")
+    if template_blank:
+        custom_res = {"status": "skipped", "total_rules": len(custom_rules or []), "matched_count": 0,
+                      "matches": [], "summary": "空白模板，跳过自定义红线检查。"}
+    else:
+        custom_res, t_list, e_list = _run_isolated_post_stage(
+            "custom_rules",
+            lambda s: evaluate_custom_rules(str(s.get("text") or ""), custom_rules or []),
+            state_view,
+        )
+        if custom_res.get("status") == "error":
+            custom_res = {"status": "error", "total_rules": len(custom_rules or []), "matched_count": 0,
+                          "matches": [], "summary": f"自定义红线执行异常：{custom_res.get('message', '')}"}
+        extra_timings.extend(t_list)
+        extra_errors.extend(e_list)
+    state_view["custom_rules_result"] = custom_res
+
+    critic_res, t_list, e_list = _run_isolated_post_stage(
+        "critic_auditor",
+        lambda s: critique_review(s),
+        state_view,
+    )
+    if critic_res.get("status") == "error" and "quality_verdict" not in critic_res:
+        critic_res = {"status": "error", "checked_count": 0, "flags": [], "quality_verdict": "存在分歧需人工裁决",
+                      "summary": f"质检反思执行异常：{critic_res.get('message', '')}", "message": critic_res.get("message", "")}
+    extra_timings.extend(t_list)
+    extra_errors.extend(e_list)
+    state_view["critic_result"] = critic_res
+
+    arbitration = build_arbitration_matrix({
+        "rule_result": raw_result,
+        "completeness_result": completeness,
+        "stance_result": stance_res,
+        "custom_rules_result": custom_res,
+        "critic_result": critic_res,
+        "llm_result": llm_result or {},
+    })
+    state_view["arbitration_matrix"] = arbitration
+
+    summary = build_collaboration_summary(
+        state_view,
+        extra_timings=extra_timings,
+        extra_errors=extra_errors,
+    )
+    return {
+        "stance": normalized_stance,
+        "completeness_result": completeness,
+        "stance_result": stance_res,
+        "custom_rules_result": custom_res,
+        "critic_result": critic_res,
+        "arbitration_matrix": arbitration,
+        "collaboration_summary": summary,
+    }
 
 
 def aggregate(state: AgentState) -> dict:
@@ -237,6 +480,9 @@ def aggregate(state: AgentState) -> dict:
         update["compliance_result"] = {**compliance, "status": "error", "risk_score": None,
                                        "message": "条款校验覆盖不完整。"}
         update["review_summary"]["compliance_status"] = "error"
+    if "completeness_result" in state or "stance_result" in state:
+        merged = {**state, **update}
+        update["collaboration_summary"] = build_collaboration_summary(merged)
     return update
 
 
@@ -255,9 +501,12 @@ def build_graph(mode: str = "offline_stub", *, orchestration: str = "sequential"
     if orchestration not in ORCHESTRATIONS:
         raise ValueError("Unsupported rule orchestration: " + orchestration)
     parallel = mode == "rule_based" and orchestration == "parallel"
+    multi_specialist = mode == "rule_based" and orchestration == "multi_specialist"
     supervisor_node = supervisor if mode == "offline_stub" else _real_supervisor
     if parallel:
         supervisor_node = _parallel_supervisor
+    elif multi_specialist:
+        supervisor_node = _multi_specialist_supervisor
     builder = StateGraph(AgentState)
     builder.add_node("supervisor", supervisor_node)
     builder.add_edge(START, "supervisor")
@@ -272,13 +521,23 @@ def build_graph(mode: str = "offline_stub", *, orchestration: str = "sequential"
         builder.add_node("aggregate", aggregate)
         builder.add_node("finalize", finalize)
         builder.add_edge("supervisor", "clause_extractor")
-        if parallel:
+        if multi_specialist:
+            builder.add_node("scenario_router", _scenario_router)
+            builder.add_node("completeness_auditor", _guard("completeness_auditor", completeness_auditor))
+            builder.add_node("stance_auditor", _guard("stance_auditor", stance_auditor))
+            builder.add_edge("supervisor", "scenario_router")
+            builder.add_edge("supervisor", "completeness_auditor")
+            builder.add_edge(["clause_extractor", "scenario_router"], "compliance_checker")
+            builder.add_edge(["compliance_checker", "completeness_auditor"], "stance_auditor")
+            order = ["stance_auditor", "aggregate", "report_generator", "finalize", END]
+        elif parallel:
             builder.add_node("scenario_router", _scenario_router)
             builder.add_edge("supervisor", "scenario_router")
             builder.add_edge(["clause_extractor", "scenario_router"], "compliance_checker")
+            order = ["compliance_checker", "aggregate", "report_generator", "finalize", END]
         else:
             builder.add_edge("clause_extractor", "compliance_checker")
-        order = ["compliance_checker", "aggregate", "report_generator", "finalize", END]
+            order = ["compliance_checker", "aggregate", "report_generator", "finalize", END]
         for previous, following in zip(order, order[1:]):
             builder.add_edge(previous, following)
     return builder.compile()
