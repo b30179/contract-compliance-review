@@ -240,16 +240,28 @@ class Repository:
             statement = statement.where(Contract.created_at_utc < date_to + "T99")
         statement = statement.order_by(Contract.updated_at_utc.desc())
         with self.db.session() as session:
-            if with_latest_scenario or scenario:
-                # 资料库仅投影最新审查的场景标量，不读取或返回审查全文。
-                scenario_value = Review.result_json["rule_result"]["scenario"].as_string()
-                latest_scenario = (select(scenario_value).where(Review.contract_id == Contract.id)
-                                   .order_by(Review.review_sequence.desc()).limit(1).correlate(Contract).scalar_subquery())
-                if scenario:
-                    statement = statement.where(latest_scenario == scenario)
-                return [{**self._contract_dict(session, row), "latest_review_scenario": label or None}
-                        for row, label in session.execute(statement.add_columns(latest_scenario))]
-            return [self._contract_dict(session, row) for row in session.scalars(statement)]
+            contracts = list(session.scalars(statement))
+            if not (with_latest_scenario or scenario):
+                return [self._contract_dict(session, row) for row in contracts]
+            # 先完成元字段排序再按主键读取最新审查的场景标量，避免 MySQL 排序与 JSON 子查询混用触发 1038。
+            scenario_value = Review.result_json["rule_result"]["scenario"].as_string()
+            items = []
+            for row in contracts:
+                latest_review_id = session.scalar(
+                    select(Review.id)
+                    .where(Review.contract_id == row.id)
+                    .order_by(Review.review_sequence.desc())
+                    .limit(1)
+                )
+                label = (
+                    session.scalar(select(scenario_value).where(Review.id == latest_review_id))
+                    if latest_review_id
+                    else None
+                )
+                if scenario and label != scenario:
+                    continue
+                items.append({**self._contract_dict(session, row), "latest_review_scenario": label or None})
+            return items
 
     def get(self, contract_id, principal, *, include_archived=False):
         with self.db.session() as session:
@@ -735,21 +747,32 @@ class Repository:
             return None
 
     def list_notifications(self, principal):
-        # 按通知的修订号取审计快照，历史日期缺失时保留未知。
-        snapshot = (select(ObligationAudit.after_json)
-                    .where(ObligationAudit.obligation_id == Notification.obligation_id,
-                           ObligationAudit.revision == Notification.revision)
-                    .order_by(ObligationAudit.id.desc()).limit(1).correlate(Notification).scalar_subquery())
-        statement = self.scope(select(Notification, Obligation, Contract, snapshot)
+        # 按通知的修订号取审计快照，历史日期缺失时保留未知；先排序再按主键取 JSON 快照，避免 MySQL 1038 溢出。
+        statement = self.scope(select(Notification, Obligation, Contract)
             .join(Obligation, Notification.obligation_id == Obligation.id)
             .join(Contract, Obligation.contract_id == Contract.id), principal)
         with self.db.session() as session:
-            return [{"id": notice.id, "obligation_id": notice.obligation_id,
-                "contract_id": contract.id, "contract_title": contract.title,
-                "revision": notice.revision, "threshold": notice.threshold,
-                "threshold_days": "已逾期（持久值-1）" if notice.threshold == -1 else notice.threshold,
-                "channel": notice.channel, "status": notice.status, "message": notice.message,
-                "due_date": self._notification_due_date(notice, obligation, snapshot),
-                "created_at_utc": notice.created_at_utc}
-                for notice, obligation, contract, snapshot in
-                session.execute(statement.order_by(Notification.created_at_utc.desc()))]
+            rows = list(session.execute(statement.order_by(Notification.created_at_utc.desc())))
+            items = []
+            for notice, obligation, contract in rows:
+                snapshot = None
+                if notice.revision != obligation.revision:
+                    audit_id = session.scalar(
+                        select(ObligationAudit.id)
+                        .where(ObligationAudit.obligation_id == notice.obligation_id,
+                               ObligationAudit.revision == notice.revision)
+                        .order_by(ObligationAudit.id.desc())
+                        .limit(1)
+                    )
+                    if audit_id is not None:
+                        snapshot = session.scalar(
+                            select(ObligationAudit.after_json).where(ObligationAudit.id == audit_id)
+                        )
+                items.append({"id": notice.id, "obligation_id": notice.obligation_id,
+                    "contract_id": contract.id, "contract_title": contract.title,
+                    "revision": notice.revision, "threshold": notice.threshold,
+                    "threshold_days": "已逾期（持久值-1）" if notice.threshold == -1 else notice.threshold,
+                    "channel": notice.channel, "status": notice.status, "message": notice.message,
+                    "due_date": self._notification_due_date(notice, obligation, snapshot),
+                    "created_at_utc": notice.created_at_utc})
+            return items

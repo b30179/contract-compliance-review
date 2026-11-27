@@ -1,0 +1,93 @@
+{
+  "round": "W79",
+  "date": "2026-11-27",
+  "branch": "main",
+  "baseline_commit": "6c6e94a",
+  "owner": "Codex",
+  "scope": [
+    "在独占隔离 MySQL 9.5 + 120 条法规 Chroma 索引 + 真实 Uvicorn + 真实线上 DeepSeek + 真实 Edge 下执行十大场景全链路真机验收",
+    "排查并根治 src/persistence/repository.py 在含大体积 result_json 排序查询时触发 MySQL 9.5 Error 1038 Out of sort memory 的真实产品缺陷",
+    "新增 tests/test_w79_mysql_sort_buffer_fix.py 专项回归测试并复测 10/10 场景全过与视觉截图核验通过"
+  ],
+  "files": [
+    {
+      "path": "src/persistence/repository.py",
+      "bytes": 48158,
+      "sha256": "ce0a4b30d8aa4d9c36c12b7039856fc554ca07bf021aed0d4d2c7bca2ec68837"
+    },
+    {
+      "path": "tests/test_w79_mysql_sort_buffer_fix.py",
+      "bytes": 4701,
+      "sha256": "1b1da20fafd96562e9266a482335cc0d47d8ee0873b6eb8e09a1bf38819b1d9f"
+    },
+    {
+      "path": "scripts/w79_full_system_acceptance.py",
+      "bytes": 48252,
+      "sha256": "3e12c3103f8990dd980fc69ae1596dee176d107dbed3930b285db9916160b28c"
+    }
+  ],
+  "acceptance_evidence": "docs/reports/evidence/W79/acceptance.json",
+  "acceptance_summary": {
+    "all_passed": true,
+    "elapsed_seconds": 132.84,
+    "temp_dir_cleaned": true,
+    "mysql_port_isolated": 4630,
+    "app_port": 4912,
+    "seeded_laws": 120,
+    "real_deepseek_calls": 6,
+    "browser_pages": 9,
+    "browser_console_errors": 0,
+    "browser_page_errors": 0,
+    "browser_horizontal_overflow": false
+  },
+  "regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "test_file_count": 161,
+    "before_w78": {
+      "passed": 1648,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after_w79": {
+      "passed": 1650,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 606.49
+    }
+  },
+  "guards": {
+    "official_3306_touched": false,
+    "formal_index_touched": false,
+    "dotenv_modified": false,
+    "protected_files_modified": []
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "status": "PASS",
+      "strict_admission": "PASS",
+      "in_scope_hits": 6,
+      "in_scope_misses": 0,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "new_controls": 18
+    },
+    "w13_verify_numbers": {
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "package_release_dry_run": {
+      "exit_code": 0,
+      "school_mb": 35.1,
+      "school_files": 298,
+      "school_pass": true,
+      "defense_mb": 35.1,
+      "defense_files": 298,
+      "defense_pass": true,
+      "github_mb": 870.1,
+      "github_files": 5708,
+      "github_over_500mb_limit": true
+    }
+  }
+}
