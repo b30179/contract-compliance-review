@@ -17,12 +17,16 @@ from src.ui.account_bar import account_link
 from src.ui.layout import design_shell
 from src.ui.navigation import LIBRARY_PATH, NAVIGATION
 from src.ui.ocr_tables import ocr_tables_html
-from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory, render_original
+from src.ui.advisory import ADVISORY_ACTIONS_JS, ORIGINAL_POSITION_JS, render_advisory
+from src.ui.pdf_evidence import page_ranges, pages_for_span, render_pdf_evidence
+from src.ui.finding_review import finding_evidence_query, finding_review_download, mount_finding_review
+from src.services.finding_review_report import render_review_items, review_progress
 from src.agents.risk_state import (
     TEMPLATE_BLANK_NOTICE_TITLE, review_risk_score_state, risk_score_state_label, risk_score_state_note,
 )
+from src.agents.rule_basis import finding_basis
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
-from src.agents.scenario import allowed_scenario_labels
+from src.agents.scenario import SCENARIO_UNRESOLVED, allowed_scenario_labels
 from src.services.review_history import same_content_message
 from src.version_diff.service import ComparisonInputError
 
@@ -235,24 +239,30 @@ def utc_time(value: Any) -> str:
             + stamp.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M") + '</time>')
 
 
-def contract_table(data: dict, *, filtered=False) -> str:
+def contract_table(data: dict, *, filtered=False, archived=False) -> str:
     rows = data.get("items", data.get("contracts", []))
     if not rows:
         if (data.get("db_status") or {}).get("status") != "ready":
             return empty("合同资料暂不可读", data.get("message") or "请核对数据库状态后刷新。")
+        if archived:
+            return empty("暂无已归档合同", "归档后可在这里查阅历史审查。")
         return (empty("未返回合同记录", "请核对筛选条件和上方状态。") if filtered
                 else empty("暂无入库合同", "上传并审查后，可以从此处继续查看报告。", upload=True))
     cells = []
     for item in rows:
         latest = item.get("latest_review_id")
+        link = (LIBRARY_PATH + "?" + urlencode({"tab": "archive", "review_id": latest})
+                if archived else report_link(latest)) if latest else None
         cells.append([
             '<strong>' + text(item.get("title")) + '</strong><div class="table-id">' + text(item.get("id")) + '</div>',
             text(item.get("contract_type")),
-            utc_time(item.get("created_at_utc")),
+            text(item.get("latest_review_scenario") or "未记录"),
+            utc_time(item.get("archived_at_utc" if archived else "created_at_utc")),
             '<span class="numeric">' + text(item.get("review_count")) + '</span>',
-            ('<a class="od-inline-link" href="' + text(report_link(latest)) + '">查看报告</a>') if latest else '—',
+            ('<a class="od-inline-link" href="' + text(link) + '">查看报告</a>') if link else '—',
         ])
-    return _table_markup(["合同名称／标识", "类型", "创建时间（UTC）", "审查次数", "操作"], cells,
+    date_label = "归档时间（UTC）" if archived else "创建时间（UTC）"
+    return _table_markup(["合同名称／标识", "归档类型", "最新审查场景", date_label, "审查次数", "操作"], cells,
                          message="暂无入库合同。", kind="contract")
 
 
@@ -288,20 +298,20 @@ def comparable_contracts(data: dict) -> dict[str, tuple[str, list[tuple[str, str
     return groups
 
 
-def due_date_fields(candidate: dict) -> tuple[str, str, str]:
-    """Only prefill a single evidenced date; unknown results clear stale fields."""
+def due_date_fields(candidate: dict) -> tuple[str, str]:
+    """只预填日期和依据，由用户填写具体履约事项。"""
     due = candidate.get("due_date")
     if candidate.get("status") != "extracted" or not due:
-        return "", "", ""
+        return "", ""
     evidence = [row for row in candidate.get("candidates", []) if row.get("due_date") == due]
     if not evidence:
-        return "", "", ""
+        return "", ""
     row = evidence[0]
     note = ("正文抽取候选，保存前须由用户核验确认；审查ID=" + str(candidate.get("review_id"))
             + "；输入SHA256=" + str(candidate.get("input_sha256"))
             + "；原文偏移=" + str(row["start_offset"]) + ":" + str(row["end_offset"])
             + "；原文=" + row["evidence"])
-    return "合同正文明确期限（抽取候选，待人工确认）", str(due), note
+    return str(due), note
 
 
 def review_page_link(page: str, review_id: str) -> str:
@@ -310,6 +320,68 @@ def review_page_link(page: str, review_id: str) -> str:
 
 def report_link(review_id: str) -> str:
     return review_page_link("report", review_id)
+
+
+def priority_review_panel(result: dict, review_rows=None) -> str:
+    """优先展示已保存的高、中级规则信号，并核验原文定位。"""
+    original = result.get("rule_result") or {}
+    displayed = result.get("display_rule_result") or original
+    findings = (displayed.get("compliance_result") or {}).get("findings") or []
+    clauses = (original.get("extraction_result") or {}).get("clauses") or original.get("clauses") or []
+    source = original.get("text") or ""
+    pages = page_ranges(original)
+    selected = [finding for level in ("高", "中") for finding in findings if finding.get("risk_level") == level]
+    html = ('<h2>优先复核条款</h2><p class="source-note">审查场景：'
+            + text(original.get("scenario") or "未记录") + " · "
+            + text(result.get("filename") or "文件名未记录") + "</p>")
+    if review_rows is not None:
+        html += review_progress(review_rows)
+    score_state, _ = review_risk_score_state(result)
+    if score_state in {"template_blank", "incomplete", "no_clause"}:
+        html += notice(risk_score_state_note(score_state))
+    if not selected:
+        return html + '<p class="source-note">当前没有高、中级规则信号可展示。未判定条款仍需核对。</p>'
+    cards = []
+    for finding in selected[:3]:
+        index = finding.get("clause_index")
+        has_index = type(index) is int and index >= 0
+        title = (f"条款 {index + 1} · " if has_index else "") + str(finding.get("clause_type") or "类目未记录")
+        excerpt = str(finding.get("text") or "")
+        basis = finding_basis(finding)
+        categories = "、".join(dict.fromkeys(row["category"] for row in basis["rules"])) or basis["category"]
+        links = ""
+        review_badge = ""
+        if result.get("review_id"):
+            href = review_page_link("review", result["review_id"])
+            label = "打开合同原文"
+            if has_index and index < len(clauses):
+                clause = clauses[index]
+                start, end = clause.get("start_offset"), clause.get("end_offset")
+                if (type(start) is int and type(end) is int and 0 <= start < end <= len(source)
+                        and source[start:end] == clause.get("text") == excerpt):
+                    href += "&" + urlencode({"clause_index": index, "evidence_start": start, "evidence_end": end})
+                    label = "定位该条款原文"
+                    linked_pages = pages_for_span(pages, start, end)
+                    if linked_pages:
+                        location = f"第 {linked_pages[0]} 页" if len(linked_pages) == 1 else f"第 {linked_pages[0]}–{linked_pages[-1]} 页"
+                        label = "核对原页 · " + location
+            links = workspace_action(href, label)
+            matches = [row for row in review_rows or [] if row["origin"] == "rule"
+                       and row["clause_index"] == index and row["text"] == excerpt] if has_index else []
+            if len(matches) == 1:
+                item = matches[0]
+                done = item["status"] == "reviewed"
+                review_badge = '<span class="tag">' + ("已复核" if done else "待复核") + '</span> '
+                review_href = report_link(result["review_id"]) + "&" + urlencode({
+                    "tab": "finding-review", "finding_id": item["finding_id"],
+                })
+                links = workspace_action(review_href, "查看人工意见" if done else "核对并复核", primary=True) + links
+        cards.append('<li><h3>' + risk_badge(finding["risk_level"], finding["risk_level"] + "级规则信号")
+                     + ' ' + review_badge + text(title) + '</h3><p>' + text(excerpt[:140] + ("…" if len(excerpt) > 140 else ""))
+                     + '</p><p class="source-note">判定依据：' + text(categories) + '</p>'
+                     + '<div class="od-actions">' + links + '</div></li>')
+    return (html + f'<p class="source-note">显示 {len(cards)} / {len(selected)} 条高、中级规则信号。完整条款见下方规则信号。</p>'
+            + '<ul class="od-priority-list">' + "".join(cards) + '</ul>')
 
 
 def claim_link(review_id=None) -> str:
@@ -371,6 +443,9 @@ def save_obligation_from_form(facade, request, contract_id, description, due_dat
     """A late extraction response must not attach contract A's date to contract B."""
     if candidate and candidate.get("contract_id") != contract_id:
         raise gr.Error("日期候选来自另一份合同，请重新抽取或切换合同清空候选后人工录入。")
+    if not contract_id or not all(isinstance(value, str) and value.strip()
+                                  for value in (description, due_date, source_note)):
+        raise gr.Error("请选择合同并填写履约事项、真实到期日期与日期依据。")
     return _invoke(facade, "add_obligation", request, contract_id, description, due_date, source_note)
 
 
@@ -491,8 +566,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     gr.Markdown("## 审查设置\n支持 TXT、DOCX、PDF；单份不超过 5 MiB。")
                     upload = gr.File(label="选择合同文件", file_types=[".txt", ".docx", ".pdf"], type="filepath",
                                      height=130, elem_id="workspace-contract-file")
-                    with gr.Row(elem_classes="od-grid-2"):
-                        mode = gr.Dropdown(label="审查模式", choices=[("仅离线规则", "rule_based"), ("自动：有授权时追加模型建议", "auto")], value="rule_based", elem_id="workspace-review-mode")
+                    mode = gr.Dropdown(label="审查模式", choices=[("仅离线规则", "rule_based"), ("自动：有授权时追加模型建议", "auto")], value="rule_based", elem_id="workspace-review-mode")
+                    with gr.Accordion("关联已有合同版本（可选）", open=False, elem_id="upload-version-options"):
                         contract_id = gr.Dropdown(label="保存为已有合同的新版本（可选）", choices=[], value=None,
                                                   elem_id="upload-contract-id")
                     scenario = gr.Dropdown(
@@ -546,22 +621,21 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
     pages[PAGE_PATHS["upload"]] = page
 
     with _blocks("审查原文") as page:
-        with design_shell("review", "审查原文与状态", "核对实际提取的合同文字、执行状态和规则信号。直接进入本页时显示当前身份的最近一次审查。"):
+        with design_shell("review", "审查原文与状态", "核对原页、抽取文字和规则信号。直接进入本页时显示当前身份的最近一次审查。"):
             _index_status(facade, page, "review")
             with gr.Row(elem_classes="od-compact-actions"):
                 refresh = gr.Button("刷新当前审查", size="sm", scale=0, elem_id="review-refresh")
-            with gr.Row(elem_classes="od-review-grid"):
+            with gr.Column(elem_classes="od-panel", min_width=0):
+                gr.Markdown("## 合同原文")
+                document = gr.HTML(pending(), elem_id="review-document", elem_classes="od-html",
+                                   js_on_load=ORIGINAL_POSITION_JS)
+            with gr.Row(elem_classes="od-grid-2"):
                 with gr.Column(elem_classes="od-panel", min_width=0):
-                    gr.Markdown("## 合同原文")
-                    document = gr.HTML(pending(), elem_id="review-document", elem_classes="od-html",
-                                       js_on_load=ORIGINAL_POSITION_JS)
-                with gr.Column(min_width=0, elem_classes="od-side-stack"):
-                    with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 执行状态")
-                        state = gr.HTML(pending(), elem_id="review-current-state", elem_classes="od-html")
-                    with gr.Column(elem_classes="od-panel"):
-                        gr.Markdown("## 规则风险信号\n未命中不等于无风险，候选法规不等于法律适用结论。")
-                        findings = gr.HTML(pending(), elem_id="review-current-findings", elem_classes="od-html")
+                    gr.Markdown("## 执行状态")
+                    state = gr.HTML(pending(), elem_id="review-current-state", elem_classes="od-html")
+                with gr.Column(elem_classes="od-panel", min_width=0):
+                    gr.Markdown("## 规则风险信号\n未命中不等于无风险，候选法规不等于法律适用结论。")
+                    findings = gr.HTML(pending(), elem_id="review-current-findings", elem_classes="od-html")
             with gr.Accordion("本次实际返回边界", open=False):
                 raw = gr.JSON(value={})
 
@@ -577,8 +651,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return waiting, notice(message), notice("当前没有已读取的规则信号。"), {}
                 view = report_view(result)
                 rule = result.get("rule_result") or {}
-                content = (template_blank_notice(result) + ocr_tables_html(rule) + render_original(result, request.query_params or {})
-                           + review_actions(view.review_id, (("report", "打开本次报告"), ("collaboration", "查看协作结果"))))
+                content = (template_blank_notice(result)
+                           + render_pdf_evidence(result, request.query_params or {}, PAGE_PATHS["review"])
+                           + review_actions(view.review_id, (("report", "打开本次报告"), ("collaboration", "查看协作结果")))
+                           + ocr_tables_html(rule))
                 phases = (("条款抽取", "extraction_result"), ("合规校验", "compliance_result"), ("报告生成", "report_result"))
                 states = table(["阶段", "状态"], [[label, (rule.get(key) or {}).get("status")] for label, key in phases],
                                kind="risk")
@@ -637,9 +713,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             _index_status(facade, page, "report")
             with gr.Row(elem_classes="od-review-grid"):
                 with gr.Column(elem_classes="od-panel", min_width=0):
-                    gr.Markdown("## 本次审查")
-                    summary = gr.Markdown("正在读取当前身份可访问的审查结果。", elem_id="workspace-report-summary")
+                    priority = gr.HTML(pending(), elem_id="workspace-report-priority", elem_classes="od-html")
                     risk = gr.HTML(elem_classes="od-html")
+                    with gr.Accordion("运行详情与规则风险指数", open=False, elem_id="workspace-report-execution"):
+                        summary = gr.Markdown("正在读取当前身份可访问的审查结果。", elem_id="workspace-report-summary")
                     with gr.Row(elem_classes="od-toolbar"):
                         context_links = gr.HTML(elem_classes="od-html")
                         refresh = gr.Button("读取当前结果", size="sm", scale=0, elem_id="report-refresh")
@@ -650,7 +727,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                           elem_id="report-export-confirm")
                     export = gr.Button("准备报告下载", size="sm", interactive=False, elem_id="report-export")
                     download = gr.HTML(elem_id="workspace-report-download", elem_classes="od-html")
-            with gr.Tabs(elem_classes="od-tabs"):
+            with gr.Tabs(elem_classes="od-tabs") as report_tabs:
                 with gr.Tab("规则信号", id="signals"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
                         gr.Markdown("## 商务主题条款")
@@ -682,10 +759,13 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         raw_table = gr.HTML(pending(), elem_id="workspace-report-raw", elem_classes="od-html")
                         with gr.Accordion("原始规则 JSON", open=False):
                             raw = gr.JSON(value={})
-                from src.ui.finding_review import mount_finding_review
-                mount_finding_review(facade, _invoke, review_id)
+                prime_finding_review, finding_outputs = mount_finding_review(
+                    facade, _invoke, review_id, priority, priority_review_panel, PAGE_PATHS["review"],
+                )
 
             def load_report(request: gr.Request):
+                selected_tab = "finding-review" if request.query_params.get("tab") == "finding-review" else "signals"
+                tabs_update = gr.Tabs(selected=selected_tab)
                 try:
                     result = _current(facade, request)
                 except gr.Error as error:
@@ -694,14 +774,16 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return (text(message), waiting, {"status": "unavailable", "message": error.message},
                             "审查结果尚未取得。", waiting, "当前未取得模型调用记录。", render_advisory({}), "",
                             text(message), "", gr.Checkbox(value=False, interactive=False), "", "",
-                            gr.Button(interactive=False), "")
+                            gr.Button(interactive=False), "", waiting, tabs_update, *prime_finding_review(None, request)[1])
                 if not result:
                     title, message = _missing_review(facade)
                     waiting = empty(title, message, upload=title == "暂无当前审查结果")
                     return (message, waiting, {}, "审查结果尚未取得。", waiting,
                             "当前未取得模型调用记录。", render_advisory({}), "", message, "",
-                            gr.Checkbox(value=False, interactive=False), "", "", gr.Button(interactive=False), "")
+                            gr.Checkbox(value=False, interactive=False), "", "", gr.Button(interactive=False), "", waiting,
+                            tabs_update, *prime_finding_review(None, request)[1])
                 view, layer = report_view(result), report_layers(result)
+                review_rows, finding_values = prime_finding_review(result, request)
                 headers = ["条款", "类别", "原文", "规则信号", "命中规则", "复核意见", "判定依据"]
                 badges = ('<div class="od-risk-strip"><span>展示范围内</span>'
                           + ''.join(risk_badge(level, str(level) + " · " + str(count)) for level, count in view.risk_rows)
@@ -718,7 +800,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         view.review_id, gr.Checkbox(value=False, interactive=bool(view.review_id)), "", badges,
                         gr.Button(interactive=False), history_notice_html(result) + review_actions(view.review_id, (
                             ("review", "核对本次原文"), ("collaboration", "查看本次协作")), primary=False)
-                        + review_library_action(facade, request, view.review_id))
+                        + review_library_action(facade, request, view.review_id), priority_review_panel(result, review_rows),
+                        tabs_update, *finding_values)
 
             def export_report(selected_review, confirmed, request: gr.Request):
                 if not confirmed:
@@ -749,9 +832,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + payload + '">下载建议采纳台账（不计人工复核完成数）</a>')
 
             outputs = [summary, raw_table, raw, filtering, shown_table, llm_summary, suggestions, differences,
-                       markdown, review_id, confirm, download, risk, export, context_links]
-            page.load(load_report, None, outputs, api_name=False)
-            refresh.click(load_report, None, outputs, api_name=False)
+                       markdown, review_id, confirm, download, risk, export, context_links, priority, report_tabs, *finding_outputs]
+            page.load(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
+            refresh.click(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
             export.click(export_report, [review_id, confirm], download, api_name=False)
@@ -868,7 +951,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
     pages[PAGE_PATHS["analytics"]] = page
 
     with _blocks("合同资料库") as page:
-        with design_shell("auth-library", "合同资料库", "按标题、类型或日期查找合同，从列表直接打开最新审查报告。"):
+        with design_shell("auth-library", "合同资料库", "按标题、归档类型或最近审查场景查找合同。"):
             _index_status(facade, page, "auth-library")
             status = gr.HTML(elem_id="library-status", elem_classes="od-html")
             with gr.Tabs(elem_classes="od-tabs", elem_id="workspace-library-tabs") as tabs:
@@ -877,7 +960,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     with gr.Column(elem_classes="od-panel"):
                         with gr.Row(elem_classes="od-form-toolbar"):
                             query = gr.Textbox(label="标题或合同标识", elem_id="library-query")
-                            kind = gr.Textbox(label="合同类型（可选）", elem_id="library-type-filter")
+                            kind = gr.Textbox(label="归档类型（可选）", elem_id="library-type-filter")
+                            scenario = gr.Dropdown(label="最新审查场景",
+                                                   choices=[("全部场景", ""), *allowed_scenario_labels(), SCENARIO_UNRESOLVED],
+                                                   value="", elem_id="library-scenario-filter")
                             search = gr.Button("筛选／刷新资料库", variant="primary", size="md", scale=0, elem_id="library-search")
                         with gr.Accordion("按创建日期筛选", open=False):
                             with gr.Row(elem_classes="od-grid-2"):
@@ -895,9 +981,30 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                 confirm_export = gr.Checkbox(label="确认导出所选合同资料", value=False, elem_id="library-export-confirm")
                                 export = gr.Button("准备合同导出", size="sm", scale=0, elem_id="library-export")
                             with gr.Row(elem_classes="od-toolbar"):
-                                confirm_delete = gr.Checkbox(label="确认删除所选合同的业务归档（不删除原文件）", value=False, elem_id="library-delete-confirm")
-                                delete = gr.Button("删除所选归档", variant="stop", size="sm", scale=0, elem_id="library-delete")
+                                confirm_delete = gr.Checkbox(label="确认归档。原文件和历史保留，未完成事项停止生成新提醒。", value=False, elem_id="library-delete-confirm")
+                                delete = gr.Button("归档所选合同", size="sm", scale=0, elem_id="library-delete")
                             operation = gr.HTML(elem_id="library-operation", elem_classes="od-html")
+                with gr.Tab("已归档", id="archive") as archive_tab:
+                    with gr.Column(elem_classes="od-panel"):
+                        archive_refresh = gr.Button("刷新已归档列表", size="sm", scale=0)
+                        archive_rows = gr.HTML(pending(), elem_id="library-archive-rows")
+                        with gr.Row(elem_classes="od-form-toolbar"):
+                            archive_review = gr.Dropdown(label="历史审查记录", choices=[], value=None,
+                                                         elem_id="library-archive-review")
+                            archive_open = gr.Button("打开历史审查", size="sm", scale=0)
+                        archive_links = gr.HTML(elem_id="library-archive-downloads")
+                        with gr.Accordion("下载完整合同资料", open=False):
+                            archive_confirm = gr.Checkbox(label="确认导出所选历史审查所属的合同资料", value=False)
+                            archive_export = gr.Button("准备合同资料导出", size="sm", scale=0)
+                            archive_download = gr.HTML()
+                        with gr.Tabs() as archive_sections:
+                            with gr.Tab("审查报告", id="archive-report"):
+                                archive_report = gr.Markdown(sanitize_html=True, latex_delimiters=[],
+                                                             elem_id="library-archive-report")
+                            with gr.Tab("原文证据", id="archive-source"):
+                                archive_original = gr.HTML(elem_id="library-archive-original", js_on_load=ORIGINAL_POSITION_JS)
+                            with gr.Tab("人工复核记录", id="archive-findings"):
+                                archive_findings = gr.HTML(elem_id="library-archive-findings")
                 with gr.Tab("认领匿名记录", id="claim"):
                     with gr.Column(elem_classes="od-panel"):
                         gr.Markdown("## 认领本浏览器的匿名记录")
@@ -909,17 +1016,20 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         claim_result = gr.HTML(elem_id="library-claim-result", elem_classes="od-html")
 
             def load_library(request: gr.Request):
-                select_claim = request.query_params.get("tab") == "claim"
-                return (*filter_library("", "", "", "", request), gr.Tabs(selected="claim" if select_claim else "contracts"))
+                tab = request.query_params.get("tab")
+                return (*filter_library("", "", "", "", request),
+                        gr.Tabs(selected=tab if tab in {"claim", "archive"} else "contracts"))
 
-            def filter_library(q, selected_kind, date_from, date_to, request: gr.Request):
+            def filter_library(q, selected_kind, date_from, date_to, request: gr.Request, selected_scenario="",
+                               *, operation_message=""):
                 data = _invoke(facade, "library", request, query=q, contract_type=selected_kind,
-                               date_from=date_from, date_to=date_to)
+                               date_from=date_from, date_to=date_to, scenario=selected_scenario)
                 identity = data.get("identity") or {}
                 review_id = request.query_params.get("review_id")
                 return (database_notice(data),
-                        contract_table(data, filtered=any((q, selected_kind, date_from, date_to))),
-                        gr.Dropdown(choices=library_choices(data), value=None), False, False, "", "",
+                        contract_table(data, filtered=any((q, selected_kind, date_from, date_to, selected_scenario))),
+                        gr.Dropdown(choices=library_choices(data), value=None), False, False, "",
+                        notice(operation_message) if operation_message else "",
                         library_access(identity, review_id),
                         library_access(identity, review_id, claim=True), gr.Group(visible=identity.get("kind") == "user"))
 
@@ -931,14 +1041,19 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 review = item.get("latest_review_id")
                 html = details("真实合同元数据", item)
                 if review:
-                    html += '<a class="btn btn-primary" href="' + text(report_link(review)) + '">打开真实审查报告</a>'
+                    actions = workspace_action(report_link(review), "打开真实审查报告", primary=True)
+                    if (data.get("identity") or {}).get("kind") == "user":
+                        actions += workspace_action(report_link(review) + "&tab=finding-review", "打开人工复核")
+                    html += '<div class="od-actions">' + actions + '</div>'
                 return html
 
-            def delete_contract(contract, confirmed, request: gr.Request):
-                if not confirmed:
-                    raise gr.Error("请先勾选删除确认。")
+            def archive_contract(contract, confirmed, q, selected_kind, date_from, date_to, request: gr.Request,
+                                 selected_scenario=""):
+                if not contract or not confirmed:
+                    raise gr.Error("请选择合同并确认归档。")
                 data = _invoke(facade, "delete_contract", request, contract, confirmed=True)
-                return notice(data.get("message", "删除操作已完成，请刷新列表。")), False
+                return filter_library(q, selected_kind, date_from, date_to, request, selected_scenario,
+                                      operation_message=data["message"])
 
             def export_contract(contract, confirmed, request: gr.Request):
                 if not confirmed:
@@ -946,7 +1061,56 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 url = _invoke(facade, "export_link", request, contract, confirmed=True)
                 return protected_link(url, "下载当前合同资料")
 
-            def claim_records(confirmed, q, selected_kind, date_from, date_to, request: gr.Request):
+            def open_archived_review(identifier, request: gr.Request):
+                if not identifier:
+                    return "", "", "", "", False, "", gr.Tabs(selected="archive-report")
+                result = _invoke(facade, "archived_review", request, identifier)
+                path = "/api/review/" + quote(str(identifier), safe="")
+                downloads = (notice("已归档 · 历史审查，只读")
+                             + protected_link(path + "/report?archived=true", "下载 Markdown 报告")
+                             + protected_link(path + "/report.html?archived=true", "下载 HTML 报告"))
+                rule = result.get("rule_result") or {}
+                query = request.query_params if request.query_params.get("review_id") == identifier else {}
+                original = render_pdf_evidence(result, query, LIBRARY_PATH, archived=True) + ocr_tables_html(rule)
+
+                def evidence_link(item):
+                    offsets = finding_evidence_query(result, item)
+                    if offsets:
+                        return LIBRARY_PATH + "?" + urlencode({"tab": "archive", "review_id": identifier,
+                                                               "view": "source", **offsets})
+                    return None
+
+                try:
+                    items = _invoke(facade, "finding_reviews", request, identifier, archived=True)["items"]
+                except gr.Error as error:
+                    findings = notice(error.message)
+                else:
+                    findings = ('<h3>历史人工复核</h3>' + notice("已归档 · 只读。以下为本次审查保存的意见。")
+                                + finding_review_download(identifier, archived=True)
+                                + render_review_items(items, evidence_link=evidence_link))
+                section = "archive-report"
+                if query.get("pdf_page") or query.get("view") == "source":
+                    section = "archive-source"
+                elif query.get("view") == "findings":
+                    section = "archive-findings"
+                return (downloads, report_view(result).markdown or "暂无已保存的报告正文。", original, findings, False, "",
+                        gr.Tabs(selected=section))
+
+            def load_archive(request: gr.Request):
+                data = _invoke(facade, "library", request, archived=True)
+                choices = review_choices(data)
+                requested = request.query_params.get("review_id") if request.query_params.get("tab") == "archive" else None
+                selected_review = requested if any(value == requested for _, value in choices) else None
+                return (contract_table(data, archived=True), gr.Dropdown(choices=choices, value=selected_review),
+                        *open_archived_review(selected_review, request))
+
+            def export_archived_contract(identifier, confirmed, request: gr.Request):
+                if not identifier or not confirmed:
+                    raise gr.Error("请选择一项历史审查并确认导出。")
+                review = _invoke(facade, "archived_review", request, identifier)
+                return export_contract(review["db_contract_id"], confirmed, request)
+
+            def claim_records(confirmed, q, selected_kind, date_from, date_to, request: gr.Request, selected_scenario=""):
                 if not confirmed:
                     raise gr.Error("请先确认认领当前匿名记录。")
                 data = _invoke(facade, "claim", request)
@@ -960,18 +1124,28 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 if reviews and review_id:
                     actions += workspace_action(report_link(review_id), "返回刚才的报告")
                 result = '<div role="status">' + notice(message) + '<div class="od-actions">' + actions + '</div></div>'
-                return result, False, *filter_library(q, selected_kind, date_from, date_to, request)
+                return result, False, *filter_library(q, selected_kind, date_from, date_to, request, selected_scenario)
 
             outputs = [status, listing, selected, confirm_delete, confirm_export, detail, operation,
                        library_hint, claim_hint, claim_form]
-            filters = [query, kind, after, before]
+            filters = [query, kind, after, before, scenario]
             page.load(load_library, None, [*outputs, tabs], api_name=False)
             gr.on([search.click, query.submit], filter_library, filters, outputs, api_name=False)
             claim_confirm.change(lambda confirmed: gr.Button(interactive=confirmed), claim_confirm, claim, queue=False, api_name=False)
             selected.input(lambda: (False, False, "", ""), None, [confirm_delete, confirm_export, detail, operation],
                            queue=False, api_name=False)
             view_button.click(show_contract, selected, detail, api_name=False)
-            delete.click(delete_contract, [selected, confirm_delete], [operation, confirm_delete], api_name=False)
+            delete.click(archive_contract, [selected, confirm_delete, *filters], outputs, api_name=False)
+            archive_view = [archive_links, archive_report, archive_original, archive_findings, archive_confirm,
+                            archive_download, archive_sections]
+            archive_outputs = [archive_rows, archive_review, *archive_view]
+            gr.on([page.load, archive_tab.select, archive_refresh.click], load_archive, None,
+                  archive_outputs, api_name=False)
+            archive_open.click(open_archived_review, archive_review, archive_view, api_name=False)
+            archive_review.input(lambda: ("", "", "", "", False, "", gr.Tabs(selected="archive-report")), None,
+                                 archive_view, queue=False, api_name=False)
+            archive_export.click(export_archived_contract, [archive_review, archive_confirm], archive_download,
+                                 api_name=False)
             export.click(export_contract, [selected, confirm_export], operation, api_name=False)
             claim.click(claim_records, [claim_confirm, *filters], [claim_result, claim_confirm, *outputs], api_name=False)
     pages[PAGE_PATHS["auth-library"]] = page
@@ -1005,7 +1179,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                             description = gr.Textbox(label="履约事项", elem_id="obligation-description")
                             due = gr.Textbox(label="到期日期 YYYY-MM-DD", value="", elem_id="obligation-due-date")
                         note = gr.Textbox(label="日期来源与依据（必填）", lines=2, elem_id="obligation-source-note")
-                        gr.Markdown("无日期或有歧义时保持空白。请核对原文再保存，保存后按用户确认录入留审计。")
+                        gr.Markdown("请填写具体事项，核对日期与依据后保存。OCR 合同请对照原 PDF 手工填写。")
                         with gr.Row(elem_classes="od-compact-actions"):
                             save = gr.Button("保存真实履约事项", variant="primary", size="md", scale=0, elem_id="obligation-save")
                         operation = gr.HTML(elem_id="obligation-operation", elem_classes="od-html")
@@ -1035,12 +1209,13 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 rows = [[item.get("contract_title", item.get("contract_id")), item.get("description", item.get("content")),
                          item.get("due_date"), item.get("source_kind"), item.get("source_note"),
                          OBLIGATION_STATUS.get(item.get("status"), "状态未确认")] for item in items]
+                active_records = {item["id"]: item for item in items
+                                  if item.get("status") == "open" and item.get("id")}
                 active_items = [
                     (f"{item.get('contract_title', '合同')} · {item.get('due_date')} · "
                      f"{str(item.get('content') or item.get('description') or '')[:65]} · {item['id'][:8]}", item["id"])
-                    for item in items if item.get("status") == "open" and item.get("id")]
-                open_revisions = {item["id"]: item["revision"] for item in items
-                                  if item.get("status") == "open" and item.get("id")}
+                    for item in active_records.values()]
+                open_revisions = {identifier: item["revision"] for identifier, item in active_records.items()}
                 ready = (data.get("db_status") or {}).get("status") == "ready"
                 return (database_notice(data), cards,
                         table(["合同", "履约事项", "到期日", "日期来源", "依据", "状态"], rows,
@@ -1049,32 +1224,26 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         notification_table(data.get("notifications", []), ready=ready, open_revisions=open_revisions),
                         reminder_run_status(data),
                         gr.Dropdown(choices=library_choices({"items": data.get("contracts", [])}), value=None),
-                        gr.Dropdown(choices=active_items, value=None))
+                        gr.Dropdown(choices=active_items, value=None), active_records)
 
             def save_obligation(selected_contract, desc, date, source_note, candidate, request: gr.Request):
-                if not selected_contract or not str(desc).strip() or not str(date).strip() or not str(source_note).strip():
-                    raise gr.Error("请选择合同并填写履约事项、真实到期日期与日期依据。")
                 data = save_obligation_from_form(facade, request, selected_contract, desc, date, source_note, candidate)
-                *views, _, refreshed_items = load_obligations(request)
-                return notice(data.get("message", "履约事项已保存，列表已更新。")), *views, gr.skip(), refreshed_items
+                *views, _, refreshed_items, edit_records = load_obligations(request)
+                return (notice(data.get("message", "履约事项已保存，列表已更新。")), *views,
+                        gr.skip(), refreshed_items, edit_records)
 
             def trigger_reminders(request: gr.Request):
                 _invoke(facade, "run_reminders", request)
-                *views, _, _ = load_obligations(request)
-                return *views, gr.skip(), gr.skip()
+                *views, _, _, _ = load_obligations(request)
+                return *views, gr.skip(), gr.skip(), gr.skip()
 
-            def load_edit_item(identifier, request: gr.Request):
-                if identifier:
-                    data = _invoke(facade, "obligations", request)
-                    for item in data.get("items", []):
-                        if item["id"] == identifier and item["status"] == "open":
-                            message = f"当前到期日期 {item['due_date']}。现有依据：{item['source_note']}"
-                            return ({"id": identifier, "revision": item["revision"]},
-                                    notice(message), "", "", False, "")
-                return {}, "", "", "", False, ""
+            def show_edit_item(identifier, records):
+                item = records.get(identifier)
+                return notice(f"当前到期日期 {item['due_date']}。现有依据：{item['source_note']}") if item else ""
 
-            def edit_obligation(identifier, selection, selected_action, revised_due, revised_note, confirm, request: gr.Request):
-                if not identifier or identifier != selection.get("id"):
+            def edit_obligation(identifier, records, selected_action, revised_due, revised_note, confirm, request: gr.Request):
+                selection = records.get(identifier)
+                if selection is None:
                     raise gr.Error("请先选择当前要维护的履约事项。")
                 if not confirm:
                     raise gr.Error("请确认本次变更后再保存。")
@@ -1082,11 +1251,11 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                   expected_revision=selection["revision"], due_date=revised_due, source_note=revised_note)
                 label = {"reschedule": f"到期日期已更新为 {updated['due_date']}", "complete": "履约事项已完成，后续不再提醒",
                          "cancel": "履约事项已取消，后续不再提醒"}[selected_action]
-                *views, _, refreshed_items = load_obligations(request)
+                *views, _, refreshed_items, edit_records = load_obligations(request)
                 return (notice(f"{label}。当前版本 {updated['revision']}。"), *views, gr.skip(), refreshed_items,
-                        {}, "", "", "", False)
+                        edit_records, "", "", "", False)
 
-            outputs = [status, metrics, listing, notifications, run_status, contract, managed]
+            outputs = [status, metrics, listing, notifications, run_status, contract, managed, managed_state]
             page.load(load_obligations, None, outputs, api_name=False)
             refresh.click(load_obligations, None, outputs, api_name=False)
             def extract_date_fields(selected_contract, request: gr.Request):
@@ -1098,15 +1267,18 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             contract.change(lambda: ({}, "", "", "", ""), None,
                             [date_candidate, description, due, note, operation], api_name=False)
             extract_date.click(extract_date_fields, contract,
-                               [date_candidate, description, due, note, operation], api_name=False)
+                               [date_candidate, due, note, operation], api_name=False)
             save.click(save_obligation, [contract, description, due, note, date_candidate], [operation, *outputs], api_name=False)
             trigger.click(trigger_reminders, None, outputs, api_name=False)
-            managed.input(load_edit_item, managed,
-                          [managed_state, managed_summary, corrected_due, corrected_note, confirmed, change_notice], api_name=False)
+            # 切换时先在浏览器重置草稿。读取摘要的响应只更新摘要，不会清空输入。
+            managed.input(None, None, [corrected_due, corrected_note, confirmed, change_notice],
+                          js="() => ['', '', false, '']", queue=False, api_name=False)
+            managed.input(show_edit_item, [managed, managed_state], managed_summary, queue=False,
+                          trigger_mode="always_last", api_name=False)
             action.input(lambda value: gr.Group(visible=value == "reschedule"), action, corrected_date_fields,
                          api_name=False)
             apply_change.click(edit_obligation, [managed, managed_state, action, corrected_due, corrected_note, confirmed],
-                               [change_notice, *outputs, managed_state, managed_summary, corrected_due, corrected_note, confirmed],
+                               [change_notice, *outputs, managed_summary, corrected_due, corrected_note, confirmed],
                                api_name=False)
     pages[PAGE_PATHS["obligation"]] = page
     if include_human_review:

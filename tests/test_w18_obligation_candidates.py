@@ -79,9 +79,10 @@ def candidate_api(tmp_path):
     return api_fixture(tmp_path)
 
 
-def seeded(fixture):
+def seeded(fixture, *, input_text_source='text_layer'):
     from tests.test_w4_persistence import fixture_result
     result = fixture_result('合成履约测试。2026年12月1日付款。验收后返还保证金。'.encode())
+    result['rule_result']['input_text_source'] = input_text_source
     result['review_id'] = str(uuid4())
     fixture['app'].state.workspace._record(result, fixture['actor'])
     return result
@@ -117,6 +118,27 @@ def test_missing_date_and_forged_candidate_and_other_owner_rejected(tmp_path):
             assert client.post('/api/obligations', json={'review_id': rid, 'selections': [selection]}).status_code == 422
         with TestClient(f['app']) as other:
             assert other.post('/api/obligations', json={'review_id': rid, 'selections': []}).status_code == 404
+        assert not f['app'].state.workspace.repository.list_obligations(f['actor'])
+
+
+def test_scan_candidates_keep_ocr_evidence_and_require_manual_entry(tmp_path):
+    with candidate_api(tmp_path) as f:
+        result = seeded(f, input_text_source='ocr_only')
+        client = f['client']
+        review_id = result['review_id']
+        response = client.get('/api/review/' + review_id)
+        assert response.status_code == 200, response.text
+        candidates = response.json()['obligation_candidates']
+        assert candidates['requires_image_review']
+        assert all(item['suggested_due_date'] is None and item['needs_date'] for item in candidates['items'])
+        item = candidates['items'][0]
+        text = result['rule_result']['text']
+        assert item['evidence'] == text[item['evidence_start']:item['evidence_end']]
+        saved = client.post('/api/obligations', json={
+            'review_id': review_id, 'selections': [{'id': item['id'], 'due_date': '2026-12-02'}],
+        })
+        assert saved.status_code == 422, saved.text
+        assert saved.json()['detail']['code'] == 'ocr_candidate_needs_manual_entry'
         assert not f['app'].state.workspace.repository.list_obligations(f['actor'])
 
 

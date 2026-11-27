@@ -45,6 +45,23 @@ class ImageOnlyPdfTests(unittest.TestCase):
         self.assertGreaterEqual(len(state['input_ocr_tables']),1)
         self.assertTrue(any('文字层' in s and 'OCR' in s for s in state['input_warnings']))
 
+    def test_mixed_pdf_page_ranges_preserve_exact_text_used_by_review(self):
+        import fitz
+        from src.ui.pdf_evidence import page_ranges
+
+        with fitz.open() as document, fitz.open(self.pdf) as scan:
+            first = document.new_page()
+            first.insert_text((36, 58), 'Synthetic text-layer page; only for the page-offset test.')
+            document.insert_pdf(scan)
+            document.save(self.folder / 'mixed.pdf')
+        self.pdf = self.folder / 'mixed.pdf'
+        state = self.read(self.value())
+        first, second = page_ranges(state)
+        self.assertEqual([first['source'], second['source']], ['text_layer', 'ocr'])
+        self.assertIn('Synthetic text-layer page', state['text'][:first['text_end_offset']])
+        self.assertEqual(state['text'][first['text_end_offset']:second['text_start_offset']], '\n\n')
+        self.assertEqual(state['text'][second['text_start_offset']:second['text_end_offset']], self.text)
+
     def test_failed_ocr_explicitly_marks_unreviewed_not_success(self):
         from src.data_loader.documents import load_contract
         runtime=Mock();runtime.recognize.side_effect=OcrUnavailable('injected unavailable')

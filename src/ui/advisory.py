@@ -98,8 +98,19 @@ restore();
 
 ORIGINAL_POSITION_JS = """
 const reveal = () => element.querySelector('[data-evidence-target]')?.scrollIntoView({block: 'center'});
-watch('value', reveal);
-reveal();
+const showPreviewError = (image) => {
+  if (!image.matches('[data-source-preview]')) return;
+  image.hidden = true;
+  image.closest('.od-source-pane').querySelector('[data-source-preview-error]').hidden = false;
+};
+element.addEventListener('error', event => showPreviewError(event.target), true);
+const update = () => {
+  const image = element.querySelector('[data-source-preview]');
+  if (image?.complete && !image.naturalWidth) showPreviewError(image);
+  reveal();
+};
+watch('value', update);
+update();
 """
 
 
@@ -169,19 +180,34 @@ def render_advisory(result, *, config=None, history=None):
     return ''.join(parts) + render_adoption_history(history, result.get('review_id'))
 
 
-def render_original(result, query):
-    rule = result.get('rule_result') or {}
+def verified_evidence_span(rule, query):
+    """仅接受落在已保存条款内、且能与抽取全文逐字对应的范围。"""
     original = str(rule.get('text') or '')
     clauses = (rule.get('extraction_result') or {}).get('clauses') or rule.get('clauses') or []
-    highlighted = False
     try:
         index, start, end = (int(query[name]) for name in ('clause_index', 'evidence_start', 'evidence_end'))
-        clause = clauses[index] if index >= 0 else {}
+        if index < 0:
+            return None
+        clause = clauses[index]
         clause_start, clause_end = clause['start_offset'], clause['end_offset']
-        highlighted = (0 <= clause_start <= start < end <= clause_end <= len(original)
-                       and original[clause_start:clause_end] == clause.get('text'))
-    except (KeyError, ValueError, TypeError, IndexError):
-        pass
-    content = (escape(original[:start]) + '<mark data-evidence-target tabindex="-1">' + escape(original[start:end])
-               + '</mark>' + escape(original[end:])) if highlighted else escape(original)
-    return '<pre class="document-scroll" tabindex="0" aria-label="合同原文">' + content + '</pre>'
+        if (0 <= clause_start <= start < end <= clause_end <= len(original)
+                and original[clause_start:clause_end] == clause.get('text')):
+            return index, start, end
+    except (KeyError, ValueError, TypeError, IndexError, AttributeError):
+        return None
+    return None
+
+
+def render_original(result, query, *, text_range=None, label='合同原文'):
+    rule = result.get('rule_result') or {}
+    original = str(rule.get('text') or '')
+    left, right = text_range if text_range is not None else (0, len(original))
+    content = escape(original[left:right])
+    evidence = verified_evidence_span(rule, query)
+    if evidence:
+        _, start, end = evidence
+        start, end = max(left, start), min(right, end)
+        if start < end:
+            content = (escape(original[left:start]) + '<mark data-evidence-target tabindex="-1">'
+                       + escape(original[start:end]) + '</mark>' + escape(original[end:right]))
+    return '<pre class="document-scroll" tabindex="0" aria-label="' + escape(label, quote=True) + '">' + content + '</pre>'

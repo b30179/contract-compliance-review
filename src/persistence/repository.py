@@ -218,8 +218,11 @@ class Repository:
             return {"review_id": row.id, "created_at_utc": row.created_at_utc,
                     "result_sha256_prefix": row.result_sha256[:12]}
 
-    def list(self, principal, title=None, contract_type=None, date_from=None, date_to=None):
-        statement = self.scope(select(Contract), principal)
+    def list(self, principal, title=None, contract_type=None, date_from=None, date_to=None, *,
+             archived=False, scenario=None, with_latest_scenario=False):
+        statement = self.scope(select(Contract), principal, include_archived=archived)
+        if archived:
+            statement = statement.where(Contract.archived_at_utc.is_not(None))
         if title:
             # contains(autoescape) treats % and _ as user text, never SQL wildcard commands.
             statement = statement.where(Contract.title.contains(str(title), autoescape=True))
@@ -235,27 +238,46 @@ class Repository:
             statement = statement.where(Contract.created_at_utc >= date_from)
         if date_to:
             statement = statement.where(Contract.created_at_utc < date_to + "T99")
+        statement = statement.order_by(Contract.updated_at_utc.desc())
         with self.db.session() as session:
-            return [self._contract_dict(session, row) for row in
-                    session.scalars(statement.order_by(Contract.updated_at_utc.desc()))]
+            if with_latest_scenario or scenario:
+                # 资料库仅投影最新审查的场景标量，不读取或返回审查全文。
+                scenario_value = Review.result_json["rule_result"]["scenario"].as_string()
+                latest_scenario = (select(scenario_value).where(Review.contract_id == Contract.id)
+                                   .order_by(Review.review_sequence.desc()).limit(1).correlate(Contract).scalar_subquery())
+                if scenario:
+                    statement = statement.where(latest_scenario == scenario)
+                return [{**self._contract_dict(session, row), "latest_review_scenario": label or None}
+                        for row, label in session.execute(statement.add_columns(latest_scenario))]
+            return [self._contract_dict(session, row) for row in session.scalars(statement)]
 
     def get(self, contract_id, principal, *, include_archived=False):
         with self.db.session() as session:
             row = self._contract(session, contract_id, principal, include_archived=include_archived)
             return self._contract_dict(session, row)
 
-    def get_review(self, review_id, principal, *, include_archived=False):
+    @staticmethod
+    def _review_payload(row):
+        return {**copy.deepcopy(row.result_json), "db_contract_id": row.contract_id, "filename": row.filename}
+
+    def get_review(self, review_id, principal, *, include_archived=False, archived_only=False):
         with self.db.session() as session:
-            row = session.scalar(self.scope(select(Review).join(Contract, Review.contract_id == Contract.id)
-                                            .where(Review.id == review_id), principal, include_archived=include_archived))
+            statement = self.scope(select(Review).join(Contract, Review.contract_id == Contract.id)
+                                   .where(Review.id == review_id), principal,
+                                   include_archived=include_archived or archived_only)
+            if archived_only:
+                statement = statement.where(Contract.archived_at_utc.is_not(None))
+            row = session.scalar(statement)
             if row is None:
                 raise _not_found()
-            return {**copy.deepcopy(row.result_json), "db_contract_id": row.contract_id,
-                    "filename": row.filename}
+            return self._review_payload(row)
 
-    def _review_contract_id(self, session, review_id, principal):
-        identifier = session.scalar(self.scope(select(Review.contract_id).join(Contract)
-                                               .where(Review.id == review_id), principal))
+    def _review_contract_id(self, session, review_id, principal, *, archived_only=False):
+        query = self.scope(select(Review.contract_id).join(Contract).where(Review.id == review_id),
+                           principal, include_archived=archived_only)
+        if archived_only:
+            query = query.where(Contract.archived_at_utc.is_not(None))
+        identifier = session.scalar(query)
         if identifier is None:
             raise _not_found()
         return identifier
@@ -299,10 +321,10 @@ class Repository:
                                          result_json=copy.deepcopy(payload), created_at_utc=stamp))
             return payload
 
-    def _finding_review_contract(self, session, review_id, principal):
+    def _finding_review_contract(self, session, review_id, principal, *, archived_only=False):
         if principal.kind != "user":
             raise StoreError(401, "login_required", "请登录后复核审查条款。")
-        contract_id = self._review_contract_id(session, review_id, principal)
+        contract_id = self._review_contract_id(session, review_id, principal, archived_only=archived_only)
         if not self.db.review_workflow_ready(session):
             raise StoreError(503, "review_workflow_migration_required", "审查工作流表尚未初始化，请按项目启动方式执行迁移。")
         return contract_id
@@ -315,13 +337,15 @@ class Repository:
                 "reviewer_user_id": reviewed.reviewer_user_id if reviewed else None,
                 "reviewed_at_utc": reviewed.updated_at_utc if reviewed else None}
 
-    def list_finding_reviews(self, principal, review_id):
+    @staticmethod
+    def _finding_review_rows():
+        return (select(ReviewFinding, FindingReview).outerjoin(FindingReview)
+                .options(defer(ReviewFinding.detail_json)).order_by(ReviewFinding.clause_index, ReviewFinding.id))
+
+    def list_finding_reviews(self, principal, review_id, *, archived_only=False):
         with self.db.session() as session:
-            self._finding_review_contract(session, review_id, principal)
-            rows = session.execute(select(ReviewFinding, FindingReview).outerjoin(FindingReview)
-                                   .options(defer(ReviewFinding.detail_json))
-                                   .where(ReviewFinding.review_id == review_id)
-                                   .order_by(ReviewFinding.clause_index, ReviewFinding.id))
+            self._finding_review_contract(session, review_id, principal, archived_only=archived_only)
+            rows = session.execute(self._finding_review_rows().where(ReviewFinding.review_id == review_id))
             return [self._finding_review_dict(finding, reviewed) for finding, reviewed in rows]
 
     def save_finding_review(self, principal, review_id, finding_id, note, *, confirmed=False):
@@ -366,13 +390,28 @@ class Repository:
             row = self._contract(session, contract_id, principal)
             row.archived_at_utc = utc_now()
             return {"id": row.id, "archived": True, "files_deleted": False,
-                    "message": "已从个人库归档；原始输入和审查文件保持不变。"}
+                    "message": "已归档，可在「已归档」回看历史审查。未完成事项停止生成新提醒。"}
 
     def export(self, contract_id, principal):
-        detail = self.get(contract_id, principal, include_archived=True)
-        return {"contract": detail,
-                "reviews": [self.get_review(r["review_id"], principal, include_archived=True) for r in detail["reviews"]],
-                "source": "current_owner_database", "exported_at_utc": utc_now()}
+        with self.db.session() as session:
+            contract = self._contract(session, contract_id, principal, include_archived=True)
+            detail = self._contract_dict(session, contract)
+            snapshots = {row.id: row for row in session.scalars(select(Review).where(Review.contract_id == contract.id))}
+            identifiers = [r['review_id'] for r in detail['reviews']]
+            reviews = [self._review_payload(snapshots[identifier]) for identifier in identifiers]
+            workflow_status = 'login_required' if principal.kind != 'user' else 'unavailable'
+            grouped = {}
+            if principal.kind == 'user' and self.db.review_workflow_ready(session):
+                workflow_status = 'available'
+                grouped = {identifier: [] for identifier in identifiers}
+                query = self._finding_review_rows().where(ReviewFinding.review_id.in_(identifiers))
+                for finding, reviewed in session.execute(query):
+                    grouped[finding.review_id].append(self._finding_review_dict(finding, reviewed))
+            return {"contract": detail, "reviews": reviews,
+                    "finding_reviews": {"status": workflow_status,
+                                        "reviews": [{"review_id": identifier, "items": items}
+                                                    for identifier, items in grouped.items()]},
+                    "source": "current_owner_database", "exported_at_utc": utc_now()}
 
     def claim_anon(self, anonymous_principal, user_principal):
         if anonymous_principal.kind != "anonymous" or user_principal.kind != "user":

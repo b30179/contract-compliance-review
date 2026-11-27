@@ -1,0 +1,140 @@
+{
+  "task_id": "T-09",
+  "owner": "Codex",
+  "date": "2026-11-26",
+  "start_head": "6f59653",
+  "scope": "资料库最新审查场景、上传控件对比度、报告优先复核条款。沿用 W68/W69 工作区改动。",
+  "files": [
+    "src/api/workspace.py",
+    "src/persistence/repository.py",
+    "src/services/workspace.py",
+    "src/ui/workbench.css",
+    "src/ui/workspace.py",
+    "tests/test_w4_due_date_api.py",
+    "tests/test_w16_advisory_ui.py",
+    "TASKS.md",
+    "docs/reports/W70_report.md",
+    "docs/reports/evidence/W70/verification.json",
+    "docs/reports/evidence/W70/library-scene.png",
+    "docs/reports/evidence/W70/report-priority.png",
+    "docs/reports/evidence/W70/upload-dark.png"
+  ],
+  "regression": {
+    "command": "@'\nimport os,subprocess,sys\nchild={k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_CONFIG_')}\nraise SystemExit(subprocess.call([sys.executable,'-B','-m','pytest','-q','-p','no:cacheprovider','tests','docs/reports/evidence/W34/verification.py'],env=child))\n'@ | .venv/Scripts/python.exe -B -",
+    "baseline": {
+      "source": "docs/reports/evidence/W69/verification.json",
+      "passed": 1578,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 454.53
+    },
+    "initial": {
+      "passed": 1580,
+      "subtests": 305,
+      "failed": 1,
+      "seconds": 477.09,
+      "failed_test": "tests/test_w4_version_history.py::W4VersionHistoryTests::test_list_and_detail_metadata_neither_sort_nor_lazy_load_large_json",
+      "fix": "场景投影限定为资料库显式请求或场景筛选。通用元数据列表沿用原 SQL。随后移除场景字符串长度截断，覆盖已配置长标签。"
+    },
+    "final": {
+      "passed": 1581,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 423.93,
+      "exit_code": 0,
+      "stdout": "....................................................................................................................... [  7%]\r\n........................................................................................... [ 13%]\r\n................................................................ [ 17%]\r\n........................................................................ [ 21%]\r\n........................................................................ [ 26%]\r\n........................................................................ [ 30%]\r\n........................................................................ [ 35%]\r\n........................................................................ [ 40%]\r\n.......................................................... [ 43%]\r\n........................................................................ [ 48%]\r\n........................................................................ [ 52%]\r\n........................................................................ [ 57%]\r\n........................................................................ [ 61%]\r\n............................................................. [ 65%]\r\n......................................... [ 68%]\r\n............................................................. [ 72%]\r\n................................................................... [ 76%]\r\n............................................... [ 79%]\r\n................................... [ 81%]\r\n........................................ [ 84%]\r\n................................................................................................ [ 90%]\r\n........................................................................ [ 94%]\r\n................................................................... [ 99%]\r\n..............                                                           [100%]\r\n1581 passed, 305 subtests passed in 423.93s (0:07:03)"
+    }
+  },
+  "targeted": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w4_due_date_api.py tests/test_w4_readiness_ui.py tests/test_w16_advisory_ui.py tests/test_w7_ocr_fallback.py tests/test_w8_adversarial.py tests/test_w40_auth_ui.py tests/test_w44_auth_ui.py",
+    "passed": 73,
+    "subtests": 24,
+    "failed": 0,
+    "seconds": 58.8
+  },
+  "compatibility": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w4_version_history.py tests/test_w4_due_date_api.py tests/test_w16_advisory_ui.py",
+    "passed": 30,
+    "subtests": 3,
+    "failed": 0,
+    "seconds": 27.52
+  },
+  "browser": {
+    "command": "@'\nimport json,os,secrets,shutil,socket,subprocess,sys,tempfile,time\nfrom pathlib import Path\nimport pymysql\n\nroot=Path.cwd()\nmysql=Path(shutil.which(\"mysqld\") or r\"C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe\")\nassert mysql.is_file()\nsource=(root/'docs/reports/evidence/W70').resolve()\nsource.mkdir(parents=True,exist_ok=True)\nwith socket.socket() as allocation:\n allocation.bind(('127.0.0.1',0))\n db_port=allocation.getsockname()[1]\nassert db_port != 3306\nstate={\"official_db_access\":0,\"official_db_writes\":0,\"external_requests\":0,\"provider_response_calls\":0,\"database_port\":db_port}\nprogram=r\"\"\"\nimport json,socket,sys,threading,time\nfrom pathlib import Path\nfrom types import SimpleNamespace\nfrom playwright.sync_api import sync_playwright,expect\nexpect.set_options(timeout=22000)\nfrom sqlalchemy import text\nfrom uvicorn import Config,Server\nfrom src.api.workspace import create_workspace_app\nfrom src.persistence.database import Database\nfrom src.runtime import configure_runtime\nfrom src.services.review import ReviewService\nfrom tests.test_w4_persistence import fixture_result\nfrom tests.test_w40_index_guard import fixture_law\n\nconfigure_runtime()\ndb_port=int(sys.argv[1])\nout=Path(sys.argv[2]); name=sys.argv[3]\ndb=Database.for_mysql_isolated(f'mysql+pymysql://root@127.0.0.1:{db_port}/{name}')\nstate={}\nsvc=ReviewService()\nserver=None;sock=None\ntry:\n db.create_database()\n db.migrate()\n with db.engine.connect() as conn:\n  assert conn.execute(text(\"SELECT @@port,DATABASE()\")).one()==(db_port,name)\n state['mysql_isolated']=True\n svc.laws_path.parent.mkdir(parents=True,exist_ok=True)\n svc.laws_path.write_text(''.join(json.dumps(fixture_law(f'w70-{i}'),ensure_ascii=False)+'\\n' for i in range(3)),encoding='utf-8')\n assert svc.prepare_index()['status']=='ready'\n app=create_workspace_app(svc,database=db,with_ui=True,prepare=False)\n facade=app.state.workspace\n sock=socket.socket()\n sock.bind(('127.0.0.1',0))\n url=f'http://127.0.0.1:{sock.getsockname()[1]}'\n server=Server(Config(app,log_level='warning',access_log=False))\n worker=threading.Thread(target=server.run,kwargs={'sockets':[sock]},daemon=True)\n worker.start()\n for _ in range(150):\n  if server.started:break\n  time.sleep(.1)\n assert server.started\n from secrets import token_urlsafe\n service_label='\\u670d\\u52a1'; purchase='\\u91c7\\u8d2d'; other='\\u5176\\u4ed6'\n with sync_playwright() as engine:\n  browser=engine.chromium.launch(channel='msedge',headless=True)\n  try:\n   owner=browser.new_context(base_url=url,viewport={'width':1460,'height':950})\n   peer=browser.new_context(base_url=url)\n   for client,tag in ((owner,'owner'),(peer,'peer')):\n    auth=client.request.post('/api/auth/register',data={'email':tag+'@example.invalid','password':token_urlsafe(24)})\n    assert auth.ok,auth.status\n   principal=facade.principal(SimpleNamespace(cookies={c['name']:c['value'] for c in owner.cookies()}))\n   old=fixture_result(b'W70 synthetic earlier contract version')\n   old['rule_result'].update(title='W70 Synthetic Procurement',scenario=service_label)\n   contract=facade.repository.save_review(old,principal)['id']\n   clauses=['\\u4e59\\u65b9\\u6210\\u4ea4\\u540e\\u6982\\u4e0d\\u627f\\u62c5\\u4efb\\u4f55\\u8d23\\u4efb\\u3002',\n            '\\u4e59\\u65b9\\u987b\\u9010\\u65e5\\u652f\\u4ed8\\u6d4b\\u8bd5\\u8fdd\\u7ea6\\u91d1\\u3002',\n            '\\u4ea4\\u8d27\\u5730\\u70b9\\u7531\\u53cc\\u65b9\\u53e6\\u884c\\u786e\\u8ba4\\u3002']\n   body='\\n'.join(clauses)\n   result=fixture_result(body.encode('utf-8'))\n   rule=result['rule_result']\n   rule.update(title='W70 Synthetic Procurement',scenario=purchase)\n   rule['clauses']=[{'text':s,'start_offset':body.index(s),'end_offset':body.index(s)+len(s)} for s in clauses]\n   rule['compliance_result']={'status':'success','risk_score':80,'findings':[\n    {**rule['clauses'][i],'clause_index':i,'clause_type':'\\u8d23\\u4efb','risk_level':level,\n     'matched_rules':[{'rule_id':code}] if code else []}\n    for i,level,code in ((1,'\\u4e2d','R-DAILY-PENALTY'),(0,'\\u9ad8','R-ABSOLUTE-EXEMPTION'),(2,'\\u672a\\u5224\\u5b9a',None))]}\n   facade.repository.save_review(result,principal,contract_id=contract)\n   rid=result['review_id']\n   def filtered(ctx,label):\n    response=ctx.request.get('/api/contracts',params={'scenario':label})\n    assert response.ok,response.status\n    return response.json()['items']\n   [row]=filtered(owner,purchase)\n   assert row['latest_review_id']==rid and row['contract_type']==other and row['latest_review_scenario']==purchase\n   assert filtered(owner,service_label)==[] and filtered(peer,purchase)==[]\n   page=owner.new_page()\n   page.set_default_timeout(20000)\n   page.goto('/ui/08-auth-library/',wait_until='domcontentloaded')\n   rows=page.locator('#library-rows')\n   expect(rows).to_contain_text('W70 Synthetic Procurement')\n   def choose(label):\n    page.locator('#library-scenario-filter input').click()\n    page.get_by_role('option',name=label,exact=True).click()\n    page.locator('#library-search').click()\n   choose(service_label)\n   expect(rows).not_to_contain_text('W70 Synthetic Procurement')\n   choose(purchase)\n   expect(rows).to_contain_text('W70 Synthetic Procurement')\n   expect(rows).to_contain_text(purchase)\n   expect(rows).to_contain_text(other)\n   if not (out/'library-scene.png').exists():page.screenshot(path=out/'library-scene.png')\n   state['scene_filter']={'filing_type_distinct':True,'latest_only':True,'peer_scope':True,'gradio_filter_applied':True}\n   rows.locator('a').click()\n   priority=page.locator('#workspace-report-priority')\n   expect(priority.locator('li')).to_have_count(2)\n   expect(priority.locator('li').first).to_contain_text('\\u9ad8\\u7ea7')\n   expect(priority.locator('li').nth(1)).to_contain_text('\\u4e2d\\u7ea7')\n   expect(page.locator('#workspace-report-summary')).not_to_be_visible()\n   assert priority.bounding_box()['y']<950\n   if not (out/'report-priority.png').exists():page.screenshot(path=out/'report-priority.png')\n   priority.get_by_role('link').first.click()\n   expect(page.locator('#review-document mark')).to_have_text(clauses[0])\n   state['report']={'priority_card_count':2,'high_before_medium':True,'exact_original_mark':True,'runtime_details_collapsed':True}\n\n   custom_label='\\u9694\\u79bb\\u6d4b\\u8bd5\\u957f\\u573a\\u666f'*12\n   custom=fixture_result(b'W70 synthetic custom scenario case')\n   custom['rule_result']['scenario']=custom_label\n   custom_id=facade.repository.save_review(custom,principal)['id']\n   [custom_row]=filtered(owner,custom_label)\n   assert custom_row['id']==custom_id and custom_row['latest_review_scenario']==custom_label\n   state['scene_filter']['custom_label_exact']=True\n\n   dark=browser.new_context(base_url=url,color_scheme='dark',viewport={'width':1460,'height':950})\n   upload=dark.new_page()\n   upload.goto('/ui/02-upload/',wait_until='domcontentloaded')\n   selectors={\n    'mode':('#workspace-review-mode','\\u5ba1\\u67e5\\u6a21\\u5f0f'),\n    'scenario':('#workspace-review-scenario','\\u5ba1\\u67e5\\u573a\\u666f\\u4e0e\\u7acb\\u573a'),\n    'file':('#workspace-contract-file','\\u9009\\u62e9\\u5408\\u540c\\u6587\\u4ef6'),\n    'version_option':('#upload-version-options','\\u5173\\u8054\\u5df2\\u6709\\u5408\\u540c\\u7248\\u672c\\uff08\\u53ef\\u9009\\uff09')}\n   assert upload.evaluate(\"matchMedia('(prefers-color-scheme: dark)').matches\")\n   samples={}\n   for key,(selector,label) in selectors.items():\n    loc=upload.locator(selector).get_by_text(label,exact=True)\n    expect(loc).to_be_visible()\n    samples[key]=loc.evaluate('''el => {\n      const rgb = value => (value.match(/[\\\\d.]+/g) || []).slice(0,3).map(Number);\n      const lum = value => rgb(value).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)\n        .reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);\n      const color = getComputedStyle(el).color;\n      let surface=el, bg=getComputedStyle(surface).backgroundColor;\n      while(surface.parentElement && (bg==='transparent'||bg==='rgba(0, 0, 0, 0)')){\n        surface=surface.parentElement; bg=getComputedStyle(surface).backgroundColor;\n      }\n      const a=lum(color),b=lum(bg);\n      return {foreground:color,background:bg,contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};\n    }''')\n   state['upload_dark']=samples\n   for key,v in samples.items():assert v['contrast']>=4.5,(key,v)\n   expect(upload.locator('#upload-contract-id input')).not_to_be_visible()\n   if not (out/'upload-dark.png').exists():upload.screenshot(path=out/'upload-dark.png')\n   state['version_option_collapsed']=True\n  finally:\n   browser.close()\nfinally:\n if server is not None:\n  server.should_exit=True\n  worker.join(25)\n  state['app_stopped']=not worker.is_alive()\n if sock is not None:sock.close()\n if db._owns_isolated_database:\n  state['isolated_db_cleaned']=db.drop_owned_isolated_database()['verified_absent']\n db.dispose()\n print(json.dumps(state,ensure_ascii=True))\n\"\"\"\nwith tempfile.TemporaryDirectory(prefix='codex-w70-e2e-',ignore_cleanup_errors=True) as temporary:\n temp=Path(temporary).resolve()\n data=temp/'mysql'\n data.mkdir()\n scratch=temp/'check'\n scratch.mkdir()\n for entry in ('src','scripts','tests'):\n  shutil.copytree(root/entry,scratch/entry,ignore=shutil.ignore_patterns('__pycache__'))\n shutil.copytree(root/'docs/design/components',scratch/'docs/design/components')\n settings=[str(mysql),'--no-defaults',f'--basedir={mysql.parent.parent}',f'--datadir={data}']\n with (temp/'mysql-out.txt').open('wb') as mysql_log:\n  code=subprocess.run([*settings,'--initialize-insecure'],stdout=mysql_log,stderr=mysql_log,creationflags=subprocess.CREATE_NO_WINDOW,timeout=180).returncode\n  assert code==0,code\n  proc=subprocess.Popen([*settings,f'--port={db_port}','--bind-address=127.0.0.1','--mysqlx=OFF','--skip-log-bin'],\n                        stdout=mysql_log,stderr=mysql_log,creationflags=subprocess.CREATE_NO_WINDOW)\n  try:\n   deadline=time.monotonic()+70\n   while True:\n    try:\n     with pymysql.connect(host='127.0.0.1',port=db_port,user='root',connect_timeout=2) as conn:\n      with conn.cursor() as cur:\n       cur.execute('SELECT @@port,@@datadir')\n       actual,path=cur.fetchone()\n       assert actual==db_port and Path(path).resolve()==data\n       break\n    except pymysql.MySQLError:\n     if time.monotonic()>deadline or proc.poll() is not None:raise\n     time.sleep(1)\n   env={k:v for k,v in os.environ.items() if not k.upper().startswith(('CONTRACT_REVIEW_','GIT_CONFIG_'))}\n   env.update(PYTHONPATH=str(scratch),PYTHONIOENCODING='utf-8',GRADIO_ANALYTICS_ENABLED='False',\n              CONTRACT_REVIEW_OCR_ENABLED='1',\n              CONTRACT_REVIEW_OCR_MODEL_ROOT=str(root/'.runtime/ocr-models'),\n              CONTRACT_REVIEW_OCR_EXTRA_LIBS=str(root/'.runtime/ocr-extras'),\n              CONTRACT_REVIEW_JWT_SECRET=secrets.token_urlsafe(48))\n   code=subprocess.run([sys.executable,'-B','-c',program,str(db_port),str(source),\n                        'contract_review_e2e_'+secrets.token_hex(10)],cwd=scratch,env=env).returncode\n  finally:\n   if proc.poll() is None:\n    admin=mysql.parent/'mysqladmin.exe'\n    subprocess.run([str(admin),'--no-defaults','--host=127.0.0.1',f'--port={db_port}','--user=root','shutdown'],\n                   stdout=mysql_log,stderr=mysql_log,creationflags=subprocess.CREATE_NO_WINDOW,timeout=30)\n    try:proc.wait(timeout=30)\n    except subprocess.TimeoutExpired:\n     proc.terminate();proc.wait(timeout=20)\n   state['mysql_process_stopped']=proc.poll() is not None\n   with socket.socket() as listener:\n    state['mysql_port_closed']=listener.connect_ex(('127.0.0.1',db_port)) != 0\nprint(json.dumps({**state,'temporary_clone_removed':not temp.exists()},ensure_ascii=True))\nraise SystemExit(code)\n'@ | .venv/Scripts/python.exe -B -",
+    "exit_code": 0,
+    "fixture_kind": "合成审查数据，用于确定两个审查版本、规则等级及精确原文，不用于规则准确率评测。",
+    "earlier_runs": [
+      "首次脚本内嵌字符串语法错误，未启动验证环境。",
+      "浏览器初次有效运行在等待资料库读回时触发探针 5 秒断言上限，延长等待后复验。",
+      "第一次完整样式探针发现文件标签仍为 2.36:1，补齐浮动标签背景后通过。"
+    ],
+    "mysql_isolated": true,
+    "scene_filter": {
+      "filing_type_distinct": true,
+      "latest_only": true,
+      "peer_scope": true,
+      "gradio_filter_applied": true,
+      "custom_label_exact": true
+    },
+    "report": {
+      "priority_card_count": 2,
+      "high_before_medium": true,
+      "exact_original_mark": true,
+      "runtime_details_collapsed": true
+    },
+    "upload_dark": {
+      "mode": {
+        "foreground": "rgb(15, 23, 42)",
+        "background": "rgb(241, 245, 249)",
+        "contrast": 16.295987899750777
+      },
+      "scenario": {
+        "foreground": "rgb(15, 23, 42)",
+        "background": "rgb(241, 245, 249)",
+        "contrast": 16.295987899750777
+      },
+      "file": {
+        "foreground": "rgb(71, 85, 105)",
+        "background": "rgb(241, 245, 249)",
+        "contrast": 6.916973995632248
+      },
+      "version_option": {
+        "foreground": "rgb(15, 23, 42)",
+        "background": "rgb(255, 255, 255)",
+        "contrast": 17.85253496299567
+      }
+    },
+    "version_option_collapsed": true,
+    "app_stopped": true,
+    "isolated_db_cleaned": true,
+    "official_db_access": 0,
+    "official_db_writes": 0,
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "database_port": 8751,
+    "mysql_process_stopped": true,
+    "mysql_port_closed": true,
+    "temporary_clone_removed": true,
+    "screenshots": [
+      "library-scene.png",
+      "report-priority.png",
+      "upload-dark.png"
+    ]
+  },
+  "rule": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "stdout": "mode w27 corpus_sha256 2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611\r\nthresholds {'max_in_scope_misses': 0, 'max_false_positives': 0, 'min_new_controls': 16, 'min_strict_samples': 7}\r\nRS-01 declared_out_of_scope FN -\r\nRS-02 declared_out_of_scope FN -\r\nRS-03 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-04 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-06 corpus_defect FN -\r\nRS-07 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-09 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-10 corpus_defect FN -\r\nRS-11 declared_out_of_scope FN -\r\nRS-12 in_scope TP R-UNILATERAL-DISCRETION\r\nRS-13 declared_out_of_scope FN -\r\nRS-14 declared_out_of_scope FN -\r\nRS-15 declared_out_of_scope FN -\r\nRS-06R in_scope TP R-ABSOLUTE-EXEMPTION\r\nCT-01 control TN -\r\nCT-02 control TN -\r\nCT-03 control TN -\r\nCT-04 control TN -\r\nCT-05 control TN -\r\nCT-06 control TN -\r\nW22-I01 control TN -\r\nW22-I02 control TN -\r\nW22-I03 control TN -\r\nW22-I04 control TN -\r\nW22-I05 control TN -\r\nW22-I06 control TN -\r\nW22-I07 control TN -\r\nW22-C01 control TN -\r\nW22-C03 control TN -\r\nW22-C05 control TN -\r\nW22-C06 control TN -\r\nW22-C07 control TN -\r\nW22-C08 control TN -\r\nW22-C09 control TN -\r\nW22-C10 control TN -\r\nW22-I10 control TN -\r\nW22-I11 control TN -\r\nCT-W27-01 control TN -\r\nin_scope hits=6 misses=0 samples=6\r\nin_scope_legacy hits=5 misses=2 samples=7\r\nstrict hits=6 samples=8 baseline {'hits': 5, 'samples': 7} (兜底，非安全机制)\r\ncorpus_defect (记录, owner=null, status=pending, recall_measured=false) RS-06 RS-10\r\nout_of_scope_misses (记录) RS-01 RS-02 RS-11 RS-13 RS-14 RS-15\r\ncontrols FP=0 TN=24 new_controls=18\r\ninput_violations -\r\nstrict_admission PASS"
+  },
+  "numbers": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "remaining": [
+    "扫描原页与识别文字对照",
+    "OCR 金额、手写日期与真实跨页续表的准确性评测"
+  ]
+}

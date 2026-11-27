@@ -153,6 +153,11 @@ def _read_pdf(path: Path, *, allow_ocr=True) -> tuple[str, list[str], dict]:
         else:
             warnings.append(f'第{number}页无完整文字层，已用OCR识别；版面与表格为模型重建，未经人工核验。')
     text = "\n\n".join(parts)
+    offset = 0
+    for page_info, page_text in zip(pages, parts, strict=True):
+        end = offset + len(page_text)
+        page_info.update(text_start_offset=offset, text_end_offset=end)
+        offset = end + 2
     if not text.strip():
         raise ValueError("PDF 未提取到文字，可能是扫描件或空白页；OCR 兜底未启用或识别失败，不能将其当作已审查正文。")
     if ocr_count:warnings.insert(0,'本份含OCR识别内容，所有文字、阅读顺序与表格关系均需人工核对。')

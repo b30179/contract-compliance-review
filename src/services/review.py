@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import copy
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 import hashlib
 from io import BytesIO
 import json
+from math import isfinite
 import os
 from pathlib import Path
 import re
@@ -558,7 +560,7 @@ class ReviewService:
             if history_message:
                 markdown = report_with_history(markdown, history_message)
             emit("审查结果和报告已生成，正在保存")
-            from src.agents.obligation_candidates import extract_obligation_candidates
+            from src.agents.obligation_candidates import review_obligation_candidates
             result = {"review_id": identifier, "status": displayed.get("report_result", {}).get("status", "error"),
                       "mode": "llm_assisted" if advice.get("status") == "success" else "rule_based",
                       "mode_label": advice.get("mode_label", "真实离线规则审查"),
@@ -569,7 +571,7 @@ class ReviewService:
                        "assessment_status": "attachment_context_only" if context_only else "skipped_template_blank" if blank_input else
                                             "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
                       "candidate_filter": candidate_filter, "llm_result": advice,
-                      "obligation_candidates": extract_obligation_candidates(state['text']),
+                      "obligation_candidates": review_obligation_candidates(raw_result),
                       "report_markdown": markdown, "progress": progress}
             if history_message:
                 result["same_content_history"] = history
@@ -625,3 +627,39 @@ class ReviewService:
         if not path.is_file():
             raise ReviewError(404, "report_not_found", "未找到已保存的审查报告。")
         return path
+
+    def original_pdf_page(self, review_id: str, page_number: int, expected_sha256: str | None) -> bytes:
+        """渲染已完成审查对应的一页原件，调用方先核验审查归属。"""
+        import pypdfium2 as pdfium
+
+        folder = self._folder(review_id)
+        try:
+            path = (folder / "input.pdf").resolve(strict=True)
+            if path.parent != folder:
+                raise OSError("不属于当前审查目录")
+            with path.open("rb") as stream:
+                data = stream.read(MAX_FILE_BYTES + 1)
+        except OSError:
+            raise ReviewError(404, "original_pdf_missing", "未找到这次审查的原 PDF。") from None
+        if (len(data) > MAX_FILE_BYTES or not expected_sha256
+                or hashlib.sha256(data).hexdigest() != expected_sha256):
+            raise ReviewError(409, "original_pdf_changed", "原 PDF 与审查时的文件指纹不一致。")
+        if not self._review_lock.acquire(blocking=False):
+            raise ReviewError(429, "review_busy", "文档正在处理，请稍后重试预览。")
+        try:
+            with closing(pdfium.PdfDocument(data)) as document:
+                if not 1 <= page_number <= min(len(document), MAX_PDF_PAGES):
+                    raise ReviewError(404, "pdf_page_not_found", "原 PDF 中没有这一页。")
+                with closing(document[page_number - 1]) as page:
+                    width, height = page.get_size()
+                    if not all(isfinite(value) and value > 0 for value in (width, height)):
+                        raise ValueError("PDF 页面尺寸无效")
+                    scale = min(2.0, 1600 / max(width, height))
+                    with closing(page.render(scale=scale)) as bitmap:
+                        output = BytesIO()
+                        bitmap.to_pil().save(output, format="PNG")
+                        return output.getvalue()
+        except (pdfium.PdfiumError, ValueError, OSError):
+            raise ReviewError(422, "pdf_preview_failed", "这一页无法生成预览，请用原 PDF 核对。") from None
+        finally:
+            self._review_lock.release()

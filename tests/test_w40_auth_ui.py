@@ -81,4 +81,4 @@ def test_native_workspace_keeps_claim_separate_from_the_account_page():
         assert any(item['props'].get('elem_id')=='workspace-identity' for item in components)
     components=pages[PAGE_PATHS['auth-library']].config['components']
     labels={item['props'].get('label') for item in components if item['type']=='tabitem'}
-    assert labels == {'合同列表', '认领匿名记录'}
+    assert labels == {'合同列表', '已归档', '认领匿名记录', '审查报告', '原文证据', '人工复核记录'}

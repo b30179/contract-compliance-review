@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
+
+import gradio as gr
 
 from src.ui.workspace import PAGE_PATHS, build_workspace, index_notice
 
@@ -100,7 +103,7 @@ class W4ReadinessUiTests(unittest.TestCase):
         for path, page in self.pages.items():
             with self.subTest(path=path):
                 status_functions = {index for index, fn in page.fns.items()
-                                    if fn.fn.__name__ == "refresh_index_status"}
+                                    if getattr(fn.fn, "__name__", None) == "refresh_index_status"}
                 self.assertEqual(len(status_functions), 2)
                 for dependency in page.config["dependencies"]:
                     if dependency["id"] in status_functions:
@@ -168,6 +171,47 @@ class W4ReadinessUiTests(unittest.TestCase):
         content = index_notice(SimpleNamespace(service=service))
         self.assertNotIn("<script>", content)
         self.assertIn("&lt;script&gt;", content)
+
+    def test_report_loads_exact_finding_and_advances_only_after_saving_current_note(self):
+        result = fixture_result()
+        rule = result['rule_result']
+        fragment = rule['clauses'][0]['text']
+        start = rule['text'].index(fragment)
+        rule['clauses'][0].update(start_offset=start, end_offset=start + len(fragment))
+        rule['compliance_result']['findings'] = [
+            {'clause_index': 0, 'text': fragment, 'risk_level': '高', 'clause_type': '其他'},
+        ]
+        rows = [{"finding_id": 7, "clause_index": 0, "text": fragment, "origin": "rule",
+                 "clause_type": "其他", "note": "", "status": "pending"},
+                {"finding_id": 8, "clause_index": 0, "text": "合同原文", "origin": "llm",
+                 "clause_type": "其他", "note": "", "status": "pending"}]
+        self.facade.result = result
+        review_id = result['review_id']
+        self.request.query_params = {'review_id': review_id, 'tab': 'finding-review', 'finding_id': '7'}
+        saved = {**rows[0], 'note': '隔离夹具意见', 'status': 'reviewed'}
+        with patch.object(self.facade, 'finding_reviews', return_value={'items': rows}, create=True), \
+                patch.object(self.facade, 'save_finding_review', return_value=saved, create=True) as save:
+            load = self.callback('report', 'load_report')
+            outputs = load(self.request)
+            self.assertIn('finding_id=7', outputs[15])
+            self.assertEqual(outputs[16].constructor_args['selected'], 'finding-review')
+            self.assertIn('<mark ', outputs[19])
+            self.assertEqual(outputs[-1], (review_id, '7'))
+            submit = self.callback('report', 'save_and_continue')
+            with self.assertRaisesRegex(gr.Error, '证据载入'):
+                submit(review_id, '8', outputs[-1], '属于上一条的意见', True, self.request)
+            save.assert_not_called()
+            updated = submit(review_id, '7', outputs[-1], saved['note'], True, self.request)
+            save.assert_called_once_with(self.request, review_id, 7, saved['note'], confirmed=True)
+            self.assertEqual(updated[-2], (review_id, '8'))
+            self.assertIn('待复核 1 项', updated[0])
+            self.assertIn('查看人工意见', updated[-1])
+            self.assertIn('已载入下一条', updated[-3])
+            self.assertEqual(updated[4].constructor_args['value'], '')
+            self.request.query_params['finding_id'] = '99'
+            invalid = load(self.request)
+            self.assertIsNone(invalid[-1])
+            self.assertIn('不属于本次审查', invalid[-2])
 
 
 if __name__ == "__main__":

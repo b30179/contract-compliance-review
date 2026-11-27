@@ -18,6 +18,13 @@ _DATE = re.compile(_FULL)
 _NUMBER = r'[0-9一二三四五六七八九十百两]+'
 _RELATIVE = re.compile(r'(?:自|从)?(?P<anchor>[^。；;\n]{0,45}?)(?:之日|日)起\s*(?P<n>' + _NUMBER + r')\s*(?P<unit>天|日|个月|月|年)(?:内)?')
 _UNSURE = re.compile(r'若|如果|暂定|预计|另行|顺延|延期|工作日|不迟于另|示例')
+OCR_CONFIRMATION_MESSAGE = '本合同含 OCR 识别内容。请核对原 PDF 后，在履约页手工填写已确认的事项、日期和依据。'
+
+
+def input_uses_ocr(rule_result: dict) -> bool:
+    """同时兼容保存了整份来源或仅保存逐页来源的报告。"""
+    return (rule_result.get('input_text_source') in ('ocr_only', 'mixed_ocr')
+            or any(page.get('source') == 'ocr' for page in rule_result.get('input_ocr_pages') or []))
 
 
 def _dates(text):
@@ -121,3 +128,15 @@ def extract_obligation_candidates(text: str) -> dict:
                 'suggested_due_date': due, 'needs_date': due is None,
                 'basis': f'触发词「{trigger.group()}」位于原文 [{offset}, {offset + len(trigger.group())})；{reason}'})
     return {'version': 1, 'items': items, 'count': len(items)}
+
+
+def review_obligation_candidates(rule_result: dict) -> dict:
+    candidates = extract_obligation_candidates(rule_result.get('text') or '')
+    if input_uses_ocr(rule_result):
+        candidates.update(requires_image_review=True, message=OCR_CONFIRMATION_MESSAGE)
+        for item in candidates['items']:
+            original_basis = item.get('basis') or ''
+            item.update(suggested_due_date=None, needs_date=True,
+                        basis=(f"原推导：{original_basis}；"
+                               f"OCR 识别文本 [{item['evidence_start']}, {item['evidence_end']})，需对照原 PDF 核对。"))
+    return candidates

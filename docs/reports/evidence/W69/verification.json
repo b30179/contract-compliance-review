@@ -1,0 +1,138 @@
+{
+  "task_id": "T-09",
+  "owner": "Codex",
+  "date": "2026-11-26",
+  "start_head": "7ebcc23",
+  "files": [
+    "src/persistence/repository.py",
+    "src/services/workspace.py",
+    "src/api/workspace.py",
+    "src/ui/workspace.py",
+    "tests/test_w4_due_date_api.py",
+    "tests/test_w4_readiness_ui.py",
+    "tests/test_w40_auth_ui.py",
+    "tests/test_w44_auth_ui.py",
+    "TASKS.md",
+    "docs/reports/W69_report.md",
+    "docs/reports/evidence/W69/verification.json"
+  ],
+  "scope": "履约改期与提醒历史、资料库归档回看、原文证据和下载权限。保留开工时的 W68 待提交改动。",
+  "full_regression": {
+    "command": "@'\nimport os,subprocess,sys\nchild={k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_CONFIG_')}\nraise SystemExit(subprocess.call([sys.executable,'-B','-m','pytest','-q','-p','no:cacheprovider','tests','docs/reports/evidence/W34/verification.py'],env=child))\n'@ | .venv/Scripts/python.exe -B -",
+    "baseline": {
+      "from": "docs/reports/evidence/W68/verification.json",
+      "passed": 1577,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 496.28
+    },
+    "initial": {
+      "passed": 1576,
+      "subtests": 305,
+      "failed": 2,
+      "seconds": 533.95,
+      "exit_code": 1,
+      "failed_tests": [
+        "tests/test_w40_auth_ui.py::test_native_workspace_keeps_claim_separate_from_the_account_page",
+        "tests/test_w44_auth_ui.py::test_library_uses_separate_claim_panel_and_shared_account_entry"
+      ],
+      "explanation": "两条验收断言原先固定资料库只有合同列表和认领两页，已同步检查新增归档和历史审查内容，保留账户入口与认领断言。"
+    },
+    "final": {
+      "passed": 1578,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 454.53,
+      "exit_code": 0,
+      "stdout": ".......... [ 99%]\r\n...........                                                              [100%]\r\n1578 passed, 305 subtests passed in 454.53s (0:07:34)"
+    }
+  },
+  "targeted": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w4_due_date_api.py tests/test_w4_persistence.py tests/test_w4_version_history.py tests/test_w4_readiness_ui.py tests/test_w5_reminders.py tests/test_w4_repairs.py",
+    "passed": 58,
+    "subtests": 34,
+    "failed": 0,
+    "seconds": 47.36
+  },
+  "auth_ui": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w40_auth_ui.py tests/test_w44_auth_ui.py",
+    "passed": 10,
+    "failed": 0,
+    "seconds": 30.68
+  },
+  "browser_mysql": {
+    "command": "@'\nimport json,os,secrets,shutil,socket,subprocess,sys,tempfile,time\nfrom pathlib import Path\nimport pymysql\n\nroot=Path.cwd()\nmysql=Path(shutil.which(\"mysqld\") or r\"C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe\")\nassert mysql.is_file()\nsource=(root/'data/scanned/W11_public_contracts_20261105/futian-social.pdf').resolve(strict=True)\nwith socket.socket() as allocation:\n allocation.bind(('127.0.0.1',0))\n db_port=allocation.getsockname()[1]\nassert db_port != 3306\nstate={\"official_db_access\":0,\"official_db_writes\":0,\"external_requests\":0,\"provider_response_calls\":0,\"database_port\":db_port}\nprogram=r\"\"\"\nimport hashlib,json,socket,sys,threading,time\nfrom datetime import datetime,timedelta\nfrom pathlib import Path\nfrom zoneinfo import ZoneInfo\nfrom playwright.sync_api import sync_playwright,expect\nfrom sqlalchemy import text\nfrom uvicorn import Config,Server\nfrom src.runtime import configure_runtime\nfrom src.api.workspace import create_workspace_app\nfrom src.data_loader.ocr_runtime import get_ocr_runtime\nfrom src.persistence.database import Database\nfrom src.services.review import ReviewService\nfrom tests.test_w40_index_guard import fixture_law\n\nconfigure_runtime()\ndb_port=int(sys.argv[1])\nsource=Path(sys.argv[2]); archive_uri=sys.argv[3]\ndatabase=Database.for_mysql_isolated(\"mysql+pymysql://root@127.0.0.1:\"+str(db_port)+\"/\"+archive_uri)\nstate={}\nservice=ReviewService()\nworker=None\nserver=None\nsock=None\nruntime=None\ntry:\n database.create_database()\n database.migrate()\n with database.engine.connect() as conn:\n  port,name=conn.execute(text(\"SELECT @@port,DATABASE()\")).one()\n  assert port==db_port!=3306 and name==archive_uri\n state['mysql_isolated']=True\n service.laws_path.parent.mkdir(parents=True,exist_ok=True)\n with service.laws_path.open('x',encoding='utf-8') as stream:\n  stream.write(''.join(json.dumps(fixture_law(f'w69-{i}'),ensure_ascii=False)+'\\n' for i in range(3)))\n assert service.prepare_index()['status']=='ready'\n runtime=get_ocr_runtime()\n runtime.start()\n until=time.monotonic()+340\n while runtime.status()['table']['state']!='ready':\n  if time.monotonic()>until:raise TimeoutError(\"OCR structure not ready\")\n  time.sleep(1)\n app=create_workspace_app(service,database=database,with_ui=True,prepare=False)\n sock=socket.socket()\n sock.bind(('127.0.0.1',0))\n port=sock.getsockname()[1]\n server=Server(Config(app,log_level='warning',access_log=False))\n worker=threading.Thread(target=server.run,kwargs={'sockets':[sock]},daemon=True)\n worker.start()\n for _ in range(150):\n  if server.started:break\n  time.sleep(.1)\n assert server.started\n with sync_playwright() as engine:\n  browser=engine.chromium.launch(channel='msedge',headless=True)\n  try:\n   url=f'http://127.0.0.1:{port}'\n   ctx=browser.new_context(base_url=url,accept_downloads=True)\n   peer=browser.new_context(base_url=url)\n   def checked(response,code=200):\n    assert response.status==code,(response.url.split('?')[0],response.status,code)\n    return response\n   def api(method,path,code=200,**kwargs):\n    return checked(ctx.request.fetch(path,method=method,timeout=240000,**kwargs),code)\n   from secrets import token_urlsafe\n   for client in (ctx,peer):\n    checked(client.request.get('/api/auth/me'))\n   scan_bytes=source.read_bytes()\n   scan=api('POST','/api/review',multipart={'file':{'name':'official-scan.pdf','mimeType':'application/pdf','buffer':scan_bytes},'mode':'rule_based'}).json()\n   scan_id=scan['review_id']\n   pages=scan['rule_result']['input_ocr_pages']\n   assert len(pages)==5 and all(item['source']=='ocr' for item in pages),len(pages)\n   for context,tag in ((ctx,'owner'),(peer,'peer')):\n    checked(context.request.post('/api/auth/register',data={'email':tag+'@example.invalid','password':token_urlsafe(24)}))\n   claimed=api('POST','/api/auth/claim').json()\n   assert claimed['claimed_reviews']==1,claimed.get('status')\n   scan_contract=api('GET','/api/review/'+scan_id).json()['db_contract_id']\n   date=api('GET','/api/contracts/'+scan_contract+'/due-date').json()\n   assert date['due_date'] is None and date['requires_image_review']\n   state['source_scan']={'source_sha256':hashlib.sha256(scan_bytes).hexdigest(),'pages':len(pages),'engines':sorted({p['engine'] for p in pages}),'claimed_reviews':claimed['claimed_reviews'],'auto_prefilled_date':False,'date_candidate_count':len(date['candidates'])}\n\n   now=datetime.now(ZoneInfo('Asia/Shanghai')).date()\n   a,b,c,new_day=[(now+timedelta(days=n)).isoformat() for n in (20,47,56,72)]\n   fixture_body=('W69 synthetic acceptance document\\n'\n                 '\\u5408\\u540c\\u5230\\u671f\\u65e5\\uff1a'+a+'\\u3002\\u4e59\\u65b9\\u4ea4\\u4ed8\\u6d4b\\u8bd5\\u8bbe\\u5907\\u3002').encode('utf-8')\n   fixture=api('POST','/api/review',multipart={'file':{'name':'w69-fixture.txt','mimeType':'text/plain','buffer':fixture_body},'mode':'rule_based'}).json()\n   contract=api('GET','/api/review/'+fixture['review_id']).json()['db_contract_id']\n   def obligation(desc,due):\n    return api('POST','/api/obligations',data={'contract_id':contract,'description':desc,'due_date':due,'source_note':'Synthetic fixture date source'}).json()\n   first=obligation('W69 Case A',a); second=obligation('W69 Case B',b)\n   init=api('POST','/api/reminders/run').json()\n   assert init['created_count']==2\n   page=ctx.new_page()\n   page.set_default_timeout(25000)\n   page.goto('/ui/09-obligation/',wait_until='domcontentloaded')\n   page.get_by_role('tab',name='\\u7ef4\\u62a4\\u5c65\\u7ea6\\u4e8b\\u9879').click()\n   field=page.locator('#obligation-manage-item input')\n   due=page.locator('#obligation-manage-date textarea, #obligation-manage-date input').first\n   note=page.locator('#obligation-manage-source textarea, #obligation-manage-source input').first\n   def pick(locator,title):\n    locator.click()\n    page.get_by_role('option').filter(has_text=title).click()\n   pick(field,'W69 Case A')\n   due.fill(c)\n   note.fill('Discarded Case A draft')\n   pick(field,'W69 Case B')\n   expect(due).to_have_value('')\n   expect(note).to_have_value('')\n   due.fill(new_day)\n   note.fill('Verified Case B source')\n   expect(page.locator('#obligation-manage-current')).to_contain_text(b)\n   expect(due).to_have_value(new_day)\n   expect(note).to_have_value('Verified Case B source')\n   page.locator('#obligation-manage-confirm input').check()\n   page.locator('#obligation-manage-save').click()\n   expect(page.locator('#obligation-manage-result')).to_contain_text(new_day)\n   indexed={row['id']:row for row in api('GET','/api/obligations').json()['items']}\n   assert indexed[first['id']]['due_date']==a and indexed[first['id']]['revision']==1\n   assert indexed[second['id']]['due_date']==new_day and indexed[second['id']]['revision']==2\n   assert indexed[second['id']]['source_note']=='Verified Case B source'\n   assert api('POST','/api/reminders/run').json()['created_count']==1\n   assert api('POST','/api/reminders/run').json()['created_count']==0\n   before=api('GET','/api/obligations').json()['notifications']\n   assert {(row['revision'],row['due_date']) for row in before if row['obligation_id']==second['id']}=={(1,b),(2,new_day)}\n   state['reschedule']={'switched_items':2,'first_revision':1,'second_revision':2,'old_and_new_dates_preserved':True,'created_before_change':2,'created_after_change':1,'created_on_repeat':0}\n\n   page.goto('/ui/08-auth-library/',wait_until='domcontentloaded')\n   pick(page.locator('#library-selected-contract input'),scan_contract)\n   page.get_by_text('\\u5bfc\\u51fa\\u4e0e\\u5f52\\u6863\\u7ba1\\u7406',exact=True).click()\n   expect(page.locator('#library-delete-confirm')).to_contain_text('\\u505c\\u6b62\\u751f\\u6210\\u65b0\\u63d0\\u9192')\n   page.locator('#library-delete-confirm input').check()\n   page.locator('#library-delete').click()\n   expect(page.locator('#library-operation')).to_contain_text('\\u5df2\\u5f52\\u6863')\n   expect(page.locator('#library-rows')).not_to_contain_text(scan_contract)\n   page.get_by_role('tab',name='\\u5df2\\u5f52\\u6863',exact=True).click()\n   expect(page.locator('#library-archive-rows')).to_contain_text(scan_contract)\n   page.locator('#library-archive-rows a').filter(has_text='\\u67e5\\u770b\\u62a5\\u544a').click()\n   expect(page.locator('#library-archive-downloads')).to_contain_text('HTML')\n   expect(page.locator('#library-archive-report')).not_to_be_empty()\n   page.get_by_role('tab',name='\\u539f\\u6587\\u8bc1\\u636e',exact=True).click()\n   expect(page.locator('#library-archive-original pre')).not_to_be_empty()\n   with page.expect_download() as download_info:\n    page.locator('#library-archive-downloads a').filter(has_text='HTML').click()\n   assert download_info.value.suggested_filename.endswith('.html')\n   assert api('GET','/api/review/'+scan_id+'/report?archived=true').text()\n   assert api('GET','/api/contracts/'+scan_contract+'/export?confirmed=true').json()['reviews'][0]['review_id']==scan_id\n   for path in ('/api/review/'+scan_id+'?archived=true','/api/review/'+scan_id+'/report?archived=true',\n                '/api/review/'+scan_id+'/report.html?archived=true','/api/contracts/'+scan_contract+'/export?confirmed=true'):\n    checked(peer.request.get(path),404)\n   assert checked(peer.request.get('/api/contracts?archived=true')).json()['items']==[]\n   api('GET','/api/review/'+scan_id,404)\n   api('DELETE','/api/contracts/'+contract+'?confirmed=true')\n   assert api('POST','/api/reminders/run').json()['checked_count']==0\n   state['archive']={'record_visible':True,'historical_report_read':True,'evidence_read':True,'html_download':True,\n                     'markdown_download':True,'full_export':True,'peer_denied_endpoints':4,'new_reminders_after_archive':0}\n  finally:\n   browser.close()\nfinally:\n if server is not None:\n  server.should_exit=True\n  worker.join(25)\n  state['app_stopped']=not worker.is_alive()\n if sock is not None:sock.close()\n if runtime is not None:\n  runtime.close()\n  state['ocr_workers_stopped']=all(w.process is None or w.process.poll() is not None for w in runtime.workers.values())\n stopper=getattr(service,'stop_preparation',None)\n if stopper is not None:stopper()\n if database._owns_isolated_database:\n  state['isolated_db_cleaned']=database.drop_owned_isolated_database()['verified_absent']\n database.dispose()\n print(json.dumps(state,ensure_ascii=True))\n\"\"\"\nwith tempfile.TemporaryDirectory(prefix='codex-w69-e2e-',ignore_cleanup_errors=True) as temporary:\n temp=Path(temporary).resolve()\n data=temp/'mysql'\n data.mkdir()\n scratch=temp/'check'\n scratch.mkdir()\n for entry in ('src','scripts','tests'):\n  shutil.copytree(root/entry,scratch/entry,ignore=shutil.ignore_patterns('__pycache__'))\n shutil.copytree(root/'docs/design/components',scratch/'docs/design/components')\n settings=[str(mysql),'--no-defaults',f'--basedir={mysql.parent.parent}',f'--datadir={data}']\n with (temp/'mysql-out.txt').open('wb') as mysql_log:\n  code=subprocess.run([*settings,'--initialize-insecure'],stdout=mysql_log,stderr=mysql_log,creationflags=subprocess.CREATE_NO_WINDOW,timeout=180).returncode\n  assert code==0,code\n  proc=subprocess.Popen([*settings,f'--port={db_port}','--bind-address=127.0.0.1','--mysqlx=OFF','--skip-log-bin'],\n                        stdout=mysql_log,stderr=mysql_log,creationflags=subprocess.CREATE_NO_WINDOW)\n  try:\n   deadline=time.monotonic()+70\n   while True:\n    try:\n     with pymysql.connect(host='127.0.0.1',port=db_port,user='root',connect_timeout=2) as conn:\n      with conn.cursor() as cur:\n       cur.execute('SELECT @@port,@@datadir')\n       actual,path=cur.fetchone()\n       assert actual==db_port and Path(path).resolve()==data\n       break\n    except pymysql.MySQLError:\n     if time.monotonic()>deadline or proc.poll() is not None:raise\n     time.sleep(1)\n   env={k:v for k,v in os.environ.items() if not k.upper().startswith(('CONTRACT_REVIEW_','GIT_CONFIG_'))}\n   env.update(PYTHONPATH=str(scratch),PYTHONIOENCODING='utf-8',GRADIO_ANALYTICS_ENABLED='False',\n              CONTRACT_REVIEW_OCR_ENABLED='1',\n              CONTRACT_REVIEW_OCR_MODEL_ROOT=str(root/'.runtime/ocr-models'),\n              CONTRACT_REVIEW_OCR_EXTRA_LIBS=str(root/'.runtime/ocr-extras'),\n              CONTRACT_REVIEW_JWT_SECRET=secrets.token_urlsafe(48))\n   code=subprocess.run([sys.executable,'-B','-c',program,str(db_port),str(source),\n                        'contract_review_e2e_'+secrets.token_hex(10)],cwd=scratch,env=env).returncode\n  finally:\n   if proc.poll() is None:\n    admin=mysql.parent/'mysqladmin.exe'\n    subprocess.run([str(admin),'--no-defaults','--host=127.0.0.1',f'--port={db_port}','--user=root','shutdown'],\n                   stdout=mysql_log,stderr=mysql_log,creationflags=subprocess.CREATE_NO_WINDOW,timeout=30)\n    try:proc.wait(timeout=30)\n    except subprocess.TimeoutExpired:\n     proc.terminate();proc.wait(timeout=20)\n   state['mysql_process_stopped']=proc.poll() is not None\n   with socket.socket() as listener:\n    state['mysql_port_closed']=listener.connect_ex(('127.0.0.1',db_port)) != 0\nprint(json.dumps({**state,'temporary_clone_removed':not temp.exists()},ensure_ascii=True))\nraise SystemExit(code)\n'@ | .venv/Scripts/python.exe -B -",
+    "exit_code": 0,
+    "initial": {
+      "exit_code": 1,
+      "source_scan_upload_and_claim_passed": true,
+      "failure": "在 Gradio 前端独立 JS 事件后链式读取摘要未触发，实际浏览器当前到期日摘要为空。修为独立摘要事件。",
+      "mysql_port_closed": true,
+      "temporary_clone_removed": true
+    },
+    "mysql_isolated": true,
+    "source_scan": {
+      "source_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+      "pages": 5,
+      "engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "claimed_reviews": 1,
+      "auto_prefilled_date": false,
+      "date_candidate_count": 0
+    },
+    "reschedule": {
+      "switched_items": 2,
+      "first_revision": 1,
+      "second_revision": 2,
+      "old_and_new_dates_preserved": true,
+      "created_before_change": 2,
+      "created_after_change": 1,
+      "created_on_repeat": 0
+    },
+    "archive": {
+      "record_visible": true,
+      "historical_report_read": true,
+      "evidence_read": true,
+      "html_download": true,
+      "markdown_download": true,
+      "full_export": true,
+      "peer_denied_endpoints": 4,
+      "new_reminders_after_archive": 0
+    },
+    "app_stopped": true,
+    "ocr_workers_stopped": true,
+    "isolated_db_cleaned": true,
+    "official_db_access": 0,
+    "official_db_writes": 0,
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "database_port": 14888,
+    "mysql_process_stopped": true,
+    "mysql_port_closed": true,
+    "temporary_clone_removed": true,
+    "notes": [
+      "扫描件是公开原件。改期、历史通知与去重用另一个明确标注合成的有日期合同。",
+      "隔离副本缺少引用映射，历史 HTML 按已有降级路径下载。"
+    ]
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "stdout": "mode w27 corpus_sha256 2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611\r\nthresholds {'max_in_scope_misses': 0, 'max_false_positives': 0, 'min_new_controls': 16, 'min_strict_samples': 7}\r\nRS-01 declared_out_of_scope FN -\r\nRS-02 declared_out_of_scope FN -\r\nRS-03 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-04 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-06 corpus_defect FN -\r\nRS-07 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-09 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-10 corpus_defect FN -\r\nRS-11 declared_out_of_scope FN -\r\nRS-12 in_scope TP R-UNILATERAL-DISCRETION\r\nRS-13 declared_out_of_scope FN -\r\nRS-14 declared_out_of_scope FN -\r\nRS-15 declared_out_of_scope FN -\r\nRS-06R in_scope TP R-ABSOLUTE-EXEMPTION\r\nCT-01 control TN -\r\nCT-02 control TN -\r\nCT-03 control TN -\r\nCT-04 control TN -\r\nCT-05 control TN -\r\nCT-06 control TN -\r\nW22-I01 control TN -\r\nW22-I02 control TN -\r\nW22-I03 control TN -\r\nW22-I04 control TN -\r\nW22-I05 control TN -\r\nW22-I06 control TN -\r\nW22-I07 control TN -\r\nW22-C01 control TN -\r\nW22-C03 control TN -\r\nW22-C05 control TN -\r\nW22-C06 control TN -\r\nW22-C07 control TN -\r\nW22-C08 control TN -\r\nW22-C09 control TN -\r\nW22-C10 control TN -\r\nW22-I10 control TN -\r\nW22-I11 control TN -\r\nCT-W27-01 control TN -\r\nin_scope hits=6 misses=0 samples=6\r\nin_scope_legacy hits=5 misses=2 samples=7\r\nstrict hits=6 samples=8 baseline {'hits': 5, 'samples': 7} (兜底，非安全机制)\r\ncorpus_defect (记录, owner=null, status=pending, recall_measured=false) RS-06 RS-10\r\nout_of_scope_misses (记录) RS-01 RS-02 RS-11 RS-13 RS-14 RS-15\r\ncontrols FP=0 TN=24 new_controls=18\r\ninput_violations -\r\nstrict_admission PASS"
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "summary": {
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    }
+  },
+  "remaining": [
+    "含明确可核验期限的公开已签扫描合同全流程",
+    "采购类型筛选与深色偏好对比度",
+    "金额、手写日期、真实跨页表格识别评测"
+  ]
+}

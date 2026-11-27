@@ -302,12 +302,40 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             file.file.close()
 
     @app.get("/api/review/{review_id}")
-    def get_review(request: Request, review_id: str):
+    def get_review(request: Request, review_id: str, archived: bool = False):
+        if archived:
+            return facade.archived_review(request, review_id)
         return facade.get_review(request, review_id)
 
+    @app.get("/api/review/{review_id}/original-page/{page_number}")
+    def original_page(request: Request, review_id: str, page_number: int, archived: bool = False):
+        payload = (facade.archived_review(request, review_id) if archived
+                   else facade.get_review(request, review_id, flush_pending=False))
+        png = service.original_pdf_page(review_id, page_number, payload.get("input_sha256"))
+        return Response(png, media_type="image/png", headers={
+            "Cache-Control": "private, no-store",
+            "Cross-Origin-Resource-Policy": "same-origin",
+            "X-Content-Type-Options": "nosniff",
+        })
+
     @app.get("/api/review/{review_id}/findings")
-    def finding_reviews(request: Request, review_id: str):
-        return facade.finding_reviews(request, review_id)
+    def finding_reviews(request: Request, review_id: str, archived: bool = False):
+        return JSONResponse(facade.finding_reviews(request, review_id, archived=archived),
+                            headers={"Cache-Control": "private, no-store"})
+
+    @app.get("/api/review/{review_id}/findings/report.html")
+    def finding_review_report(request: Request, review_id: str, archived: bool = False):
+        from src.services.finding_review_report import CHECKLIST_CSP, render_review_checklist
+
+        items = facade.finding_reviews(request, review_id, archived=archived)["items"]
+        snapshot = (facade.archived_review(request, review_id) if archived
+                    else facade.get_review(request, review_id, flush_pending=False))
+        html = render_review_checklist(snapshot, items, archived=archived)
+        return Response(html, media_type="text/html", headers={
+            "Content-Disposition": f'attachment; filename="review-{review_id}-checklist.html"',
+            "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+            "Content-Security-Policy": CHECKLIST_CSP,
+        })
 
     @app.put("/api/review/{review_id}/findings/{finding_id}/human-review")
     def save_finding_review(request: Request, review_id: str, finding_id: int, payload: dict):
@@ -340,15 +368,20 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                 file.file.close()
 
     @app.get("/api/review/{review_id}/report")
-    def report(request: Request, review_id: str):
+    def report(request: Request, review_id: str, archived: bool = False):
+        if archived:
+            payload = facade.archived_review(request, review_id)
+            return Response(payload.get("report_markdown") or "", media_type="text/markdown; charset=utf-8",
+                            headers={"Content-Disposition": 'attachment; filename="review-' + review_id + '.md"',
+                                     "Cache-Control": "no-store"})
         facade.get_review(request, review_id)
         return FileResponse(service.report_path(review_id), media_type="text/markdown; charset=utf-8",
                             filename="review-" + review_id + ".md")
 
     @app.get("/api/review/{review_id}/report.html")
-    def html_report(request: Request, review_id: str):
+    def html_report(request: Request, review_id: str, archived: bool = False):
         # Same owner check as every saved-review read; never expose a Gradio file path.
-        payload = facade.get_review(request, review_id)
+        payload = get_review(request, review_id, archived)
         from scripts.w28_html_report import render_html, CSP, safe_load_citation_map
         if citation_map_path:
             citation_map = safe_load_citation_map(citation_map_path)
@@ -374,8 +407,9 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                      'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'})
 
     @app.get("/api/contracts")
-    def contracts(request: Request, title: str = "", contract_type: str = "", date_from: str = "", date_to: str = ""):
-        return facade.library(request, title, contract_type, date_from, date_to)
+    def contracts(request: Request, title: str = "", contract_type: str = "", date_from: str = "", date_to: str = "",
+                  archived: bool = False, scenario: str = ""):
+        return facade.library(request, title, contract_type, date_from, date_to, archived=archived, scenario=scenario)
 
     @app.get("/api/contracts/{contract_id}")
     def get_contract(request: Request, contract_id: str):
@@ -390,7 +424,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         facade.export_link(request, contract_id, confirmed)
         result = facade.repository.export(contract_id, facade.principal(request))
         return Response(json.dumps(result, ensure_ascii=False, indent=2), media_type="application/json",
-                        headers={"Content-Disposition": 'attachment; filename="contract-' + contract_id + '.json"'})
+                        headers={"Content-Disposition": 'attachment; filename="contract-' + contract_id + '.json"',
+                                 "Cache-Control": "private, no-store"})
 
     @app.get("/api/analytics")
     def analytics(request: Request):

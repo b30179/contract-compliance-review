@@ -133,6 +133,59 @@ def test_finding_opinion_is_scoped_and_separate_from_the_review_snapshot(workspa
         assert session.get(Review, pair["left_id"]).result_json["rule_result"] == before["rule_result"]
 
 
+def test_archived_opinions_remain_read_only_downloadable_and_bound_to_their_review(workspace):
+    from bs4 import BeautifulSoup
+
+    db, owner, peer, guest, _, contract, pair, _ = workspace
+    export = f'/api/contracts/{contract}/export'
+    assert owner.get(export, params={'confirmed': True}).json()['finding_reviews'] == {
+        'status': 'unavailable', 'reviews': [],
+    }
+    db.migrate()
+    left, right = [f'/api/review/{pair[key]}' for key in ('left_id', 'right_id')]
+    snapshots = owner.get(export, params={'confirmed': True}).raise_for_status().json()['reviews']
+    notes = ['核验意见\n<script>夹具文本</script>', '另一版本的独立意见']
+    saved = []
+    for path, note in zip((left, right), notes, strict=True):
+        assert owner.get(path + '/findings', params={'archived': True}).status_code == 404
+        assert owner.get(path + '/findings/report.html', params={'archived': True}).status_code == 404
+        [item] = owner.get(path + '/findings').raise_for_status().json()['items']
+        write = path + f'/findings/{item["finding_id"]}/human-review'
+        saved.append(owner.put(write, json={'note': note, 'confirmed': True}).raise_for_status().json())
+        assert owner.get(path + '/findings/report.html').raise_for_status().headers['cache-control'] == 'private, no-store'
+
+    owner.delete(f'/api/contracts/{contract}', params={'confirmed': True}).raise_for_status()
+    archived = {'archived': True}
+    for path, item, note in zip((left, right), saved, notes, strict=True):
+        assert owner.get(path + '/findings').status_code == 404
+        assert owner.get(path + '/findings/report.html').status_code == 404
+        assert peer.get(path + '/findings', params=archived).status_code == 404
+        assert peer.get(path + '/findings/report.html', params=archived).status_code == 404
+        assert guest.get(path + '/findings/report.html', params=archived).status_code == 401
+        assert owner.get(path + '/findings', params=archived).raise_for_status().json()['items'] == [item]
+        write = path + f'/findings/{item["finding_id"]}/human-review'
+        assert owner.put(write, params=archived, json={'note': '归档后不可覆盖', 'confirmed': True}).status_code == 404
+        report = owner.get(path + '/findings/report.html', params=archived).raise_for_status()
+        assert report.headers['cache-control'] == 'private, no-store'
+        assert report.headers['content-disposition'].endswith('-checklist.html"')
+        html = BeautifulSoup(report.text, 'html.parser')
+        assert html.select_one('p.od-review-note').text == note
+        assert html.select_one('time').text == item['reviewed_at_utc']
+        assert html.select_one('blockquote').text == item['text']
+        assert not html.select('script, iframe, img, link')
+        assert '已复核 1 / 1' in html.text and '归档审查' in html.text
+
+    assert owner.get(export).status_code == 422
+    assert peer.get(export, params={'confirmed': True}).status_code == 404
+    exported = owner.get(export, params={'confirmed': True}).raise_for_status().json()
+    assert exported['reviews'] == snapshots
+    assert exported['finding_reviews'] == {
+        'status': 'available',
+        'reviews': [{'review_id': snapshot['review_id'], 'items': [item]}
+                    for snapshot, item in zip(snapshots, saved, strict=True)],
+    }
+
+
 def test_manual_obligation_retries_keep_one_audit_and_notification(workspace):
     db, owner, _, _, _, contract, _, _ = workspace
     due = (datetime.now(SHANGHAI).date() + timedelta(days=10)).isoformat()

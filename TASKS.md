@@ -41,6 +41,12 @@
 > T-09 的 W65 由 Codex 主负责。更新账户入口与合同归属流程。验收为游客能读本次报告、登录或注册保留认领去向、确认后可回到原报告，且其他账户不能读取。隔离 Chrome 验收通过，T-09 整体保持 Review。 [W65 报告](docs/reports/W65_report.md)
 > T-09 的 W66 由 Codex 主负责。本地子 Agent 独立复核顶栏样式与键盘跳转。隔离 Chrome 复验首页和上传页的登录按钮、顶栏空白及 Tab/Enter 操作通过。T-09 整体保持 Review。 [W66 报告](docs/reports/W66_report.md)
 > T-09 的 W67 由 Codex 主负责。复验 10 个业务页面、账户入口、七项开题功能、异常处理、独占 MySQL 的重启与备份恢复。学校和答辩包缺启动依赖、软归档缺历史回看、日期候选在事项留空时可入库，列为优先修正。T-09 整体保持 Review。 [W67 报告](docs/reports/W67_report.md)
+> T-09 的 W68 由 Codex 主负责。含 OCR 的报告保留候选证据，履约日期由用户核对原件后手填；文字合同留空事项不能保存，日期抽取保留已填写的事项。真实扫描页、隔离接口和浏览器已复验，T-09 整体保持 Review。 [W68 报告](docs/reports/W68_report.md)
+> T-09 的 W69 由 Codex 主负责。已修复改期草稿被回填覆盖，补齐所有者的归档回看和下载。真实浏览器和独占 MySQL 验证了快速切换、修订后提醒去重和跨账户隔离。已签扫描件缺明确日期，改期使用独立合成合同复验。T-09 整体保持 Review。 [W69 报告](docs/reports/W69_report.md)
+> T-09 的 W70 由 Codex 主负责。资料库可按最新审查场景筛选，暗色偏好下修复上传标签，报告首屏提供规则复核卡片和原文定位。独占 MySQL、Edge 与全量回归已复验。扫描原页对照待补，T-09 保持 Review。 [W70 报告](docs/reports/W70_report.md)
+> T-09 的 W71 由 Codex 主负责。报告可直达已核验的 PDF 页，对照原页与本页抽取文字，旧档保留全文。已用真实 5 页扫描件、Edge 和独占 MySQL 复验定位、翻页、放大、缺原件回退和归档隔离，规则与数字门禁通过。T-09 整体保持 Review。 [W71 报告](docs/reports/W71_report.md) [验收收据](docs/reports/evidence/W71/verification.json)
+> T-09 的 W72 由 Codex 主负责。报告可直达条款原页并填写人工意见，保存后同步更新进度，支持继续至下一条待复核项。真实扫描合同验证了 1/21 保存、重新登录回查和账户隔离；风险卡直达由合成合同验证。T-09 整体保持 Review。 [W72 报告](docs/reports/W72_report.md) [验收收据](docs/reports/evidence/W72/verification.json)
+> T-09 的 W73 由 Codex 主负责。归档审查可只读回看人工意见并定位原页，在用与归档审查均可下载 HTML 复核清单，合同 JSON 按审查编号附带意见。真实扫描合同及隔离浏览器复验通过，组合回归、规则和数字门禁均通过。T-09 整体保持 Review。 [W73 报告](docs/reports/W73_report.md) [验收收据](docs/reports/evidence/W73/verification.json)
 > T-12 于 2026-11-26 由 Yuki 登记（主人 seq 688「可以交给 codex 问一下让他想办法怎么办」）：采集器扫描件密度问题，事实与验收见 `docs/plans/毕设-T12-采集器扫描件密度-20261126.md`；可并入 T-05 一起执行。DSH 线只提供实测数据，不改 `scripts/w12_contract_collector.py`。
 
 ---

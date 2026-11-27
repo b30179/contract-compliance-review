@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 import secrets
 import tempfile
@@ -128,12 +129,127 @@ class W4DueDateAPITests(unittest.TestCase):
         self.assertEqual(self.candidate(contract_id).status_code, 404)
         self.assertEqual(self.counts(), (0, 0, 0))
 
+    def test_original_page_matches_saved_pdf_and_respects_active_and_archive_ownership(self):
+        import fitz
+
+        with fitz.open() as document:
+            for number in (1, 2):
+                page = document.new_page(width=360, height=480)
+                page.insert_text((42, 60), f'Isolated PDF page {number}')
+            raw_pdf = document.tobytes()
+        review = fixture_result()
+        review.update(filename='isolated-fixture.pdf', input_sha256=sha256(raw_pdf).hexdigest())
+        contract_id = self.facade.repository.save_review(review, self.principal)['id']
+        folder = self.service.root / 'data' / 'reviews' / review['review_id']
+        folder.mkdir(parents=True)
+        original = folder / 'input.pdf'
+        path = '/api/review/' + review['review_id'] + '/original-page/'
+        self.assertEqual(self.owner.get(path + '1').status_code, 404)
+        original.write_bytes(raw_pdf)
+
+        with patch.object(self.facade, '_flush_pending', side_effect=AssertionError('preview must be read-only')):
+            first = self.owner.get(path + '1')
+            second = self.owner.get(path + '2')
+            for response in (first, second):
+                self.assertEqual(response.status_code, 200, response.text[:120])
+                self.assertEqual(response.headers['content-type'], 'image/png')
+                self.assertEqual(response.headers['cache-control'], 'private, no-store')
+                self.assertEqual(response.headers['cross-origin-resource-policy'], 'same-origin')
+                self.assertTrue(response.content.startswith(b'\x89PNG\r\n\x1a\n'))
+            self.assertNotEqual(first.content, second.content)
+            self.assertEqual(self.owner.get(path + '3').status_code, 404)
+            self.assertEqual(self.other.get(path + '1').status_code, 404)
+            self.assertEqual(self.owner.get(path + '1', params={'archived': True}).status_code, 404)
+            original.write_bytes(raw_pdf + b'altered')
+            self.assertEqual(self.owner.get(path + '1').status_code, 409)
+            original.write_bytes(raw_pdf)
+
+        self.owner.post('/api/auth/register', json={
+            'email': 'original-owner@example.invalid', 'password': 'isolated preview fixture password'}).raise_for_status()
+        self.owner.post('/api/auth/claim').raise_for_status()
+        self.owner.delete('/api/contracts/' + contract_id, params={'confirmed': True}).raise_for_status()
+        self.assertEqual(self.owner.get(path + '1').status_code, 404)
+        archived = self.owner.get(path + '1', params={'archived': True})
+        self.assertEqual(archived.status_code, 200)
+        self.assertEqual(archived.content, first.content)
+        self.assertEqual(self.other.get(path + '1', params={'archived': True}).status_code, 404)
+        self.assertEqual(self.counts(), (0, 0, 0))
+
+    def test_archive_owner_can_read_all_versions_and_download_but_cannot_write(self):
+        contract_id, first = self.save_review("隔离历史审查甲：到期日：2027-01-15。")
+        _, second = self.save_review("隔离历史审查乙：到期日：2027-02-18。", contract_id)
+        for client, label in ((self.owner, "archive-owner"), (self.other, "archive-peer")):
+            registered = client.post("/api/auth/register", json={
+                "email": label + "@example.invalid", "password": "isolated archive fixture password"})
+            self.assertEqual(registered.status_code, 200, registered.text)
+        self.owner.post("/api/auth/claim").raise_for_status()
+
+        query = {"archived": True}
+        self.assertEqual(self.owner.get("/api/review/" + first["review_id"], params=query).status_code, 404)
+        self.assertEqual(self.owner.delete("/api/contracts/" + contract_id).status_code, 422)
+        self.owner.delete("/api/contracts/" + contract_id, params={"confirmed": True}).raise_for_status()
+        self.assertEqual(self.owner.get("/api/contracts").json()["items"], [])
+        [archived] = self.owner.get("/api/contracts", params=query).json()["items"]
+        self.assertEqual(archived["id"], contract_id)
+        self.assertTrue(archived["archived_at_utc"])
+        self.assertEqual([r["review_id"] for r in archived["reviews"]], [first["review_id"], second["review_id"]])
+        self.assertEqual(self.other.get("/api/contracts", params=query).json()["items"], [])
+        for result in (first, second):
+            path = "/api/review/" + result["review_id"]
+            for endpoint in (path, path + "/report", path + "/report.html"):
+                self.assertEqual(self.owner.get(endpoint, params=query).status_code, 200)
+                self.assertEqual(self.other.get(endpoint, params=query).status_code, 404)
+                self.assertEqual(self.owner.get(endpoint).status_code, 404)
+            self.assertEqual(self.owner.get(path + "/report", params=query).text, result["report_markdown"])
+            self.assertEqual(self.owner.get(path, params=query).json()["rule_result"]["text"],
+                             result["rule_result"]["text"])
+            self.assertEqual(self.owner.put(path + "/findings/0/human-review", params=query,
+                                           json={"note": "隔离夹具", "confirmed": True}).status_code, 404)
+        export_path = "/api/contracts/" + contract_id + "/export"
+        self.assertEqual(self.owner.get(export_path).status_code, 422)
+        export = self.owner.get(export_path, params={"confirmed": True})
+        self.assertEqual(export.status_code, 200, export.text)
+        self.assertEqual(len(export.json()["reviews"]), 2)
+        self.assertEqual(self.other.get(export_path, params={"confirmed": True}).status_code, 404)
+        self.assertEqual(self.counts(), (0, 0, 0))
+
     def test_review_from_different_owned_contract_cannot_replace_selected_source(self):
         contract_id, _ = self.save_review("隔离日期夹具甲：到期日：2027-01-15。")
         _, foreign_review = self.save_review("隔离日期夹具乙：到期日：2027-02-18。")
         response = self.candidate(contract_id, foreign_review["review_id"])
         self.assertEqual(response.status_code, 404, response.text)
         self.assertNotIn("2027-02-18", response.text)
+
+    def test_library_filters_latest_scenario_separately_from_owned_filing_type(self):
+        earlier = fixture_result("隔离场景测试，第一份审查。".encode("utf-8"))
+        earlier["rule_result"]["scenario"] = "服务"
+        contract_id = self.facade.repository.save_review(earlier, self.principal)["id"]
+        latest = fixture_result("隔离场景测试，第二份审查。".encode("utf-8"))
+        latest["rule_result"]["scenario"] = "采购"
+        self.facade.repository.save_review(latest, self.principal, contract_id=contract_id)
+
+        matches = self.owner.get("/api/contracts", params={"scenario": "采购", "contract_type": "其他"})
+        self.assertEqual(matches.status_code, 200, matches.text)
+        item, = matches.json()["items"]
+        self.assertEqual(item["id"], contract_id)
+        self.assertEqual(item["contract_type"], "其他")
+        self.assertEqual(item["latest_review_scenario"], "采购")
+        self.assertEqual(item["latest_review_id"], latest["review_id"])
+        self.assertEqual(self.owner.get("/api/contracts", params={"scenario": "服务"}).json()["items"], [])
+        self.assertEqual(self.owner.get("/api/contracts", params={"contract_type": "采购"}).json()["items"], [])
+        self.assertEqual(self.other.get("/api/contracts", params={"scenario": "采购"}).json()["items"], [])
+
+        self.owner.delete("/api/contracts/" + contract_id, params={"confirmed": True}).raise_for_status()
+        self.assertEqual(self.owner.get("/api/contracts", params={"scenario": "采购"}).json()["items"], [])
+        archived, = self.owner.get("/api/contracts", params={"archived": True, "scenario": "采购"}).json()["items"]
+        self.assertEqual(archived["id"], contract_id)
+
+        custom_label = "隔离测试长场景" * 12
+        custom = fixture_result("隔离自定义场景合同。".encode("utf-8"))
+        custom["rule_result"]["scenario"] = custom_label
+        custom_id = self.facade.repository.save_review(custom, self.principal)["id"]
+        row, = self.owner.get("/api/contracts", params={"scenario": custom_label}).json()["items"]
+        self.assertEqual((row["id"], row["latest_review_scenario"]), (custom_id, custom_label))
 
     def test_unknown_review_id_returns_404_without_falling_back_to_latest(self):
         contract_id, _ = self.save_review("隔离日期夹具：到期日：2027-01-15。")
@@ -146,7 +262,7 @@ class W4DueDateAPITests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         result = response.json()
         self.assertIsNone(result["due_date"])
-        self.assertEqual(due_date_fields(result), ("", "", ""))
+        self.assertEqual(due_date_fields(result), ("", ""))
         self.assertEqual(self.counts(), (0, 0, 0))
         self.assertEqual(self.owner.get("/api/obligations").json()["items"], [])
 
@@ -156,13 +272,13 @@ class W4DueDateAPITests(unittest.TestCase):
         self.assertEqual(response.status_code, 200, response.text)
         result = response.json()
         self.assertIsNone(result["due_date"])
-        self.assertEqual(due_date_fields(result), ("", "", ""))
+        self.assertEqual(due_date_fields(result), ("", ""))
         self.assertEqual(self.counts(), (0, 0, 0))
 
     def test_confirmed_candidate_round_trips_provenance_audit_and_reminder(self):
         contract_id, review = self.save_review("隔离日期夹具：本合同有效期至2027年1月15日。")
         result = self.candidate(contract_id).json()
-        description, due, note = due_date_fields(result)
+        due, note = due_date_fields(result)
         self.assertEqual(due, "2027-01-15")
         self.assertIn(review["review_id"], note)
         self.assertIn(review["input_sha256"], note)
@@ -171,7 +287,7 @@ class W4DueDateAPITests(unittest.TestCase):
         self.assertIn("用户", note)
         self.assertEqual(self.counts(), (0, 0, 0), "Extraction alone must never claim manual confirmation")
         saved = self.owner.post("/api/obligations", json={"contract_id": contract_id,
-            "description": description, "due_date": due, "source_note": note})
+            "description": "隔离测试合同到期", "due_date": due, "source_note": note})
         self.assertEqual(saved.status_code, 200, saved.text)
         row = saved.json()
         self.assertEqual(row["source_kind"], "manual")
@@ -195,7 +311,7 @@ class W4DueDateAPITests(unittest.TestCase):
         self.assertEqual(self.counts(), (1, 1, 0), "Reading a candidate must not duplicate a saved obligation")
 
     def test_unbacked_date_payload_never_prefills_a_form(self):
-        self.assertEqual(due_date_fields({"due_date": "2027-01-15", "candidates": []}), ("", "", ""))
+        self.assertEqual(due_date_fields({"due_date": "2027-01-15", "candidates": []}), ("", ""))
 
     def form_request(self):
         # Exercise the same cookie identity path as a Gradio callback request.
@@ -207,11 +323,11 @@ class W4DueDateAPITests(unittest.TestCase):
         contract_a, _ = self.save_review("隔离日期夹具甲：到期日：2027-01-15。")
         contract_b, _ = self.save_review("隔离日期夹具乙：到期日：2027-02-18。")
         candidate_a = self.candidate(contract_a).json()
-        description, due, note = due_date_fields(candidate_a)
+        due, note = due_date_fields(candidate_a)
         with patch.object(self.facade, "add_obligation", wraps=self.facade.add_obligation) as save:
             with self.assertRaises(gr.Error):
                 save_obligation_from_form(self.facade, self.form_request(), contract_b,
-                                          description, due, note, candidate_a)
+                                          "隔离测试到期事项", due, note, candidate_a)
             save.assert_not_called()
         self.assertEqual(self.counts(), (0, 0, 0))
         self.assertEqual(self.owner.get("/api/obligations").json()["items"], [])
@@ -219,13 +335,44 @@ class W4DueDateAPITests(unittest.TestCase):
     def test_matching_candidate_can_be_confirmed_through_actual_form_service(self):
         contract_id, review = self.save_review("隔离日期夹具：到期日：2027-01-15。")
         candidate = self.candidate(contract_id).json()
-        description, due, note = due_date_fields(candidate)
+        due, note = due_date_fields(candidate)
+        with self.assertRaises(gr.Error):
+            save_obligation_from_form(self.facade, self.form_request(), contract_id,
+                                      " ", due, note, candidate)
+        self.assertEqual(self.counts(), (0, 0, 0))
         saved = save_obligation_from_form(self.facade, self.form_request(), contract_id,
-                                          description, due, note, candidate)
+                                          "隔离测试到期事项", due, note, candidate)
         self.assertEqual(saved["contract_id"], contract_id)
         self.assertEqual(saved["due_date"], "2027-01-15")
         self.assertEqual(saved["source_kind"], "manual")
         self.assertIn(review["review_id"], saved["source_note"])
+        self.assertEqual(self.counts(), (1, 1, 0))
+
+    def test_scanned_and_mixed_dates_keep_evidence_without_prefilling(self):
+        for label, metadata in (
+            ("ocr_only", {"input_text_source": "ocr_only"}),
+            ("mixed_ocr", {"input_text_source": "mixed_ocr"}),
+            ("legacy", {"input_ocr_pages": [{"page": 2, "source": "ocr"}]}),
+        ):
+            with self.subTest(label=label):
+                original = f"隔离识别夹具 {label}：本合同有效期至2027年1月15日。"
+                review = fixture_result(original.encode("utf-8"))
+                review["rule_result"].update(metadata)
+                contract_id = self.facade.repository.save_review(review, self.principal)["id"]
+                response = self.candidate(contract_id)
+                self.assertEqual(response.status_code, 200, response.text)
+                result = response.json()
+                self.assertEqual(result["status"], "needs_review")
+                self.assertTrue(result["requires_image_review"])
+                self.assertIsNone(result["due_date"])
+                evidence, = result["candidates"]
+                self.assertEqual(evidence["due_date"], "2027-01-15")
+                self.assertEqual(evidence["evidence"], original[evidence["start_offset"]:evidence["end_offset"]])
+                self.assertEqual(due_date_fields(result), ("", ""))
+        self.assertEqual(self.counts(), (0, 0, 0))
+        saved = save_obligation_from_form(self.facade, self.form_request(), contract_id, "已核对的隔离测试事项",
+                                          "2027-01-16", "隔离夹具中的人工确认日期", result)
+        self.assertEqual(saved["due_date"], "2027-01-16")
         self.assertEqual(self.counts(), (1, 1, 0))
 
     def test_empty_candidate_keeps_pure_manual_form_entry_available(self):

@@ -1,0 +1,153 @@
+{
+  "task_id": "T-09",
+  "owner": "Codex",
+  "scope": "OCR 合同履约候选、表单预填和暂存审查回看",
+  "baseline_head": "b2b2311",
+  "final_head": "7ebcc23",
+  "concurrent_commit_note": "7ebcc23 为并行 T-12 提交，未修改本轮产品文件。初次全量与最终全量的测试进程环境不同。",
+  "changed_files": [
+    "src/agents/obligation_candidates.py",
+    "src/services/review.py",
+    "src/services/workspace.py",
+    "src/ui/obligation_candidates.py",
+    "src/ui/workspace.py",
+    "tests/test_w4_due_date_api.py",
+    "tests/test_w18_obligation_candidates.py",
+    "docs/ocr_runtime.md",
+    "TASKS.md",
+    "docs/reports/W68_report.md",
+    "docs/reports/evidence/W68/verification.json"
+  ],
+  "pytest": {
+    "baseline": {
+      "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+      "exit_code": 1,
+      "passed": 1569,
+      "subtests": 302,
+      "failed": 6,
+      "seconds": 549.05,
+      "failure_cause": "临时 Git 夹具收到 GIT_CONFIG_COUNT 注入，但缺少 GIT_CONFIG_VALUE_0。"
+    },
+    "baseline_git_recheck": {
+      "command": "@'\nimport os,subprocess,sys\nchild={k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_CONFIG_')}\nraise SystemExit(subprocess.call([sys.executable,'-B','-m','pytest','-q','-p','no:cacheprovider','tests/test_w12_package.py','tests/test_w42_protection.py'],env=child))\n'@ | .venv/Scripts/python.exe -B -",
+      "exit_code": 0,
+      "passed": 7,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 6.18
+    },
+    "interim": {
+      "command": "@'\nimport os,subprocess,sys\nchild={k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_CONFIG_')}\nraise SystemExit(subprocess.call([sys.executable,'-B','-m','pytest','-q','-p','no:cacheprovider','tests','docs/reports/evidence/W34/verification.py'],env=child))\n'@ | .venv/Scripts/python.exe -B -",
+      "exit_code": 1,
+      "passed": 1576,
+      "subtests": 305,
+      "failed": 1,
+      "seconds": 518.97,
+      "failed_test": "tests/test_w15_defects.py::test_anonymous_memory_message_and_http_payload_explicitly_deny_persistence",
+      "repair": "回退返回派生副本，普通暂存结果沿用原输出。"
+    },
+    "final": {
+      "command": "@'\nimport os,subprocess,sys\nchild={k:v for k,v in os.environ.items() if not k.upper().startswith('GIT_CONFIG_')}\nraise SystemExit(subprocess.call([sys.executable,'-B','-m','pytest','-q','-p','no:cacheprovider','tests','docs/reports/evidence/W34/verification.py'],env=child))\n'@ | .venv/Scripts/python.exe -B -",
+      "exit_code": 0,
+      "passed": 1577,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 496.28,
+      "output": "1577 passed, 305 subtests passed in 496.28s (0:08:16)"
+    },
+    "scoped": {
+      "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w4_due_date_api.py tests/test_w18_obligation_candidates.py tests/test_w18_candidate_storage.py tests/test_w15_defects.py",
+      "exit_code": 0,
+      "passed": 58,
+      "subtests": 3,
+      "failed": 0,
+      "seconds": 32.68
+    }
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "stdout": "mode w27 corpus_sha256 2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611\r\nthresholds {'max_in_scope_misses': 0, 'max_false_positives': 0, 'min_new_controls': 16, 'min_strict_samples': 7}\r\nRS-01 declared_out_of_scope FN -\r\nRS-02 declared_out_of_scope FN -\r\nRS-03 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-04 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-06 corpus_defect FN -\r\nRS-07 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-09 in_scope TP R-ABSOLUTE-EXEMPTION\r\nRS-10 corpus_defect FN -\r\nRS-11 declared_out_of_scope FN -\r\nRS-12 in_scope TP R-UNILATERAL-DISCRETION\r\nRS-13 declared_out_of_scope FN -\r\nRS-14 declared_out_of_scope FN -\r\nRS-15 declared_out_of_scope FN -\r\nRS-06R in_scope TP R-ABSOLUTE-EXEMPTION\r\nCT-01 control TN -\r\nCT-02 control TN -\r\nCT-03 control TN -\r\nCT-04 control TN -\r\nCT-05 control TN -\r\nCT-06 control TN -\r\nW22-I01 control TN -\r\nW22-I02 control TN -\r\nW22-I03 control TN -\r\nW22-I04 control TN -\r\nW22-I05 control TN -\r\nW22-I06 control TN -\r\nW22-I07 control TN -\r\nW22-C01 control TN -\r\nW22-C03 control TN -\r\nW22-C05 control TN -\r\nW22-C06 control TN -\r\nW22-C07 control TN -\r\nW22-C08 control TN -\r\nW22-C09 control TN -\r\nW22-C10 control TN -\r\nW22-I10 control TN -\r\nW22-I11 control TN -\r\nCT-W27-01 control TN -\r\nin_scope hits=6 misses=0 samples=6\r\nin_scope_legacy hits=5 misses=2 samples=7\r\nstrict hits=6 samples=8 baseline {'hits': 5, 'samples': 7} (兜底，非安全机制)\r\ncorpus_defect (记录, owner=null, status=pending, recall_measured=false) RS-06 RS-10\r\nout_of_scope_misses (记录) RS-01 RS-02 RS-11 RS-13 RS-14 RS-15\r\ncontrols FP=0 TN=24 new_controls=18\r\ninput_violations -\r\nstrict_admission PASS"
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "stdout_head": [
+      "  \"matches\": 41,",
+      "  \"mismatches\": 0,",
+      "  \"withdrawn_count\": 2,",
+      "        \"total\": 35",
+      "        \"total\": 35"
+    ]
+  },
+  "native_ocr": {
+    "command": "@'\nimport json,os,secrets,shutil,subprocess,sys,tempfile\nfrom pathlib import Path\nroot=Path.cwd()\nbase=root/'docs/reports/evidence/W67/ocr_probe.py'\nscan=root/'data/scanned/W11_public_contracts_20261105/baqis-microscope.pdf'\nextra=\"\"\"\n        for response in (fallback, retry):\n            reviewed=response.json()\n            options=reviewed['obligation_candidates']\n            assert options['requires_image_review']\n            assert all(row['suggested_due_date'] is None for row in options['items'])\n            read=client.get('/api/review/'+reviewed['review_id']).json()\n            assert read['obligation_candidates']==options\n            contract=next(item for item in client.get('/api/contracts').json()['items']\n                          if any(row['review_id']==reviewed['review_id'] for row in item['reviews']))\n            dated=client.get('/api/contracts/'+contract['id']+'/due-date',\n                             params={'review_id':reviewed['review_id']}).json()\n            assert dated['requires_image_review'] and dated['due_date'] is None\n        assert not client.get('/api/obligations').json()['items']\n        state['ocr_obligations']={'checked_fresh_and_reloaded':True, 'due_date_prefill':False,\n                                  'obligations_created':0, 'tested_engines_from_original_probe':True}\n\"\"\"\nwith tempfile.TemporaryDirectory(prefix='codex-w67-ocr-w68-') as local:\n temp=Path(local).resolve()\n clone=temp/'repo'\n clone.mkdir()\n for directory in ('src','tests','scripts'):\n  shutil.copytree(root/directory,clone/directory,ignore=shutil.ignore_patterns('__pycache__'))\n out=temp/'scan.json'\n code=base.read_text(encoding='utf-8')\n anchor='    state[\"status\"]=\"pass\"'\n assert code.count(anchor)==1\n probe=clone/'scan_probe.py';probe.write_text(code.replace(anchor,extra+anchor),encoding='utf-8')\n env={k:v for k,v in os.environ.items() if not k.upper().startswith(('CONTRACT_REVIEW_','GIT_CONFIG_'))}\n env.update(PYTHONPATH=str(clone),PYTHONIOENCODING='utf-8',CONTRACT_REVIEW_OCR_ENABLED='1',\n            CONTRACT_REVIEW_OCR_MODEL_ROOT=str(root/'.runtime/ocr-models'),\n            CONTRACT_REVIEW_OCR_EXTRA_LIBS=str(root/'.runtime/ocr-extras'),\n            CONTRACT_REVIEW_JWT_SECRET=secrets.token_urlsafe(48))\n run=subprocess.run([sys.executable,'-B',str(probe),str(out),str(scan)],env=env,cwd=clone)\n if out.is_file(): print(json.dumps(json.loads(out.read_text(encoding='utf-8')),ensure_ascii=True))\n code=run.returncode\nprint(json.dumps({'temporary_clone_removed':not temp.exists()}))\nraise SystemExit(code)\n'@ | .venv/Scripts/python.exe -B -",
+    "exit_code": 0,
+    "source_pages": [
+      22,
+      23
+    ],
+    "source_sha256": "3af5f203e3456524d1efd27024ace7230324c7a699a434e0e200e3db6d4c18df",
+    "external_requests": 0,
+    "provider_calls": 0,
+    "official_db_access": 0,
+    "input_sha256": "39fe59f5315328c62b2814232f6db4360c2b8338fad31b2307c3e63bdc2ac153",
+    "runtime": {
+      "primary": "ready",
+      "fallback": "ready"
+    },
+    "mixed_http": 200,
+    "mixed": {
+      "engines": [
+        "pp_structure_v3_mobile",
+        "rapidocr_onnx"
+      ],
+      "stored_fields_equal": true,
+      "tables": 1,
+      "warnings": 6,
+      "html_http": 200
+    },
+    "dual_failure_http": 422,
+    "retry_http": 200,
+    "retry": {
+      "engines": [
+        "pp_structure_v3_mobile",
+        "pp_structure_v3_mobile"
+      ],
+      "previous_export_unchanged": true,
+      "failed_upload_not_listed": true
+    },
+    "ocr_obligations": {
+      "checked_fresh_and_reloaded": true,
+      "due_date_prefill": false,
+      "obligations_created": 0,
+      "tested_engines_from_original_probe": true
+    },
+    "status": "pass",
+    "workers_closed": true,
+    "temporary_clone_removed": true
+  },
+  "browser": {
+    "command": "@'\nimport json,os,secrets,shutil,subprocess,sys,tempfile\nfrom pathlib import Path\nroot=Path.cwd()\nprogram=r\"\"\"\nimport json,socket,threading,time\nfrom pathlib import Path\nfrom playwright.sync_api import sync_playwright,expect\nfrom uvicorn import Config,Server\nfrom src.runtime import configure_runtime\nfrom src.api.workspace import create_workspace_app\nfrom src.persistence.database import Database\nfrom src.services.review import ReviewService\nfrom src.services.workspace import ANON_COOKIE\nfrom tests.test_w4_persistence import fixture_result\n\nconfigure_runtime()\ndb=Database.for_sqlite_fixture(':memory:')\ndb.migrate()\napp=create_workspace_app(ReviewService(),database=db,with_ui=True,prepare=False)\nfacade=app.state.workspace\nsock=socket.socket()\nsock.bind(('127.0.0.1',0))\nport=sock.getsockname()[1]\nserver=Server(Config(app,log_level='warning',access_log=False))\nworker=threading.Thread(target=server.run,kwargs={'sockets':[sock]},daemon=True)\nworker.start()\nstate={}\ntry:\n for _ in range(150):\n  if server.started:break\n  time.sleep(.1)\n assert server.started\n with sync_playwright() as engine:\n  browser=engine.chromium.launch(channel='msedge',headless=True)\n  try:\n   context=browser.new_context(base_url=f'http://127.0.0.1:{port}')\n   identity=context.request.get('/api/auth/me')\n   assert identity.ok,identity.status\n   anon=next(cookie['value'] for cookie in context.cookies() if cookie['name']==ANON_COOKIE)\n   principal=facade.auth.anonymous_principal(anon)\n   ids={}\n   for title,source,day in [('Text case','text_layer',15),('Image case','ocr_only',16)]:\n    fixture=fixture_result((title+':\\u672c\\u5408\\u540c\\u6709\\u6548\\u671f\\u81f32027\\u5e741\\u6708'+str(day)+'\\u65e5\\u3002').encode())\n    fixture['rule_result'].update(title=title,input_text_source=source)\n    facade.repository.save_review(fixture,principal)\n    ids[source]=fixture['review_id']\n   page=context.new_page()\n   page.set_default_timeout(20000)\n   page.goto('/ui/09-obligation/',wait_until='domcontentloaded')\n   page.get_by_role('tab',name='\\u5f55\\u5165\\u5c65\\u7ea6\\u4e8b\\u9879').click()\n   field=page.locator('#obligation-contract input')\n   desc=page.locator('#obligation-description textarea, #obligation-description input').first\n   due=page.locator('#obligation-due-date textarea, #obligation-due-date input').first\n   def select(title):\n    field.click()\n    page.get_by_role('option').filter(has_text=title).click()\n   select('Text case')\n   desc.fill('Owner draft')\n   page.locator('#obligation-extract-date').click()\n   expect(due).to_have_value('2027-01-15')\n   expect(desc).to_have_value('Owner draft')\n   state['text_date_prefilled_and_draft_preserved']=True\n   select('Image case')\n   page.locator('#obligation-extract-date').click()\n   expect(page.locator('#obligation-operation')).to_contain_text('OCR')\n   expect(due).to_have_value('')\n   expect(desc).to_have_value('')\n   state['ocr_date_and_description_blank_with_notice']=True\n   page.goto('/ui/03-review/?review_id='+ids['ocr_only'],wait_until='domcontentloaded')\n   expect(page.locator('#review-candidates-status')).to_contain_text('OCR')\n   expect(page.locator('#review-candidates-save')).to_be_disabled()\n   state['ocr_report_direct_adoption_disabled']=True\n   assert not context.request.get('/api/obligations').json()['items']\n   state['obligations_created']=0\n  finally:\n   browser.close()\nfinally:\n server.should_exit=True\n worker.join(20)\n sock.close()\n db.dispose()\n state['local_server_closed']=not worker.is_alive()\n print(json.dumps(state, ensure_ascii=True))\n\"\"\"\nwith tempfile.TemporaryDirectory(prefix='codex-w68-browser-') as local:\n temp=Path(local).resolve()\n for directory in ('src','tests'):\n  shutil.copytree(root/directory,temp/directory,ignore=shutil.ignore_patterns('__pycache__'))\n shutil.copytree(root/'docs/design/components',temp/'docs/design/components')\n env={k:v for k,v in os.environ.items() if not k.upper().startswith(('CONTRACT_REVIEW_','GIT_CONFIG_'))}\n env.update(PYTHONPATH=str(temp),PYTHONIOENCODING='utf-8',GRADIO_ANALYTICS_ENABLED='False',\n            CONTRACT_REVIEW_JWT_SECRET=secrets.token_urlsafe(48))\n run=subprocess.run([sys.executable,'-B','-c',program],env=env,cwd=temp)\n code=run.returncode\nprint(json.dumps({'temporary_clone_removed':not temp.exists()}))\nraise SystemExit(code)\n'@ | .venv/Scripts/python.exe -B -",
+    "fixture_kind": "合成履约测试合同，用于复现明确日期的预填边界",
+    "exit_code": 1,
+    "text_date_prefilled_and_draft_preserved": true,
+    "ocr_date_and_description_blank_with_notice": true,
+    "ocr_report_direct_adoption_disabled": true,
+    "obligations_created": 0,
+    "local_server_closed": true,
+    "temporary_clone_removed": false,
+    "cleanup_error": "临时目录清理遇到 Windows 文件占用，移除残留的命令随后被工具自动策略拒绝。",
+    "residue": "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w68-browser-qg6t9dow\\.runtime\\index-preparation\\879bc976-6b04-4044-9d65-1e614c6aa053.json"
+  },
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "official_db_access": 0,
+  "official_db_writes": 0,
+  "remaining": [
+    "金额和手写日期的 OCR 识别精度",
+    "含明确履约期限的真实已签扫描件全链路",
+    "真实跨页续表",
+    "W67 归档回看与改期回填"
+  ]
+}

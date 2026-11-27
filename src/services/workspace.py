@@ -10,6 +10,9 @@ from typing import Any
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from src.agents.obligation_candidates import (
+    OCR_CONFIRMATION_MESSAGE, input_uses_ocr, review_obligation_candidates,
+)
 from src.runtime import ROOT
 from src.auth.service import AuthService, Principal
 from src.notify.service import ReminderService, reminder_run_summary
@@ -160,27 +163,31 @@ class WorkspaceFacade:
         self._record(result, principal, contract_id or None)
         return result
 
-    def get_review(self, request, review_id):
+    def get_review(self, request, review_id, *, flush_pending=True):
         principal = self.principal(request, allow_fallback=True)
         try:
-            self._flush_pending(principal)
+            if flush_pending:
+                self._flush_pending(principal)
             result = self.repository.get_review(review_id, principal)
-            from src.agents.obligation_candidates import extract_obligation_candidates
-            result['obligation_candidates'] = extract_obligation_candidates((result.get('rule_result') or {}).get('text') or '')
-            return result
         except StoreError as error:
             # A denied/missing DB row must never be bypassed by the file fallback.
             if error.status_code != 503:
                 raise
-        with self._lock:
-            allowed = self._owners.get(review_id) == principal
-        if not allowed:
-            raise StoreError(404, "review_not_found", "未找到属于当前身份的审查记录。")
-        return self.service.get(review_id)
+            with self._lock:
+                allowed = self._owners.get(review_id) == principal
+            if not allowed:
+                raise StoreError(404, "review_not_found", "未找到属于当前身份的审查记录。")
+            result = self.service.get(review_id)
+            if not input_uses_ocr(result.get('rule_result') or {}):
+                return result
+        return {**result, 'obligation_candidates': review_obligation_candidates(result.get('rule_result') or {})}
 
-    def finding_reviews(self, request, review_id):
+    def archived_review(self, request, review_id):
+        return self.repository.get_review(review_id, self.principal(request), archived_only=True)
+
+    def finding_reviews(self, request, review_id, *, archived=False):
         return {"review_id": review_id,
-                "items": self.repository.list_finding_reviews(self.principal(request), review_id)}
+                "items": self.repository.list_finding_reviews(self.principal(request), review_id, archived_only=archived)}
 
     def save_finding_review(self, request, review_id, finding_id, note, *, confirmed=False):
         return self.repository.save_finding_review(self.principal(request), review_id, finding_id, note,
@@ -262,13 +269,15 @@ class WorkspaceFacade:
             raise StoreError(401, 'adoption_login_required', '请登录后导出自己的建议采纳台账。')
         return self._adoption_store().export_adoptions(actor, review_id)
 
-    def library(self, request, query="", contract_type="", date_from="", date_to=""):
+    def library(self, request, query="", contract_type="", date_from="", date_to="", *, archived=False, scenario=""):
         health = self.database.health()
         try:
             principal = self.principal(request)
-            self._flush_pending(principal)
+            if not archived:
+                self._flush_pending(principal)
             items = self.repository.list(principal, title=query or None, contract_type=contract_type or None,
-                                         date_from=date_from or None, date_to=date_to or None)
+                                         date_from=date_from or None, date_to=date_to or None, archived=archived,
+                                         scenario=scenario or None, with_latest_scenario=True)
             return {"items": items, "identity": self.identity(request), "db_status": health,
                     "message": "当前身份真实入库资料；不含无归属历史隔离记录。"}
         except StoreError as error:
@@ -318,10 +327,8 @@ class WorkspaceFacade:
             action=action, expected_revision=expected_revision, due_date=due_date, source_note=source_note)
 
     def obligation_candidates(self, request, review_id):
-        from src.agents.obligation_candidates import extract_obligation_candidates
         result = self.get_review(request, review_id)
-        # Rebuild from owned immutable text; client fields cannot become evidence.
-        candidates = extract_obligation_candidates((result.get('rule_result') or {}).get('text') or '')
+        candidates = result['obligation_candidates']
         contracts = self.repository.list(self.principal(request))
         contract = next((row for row in contracts if review_id in {r['review_id'] for r in row['reviews']}), None)
         if contract is None:
@@ -343,6 +350,8 @@ class WorkspaceFacade:
         candidates = self.obligation_candidates(request, review_id)
         if not isinstance(selections, list) or len(selections) > candidates['count']:
             raise StoreError(422, 'invalid_candidates', '请提交勾选的候选及确认后的日期。')
+        if selections and candidates.get('requires_image_review'):
+            raise StoreError(422, 'ocr_candidate_needs_manual_entry', OCR_CONFIRMATION_MESSAGE)
         by_id = {item['id']: item for item in candidates['items']}
         validated = {}
         for selection in selections:
@@ -375,7 +384,14 @@ class WorkspaceFacade:
         if not selected or selected not in {row["review_id"] for row in contract["reviews"]}:
             raise StoreError(404, "review_not_found", "未找到所选合同下属于当前身份的审查正文。")
         review = self.get_review(request, selected)
-        return {**extract_due_date((review.get("rule_result") or {}).get("text") or ""),
+        rule = review.get("rule_result") or {}
+        candidate = extract_due_date(rule.get("text") or "")
+        if input_uses_ocr(rule):
+            candidate.update(due_date=None, requires_image_review=True,
+                             message=OCR_CONFIRMATION_MESSAGE + " 识别片段可在「日期抽取依据与详情」中查看。")
+            if candidate["status"] == "extracted":
+                candidate["status"] = "needs_review"
+        return {**candidate,
                 "contract_id": contract["id"], "review_id": selected,
                 "input_sha256": review["input_sha256"], "source": "review.rule_result.text",
                 "selection": "specified_review" if review_id else "latest_review",

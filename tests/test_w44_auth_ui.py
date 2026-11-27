@@ -47,8 +47,10 @@ def test_browser_json_registration_and_login_keep_the_existing_cookie_contract(c
 def test_library_uses_separate_claim_panel_and_shared_account_entry():
     library = build_workspace(FixtureFacade())[PAGE_PATHS["auth-library"]]
     components = library.config["components"]
-    tabs = {item["props"]["id"]: item["props"]["label"] for item in components if item["type"] == "tabitem"}
-    assert tabs == {"contracts": "合同列表", "claim": "认领匿名记录"}
+    tabs = {item["props"]["id"]: item["props"]["label"] for item in components
+            if item["type"] == "tabitem" and item["props"].get("id")}
+    assert tabs == {"contracts": "合同列表", "archive": "已归档", "claim": "认领匿名记录",
+                    "archive-report": "审查报告", "archive-source": "原文证据", "archive-findings": "人工复核记录"}
     props = {item["props"].get("elem_id"): item["props"] for item in components}
     assert "workspace-auth-forms" not in props
     assert BeautifulSoup(props["workspace-identity"]["value"], "html.parser").select_one("[data-identity-link]")["href"] == "/account"
