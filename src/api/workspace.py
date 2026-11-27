@@ -171,6 +171,19 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def home():
         return RedirectResponse("/ui/01-dashboard/", status_code=303)
 
+    @app.get("/favicon.ico", include_in_schema=False)
+    def favicon():
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+            'stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'
+        )
+        return Response(
+            svg,
+            media_type="image/svg+xml",
+            headers={"Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff"},
+        )
+
     @app.get("/api/health")
     def health():
         return {**service.readiness(), "database": database.health(), "mode": "auto",
@@ -527,6 +540,58 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         if not isinstance(left, str) or not isinstance(right, str):
             raise ComparisonInputError("请选择同一合同的两次不同审查。")
         return facade.compare(request, left_id=left, right_id=right)
+
+    def _saved_comparison_with_impact(request: Request, left_id: str, right_id: str):
+        if not left_id or not right_id or left_id == right_id:
+            raise ComparisonInputError("请选择同一合同的两次不同审查。")
+        saved = facade.saved_comparison(request, left_id, right_id)
+        if saved is None:
+            raise StoreError(404, "comparison_not_found", "未找到当前身份可访问的已保存比较。")
+        from src.version_diff.revision_report import build_revision_impact
+
+        left_review = right_review = None
+        try:
+            left_review = facade.get_review(request, left_id, flush_pending=False)
+            right_review = facade.get_review(request, right_id, flush_pending=False)
+        except StoreError:
+            pass
+        impact = build_revision_impact(saved, left_review=left_review, right_review=right_review)
+        return saved, impact
+
+    @app.get("/api/compare/export.html")
+    def compare_export_html(request: Request, left_id: str = "", right_id: str = ""):
+        saved, impact = _saved_comparison_with_impact(request, left_id, right_id)
+        from src.version_diff.revision_report import DIFF_HTML_CSP, render_diff_html
+
+        html_doc = render_diff_html(saved, impact)
+        name = f"compare-{left_id[:8]}-{right_id[:8]}.html"
+        return Response(
+            html_doc,
+            media_type="text/html; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="{name}"',
+                "Content-Security-Policy": DIFF_HTML_CSP,
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/compare/export.docx")
+    def compare_export_docx(request: Request, left_id: str = "", right_id: str = ""):
+        saved, impact = _saved_comparison_with_impact(request, left_id, right_id)
+        from src.version_diff.revision_report import build_diff_docx
+
+        docx_bytes = build_diff_docx(saved, impact)
+        name = f"compare-{left_id[:8]}-{right_id[:8]}.docx"
+        return Response(
+            docx_bytes,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="{name}"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
 
     if with_ui:
         from src.ui.workspace import build_workspace

@@ -1,6 +1,6 @@
 # TASKS.md · 任务台账
 
-> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（基线 `a42696c`，分支 `main`）
+> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（基线 `3374ca8`，分支 `main`）
 > 维护规则见本文末尾「生命周期与规则」。约定见 [AGENTS.md](AGENTS.md)，事实基线见 [PROJECT.md](PROJECT.md)，前例决策见 [DECISIONS.md](DECISIONS.md)。
 > 本表只登记**当前仍然开放**的事项。已经决定不做的事不登记为待办（见 [DECISIONS.md](DECISIONS.md) D-3、D-4）。
 
@@ -48,6 +48,7 @@
 > T-09 的 W72 由 Codex 主负责。报告可直达条款原页并填写人工意见，保存后同步更新进度，支持继续至下一条待复核项。真实扫描合同验证了 1/21 保存、重新登录回查和账户隔离；风险卡直达由合成合同验证。T-09 整体保持 Review。 [W72 报告](docs/reports/W72_report.md) [验收收据](docs/reports/evidence/W72/verification.json)
 > T-09 的 W73 由 Codex 主负责。归档审查可只读回看人工意见并定位原页，在用与归档审查均可下载 HTML 复核清单，合同 JSON 按审查编号附带意见。真实扫描合同及隔离浏览器复验通过，组合回归、规则和数字门禁均通过。T-09 整体保持 Review。 [W73 报告](docs/reports/W73_report.md) [验收收据](docs/reports/evidence/W73/verification.json)
 > T-12 于 2026-11-26 由 Yuki 登记（主人 seq 688「可以交给 codex 问一下让他想办法怎么办」）：采集器扫描件密度问题，事实与验收见 `docs/plans/毕设-T12-采集器扫描件密度-20261126.md`；可并入 T-05 一起执行。DSH 线只提供实测数据，不改 `scripts/w12_contract_collector.py`。
+> W74–W77（2026-11-27，Codex 主负责）：已完成交付打包补全（W74）、多 Agent 协同链条（完备性/立场/质检/自定义红线/交叉仲裁）与批注 Word 导出（W75–W76，`3374ca8`），以及 W77 `/favicon.ico` 控制台清零（9 页 0 报错/0 横向溢出）、二稿谈判成效对比导出（HTML/DOCX）、拓扑交互联动、大文件/旧 `.doc` 本地预处理 CLI（`scripts/prepare_contract_file.py`）与本机 OCR 4 份扫描件全链路实测；全量组合回归 `1633 passed / 305 subtests / 0 failed`。[W77 报告](docs/reports/W77_report.md) [W77 收据](docs/reports/evidence/W77/verification.json)
 
 ---
 

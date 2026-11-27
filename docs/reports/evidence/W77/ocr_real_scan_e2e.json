@@ -1,0 +1,191 @@
+{
+  "experiment": "w77_ocr_real_scan_e2e",
+  "created_at_utc": "2026-11-27T12:59:14.595512+00:00",
+  "scan_dir": "D:\\Yuki\\毕设工作区\\测试数据包\\04-扫描件与OCR原页对照",
+  "ocr_timeout": 320,
+  "pdf_count": 4,
+  "status": "completed",
+  "ocr_ready": true,
+  "ocr_status": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 23.610000000000582
+    },
+    "init_seconds": {
+      "structure": 125.125,
+      "rapid": 1.3590000000003783,
+      "table": 23.610000000000582
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 125.45300000000134,
+    "process_start_to_full_ready_seconds": 149.06300000000192,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "ocr_ready_elapsed_seconds": 150.046,
+  "ocr_error": null,
+  "results": [
+    {
+      "filename": "合成扫描件_2页跨页续表.pdf",
+      "byte_size": 153879,
+      "http_status": 200,
+      "elapsed_seconds": 40.469066,
+      "review_id": "45e4deac-5549-44bb-a6f2-2346df8525d8",
+      "assessment_status": "completed",
+      "scenario": "未确定",
+      "ocr_page_count": 2,
+      "total_page_count": 2,
+      "ocr_engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "ocr_table_count": 2,
+      "clause_count": 2,
+      "rule_hit_count": 0,
+      "completeness_missing_count": 4,
+      "stance_high_priority_count": 0,
+      "original_page_1": {
+        "http_status": 200,
+        "valid_png": true,
+        "byte_size": 130220
+      },
+      "annotated_docx": {
+        "http_status": 200,
+        "byte_size": 38649,
+        "valid": true,
+        "has_comments_xml": true,
+        "has_document_xml": true,
+        "comment_count": 1,
+        "has_table": true
+      }
+    },
+    {
+      "filename": "合成扫描件_单页表格与风险条款.pdf",
+      "byte_size": 95356,
+      "http_status": 200,
+      "elapsed_seconds": 19.691097,
+      "review_id": "f0a05f46-ff6e-47b5-b1bc-573fdcfdc702",
+      "assessment_status": "completed",
+      "scenario": "未确定",
+      "ocr_page_count": 1,
+      "total_page_count": 1,
+      "ocr_engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "ocr_table_count": 1,
+      "clause_count": 2,
+      "rule_hit_count": 1,
+      "completeness_missing_count": 4,
+      "stance_high_priority_count": 0,
+      "original_page_1": {
+        "http_status": 200,
+        "valid_png": true,
+        "byte_size": 194139
+      },
+      "annotated_docx": {
+        "http_status": 200,
+        "byte_size": 39239,
+        "valid": true,
+        "has_comments_xml": true,
+        "has_document_xml": true,
+        "comment_count": 2,
+        "has_table": true
+      }
+    },
+    {
+      "filename": "真实公开扫描件_4页_46e64ad896d9d6b6.pdf",
+      "byte_size": 1442761,
+      "http_status": 200,
+      "elapsed_seconds": 68.382615,
+      "review_id": "3162fca9-36f5-49c1-9cbd-34cf7aa97de7",
+      "assessment_status": "completed",
+      "scenario": "未确定",
+      "ocr_page_count": 4,
+      "total_page_count": 4,
+      "ocr_engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "ocr_table_count": 0,
+      "clause_count": 5,
+      "rule_hit_count": 0,
+      "completeness_missing_count": 5,
+      "stance_high_priority_count": 0,
+      "original_page_1": {
+        "http_status": 200,
+        "valid_png": true,
+        "byte_size": 1009374
+      },
+      "annotated_docx": {
+        "http_status": 200,
+        "byte_size": 41117,
+        "valid": true,
+        "has_comments_xml": true,
+        "has_document_xml": true,
+        "comment_count": 1,
+        "has_table": true
+      }
+    },
+    {
+      "filename": "真实公开扫描件_7页_fb8a011b0142dc26.pdf",
+      "byte_size": 1735995,
+      "http_status": 200,
+      "elapsed_seconds": 109.287841,
+      "review_id": "dc9d0048-1651-4ac2-97d2-18b01b3ac33c",
+      "assessment_status": "completed",
+      "scenario": "未确定",
+      "ocr_page_count": 7,
+      "total_page_count": 7,
+      "ocr_engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "ocr_table_count": 0,
+      "clause_count": 4,
+      "rule_hit_count": 0,
+      "completeness_missing_count": 5,
+      "stance_high_priority_count": 0,
+      "original_page_1": {
+        "http_status": 200,
+        "valid_png": true,
+        "byte_size": 271992
+      },
+      "annotated_docx": {
+        "http_status": 200,
+        "byte_size": 42227,
+        "valid": true,
+        "has_comments_xml": true,
+        "has_document_xml": true,
+        "comment_count": 1,
+        "has_table": true
+      }
+    }
+  ],
+  "saved_samples": [
+    {
+      "kind": "synthetic",
+      "source_filename": "合成扫描件_2页跨页续表.pdf",
+      "saved_path": "D:\\Yuki\\毕设工作区\\测试数据包\\04-扫描件与OCR原页对照\\示例OCR产出_合成扫描件_2页跨页续表_带批注.docx"
+    },
+    {
+      "kind": "real",
+      "source_filename": "真实公开扫描件_4页_46e64ad896d9d6b6.pdf",
+      "saved_path": "D:\\Yuki\\毕设工作区\\测试数据包\\04-扫描件与OCR原页对照\\示例OCR产出_真实公开扫描件_4页_46e64ad896d9d6b6_带批注.docx"
+    }
+  ],
+  "ocr_workers_stopped": true,
+  "temp_dir_removed": true,
+  "external_requests": 0,
+  "official_db_access": 0,
+  "provider_response_calls": 0
+}

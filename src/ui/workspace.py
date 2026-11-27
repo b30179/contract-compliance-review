@@ -15,6 +15,7 @@ import gradio as gr
 from src.ui.app import collaboration_view, report_layers, report_view
 from src.ui.account_bar import account_link
 from src.ui.collaboration_viz import (
+    COLLAB_INTERACTION_JS,
     render_arbitration_matrix,
     render_collaboration_topology,
     render_completeness_and_stance_panel,
@@ -753,8 +754,10 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             with gr.Row(elem_classes="od-compact-actions"):
                 refresh = gr.Button("刷新协作结果", size="sm", scale=0, elem_id="collaboration-refresh")
             summary = gr.Markdown(collaboration_view().input_summary, elem_id="collaboration-current-input", elem_classes="od-panel")
-            topology = gr.HTML(render_collaboration_topology(None), elem_id="workspace-collaboration-topology", elem_classes="od-html")
-            arbitration = gr.HTML(render_arbitration_matrix(None), elem_id="workspace-collaboration-arbitration", elem_classes="od-html")
+            topology = gr.HTML(render_collaboration_topology(None), elem_id="workspace-collaboration-topology",
+                               elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
+            arbitration = gr.HTML(render_arbitration_matrix(None), elem_id="workspace-collaboration-arbitration",
+                                  elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
             cards, payloads = [], []
             with gr.Row(elem_classes="specialist-grid"):
                 for key, heading in (("extractor", "1 · 条款抽取"), ("compliance", "2 · 合规校验"), ("reporter", "3 · 报告生成")):
@@ -1394,16 +1397,28 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
 def render_diff(result: dict) -> str:
     """Display explicit added/deleted/modified labels and exact returned text."""
+    from src.version_diff.revision_report import build_revision_impact, render_revision_impact_html
+
     content = notice(result.get("message") or "文本提取差异不自动代表合同条款法律修订。")
-    if result.get("comparison_saved"):
-        query = urlencode({side + "_id": result[side]["review_id"] for side in ("left", "right")})
+    left_rid = (result.get("left") or {}).get("review_id")
+    right_rid = (result.get("right") or {}).get("review_id")
+    actions: list[str] = []
+    if result.get("comparison_saved") and left_rid and right_rid:
+        query = urlencode({"left_id": left_rid, "right_id": right_rid})
         href = text(PAGE_PATHS["version-diff"] + "?" + query)
-        content += ('<div class="od-actions"><a class="btn btn-secondary" href="' + href
-                    + '">重开已保存的比较</a></div>')
+        actions.append('<a class="btn btn-secondary" href="' + href + '">重开已保存的比较</a>')
+    if left_rid and right_rid:
+        exp_query = urlencode({"left_id": left_rid, "right_id": right_rid})
+        actions.append(protected_link("/api/compare/export.html?" + exp_query, "下载离线差异 HTML"))
+        actions.append(protected_link("/api/compare/export.docx?" + exp_query, "下载版本对比 Word（.docx）"))
+    if actions:
+        content += '<div class="od-actions">' + "".join(actions) + "</div>"
     elif result.get("comparison_save_message"):
         content += notice(result["comparison_save_message"])
     if (result.get("left") or {}).get("label") and (result.get("right") or {}).get("label"):
         content += notice("左侧：" + str(result["left"]["label"]) + "　／　右侧：" + str(result["right"]["label"]))
+    if result.get("clause_diff") or result.get("counts"):
+        content += render_revision_impact_html(build_revision_impact(result))
     counts = result.get("counts") or {}
     if counts:
         content += '<div class="od-diff-counts">' + ''.join(

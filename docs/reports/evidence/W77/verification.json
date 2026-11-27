@@ -1,0 +1,181 @@
+{
+  "round": "W77",
+  "date": "2026-11-27",
+  "branch": "main",
+  "baseline_commit": "3374ca8",
+  "owner": "Codex",
+  "scope": [
+    "修复 01-dashboard 与工作台 /favicon.ico 404，9 页浏览器巡检控制台与页面报错清零",
+    "新增二稿修订谈判成效对比摘要与独立 HTML/DOCX 导出（/api/compare/export.html, /api/compare/export.docx）",
+    "增强协同拓扑图 SVG 与 Specialist 卡片、交叉仲裁定位按钮联动交互",
+    "新增本地大文件压缩与旧版 .doc 预处理脚本 scripts/prepare_contract_file.py（保持线上 MAX_FILE_BYTES = 5 MiB 不变）",
+    "完成本机 PP-StructureV3 Mobile + RapidOCR + Table 离线进程就绪与 4 份扫描件 PDF 端到端全链路实测"
+  ],
+  "files": [
+    {
+      "path": "src/api/workspace.py",
+      "bytes": 31654,
+      "sha256": "c157a0f5ee8c6034bbd8d0d58309b6b098373e821327faff3e7fd27ec8671eb6"
+    },
+    {
+      "path": "src/ui/workspace.py",
+      "bytes": 104273,
+      "sha256": "de28332ba07c0dd2e2a1262afd7d5ecf37a359e4754f8e1c2e92f273f04f1510"
+    },
+    {
+      "path": "src/ui/collaboration_viz.py",
+      "bytes": 35950,
+      "sha256": "69625a78e91bf0e606ce67b7995a94b709eb8af52609ea139f3d6e59dae230b0"
+    },
+    {
+      "path": "src/ui/workbench.css",
+      "bytes": 25454,
+      "sha256": "a2687727dcf48786fa06fba1962bfec5d2b43d971186dfbf64df937824d80433"
+    },
+    {
+      "path": "src/version_diff/revision_report.py",
+      "bytes": 25911,
+      "sha256": "4a1d43ace2c93c7a3c49894fe0e9a3eee7b054e9f4ab77bd8c734292b04e69c1"
+    },
+    {
+      "path": "scripts/prepare_contract_file.py",
+      "bytes": 11163,
+      "sha256": "c2cacfea7e4bff883fc35b0319c990e9f066c1da99aa772d0cf5a8c0295ba17f"
+    },
+    {
+      "path": "scripts/w77_ocr_real_scan_e2e.py",
+      "bytes": 21328,
+      "sha256": "0816b20a9b25878bc96df742bd2724e0fa695978606f9f37f82261f52eca36da"
+    },
+    {
+      "path": "tests/test_w77_revision_and_prep.py",
+      "bytes": 15748,
+      "sha256": "4b203612860100434e7e468b05df9bbbfd306daa5d455779ed4e7b34c55ec21f"
+    },
+    {
+      "path": "tests/test_w77_topology_interactive.py",
+      "bytes": 8633,
+      "sha256": "0b864964c04ffa47e15428544f9db7c025dbe5e04ea489b941649fd879564841"
+    },
+    {
+      "path": "tests/test_w77_ocr_audit_smoke.py",
+      "bytes": 6195,
+      "sha256": "4e229d6f87a76e199e9cf3c5d0d87d52f0ba7d370d27d19b740c440b83932b92"
+    }
+  ],
+  "regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "test_file_count": 158,
+    "before_w76": {
+      "passed": 1617,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after_w77": {
+      "passed": 1633,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 508.33
+    }
+  },
+  "browser_audit": {
+    "evidence": "docs/reports/evidence/W77/browser_audit_zero_errors.json",
+    "page_count": 9,
+    "all_http_200": true,
+    "total_console_errors": 0,
+    "total_page_errors": 0,
+    "any_horizontal_overflow": false,
+    "docx_export": {
+      "has_comments_xml": true,
+      "xml_parseable": true,
+      "comment_count": 6,
+      "byte_size": 40355
+    }
+  },
+  "ocr_real_scan_e2e": {
+    "evidence": "docs/reports/evidence/W77/ocr_real_scan_e2e.json",
+    "status": "completed",
+    "ocr_ready": true,
+    "ocr_ready_elapsed_seconds": 150.046,
+    "pdf_count": 4,
+    "engine": "pp_structure_v3_mobile",
+    "samples_exported": [
+      "D:\\Yuki\\毕设工作区\\测试数据包\\04-扫描件与OCR原页对照\\示例OCR产出_合成扫描件_2页跨页续表_带批注.docx",
+      "D:\\Yuki\\毕设工作区\\测试数据包\\04-扫描件与OCR原页对照\\示例OCR产出_真实公开扫描件_4页_46e64ad896d9d6b6_带批注.docx"
+    ],
+    "results_summary": [
+      {
+        "filename": "合成扫描件_2页跨页续表.pdf",
+        "ocr_page_count": 2,
+        "ocr_table_count": 2,
+        "clause_count": 2,
+        "comment_count": 1,
+        "has_table": true,
+        "elapsed_seconds": 40.469066
+      },
+      {
+        "filename": "合成扫描件_单页表格与风险条款.pdf",
+        "ocr_page_count": 1,
+        "ocr_table_count": 1,
+        "clause_count": 2,
+        "rule_hit_count": 1,
+        "comment_count": 2,
+        "has_table": true,
+        "elapsed_seconds": 19.691097
+      },
+      {
+        "filename": "真实公开扫描件_4页_46e64ad896d9d6b6.pdf",
+        "ocr_page_count": 4,
+        "clause_count": 5,
+        "annotated_docx_bytes": 41117,
+        "elapsed_seconds": 68.382615
+      },
+      {
+        "filename": "真实公开扫描件_7页_fb8a011b0142dc26.pdf",
+        "ocr_page_count": 7,
+        "clause_count": 4,
+        "annotated_docx_bytes": 42227,
+        "elapsed_seconds": 109.287841
+      }
+    ]
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "result": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "school_files": 293,
+      "school_mb": 34.9,
+      "school_limit_mb": 200,
+      "defense_files": 293,
+      "defense_mb": 34.9,
+      "defense_limit_mb": 500,
+      "github_files": 5676,
+      "github_mb": 862.5,
+      "github_limit_mb": 500,
+      "github_note": "按主人要求保留 500 MB 上限不作调整"
+    }
+  },
+  "guards": {
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "formal_db_connections": 0,
+    "ocr_workers_stopped": true,
+    "temp_dir_removed": true
+  }
+}

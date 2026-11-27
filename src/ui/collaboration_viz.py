@@ -3,7 +3,56 @@ from __future__ import annotations
 
 from html import escape
 import inspect
+import re
 from typing import Any
+from urllib.parse import urlencode
+
+
+COLLAB_INTERACTION_JS = """
+(() => {
+  if (typeof element === "undefined" || !element || typeof document === "undefined") return;
+  const highlightStage = (stage) => {
+    const targetStage = String(stage || "").trim();
+    if (!targetStage) return;
+    document.querySelectorAll(".od-collab-card.is-highlighted").forEach((card) => {
+      card.classList.remove("is-highlighted");
+    });
+    const escaped = typeof CSS !== "undefined" && typeof CSS.escape === "function"
+      ? CSS.escape(targetStage)
+      : targetStage.replace(/["\\\\]/g, "\\\\$&");
+    const targetCard = document.querySelector(`.od-collab-card[data-stage="${escaped}"]`);
+    if (!targetCard) return;
+    targetCard.classList.add("is-highlighted");
+    if (typeof targetCard.scrollIntoView === "function") {
+      targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
+  const resolveTrigger = (target) => {
+    if (!target || typeof target.closest !== "function") return null;
+    const trigger = target.closest("[data-stage-target], [data-locate-stage]");
+    if (!trigger || !element.contains(trigger)) return null;
+    return trigger;
+  };
+  const extractStage = (trigger) => (
+    trigger.getAttribute("data-stage-target")
+    || trigger.getAttribute("data-locate-stage")
+    || ""
+  );
+  element.addEventListener("click", (event) => {
+    const trigger = resolveTrigger(event.target);
+    if (!trigger) return;
+    highlightStage(extractStage(trigger));
+  });
+  element.addEventListener("keydown", (event) => {
+    const isActivate = event.key === "Enter" || event.key === " " || event.key === "Spacebar";
+    if (!isActivate) return;
+    const trigger = resolveTrigger(event.target);
+    if (!trigger) return;
+    event.preventDefault();
+    highlightStage(extractStage(trigger));
+  });
+})();
+""".strip()
 
 
 def _esc(value: Any) -> str:
@@ -50,6 +99,19 @@ def _is_critic_stage(stage: str, role: str = "") -> bool:
     return "critic" in s or "质检" in role or "反思" in role
 
 
+def _svg_node(stage: str, label: str, rect_attrs: str, text_attrs: str) -> str:
+    """将单个专职专家节点的图形与文字包裹为可交互、可聚焦的 SVG <g> 节点。"""
+    esc_stage = _esc(stage)
+    esc_label = _esc(label)
+    return (
+        f'<g class="od-svg-node" data-stage-target="{esc_stage}" tabindex="0" role="button" '
+        f'aria-label="定位到{esc_label}">'
+        f'<rect {rect_attrs}/>'
+        f'<text {text_attrs}>{esc_label}</text>'
+        '</g>'
+    )
+
+
 def _build_topology_svg(*, has_custom_rules: bool, has_critic: bool) -> str:
     """根据激活的角色数量动态生成 6~8 角色 DAG 协作拓扑 SVG。"""
     width = 956 if has_critic else 800
@@ -62,9 +124,13 @@ def _build_topology_svg(*, has_custom_rules: bool, has_critic: bool) -> str:
         custom_node = (
             '<line x1="294" y1="27" x2="340" y2="82" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
             '<line x1="294" y1="76" x2="340" y2="86" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            '<rect x="344" y="68" width="136" height="36" rx="8" fill="#fdf2f8" stroke="#be185d"/>'
-            '<text x="412" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#831843">自定义红线</text>'
-            '<line x1="480" y1="86" x2="522" y2="78" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+            + _svg_node(
+                "custom_rules",
+                "自定义红线",
+                'x="344" y="68" width="136" height="36" rx="8" fill="#fdf2f8" stroke="#be185d"',
+                'x="412" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#831843"',
+            )
+            + '<line x1="480" y1="86" x2="522" y2="78" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
         )
     else:
         compliance_y = 34
@@ -76,17 +142,29 @@ def _build_topology_svg(*, has_custom_rules: bool, has_critic: bool) -> str:
         tail_nodes = (
             '<line x1="646" y1="76" x2="684" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
             '<line x1="480" y1="36" x2="684" y2="68" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>'
-            '<rect x="688" y="56" width="124" height="40" rx="8" fill="#ecfeff" stroke="#0891b2"/>'
-            '<text x="750" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#164e63">质检反思仲裁</text>'
-            '<line x1="812" y1="76" x2="846" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            '<rect x="850" y="56" width="92" height="40" rx="8" fill="#f8fafc" stroke="#334155"/>'
-            '<text x="896" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">聚合报告</text>'
+            + _svg_node(
+                "critic_auditor",
+                "质检反思仲裁",
+                'x="688" y="56" width="124" height="40" rx="8" fill="#ecfeff" stroke="#0891b2"',
+                'x="750" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#164e63"',
+            )
+            + '<line x1="812" y1="76" x2="846" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+            + _svg_node(
+                "report_generator",
+                "聚合报告",
+                'x="850" y="56" width="92" height="40" rx="8" fill="#f8fafc" stroke="#334155"',
+                'x="896" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a"',
+            )
         )
     else:
         tail_nodes = (
             '<line x1="646" y1="76" x2="686" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            '<rect x="690" y="56" width="96" height="40" rx="8" fill="#f8fafc" stroke="#334155"/>'
-            '<text x="738" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">聚合报告</text>'
+            + _svg_node(
+                "report_generator",
+                "聚合报告",
+                'x="690" y="56" width="96" height="40" rx="8" fill="#f8fafc" stroke="#334155"',
+                'x="738" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a"',
+            )
         )
 
     return (
@@ -99,22 +177,42 @@ def _build_topology_svg(*, has_custom_rules: bool, has_critic: bool) -> str:
         '<line x1="114" y1="76" x2="162" y2="27" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
         '<line x1="114" y1="76" x2="162" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
         '<line x1="114" y1="76" x2="162" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        '<rect x="166" y="10" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"/>'
-        '<text x="230" y="31" text-anchor="middle" font-size="11.5" fill="#134e4a">条款抽取专家</text>'
-        '<rect x="166" y="59" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"/>'
-        '<text x="230" y="80" text-anchor="middle" font-size="11.5" fill="#134e4a">场景路由专家</text>'
-        '<rect x="166" y="108" width="128" height="34" rx="7" fill="#fffbeb" stroke="#d97706"/>'
-        '<text x="230" y="129" text-anchor="middle" font-size="11.5" fill="#78350f">完备性缺失专家</text>'
-        f'<line x1="294" y1="27" x2="340" y2="{compliance_mid_y - 4}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        + _svg_node(
+            "clause_extractor",
+            "条款抽取专家",
+            'x="166" y="10" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"',
+            'x="230" y="31" text-anchor="middle" font-size="11.5" fill="#134e4a"',
+        )
+        + _svg_node(
+            "scenario_router",
+            "场景路由专家",
+            'x="166" y="59" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"',
+            'x="230" y="80" text-anchor="middle" font-size="11.5" fill="#134e4a"',
+        )
+        + _svg_node(
+            "completeness_auditor",
+            "完备性缺失专家",
+            'x="166" y="108" width="128" height="34" rx="7" fill="#fffbeb" stroke="#d97706"',
+            'x="230" y="129" text-anchor="middle" font-size="11.5" fill="#78350f"',
+        )
+        + f'<line x1="294" y1="27" x2="340" y2="{compliance_mid_y - 4}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
         f'<line x1="294" y1="76" x2="340" y2="{compliance_mid_y + 4}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        f'<rect x="344" y="{compliance_y}" width="136" height="38" rx="8" fill="#fef2f2" stroke="#dc2626"/>'
-        f'<text x="412" y="{compliance_y + 23}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">合规与RAG检索</text>'
-        f'{custom_node}'
+        + _svg_node(
+            "compliance_checker",
+            "合规与RAG检索",
+            f'x="344" y="{compliance_y}" width="136" height="38" rx="8" fill="#fef2f2" stroke="#dc2626"',
+            f'x="412" y="{compliance_y + 23}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d"',
+        )
+        + f'{custom_node}'
         f'<line x1="480" y1="{compliance_mid_y}" x2="522" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
         '<line x1="294" y1="125" x2="522" y2="84" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        '<rect x="526" y="56" width="120" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>'
-        '<text x="586" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95">立场对等专家</text>'
-        f'{tail_nodes}'
+        + _svg_node(
+            "stance_auditor",
+            "立场对等专家",
+            'x="526" y="56" width="120" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed"',
+            'x="586" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95"',
+        )
+        + f'{tail_nodes}'
         '</svg>'
     )
 
@@ -152,12 +250,13 @@ def render_collaboration_topology(result: dict[str, Any] | None) -> str:
     cards_html = []
     for idx, node in enumerate(specialists, 1):
         stage = str(node.get("stage") or "")
+        card_id = f"collab-card-{stage}" if stage else f"collab-card-stage-{idx}"
         role = str(node.get("role") or stage or f"专家 {idx}")
         status = str(node.get("status") or "")
         elapsed = f"{node['elapsed_ms']} ms" if node.get("elapsed_ms") is not None else "同图内联"
         attempts = f" · 尝试 {node['attempts']} 次" if node.get("attempts") else ""
         cards_html.append(
-            f'<article class="od-collab-card" data-stage="{_esc(stage)}" data-status="{_esc(status)}">'
+            f'<article class="od-collab-card" id="{_esc(card_id)}" data-stage="{_esc(stage)}" data-status="{_esc(status)}">'
             '<div class="od-collab-card-head">'
             f'<strong>{idx}. {_esc(role)}</strong>'
             f'{_status_badge(status)}</div>'
@@ -299,8 +398,75 @@ def _extract_arb_counts(matrix: dict[str, Any], rows: list[dict[str, Any]]) -> t
     return consensus, complementary, disputed
 
 
+_CLAUSE_INDEX_PATTERN = re.compile(r"条款\s*#?\s*(\d+)")
+_KNOWN_ARB_STAGES = frozenset({
+    "clause_extractor",
+    "scenario_router",
+    "completeness_auditor",
+    "compliance_checker",
+    "custom_rules",
+    "stance_auditor",
+    "critic_auditor",
+    "report_generator",
+})
+
+
+def _infer_arb_stage(row: dict[str, Any], dim_text: str, signals_text: str) -> str:
+    """从仲裁行显式字段或维度/信号描述推断对应的协作专家节点 stage。"""
+    explicit = row.get("stage") or row.get("expert_stage")
+    if isinstance(explicit, str) and explicit.strip():
+        return explicit.strip()
+
+    source = row.get("source")
+    if isinstance(source, str) and source.strip():
+        src = source.strip()
+        if src in _KNOWN_ARB_STAGES:
+            return src
+        if src == "rule_vs_llm":
+            return "critic_auditor"
+
+    for candidate in (dim_text, signals_text):
+        text_val = str(candidate or "")
+        low = text_val.lower()
+        if "自定义" in text_val or "custom_rule" in low or "custom" in low:
+            return "custom_rules"
+        if "质检" in text_val or "反思" in text_val or "分歧" in text_val or "critic" in low:
+            return "critic_auditor"
+        if "规则红线" in text_val:
+            return "compliance_checker"
+        if "必备" in text_val or "缺失" in text_val or "完备" in text_val or "completeness" in low:
+            return "completeness_auditor"
+        if "违约对等" in text_val or "对等" in text_val or "立场" in text_val or "stance" in low:
+            return "stance_auditor"
+        if "规则" in text_val or "合规" in text_val or "红线" in text_val or "compliance" in low:
+            return "compliance_checker"
+    return ""
+
+
+def _extract_clause_index(row: dict[str, Any], target_text: str) -> int | None:
+    """从仲裁行提取关联的条款序号（优先读取整数 clause_index，否则解析 target 文本）。"""
+    raw_idx = row.get("clause_index")
+    if isinstance(raw_idx, int) and not isinstance(raw_idx, bool) and raw_idx >= 0:
+        return raw_idx
+    match = _CLAUSE_INDEX_PATTERN.search(str(target_text or ""))
+    if match:
+        return int(match.group(1))
+    return None
+
+
+def _build_review_clause_link(review_id: Any, clause_idx: int | None) -> str:
+    """当含有效 review_id 且涉及条款序号时，生成安全转义的原文核对超链接。"""
+    if clause_idx is None or not isinstance(review_id, str):
+        return ""
+    rid = review_id.strip()
+    if not rid:
+        return ""
+    href = "/ui/03-review/?" + urlencode({"review_id": rid, "clause_index": str(clause_idx)})
+    return f'<a class="od-arb-locate-link" href="{_esc(href)}">核对原文</a>'
+
+
 def render_arbitration_matrix(result: dict[str, Any] | None) -> str:
-    """渲染四方交叉仲裁矩阵面板（顶部统计徽章 + 可横向滚动明细表）。"""
+    """渲染四方交叉仲裁矩阵面板（顶部统计徽章 + 可横向滚动明细表 + 交互定位入口）。"""
     if not result:
         return (
             '<section class="od-panel od-arb-panel" aria-label="四方交叉仲裁矩阵">'
@@ -316,6 +482,7 @@ def render_arbitration_matrix(result: dict[str, Any] | None) -> str:
     raw_rows = matrix.get("rows") or matrix.get("items") or matrix.get("entries") or matrix.get("matrix") or []
     rows = [row for row in raw_rows if isinstance(row, dict)]
     consensus_count, complementary_count, disputed_count = _extract_arb_counts(matrix, rows)
+    review_id = result.get("review_id")
 
     stats_html = (
         '<div class="od-arb-stats">'
@@ -338,11 +505,23 @@ def render_arbitration_matrix(result: dict[str, Any] | None) -> str:
         signals = _format_signals(signals_val)
         verdict = row.get("verdict") or row.get("conclusion") or row.get("decision") or row.get("arbitration") or row.get("resolution") or "—"
         action = row.get("action") or row.get("suggestion") or row.get("recommended_action") or row.get("advice") or "—"
+
+        actions: list[str] = []
+        stage = _infer_arb_stage(row, str(dim), signals)
+        if stage:
+            actions.append(
+                f'<button type="button" class="od-arb-locate-btn" data-locate-stage="{_esc(stage)}">定位专家</button>'
+            )
+        clause_link = _build_review_clause_link(review_id, _extract_clause_index(row, str(target)))
+        if clause_link:
+            actions.append(clause_link)
+        actions_html = f'<div class="od-arb-target-actions">{"".join(actions)}</div>' if actions else ""
+
         body_rows.append(
             '<tr>'
             f'<td>{_esc(dim)}</td>'
             f'<td>{_esc(cat)}</td>'
-            f'<td>{_esc(target)}</td>'
+            f'<td>{_esc(target)}{actions_html}</td>'
             f'<td>{_esc(signals)}</td>'
             f'<td>{_esc(verdict)}</td>'
             f'<td>{_esc(action)}</td>'
