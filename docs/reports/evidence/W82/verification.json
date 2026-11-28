@@ -1,0 +1,169 @@
+{
+  "round": "W82",
+  "date": "2026-11-28",
+  "owner": "Codex",
+  "base_commit": "ec5f6d3",
+  "summary": "报告页新增交互式条款追问助手（原文锚定护栏 + 快捷提问）；合同包升级支持 DOCX/PDF/ZIP 混包并新增跨文档冲突深审 Agent（双文件摘录护栏）；履约页新增按需大模型里程碑与条件义务拆解（原句锚定 + OCR 日期锁定 + 仅预填不入库）。T-03 方向评测严禁模型代签，继续保留 accuracy=null 诚实口径。",
+  "protected_paths_untouched": [
+    "src/rag/**",
+    "src/services/direction.py",
+    "src/services/llm.py",
+    "src/agents/compliance_checker.py",
+    "src/agents/obligation_candidates.py",
+    "src/persistence/models.py",
+    ".env",
+    "env.example",
+    "data/processed/**",
+    "data/indexes/**",
+    "docs/labels/**",
+    "data/eval/**"
+  ],
+  "modified_or_created_files": {
+    "src/agents/contract_qa_llm.py": {
+      "bytes": 19634,
+      "sha256": "26df00fecacceead08e3426045bb0dbbade7787542e2feb8c7324c933355cc4d",
+      "change": "新建报告页交互式条款/合同法务追问助手、快捷预设、原文锚定与越权柔化护栏及 HTML 渲染"
+    },
+    "src/agents/batch_conflict_llm.py": {
+      "bytes": 16799,
+      "sha256": "4c7a565a3b2892b0320fbbeaa8bb41f2d51fe6494eca291754f3f47e5a3aa3d2",
+      "change": "新建合同包跨文档（主合同/补充协议/附件）冲突大模型深审 Agent 与双文件原文摘录护栏"
+    },
+    "src/agents/obligation_llm.py": {
+      "bytes": 14783,
+      "sha256": "394bd34996c9bc44b8080c33c77f87e253717b1dde445f7b84c6657d89be9030",
+      "change": "新建履约页大模型里程碑与条件型义务拆解 Agent（原句锚定 + 非法/OCR 日期锁定）"
+    },
+    "src/services/batch_review.py": {
+      "bytes": 13750,
+      "sha256": "f375e7eced852ee8b1224a9a80df0f9673fc823ee19053c524ff6f7d4ef2e8ff",
+      "change": "扩展批量审查支持 DOCX + PDF + ZIP 混包，并将合并报告展示标签中文化（保留既有 JSON 契约）"
+    },
+    "src/services/workspace.py": {
+      "bytes": 39347,
+      "sha256": "fbeef4cc4d2e3953594267ce6d1aa485e618c9bfe2738a3458ff0ca30b84c2f6",
+      "change": "新增 ask_review_question、analyze_batch_conflicts、extract_contract_obligations_llm 与跨租户隔离校验"
+    },
+    "src/api/workspace.py": {
+      "bytes": 35419,
+      "sha256": "0825f3305ee087428e2c39d4bf38efdd7de9d2fa3cc32afa14e0ef1185055a15",
+      "change": "新增 POST /api/review/{review_id}/qa、POST /api/review/batch/cross-analysis、POST /api/contracts/{contract_id}/obligations-llm"
+    },
+    "src/ui/batch_review.py": {
+      "bytes": 14030,
+      "sha256": "eb755041693c3a37c8bfeee5166a8ffd20a291a9fef1b0e8def6c7f107d1f7c8",
+      "change": "前端合同包表单支持 .docx 混包选择、中文角色展示及按需跨文档冲突深审结果 DOM 渲染"
+    },
+    "src/ui/workspace.py": {
+      "bytes": 128129,
+      "sha256": "86cf937e72f1be402abd02a21b02d5e2fc1d593c4c9b98db618323b31f0dd4d7",
+      "change": "05-report 新增「法务追问」Tab；09-obligation「录入履约事项」新增大模型里程碑拆解与表单预填控件（保持既有输出索引不变）"
+    },
+    "src/ui/workbench.css": {
+      "bytes": 41754,
+      "sha256": "8aa3b89edd1b67729357466562fc767e96e98cae2542dd0ab3e70316951baebc",
+      "change": "新增 W82 追问对话、跨文档双栏对比、履约里程碑卡片样式并修复 .od-batch-conflict-bar[hidden] 显隐覆盖"
+    },
+    "tests/test_w82_qa_batch_conflict_obligation_llm.py": {
+      "bytes": 18916,
+      "sha256": "b12eceee04ec2f0e1cc86b7e9595d88317d6b6d4e99c944b76d90fbab9a5a4ba",
+      "change": "新增 6 项单测与 HTTP API / UI 挂载测试（覆盖三项护栏、OCR 日期锁、混包、404/422 隔离与索引兼容性）"
+    },
+    "scripts/w82_live_acceptance.py": {
+      "bytes": 24673,
+      "sha256": "2d8f76a596882263dc4d81047702233f2e7575fbcf55efe3662a9bf4cec170ef",
+      "change": "新增 W82 隔离 MySQL 9.5 + Chroma + 真实 DeepSeek + Edge 全链路验收脚本"
+    }
+  },
+  "pytest_regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "round": "W81",
+      "passed": 1660,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after": {
+      "passed": 1666,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 539.76
+    }
+  },
+  "live_acceptance": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w82_live_acceptance.py --out docs/reports/evidence/W82/live_acceptance.json --screenshot-dir docs/reports/evidence/W82/screenshots",
+    "evidence_file": "docs/reports/evidence/W82/live_acceptance.json",
+    "screenshots": [
+      "docs/reports/evidence/W82/screenshots/05-report-qa-w82.png",
+      "docs/reports/evidence/W82/screenshots/02-upload-batch-conflict-w82.png",
+      "docs/reports/evidence/W82/screenshots/09-obligation-llm-w82.png"
+    ],
+    "official_3306_touched": false,
+    "formal_index_touched": false,
+    "dotenv_modified": false,
+    "temp_dir_cleaned": true,
+    "all_passed": true,
+    "elapsed_seconds": 74.879,
+    "checks": {
+      "contract_qa_api": {
+        "passed": true,
+        "http_status": 200,
+        "empty_status": 422,
+        "peer_denied_status": 404,
+        "model": "deepseek-flash",
+        "total_tokens": 2103,
+        "grounding_pass_rate": 1.0,
+        "rejected_citations": 0
+      },
+      "browser_qa_ui": {
+        "passed": true,
+        "console_errors": [],
+        "page_errors": [],
+        "overflow": false
+      },
+      "batch_docx_and_conflict": {
+        "passed": true,
+        "peer_denied_status": 404,
+        "single_doc_status": 422,
+        "console_errors": [],
+        "page_errors": [],
+        "overflow": false
+      },
+      "obligation_llm_and_ui": {
+        "passed": true,
+        "prefilled_description": "[甲方] 验收合格后支付30%尾款（乙方交付设备并经甲方验收合格后15个工作日内）",
+        "db_obligations_after_prefill": 0,
+        "peer_denied_status": 404,
+        "console_errors": [],
+        "page_errors": [],
+        "overflow": false
+      }
+    }
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "status": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "new_controls": 18
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "github": "5741 文件 / 877.3 MB (超出 500 MB 上限)",
+      "school": "305 文件 / 35.2 MB (达标 <= 200 MB)",
+      "defense": "305 文件 / 35.2 MB (达标 <= 500 MB)"
+    }
+  }
+}

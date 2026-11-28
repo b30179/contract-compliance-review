@@ -1,6 +1,6 @@
 # TASKS.md · 任务台账
 
-> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（基线 `704ccf0`，分支 `main`）
+> 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`（基线 `ec5f6d3`，分支 `main`）
 > 维护规则见本文末尾「生命周期与规则」。约定见 [AGENTS.md](AGENTS.md)，事实基线见 [PROJECT.md](PROJECT.md)，前例决策见 [DECISIONS.md](DECISIONS.md)。
 > 本表只登记**当前仍然开放**的事项。已经决定不做的事不登记为待办（见 [DECISIONS.md](DECISIONS.md) D-3、D-4）。
 
@@ -54,6 +54,8 @@
 > W80（2026-11-28，Codex 主负责）：完成第一批真实使用体验打磨——全面去除 UI 工程调试字段（隐藏 Python dict/源码路径/`持久值-1`/`in_app`/`manual`/UTC 微秒并全部转为本地时间与中文业务标签，同步修复 `unified_diff` 末行粘连）；上传页在云模型就绪时默认展示「智能模式 + 多专家并发协同」及环境能力徽章并新增 4 步进度条；实现报告页与协作页职责去重及统计页指数说明去重，并对未人工指定类型的合同展示识别场景标签；在隔离 MySQL 9.5 + 真实 DeepSeek + Edge 下复跑 `10/10` 验收与 9 页截图核验通过，全量组合回归 `1655 passed / 305 subtests / 0 failed`。[W80 报告](docs/reports/W80_ui_polish_report.md) [W80 收据](docs/reports/evidence/W80/verification.json)
 >
 > W81（2026-11-28，Codex 主负责）：经主人拍板暂停每日语料采集器（`COLLECTOR_PAUSED = True`，保留 `--dry-run`/`--force` 与既有历史收据，登记 [DECISIONS.md](DECISIONS.md) D-9 并更新 T-05 / T-12）；新增用户可勾选大模型改写采纳导出（`variant=annotated` 定制批注版 + `variant=revised` 一键直接替换匹配原文段落/追加缺失条款并附《已应用修订对照表》的修订二稿 Word）；版本对比页新增按需大模型二稿商业让步与新引入隐患解读（`POST /api/compare/llm-analysis`，双侧原文护栏 + 夸大软化）；在隔离 MySQL 9.5 + Chroma + 真实 DeepSeek + Edge UI 实操验收通过（`05-report-w81.png` / `06-version-diff-w81.png` 零错误零溢出），全量组合回归 `1660 passed / 305 subtests / 0 failed`。[W81 报告](docs/reports/W81_report.md) [W81 收据](docs/reports/evidence/W81/verification.json)
+>
+> W82（2026-11-28，Codex 主负责）：新增三大业务智能体能力并严格保留原有护栏与兼容性——①报告页新增「法务追问」Tab（[contract_qa_llm.py](src/agents/contract_qa_llm.py)、`POST /api/review/{id}/qa`），支持条款聚焦、立场选择、快捷提问与原文锚定护栏；②合同包升级支持 `.docx` + `.pdf` + `.zip` 混包与中文化显示，并新增「大模型跨文档冲突深审」Agent（[batch_conflict_llm.py](src/agents/batch_conflict_llm.py)、`POST /api/review/batch/cross-analysis`），强制双文件原文摘录护栏；③履约页新增「大模型里程碑与条件义务拆解」按需候选提取（[obligation_llm.py](src/agents/obligation_llm.py)、`POST /api/contracts/{id}/obligations-llm`），强制原句锚定与 OCR 日期锁定且仅预填不自动入库（`src/agents/obligation_candidates.py` 确定性链路保持零改动）。`T-03` 方向评测维持诚实口径 `accuracy=null`（不代签真人标注）。在隔离 MySQL 9.5 + Chroma + 真实 DeepSeek + Edge UI 三页全链路验收通过（`05-report-qa-w82.png`、`02-upload-batch-conflict-w82.png`、`09-obligation-llm-w82.png` 零报错零溢出），全量组合回归 `1666 passed / 305 subtests / 0 failed`。[W82 报告](docs/reports/W82_report.md) [W82 收据](docs/reports/evidence/W82/verification.json)
 
 ---
 

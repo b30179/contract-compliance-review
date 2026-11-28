@@ -1057,6 +1057,39 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         adoption_download = gr.HTML(elem_id='adoption-export-download', elem_classes='od-html',
                             js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
                         differences = gr.HTML(elem_classes="od-html")
+                with gr.Tab("法务追问", id="qa"):
+                    with gr.Column(elem_classes="od-panel", min_width=0):
+                        from src.agents.contract_qa_llm import QUICK_QA_PRESETS, render_contract_qa_html
+
+                        gr.Markdown("## 条款与合同交互追问助手\n围绕当前合同具体条款或商务谈判底线实时提问；回答严格锚定合同原文并过护栏核验。")
+                        qa_history = gr.State([])
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            qa_p1 = gr.Button(QUICK_QA_PRESETS[0]["label"], size="sm", scale=0, elem_id="qa-preset-1")
+                            qa_p2 = gr.Button(QUICK_QA_PRESETS[1]["label"], size="sm", scale=0, elem_id="qa-preset-2")
+                            qa_p3 = gr.Button(QUICK_QA_PRESETS[2]["label"], size="sm", scale=0, elem_id="qa-preset-3")
+                        with gr.Row(elem_classes="od-grid-2"):
+                            qa_clause = gr.Dropdown(
+                                label="聚焦条款（可选）",
+                                choices=[("整份合同（不限具体条款）", "__all__")],
+                                value="__all__",
+                                elem_id="qa-clause-select",
+                            )
+                            qa_stance = gr.Dropdown(
+                                label="我方谈判立场",
+                                choices=[("中立审校", "neutral"), ("我方为甲方", "party_a"), ("我方为乙方", "party_b")],
+                                value="neutral",
+                                elem_id="qa-stance",
+                            )
+                        qa_question = gr.Textbox(
+                            label="向合同审查顾问提问",
+                            lines=3,
+                            placeholder="例如：如果对方不同意删掉第 4 条，我方如何加一条最小限度的保护前提？",
+                            elem_id="qa-question",
+                        )
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            qa_submit = gr.Button("发送追问（大模型）", variant="primary", size="md", scale=0, elem_id="qa-submit")
+                            qa_clear = gr.Button("清空追问对话", size="sm", scale=0, elem_id="qa-clear")
+                        qa_result = gr.HTML(render_contract_qa_html([]), elem_id="qa-result", elem_classes="od-html")
                 with gr.Tab('方向标注', id='direction'):
                     with gr.Column(elem_classes='od-panel'):
                         gr.Markdown('## 候选条文方向标注\n从当前审查的已有候选读取三字段；暂无可靠依据时显示“不确定”，请人工核对。')
@@ -1079,7 +1112,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             def load_report(request: gr.Request):
                 requested_tab = request.query_params.get("tab")
-                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions"} else "signals"
+                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions", "qa"} else "signals"
                 tabs_update = gr.Tabs(selected=selected_tab)
                 try:
                     result = _current(facade, request)
@@ -1199,6 +1232,53 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             review_id.change(lambda: ('<p>本次审查已更新，请重新读取方向标注。</p>', ''), None,
                              [direction_view, direction_download], queue=False, api_name=False)
             adoption_export.click(export_adoption_log, review_id, adoption_download, api_name=False)
+
+            def load_qa_clauses(request: gr.Request):
+                try:
+                    current_res = _current(facade, request)
+                except gr.Error:
+                    current_res = None
+                clauses = ((current_res or {}).get("rule_result") or {}).get("clauses") or []
+                choices = [("整份合同（不限具体条款）", "__all__")]
+                for idx, c in enumerate(clauses):
+                    if not isinstance(c, dict):
+                        continue
+                    snippet = str(c.get("text") or "").strip().replace("\n", " ")[:24]
+                    choices.append((f"第 {idx + 1} 条 · {c.get('category') or '条款'}：{snippet}", str(idx)))
+                return gr.Dropdown(choices=choices, value="__all__"), [], render_contract_qa_html([])
+
+            def run_qa_turn(selected_review, clause_val, stance_val, question_txt, history, request: gr.Request):
+                clean_q = str(question_txt or "").strip()
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法发起追问。")
+                if not clean_q:
+                    raise gr.Error("请输入要追问的合同问题。")
+                c_idx = int(clause_val) if str(clause_val or "").isdigit() else None
+                res = _invoke(
+                    facade,
+                    "ask_review_question",
+                    request,
+                    selected_review,
+                    clean_q,
+                    clause_index=c_idx,
+                    stance=stance_val or "neutral",
+                    history=history or [],
+                )
+                updated_history = [*(history or []), res]
+                return updated_history, render_contract_qa_html(updated_history), ""
+
+            page.load(load_qa_clauses, None, [qa_clause, qa_history, qa_result], api_name=False)
+            refresh.click(load_qa_clauses, None, [qa_clause, qa_history, qa_result], api_name=False)
+            qa_p1.click(lambda: QUICK_QA_PRESETS[0]["question"], None, qa_question, queue=False, api_name=False)
+            qa_p2.click(lambda: QUICK_QA_PRESETS[1]["question"], None, qa_question, queue=False, api_name=False)
+            qa_p3.click(lambda: QUICK_QA_PRESETS[2]["question"], None, qa_question, queue=False, api_name=False)
+            qa_submit.click(
+                run_qa_turn,
+                [review_id, qa_clause, qa_stance, qa_question, qa_history],
+                [qa_history, qa_result, qa_question],
+                api_name=False,
+            )
+            qa_clear.click(lambda: ([], render_contract_qa_html([])), None, [qa_history, qa_result], queue=False, api_name=False)
     pages[PAGE_PATHS["report"]] = page
 
     with _blocks("合同版本对比") as page:
@@ -1564,6 +1644,30 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                             extract_date = gr.Button("从所选合同最新正文抽取日期候选", size="md", scale=0, elem_id="obligation-extract-date")
                         with gr.Accordion("日期抽取依据与详情", open=False):
                             date_candidate = gr.JSON(value={}, label="日期原文、偏移与抽取结果", elem_id="obligation-date-candidate")
+                        obligation_llm_items = gr.State([])
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            obligation_llm_extract = gr.Button(
+                                "大模型拆解里程碑与条件义务",
+                                size="sm",
+                                scale=0,
+                                elem_id="obligation-llm-extract",
+                            )
+                        obligation_llm_result = gr.HTML("", elem_id="obligation-llm-result", elem_classes="od-html")
+                        with gr.Row(elem_classes="od-form-toolbar"):
+                            obligation_llm_pick = gr.Dropdown(
+                                label="选择拆解出的里程碑填入下方表单",
+                                choices=[],
+                                value=None,
+                                interactive=False,
+                                elem_id="obligation-llm-pick",
+                            )
+                            obligation_llm_fill = gr.Button(
+                                "填入下方待核对表单",
+                                size="sm",
+                                scale=0,
+                                interactive=False,
+                                elem_id="obligation-llm-fill",
+                            )
                         with gr.Row(elem_classes="od-grid-2"):
                             description = gr.Textbox(label="履约事项", elem_id="obligation-description")
                             due = gr.Textbox(label="到期日期 YYYY-MM-DD", value="", elem_id="obligation-due-date")
@@ -1655,10 +1759,66 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 candidate = _invoke(facade, "due_date_candidate", request, selected_contract)
                 return candidate, *due_date_fields(candidate), notice(candidate["message"])
 
-            contract.change(lambda: ({}, "", "", "", ""), None,
-                            [date_candidate, description, due, note, operation], api_name=False)
+            def run_obligation_llm(selected_contract, request: gr.Request):
+                if not selected_contract:
+                    raise gr.Error("请先选择所属真实合同。")
+                res = _invoke(facade, "extract_contract_obligations_llm", request, selected_contract)
+                items = res.get("items") or []
+                choices = [
+                    (f"{i + 1}. [{item.get('obligor') or '待确认'}] {item.get('title') or '履约事项'}", str(i))
+                    for i, item in enumerate(items)
+                ]
+                return (
+                    items,
+                    res.get("html") or "",
+                    gr.Dropdown(choices=choices, value="0" if choices else None, interactive=bool(choices)),
+                    gr.Button(interactive=bool(choices)),
+                )
+
+            def fill_obligation_llm(pick_idx, items):
+                if not items or pick_idx is None or not str(pick_idx).isdigit():
+                    return gr.skip(), gr.skip(), gr.skip(), ""
+                pos = int(pick_idx)
+                if not (0 <= pos < len(items)):
+                    return gr.skip(), gr.skip(), gr.skip(), ""
+                item = items[pos]
+                desc = f"[{item.get('obligor') or '待确认'}] {item.get('title') or ''}（{item.get('trigger_condition') or ''}）"
+                due_val = item.get("suggested_due_date") or ""
+                basis_val = f"{item.get('basis_note') or ''} | 原句：{item.get('source_excerpt') or ''}"
+                hint_html = notice("已按所选里程碑预填待核对表单；请人工核对/补全到期日后点击保存（系统未自动入库）。")
+                return desc, due_val, basis_val, hint_html
+
+            contract.change(
+                lambda: ({}, "", "", "", "", [], "", gr.Dropdown(choices=[], value=None, interactive=False), gr.Button(interactive=False)),
+                None,
+                [
+                    date_candidate,
+                    description,
+                    due,
+                    note,
+                    operation,
+                    obligation_llm_items,
+                    obligation_llm_result,
+                    obligation_llm_pick,
+                    obligation_llm_fill,
+                ],
+                api_name=False,
+            )
             extract_date.click(extract_date_fields, contract,
                                [date_candidate, due, note, operation], api_name=False)
+            obligation_llm_extract.click(
+                run_obligation_llm,
+                contract,
+                [obligation_llm_items, obligation_llm_result, obligation_llm_pick, obligation_llm_fill],
+                api_name=False,
+            )
+            obligation_llm_fill.click(
+                fill_obligation_llm,
+                [obligation_llm_pick, obligation_llm_items],
+                [description, due, note, operation],
+                queue=False,
+                api_name=False,
+            )
             save.click(save_obligation, [contract, description, due, note, date_candidate], [operation, *outputs], api_name=False)
             trigger.click(trigger_reminders, None, outputs, api_name=False)
             # 切换时先在浏览器重置草稿。读取摘要的响应只更新摘要，不会清空输入。

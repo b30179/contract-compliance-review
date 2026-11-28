@@ -591,6 +591,35 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             raise ComparisonInputError("请选择同一合同的两次不同审查。")
         return facade.analyze_comparison_llm(request, left_id=left.strip(), right_id=right.strip(), stance=stance)
 
+    @app.post("/api/review/{review_id}/qa")
+    def review_qa(request: Request, review_id: str, payload: dict):
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_qa_question", "请提交有效的 JSON 追问请求。")
+        return facade.ask_review_question(
+            request,
+            review_id,
+            payload.get("question") or "",
+            clause_index=payload.get("clause_index"),
+            stance=str(payload.get("stance") or "neutral").strip(),
+            history=payload.get("history") if isinstance(payload.get("history"), list) else None,
+        )
+
+    @app.post("/api/review/batch/cross-analysis")
+    def batch_cross_analysis(request: Request, payload: dict):
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_batch_conflict_input", "请提交有效的 JSON 跨文档分析请求。")
+        return facade.analyze_batch_conflicts(
+            request,
+            payload.get("review_ids"),
+            roles=payload.get("roles") if isinstance(payload.get("roles"), dict) else None,
+            stance=str(payload.get("stance") or "neutral").strip(),
+        )
+
+    @app.post("/api/contracts/{contract_id}/obligations-llm")
+    def contract_obligations_llm(request: Request, contract_id: str, payload: dict | None = None):
+        review_id = str((payload or {}).get("review_id") or "").strip() if isinstance(payload, dict) else ""
+        return facade.extract_contract_obligations_llm(request, contract_id, review_id=review_id or None)
+
     def _saved_comparison_with_impact(request: Request, left_id: str, right_id: str):
         if not left_id or not right_id or left_id == right_id:
             raise ComparisonInputError("请选择同一合同的两次不同审查。")

@@ -15,6 +15,9 @@ MAX_BATCH_FILES = 20
 MAX_BATCH_PAGES = 200
 MAX_BATCH_BYTES = MAX_BATCH_FILES * MAX_FILE_BYTES
 ROLES = {'primary', 'attachment', 'supplement'}
+BATCH_SUPPORTED_SUFFIXES = {'.pdf', '.docx'}
+_BATCH_UNSUPPORTED_MSG = '批量仅支持PDF或DOCX；其余格式请走单件入口或先转PDF／DOCX。'
+_ROLE_LABELS_ZH = {'primary': '主合同', 'attachment': '附件', 'supplement': '补充协议'}
 
 
 def _reject(code, message, status=422):
@@ -49,8 +52,8 @@ def expand_uploads(files):
                         error = '加密文件不可读取，请提供未加密PDF。'
                     elif entry.file_size > MAX_FILE_BYTES:
                         error = '单件超过5 MiB，请拆分该文件。'
-                    elif Path(name).suffix.lower() != '.pdf':
-                        error = '批量仅支持可核页数的PDF；请转PDF，或使用TXT/DOCX单件入口。'
+                    elif Path(name).suffix.lower() not in BATCH_SUPPORTED_SUFFIXES:
+                        error = _BATCH_UNSUPPORTED_MSG
                     # Read bounded data only; never extract archive paths to disk.
                     data = b''
                     if error is None:
@@ -106,10 +109,32 @@ def inspect_batch(files, roles=None):
         item['page_count'] = None
         if item['error']:
             continue
-        if Path(item['filename']).suffix.lower() != '.pdf':
-            item['error'] = '批量仅支持可核页数的PDF；请转PDF，或使用TXT/DOCX单件入口。'
+        suffix = Path(item['filename']).suffix.lower()
+        if suffix not in BATCH_SUPPORTED_SUFFIXES:
+            item['error'] = _BATCH_UNSUPPORTED_MSG
         elif len(item['data']) > MAX_FILE_BYTES:
             item['error'] = '单件超过5 MiB，请拆分该文件。'
+        elif suffix == '.docx':
+            try:
+                _validate_container(item['data'], '.docx')
+                from docx import Document
+
+                document = Document(BytesIO(item['data']))
+                para_chars = sum(len((para.text or '').strip()) for para in document.paragraphs)
+                table_chars = sum(
+                    len((cell.text or '').strip())
+                    for table in document.tables
+                    for r in table.rows
+                    for cell in r.cells
+                )
+                total_chars = para_chars + table_chars
+                if total_chars == 0:
+                    raise ValueError('empty_docx')
+                item['page_count'] = max(1, min(100, (total_chars + 1799) // 1800))
+            except ReviewError as error:
+                item['error'] = error.message
+            except Exception:
+                item['error'] = 'DOCX损坏或加密，无法读取内容；未启动该件审查。'
         else:
             try:
                 reader = PdfReader(BytesIO(item['data']))
@@ -155,7 +180,11 @@ def review_batch(service, files, roles=None, *, on_result=None, history_lookup=N
         try:
             if item['error']:
                 _reject('batch_member_invalid', item['error'])
-            _text_pdf_only(item)
+            suffix = Path(item['filename']).suffix.lower()
+            if suffix == '.pdf':
+                _text_pdf_only(item)
+            else:
+                _validate_container(item['data'], suffix)
             history_options = {"history_lookup": history_lookup} if history_lookup is not None else {}
             result = service.review_bytes(item['data'], Path(item['filename']).name, mode='rule_based',
                 allow_ocr=False, package_role=item['role'], role_inferred=item['inferred'], _review_id=row['review_id'],
@@ -195,7 +224,9 @@ def review_batch(service, files, roles=None, *, on_result=None, history_lookup=N
         '角色推断仅供确认。附件仅解析原文，不按主合同判断风险；包内没有整体法律结论。空值表示未判定。', '',
         '|文件|角色|来源|状态|风险指数|命中条次|', '|---|---|---|---|---|---|']
     for row in rows:
-        markdown.append('|'+ '|'.join([_label(row['filename']), row['role'], 'inferred' if row['inferred'] else '用户指定',
+        role_label = _ROLE_LABELS_ZH.get(row['role'], row['role'])
+        source_label = '系统推断（待核对）' if row['inferred'] else '用户指定'
+        markdown.append('|'+ '|'.join([_label(row['filename']), role_label, source_label,
             row['status'], str(row['risk_score']) if row['risk_score'] is not None else '—', str(row['hit_count'])])+'|')
     for index, row in enumerate(rows, 1):
         markdown.extend(['', f"## {index}. {_label(row['filename'])}", '',

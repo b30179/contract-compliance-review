@@ -1,0 +1,56 @@
+{
+  "task": "W82-live-acceptance",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "checks": {
+    "contract_qa_api": {
+      "passed": true,
+      "http_status": 200,
+      "empty_status": 422,
+      "peer_denied_status": 404,
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1074,
+        "completion_tokens": 1029,
+        "total_tokens": 2103
+      },
+      "guardrail_audit": {
+        "total_raw_citations": 3,
+        "verified_citations": 3,
+        "rejected_citations": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0
+      }
+    },
+    "browser_qa_ui": {
+      "passed": true,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "screenshot": "docs\\reports\\evidence\\W82\\screenshots\\05-report-qa-w82.png"
+    },
+    "batch_docx_and_conflict": {
+      "passed": true,
+      "peer_denied_status": 404,
+      "single_doc_status": 422,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "screenshot": "docs\\reports\\evidence\\W82\\screenshots\\02-upload-batch-conflict-w82.png"
+    },
+    "obligation_llm_and_ui": {
+      "passed": true,
+      "prefilled_description": "[甲方] 验收合格后支付30%尾款（乙方交付设备并经甲方验收合格后15个工作日内）",
+      "db_obligations_after_prefill": 0,
+      "peer_denied_status": 404,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "screenshot": "docs\\reports\\evidence\\W82\\screenshots\\09-obligation-llm-w82.png"
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 74.879,
+  "temp_dir_cleaned": true
+}

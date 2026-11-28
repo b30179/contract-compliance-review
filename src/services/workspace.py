@@ -567,6 +567,116 @@ class WorkspaceFacade:
         cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
         return analyze_revision_business_impact(comparison, impact=impact, stance=stance or "neutral", config=cfg)
 
+    def ask_review_question(
+        self,
+        request,
+        review_id: str,
+        question: str,
+        *,
+        clause_index: int | None = None,
+        stance: str = "neutral",
+        history: list | None = None,
+    ):
+        """对指定审查合同按需执行交互式大模型法务追问（强制校验当前身份归属）。"""
+        payload = self.get_review(request, review_id)
+        from src.agents.contract_qa_llm import MAX_QA_QUESTION_CHARS, ask_contract_question
+        from src.services.llm_engine import LLMRuntimeConfig
+
+        clean_q = str(question or "").strip()
+        if not clean_q:
+            raise StoreError(422, "invalid_qa_question", "请输入要追问的合同问题。")
+        if len(clean_q) > MAX_QA_QUESTION_CHARS:
+            raise StoreError(422, "invalid_qa_question", f"单次追问请控制在 {MAX_QA_QUESTION_CHARS} 字以内。")
+        parsed_clause: int | None = None
+        if clause_index is not None and str(clause_index).strip() != "":
+            try:
+                parsed_clause = int(clause_index)
+            except (TypeError, ValueError):
+                raise StoreError(422, "invalid_qa_question", "条款索引必须为有效整数。") from None
+            if parsed_clause < 0:
+                raise StoreError(422, "invalid_qa_question", "条款索引不能为负数。")
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        return ask_contract_question(
+            payload,
+            clean_q,
+            clause_index=parsed_clause,
+            stance=stance or "neutral",
+            history=history,
+            config=cfg,
+        )
+
+    def analyze_batch_conflicts(
+        self,
+        request,
+        review_ids: list[str],
+        roles: dict | None = None,
+        *,
+        stance: str = "neutral",
+    ):
+        """基于多份已入库/已审查记录按需运行跨文档冲突深审（强制逐件校验当前身份归属）。"""
+        if not isinstance(review_ids, list):
+            raise StoreError(422, "invalid_batch_conflict_input", "review_ids 必须为审查编号列表。")
+        ordered_ids: list[str] = []
+        seen: set[str] = set()
+        for raw_id in review_ids:
+            if not isinstance(raw_id, str) or not raw_id.strip():
+                raise StoreError(422, "invalid_batch_conflict_input", "审查编号列表存在空值或非法项。")
+            clean_id = raw_id.strip()
+            if clean_id not in seen:
+                seen.add(clean_id)
+                ordered_ids.append(clean_id)
+        if not (2 <= len(ordered_ids) <= 20):
+            raise StoreError(422, "invalid_batch_conflict_input", "跨文档冲突深审须至少包含 2 份、至多 20 份有效审查记录。")
+
+        documents = []
+        role_map = roles if isinstance(roles, dict) else {}
+        for rid in ordered_ids:
+            review_payload = self.get_review(request, rid)
+            rule_res = review_payload.get("rule_result") or {}
+            text = str(rule_res.get("text") or "").strip()
+            if not text:
+                continue
+            fname = str(review_payload.get("filename") or rid[:8]).strip()
+            role = str(
+                role_map.get(rid)
+                or role_map.get(fname)
+                or review_payload.get("package_role")
+                or (review_payload.get("package_context") or {}).get("role")
+                or "attachment"
+            ).strip()
+            documents.append({"review_id": rid, "filename": fname, "role": role, "text": text})
+
+        from src.agents.batch_conflict_llm import analyze_batch_conflicts, render_batch_conflicts_html
+        from src.services.llm_engine import LLMRuntimeConfig
+
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        res = analyze_batch_conflicts(documents, stance=stance or "neutral", config=cfg)
+        return {**res, "html": render_batch_conflicts_html(res)}
+
+    def extract_contract_obligations_llm(
+        self,
+        request,
+        contract_id: str,
+        review_id: str | None = None,
+    ):
+        """按需调用大模型拆解合同里程碑与条件型履约义务（只读候选，绝不写库）。"""
+        principal = self.principal(request)
+        contract = self.repository.get(contract_id, principal)
+        target_rid = str(review_id or "").strip() or contract.get("latest_review_id")
+        if not target_rid:
+            reviews = self.repository.list_reviews(principal, contract_id=contract_id)
+            if reviews:
+                target_rid = str(reviews[0].get("review_id") or "")
+        if not target_rid:
+            raise StoreError(404, "review_not_found", "当前合同暂无可拆解的审查记录。")
+        payload = self.get_review(request, target_rid)
+        from src.agents.obligation_llm import extract_obligations_llm, render_obligation_llm_html
+        from src.services.llm_engine import LLMRuntimeConfig
+
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        res = extract_obligations_llm(payload, config=cfg)
+        return {**res, "contract_id": contract_id, "review_id": target_rid, "html": render_obligation_llm_html(res)}
+
     def overview(self, request):
         analytics = self.analytics(request)
         library = self.library(request)

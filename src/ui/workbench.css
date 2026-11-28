@@ -954,3 +954,334 @@ body:has(#od-shell) { min-width: 0; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+#od-page .od-qa-thread {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#od-page .od-qa-empty-hint {
+  margin: 4px 0;
+  color: var(--body);
+  font-size: 13.5px;
+}
+
+#od-page .od-qa-turn {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--od-divider);
+  border-left: 4px solid var(--brand-blue);
+  border-radius: 10px;
+  background: var(--surface);
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+#od-page .od-qa-turn.is-disabled,
+#od-page .od-qa-turn.is-error {
+  border-left-color: var(--risk-high);
+  background: var(--surface-subtle);
+}
+
+#od-page .od-qa-turn-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--body);
+}
+
+#od-page .od-qa-num {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#od-page .od-qa-guard {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(20, 128, 90, 0.12);
+  color: var(--brand-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#od-page .od-qa-q {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+#od-page .od-qa-meta,
+#od-page .od-conflict-meta,
+#od-page .od-ob-llm-meta {
+  font-size: 12.5px;
+  color: var(--body);
+}
+
+#od-page .od-qa-ans {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+#od-page .od-qa-sec h5 {
+  margin: 4px 0 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+#od-page .od-qa-quote {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--brand-blue);
+  background: var(--surface-subtle);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--body);
+}
+
+#od-page .od-qa-quote-head {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+#od-page .od-qa-quote p {
+  margin: 0;
+}
+
+#od-page .od-qa-quote-rel {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+#od-page .od-qa-variant {
+  margin: 6px 0;
+  padding: 9px 11px;
+  border: 1px solid var(--od-divider);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+
+#od-page .od-qa-variant-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#od-page .od-qa-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(29, 78, 216, 0.12);
+  color: var(--brand-blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#od-page .od-qa-proposed {
+  margin: 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--od-divider);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+#od-page .od-qa-tip {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--body);
+}
+
+#od-page .od-qa-list {
+  margin: 4px 0 0 18px;
+  font-size: 13px;
+  color: var(--body);
+}
+
+#od-page .od-qa-disclaimer {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--body);
+}
+
+#od-page .od-batch-conflict-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  margin: 12px 0 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--od-divider);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+}
+
+#od-page .od-batch-conflict-bar[hidden] {
+  display: none;
+}
+
+#od-page .od-conflict-panel,
+#od-page .od-ob-llm-panel {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--od-divider);
+  border-left: 4px solid var(--brand-blue);
+  border-radius: 10px;
+  background: var(--surface);
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+#od-page .od-conflict-head,
+#od-page .od-ob-llm-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+#od-page .od-conflict-head h3,
+#od-page .od-ob-llm-head h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+#od-page .od-conflict-summary,
+#od-page .od-ob-summary {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  font-size: 13.5px;
+}
+
+#od-page .od-conflict-list,
+#od-page .od-ob-llm-list {
+  display: grid;
+  gap: 10px;
+}
+
+#od-page .od-conflict-card,
+#od-page .od-ob-llm-card {
+  padding: 11px 12px;
+  border: 1px solid var(--od-divider);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  display: grid;
+  gap: 8px;
+}
+
+#od-page .od-conflict-card-head,
+#od-page .od-ob-llm-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#od-page .od-conflict-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#od-page .od-conflict-doc {
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--od-divider);
+  font-size: 13px;
+}
+
+#od-page .od-conflict-doc-name {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+#od-page .od-conflict-doc p {
+  margin: 0;
+  color: var(--body);
+}
+
+#od-page .od-sev {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#od-page .od-sev.is-high {
+  background: rgba(185, 28, 28, 0.12);
+  color: var(--risk-high);
+}
+
+#od-page .od-sev.is-med {
+  background: rgba(180, 83, 9, 0.14);
+  color: var(--risk-medium);
+}
+
+#od-page .od-sev.is-low {
+  background: rgba(20, 128, 90, 0.12);
+  color: var(--brand-green);
+}
+
+#od-page .od-ob-chips,
+#od-page .od-ob-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#od-page .od-ob-chip {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--od-divider);
+  font-size: 12px;
+}
+
+#od-page .od-ob-chip.is-actor {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+#od-page .od-ob-chip.is-date {
+  background: rgba(29, 78, 216, 0.08);
+  font-weight: 600;
+}
+
+#od-page .od-ob-ocr-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.14);
+  color: var(--risk-medium);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  #od-page .od-conflict-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
