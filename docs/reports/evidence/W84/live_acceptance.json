@@ -1,0 +1,41 @@
+{
+  "task": "W84-live-acceptance",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "checks": {
+    "industry_packs_and_json_io": {
+      "passed": true,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "peer_initial_count": 0,
+      "peer_imported": 4,
+      "screenshot": "docs\\reports\\evidence\\W84\\screenshots\\02-upload-industry-packs-w84.png"
+    },
+    "drafting_and_completed_docx": {
+      "passed": true,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "peer_draft_status": 404,
+      "peer_export_status": 404,
+      "completed_docx_bytes": 39104,
+      "screenshot": "docs\\reports\\evidence\\W84\\screenshots\\05-report-drafting-w84.png"
+    },
+    "analytics_executive_brief": {
+      "passed": true,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "brief_html_bytes": 5465,
+      "brief_docx_bytes": 38278,
+      "peer_html_status": 404,
+      "peer_docx_status": 404,
+      "screenshot": "docs\\reports\\evidence\\W84\\screenshots\\07-analytics-brief-w84.png"
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 84.058,
+  "temp_dir_cleaned": true
+}

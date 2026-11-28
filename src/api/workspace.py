@@ -509,6 +509,43 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def analytics(request: Request):
         return facade.analytics(request)
 
+    @app.post("/api/analytics/executive-brief")
+    def generate_executive_brief_api(request: Request):
+        return facade.generate_executive_brief(request)
+
+    @app.get("/api/analytics/executive-brief.html")
+    def download_executive_brief_html(request: Request):
+        from src.agents.portfolio_brief_llm import BRIEF_HTML_CSP, render_portfolio_brief_html
+
+        brief = facade.get_cached_executive_brief(request)
+        html_doc = render_portfolio_brief_html(brief, standalone=True)
+        return Response(
+            html_doc,
+            media_type="text/html; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="executive-risk-brief.html"',
+                "Content-Security-Policy": BRIEF_HTML_CSP,
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/analytics/executive-brief.docx")
+    def download_executive_brief_docx(request: Request):
+        from src.agents.portfolio_brief_llm import build_portfolio_brief_docx
+
+        brief = facade.get_cached_executive_brief(request)
+        doc_bytes = build_portfolio_brief_docx(brief)
+        return Response(
+            doc_bytes,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": 'attachment; filename="executive-risk-brief.docx"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
     @app.get("/api/custom-rules")
     def list_custom_rules(request: Request):
         return facade.list_custom_rules(request)
@@ -532,6 +569,22 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     @app.post("/api/custom-rules/presets")
     def create_preset_custom_rules(request: Request):
         return facade.add_custom_rule_presets(request)
+
+    @app.post("/api/custom-rules/packs/{pack_key}")
+    def apply_industry_custom_rule_pack(request: Request, pack_key: str):
+        return facade.add_custom_rule_pack(request, pack_key)
+
+    @app.get("/api/custom-rules/export")
+    def export_custom_rules_json(request: Request):
+        return JSONResponse(facade.export_custom_rules(request), headers={"Cache-Control": "private, no-store"})
+
+    @app.post("/api/custom-rules/import")
+    async def import_custom_rules_json(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            raise StoreError(422, "invalid_custom_rule", "请提交有效的 JSON 红线规则包。") from None
+        return facade.import_custom_rules(request, payload)
 
     @app.delete("/api/custom-rules/{rule_id}")
     def remove_custom_rule(request: Request, rule_id: str):
@@ -602,6 +655,55 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             clause_index=payload.get("clause_index"),
             stance=str(payload.get("stance") or "neutral").strip(),
             history=payload.get("history") if isinstance(payload.get("history"), list) else None,
+        )
+
+    @app.post("/api/review/{review_id}/draft-missing")
+    def review_draft_missing(request: Request, review_id: str, payload: dict | None = None):
+        if payload is not None and not isinstance(payload, dict):
+            raise StoreError(422, "invalid_draft_input", "请提交有效的 JSON 条款起草请求。")
+        body = payload or {}
+        target_labels = body.get("target_labels")
+        if target_labels is not None and not isinstance(target_labels, list):
+            raise StoreError(422, "invalid_draft_input", "target_labels 必须是条款名称列表。")
+        stance = str(body.get("stance") or "neutral").strip() or "neutral"
+        return facade.draft_missing_clauses(
+            request,
+            review_id,
+            target_labels=target_labels,
+            stance=stance,
+        )
+
+    @app.post("/api/review/{review_id}/export-completed.docx")
+    def review_export_completed_docx(request: Request, review_id: str, payload: dict | None = None):
+        if payload is not None and not isinstance(payload, dict):
+            raise StoreError(422, "invalid_completed_export_input", "请提交有效的 JSON 定稿导出参数。")
+        body = payload or {}
+        selected_rewrites = body.get("selected_rewrites")
+        if selected_rewrites is not None and not isinstance(selected_rewrites, list):
+            raise StoreError(422, "invalid_completed_export_input", "selected_rewrites 必须是列表。")
+        blank_fills = body.get("blank_fills")
+        if blank_fills is not None and not isinstance(blank_fills, dict):
+            raise StoreError(422, "invalid_completed_export_input", "blank_fills 必须是键值映射对象。")
+        drafted_clauses = body.get("drafted_clauses")
+        if drafted_clauses is not None and not isinstance(drafted_clauses, list):
+            raise StoreError(422, "invalid_completed_export_input", "drafted_clauses 必须是列表。")
+        docx_bytes = facade.export_completed_docx(
+            request,
+            review_id,
+            selected_rewrite_indices=selected_rewrites,
+            blank_fills=blank_fills,
+            drafted_clauses=drafted_clauses,
+        )
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        name = f"completed-{safe_id}.docx"
+        return Response(
+            docx_bytes,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="{name}"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
         )
 
     @app.post("/api/review/batch/cross-analysis")

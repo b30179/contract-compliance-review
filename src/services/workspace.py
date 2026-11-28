@@ -677,6 +677,95 @@ class WorkspaceFacade:
         res = extract_obligations_llm(payload, config=cfg)
         return {**res, "contract_id": contract_id, "review_id": target_rid, "html": render_obligation_llm_html(res)}
 
+    def add_custom_rule_pack(self, request, pack_key: str):
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            items = self._custom_rules_store().add_industry_pack(principal, pack_key)
+        except ValueError as error:
+            raise StoreError(422, "invalid_custom_rule", str(error)) from None
+        return {"pack_key": pack_key, "items": items}
+
+    def export_custom_rules(self, request):
+        principal = self.principal(request, allow_fallback=True)
+        return self._custom_rules_store().export_rules_payload(principal)
+
+    def import_custom_rules(self, request, payload):
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            return self._custom_rules_store().import_rules_payload(principal, payload)
+        except ValueError as error:
+            raise StoreError(422, "invalid_custom_rule", str(error)) from None
+
+    def draft_missing_clauses(self, request, review_id: str, *, target_labels=None, stance: str = "neutral"):
+        """为当前审查合同按需起草缺失必备条款，并附带原文空白槽位清单。"""
+        payload = self.get_review(request, review_id)
+        from src.agents.clause_draft_llm import draft_missing_clauses, render_clause_draft_html
+        from src.services.llm_engine import LLMRuntimeConfig
+
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        res = draft_missing_clauses(
+            payload,
+            target_labels=target_labels,
+            stance=stance or "neutral",
+            config=cfg,
+        )
+        return {**res, "review_id": review_id, "html": render_clause_draft_html(res)}
+
+    def export_completed_docx(
+        self,
+        request,
+        review_id: str,
+        *,
+        selected_rewrite_indices=None,
+        blank_fills: dict | None = None,
+        drafted_clauses: list | None = None,
+    ) -> bytes:
+        """导出融合勾选改写 + 空白填补 + 缺失补全条款的完整签约版 Word (.docx)。"""
+        payload = self.get_review(request, review_id)
+        from src.services.docx_export import build_completed_docx
+
+        original = self.service.original_input_bytes(review_id, payload.get("input_sha256"))
+        source_docx = original[1] if original and original[0] == ".docx" else None
+        return build_completed_docx(
+            payload,
+            source_docx_bytes=source_docx,
+            selected_rewrite_indices=selected_rewrite_indices,
+            blank_fills=blank_fills,
+            drafted_clauses=drafted_clauses,
+        )
+
+    def _brief_cache_map(self) -> dict[tuple[str, str], dict]:
+        with self._lock:
+            cache = getattr(self, "_executive_briefs", None)
+            if cache is None:
+                cache = {}
+                self._executive_briefs = cache
+            return cache
+
+    def generate_executive_brief(self, request):
+        """基于当前身份已入库合同统计按需生成大模型管理层组合风控简报并隔离缓存。"""
+        principal = self.principal(request)
+        analytics_payload = self.analytics(request)
+        reviews = self.repository.list_reviews(principal)
+        from src.agents.portfolio_brief_llm import generate_portfolio_brief, render_portfolio_brief_html
+        from src.services.llm_engine import LLMRuntimeConfig
+
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        brief = generate_portfolio_brief(analytics_payload, reviews, config=cfg)
+        enriched = {**brief, "html": render_portfolio_brief_html(brief, standalone=False)}
+        with self._lock:
+            self._brief_cache_map()[(principal.kind, principal.id)] = enriched
+        return enriched
+
+    def get_cached_executive_brief(self, request) -> dict:
+        """读取当前身份最近一次生成的管理层简报，未生成则返回 404。"""
+        principal = self.principal(request)
+        with self._lock:
+            cached = self._brief_cache_map().get((principal.kind, principal.id))
+        if cached is None:
+            raise StoreError(404, "executive_brief_not_found", "当前身份尚未生成管理层组合风控简报，请先点击生成。")
+        return cached
+
     def overview(self, request):
         analytics = self.analytics(request)
         library = self.library(request)

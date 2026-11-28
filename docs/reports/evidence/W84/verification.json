@@ -1,0 +1,146 @@
+{
+  "task": "W84",
+  "title": "RAG 主题门控重排与消融(T-11)、空白填空与缺失条款起草导出、行业红线包及管理层多合同简报",
+  "base_commit": "d0e9413",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "protected_paths_untouched": [
+    "src/services/direction.py",
+    "src/services/llm.py",
+    "src/agents/compliance_checker.py",
+    "src/agents/obligation_candidates.py",
+    "src/persistence/models.py",
+    ".env",
+    "env.example",
+    "data/processed/**",
+    "data/indexes/**",
+    "docs/labels/**",
+    "data/eval/**"
+  ],
+  "pytest_regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "passed": 1670,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after": {
+      "passed": 1677,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 633.65
+    }
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py --out docs/reports/evidence/W84/w22_rule_gate.json",
+      "exit_code": 0,
+      "status": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_misses": 0,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "receipt": "docs/reports/evidence/W84/w22_rule_gate.json"
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "github": {"files": 5761, "size_mb": 879.0},
+      "school": {"files": 310, "size_mb": 35.3, "within_limit": true},
+      "defense": {"files": 310, "size_mb": 35.3, "within_limit": true}
+    }
+  },
+  "rag_ablation": {
+    "receipt": "docs/reports/evidence/W84/rag_ablation.json",
+    "total_unique_groups": 15,
+    "regulations_loaded_count": 162,
+    "baseline_condition_holds_rate": 0.2667,
+    "baseline_off_topic_rate": 0.7333,
+    "baseline_off_topic_count": 11,
+    "calibrated_off_topic_blocked_rate": 1.0,
+    "calibrated_off_topic_blocked_count": 11,
+    "calibrated_returned_top1_precision": 1.0,
+    "calibrated_returned_groups": 11,
+    "calibrated_aligned_groups": 11,
+    "regulations_new_hits": 11
+  },
+  "live_acceptance": {
+    "receipt": "docs/reports/evidence/W84/live_acceptance.json",
+    "all_passed": true,
+    "elapsed_seconds": 84.058,
+    "temp_dir_cleaned": true,
+    "checks": {
+      "industry_packs_and_json_io": true,
+      "drafting_and_completed_docx": true,
+      "analytics_executive_brief": true
+    },
+    "screenshots": [
+      "docs/reports/evidence/W84/screenshots/02-upload-industry-packs-w84.png",
+      "docs/reports/evidence/W84/screenshots/05-report-drafting-w84.png",
+      "docs/reports/evidence/W84/screenshots/07-analytics-brief-w84.png"
+    ]
+  },
+  "files": {
+    "src/rag/reranker.py": {
+      "bytes": 13117,
+      "sha256": "3408e2fcd45121fa36abd3661171dd5d78a8f28c9717af31c12b3fcc9b621add"
+    },
+    "src/rag/index.py": {
+      "bytes": 29484,
+      "sha256": "4d0883b27a74961d83c1d527d8e1630d151b3720a817816c4f5c82f21296f296"
+    },
+    "src/services/custom_rules.py": {
+      "bytes": 24971,
+      "sha256": "19fc52fc5d0d927b72a116494b1dcc5955c089eaf01dff9583981a6ada1e257a"
+    },
+    "src/agents/clause_draft_llm.py": {
+      "bytes": 12666,
+      "sha256": "d38e969505f8de96b87afbdc6f67b74d058e583271cc1284ae0a48c60528e904"
+    },
+    "src/services/docx_export.py": {
+      "bytes": 47286,
+      "sha256": "711463c215df080019c665ea58ade8f395a277753ab59e050afe19170e03fa21"
+    },
+    "src/agents/portfolio_brief_llm.py": {
+      "bytes": 18109,
+      "sha256": "25779d6106d398b23e9c4e6bbabd9d95cf832430263dd3676544083edfbb0378"
+    },
+    "src/services/workspace.py": {
+      "bytes": 43710,
+      "sha256": "02099d5b0dcad5790e900b5b3190144bb1f18684e30dd2c1f016665bd4a4603e"
+    },
+    "src/api/workspace.py": {
+      "bytes": 40557,
+      "sha256": "5a76fd72b58f3018551c6da70a4380adc57b33bc7bd912cfd943d43d482df2e6"
+    },
+    "src/ui/workspace.py": {
+      "bytes": 142553,
+      "sha256": "bff8fd6a2ee31df0d1b3ae3675fbb039b23d6e53a6398233b7dfb660d8cb49c0"
+    },
+    "src/ui/workbench.css": {
+      "bytes": 43617,
+      "sha256": "38c6ff90faa4e5bb89950a21c572d9c6e66d49eed6158c92259abc20455e8e10"
+    },
+    "scripts/w84_rag_ablation.py": {
+      "bytes": 8827,
+      "sha256": "6119d91817ceb410c45e15213077f303fa941869b86d22b37375fa6340fbc2de"
+    },
+    "scripts/w84_live_acceptance.py": {
+      "bytes": 23859,
+      "sha256": "81b1e19d4dafc49a0d781bcee58ded1dc47bce487ee88ad4f9c28545f487a044"
+    },
+    "tests/test_w84_rag_drafting_portfolio.py": {
+      "bytes": 24076,
+      "sha256": "bf7c9e4e3e9e591ee74aa6268476f30dc4cf6bbc31cbda016ee0a5797637ffe9"
+    }
+  }
+}

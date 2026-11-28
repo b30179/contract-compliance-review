@@ -1012,3 +1012,93 @@ def build_revised_docx(
         for name, content in entries.items():
             zout.writestr(name, content)
     return out_buf.getvalue()
+
+
+_DOCX_BLANK_SLOT_RE = re.compile(r"_{2,}|＿{2,}|□{2,}|（\s*）|\(\s*\)")
+
+
+def build_completed_docx(
+    result: dict[str, Any],
+    *,
+    source_docx_bytes: bytes | None = None,
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
+    blank_fills: dict[str, str] | None = None,
+    drafted_clauses: list[dict[str, Any]] | None = None,
+) -> bytes:
+    """基于修订二稿进一步应用空白占位填补与大模型起草缺失条款，输出完整签约版 .docx。"""
+    revised_bytes = build_revised_docx(
+        result,
+        source_docx_bytes=source_docx_bytes,
+        selected_rewrite_indices=selected_rewrite_indices,
+        include_revision_appendix=True,
+    )
+    fills = {
+        str(k).strip(): _clean_xml_text(str(v or "").strip())
+        for k, v in (blank_fills or {}).items()
+        if str(k).strip() and str(v or "").strip()
+    }
+    drafts = [d for d in (drafted_clauses or []) if isinstance(d, dict) and str(d.get("clause_text") or "").strip()]
+    if not fills and not drafts:
+        return revised_bytes
+
+    with zipfile.ZipFile(BytesIO(revised_bytes), "r") as zin:
+        entries = {name: zin.read(name) for name in zin.namelist()}
+
+    doc_root = ET.fromstring(entries["word/document.xml"])
+    body = doc_root.find(_w("body"))
+    if body is None:
+        return revised_bytes
+
+    paragraphs = body.findall(_w("p"))
+    extra_rows: list[tuple[str, str, str]] = []
+
+    # 1. 填补正文中的空白占位符
+    for key_label, val in fills.items():
+        clean_key = _compact(key_label)
+        for p in paragraphs:
+            raw_p_text = "".join(t.text or "" for t in p.iter(_w("t")))
+            if not raw_p_text.strip():
+                continue
+            if key_label in raw_p_text or (clean_key and clean_key in _compact(raw_p_text)):
+                if _DOCX_BLANK_SLOT_RE.search(raw_p_text):
+                    replaced_text = _DOCX_BLANK_SLOT_RE.sub(val, raw_p_text, count=1)
+                else:
+                    replaced_text = f"{raw_p_text.rstrip('：: ')}：{val}"
+                _replace_paragraph_text(p, replaced_text)
+                extra_rows.append((f"空白项填补 · {key_label}", raw_p_text.strip()[:120], replaced_text.strip()[:180]))
+                break
+
+    # 2. 追加缺失条款起草补全段落（插在末尾对照表/sectPr 之前）
+    draft_elements: list[ET.Element] = []
+    for d in drafts:
+        title = str(d.get("title") or d.get("dimension") or "补全条款").strip()
+        clause_text = _clean_xml_text(str(d.get("clause_text") or "").strip())
+        draft_elements.extend(_build_supplement_paragraphs(f"补全条款 · {title}", clause_text))
+        extra_rows.append((f"缺失条款起草 · {title}", "原合同未见对应必备约定", clause_text))
+
+    if draft_elements:
+        # 插在已应用修订对照表标题段落之前（若存在），否则 sectPr 之前
+        children = list(body)
+        insert_pos = len(children)
+        for idx, ch in enumerate(children):
+            txt = "".join(t.text or "" for t in ch.iter(_w("t")))
+            if "已应用修订对照表" in txt or ch.tag == _w("sectPr"):
+                insert_pos = idx
+                break
+        for offset, el in enumerate(draft_elements):
+            body.insert(insert_pos + offset, el)
+
+    if extra_rows:
+        appendix_elements = _build_revision_appendix_elements(
+            extra_rows,
+            title="空白填补与缺失条款补全清单",
+            headers=("补全项与动作", "原合同状态/占位", "已写入正文内容"),
+        )
+        _append_before_sect_pr(body, appendix_elements)
+
+    entries["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)
+    out_buf = BytesIO()
+    with zipfile.ZipFile(out_buf, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, content in entries.items():
+            zout.writestr(name, content)
+    return out_buf.getvalue()

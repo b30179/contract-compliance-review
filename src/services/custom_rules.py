@@ -51,6 +51,107 @@ PRESET_CUSTOM_RULES: tuple[dict[str, Any], ...] = (
     },
 )
 
+INDUSTRY_CUSTOM_RULE_PACKS: dict[str, dict[str, Any]] = {
+    "procurement": {
+        "key": "procurement",
+        "label": "采购与供应链行业红线包（4条）",
+        "description": "面向设备/物资采购，重点监控口头验收、长期质保金压款、单方涨价与供方免责。",
+        "rules": (
+            {
+                "id": "pack-proc-retention",
+                "name": "质保金长期压款预警",
+                "keywords": ["质保金24个月", "质保期满两年", "5%质保金", "10%质保金"],
+                "risk_level": "中",
+                "advice": "建议明确质保金比例上限与到期无异议自动退还期限，防止尾款长期滞留。",
+            },
+            {
+                "id": "pack-proc-price-adjust",
+                "name": "单方调价或最低限价风险",
+                "keywords": ["单方调整价格", "市场行情上调价格", "有权变更单价", "按发货当日牌价"],
+                "risk_level": "高",
+                "advice": "建议锁定固定含税总价或约定调价触发阈值及双方书面确认前置。",
+            },
+            {
+                "id": "pack-proc-deemed-accept",
+                "name": "默认视为验收合格风险",
+                "keywords": ["视为验收合格", "未提出书面异议即视为合格", "签收即视为质量合格"],
+                "risk_level": "中",
+                "advice": "建议延长异议验收期并保留隐蔽瑕疵追索权，明确签收仅确认数量外观。",
+            },
+            {
+                "id": "pack-proc-subcontract",
+                "name": "擅自转包分包风险",
+                "keywords": ["有权自行分包", "委托第三方供货", "转包全部或部分"],
+                "risk_level": "中",
+                "advice": "建议要求任何转包或关键分包须经买方事先书面同意，且卖方承担连带责任。",
+            },
+        ),
+    },
+    "saas_tech": {
+        "key": "saas_tech",
+        "label": "SaaS／软件技术与知产红线包（4条）",
+        "description": "面向软件开发、SaaS 订阅与数据服务，重点核查成果归属、数据合规与 SLA 责任上限。",
+        "rules": (
+            {
+                "id": "pack-saas-ip-ownership",
+                "name": "定制成果知识产权归属不明",
+                "keywords": ["知识产权仍归乙方", "仅授予非独占许可", "成果著作权归开发方"],
+                "risk_level": "高",
+                "advice": "若系定制开发项目，建议约定全部定制软件著作权与文档在付款后归委托方所有。",
+            },
+            {
+                "id": "pack-saas-data-training",
+                "name": "客户业务数据用于模型训练风险",
+                "keywords": ["用于训练或优化模型", "脱敏后商业使用", "收集使用客户业务数据"],
+                "risk_level": "高",
+                "advice": "建议禁止服务商将我方业务数据、合同文本用于第三方模型训练或对外复用。",
+            },
+            {
+                "id": "pack-saas-sla-cap",
+                "name": "SLA 服务可用性赔偿过低",
+                "keywords": ["仅退还当月服务费", "不承担数据丢失责任", "不对系统中断承担赔偿"],
+                "risk_level": "中",
+                "advice": "建议明确年度可用率承诺、核心故障响应时限及实质性违约补偿口径。",
+            },
+            {
+                "id": "pack-saas-lockin",
+                "name": "终止合作数据迁移与停服风险",
+                "keywords": ["终止后立即清除数据", "不提供数据导出协助", "单方停止提供云服务"],
+                "risk_level": "中",
+                "advice": "建议增加终止后至少 30 日过渡迁移期与免费完整数据导出配合义务。",
+            },
+        ),
+    },
+    "employment": {
+        "key": "employment",
+        "label": "劳动用工与竞业限制红线包（3条）",
+        "description": "面向劳动合同、保密与竞业协议，重点排查单方调岗、未给付经济补偿竞业及末位淘汰。",
+        "rules": (
+            {
+                "id": "pack-emp-unilateral-transfer",
+                "name": "无条件单方调岗降薪风险",
+                "keywords": ["随时调整工作岗位", "按调整后岗位降薪", "无条件服从调动"],
+                "risk_level": "中",
+                "advice": "建议限定调岗须基于客观业务变化与合理必要性，且薪酬不低于原标准合理范围。",
+            },
+            {
+                "id": "pack-emp-noncompete-no-pay",
+                "name": "无经济补偿竞业限制风险",
+                "keywords": ["工资中已包含竞业补偿", "不再另行支付竞业补偿", "离职后无偿履行竞业义务"],
+                "risk_level": "高",
+                "advice": "建议按月在离职后单独约定竞业限制经济补偿标准及免除竞业通知方式。",
+            },
+            {
+                "id": "pack-emp-elimination",
+                "name": "末位淘汰或考核不胜任直接辞退风险",
+                "keywords": ["末位淘汰", "考核不合格直接解除", "无经济补偿解除劳动合同"],
+                "risk_level": "高",
+                "advice": "建议严格核对《劳动合同法》法定解除与培训/调岗前置程序，避免违法解除风险。",
+            },
+        ),
+    },
+}
+
 
 def _normalize_principal(principal: Any) -> tuple[str, str]:
     """将 Principal 对象、字典、二元组或字符串规范化为 (kind, id)。"""
@@ -266,6 +367,128 @@ class CustomRuleStore:
                 return False
             self._write_rules_unlocked(path, principal, kept)
             return True
+
+    def list_industry_packs(self) -> list[dict[str, Any]]:
+        """返回系统内置行业自定义红线包清单。"""
+        return [
+            {
+                "key": key,
+                "label": pack["label"],
+                "description": pack["description"],
+                "rule_count": len(pack["rules"]),
+            }
+            for key, pack in INDUSTRY_CUSTOM_RULE_PACKS.items()
+        ]
+
+    def add_industry_pack(self, principal: Any, pack_key: str) -> list[dict[str, Any]]:
+        """按行业包键幂等导入预设红线规则（严格受 30 条上限保护）。"""
+        clean_key = str(pack_key or "").strip()
+        if clean_key not in INDUSTRY_CUSTOM_RULE_PACKS:
+            raise ValueError(f"未知行业红线包：{clean_key}。")
+        pack = INDUSTRY_CUSTOM_RULE_PACKS[clean_key]
+        with self._lock:
+            path = self._rule_file(principal)
+            rules = self._read_rules_unlocked(path)
+            existing_names = {str(item.get("name") or "").strip() for item in rules}
+            changed = False
+            now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for preset in pack["rules"]:
+                if len(rules) >= MAX_RULES_PER_PRINCIPAL:
+                    break
+                pname = str(preset.get("name") or "").strip()
+                if not pname or pname in existing_names:
+                    continue
+                rules.append({
+                    "id": str(preset.get("id") or f"pack-{uuid.uuid4().hex[:10]}"),
+                    "name": pname,
+                    "keywords": list(preset.get("keywords") or []),
+                    "risk_level": str(preset.get("risk_level") or "中"),
+                    "advice": str(preset.get("advice") or ""),
+                    "is_preset": True,
+                    "pack_key": clean_key,
+                    "created_at": now_iso,
+                })
+                existing_names.add(pname)
+                changed = True
+            if changed:
+                self._write_rules_unlocked(path, principal, rules)
+            return [_copy_rule(item) for item in rules]
+
+    def export_rules_payload(self, principal: Any) -> dict[str, Any]:
+        """导出当前身份下的自定义红线规则 JSON 载荷（不含身份密钥）。"""
+        rules = self.list_rules(principal)
+        return {
+            "version": 1,
+            "exported_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "rule_count": len(rules),
+            "rules": [
+                {
+                    "id": str(r.get("id") or ""),
+                    "name": str(r.get("name") or ""),
+                    "keywords": list(r.get("keywords") or []),
+                    "risk_level": str(r.get("risk_level") or "中"),
+                    "advice": str(r.get("advice") or ""),
+                }
+                for r in rules
+            ],
+        }
+
+    def import_rules_payload(self, principal: Any, payload: Any) -> dict[str, Any]:
+        """导入并合并外部 JSON 自定义红线包（严格格式校验与按名称去重）。"""
+        raw = payload
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except json.JSONDecodeError as exc:
+                raise ValueError("导入内容不是合法 JSON。") from exc
+        if isinstance(raw, dict):
+            rows = raw.get("rules")
+        elif isinstance(raw, list):
+            rows = raw
+        else:
+            raise ValueError("导入格式须为规则数组或含 rules 字段的 JSON 对象。")
+        if not isinstance(rows, list):
+            raise ValueError("rules 字段必须为规则列表。")
+
+        with self._lock:
+            path = self._rule_file(principal)
+            rules = self._read_rules_unlocked(path)
+            existing_names = {str(item.get("name") or "").strip() for item in rules}
+            imported = 0
+            skipped = 0
+            now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for row in rows:
+                if not isinstance(row, dict):
+                    raise ValueError("规则列表元素必须为对象。")
+                cname = str(row.get("name") or "").strip()
+                if not (1 <= len(cname) <= MAX_RULE_NAME_LEN):
+                    raise ValueError(f"规则名称长度需在 1 到 {MAX_RULE_NAME_LEN} 个字符之间。")
+                crisk = str(row.get("risk_level") or "中").strip()
+                if crisk not in VALID_RISK_LEVELS:
+                    raise ValueError(f"规则 {cname} 的 risk_level 仅支持 '高'、'中'、'低'。")
+                ckws = _normalize_keywords(row.get("keywords"))
+                cadvice = str(row.get("advice") or "").strip()
+                if cname in existing_names or len(rules) >= MAX_RULES_PER_PRINCIPAL:
+                    skipped += 1
+                    continue
+                rules.append({
+                    "id": f"import-{uuid.uuid4().hex[:10]}",
+                    "name": cname,
+                    "keywords": ckws,
+                    "risk_level": crisk,
+                    "advice": cadvice,
+                    "is_preset": False,
+                    "created_at": now_iso,
+                })
+                existing_names.add(cname)
+                imported += 1
+            if imported > 0:
+                self._write_rules_unlocked(path, principal, rules)
+            return {
+                "imported": imported,
+                "skipped": skipped,
+                "items": [_copy_rule(item) for item in rules],
+            }
 
 
 def evaluate_custom_rules(text: str, rules: list[dict[str, Any]] | None) -> dict[str, Any]:

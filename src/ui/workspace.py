@@ -821,6 +821,28 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 with gr.Row(elem_classes="od-compact-actions"):
                     rule_add = gr.Button("添加自定义红线", variant="primary", size="sm", scale=0, elem_id="custom-rule-add")
                     rule_presets = gr.Button("一键导入4条商事预设", size="sm", scale=0, elem_id="custom-rule-presets")
+                with gr.Row(elem_classes="od-form-toolbar"):
+                    rule_pack_select = gr.Dropdown(
+                        label="选择行业红线包",
+                        choices=[
+                            ("采购与供应链行业红线包（4条）", "procurement"),
+                            ("SaaS／软件技术与知产红线包（4条）", "saas_tech"),
+                            ("劳动用工与竞业限制红线包（3条）", "employment"),
+                        ],
+                        value="procurement",
+                        elem_id="custom-rule-pack-select",
+                    )
+                    rule_pack_apply = gr.Button("一键导入行业红线包", size="sm", scale=0, elem_id="custom-rule-pack-apply")
+                with gr.Accordion("导入／导出我的红线规则 JSON", open=False):
+                    with gr.Row(elem_classes="od-compact-actions"):
+                        rule_export_btn = gr.Button("导出当前红线为 JSON", size="sm", scale=0, elem_id="custom-rule-export-btn")
+                        rule_import_btn = gr.Button("从下方 JSON 合并导入", size="sm", scale=0, elem_id="custom-rule-import-btn")
+                    rule_json_box = gr.Textbox(
+                        label="红线规则 JSON（可复制备份或粘贴团队规则包）",
+                        lines=5,
+                        elem_id="custom-rule-json-box",
+                    )
+                rule_io_status = gr.HTML("", elem_id="custom-rule-io-status", elem_classes="od-html")
                 rule_list_html = gr.HTML(empty("暂无自定义红线", "可上方手动添加，或一键导入 4 条商事预设。"), elem_id="custom-rule-table", elem_classes="od-custom-rules")
                 with gr.Row(elem_classes="od-form-toolbar"):
                     rule_delete_select = gr.Dropdown(label="选择要移除的自定义红线", choices=[], value=None, elem_id="custom-rule-delete-select")
@@ -848,6 +870,34 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             def import_preset_rules_ui(request: gr.Request):
                 data = _invoke(facade, "add_custom_rule_presets", request)
                 return _render_custom_rules_state(data.get("items") or [])
+
+            def apply_industry_pack_ui(pack_key, request: gr.Request):
+                if not pack_key:
+                    raise gr.Error("请先选择行业红线包。")
+                data = _invoke(facade, "add_custom_rule_pack", request, pack_key)
+                html_out, dd_out = _render_custom_rules_state(data.get("items") or [])
+                return html_out, dd_out, notice(f"已导入行业红线包（{escape(str(pack_key))}），当前共 {len(data.get('items') or [])} 条规则。")
+
+            def export_custom_rules_ui(request: gr.Request):
+                payload = _invoke(facade, "export_custom_rules", request)
+                raw_json = json.dumps(payload, ensure_ascii=False, indent=2)
+                return raw_json, notice(f"已导出 {int(payload.get('rule_count') or 0)} 条自定义红线 JSON，可复制备份或分享给团队。")
+
+            def import_custom_rules_ui(raw_json, request: gr.Request):
+                text_val = str(raw_json or "").strip()
+                if not text_val:
+                    raise gr.Error("请先在下方文本框粘贴红线规则 JSON。")
+                try:
+                    parsed = json.loads(text_val)
+                except ValueError as err:
+                    raise gr.Error("JSON 格式无效：" + str(err))
+                data = _invoke(facade, "import_custom_rules", request, parsed)
+                html_out, dd_out = _render_custom_rules_state(data.get("items") or [])
+                return (
+                    html_out,
+                    dd_out,
+                    notice(f"JSON 导入完成：新增 {int(data.get('imported') or 0)} 条，跳过重复/无效 {int(data.get('skipped') or 0)} 条。"),
+                )
 
             def remove_custom_rule_ui(rule_id, request: gr.Request):
                 if not rule_id:
@@ -894,6 +944,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             rule_add.click(create_custom_rule_ui, [rule_name, rule_keywords, rule_risk, rule_advice],
                            [rule_list_html, rule_delete_select, rule_name, rule_keywords, rule_advice], api_name=False)
             rule_presets.click(import_preset_rules_ui, None, [rule_list_html, rule_delete_select], api_name=False)
+            rule_pack_apply.click(apply_industry_pack_ui, rule_pack_select, [rule_list_html, rule_delete_select, rule_io_status], api_name=False)
+            rule_export_btn.click(export_custom_rules_ui, None, [rule_json_box, rule_io_status], api_name=False)
+            rule_import_btn.click(import_custom_rules_ui, rule_json_box, [rule_list_html, rule_delete_select, rule_io_status], api_name=False)
             rule_delete_btn.click(remove_custom_rule_ui, rule_delete_select, [rule_list_html, rule_delete_select], api_name=False)
             start.click(submit_upload, [upload, mode, contract_id, scenario, stance, orchestration], [output, preview],
                         api_name=False, concurrency_limit=1)
@@ -1090,6 +1143,38 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                             qa_submit = gr.Button("发送追问（大模型）", variant="primary", size="md", scale=0, elem_id="qa-submit")
                             qa_clear = gr.Button("清空追问对话", size="sm", scale=0, elem_id="qa-clear")
                         qa_result = gr.HTML(render_contract_qa_html([]), elem_id="qa-result", elem_classes="od-html")
+                with gr.Tab("补全与起草", id="drafting"):
+                    with gr.Column(elem_classes="od-panel", min_width=0):
+                        from src.agents.clause_draft_llm import extract_blank_slots, render_clause_draft_html
+
+                        gr.Markdown("## 空白填空、缺失条款起草与最终定稿导出\n自动识别原合同中的空白占位符并支持填入真实内容；针对完备性检查识别的缺失条款一键起草，最终合并（改写 + 填空 + 补齐条款）导出定稿 Word（`.docx`）。")
+                        draft_blanks_info = gr.HTML(notice("等待读取当前合同空白项。"), elem_id="draft-blanks-info", elem_classes="od-html")
+                        draft_blank_fills = gr.Textbox(
+                            label="空白项填入值（每行一条，格式：字段名=实际值 或 编号=实际值）",
+                            lines=4,
+                            placeholder="例如：\n金额（空白1）=50000元\n日期（空白2）=2026年12月31日",
+                            elem_id="draft-blank-fills",
+                        )
+                        with gr.Row(elem_classes="od-grid-2"):
+                            draft_missing_select = gr.CheckboxGroup(
+                                label="选择要起草的缺失条款",
+                                choices=[],
+                                value=[],
+                                elem_id="draft-missing-select",
+                            )
+                            draft_stance = gr.Dropdown(
+                                label="起草立场",
+                                choices=[("中立审校", "neutral"), ("我方为甲方", "party_a"), ("我方为乙方", "party_b")],
+                                value="neutral",
+                                elem_id="draft-stance",
+                            )
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            draft_generate_btn = gr.Button("一键起草缺失条款（大模型）", variant="primary", size="md", scale=0, elem_id="draft-generate-btn")
+                            draft_export_btn = gr.Button("合并填空／改写／补全条款并导出定稿（.docx）", size="md", scale=0, elem_id="draft-export-btn")
+                        draft_state = gr.State([])
+                        draft_result = gr.HTML(render_clause_draft_html({}), elem_id="draft-result", elem_classes="od-html")
+                        draft_download = gr.HTML("", elem_id="draft-download", elem_classes="od-html",
+                            js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
                 with gr.Tab('方向标注', id='direction'):
                     with gr.Column(elem_classes='od-panel'):
                         gr.Markdown('## 候选条文方向标注\n从当前审查的已有候选读取三字段；暂无可靠依据时显示“不确定”，请人工核对。')
@@ -1112,7 +1197,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             def load_report(request: gr.Request):
                 requested_tab = request.query_params.get("tab")
-                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions", "qa"} else "signals"
+                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions", "qa", "drafting"} else "signals"
                 tabs_update = gr.Tabs(selected=selected_tab)
                 try:
                     result = _current(facade, request)
@@ -1279,6 +1364,111 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 api_name=False,
             )
             qa_clear.click(lambda: ([], render_contract_qa_html([])), None, [qa_history, qa_result], queue=False, api_name=False)
+
+            def load_drafting_context(request: gr.Request):
+                try:
+                    current_res = _current(facade, request)
+                except gr.Error:
+                    current_res = None
+                if not current_res:
+                    return (
+                        notice("当前未加载审查记录，请先在列表选择合同或上传审查。"),
+                        "",
+                        gr.CheckboxGroup(choices=[], value=[]),
+                        [],
+                        render_clause_draft_html({}),
+                        "",
+                    )
+                text_body = str(((current_res.get("rule_result") or {}).get("text")) or "")
+                blanks = extract_blank_slots(text_body)
+                if blanks:
+                    items_li = "".join(
+                        f"<li><strong>{escape(b['label'])}</strong>（<code>{escape(b['placeholder'])}</code>）· 原文：{escape(b['line_excerpt'][:48])}</li>"
+                        for b in blanks[:15]
+                    )
+                    blanks_html = f'<div class="od-draft-panel"><strong>检测到 {len(blanks)} 处空白占位符</strong><ul>{items_li}</ul></div>'
+                    suggested_lines = "\n".join(f"{b['label']}=" for b in blanks[:8])
+                else:
+                    blanks_html = notice("当前合同正文未检测到明显空白占位符（______ / 【】 / 年 月 日），仍可起草缺失条款或直接合并已勾选改写导出定稿。")
+                    suggested_lines = ""
+                comp = current_res.get("completeness_result") or {}
+                missing_choices: list[tuple[str, str]] = []
+                for item in comp.get("items") or []:
+                    if isinstance(item, dict) and item.get("status") == "missing" and item.get("label"):
+                        lbl = str(item["label"]).strip()
+                        missing_choices.append((f"{lbl}（{item.get('importance') or '建议补齐'}）", lbl))
+                default_missing = [val for _, val in missing_choices[:4]]
+                return (
+                    blanks_html,
+                    suggested_lines,
+                    gr.CheckboxGroup(choices=missing_choices, value=default_missing),
+                    [],
+                    render_clause_draft_html({}),
+                    "",
+                )
+
+            def run_draft_missing(selected_review, selected_labels, stance_val, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法起草缺失条款。")
+                labels = [str(x).strip() for x in (selected_labels or []) if str(x).strip()]
+                res = _invoke(
+                    facade,
+                    "draft_missing_clauses",
+                    request,
+                    selected_review,
+                    target_labels=labels or None,
+                    stance=stance_val or "neutral",
+                )
+                return res.get("drafted_clauses") or [], res.get("html") or render_clause_draft_html(res)
+
+            def _parse_blank_fills_text(raw_text: str) -> dict[str, str]:
+                fills: dict[str, str] = {}
+                for line in str(raw_text or "").splitlines():
+                    stripped = line.strip()
+                    if not stripped or "=" not in stripped:
+                        continue
+                    key, val = stripped.split("=", 1)
+                    k_clean, v_clean = key.strip(), val.strip()
+                    if k_clean and v_clean:
+                        fills[k_clean] = v_clean
+                return fills
+
+            def export_completed_docx_ui(selected_review, selected_rewrites, blanks_text, drafts_list, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法导出定稿 Word。")
+                fills = _parse_blank_fills_text(blanks_text)
+                picked = [int(x) for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                docx_bytes = _invoke(
+                    facade,
+                    "export_completed_docx",
+                    request,
+                    selected_review,
+                    selected_rewrite_indices=picked,
+                    blank_fills=fills,
+                    drafted_clauses=drafts_list if isinstance(drafts_list, list) else None,
+                )
+                b64 = base64.b64encode(docx_bytes).decode("ascii")
+                safe_id = "".join(ch for ch in str(selected_review) if ch.isalnum() or ch in "-_")[:12] or "review"
+                return (
+                    f'<a class="btn" download="completed-{escape(safe_id)}.docx" '
+                    f'href="data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,{b64}">'
+                    f'点击保存定稿 Word（completed-{escape(safe_id)}.docx）</a>'
+                )
+
+            page.load(load_drafting_context, None, [draft_blanks_info, draft_blank_fills, draft_missing_select, draft_state, draft_result, draft_download], api_name=False)
+            refresh.click(load_drafting_context, None, [draft_blanks_info, draft_blank_fills, draft_missing_select, draft_state, draft_result, draft_download], api_name=False)
+            draft_generate_btn.click(
+                run_draft_missing,
+                [review_id, draft_missing_select, draft_stance],
+                [draft_state, draft_result],
+                api_name=False,
+            )
+            draft_export_btn.click(
+                export_completed_docx_ui,
+                [review_id, rewrite_selector, draft_blank_fills, draft_state],
+                draft_download,
+                api_name=False,
+            )
     pages[PAGE_PATHS["report"]] = page
 
     with _blocks("合同版本对比") as page:
@@ -1397,6 +1587,12 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 with gr.Row(elem_classes="od-grid-2"):
                     charts.extend(gr.HTML(pending(), elem_id="analytics-chart-" + str(i + 1), elem_classes="od-html") for i in range(offset, offset + 2))
             charts.append(gr.HTML(pending(), elem_id="analytics-chart-5", elem_classes="od-html"))
+            with gr.Column(elem_classes="od-panel"):
+                gr.Markdown("## 管理层多合同合规简报（Portfolio Executive Brief）\n基于当前身份可访问的全部审查统计数据（先验事实锚定），一键生成带建议采纳优先级的管理层简报，并支持导出 HTML／Word。")
+                with gr.Row(elem_classes="od-compact-actions"):
+                    brief_generate_btn = gr.Button("生成管理层合规简报（大模型）", variant="primary", size="md", scale=0, elem_id="analytics-brief-generate")
+                brief_result = gr.HTML(notice("点击上方按钮，结合上方统计全量事实自动生成管理层简报。"), elem_id="analytics-brief-result", elem_classes="od-html")
+                brief_download = gr.HTML("", elem_id="analytics-brief-download", elem_classes="od-html")
 
             def load_analytics(request: gr.Request):
                 data = _invoke(facade, "analytics", request)
@@ -1414,8 +1610,27 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         rendered_charts.append(empty("统计暂不可读", data.get("message") or "请刷新后重试。"))
                 return (database_notice(data), *rendered_charts)
 
+            def _brief_download_links() -> str:
+                return ('<div class="od-actions">'
+                        + protected_link("/api/analytics/executive-brief.html", "下载简报 HTML")
+                        + protected_link("/api/analytics/executive-brief.docx", "下载简报 Word（.docx）")
+                        + '</div>')
+
+            def load_cached_brief_ui(request: gr.Request):
+                try:
+                    cached = _invoke(facade, "get_cached_executive_brief", request)
+                except gr.Error:
+                    return notice("点击上方按钮，结合统计全量事实自动生成管理层简报。"), ""
+                return cached.get("html") or "", _brief_download_links()
+
+            def generate_brief_ui(request: gr.Request):
+                brief = _invoke(facade, "generate_executive_brief", request)
+                return brief.get("html") or "", _brief_download_links()
+
             page.load(load_analytics, None, [status, *charts], api_name=False)
             refresh.click(load_analytics, None, [status, *charts], api_name=False)
+            page.load(load_cached_brief_ui, None, [brief_result, brief_download], api_name=False)
+            brief_generate_btn.click(generate_brief_ui, None, [brief_result, brief_download], api_name=False)
     pages[PAGE_PATHS["analytics"]] = page
 
     with _blocks("合同资料库") as page:

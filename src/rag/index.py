@@ -235,7 +235,7 @@ _ranking_policy = ContextVar("law_ranking_policy", default=None)
 @contextmanager
 def ranking_policy(mode="lexical", *, semantic_index=None, model_dir=None):
     """Select a local experimental backend without changing the active library or defaults."""
-    if mode not in {"lexical", "prior", "prior_law", "rrf"}:
+    if mode not in {"lexical", "prior", "prior_law", "rrf", "topic_calibrated"}:
         raise ValueError("未知检索排序方案")
     if mode == "rrf" and (semantic_index is None or model_dir is None):
         raise ValueError("RRF须显式提供本地语义索引与模型目录")
@@ -491,6 +491,8 @@ class LawRetriever:
             raise
         self.vectorizer = _vectorizer()
         self._ranking = None
+        self._calibrate_topics = False
+        self._regulations_articles = None
         policy = _ranking_policy.get()
         self._ranking_audit = policy[3] if policy else None
         try:
@@ -500,17 +502,32 @@ class LawRetriever:
             elif policy and policy[0] == "rrf":
                 from src.rag.ranking import FusionRanking
                 self._ranking = FusionRanking(self, policy[1], policy[2])
+            elif policy and policy[0] == "topic_calibrated":
+                self._calibrate_topics = True
         except Exception:
             self.close()
             raise
 
-    def search(self, text: str, top_k: int = 3) -> list[dict]:
+    def search(self, text: str, top_k: int = 3, *, calibrate: bool = False) -> list[dict]:
         if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k < 1:
             raise ValueError("top_k 必须是正整数。")
         if not isinstance(text, str) or not text.strip() or self.collection.count() == 0:
             return []
         if self._ranking is not None:
             return self._ranking.search(self, text, top_k)
+        if calibrate or self._calibrate_topics:
+            from src.rag.reranker import load_regulation_articles, rerank_and_gate_candidates
+
+            if self._regulations_articles is None:
+                self._regulations_articles = load_regulation_articles()
+            raw_candidates = self._lexical_search(text, max(top_k * 4, 12))
+            gated = rerank_and_gate_candidates(
+                text,
+                raw_candidates,
+                regulations_articles=self._regulations_articles,
+                top_k=top_k,
+            )
+            return gated["candidates"]
         return self._lexical_search(text, top_k)
 
     def _lexical_search(self, text: str, top_k: int) -> list[dict]:

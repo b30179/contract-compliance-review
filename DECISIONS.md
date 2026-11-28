@@ -247,6 +247,15 @@
 
 ---
 
+## D-11 · 2026-11-29 · RAG 主题门控重排采用默认向后兼容开关与司法解释补强策略（T-11）
+
+- **决定**：在主人授权对 [TASKS.md](TASKS.md) `T-11`（`src/rag/**`）实施优化后，新增 `src/rag/reranker.py`（主题概念组、已知高频错配模式拦截与 `data/raw/regulations/flk_20261110/articles.jsonl` 司法解释检索补强），并在 `src/rag/index.py` 中通过显式参数 `LawRetriever.search(..., calibrate: bool = False)` 与上下文策略 `ranking_policy("topic_calibrated")` 挂载；默认未开启策略时仍保留原 `_lexical_search` 行为不变。
+- **原因**：既能通过显式策略彻底拦截跨主题错配条文并补齐司法解释原文依据链（15 组去重消融实验实测基线错配 11 组被 `100%` 拦截、返回组 Top-1 对齐率 `100%`、`regulations` 新命中 11 处），又能确保既有 RAG 基线单测（`tests/test_rag.py`）与 W28 检索历史门禁脚本完全向后兼容、零破坏。
+- **反悔门槛**：仅当后续在独立全量金标准集（`scripts/w28_retrieval_gate.py`）完成端到端检索评测并获确认后，再决定是否将默认策略切换为 `calibrate=True`。
+- **依据**：2026-11-29 主人批准执行方向 1–3；`src/rag/reranker.py`、`src/rag/index.py`、`docs/reports/evidence/W84/rag_ablation.json`。
+
+---
+
 ## 附：决策与台账的对应关系
 
 | 决策 | 落在哪 | 状态 |
@@ -261,3 +270,4 @@
 | D-8 方向标尺三处仲裁定稿 + 双盲分工 + 候选配准先行 | [TASKS.md](TASKS.md) T-03 / T-11 | 第一路标尺已定稿（2026-11-24），第二路盲标已比对 |
 | D-9 暂停每日语料采集器 | [TASKS.md](TASKS.md) T-05 / T-12 | **已暂停（2026-11-28，保留 --dry-run / --force）** |
 | D-10 方向层采用 AI 交叉仲裁参考基准（保留真人 null 口径） | [TASKS.md](TASKS.md) T-03 | **已落地参考基准（2026-11-28）；`human_accuracy` 保持 `null`** |
+| D-11 RAG 主题门控重排采用默认向后兼容开关与司法解释补强 | [TASKS.md](TASKS.md) T-11 | **已落地与消融验证（2026-11-29）；默认 `calibrate=False` 保兼容** |

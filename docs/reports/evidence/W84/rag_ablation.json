@@ -1,0 +1,398 @@
+{
+  "task": "W84-T11-RAG-Ablation",
+  "total_unique_groups": 15,
+  "used_local_chroma_index": false,
+  "regulations_loaded_count": 162,
+  "metrics": {
+    "baseline_condition_holds_rate": 0.2667,
+    "baseline_condition_holds_count": 4,
+    "baseline_off_topic_rate": 0.7333,
+    "baseline_off_topic_count": 11,
+    "calibrated_off_topic_blocked_rate": 1.0,
+    "calibrated_off_topic_blocked_count": 11,
+    "calibrated_returned_top1_precision": 1.0,
+    "calibrated_returned_groups": 11,
+    "calibrated_aligned_groups": 11,
+    "regulations_new_hits": 11
+  },
+  "groups": [
+    {
+      "sample_ids": [
+        "C-01"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:1978",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第三十七条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "中止期间不赔责错配复效与满二年解除条文"
+      },
+      "calibrated": {
+        "kept_count": 2,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:857e085fe6033f89e8aec53e2f7e64ec",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第四条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.6885,
+          "calibrated_score": 0.3721
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "C-02"
+      ],
+      "consensus_condition": "成立",
+      "baseline": {
+        "record_id": "china-law:1958",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第十七条",
+        "alignment_status": "aligned",
+        "alignment_score": 0.775,
+        "mismatch_reason": ""
+      },
+      "calibrated": {
+        "kept_count": 3,
+        "filtered_out_count": 0,
+        "top1": {
+          "record_id": "china-law:1958",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十七条",
+          "source": "laws",
+          "alignment_status": "aligned",
+          "alignment_score": 0.775,
+          "calibrated_score": 0.54125
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "C-03"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:13599",
+        "law_title": "中华人民共和国民法典",
+        "article_number": "第五百六十条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "履约保证金违约罚没错配民法典债务清偿顺序条文"
+      },
+      "calibrated": {
+        "kept_count": 0,
+        "filtered_out_count": 1,
+        "top1": null
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-000-00"
+      ],
+      "consensus_condition": "不确定",
+      "baseline": {
+        "record_id": "china-law:1954",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第十三条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.0563,
+        "mismatch_reason": "条款核心法律主题与候选条文规制对象重合度过低"
+      },
+      "calibrated": {
+        "kept_count": 2,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:d78624db4e1f3f1175e51ff4206c87cd",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）",
+          "article_number": "第十七条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.6063,
+          "calibrated_score": 0.325564
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-001-00"
+      ],
+      "consensus_condition": "成立",
+      "baseline": {
+        "record_id": "china-law:1953",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第十二条",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6318,
+        "mismatch_reason": ""
+      },
+      "calibrated": {
+        "kept_count": 3,
+        "filtered_out_count": 0,
+        "top1": {
+          "record_id": "china-law:1953",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十二条",
+          "source": "laws",
+          "alignment_status": "aligned",
+          "alignment_score": 0.6318,
+          "calibrated_score": 0.47681
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-002-00"
+      ],
+      "consensus_condition": "成立",
+      "baseline": {
+        "record_id": "china-law:1954",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第十三条",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6143,
+        "mismatch_reason": ""
+      },
+      "calibrated": {
+        "kept_count": 3,
+        "filtered_out_count": 0,
+        "top1": {
+          "record_id": "china-law:1954",
+          "law_title": "中华人民共和国保险法",
+          "article_number": "第十三条",
+          "source": "laws",
+          "alignment_status": "aligned",
+          "alignment_score": 0.6143,
+          "calibrated_score": 0.468935
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-003-00"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:1990",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第四十九条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "保单期间/现金价值定义错配保险标的转让条文"
+      },
+      "calibrated": {
+        "kept_count": 0,
+        "filtered_out_count": 1,
+        "top1": null
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-004-00"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:1957",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第十六条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "免责条款错配费率审批备案条文"
+      },
+      "calibrated": {
+        "kept_count": 1,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:857e085fe6033f89e8aec53e2f7e64ec",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第四条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.4961,
+          "calibrated_score": 0.271919
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-005-00"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:2000",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第五十九条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "保额计算规则错配全损代位求偿比例条文"
+      },
+      "calibrated": {
+        "kept_count": 2,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:d78624db4e1f3f1175e51ff4206c87cd",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）",
+          "article_number": "第十七条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.57,
+          "calibrated_score": 0.276385
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-006-00"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:1990",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第四十九条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "保单期间/现金价值定义错配保险标的转让条文"
+      },
+      "calibrated": {
+        "kept_count": 2,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:e1cea251393386d5078bad052d9c1adc",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）",
+          "article_number": "第十六条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.6025,
+          "calibrated_score": 0.323517
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-01",
+        "D-001"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:2076",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第一百三十五条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "免责条款错配费率审批备案条文"
+      },
+      "calibrated": {
+        "kept_count": 2,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:82b7a98067876dc643dfa49a3af5cf9c",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第九条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.6063,
+          "calibrated_score": 0.303581
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-02",
+        "D-002"
+      ],
+      "consensus_condition": "成立",
+      "baseline": {
+        "record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "article_number": "第九条",
+        "alignment_status": "aligned",
+        "alignment_score": 1.0,
+        "mismatch_reason": ""
+      },
+      "calibrated": {
+        "kept_count": 3,
+        "filtered_out_count": 0,
+        "top1": {
+          "record_id": "yuki-regulation:82b7a98067876dc643dfa49a3af5cf9c",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+          "article_number": "第九条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 1.0,
+          "calibrated_score": 0.751248
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-03",
+        "D-003"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:1986",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第四十五条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "含重大过失的监护人免责错配故意犯罪法定免赔条文"
+      },
+      "calibrated": {
+        "kept_count": 1,
+        "filtered_out_count": 1,
+        "top1": {
+          "record_id": "yuki-regulation:79ac1698ceefaef376c9e797876efd08",
+          "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（三）",
+          "article_number": "第二十五条",
+          "source": "regulations",
+          "alignment_status": "aligned",
+          "alignment_score": 0.4644,
+          "calibrated_score": 0.253429
+        }
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-04",
+        "D-004"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:2041",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第一百条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "事故逃逸免责错配保险保障基金条文"
+      },
+      "calibrated": {
+        "kept_count": 0,
+        "filtered_out_count": 1,
+        "top1": null
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-06",
+        "D-005"
+      ],
+      "consensus_condition": "不成立",
+      "baseline": {
+        "record_id": "china-law:2006",
+        "law_title": "中华人民共和国保险法",
+        "article_number": "第六十五条",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05,
+        "mismatch_reason": "人身健康免责事项错配责任险第三者直接赔付条文"
+      },
+      "calibrated": {
+        "kept_count": 0,
+        "filtered_out_count": 1,
+        "top1": null
+      }
+    }
+  ]
+}
