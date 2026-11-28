@@ -534,6 +534,39 @@ class WorkspaceFacade:
         except ValueError:
             raise StoreError(422, "comparison_file_unreadable", "请核对两个文件的正文、格式和扫描件 OCR 状态。") from None
 
+    def analyze_comparison_llm(
+        self,
+        request,
+        *,
+        left_id: str = "",
+        right_id: str = "",
+        left_path: str | None = None,
+        right_path: str | None = None,
+        stance: str = "neutral",
+    ) -> dict[str, Any]:
+        """按需对已保存或新上传的两份合同比较结果调用大模型解读商业实质让步与新陷阱。"""
+        comparison = self.compare(
+            request,
+            left_id=left_id,
+            right_id=right_id,
+            left_path=left_path,
+            right_path=right_path,
+        )
+        left_review = right_review = None
+        if left_id and right_id:
+            try:
+                left_review = self.get_review(request, left_id, flush_pending=False)
+                right_review = self.get_review(request, right_id, flush_pending=False)
+            except StoreError:
+                pass
+        from src.agents.revision_llm import analyze_revision_business_impact
+        from src.services.llm_engine import LLMRuntimeConfig
+        from src.version_diff.revision_report import build_revision_impact
+
+        impact = build_revision_impact(comparison, left_review=left_review, right_review=right_review)
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        return analyze_revision_business_impact(comparison, impact=impact, stance=stance or "neutral", config=cfg)
+
     def overview(self, request):
         analytics = self.analytics(request)
         library = self.library(request)

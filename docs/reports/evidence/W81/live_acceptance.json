@@ -1,0 +1,58 @@
+{
+  "task": "W81-live-acceptance",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "checks": {
+    "selective_and_revised_docx": {
+      "passed": true,
+      "total_rewrites": 5,
+      "full_comment_count": 19,
+      "selected_0_1_comment_count": 16,
+      "revised_bytes": 37956,
+      "invalid_variant_status": 422,
+      "peer_denied_status": 404
+    },
+    "version_diff_llm_api": {
+      "passed": true,
+      "http_status": 200,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1174,
+        "completion_tokens": 1077,
+        "total_tokens": 2251
+      },
+      "guardrail_audit": {
+        "total_raw_items": 9,
+        "verified_items": 9,
+        "rejected_count": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0
+      },
+      "peer_denied_status": 404
+    },
+    "browser_w81_ui": {
+      "passed": true,
+      "pages": {
+        "05-report-w81": {
+          "passed": true,
+          "console_errors": [],
+          "page_errors": [],
+          "overflow": false,
+          "screenshot": "docs\\reports\\evidence\\W81\\screenshots\\05-report-w81.png"
+        },
+        "06-version-diff-w81": {
+          "passed": true,
+          "console_errors": [],
+          "page_errors": [],
+          "overflow": false,
+          "screenshot": "docs\\reports\\evidence\\W81\\screenshots\\06-version-diff-w81.png"
+        }
+      }
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 75.555,
+  "temp_dir_cleaned": true
+}

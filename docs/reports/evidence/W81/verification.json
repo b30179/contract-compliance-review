@@ -1,0 +1,160 @@
+{
+  "round": "W81",
+  "date": "2026-11-28",
+  "owner": "Codex",
+  "base_commit": "704ccf0",
+  "summary": "暂停每日语料采集器（保留 --dry-run/--force 与历史归档）；新增按用户勾选大模型改写导出定制批注 Word 与一键修订二稿 Word；版本对比页新增按需大模型二稿谈判损益与新陷阱解读（双侧原文护栏）。",
+  "protected_paths_untouched": [
+    "src/rag/**",
+    "src/services/direction.py",
+    "src/services/llm.py",
+    "src/agents/compliance_checker.py",
+    "src/persistence/models.py",
+    ".env",
+    "env.example",
+    "data/processed/**",
+    "data/indexes/**"
+  ],
+  "modified_or_created_files": {
+    "scripts/w12_contract_collector.py": {
+      "bytes": 33147,
+      "sha256": "b08a9a5264ee7f2365fa7dbed8a881d86ab29e69491d9be1f3e624b724348d1c",
+      "change": "新增 COLLECTOR_PAUSED = True、--force 与默认暂停守护（退出码 0）"
+    },
+    "src/services/docx_export.py": {
+      "bytes": 43317,
+      "sha256": "9e1077b82295e7c84789720eba954038e1779738d6e470f82876238c4728a231",
+      "change": "新增 _filter_rewrites、selected_rewrite_indices 定制批注过滤、build_revised_docx 直接替换段落/追加补充条款及《已应用修订对照表》"
+    },
+    "src/agents/revision_llm.py": {
+      "bytes": 20342,
+      "sha256": "21f4c14f29785463c2002705d903efa0c45186936dc0d779da0821b763886c20",
+      "change": "新增版本对比按需大模型二稿商业让步与新引入隐患解读模块、双侧原文护栏与夸大表述软化"
+    },
+    "src/services/workspace.py": {
+      "bytes": 33933,
+      "sha256": "432b2fd3c6af642163caa7810122a93738136423a2d81465b8d36afea79a6548",
+      "change": "新增 WorkspaceFacade.analyze_comparison_llm（租户隔离 + 版本差异构建 + LLM 解读）"
+    },
+    "src/api/workspace.py": {
+      "bytes": 33847,
+      "sha256": "6759a50c434da08b2a6763affdc21bc6fef267866b1ae2555edefb2de4bfb4f8",
+      "change": "扩展 /api/review/{review_id}/report.docx 支持 selected_rewrites 与 variant=annotated|revised；新增 POST /api/compare/llm-analysis"
+    },
+    "src/ui/workspace.py": {
+      "bytes": 118671,
+      "sha256": "ae96e4254a2b4abb48131a5e63f77bd19b0611ab61f2c4df63793fb6e9c59a95",
+      "change": "报告页新增 #report-rewrite-selector 复选框及双入口 Word 导出；对比页新增 #diff-llm-stance / #diff-llm-analyze / #diff-llm-result"
+    },
+    "src/ui/workbench.css": {
+      "bytes": 35706,
+      "sha256": "8444d4498e6a4152b8698c2a267ce1354edb42f10c3062b6c77e6b7435df1620",
+      "change": "新增 W81 改写勾选条与大模型谈判损益解读面板样式"
+    },
+    "tests/test_w81_docx_revised_and_diff_llm.py": {
+      "bytes": 17691,
+      "sha256": "ebe1142eca637fb88bfe94cefccbc8e3f0eacc0014e4d3a077899f01bd4ee0ab",
+      "change": "新增 5 项单测与 HTTP API 集成/隔离测试（含采集器暂停、选择性/修订二稿 docx、双侧护栏、UI 索引兼容）"
+    },
+    "scripts/w81_live_acceptance.py": {
+      "bytes": 21277,
+      "sha256": "5e82916f4b0ea525d8616ed6535737ef9d41bb1f27df4dd0d6c62b11ae92ae77",
+      "change": "新增 W81 隔离 MySQL 9.5 + Chroma + 真实 DeepSeek + Edge UI 全链路验收脚本"
+    }
+  },
+  "pytest_regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "round": "W80",
+      "passed": 1655,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after": {
+      "passed": 1660,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 442.59
+    }
+  },
+  "live_acceptance": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w81_live_acceptance.py --out docs/reports/evidence/W81/live_acceptance.json --screenshot-dir docs/reports/evidence/W81/screenshots",
+    "evidence_file": "docs/reports/evidence/W81/live_acceptance.json",
+    "screenshots": [
+      "docs/reports/evidence/W81/screenshots/05-report-w81.png",
+      "docs/reports/evidence/W81/screenshots/06-version-diff-w81.png"
+    ],
+    "official_3306_touched": false,
+    "formal_index_touched": false,
+    "dotenv_modified": false,
+    "temp_dir_cleaned": true,
+    "all_passed": true,
+    "elapsed_seconds": 75.555,
+    "checks": {
+      "selective_and_revised_docx": {
+        "passed": true,
+        "total_rewrites": 5,
+        "full_comment_count": 19,
+        "selected_0_1_comment_count": 16,
+        "revised_bytes": 37956,
+        "invalid_variant_status": 422,
+        "peer_denied_status": 404
+      },
+      "version_diff_llm_api": {
+        "passed": true,
+        "http_status": 200,
+        "status": "success",
+        "model": "deepseek-flash",
+        "total_tokens": 2251,
+        "guardrail_verified_items": 9,
+        "guardrail_rejected_count": 0,
+        "grounding_pass_rate": 1.0,
+        "peer_denied_status": 404
+      },
+      "browser_w81_ui": {
+        "passed": true,
+        "pages": {
+          "05-report-w81": {
+            "passed": true,
+            "console_errors": [],
+            "page_errors": [],
+            "overflow": false
+          },
+          "06-version-diff-w81": {
+            "passed": true,
+            "console_errors": [],
+            "page_errors": [],
+            "overflow": false
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "status": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "new_controls": 18
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "github": "5730 文件 / 875.5 MB (超出 500 MB 上限)",
+      "school": "301 文件 / 35.1 MB (达标 <= 200 MB)",
+      "defense": "301 文件 / 35.1 MB (达标 <= 500 MB)"
+    }
+  },
+  "external_note": "本机 Windows schtasks 未挂载 w12_contract_collector.py；若外部 DSH 定时调度卡 7fbab2ce / 189a62da 仍触发该脚本，将触发默认暂停守护并以 0 状态干净退出。"
+}

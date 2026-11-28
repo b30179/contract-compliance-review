@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+COLLECTOR_PAUSED = True
 WORK = Path(r"D:\Yuki\logs\contract_collector")
 POOL = WORK / "pool"
 STATE = WORK / "state.json"
@@ -364,7 +365,16 @@ def main() -> int:
     parser.add_argument("--state-file", type=Path, default=STATE, help="读取的 SHA 去重状态；新工作目录写自己的状态副本")
     parser.add_argument("--evidence-dir", type=Path, help="新的指标目录；存在即拒绝")
     parser.add_argument("--no-notify", action="store_true", help="禁止运行通知分支")
+    parser.add_argument("--force", action="store_true", help="强制执行一次采集（忽略暂停开关）")
     args = parser.parse_args()
+
+    if COLLECTOR_PAUSED and not args.dry_run and not args.force and os.environ.get("CONTRACT_COLLECTOR_ENABLE") != "1":
+        print(json.dumps({
+            "stage": "paused",
+            "status": "PAUSED",
+            "reason": "采集器已按主人指示（2026-11-28）暂停每日自动采集；如需手工临时执行请加 --force 或设置 CONTRACT_COLLECTOR_ENABLE=1。",
+        }, ensure_ascii=False), flush=True)
+        return 0
 
     label = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     if args.work_dir:

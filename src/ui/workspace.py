@@ -34,6 +34,7 @@ from src.agents.risk_state import (
 from src.agents.rule_basis import finding_basis
 from src.agents.template_blank import TEMPLATE_BLANK_NOTICE
 from src.agents.scenario import SCENARIO_UNRESOLVED, allowed_scenario_labels
+from src.agents.revision_llm import render_revision_llm_html
 from src.services.review_history import same_content_message
 from src.version_diff.service import ComparisonInputError
 
@@ -1023,8 +1024,16 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         context_links = gr.HTML(elem_classes="od-html")
                         refresh = gr.Button("读取当前结果", size="sm", scale=0, elem_id="report-refresh")
                 with gr.Column(elem_classes="od-panel", min_width=0):
-                    gr.Markdown("## 导出本次报告\n可下载 Markdown、含候选溯源可断网阅读的 HTML，或带原生批注与谈判修改对照表的 Word（`.docx`）。")
+                    gr.Markdown("## 导出本次报告\n可下载 Markdown、离线 HTML，或按下方勾选的大模型改写条款定制导出批注版／一键修订二稿 Word（`.docx`）。")
                     review_id = gr.State("")
+                    rewrite_selector = gr.CheckboxGroup(
+                        label="勾选纳入 Word 的大模型改写条款",
+                        choices=[],
+                        value=[],
+                        visible=False,
+                        elem_id="report-rewrite-selector",
+                        elem_classes="od-rewrite-selector",
+                    )
                     confirm = gr.Checkbox(label="我确认导出当前审查的真实报告", value=False, interactive=False,
                                           elem_id="report-export-confirm")
                     export = gr.Button("准备报告下载", size="sm", interactive=False, elem_id="report-export")
@@ -1109,17 +1118,43 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + review_library_action(facade, request, view.review_id), priority_review_panel(result, review_rows),
                         tabs_update, *finding_values)
 
-            def export_report(selected_review, confirmed, request: gr.Request):
+            def _rewrite_export_choices(result: dict | None) -> tuple[list[tuple[str, str]], list[str]]:
+                llm_ma = result.get("llm_multi_agent") if isinstance(result, dict) else None
+                if not isinstance(llm_ma, dict) or llm_ma.get("status") == "disabled" or llm_ma.get("enabled") is False:
+                    return [], []
+                choices: list[tuple[str, str]] = []
+                for rw in llm_ma.get("rewrites") or []:
+                    if not isinstance(rw, dict):
+                        continue
+                    if rw.get("guardrail_rejected") is True or str(rw.get("guardrail_status") or "").lower() == "rejected":
+                        continue
+                    idx = len(choices)
+                    c_idx = rw.get("clause_index")
+                    prefix = f"条款 {c_idx + 1} · " if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+                    label = f"{idx + 1}. {prefix}{str(rw.get('target_label') or '立场改写')}"
+                    choices.append((label, str(idx)))
+                return choices, [val for _, val in choices]
+
+            def export_report(selected_review, confirmed, selected_rewrites, request: gr.Request):
                 if not confirmed:
                     raise gr.Error("请先确认导出当前报告。")
                 if not selected_review:
                     raise gr.Error("尚未选择可导出的报告。")
-                _invoke(facade, "get_review", request, selected_review)
+                payload = _invoke(facade, "get_review", request, selected_review)
                 prefix = "/api/review/" + quote(selected_review, safe="")
+                available_choices, _ = _rewrite_export_choices(payload)
+                extra_params: dict[str, str] = {}
+                if available_choices:
+                    picked = [str(x).strip() for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                    extra_params["selected_rewrites"] = ",".join(picked) if picked else "none"
+                ann_qs = urlencode({**extra_params, "variant": "annotated"})
+                rev_qs = urlencode({**extra_params, "variant": "revised"})
                 return ('<div class="od-actions">'
                         + protected_link(prefix + "/report", "下载真实 Markdown 报告")
                         + protected_link(prefix + "/report.html", "下载离线 HTML 报告")
-                        + protected_link(prefix + "/report.docx", "下载带批注 Word 审查稿（.docx）") + '</div>')
+                        + protected_link(prefix + "/report.docx?" + ann_qs, "下载定制批注 Word（.docx）")
+                        + protected_link(prefix + "/report.docx?" + rev_qs, "下载一键修订二稿 Word（.docx）")
+                        + '</div>')
 
             def read_direction(selected_review, request: gr.Request):
                 if not selected_review:
@@ -1142,21 +1177,24 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 try:
                     current = _current(facade, request)
                 except gr.Error:
-                    return "", render_llm_multi_agent_panel(None, view="report")
+                    return "", render_llm_multi_agent_panel(None, view="report"), gr.CheckboxGroup(choices=[], value=[], visible=False)
+                choices, defaults = _rewrite_export_choices(current)
                 return (
                     render_completeness_and_stance_panel(current) if current else "",
                     render_llm_multi_agent_panel(current, view="report"),
+                    gr.CheckboxGroup(choices=choices, value=defaults, visible=bool(choices)),
                 )
 
             outputs = [summary, raw_table, raw, filtering, shown_table, llm_summary, suggestions, differences,
                        markdown, review_id, confirm, download, risk, export, context_links, priority, report_tabs, *finding_outputs]
             page.load(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
             refresh.click(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
-            page.load(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel], api_name=False)
-            refresh.click(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel], api_name=False)
+            page.load(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel, rewrite_selector], api_name=False)
+            refresh.click(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel, rewrite_selector], api_name=False)
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
-            export.click(export_report, [review_id, confirm], download, api_name=False)
+            rewrite_selector.change(lambda: "", None, download, queue=False, api_name=False)
+            export.click(export_report, [review_id, confirm, rewrite_selector], download, api_name=False)
             direction_read.click(read_direction, review_id, [direction_view, direction_download], api_name=False)
             review_id.change(lambda: ('<p>本次审查已更新，请重新读取方向标注。</p>', ''), None,
                              [direction_view, direction_download], queue=False, api_name=False)
@@ -1188,7 +1226,17 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         with gr.Row(elem_classes="od-compact-actions"):
                             compare_files = gr.Button("比较文件", variant="primary", size="md", scale=0, elem_id="diff-compare-files")
             with gr.Column(elem_classes="od-panel"):
-                gr.Markdown("## 条款差异\n已保存版本可以回看，直接上传的两份文件可即时比较。")
+                gr.Markdown("## 条款差异\n已保存版本可以回看，直接上传的两份文件可即时比较；需要进一步识别价款、交期让步与新陷阱时可按需启动大模型解读。")
+                with gr.Row(elem_classes="od-diff-llm-bar"):
+                    diff_stance = gr.Dropdown(
+                        label="我方谈判立场",
+                        value="neutral",
+                        choices=[("中立审查（默认）", "neutral"), ("我方为甲方", "party_a"), ("我方为乙方", "party_b")],
+                        elem_id="diff-llm-stance",
+                    )
+                    diff_llm_btn = gr.Button("启动大模型二稿谈判损益解读", variant="secondary", size="sm", scale=0,
+                                             elem_id="diff-llm-analyze")
+                diff_llm_view = gr.HTML("", elem_id="diff-llm-result", elem_classes="od-html")
                 waiting = empty("等待双文本", "选择两份真实文件，或同一合同的两个历史版本。")
                 result_view = gr.HTML(waiting, elem_id="diff-result", elem_classes="od-html")
                 with gr.Accordion("完整条款对齐、原文与风险变化", open=False):
@@ -1216,34 +1264,46 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 return (database_notice(data), gr.Dropdown(choices=labels, value=selected),
                         gr.Dropdown(choices=choices, value=left),
                         gr.Dropdown(choices=choices, value=right),
-                        render_diff(result) if result else waiting, result or {})
+                        render_diff(result) if result else waiting, result or {}, "")
 
             def select_diff_contract(identifier, request: gr.Request):
                 groups = comparable_contracts(_invoke(facade, "library", request))
                 choices = groups.get(identifier, ("", []))[1]
                 return (gr.Dropdown(choices=choices, value=None), gr.Dropdown(choices=choices, value=None),
-                        empty("等待选择版本", "请从所选合同中选择两次不同的审查。"), {})
+                        empty("等待选择版本", "请从所选合同中选择两次不同的审查。"), {}, "")
 
             def compare_versions(lid, rid, request: gr.Request):
                 result = _invoke(facade, "compare", request, left_id=lid or "", right_id=rid or "",
                                  left_path=None, right_path=None)
-                return render_diff(result), result
+                return render_diff(result), result, ""
 
             def load_saved_pair(lid, rid, request: gr.Request):
                 result = _invoke(facade, "saved_comparison", request, lid, rid) if lid and rid and lid != rid else None
-                return (render_diff(result), result) if result else (waiting, {})
+                return (render_diff(result), result, "") if result else (waiting, {}, "")
 
             def compare_uploaded(lpath, rpath, request: gr.Request):
                 result = _invoke(facade, "compare", request, left_path=lpath, right_path=rpath)
-                return render_diff(result), result
+                return render_diff(result), result, ""
 
-            page.load(load_diff, None, [status, diff_contract, left_id, right_id, result_view, result_json], api_name=False)
-            diff_contract.input(select_diff_contract, diff_contract, [left_id, right_id, result_view, result_json],
+            def run_diff_llm(lid, rid, lpath, rpath, chosen_stance, request: gr.Request):
+                if lid and rid:
+                    analysis = _invoke(facade, "analyze_comparison_llm", request,
+                                       left_id=lid, right_id=rid, stance=chosen_stance or "neutral")
+                elif lpath and rpath:
+                    analysis = _invoke(facade, "analyze_comparison_llm", request,
+                                       left_path=lpath, right_path=rpath, stance=chosen_stance or "neutral")
+                else:
+                    raise gr.Error("请先选择两份历史审查或上传两份对比文件，再启动大模型解读。")
+                return render_revision_llm_html(analysis)
+
+            page.load(load_diff, None, [status, diff_contract, left_id, right_id, result_view, result_json, diff_llm_view], api_name=False)
+            diff_contract.input(select_diff_contract, diff_contract, [left_id, right_id, result_view, result_json, diff_llm_view],
                                 api_name=False)
             for selector in (left_id, right_id):
-                selector.input(load_saved_pair, [left_id, right_id], [result_view, result_json], api_name=False)
-            compare.click(compare_versions, [left_id, right_id], [result_view, result_json], api_name=False)
-            compare_files.click(compare_uploaded, [left_file, right_file], [result_view, result_json], api_name=False)
+                selector.input(load_saved_pair, [left_id, right_id], [result_view, result_json, diff_llm_view], api_name=False)
+            compare.click(compare_versions, [left_id, right_id], [result_view, result_json, diff_llm_view], api_name=False)
+            compare_files.click(compare_uploaded, [left_file, right_file], [result_view, result_json, diff_llm_view], api_name=False)
+            diff_llm_btn.click(run_diff_llm, [left_id, right_id, left_file, right_file, diff_stance], diff_llm_view, api_name=False)
     pages[PAGE_PATHS["version-diff"]] = page
 
     with _blocks("审查统计") as page:

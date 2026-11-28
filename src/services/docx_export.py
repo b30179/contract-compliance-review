@@ -124,8 +124,27 @@ def _extract_critic_flag(flag: Any, clause_text_by_idx: dict[int, str]) -> dict[
     }
 
 
+def _filter_rewrites(
+    rewrites: list[dict[str, Any]],
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None,
+) -> tuple[list[dict[str, Any]], tuple[int, int] | None]:
+    """按用户勾选的改写索引列表筛选条款改写建议；None 表示全量纳入。"""
+    total = len(rewrites)
+    if selected_rewrite_indices is None:
+        return rewrites, None
+    picked: list[dict[str, Any]] = []
+    seen: set[int] = set()
+    for raw_idx in selected_rewrite_indices:
+        if isinstance(raw_idx, int) and not isinstance(raw_idx, bool) and 0 <= raw_idx < total and raw_idx not in seen:
+            seen.add(raw_idx)
+            picked.append(rewrites[raw_idx])
+    return picked, (len(picked), total)
+
+
 def _extract_llm_multi_agent_payload(
     result: dict[str, Any],
+    *,
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """提取已通过规则/RAG 护栏校验的大模型多 Agent 语义风险与立场改写列表。"""
     llm_ma = result.get("llm_multi_agent")
@@ -146,12 +165,15 @@ def _extract_llm_multi_agent_payload(
 
     semantic_findings = [item for item in (llm_ma.get("semantic_findings") or []) if _passed_guardrail(item)]
     rewrites = [item for item in (llm_ma.get("rewrites") or []) if _passed_guardrail(item)]
-    return semantic_findings, rewrites
+    selected_rewrites, _ = _filter_rewrites(rewrites, selected_rewrite_indices)
+    return semantic_findings, selected_rewrites
 
 
 def _collect_comments(
     result: dict[str, Any],
     finding_reviews: list[dict[str, Any]] | None = None,
+    *,
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> list[dict[str, Any]]:
     """整理总览批注与条款级风险/立场/自定义红线/质检/人工复核批注列表。"""
     displayed = result.get("display_rule_result") or result.get("rule_result") or {}
@@ -176,7 +198,9 @@ def _collect_comments(
             clause_text_by_idx.setdefault(pos, str(clause.get("text") or ""))
 
     critic_flags = [_extract_critic_flag(f, clause_text_by_idx) for f in raw_flags]
-    llm_semantic_findings, llm_rewrites = _extract_llm_multi_agent_payload(result)
+    all_semantic, all_rewrites = _extract_llm_multi_agent_payload(result)
+    llm_semantic_findings = all_semantic
+    llm_rewrites, rw_selection = _filter_rewrites(all_rewrites, selected_rewrite_indices)
 
     tip_by_clause: dict[int, dict[str, Any]] = {}
     for row in stance_res.get("focused_findings") or []:
@@ -212,9 +236,14 @@ def _collect_comments(
     if critic_flags:
         critic_brief = "；".join(item["title"] for item in critic_flags)
         overview_lines.append(f"质检分歧提示（{len(critic_flags)} 项）：{critic_brief}")
-    if llm_semantic_findings or llm_rewrites:
+    if llm_semantic_findings or all_rewrites:
+        if rw_selection is not None:
+            picked_n, total_n = rw_selection
+            rw_note = f"立场改写建议：已按人工勾选纳入 {picked_n}/{total_n} 项"
+        else:
+            rw_note = f"立场改写建议 {len(llm_rewrites)} 项"
         overview_lines.append(
-            f"大模型多Agent补充（已过护栏）：语义风险 {len(llm_semantic_findings)} 项，立场改写建议 {len(llm_rewrites)} 项"
+            f"大模型多Agent补充（已过护栏）：语义风险 {len(llm_semantic_findings)} 项，{rw_note}"
         )
 
     comments.append({
@@ -406,6 +435,8 @@ def _ensure_comments_relationship(rels_xml: bytes | None) -> bytes:
 def _collect_revision_rows(
     result: dict[str, Any],
     finding_reviews: list[dict[str, Any]] | None = None,
+    *,
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> list[tuple[str, str, str]]:
     """整理谈判修改建议对照表的数据行（条款/维度、风险与立场说明、建议改写与人工复核意见）。"""
     displayed = result.get("display_rule_result") or result.get("rule_result") or {}
@@ -536,7 +567,10 @@ def _collect_revision_rows(
         rows.append((col1, col2, col3))
 
     # 5. 大模型多 Agent 语义风险与立场改写建议（已过护栏）
-    llm_semantic_findings, llm_rewrites = _extract_llm_multi_agent_payload(result)
+    llm_semantic_findings, llm_rewrites = _extract_llm_multi_agent_payload(
+        result,
+        selected_rewrite_indices=selected_rewrite_indices,
+    )
     for item in llm_semantic_findings:
         c_idx = item.get("clause_index")
         clause_part = f" · 条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
@@ -626,8 +660,13 @@ def _make_table_cell(
     return tc
 
 
-def _build_revision_appendix_elements(rows: list[tuple[str, str, str]]) -> list[ET.Element]:
-    """生成分页符、标题「谈判修改建议对照表」以及规范 OOXML <w:tbl> 元素列表。"""
+def _build_revision_appendix_elements(
+    rows: list[tuple[str, str, str]],
+    *,
+    title: str = "谈判修改建议对照表",
+    headers: tuple[str, str, str] = ("条款/维度", "风险与立场说明", "建议改写与人工复核意见"),
+) -> list[ET.Element]:
+    """生成分页符、标题以及规范 OOXML <w:tbl> 元素列表。"""
     # 分页符段落
     page_break_p = ET.Element(_w("p"))
     pb_run = ET.SubElement(page_break_p, _w("r"))
@@ -642,7 +681,7 @@ def _build_revision_appendix_elements(rows: list[tuple[str, str, str]]) -> list[
     ET.SubElement(title_r_pr, _w("b"))
     ET.SubElement(title_r_pr, _w("sz"), {_w("val"): "28"})
     title_t = ET.SubElement(title_r, _w("t"))
-    title_t.text = "谈判修改建议对照表"
+    title_t.text = title
 
     # 表格与边框、列宽定义
     col_widths = (2200, 3400, 3400)
@@ -663,7 +702,6 @@ def _build_revision_appendix_elements(rows: list[tuple[str, str, str]]) -> list[
     for width in col_widths:
         ET.SubElement(tbl_grid, _w("gridCol"), {_w("w"): str(width)})
 
-    headers = ("条款/维度", "风险与立场说明", "建议改写与人工复核意见")
     header_tr = ET.SubElement(tbl, _w("tr"))
     for header_text, width in zip(headers, col_widths):
         header_tr.append(_make_table_cell(header_text, width, is_header=True))
@@ -778,12 +816,76 @@ def _inject_comments_into_docx(
     return out_buf.getvalue()
 
 
+def _find_rewrite_paragraph(
+    paragraphs: list[ET.Element],
+    para_texts: list[str],
+    excerpt: str,
+    clause_text: str,
+) -> int | None:
+    """严格定位需要被替换的原文段落索引；未命中时返回 None，不覆盖无关段落。"""
+    if not paragraphs:
+        return None
+    for candidate in (excerpt, clause_text):
+        needle = _compact(candidate)
+        if not needle:
+            continue
+        short = needle[:48]
+        for idx, ptext in enumerate(para_texts):
+            if needle in ptext or (len(short) >= 8 and short in ptext):
+                return idx
+        probe = needle[:16]
+        if len(probe) >= 6:
+            for idx, ptext in enumerate(para_texts):
+                if probe in ptext:
+                    return idx
+    return None
+
+
+def _replace_paragraph_text(p_elem: ET.Element, new_text: str) -> None:
+    """保留段落属性 pPr 与首段字体样式 rPr，替换段落内文本。"""
+    from copy import deepcopy
+
+    p_pr = p_elem.find(_w("pPr"))
+    first_r = p_elem.find(_w("r"))
+    first_r_pr = deepcopy(first_r.find(_w("rPr"))) if first_r is not None and first_r.find(_w("rPr")) is not None else None
+    for child in list(p_elem):
+        if child is not p_pr:
+            p_elem.remove(child)
+
+    lines = _clean_xml_text(new_text).splitlines() or [""]
+    r_elem = ET.SubElement(p_elem, _w("r"))
+    if first_r_pr is not None:
+        r_elem.append(first_r_pr)
+    for line_idx, line in enumerate(lines):
+        if line_idx > 0:
+            ET.SubElement(r_elem, _w("br"))
+        t_elem = ET.SubElement(r_elem, _w("t"), {f"{{{_XML_NS}}}space": "preserve"})
+        t_elem.text = line
+
+
+def _build_supplement_paragraphs(target_label: str, proposed_clause: str) -> list[ET.Element]:
+    """构建新增补充条款的小标题与正文段落。"""
+    head_p = ET.Element(_w("p"))
+    head_pr = ET.SubElement(head_p, _w("pPr"))
+    ET.SubElement(head_pr, _w("spacing"), {_w("before"): "120", _w("after"): "40"})
+    head_r = ET.SubElement(head_p, _w("r"))
+    head_r_pr = ET.SubElement(head_r, _w("rPr"))
+    ET.SubElement(head_r_pr, _w("b"))
+    head_t = ET.SubElement(head_r, _w("t"), {f"{{{_XML_NS}}}space": "preserve"})
+    head_t.text = f"【补充条款】{_clean_xml_text(target_label or '待补充条款')}"
+
+    body_p = ET.Element(_w("p"))
+    _replace_paragraph_text(body_p, proposed_clause)
+    return [head_p, body_p]
+
+
 def build_annotated_docx(
     result: dict[str, Any],
     *,
     source_docx_bytes: bytes | None = None,
     finding_reviews: list[dict[str, Any]] | None = None,
     include_revision_appendix: bool = True,
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
 ) -> bytes:
     """为审查结果构建带原生 Word 批注（Comments）及可选谈判修改对照表的 .docx 字节流。"""
     base_bytes = source_docx_bytes
@@ -796,6 +898,117 @@ def build_annotated_docx(
             base_bytes = None
     if base_bytes is None:
         base_bytes = _fallback_docx_bytes(result)
-    comments = _collect_comments(result, finding_reviews=finding_reviews)
-    appendix_rows = _collect_revision_rows(result, finding_reviews=finding_reviews) if include_revision_appendix else None
+    comments = _collect_comments(
+        result,
+        finding_reviews=finding_reviews,
+        selected_rewrite_indices=selected_rewrite_indices,
+    )
+    appendix_rows = (
+        _collect_revision_rows(
+            result,
+            finding_reviews=finding_reviews,
+            selected_rewrite_indices=selected_rewrite_indices,
+        )
+        if include_revision_appendix
+        else None
+    )
     return _inject_comments_into_docx(base_bytes, comments, appendix_rows=appendix_rows)
+
+
+def build_revised_docx(
+    result: dict[str, Any],
+    *,
+    source_docx_bytes: bytes | None = None,
+    selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
+    include_revision_appendix: bool = True,
+) -> bytes:
+    """按勾选的大模型立场改写直接替换合同对应段落（或文末追加补充条款）并生成修订二稿 .docx。"""
+    base_bytes = source_docx_bytes
+    if base_bytes is not None:
+        try:
+            with zipfile.ZipFile(BytesIO(base_bytes), "r") as zf:
+                if "word/document.xml" not in zf.namelist():
+                    base_bytes = None
+        except Exception:
+            base_bytes = None
+    if base_bytes is None:
+        base_bytes = _fallback_docx_bytes(result)
+
+    with zipfile.ZipFile(BytesIO(base_bytes), "r") as zin:
+        entries = {name: zin.read(name) for name in zin.namelist()}
+
+    doc_root = ET.fromstring(entries["word/document.xml"])
+    body = doc_root.find(_w("body"))
+    if body is None:
+        return base_bytes
+
+    paragraphs = body.findall(_w("p"))
+    para_texts = [_compact("".join(t.text or "" for t in p.iter(_w("t")))) for p in paragraphs]
+
+    rule = result.get("rule_result") or {}
+    clause_text_by_idx: dict[int, str] = {}
+    for pos, clause in enumerate((rule.get("extraction_result") or {}).get("clauses") or []):
+        if isinstance(clause, dict):
+            clause_text_by_idx[pos] = str(clause.get("text") or "")
+
+    _, selected_rewrites = _extract_llm_multi_agent_payload(
+        result,
+        selected_rewrite_indices=selected_rewrite_indices,
+    )
+
+    applied_rows: list[tuple[str, str, str]] = []
+    supplement_elements: list[ET.Element] = []
+
+    for rw in selected_rewrites:
+        proposed = str(rw.get("proposed_clause") or "").strip()
+        if not proposed:
+            continue
+        c_idx = rw.get("clause_index")
+        target_label = str(rw.get("target_label") or "立场改写条款").strip()
+        excerpt = str(rw.get("original_excerpt") or "").strip()
+        compromise = str(rw.get("fallback_compromise") or "").strip()
+        clause_text = clause_text_by_idx.get(c_idx, "") if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+
+        p_idx = None
+        if isinstance(c_idx, int) and not isinstance(c_idx, bool):
+            p_idx = _find_rewrite_paragraph(paragraphs, para_texts, excerpt, clause_text)
+
+        if p_idx is not None:
+            _replace_paragraph_text(paragraphs[p_idx], proposed)
+            para_texts[p_idx] = _compact(proposed)
+            action_label = f"条款 {c_idx + 1} · {target_label}\n（动作：替换原文）"
+            before_col = excerpt or clause_text or "对应原文条款"
+        else:
+            supplement_elements.extend(_build_supplement_paragraphs(target_label, proposed))
+            prefix = f"条款 {c_idx + 1} · " if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
+            action_label = f"{prefix}{target_label}\n（动作：新增补充）"
+            before_col = excerpt or "原文未定位到对应独立段落，已作为补充条款写入文末。"
+
+        after_col = f"已写入正文：{proposed}"
+        if compromise:
+            after_col += f"\n退让底线：{compromise}"
+        applied_rows.append((action_label, before_col, after_col))
+
+    if supplement_elements:
+        _append_before_sect_pr(body, supplement_elements)
+
+    if include_revision_appendix:
+        if not applied_rows:
+            applied_rows.append((
+                "未应用正文修订",
+                "未勾选改写建议或所选条目缺少可替换条款正文。",
+                "已完整保留原合同正文，未作自动改写。",
+            ))
+        appendix_elements = _build_revision_appendix_elements(
+            applied_rows,
+            title="已应用修订对照表",
+            headers=("修订条款与方式", "原条款摘录", "已写入正文与退让底线"),
+        )
+        _append_before_sect_pr(body, appendix_elements)
+
+    entries["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)
+    out_buf = BytesIO()
+    with zipfile.ZipFile(out_buf, "w", zipfile.ZIP_DEFLATED) as zout:
+        for name, content in entries.items():
+            zout.writestr(name, content)
+    return out_buf.getvalue()

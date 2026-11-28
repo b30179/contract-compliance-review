@@ -407,9 +407,37 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                                  "Cache-Control": "no-store"})
 
     @app.get("/api/review/{review_id}/report.docx")
-    def docx_report(request: Request, review_id: str, archived: bool = False):
+    def docx_report(
+        request: Request,
+        review_id: str,
+        archived: bool = False,
+        selected_rewrites: str | None = None,
+        variant: str = "annotated",
+    ):
+        clean_variant = str(variant or "annotated").strip().lower()
+        if clean_variant not in {"annotated", "revised"}:
+            raise StoreError(
+                422,
+                "invalid_docx_variant",
+                "Word 导出类型仅支持 annotated（批注版）或 revised（修订二稿版）。",
+            )
+        parsed_indices: list[int] | None
+        if selected_rewrites is None:
+            parsed_indices = None
+        else:
+            raw_sel = str(selected_rewrites).strip()
+            if not raw_sel or raw_sel.lower() == "none":
+                parsed_indices = []
+            else:
+                parsed_indices = []
+                for token in raw_sel.split(","):
+                    part = token.strip()
+                    if not part or not part.isdigit():
+                        raise StoreError(422, "invalid_selected_rewrites", "selected_rewrites 须为逗号分隔的非负整数索引。")
+                    parsed_indices.append(int(part))
+
         payload = get_review(request, review_id, archived)
-        from src.services.docx_export import build_annotated_docx
+        from src.services.docx_export import build_annotated_docx, build_revised_docx
 
         human_items = None
         try:
@@ -418,12 +446,26 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             human_items = None
         original = service.original_input_bytes(review_id, payload.get("input_sha256"))
         source_docx = original[1] if original and original[0] == ".docx" else None
-        content = build_annotated_docx(payload, source_docx_bytes=source_docx, finding_reviews=human_items)
+        if clean_variant == "revised":
+            content = build_revised_docx(
+                payload,
+                source_docx_bytes=source_docx,
+                selected_rewrite_indices=parsed_indices,
+            )
+            dl_name = f"review-{review_id}-revised.docx"
+        else:
+            content = build_annotated_docx(
+                payload,
+                source_docx_bytes=source_docx,
+                finding_reviews=human_items,
+                selected_rewrite_indices=parsed_indices,
+            )
+            dl_name = f"review-{review_id}-annotated.docx"
         return Response(
             content,
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={
-                "Content-Disposition": f'attachment; filename="review-{review_id}-annotated.docx"',
+                "Content-Disposition": f'attachment; filename="{dl_name}"',
                 "Cache-Control": "private, no-store",
                 "X-Content-Type-Options": "nosniff",
             },
@@ -540,6 +582,14 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         if not isinstance(left, str) or not isinstance(right, str):
             raise ComparisonInputError("请选择同一合同的两次不同审查。")
         return facade.compare(request, left_id=left, right_id=right)
+
+    @app.post("/api/compare/llm-analysis")
+    def compare_llm_analysis(request: Request, payload: dict):
+        left, right = payload.get("left_id"), payload.get("right_id")
+        stance = str(payload.get("stance") or "neutral").strip()
+        if not isinstance(left, str) or not isinstance(right, str) or not left.strip() or not right.strip():
+            raise ComparisonInputError("请选择同一合同的两次不同审查。")
+        return facade.analyze_comparison_llm(request, left_id=left.strip(), right_id=right.strip(), stance=stance)
 
     def _saved_comparison_with_impact(request: Request, left_id: str, right_id: str):
         if not left_id or not right_id or left_id == right_id:
