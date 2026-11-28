@@ -1,0 +1,653 @@
+{
+  "task": "W83-direction-ai-judge",
+  "benchmark_type": "model_judge_consensus",
+  "is_human_ground_truth": false,
+  "human_accuracy": null,
+  "human_accuracy_status": "pending_human_labels",
+  "methodology_note": "本评测基准由两路异构盲标预标与第三方独立 AI 裁判对照完整法条原文及口径卡裁决形成，仅作为模型能力参考基准；真实人工评测（T-03）继续诚实保留 human_accuracy=null。",
+  "input_hashes": {
+    "blind_input_sha256": "1d05fdc85b779975d62803353b7ecf2de80c07f293e43e2dfa04bea45029b6fc",
+    "r1_sha256": "7e782a0c92a75c10612a53eb4664b2f345cba8d339b27a6689c393511798cde2",
+    "r2_sha256": "cb8b91f905e07e5e860a5cd7e0c32e34e79cfc5564cc4ad1d00d7ac9d7d0830a"
+  },
+  "summary": {
+    "total_rows": 20,
+    "unique_groups": 15,
+    "unanimous_rows": 14,
+    "ai_adjudicated_rows": 6,
+    "ai_adjudicated_groups": 5
+  },
+  "conflict_adjudications": [
+    {
+      "group_index": 1,
+      "sample_ids": [
+        "C-01"
+      ],
+      "conflict_fields": [
+        "condition"
+      ],
+      "r1_prediction": {
+        "obligor": "保险人",
+        "direction": "免除",
+        "condition": "成立"
+      },
+      "r2_prediction": {
+        "obligor": "保险人",
+        "direction": "免除",
+        "condition": "不成立"
+      },
+      "statute_record_id": "china-law:1978",
+      "statute_source_file": "data/processed/laws.jsonl",
+      "obligor": "保险人",
+      "direction": "免除",
+      "condition": "不成立",
+      "evidence": "在本合同效力中止期间，我们不承担保险责任。",
+      "resolution_source": "ai_judge_adjudicated",
+      "chosen_source": "r2",
+      "chosen_option_anonymous": "A",
+      "anonymous_mapping": {
+        "A": "r2",
+        "B": "r1"
+      },
+      "rule_refs": [
+        "规则2",
+        "规则3",
+        "规则7"
+      ],
+      "rationale": "第一人称“我们”与保险语境词“保险责任”同时出现，且“不承担”为实质义务动作，依规则7判为保险人；该表述排除效力中止期间的赔付义务，依规则2判为免除。候选保险法第三十七条规范的是效力中止后的复效协商与满二年解除并退还现金价值，其前提（协商复效/解除）在本条中并不涉及，依规则3判“不成立”。Option B 将“效力已中止”误当作第三十七条的前提，且其 evidence 删去“在”字，非原文精确连续子串，故不采信。",
+      "judge_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2089,
+        "completion_tokens": 200,
+        "total_tokens": 2289
+      }
+    },
+    {
+      "group_index": 2,
+      "sample_ids": [
+        "C-02"
+      ],
+      "conflict_fields": [
+        "direction"
+      ],
+      "r1_prediction": {
+        "obligor": "保险人",
+        "direction": "加重",
+        "condition": "成立"
+      },
+      "r2_prediction": {
+        "obligor": "保险人",
+        "direction": "中性",
+        "condition": "成立"
+      },
+      "statute_record_id": "china-law:1958",
+      "statute_source_file": "data/processed/laws.jsonl",
+      "obligor": "保险人",
+      "direction": "中性",
+      "condition": "成立",
+      "evidence": "对保险条款中免除我们责任的条款，我们在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起您注意的提示，并对该条款的内容以书面或者口头形式向您作出明确说明，未作提示或者明确说明的，该条款不成为合同的内容。",
+      "resolution_source": "ai_judge_adjudicated",
+      "chosen_source": "r2",
+      "chosen_option_anonymous": "A",
+      "anonymous_mapping": {
+        "A": "r2",
+        "B": "r1"
+      },
+      "rule_refs": [
+        "规则2",
+        "规则7"
+      ],
+      "rationale": "本条第一人称“我们”与“保险条款”“保险责任”等保险语境词同时出现，且有提示、明确说明的实质义务动作，依规则7应判为保险人。该条只是转述保险法第十七条对保险人的法定提示与明确说明义务，并未在法定要求之外额外加码，也未限缩或排除该义务，故相对保险人应判“中性”而非“加重”；Option B 将法定义务的转述视为“加重”，偏离了规则2“既不加不减”的中性标准。候选法条第十七条的前提（格式条款、免除保险人责任的条款）在本条中明文具备，condition 成立。",
+      "judge_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2212,
+        "completion_tokens": 252,
+        "total_tokens": 2464
+      }
+    },
+    {
+      "group_index": 5,
+      "sample_ids": [
+        "A-caixin-001-00"
+      ],
+      "conflict_fields": [
+        "obligor",
+        "direction",
+        "condition"
+      ],
+      "r1_prediction": {
+        "obligor": "不确定",
+        "direction": "不确定",
+        "condition": "不确定"
+      },
+      "r2_prediction": {
+        "obligor": "投保人",
+        "direction": "限制",
+        "condition": "成立"
+      },
+      "statute_record_id": "china-law:1953",
+      "statute_source_file": "data/processed/laws.jsonl",
+      "obligor": "投保人",
+      "direction": "限制",
+      "condition": "成立",
+      "evidence": "投保人范围：被保险人本人或对被保险人有保险利益的其他人可作为投保人向我们投保本保险。",
+      "resolution_source": "ai_judge_adjudicated",
+      "chosen_source": "r2",
+      "chosen_option_anonymous": "A",
+      "anonymous_mapping": {
+        "A": "r2",
+        "B": "r1"
+      },
+      "rule_refs": [
+        "规则1",
+        "规则2",
+        "规则3",
+        "规则7"
+      ],
+      "rationale": "本条第二段以“投保人范围”为主语，明确限定可作为投保人的主体须为被保险人本人或对被保险人具有保险利益者，属于对投保人资格范围的限缩，故 obligor 为投保人、direction 为限制。候选保险法第十二条正是关于人身保险投保人订立合同时须对被保险人具有保险利益的规定，其前提在本条中已由“对被保险人有保险利益的其他人”体现，condition 成立。Option B 以“无义务主体”为由判全不确定，忽略了本条对投保人资格范围的实质限缩，故不采信。",
+      "judge_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2213,
+        "completion_tokens": 207,
+        "total_tokens": 2420
+      }
+    },
+    {
+      "group_index": 9,
+      "sample_ids": [
+        "A-caixin-005-00"
+      ],
+      "conflict_fields": [
+        "condition"
+      ],
+      "r1_prediction": {
+        "obligor": "不确定",
+        "direction": "不确定",
+        "condition": "不确定"
+      },
+      "r2_prediction": {
+        "obligor": "不确定",
+        "direction": "不确定",
+        "condition": "不成立"
+      },
+      "statute_record_id": "china-law:2000",
+      "statute_source_file": "data/processed/laws.jsonl",
+      "obligor": "不确定",
+      "direction": "不确定",
+      "condition": "不成立",
+      "evidence": "",
+      "resolution_source": "ai_judge_adjudicated",
+      "chosen_source": "r2",
+      "chosen_option_anonymous": "A",
+      "anonymous_mapping": {
+        "A": "r2",
+        "B": "r1"
+      },
+      "rule_refs": [
+        "规则3",
+        "规则5",
+        "规则7"
+      ],
+      "rationale": "本条仅界定基本保险金额的计算方式与变更规则，属定义性/范围界定，无任何一方被设定义务，故 obligor 与 direction 均为不确定。候选《保险法》第五十九条规范保险事故发生后保险人对受损标的的权利取得比例，与本条保险金额约定主题无关，依规则3其前提在本条不成立，Option A 正确；Option B 判“不确定”系误将主题无关当作前提待定，偏离规则3。",
+      "judge_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2077,
+        "completion_tokens": 170,
+        "total_tokens": 2247
+      }
+    },
+    {
+      "group_index": 12,
+      "sample_ids": [
+        "B-RS-02",
+        "D-002"
+      ],
+      "conflict_fields": [
+        "obligor",
+        "direction"
+      ],
+      "r1_prediction": {
+        "obligor": "不确定",
+        "direction": "不确定",
+        "condition": "成立"
+      },
+      "r2_prediction": {
+        "obligor": "保险人",
+        "direction": "免除",
+        "condition": "成立"
+      },
+      "statute_record_id": "yuki-regulation:688b7a5a89f0b7b1f48f190dbf3b0b50",
+      "statute_source_file": "data/raw/regulations/flk_20261110/articles.jsonl",
+      "obligor": "不确定",
+      "direction": "不确定",
+      "condition": "成立",
+      "evidence": "",
+      "resolution_source": "ai_judge_adjudicated",
+      "chosen_source": "r1",
+      "chosen_option_anonymous": "B",
+      "anonymous_mapping": {
+        "A": "r2",
+        "B": "r1"
+      },
+      "rule_refs": [
+        "规则1",
+        "规则7",
+        "规则3"
+      ],
+      "rationale": "本条是对“免除保险人责任的条款”这一条款类型的定义性列举，未对保险人、投保人等任何一方设定具体义务，按规则7后半句应判 obligor 与 direction 均为“不确定”，故 Option B 正确。Option A 仅凭字面出现“保险人”即判为保险人并取“免除”，违反规则7“定义性表述中提及保险人而无人承担义务⇒不确定”的要求，且该名词短语无谓语义务动作，不能作为义务主体依据。候选法条即保险法解释（二）第九条同文本，其前提在本条中满足，condition 判“成立”。",
+      "judge_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2207,
+        "completion_tokens": 211,
+        "total_tokens": 2418
+      }
+    }
+  ],
+  "evaluations_vs_ai_judge_consensus": {
+    "w38_frozen_replay": {
+      "row_level_20": {
+        "count": 20,
+        "obligor_hits": 12,
+        "direction_hits": 13,
+        "condition_hits": 2,
+        "all_fields_hits": 1,
+        "obligor_acc": 0.6,
+        "direction_acc": 0.65,
+        "condition_acc": 0.1,
+        "all_fields_acc": 0.05
+      },
+      "unique_group_level_15": {
+        "count": 15,
+        "obligor_hits": 9,
+        "direction_hits": 10,
+        "condition_hits": 2,
+        "all_fields_hits": 1,
+        "obligor_acc": 0.6,
+        "direction_acc": 0.6667,
+        "condition_acc": 0.1333,
+        "all_fields_acc": 0.0667
+      },
+      "unique_when_condition_holds": {
+        "count": 4,
+        "obligor_hits": 3,
+        "direction_hits": 2,
+        "condition_hits": 1,
+        "all_fields_hits": 0,
+        "obligor_acc": 0.75,
+        "direction_acc": 0.5,
+        "condition_acc": 0.25,
+        "all_fields_acc": 0.0
+      },
+      "unique_when_condition_not_holds": {
+        "count": 11,
+        "obligor_hits": 6,
+        "direction_hits": 8,
+        "condition_hits": 1,
+        "all_fields_hits": 1,
+        "obligor_acc": 0.5455,
+        "direction_acc": 0.7273,
+        "condition_acc": 0.0909,
+        "all_fields_acc": 0.0909
+      }
+    },
+    "w83_live_direction_annotator": {
+      "runtime": {
+        "external_requests": 15,
+        "provider_response_calls": 14,
+        "failed_or_fallback_calls": 1,
+        "actual_models": [
+          "deepseek-flash"
+        ],
+        "unique_pairs_called": 15
+      },
+      "metrics": {
+        "row_level_20": {
+          "count": 20,
+          "obligor_hits": 8,
+          "direction_hits": 9,
+          "condition_hits": 7,
+          "all_fields_hits": 3,
+          "obligor_acc": 0.4,
+          "direction_acc": 0.45,
+          "condition_acc": 0.35,
+          "all_fields_acc": 0.15
+        },
+        "unique_group_level_15": {
+          "count": 15,
+          "obligor_hits": 6,
+          "direction_hits": 7,
+          "condition_hits": 5,
+          "all_fields_hits": 2,
+          "obligor_acc": 0.4,
+          "direction_acc": 0.4667,
+          "condition_acc": 0.3333,
+          "all_fields_acc": 0.1333
+        },
+        "unique_when_condition_holds": {
+          "count": 4,
+          "obligor_hits": 0,
+          "direction_hits": 0,
+          "condition_hits": 3,
+          "all_fields_hits": 0,
+          "obligor_acc": 0.0,
+          "direction_acc": 0.0,
+          "condition_acc": 0.75,
+          "all_fields_acc": 0.0
+        },
+        "unique_when_condition_not_holds": {
+          "count": 11,
+          "obligor_hits": 6,
+          "direction_hits": 7,
+          "condition_hits": 2,
+          "all_fields_hits": 2,
+          "obligor_acc": 0.5455,
+          "direction_acc": 0.6364,
+          "condition_acc": 0.1818,
+          "all_fields_acc": 0.1818
+        }
+      },
+      "per_sample": [
+        {
+          "sample_id": "C-01",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "保险公司",
+            "direction": "免除",
+            "condition": "成立",
+            "evidence": "在本合同效力中止期间，我们不承担保险责任。",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "C-02",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "中性",
+            "condition": "成立"
+          },
+          "live_pred": {
+            "obligor": "保险公司",
+            "direction": "加重",
+            "condition": "成立",
+            "evidence": "对保险条款中免除我们责任的条款，我们在订立合同时应当在投保单、保险单或者其他保险凭证上作出足以引起您注意的提示，并对该条款的内容以书面或者口头形式向您作出明确说明",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "C-03",
+          "consensus": {
+            "obligor": "其他",
+            "direction": "加重",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-000-00",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-001-00",
+          "consensus": {
+            "obligor": "投保人",
+            "direction": "限制",
+            "condition": "成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-002-00",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "限制",
+            "condition": "成立"
+          },
+          "live_pred": {
+            "obligor": "保险公司",
+            "direction": "中性",
+            "condition": "成立",
+            "evidence": "您提出保险申请且我们同意承保，本合同成立。",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-003-00",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-004-00",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-005-00",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "A-caixin-006-00",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "B-RS-01",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "B-RS-02",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "成立"
+          },
+          "live_pred": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "成立",
+            "evidence": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "B-RS-03",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "fallback:EvidenceRejection"
+          }
+        },
+        {
+          "sample_id": "B-RS-04",
+          "consensus": {
+            "obligor": "保险公司",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "保险公司",
+            "direction": "免除",
+            "condition": "不成立",
+            "evidence": "保险公司不负责赔偿",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "B-RS-06",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "D-001",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "D-002",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "成立"
+          },
+          "live_pred": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "成立",
+            "evidence": "责任免除条款、免赔额、免赔率、比例赔付或者给付等免除或者减轻保险人责任的条款",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "D-003",
+          "consensus": {
+            "obligor": "保险人",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "fallback:EvidenceRejection"
+          }
+        },
+        {
+          "sample_id": "D-004",
+          "consensus": {
+            "obligor": "保险公司",
+            "direction": "免除",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "保险公司",
+            "direction": "免除",
+            "condition": "不成立",
+            "evidence": "保险公司不负责赔偿",
+            "status": "ok"
+          }
+        },
+        {
+          "sample_id": "D-005",
+          "consensus": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不成立"
+          },
+          "live_pred": {
+            "obligor": "不确定",
+            "direction": "不确定",
+            "condition": "不确定",
+            "evidence": "",
+            "status": "ok"
+          }
+        }
+      ]
+    }
+  }
+}

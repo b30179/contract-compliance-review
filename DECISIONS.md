@@ -238,6 +238,15 @@
 
 ---
 
+## D-10 · 2026-11-28 · 方向层采用异构多模型交叉仲裁（LLM-as-a-Judge）作为参考基准并保留真人标注口径
+
+- **决定**：针对 [TASKS.md](TASKS.md) T-03 方向判断层评估，批准采用「异构双盲预标 + 第三方匿名 AI 裁判（LLM-as-a-Judge）对照完整法条原文与口径卡仲裁」生成方向层参考共识基准（`docs/reports/evidence/W83/`）；同时严守真实人工口径红线：所有产物明确标注 `benchmark_type="model_judge_consensus"`、`is_human_ground_truth=false` 与 `human_accuracy=null`（`pending_human_labels`），绝不写入 `docs/labels/**` 或冒充真人人工标注。
+- **原因**：主人明确确认无执业法学专家复核条件（2026-11-28「方案 1」），采用可审计的 AI 交叉仲裁可在不违背学术诚信的前提下量化 W38 冻结回放与现行 `src/services/direction.py` 实测表现，并复核 `T-11` 候选条文配准瓶颈。
+- **反悔门槛**：若后续获得执业法学人员或指导教师针对 `W62/direction-disagreement.json` 5 组冲突的正式人工终审标注，再按 `scripts/w38_direction_accuracy.py` 规范录入 `docs/labels/**` 并解锁 `human_accuracy`。
+- **依据**：2026-11-28 主人拍板（「方案 1」）；`scripts/w83_direction_ai_judge.py`；`docs/reports/W83_report.md`。
+
+---
+
 ## 附：决策与台账的对应关系
 
 | 决策 | 落在哪 | 状态 |
@@ -249,5 +258,6 @@
 | D-5 语料路线 | [TASKS.md](TASKS.md) T-03 / T-04 | 人工基准部分未闭环 |
 | D-6 砍掉 12 个后台监控 | — | 已决定，原始记录待核 |
 | D-7 事实源落位（入库根目录 + 打包排除） | [TASKS.md](TASKS.md) T-06 | 已落地（2026-11-21） |
-| D-8 方向标尺三处仲裁定稿 + 双盲分工 + 候选配准先行 | [TASKS.md](TASKS.md) T-03 / T-11 | 第一路标尺已定稿（2026-11-24），第二路盲标待 Codex |
+| D-8 方向标尺三处仲裁定稿 + 双盲分工 + 候选配准先行 | [TASKS.md](TASKS.md) T-03 / T-11 | 第一路标尺已定稿（2026-11-24），第二路盲标已比对 |
 | D-9 暂停每日语料采集器 | [TASKS.md](TASKS.md) T-05 / T-12 | **已暂停（2026-11-28，保留 --dry-run / --force）** |
+| D-10 方向层采用 AI 交叉仲裁参考基准（保留真人 null 口径） | [TASKS.md](TASKS.md) T-03 | **已落地参考基准（2026-11-28）；`human_accuracy` 保持 `null`** |

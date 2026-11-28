@@ -1,0 +1,117 @@
+{
+  "round": "W83",
+  "date": "2026-11-28",
+  "owner": "Codex",
+  "base_commit": "1fc2e42",
+  "benchmark_type": "model_judge_consensus",
+  "is_human_ground_truth": false,
+  "human_accuracy": null,
+  "human_accuracy_status": "pending_human_labels",
+  "summary": "依主人批准方案 1 落地方向层异构多模型双盲+第三方 AI 裁判（LLM-as-a-Judge）参考共识基准与系统对比实测；严守红线，未触碰 docs/labels/**、data/eval/** 与 src/services/direction.py，human_accuracy 继续诚实保留 null。",
+  "protected_paths_untouched": [
+    "docs/labels/**",
+    "data/eval/**",
+    "docs/reports/evidence/W38/**",
+    "docs/reports/evidence/W45/**",
+    "docs/reports/evidence/W58/**",
+    "docs/reports/evidence/W62/**",
+    "src/services/direction.py",
+    "src/rag/**",
+    "src/services/llm.py",
+    "src/agents/compliance_checker.py",
+    "src/agents/obligation_candidates.py",
+    "src/persistence/models.py",
+    ".env",
+    "env.example",
+    "data/processed/**",
+    "data/indexes/**"
+  ],
+  "modified_or_created_files": {
+    "scripts/w83_direction_ai_judge.py": {
+      "bytes": 31269,
+      "sha256": "c46928a6ba73abe164030976901ca6f4cbaa7e21bbf367b53bb9d5bc28b96795",
+      "change": "新建方向层匿名 AI 裁判（LLM-as-a-Judge）仲裁、双口径（20行/15组）对比评测与完整法条读取脚本"
+    },
+    "tests/test_w83_direction_ai_judge.py": {
+      "bytes": 7332,
+      "sha256": "8e9541aa631150b93380192959fd6302b08adfbc263681f0044302ec9f7e9d73",
+      "change": "新增 4 项离线单元测试（枚举/原文子串护栏、法规续行加载、MockTransport 同文本强一致、双口径指标校验）"
+    },
+    "docs/reports/evidence/W83/ai_judge_consensus_20rows.csv": {
+      "bytes": 12114,
+      "sha256": "1ebc29d0a5b63e20f52a4e349432ffe98db32606f48098d06955329bb34832d0",
+      "change": "20 行 AI 交叉仲裁参考共识表（全部采用 ai_consensus_* 前缀，无任何 human_* 伪造列）"
+    },
+    "docs/reports/evidence/W83/ai_judge_adjudication.json": {
+      "bytes": 21627,
+      "sha256": "88f6a1ce9e48ef69775b82d5488edf2656e1346aee5c5dbcab2ef9dcefb04ed6",
+      "change": "5 组冲突逐条裁决证据、W38 冻结回放对比指标与 W83 现行 DeepSeek 实时方向标注对比指标收据"
+    }
+  },
+  "ai_judge_execution": {
+    "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w83_direction_ai_judge.py --out-dir docs/reports/evidence/W83",
+    "ai_adjudicated_groups": 5,
+    "w38_frozen_replay_unique_15": {
+      "count": 15,
+      "obligor_acc": 0.6,
+      "direction_acc": 0.6667,
+      "condition_acc": 0.1333,
+      "all_fields_acc": 0.0667
+    },
+    "w83_live_unique_15": {
+      "count": 15,
+      "obligor_acc": 0.4,
+      "direction_acc": 0.4667,
+      "condition_acc": 0.3333,
+      "all_fields_acc": 0.1333
+    },
+    "w83_live_row_20": {
+      "count": 20,
+      "obligor_acc": 0.4,
+      "direction_acc": 0.45,
+      "condition_acc": 0.35,
+      "all_fields_acc": 0.15
+    }
+  },
+  "pytest_regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "round": "W82",
+      "passed": 1666,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after": {
+      "passed": 1670,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 586.14
+    }
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w22_rule_gate.py",
+      "exit_code": 0,
+      "status": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "new_controls": 18
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B -X utf8 scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "github": "5747 文件 / 877.3 MB (超出 500 MB 上限)",
+      "school": "306 文件 / 35.2 MB (达标 <= 200 MB)",
+      "defense": "306 文件 / 35.2 MB (达标 <= 500 MB)"
+    }
+  }
+}
