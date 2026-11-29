@@ -1101,6 +1101,153 @@ class WorkspaceFacade:
             batch_overview=batch_overview if isinstance(batch_overview, dict) else None,
         )
 
+    def _playbook_store(self):
+        from src.services.playbooks import PlaybookStore
+        return PlaybookStore(storage_dir=self.service.root / ".runtime/playbooks")
+
+    def list_playbooks(self, request) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        items = self._playbook_store().list_playbooks(principal)
+        return {"items": items, "count": len(items)}
+
+    def add_playbook(
+        self,
+        request,
+        name: str,
+        *,
+        scenario: str = "auto",
+        stance: str = "neutral",
+        orchestration: str = "multi_specialist",
+        rag_calibrate: bool = False,
+        custom_rule_pack: str = "",
+        load_presets: bool = False,
+        description: str = "",
+    ) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        store = self._playbook_store()
+        try:
+            pb = store.add_playbook(
+                principal,
+                name,
+                scenario=scenario,
+                stance=stance,
+                orchestration=orchestration,
+                rag_calibrate=rag_calibrate,
+                custom_rule_pack=custom_rule_pack,
+                load_presets=load_presets,
+                description=description,
+            )
+        except ValueError as error:
+            raise StoreError(422, "invalid_playbook", str(error)) from None
+        return {"item": pb, "items": store.list_playbooks(principal)}
+
+    def delete_playbook(self, request, playbook_id: str) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        store = self._playbook_store()
+        try:
+            deleted = store.delete_playbook(principal, playbook_id)
+        except ValueError as error:
+            raise StoreError(422, "invalid_playbook", str(error)) from None
+        if not deleted:
+            raise StoreError(404, "playbook_not_found", "未找到当前身份下的该套自定义审查策略包。")
+        return {"deleted": True, "items": store.list_playbooks(principal)}
+
+    def apply_playbook(self, request, playbook_id: str) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        pb = self._playbook_store().get_playbook(principal, playbook_id)
+        if pb is None:
+            raise StoreError(404, "playbook_not_found", "未找到所选审查策略包。")
+        pack_key = str(pb.get("custom_rule_pack") or "").strip()
+        if pack_key:
+            try:
+                self._custom_rules_store().add_industry_pack(principal, pack_key)
+            except ValueError as error:
+                raise StoreError(422, "invalid_custom_rule", str(error)) from None
+        if pb.get("load_presets"):
+            self._custom_rules_store().add_presets(principal)
+        updated_rules = self._custom_rules_store().list_rules(principal)
+        return {
+            "playbook": pb,
+            "custom_rules": updated_rules,
+            "message": f"已套用策略包「{pb.get('name')}」，同步配置审查参数与自定义红线（当前共 {len(updated_rules)} 条红线）。",
+        }
+
+    def contract_evolution(self, request, contract_id: str) -> dict:
+        from src.services.version_evolution import build_contract_evolution, render_contract_evolution_html
+
+        principal = self.principal(request)
+        contract = self.repository.get(contract_id, principal)
+        reviews = [
+            rev for rev in self.repository.list_reviews(principal)
+            if str(rev.get("db_contract_id") or "") == str(contract_id)
+        ]
+        evo = build_contract_evolution(contract, reviews)
+        return {**evo, "html": render_contract_evolution_html(evo)}
+
+    def export_single_review_archive_zip(
+        self,
+        request,
+        review_id: str,
+        *,
+        archived: bool = False,
+        citation_map_path: str | None = None,
+    ) -> bytes:
+        from src.services.archive_dossier import build_single_review_archive_zip
+
+        principal = self.principal(request, allow_fallback=True)
+        payload = self.archived_review(request, review_id) if archived else self.get_review(request, review_id, flush_pending=False)
+        orig = self.service.original_input_bytes(review_id, payload.get("input_sha256"))
+        source_docx = orig[1] if orig and orig[0] == ".docx" else None
+        try:
+            finding_items = self.finding_reviews(request, review_id, archived=archived).get("items")
+        except StoreError:
+            finding_items = None
+        letter = None
+        with self._lock:
+            letter = self._negotiation_cache_map().get((principal.kind, principal.id, review_id))
+        contract_id = str(payload.get("db_contract_id") or "").strip()
+        obligations = []
+        if contract_id:
+            try:
+                obligations = [
+                    ob for ob in self.repository.list_obligations(principal)
+                    if str(ob.get("contract_id") or "") == contract_id
+                ]
+            except StoreError:
+                obligations = []
+        return build_single_review_archive_zip(
+            payload,
+            source_docx_bytes=source_docx,
+            finding_reviews=finding_items,
+            negotiation_letter=letter,
+            obligations=obligations,
+            citation_map_path=citation_map_path,
+        )
+
+    def export_library_risk_bundle_zip(
+        self,
+        request,
+        *,
+        query: str = "",
+        scenario: str = "",
+        risk_level: str = "",
+    ) -> bytes:
+        from src.services.archive_dossier import build_library_risk_bundle_zip
+
+        principal = self.principal(request)
+        ledger = self.library_ledger(request, query=query, scenario=scenario, risk_level=risk_level)
+        selected_rids = {str(r.get("review_id") or "") for r in ledger["items"] if r.get("review_id")}
+        reviews = [
+            rev for rev in self.repository.list_reviews(principal)
+            if not selected_rids or str(rev.get("review_id") or "") in selected_rids
+        ]
+        obligations = self.repository.list_obligations(principal)
+        return build_library_risk_bundle_zip(
+            ledger["items"],
+            reviews=reviews,
+            obligations=obligations,
+        )
+
     def overview(self, request):
         analytics = self.analytics(request)
         library = self.library(request)

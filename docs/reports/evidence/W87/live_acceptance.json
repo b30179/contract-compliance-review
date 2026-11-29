@@ -1,0 +1,109 @@
+{
+  "base_url": "http://127.0.0.1:1785",
+  "checks": {
+    "archive_and_bundle_zips": {
+      "passed": true,
+      "archive_files": [
+        "01-带批注审查稿.docx",
+        "02-一键修订二稿.docx",
+        "03-离线合规报告.html",
+        "04-合规报告正文.md",
+        "05-人工复核清单.html",
+        "07-合同履约提醒.ics",
+        "manifest.json"
+      ],
+      "bundle_files": [
+        "01-合同核心商业要素台账.csv",
+        "02-全库命中红线风险明细.csv",
+        "03-合同履约提醒台账.csv",
+        "04-合同履约日历.ics",
+        "manifest.json"
+      ]
+    },
+    "upload_playbook": {
+      "passed": true,
+      "rag_checked": true
+    },
+    "library_evolution": {
+      "passed": true,
+      "has_svg": true
+    },
+    "diff_clause_to_library": {
+      "passed": true
+    },
+    "nine_pages_zero_error": {
+      "passed": true
+    }
+  },
+  "screenshots": {
+    "upload_playbook": "docs/reports/evidence/W87/w87_upload_playbook.png",
+    "library_evolution": "docs/reports/evidence/W87/w87_library_evolution.png",
+    "report_clean": "docs/reports/evidence/W87/w87_report_clean.png"
+  },
+  "page_errors": {
+    "01-dashboard": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "02-upload": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "03-review": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "04-collaboration": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "05-report": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "06-version-diff": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "07-analytics": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "08-auth-library": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    },
+    "09-obligation": {
+      "busy_hit": false,
+      "error_toasts": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "passed": true
+    }
+  },
+  "all_passed": true
+}

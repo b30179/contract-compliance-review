@@ -766,7 +766,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             page.load(load_dashboard, None, [status, metrics, contracts, reminders, source], api_name=False)
             refresh.click(load_dashboard, None, [status, metrics, contracts, reminders, source], api_name=False)
-            page.load(load_dashboard_key_terms, None, key_terms_panel, api_name=False)
+            page.load(load_dashboard_key_terms, None, key_terms_panel, queue=False, api_name=False)
             refresh.click(load_dashboard_key_terms, None, key_terms_panel, api_name=False)
     pages[PAGE_PATHS["dashboard"]] = page
 
@@ -778,6 +778,30 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             with gr.Row(elem_classes="od-upload-grid"):
                 with gr.Column(elem_classes="od-panel", min_width=0):
                     gr.Markdown("## 审查设置\n支持 TXT、DOCX、PDF；单份不超过 5 MiB。")
+                    with gr.Column(elem_classes="od-playbook-bar"):
+                        with gr.Row(elem_classes="od-form-toolbar"):
+                            playbook_select = gr.Dropdown(
+                                label="一键套用审查策略包（Playbook）",
+                                choices=[],
+                                value=None,
+                                elem_id="upload-playbook-select",
+                            )
+                            playbook_apply_btn = gr.Button(
+                                "一键应用策略包",
+                                size="sm",
+                                scale=0,
+                                elem_id="upload-playbook-apply",
+                            )
+                        playbook_status = gr.HTML("", elem_id="upload-playbook-status", elem_classes="od-html")
+                        with gr.Accordion("将当前设置保存／管理为自定义策略包", open=False, elem_id="upload-playbook-save-accordion"):
+                            with gr.Row(elem_classes="od-form-toolbar"):
+                                playbook_name_in = gr.Textbox(
+                                    label="自定义策略包名称",
+                                    placeholder="例如：硬件采购标准买方策略",
+                                    elem_id="upload-playbook-name",
+                                )
+                                playbook_save_btn = gr.Button("保存当前配置", size="sm", scale=0, elem_id="upload-playbook-save")
+                                playbook_del_btn = gr.Button("删除所选策略", size="sm", scale=0, elem_id="upload-playbook-delete")
                     upload = gr.File(label="选择合同文件", file_types=[".txt", ".docx", ".pdf"], type="filepath",
                                      height=130, elem_id="workspace-contract-file")
                     mode = gr.Dropdown(
@@ -960,8 +984,81 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + review_library_action(facade, request, rid)
                         + notice("审查标识：" + str(rid)) + '</section>', str(rule.get("text", "")))
 
+            def _playbook_choices(items: list[dict]) -> list[tuple[str, str]]:
+                out: list[tuple[str, str]] = []
+                for pb in items or []:
+                    if not isinstance(pb, dict) or not pb.get("id"):
+                        continue
+                    tag = "内置" if pb.get("is_builtin") else "自定义"
+                    out.append((f"[{tag}] {pb.get('name', '未命名策略')}", str(pb["id"])))
+                return out
+
+            def load_playbooks_ui(request: gr.Request):
+                data = _invoke(facade, "list_playbooks", request)
+                choices = _playbook_choices(data.get("items") or [])
+                first = choices[0][1] if choices else None
+                return gr.Dropdown(choices=choices, value=first)
+
+            def apply_playbook_ui(selected_pb_id, request: gr.Request):
+                if not selected_pb_id:
+                    raise gr.Error("请先在下拉框选择要应用的审查策略包。")
+                res = _invoke(facade, "apply_playbook", request, selected_pb_id)
+                pb = res.get("playbook") or {}
+                rules_html, del_dd = _render_custom_rules_state(res.get("custom_rules") or [])
+                return (
+                    pb.get("scenario") or "auto",
+                    pb.get("stance") or "neutral",
+                    pb.get("orchestration") or "multi_specialist",
+                    bool(pb.get("rag_calibrate")),
+                    rules_html,
+                    del_dd,
+                    notice(res.get("message") or "策略包已应用。"),
+                )
+
+            def save_custom_playbook_ui(pb_name, sc_val, st_val, orch_val, rag_val, request: gr.Request):
+                data = _invoke(
+                    facade,
+                    "add_playbook",
+                    request,
+                    pb_name or "",
+                    scenario=sc_val or "auto",
+                    stance=st_val or "neutral",
+                    orchestration=orch_val or "multi_specialist",
+                    rag_calibrate=bool(rag_val),
+                )
+                choices = _playbook_choices(data.get("items") or [])
+                created_id = (data.get("item") or {}).get("id")
+                return gr.Dropdown(choices=choices, value=created_id), "", notice(f"已保存自定义策略包「{escape(str(pb_name or ''))}」。")
+
+            def delete_custom_playbook_ui(selected_pb_id, request: gr.Request):
+                if not selected_pb_id:
+                    raise gr.Error("请先选择要删除的自定义策略包。")
+                data = _invoke(facade, "delete_playbook", request, selected_pb_id)
+                choices = _playbook_choices(data.get("items") or [])
+                first = choices[0][1] if choices else None
+                return gr.Dropdown(choices=choices, value=first), notice("已删除所选自定义策略包。")
+
             page.load(load_upload, None, [status, contract_id], api_name=False)
-            page.load(load_custom_rules, None, [rule_list_html, rule_delete_select], api_name=False)
+            page.load(load_custom_rules, None, [rule_list_html, rule_delete_select], queue=False, api_name=False)
+            page.load(load_playbooks_ui, None, playbook_select, queue=False, api_name=False)
+            playbook_apply_btn.click(
+                apply_playbook_ui,
+                playbook_select,
+                [scenario, stance, orchestration, rag_calibrate, rule_list_html, rule_delete_select, playbook_status],
+                api_name=False,
+            )
+            playbook_save_btn.click(
+                save_custom_playbook_ui,
+                [playbook_name_in, scenario, stance, orchestration, rag_calibrate],
+                [playbook_select, playbook_name_in, playbook_status],
+                api_name=False,
+            )
+            playbook_del_btn.click(
+                delete_custom_playbook_ui,
+                playbook_select,
+                [playbook_select, playbook_status],
+                api_name=False,
+            )
             rule_add.click(create_custom_rule_ui, [rule_name, rule_keywords, rule_risk, rule_advice],
                            [rule_list_html, rule_delete_select, rule_name, rule_keywords, rule_advice], api_name=False)
             rule_presets.click(import_preset_rules_ui, None, [rule_list_html, rule_delete_select], api_name=False)
@@ -1035,7 +1132,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             page.load(load_review, None, [document, state, findings, raw], api_name=False)
             refresh.click(load_review, None, [document, state, findings, raw], api_name=False)
-            page.load(load_dual_layer, None, dual_layer_panel, api_name=False)
+            page.load(load_dual_layer, None, dual_layer_panel, queue=False, api_name=False)
             refresh.click(load_dual_layer, None, dual_layer_panel, api_name=False)
             from src.ui.obligation_candidates import mount_candidates
             mount_candidates(page, facade, _current, _invoke, refresh)
@@ -1097,7 +1194,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             outputs = [summary, topology, *cards, *payloads, events, llm, llm_json]
             page.load(load_collaboration, None, outputs, api_name=False)
             refresh.click(load_collaboration, None, outputs, api_name=False)
-            page.load(load_arbitration, None, [arbitration, llm_ma_collab_panel], api_name=False)
+            page.load(load_arbitration, None, [arbitration, llm_ma_collab_panel], queue=False, api_name=False)
             refresh.click(load_arbitration, None, [arbitration, llm_ma_collab_panel], api_name=False)
 
             def load_observability(request: gr.Request):
@@ -1107,7 +1204,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return render_observability_panel(None)
                 return render_observability_panel(current_result)
 
-            page.load(load_observability, None, observability_panel, api_name=False)
+            page.load(load_observability, None, observability_panel, queue=False, api_name=False)
             refresh.click(load_observability, None, observability_panel, api_name=False)
     pages[PAGE_PATHS["collaboration"]] = page
 
@@ -1408,6 +1505,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + protected_link(prefix + "/report.html", "下载离线 HTML 报告")
                         + protected_link(prefix + "/report.docx?" + ann_qs, "下载定制批注 Word（.docx）")
                         + protected_link(prefix + "/report.docx?" + rev_qs, "下载一键修订二稿 Word（.docx）")
+                        + protected_link(prefix + "/archive.zip", "一键下载整套归档交付包（.zip）")
                         + '</div>')
 
             def read_direction(selected_review, request: gr.Request):
@@ -1443,7 +1541,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                        markdown, review_id, confirm, download, risk, export, context_links, priority, report_tabs, *finding_outputs]
             page.load(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
             refresh.click(load_report, None, outputs, api_name=False, concurrency_id='finding-review')
-            page.load(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel, rewrite_selector], api_name=False)
+            page.load(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel, rewrite_selector], queue=False, api_name=False)
             refresh.click(load_multi_agent, None, [multi_agent_panel, llm_ma_report_panel, rewrite_selector], api_name=False)
             confirm.change(lambda rid, checked: (gr.Button(interactive=bool(rid and checked)), ""),
                            [review_id, confirm], [export, download], queue=False, api_name=False)
@@ -1493,7 +1591,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 updated_history = [*(history or []), res]
                 return updated_history, render_contract_qa_html(updated_history), ""
 
-            page.load(load_qa_clauses, None, [qa_clause, qa_history, qa_result], api_name=False)
+            page.load(load_qa_clauses, None, [qa_clause, qa_history, qa_result], queue=False, api_name=False)
             refresh.click(load_qa_clauses, None, [qa_clause, qa_history, qa_result], api_name=False)
             qa_p1.click(lambda: QUICK_QA_PRESETS[0]["question"], None, qa_question, queue=False, api_name=False)
             qa_p2.click(lambda: QUICK_QA_PRESETS[1]["question"], None, qa_question, queue=False, api_name=False)
@@ -1597,7 +1695,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     f'点击保存定稿 Word（completed-{escape(safe_id)}.docx）</a>'
                 )
 
-            page.load(load_drafting_context, None, [draft_blanks_info, draft_blank_fills, draft_missing_select, draft_state, draft_result, draft_download], api_name=False)
+            page.load(load_drafting_context, None, [draft_blanks_info, draft_blank_fills, draft_missing_select, draft_state, draft_result, draft_download], queue=False, api_name=False)
             refresh.click(load_drafting_context, None, [draft_blanks_info, draft_blank_fills, draft_missing_select, draft_state, draft_result, draft_download], api_name=False)
             draft_generate_btn.click(
                 run_draft_missing,
@@ -1817,6 +1915,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 load_redline_preview,
                 None,
                 [redline_overrides_state, redline_preview_html, redline_edit_pick, redline_edit_box, redline_status, redline_download],
+                queue=False,
                 api_name=False,
             )
             refresh.click(
@@ -1870,6 +1969,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 _load_clause_lib_on_page,
                 None,
                 [clause_lib_list, clause_lib_pick, clause_lib_status],
+                queue=False,
                 api_name=False,
             )
             clause_lib_refresh_btn.click(
@@ -1970,7 +2070,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     links,
                 )
 
-            page.load(load_negotiation_letter_ui, None, [neg_result, neg_email_copy, neg_download], api_name=False)
+            page.load(load_negotiation_letter_ui, None, [neg_result, neg_email_copy, neg_download], queue=False, api_name=False)
             refresh.click(load_negotiation_letter_ui, None, [neg_result, neg_email_copy, neg_download], api_name=False)
             neg_generate_btn.click(
                 run_generate_negotiation_letter,
@@ -2018,6 +2118,17 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 diff_llm_view = gr.HTML("", elem_id="diff-llm-result", elem_classes="od-html")
                 waiting = empty("等待双文本", "选择两份真实文件，或同一合同的两个历史版本。")
                 result_view = gr.HTML(waiting, elem_id="diff-result", elem_classes="od-html")
+                with gr.Column(elem_classes="od-panel", elem_id="diff-clause-action-panel"):
+                    from src.services.clause_library import VALID_CLAUSE_CATEGORIES
+
+                    gr.Markdown("### 对比变更联动处置\n将版本对比识别出的新增或修改条款直接收藏入标准条款库，或带入右侧新版报告继续法务追问。")
+                    with gr.Row(elem_classes="od-grid-2"):
+                        diff_clause_pick = gr.Dropdown(label="选择本次对比中的变更条款（新增／修改）", choices=[], value=None, elem_id="diff-clause-pick")
+                        diff_clause_cat = gr.Dropdown(label="收藏入库分类", choices=list(VALID_CLAUSE_CATEGORIES), value="通用条款", elem_id="diff-clause-cat")
+                    with gr.Row(elem_classes="od-compact-actions"):
+                        diff_clause_save_btn = gr.Button("收藏右侧新版条款至标准条款库", size="sm", scale=0, elem_id="diff-clause-save-lib")
+                        diff_clause_qa_link = gr.HTML("", elem_id="diff-clause-qa-link", elem_classes="od-html")
+                    diff_clause_status = gr.HTML("", elem_id="diff-clause-status", elem_classes="od-html")
                 with gr.Accordion("完整条款对齐、原文与风险变化", open=False):
                     result_json = gr.JSON(value={})
 
@@ -2083,6 +2194,73 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             compare.click(compare_versions, [left_id, right_id], [result_view, result_json, diff_llm_view], api_name=False)
             compare_files.click(compare_uploaded, [left_file, right_file], [result_view, result_json, diff_llm_view], api_name=False)
             diff_llm_btn.click(run_diff_llm, [left_id, right_id, left_file, right_file, diff_stance], diff_llm_view, api_name=False)
+
+            def _extract_diff_changed_entries(diff_payload: dict | None) -> list[dict]:
+                if not isinstance(diff_payload, dict):
+                    return []
+                raw_entries = diff_payload.get("clause_changes", diff_payload.get("changes", diff_payload.get("clause_diff", []))) or []
+                if isinstance(raw_entries, dict):
+                    raw_entries = raw_entries.get("changes", raw_entries.get("items", []))
+                out: list[dict] = []
+                for idx, entry in enumerate(raw_entries if isinstance(raw_entries, list) else []):
+                    if not isinstance(entry, dict):
+                        continue
+                    kind = str(entry.get("change") or entry.get("kind") or entry.get("tag") or entry.get("operation") or "").strip().lower()
+                    if kind in {"equal", "unchanged"}:
+                        continue
+                    r_text = str(entry.get("right_text") if "right_text" in entry else entry.get("right", "") or "").strip()
+                    if not r_text:
+                        continue
+                    out.append({"idx": idx, "kind": kind or "modified", "right_text": r_text})
+                return out
+
+            def sync_diff_clause_actions(diff_payload):
+                changed = _extract_diff_changed_entries(diff_payload)
+                choices = [
+                    (f"变更 #{c['idx'] + 1}（{c['kind']}）：{c['right_text'].replace(chr(10), ' ')[:32]}", str(c["idx"]))
+                    for c in changed
+                ]
+                first = choices[0][1] if choices else None
+                right_rid = str(((diff_payload or {}).get("right") or {}).get("review_id") or "").strip()
+                qa_html = (
+                    f'<a class="btn btn-secondary" href="/ui/05-report/?{urlencode({"review_id": right_rid, "tab": "qa"})}">前往新版报告追问此修订 →</a>'
+                    if right_rid else ""
+                )
+                return gr.Dropdown(choices=choices, value=first), qa_html, ""
+
+            def save_diff_clause_to_library(pick_idx, cat, diff_payload, request: gr.Request):
+                if pick_idx is None or not str(pick_idx).strip().isdigit():
+                    raise gr.Error("当前对比中暂无可收藏的新增或修改条款。")
+                target_idx = int(str(pick_idx).strip())
+                changed = _extract_diff_changed_entries(diff_payload)
+                found = next((c for c in changed if c["idx"] == target_idx), None)
+                if not found:
+                    raise gr.Error("未找到对应的变更条款，请重新比较后重试。")
+                title = f"版本对比修订条款 #{target_idx + 1}"
+                _invoke(
+                    facade,
+                    "add_clause_library_item",
+                    request,
+                    title,
+                    found["right_text"][:3800],
+                    category=cat or "通用条款",
+                    source_note="来自合同版本对比收藏",
+                )
+                return notice(f"已将右侧新版条款（{title}）收藏至标准条款库，可在报告页「补全与起草」直接引用。")
+
+            result_json.change(
+                sync_diff_clause_actions,
+                result_json,
+                [diff_clause_pick, diff_clause_qa_link, diff_clause_status],
+                queue=False,
+                api_name=False,
+            )
+            diff_clause_save_btn.click(
+                save_diff_clause_to_library,
+                [diff_clause_pick, diff_clause_cat, result_json],
+                diff_clause_status,
+                api_name=False,
+            )
     pages[PAGE_PATHS["version-diff"]] = page
 
     with _blocks("审查统计") as page:
@@ -2138,7 +2316,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             page.load(load_analytics, None, [status, *charts], api_name=False)
             refresh.click(load_analytics, None, [status, *charts], api_name=False)
-            page.load(load_cached_brief_ui, None, [brief_result, brief_download], api_name=False)
+            page.load(load_cached_brief_ui, None, [brief_result, brief_download], queue=False, api_name=False)
             brief_generate_btn.click(generate_brief_ui, None, [brief_result, brief_download], api_name=False)
     pages[PAGE_PATHS["analytics"]] = page
 
@@ -2218,6 +2396,12 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     ledger_refresh = gr.Button("刷新要素台账", size="md", scale=0, elem_id="ledger-refresh-btn")
                 ledger_table = gr.HTML(pending(), elem_id="ledger-table", elem_classes="od-html")
                 ledger_export_links = gr.HTML("", elem_id="ledger-export-links", elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0, elem_id="library-evolution-section"):
+                gr.Markdown("## 单合同多版本风险演变追踪\n选择任意已入库合同，查看从初稿（v1）到历次修订稿的风险分值走势、逐轮已化解红线与新增隐患，并支持一键进入相邻版本原文对比。")
+                with gr.Row(elem_classes="od-form-toolbar"):
+                    evo_contract = gr.Dropdown(label="选择要查看演变的合同", choices=[], value=None, elem_id="evolution-contract-select")
+                    evo_refresh = gr.Button("查看风险演变轨迹", size="md", scale=0, elem_id="evolution-refresh-btn")
+                evo_html = gr.HTML(notice("选择上方合同后展示多版本风险演变轨迹。"), elem_id="evolution-timeline-html", elem_classes="od-html")
 
             def load_library(request: gr.Request):
                 tab = request.query_params.get("tab")
@@ -2368,16 +2552,49 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return notice("台账暂不可读：" + error.message), ""
                 qs = urlencode({k: v for k, v in (("query", q or ""), ("scenario", selected_scenario or ""), ("risk_level", risk_val or "")) if v})
                 csv_url = "/api/library/ledger.csv" + (("?" + qs) if qs else "")
-                links = '<div class="od-actions">' + protected_link(csv_url, "导出核心要素台账 CSV（UTF-8）") + '</div>'
+                bundle_url = "/api/library/risk-bundle.zip" + (("?" + qs) if qs else "")
+                links = (
+                    '<div class="od-actions">'
+                    + protected_link(csv_url, "导出核心要素台账 CSV（UTF-8）")
+                    + protected_link(bundle_url, "下载全库三表风控汇总包（.zip）")
+                    + '</div>'
+                )
                 return data.get("html") or notice("暂无已审查合同核心要素记录。"), links
 
+            page.load(load_ledger_ui, [query, scenario, ledger_risk], [ledger_table, ledger_export_links], queue=False, api_name=False)
             gr.on(
-                [page.load, ledger_refresh.click, ledger_risk.change],
+                [ledger_refresh.click, ledger_risk.change],
                 load_ledger_ui,
                 [query, scenario, ledger_risk],
                 [ledger_table, ledger_export_links],
                 api_name=False,
             )
+
+            def _load_evolution_contracts(request: gr.Request):
+                try:
+                    data = _invoke(facade, "library", request)
+                except gr.Error as error:
+                    return gr.Dropdown(choices=[], value=None), notice("暂无法读取合同列表：" + error.message)
+                choices = library_choices(data)
+                preferred = next((c["id"] for c in (data.get("items") or []) if int(c.get("review_count") or 0) >= 2), None)
+                first = preferred or (choices[0][1] if choices else None)
+                if not first:
+                    return gr.Dropdown(choices=[], value=None), notice("当前身份暂无已入库合同。")
+                try:
+                    evo = _invoke(facade, "contract_evolution", request, first)
+                    return gr.Dropdown(choices=choices, value=first), evo.get("html") or ""
+                except gr.Error as error:
+                    return gr.Dropdown(choices=choices, value=first), notice("多版本轨迹读取失败：" + error.message)
+
+            def _show_contract_evolution(cid, request: gr.Request):
+                if not cid:
+                    return notice("请先在上方选择一份已入库合同。")
+                evo = _invoke(facade, "contract_evolution", request, cid)
+                return evo.get("html") or notice("暂无演变记录。")
+
+            page.load(_load_evolution_contracts, None, [evo_contract, evo_html], queue=False, api_name=False)
+            evo_contract.change(_show_contract_evolution, evo_contract, evo_html, queue=False, api_name=False)
+            evo_refresh.click(_show_contract_evolution, evo_contract, evo_html, api_name=False)
     pages[PAGE_PATHS["auth-library"]] = page
 
     with _blocks("合同履约提醒") as page:
@@ -2666,7 +2883,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     False,
                 )
 
-            page.load(load_obligation_extras, None, [timeline_html, batch_select], api_name=False)
+            page.load(load_obligation_extras, None, [timeline_html, batch_select], queue=False, api_name=False)
             refresh.click(load_obligation_extras, None, [timeline_html, batch_select], api_name=False)
             save.click(None, None, None, api_name=False).then(
                 load_obligation_extras, None, [timeline_html, batch_select], api_name=False

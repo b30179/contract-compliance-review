@@ -976,6 +976,79 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             },
         )
 
+    @app.get("/api/playbooks")
+    def list_playbooks_api(request: Request):
+        return facade.list_playbooks(request)
+
+    @app.post("/api/playbooks")
+    async def create_playbook_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            raise StoreError(422, "invalid_playbook", "请提交有效的 JSON 策略包配置。") from None
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_playbook", "策略包配置必须为 JSON 对象。")
+        return facade.add_playbook(
+            request,
+            str(payload.get("name") or ""),
+            scenario=str(payload.get("scenario") or "auto"),
+            stance=str(payload.get("stance") or "neutral"),
+            orchestration=str(payload.get("orchestration") or "multi_specialist"),
+            rag_calibrate=bool(payload.get("rag_calibrate")),
+            custom_rule_pack=str(payload.get("custom_rule_pack") or ""),
+            load_presets=bool(payload.get("load_presets")),
+            description=str(payload.get("description") or ""),
+        )
+
+    @app.delete("/api/playbooks/{playbook_id}")
+    def delete_playbook_api(request: Request, playbook_id: str):
+        return facade.delete_playbook(request, playbook_id)
+
+    @app.post("/api/playbooks/{playbook_id}/apply")
+    def apply_playbook_api(request: Request, playbook_id: str):
+        return facade.apply_playbook(request, playbook_id)
+
+    @app.get("/api/contracts/{contract_id}/evolution")
+    def contract_evolution_api(request: Request, contract_id: str):
+        return facade.contract_evolution(request, contract_id)
+
+    @app.get("/api/review/{review_id}/archive.zip")
+    def download_single_review_archive_zip(request: Request, review_id: str, archived: bool = False):
+        zip_bytes = facade.export_single_review_archive_zip(
+            request,
+            review_id,
+            archived=archived,
+            citation_map_path=citation_map_path,
+        )
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        return Response(
+            zip_bytes,
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": f'attachment; filename="contract-archive-{safe_id}.zip"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/library/risk-bundle.zip")
+    def download_library_risk_bundle_zip(request: Request, query: str = "", scenario: str = "", risk_level: str = ""):
+        zip_bytes = facade.export_library_risk_bundle_zip(
+            request,
+            query=query,
+            scenario=scenario,
+            risk_level=risk_level,
+        )
+        return Response(
+            zip_bytes,
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": 'attachment; filename="library-risk-bundle.zip"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
     if with_ui:
         from src.ui.workspace import build_workspace
         from src.ui.layout import register_font_assets
@@ -984,7 +1057,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         from src.ui.app import THEME
         pages = build_workspace(facade, include_human_review=True, human_review_store=human_review_store)
         for path, blocks in pages.items():
-            blocks.queue(default_concurrency_limit=1, max_size=4)
+            blocks.queue(default_concurrency_limit=4, max_size=32)
             app = gr.mount_gradio_app(app, blocks, path=path.rstrip("/"), server_name="127.0.0.1",
                 css=SHELL_CSS, theme=THEME, footer_links=[], show_error=False,
                 enable_monitoring=False, max_file_size=MAX_FILE_BYTES,
