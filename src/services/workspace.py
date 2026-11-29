@@ -171,7 +171,7 @@ class WorkspaceFacade:
         return {"deleted": True, "items": self._custom_rules_store().list_rules(principal)}
 
     def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None,
-               scenario_override="", stance="neutral", orchestration=""):
+               scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)  # Check ownership before running expensive rules.
@@ -180,6 +180,7 @@ class WorkspaceFacade:
                                           scenario_override=scenario_override,
                                           stance=stance, orchestration=orchestration,
                                           custom_rules=custom_rules,
+                                          rag_calibrate=bool(rag_calibrate),
                                           history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
         if on_progress:
@@ -187,7 +188,7 @@ class WorkspaceFacade:
         return result
 
     def review_bytes(self, request, data, filename, mode="rule_based", contract_id=None,
-                     scenario_override="", stance="neutral", orchestration=""):
+                     scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)
@@ -196,6 +197,7 @@ class WorkspaceFacade:
                                            scenario_override=scenario_override,
                                            stance=stance, orchestration=orchestration,
                                            custom_rules=custom_rules,
+                                           rag_calibrate=bool(rag_calibrate),
                                            history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
         return result
@@ -765,6 +767,99 @@ class WorkspaceFacade:
         if cached is None:
             raise StoreError(404, "executive_brief_not_found", "当前身份尚未生成管理层组合风控简报，请先点击生成。")
         return cached
+
+    def _negotiation_cache_map(self) -> dict[tuple[str, str, str], dict]:
+        with self._lock:
+            cache = getattr(self, "_negotiation_letters", None)
+            if cache is None:
+                cache = {}
+                self._negotiation_letters = cache
+            return cache
+
+    def generate_negotiation_letter(
+        self,
+        request,
+        review_id: str,
+        *,
+        stance: str = "neutral",
+        tone: str = "balanced",
+        counterparty_name: str = "",
+        selected_rewrite_indices=None,
+        drafted_clauses=None,
+    ) -> dict:
+        """基于当前身份有权限查看的审查结果生成对外谈判沟通函并隔离缓存。"""
+        principal = self.principal(request)
+        payload = self.get_review(request, review_id)
+        from src.agents.negotiation_letter_llm import generate_negotiation_letter, render_negotiation_letter_html
+        from src.services.llm_engine import LLMRuntimeConfig
+
+        cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
+        res = generate_negotiation_letter(
+            payload,
+            stance=stance or "neutral",
+            tone=tone or "balanced",
+            counterparty_name=counterparty_name or "",
+            selected_rewrite_indices=selected_rewrite_indices,
+            drafted_clauses=drafted_clauses,
+            config=cfg,
+        )
+        enriched = {**res, "review_id": review_id, "html": render_negotiation_letter_html(res)}
+        if res.get("status") == "success":
+            with self._lock:
+                self._negotiation_cache_map()[(principal.kind, principal.id, review_id)] = enriched
+        return enriched
+
+    def get_cached_negotiation_letter(self, request, review_id: str) -> dict:
+        """读取当前身份已缓存的谈判沟通函，越权或未生成返回 404。"""
+        self.get_review(request, review_id, flush_pending=False)
+        principal = self.principal(request)
+        with self._lock:
+            cached = self._negotiation_cache_map().get((principal.kind, principal.id, review_id))
+        if cached is None:
+            raise StoreError(404, "negotiation_letter_not_found", "尚未为本次审查生成对外谈判沟通函，请先点击生成。")
+        return cached
+
+    def library_ledger(self, request, *, query: str = "", scenario: str = "", risk_level: str = "") -> dict:
+        """提取当前身份未归档合同的最新核心商业要素结构化台账。"""
+        from src.agents.key_terms import extract_key_terms, render_key_terms_table_html
+
+        principal = self.principal(request)
+        lib = self.library(request, query=query, scenario=scenario)
+        reviews = self.repository.list_reviews(principal)
+        by_review_id = {
+            str(r.get("review_id") or ""): r
+            for r in reviews
+            if isinstance(r, dict) and r.get("review_id")
+        }
+        rows: list[dict] = []
+        clean_risk = str(risk_level or "").strip()
+        for contract in lib.get("items") or []:
+            rid = str(contract.get("latest_review_id") or "").strip()
+            if not rid:
+                continue
+            rev = by_review_id.get(rid)
+            if rev is None:
+                try:
+                    rev = self.get_review(request, rid, flush_pending=False)
+                except StoreError:
+                    continue
+            term_row = extract_key_terms(rev, contract_id=str(contract.get("id") or ""))
+            if clean_risk and not str(term_row.get("risk_level") or "").startswith(clean_risk):
+                continue
+            rows.append(term_row)
+        return {
+            "items": rows,
+            "count": len(rows),
+            "html": render_key_terms_table_html(rows, compact=False),
+            "compact_html": render_key_terms_table_html(rows, compact=True),
+        }
+
+    def export_library_ledger_csv(self, request, *, query: str = "", scenario: str = "", risk_level: str = "") -> bytes:
+        """导出带公式注入防护及 UTF-8 BOM 的合同核心要素 CSV 台账。"""
+        from src.agents.key_terms import build_library_ledger_csv
+
+        ledger = self.library_ledger(request, query=query, scenario=scenario, risk_level=risk_level)
+        return build_library_ledger_csv(ledger["items"])
 
     def overview(self, request):
         analytics = self.analytics(request)

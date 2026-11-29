@@ -1,0 +1,143 @@
+{
+  "task": "W85",
+  "title": "T-11 审查主链路接入与闭环评测、长合同分块并发深审与原文双层高亮、对外谈判沟通函及核心商业要素台账",
+  "base_commit": "1ad7b7c",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "protected_paths_untouched": [
+    "src/services/direction.py",
+    "src/services/llm.py",
+    "src/agents/compliance_checker.py",
+    "src/agents/obligation_candidates.py",
+    "src/persistence/models.py",
+    ".env",
+    "env.example",
+    "data/processed/**",
+    "data/indexes/**",
+    "docs/labels/**",
+    "data/eval/**"
+  ],
+  "pytest_regression": {
+    "command": ".venv\\Scripts\\python.exe -B -X faulthandler -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "before": {
+      "passed": 1677,
+      "subtests": 305,
+      "failed": 0
+    },
+    "after": {
+      "passed": 1684,
+      "subtests": 305,
+      "failed": 0,
+      "elapsed_seconds": 503.8
+    }
+  },
+  "gates": {
+    "w22_rule_gate": {
+      "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py --out docs/reports/evidence/W85/w22_rule_gate.json",
+      "exit_code": 0,
+      "status": "strict_admission PASS",
+      "in_scope_hits": 6,
+      "in_scope_misses": 0,
+      "in_scope_samples": 6,
+      "controls_fp": 0,
+      "controls_tn": 24,
+      "receipt": "docs/reports/evidence/W85/w22_rule_gate.json"
+    },
+    "w13_verify_numbers": {
+      "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "package_release_dry_run": {
+      "command": ".venv\\Scripts\\python.exe -B scripts/package_release.py --target all --dry-run",
+      "exit_code": 0,
+      "github": {"files": 5775, "size_mb": 880.7},
+      "school": {"files": 313, "size_mb": 35.4, "within_limit": true},
+      "defense": {"files": 313, "size_mb": 35.4, "within_limit": true}
+    }
+  },
+  "t11_e2e_eval": {
+    "receipt": "docs/reports/evidence/W85/t11_e2e_eval.json",
+    "indexed_laws_count": 420,
+    "regulations_count": 162,
+    "total_groups": 15,
+    "default_top1_alignment_precision": 0.3333,
+    "default_top1_mismatch_count": 10,
+    "calibrated_returned_groups": 12,
+    "calibrated_returned_top1_precision": 1.0,
+    "calibrated_top1_mismatch_count": 0,
+    "calibrated_regulations_hit_groups": 9,
+    "service_switch_passed": true
+  },
+  "live_acceptance": {
+    "receipt": "docs/reports/evidence/W85/live_acceptance.json",
+    "all_passed": true,
+    "elapsed_seconds": 83.15,
+    "temp_dir_cleaned": true,
+    "checks": {
+      "t11_upload_rag_calibrate": true,
+      "dual_layer_source_review": true,
+      "negotiation_letter_and_export": true,
+      "library_ledger_and_dashboard_digest": true
+    },
+    "screenshots": [
+      "docs/reports/evidence/W85/screenshots/03-review-dual-layer-w85.png",
+      "docs/reports/evidence/W85/screenshots/05-report-negotiation-w85.png",
+      "docs/reports/evidence/W85/screenshots/08-library-ledger-w85.png",
+      "docs/reports/evidence/W85/screenshots/01-dashboard-digest-w85.png"
+    ]
+  },
+  "files": {
+    "src/services/review.py": {
+      "bytes": 49176,
+      "sha256": "905a1974552c201595de957a85f98a9dc0d44d7da462b691d59452281e0406dc"
+    },
+    "src/agents/llm_specialists.py": {
+      "bytes": 54059,
+      "sha256": "f8582452e6170f742ae8a83af2c98f20a9e4f290a6f34c35a4815978cfb39161"
+    },
+    "src/agents/negotiation_letter_llm.py": {
+      "bytes": 22519,
+      "sha256": "7a0d7018870b15e697a92dad351bad37201249439b88c439d1ea6b7c0d1588e4"
+    },
+    "src/agents/key_terms.py": {
+      "bytes": 10003,
+      "sha256": "45935479a2b80b6df762f6ce4ef11d179cff8236e3964342ff16871d67bb9471"
+    },
+    "src/ui/advisory.py": {
+      "bytes": 19702,
+      "sha256": "051bfb6e1b57de98ce864513ad0ecfc101cf9996567050ea950f7166de286253"
+    },
+    "src/services/workspace.py": {
+      "bytes": 48337,
+      "sha256": "470b535c57dfbc25aebcbac1bf8c5d9e9b1949ba4c641ea6b9030819e955af69"
+    },
+    "src/api/workspace.py": {
+      "bytes": 44565,
+      "sha256": "de0fbd4b984cdba4c700b53d01df07c5bf54437e9ea57bde41cee4a843d74903"
+    },
+    "src/ui/workspace.py": {
+      "bytes": 153398,
+      "sha256": "da2e5bdabda4728c3399d1a7d562bf69190e542124840cf649450e72011840f3"
+    },
+    "src/ui/workbench.css": {
+      "bytes": 46294,
+      "sha256": "9fbe475372a3de91ef7ed9a883237199281e4f31e99c4f7012d061e4c00a6655"
+    },
+    "scripts/w85_t11_e2e_eval.py": {
+      "bytes": 9340,
+      "sha256": "f128bdb0164b686b4d9ec92d9c79099779120f36f6dbb0dd53f515e98300f745"
+    },
+    "scripts/w85_live_acceptance.py": {
+      "bytes": 24108,
+      "sha256": "9c6e4b54c413416820579c607727e8b2932c272a243b970a3e4c6a9e413ec602"
+    },
+    "tests/test_w85_t11_chunking_negotiation_ledger.py": {
+      "bytes": 22921,
+      "sha256": "f01a238b1c6d77e26d6cb7b1a874ed87f6bbcca6c26fb881ba5b354d68a4868c"
+    }
+  }
+}

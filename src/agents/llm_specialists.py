@@ -29,8 +29,99 @@ AGENT_LLM_DISCLAIMER = (
 )
 
 MAX_TEXT_BUDGET_CHARS = 18000
+MAX_CHUNKS = 4
 MAX_SEMANTIC_FINDINGS = 6
 MAX_REWRITES = 5
+
+
+def _partition_clauses_for_chunks(
+    normalized_items: list[dict[str, Any]],
+    *,
+    budget_chars: int = MAX_TEXT_BUDGET_CHARS,
+    max_chunks: int = MAX_CHUNKS,
+) -> list[list[dict[str, Any]]]:
+    """按原文顺序切分超长合同条款为多块（未超单块预算时仅返回单块以兼容既有调用数）。"""
+    total_chars = sum(len(str(item.get("text") or "")) for item in normalized_items)
+    if total_chars <= budget_chars or not normalized_items:
+        return [list(normalized_items)] if normalized_items else []
+
+    chunks: list[list[dict[str, Any]]] = []
+    current: list[dict[str, Any]] = []
+    used = 0
+    for item in normalized_items:
+        orig_text = str(item.get("text") or "")
+        entry_len = len(orig_text)
+        if current and used + entry_len > budget_chars:
+            chunks.append(current)
+            if len(chunks) >= max_chunks:
+                break
+            current = []
+            used = 0
+        remaining = max(0, budget_chars - used)
+        if entry_len <= remaining:
+            current.append(item)
+            used += entry_len
+        elif remaining >= 80 or not current:
+            current.append({**item, "text": orig_text[:max(remaining, 80)]})
+            used += min(entry_len, max(remaining, 80))
+            chunks.append(current)
+            current = []
+            used = 0
+            if len(chunks) >= max_chunks:
+                break
+    if current and len(chunks) < max_chunks:
+        chunks.append(current)
+    return chunks
+
+
+def _merge_chunk_semantic_findings(
+    chunk_lists: list[list[dict[str, Any]]],
+    *,
+    limit: int = MAX_SEMANTIC_FINDINGS * 2,
+) -> list[dict[str, Any]]:
+    """合并多分块语义风险并按风险等级排序去重。"""
+    rank = {"高": 0, "中": 1, "低": 2}
+    merged: list[dict[str, Any]] = []
+    seen: set[tuple[Any, str]] = set()
+    for rows in chunk_lists:
+        for item in rows:
+            if not isinstance(item, dict):
+                continue
+            key = (item.get("clause_index"), re.sub(r"\s+", "", str(item.get("evidence") or ""))[:40])
+            if key in seen:
+                continue
+            seen.add(key)
+            merged.append(item)
+    merged.sort(key=lambda r: (rank.get(str(r.get("risk_level") or "中"), 1), int(r.get("clause_index") or 0)))
+    return merged[:limit]
+
+
+def _aggregate_sem_responses(responses: list[dict[str, Any]]) -> dict[str, Any]:
+    """将多个分块的语义深审响应聚合成统一的 llm_semantic_risk 记录。"""
+    if len(responses) == 1:
+        return responses[0]
+    ok_resps = [r for r in responses if r.get("ok")]
+    prompt_vals = [r["usage"]["prompt_tokens"] for r in responses if isinstance(r.get("usage"), dict) and isinstance(r["usage"].get("prompt_tokens"), int)]
+    comp_vals = [r["usage"]["completion_tokens"] for r in responses if isinstance(r.get("usage"), dict) and isinstance(r["usage"].get("completion_tokens"), int)]
+    tot_vals = [r["usage"]["total_tokens"] for r in responses if isinstance(r.get("usage"), dict) and isinstance(r["usage"].get("total_tokens"), int)]
+    last_err = next((r for r in responses if not r.get("ok")), {})
+    return {
+        "ok": bool(ok_resps),
+        "data": None,
+        "model": next((r.get("model") for r in ok_resps if r.get("model")), None),
+        "usage": {
+            "prompt_tokens": sum(prompt_vals) if prompt_vals else None,
+            "completion_tokens": sum(comp_vals) if comp_vals else None,
+            "total_tokens": sum(tot_vals) if tot_vals else None,
+        },
+        "elapsed_seconds": round(max((float(r.get("elapsed_seconds") or 0.0) for r in responses), default=0.0), 6),
+        "provider_response_calls": sum(int(r.get("provider_response_calls") or 0) for r in responses),
+        "external_requests": sum(int(r.get("external_requests") or 0) for r in responses),
+        "chunk_count": len(responses),
+        "chunk_success_count": len(ok_resps),
+        "error_code": None if ok_resps else last_err.get("error_code"),
+        "error_detail": None if ok_resps else last_err.get("error_detail"),
+    }
 
 _ALLOWED_CLAUSE_TYPES = {
     "法律适用",
@@ -254,6 +345,8 @@ def prepare_llm_review_context(
 
     selected.sort(key=lambda entry: entry["clause_index"])
     omitted_indices = [item["clause_index"] for item in normalized_items if item["clause_index"] not in selected_indices]
+    chunks = _partition_clauses_for_chunks(normalized_items, budget_chars=budget_chars, max_chunks=MAX_CHUNKS)
+    covered_indices = {c["clause_index"] for chunk in chunks for c in chunk}
 
     full_text = ""
     for container in (displayed_result, raw_result):
@@ -265,15 +358,23 @@ def prepare_llm_review_context(
         "total_clauses": len(normalized_items),
         "provided_clauses": len(selected),
         "provided_clause_indices": [item["clause_index"] for item in selected],
+        "covered_clauses": len(covered_indices),
         "omitted_clause_indices": omitted_indices,
         "truncated_clause_indices": sorted(set(truncated_indices)),
         "total_clause_characters": sum(len(item["text"]) for item in normalized_items),
         "provided_clause_characters": used_chars,
         "budget_characters": budget_chars,
-        "meaning": "优先提供规则命中条与前序核心条款，正文预算上限 18000 字符；超出预算条款未纳入本次模型输入。",
+        "chunked": len(chunks) > 1,
+        "chunk_count": len(chunks),
+        "meaning": (
+            f"已启用长合同分块并发深审（共 {len(chunks)} 块覆盖 {len(covered_indices)}/{len(normalized_items)} 条）。"
+            if len(chunks) > 1
+            else "优先提供规则命中条与前序核心条款，正文预算上限 18000 字符；超出预算条款未纳入本次模型输入。"
+        ),
     }
     return {
         "clauses": selected,
+        "chunks": chunks,
         "coverage": coverage,
         "valid_record_ids": valid_record_ids,
         "clause_text_map": clause_text_map,
@@ -709,17 +810,36 @@ async def _execute_multi_agent_async(
                 "error_detail": str(exc),
             }
 
-    sem_resp, red_resp = await asyncio.gather(
-        _call_safe(SEMANTIC_RISK_SYSTEM_PROMPT, semantic_payload),
-        _call_safe(STANCE_REDLINE_SYSTEM_PROMPT, redline_payload),
-    )
+    chunks = context.get("chunks") or ([clauses] if clauses else [])
+    if len(chunks) > 1:
+        chunk_resps = await asyncio.gather(
+            *(
+                _call_safe(
+                    SEMANTIC_RISK_SYSTEM_PROMPT,
+                    {**semantic_payload, "clauses": chunk, "chunk_index": idx + 1, "chunk_count": len(chunks)},
+                )
+                for idx, chunk in enumerate(chunks)
+            ),
+            return_exceptions=False,
+        )
+        red_resp = await _call_safe(STANCE_REDLINE_SYSTEM_PROMPT, redline_payload)
+        sem_resp = _aggregate_sem_responses(list(chunk_resps))
+        raw_semantic = _merge_chunk_semantic_findings(
+            [_normalize_semantic_findings(r.get("data")) for r in chunk_resps if r.get("ok")],
+            limit=MAX_SEMANTIC_FINDINGS * 2,
+        )
+    else:
+        sem_resp, red_resp = await asyncio.gather(
+            _call_safe(SEMANTIC_RISK_SYSTEM_PROMPT, semantic_payload),
+            _call_safe(STANCE_REDLINE_SYSTEM_PROMPT, redline_payload),
+        )
+        raw_semantic = _normalize_semantic_findings(sem_resp.get("data")) if sem_resp.get("ok") else []
 
     agents: dict[str, dict[str, Any]] = {
         "llm_semantic_risk": _agent_meta(sem_resp),
         "llm_stance_redline": _agent_meta(red_resp),
     }
 
-    raw_semantic = _normalize_semantic_findings(sem_resp.get("data")) if sem_resp.get("ok") else []
     raw_rewrites = _normalize_rewrites(red_resp.get("data")) if red_resp.get("ok") else []
 
     experts_ok = sum(1 for item in (sem_resp, red_resp) if item.get("ok"))
@@ -909,8 +1029,9 @@ def run_llm_multi_agent_pipeline(
                 "fallback_reason": "未提取到可审查条款，未发起大模型多 Agent 请求。",
             }
 
-        if effective_config.max_calls_per_review < 2:
-            effective_config = replace(effective_config, max_calls_per_review=2)
+        min_calls = max(2, len(context.get("chunks") or []) + 2)
+        if effective_config.max_calls_per_review < min_calls:
+            effective_config = replace(effective_config, max_calls_per_review=min_calls)
             effective_client = LLMJsonClient(effective_config, transport=effective_client.transport)
 
         return run_coro_safely(

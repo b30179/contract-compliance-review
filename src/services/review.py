@@ -367,7 +367,8 @@ class ReviewService:
 
     def review_path(self, path: str | Path, mode: str = "auto", on_progress: Callable[[str], None] | None = None,
                     scenario_override: str = "", stance: str = "neutral", orchestration: str = "",
-                    custom_rules: list[dict] | None = None, *, history_lookup=None) -> dict:
+                    custom_rules: list[dict] | None = None, *, rag_calibrate: bool = False,
+                    history_lookup=None) -> dict:
         path = Path(path).resolve()
         if not path.is_relative_to(self.root) or not path.is_file():
             raise ReviewError(422, "invalid_upload_path", "上传文件必须存在于项目的受控目录。")
@@ -380,11 +381,15 @@ class ReviewService:
         return self.review_bytes(data, path.name, mode=mode, on_progress=on_progress,
                                  scenario_override=scenario_override, stance=stance,
                                  orchestration=orchestration, custom_rules=custom_rules,
-                                 history_lookup=history_lookup)
+                                 rag_calibrate=rag_calibrate, history_lookup=history_lookup)
 
     def _run_rules(self, state: dict, emit: Callable[[str], None]) -> dict:
+        from contextlib import nullcontext
+        from src.rag.index import ranking_policy
+
         result = copy.deepcopy(state)
-        with prepared_snapshot(self._index_manifest, self.laws_path, self.index_path):
+        policy_cm = ranking_policy("topic_calibrated") if state.get("rag_calibrate") else nullcontext()
+        with prepared_snapshot(self._index_manifest, self.laws_path, self.index_path), policy_cm:
             orchestration = state.get("orchestration")
             if orchestration in {"parallel", "multi_specialist"}:
                 graph = build_graph("rule_based", orchestration=orchestration)
@@ -416,8 +421,9 @@ class ReviewService:
     def review_bytes(self, data: bytes, filename: str, mode: str = "auto",
                      on_progress: Callable[[str], None] | None = None,
                      scenario_override: str = "", stance: str = "neutral", orchestration: str = "",
-                     custom_rules: list[dict] | None = None, *, allow_ocr=True,
-                     package_role=None, role_inferred=False, _review_id=None, history_lookup=None) -> dict:
+                     custom_rules: list[dict] | None = None, *, rag_calibrate: bool = False,
+                     allow_ocr=True, package_role=None, role_inferred=False,
+                     _review_id=None, history_lookup=None) -> dict:
         started = time.perf_counter()
         measured_started = time.monotonic()
         if mode not in {"auto", "rule_based"}:
@@ -479,7 +485,8 @@ class ReviewService:
                 state["title"] = Path(name).stem
             state.update(mode="rule_based", orchestration=orchestration_plan, review_date=ready["as_of"], laws_path=str(self.laws_path),
                          rag_index_path=str(self.index_path), top_k=3, events=[], errors=[], timings=[],
-                         scenario_override=str(scenario_override or ""), stance=normalized_stance)
+                         scenario_override=str(scenario_override or ""), stance=normalized_stance,
+                         rag_calibrate=bool(rag_calibrate))
             emit("合同正文读取完成")
             # Bound retrieval work before entering the unchanged W2 graph.
             # This is a structural preflight; W2 performs its own extraction again.
@@ -664,7 +671,9 @@ class ReviewService:
                        "rule_result": raw_result, "display_rule_result": displayed, "template_blank": template_blank,
                        "assessment_status": "attachment_context_only" if context_only else "skipped_template_blank" if blank_input else
                                             "completed" if displayed.get("report_result", {}).get("status") == "success" else "incomplete",
-                      "candidate_filter": candidate_filter, "llm_result": advice,
+                      "candidate_filter": candidate_filter,
+                      "rag_policy": "topic_calibrated" if rag_calibrate else "default",
+                      "llm_result": advice,
                       "llm_multi_agent": llm_multi_agent,
                       "obligation_candidates": review_obligation_candidates(raw_result),
                       "report_markdown": markdown, "progress": progress}

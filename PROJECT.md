@@ -1,8 +1,8 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，`d0e9413` 包含 W83（方向层异构多模型交叉仲裁 LLM-as-a-Judge 参考基准与系统实测评测，诚实保留 `human_accuracy=null`）；本轮 W84（RAG 主题门控重排与消融 T-11、空白填补与缺失起草导出定稿 `.docx`、行业红线包与 JSON 导入导出、管理层多合同组合风控简报）核验后本地提交入库。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
-> 采集口径：**2026-11-29 实测（W84 `1677 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
+> git：分支 `main`，`1ad7b7c` 包含 W84（RAG 主题门控重排与消融 T-11、行业红线包、空白填补与缺失起草导出定稿 `.docx`、管理层简报）；本轮 W85（`T-11` 接入主审查链路与端到端闭环评测、长合同分块并发深审与原文双层高亮、对外谈判沟通函与核心商业要素台账 CSV 导出）核验后本地提交入库。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
+> 采集口径：**2026-11-29 实测（W85 `1684 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
 ---
@@ -71,13 +71,13 @@
 
 ### 3.2 `tests/` —— 单元与集成回归
 
-- **166 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
+- **167 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
 - 统一回归命令（必须用仓库 venv）：
   ```powershell
   .venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
   ```
   出处：仓库根 `README.md` L52；`docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md` L15（并注明「系统 python 缺 grandalf 会假失败」）。
-- 组合回归最新收口为 **1677 passed / 305 subtests / 0 failed**（[W84 收据](docs/reports/evidence/W84/verification.json)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
+- 组合回归最新收口为 **1684 passed / 305 subtests / 0 failed**（[W85 收据](docs/reports/evidence/W85/verification.json)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
 
 ### 3.3 `scripts/` —— 复现、采集、评测与隔离验收
 

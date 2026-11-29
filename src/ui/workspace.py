@@ -738,6 +738,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 gr.Markdown("## 履约与通知")
                 reminders = gr.HTML(elem_id="dashboard-reminders", elem_classes="od-html")
                 gr.HTML('<a class="btn btn-secondary" href="/ui/09-obligation/">查看履约提醒</a>', elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0):
+                gr.Markdown("## 核心商业要素摘要（最近合同）")
+                key_terms_panel = gr.HTML(pending(), elem_id="dashboard-key-terms", elem_classes="od-html")
             with gr.Accordion("数字来源与统计口径", open=False):
                 source = gr.JSON(value={})
 
@@ -753,8 +756,17 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         + '</span> · 站内通知：<span class="numeric">' + text(m.get("notification_count"))
                         + '</span>。无到期日期时不推断临期状态。</p>', data)
 
+            def load_dashboard_key_terms(request: gr.Request):
+                try:
+                    ledger = _invoke(facade, "library_ledger", request)
+                except gr.Error:
+                    return notice("暂未读取到核心商业要素摘要。")
+                return ledger.get("compact_html") or notice("暂无已审查合同核心要素。")
+
             page.load(load_dashboard, None, [status, metrics, contracts, reminders, source], api_name=False)
             refresh.click(load_dashboard, None, [status, metrics, contracts, reminders, source], api_name=False)
+            page.load(load_dashboard_key_terms, None, key_terms_panel, api_name=False)
+            refresh.click(load_dashboard_key_terms, None, key_terms_panel, api_name=False)
     pages[PAGE_PATHS["dashboard"]] = page
 
     with _blocks("上传审查") as page:
@@ -792,6 +804,12 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         choices=[("多专家并发协同（推荐）", "multi_specialist"), ("顺序基线", "sequential")],
                         info="多专家并发协同将并行调度条款抽取、场景路由、完备性与立场分析并交叉仲裁。",
                         elem_id="workspace-review-orchestration")
+                    rag_calibrate = gr.Checkbox(
+                        label="启用 RAG 主题门控重排与司法解释补强（T-11）",
+                        value=False,
+                        info="按条款法律主题过滤跨主题错配条文并补充司法解释候选；不改变规则引擎默认判定。",
+                        elem_id="workspace-rag-calibrate",
+                    )
                     with gr.Row(elem_classes="od-compact-actions"):
                         start = gr.Button("解析并开始审查", variant="primary", size="md", scale=0, elem_id="workspace-review-submit")
                     output = gr.HTML(notice("尚未开始。"), elem_id="workspace-review-result", elem_classes="od-html",
@@ -910,12 +928,14 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 return database_notice(data), gr.Dropdown(choices=library_choices(data), value=None)
 
             def submit_upload(path, selected_mode, selected_contract, request: gr.Request,
-                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="multi_specialist"):
+                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="multi_specialist",
+                              selected_rag_calibrate=False):
                 if not path:
                     raise gr.Error("请先选择合同文件。")
                 overrides = {"scenario_override": selected_scenario} if selected_scenario not in (None, "auto") else {}
                 result = _invoke(facade, "upload", request, path, mode=selected_mode, contract_id=selected_contract or None,
-                                 stance=selected_stance or "neutral", orchestration=selected_orchestration or "", **overrides)
+                                 stance=selected_stance or "neutral", orchestration=selected_orchestration or "",
+                                 rag_calibrate=bool(selected_rag_calibrate), **overrides)
                 rule = result.get("rule_result") or {}
                 rid = result["review_id"]
                 scenario_text = "本次审查场景：" + str(rule.get("scenario") or "未确定")
@@ -948,8 +968,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             rule_export_btn.click(export_custom_rules_ui, None, [rule_json_box, rule_io_status], api_name=False)
             rule_import_btn.click(import_custom_rules_ui, rule_json_box, [rule_list_html, rule_delete_select, rule_io_status], api_name=False)
             rule_delete_btn.click(remove_custom_rule_ui, rule_delete_select, [rule_list_html, rule_delete_select], api_name=False)
-            start.click(submit_upload, [upload, mode, contract_id, scenario, stance, orchestration], [output, preview],
-                        api_name=False, concurrency_limit=1)
+            start.click(submit_upload, [upload, mode, contract_id, scenario, stance, orchestration, rag_calibrate],
+                        [output, preview], api_name=False, concurrency_limit=1)
             from src.ui.batch_review import mount_batch_review
             mount_batch_review()
     pages[PAGE_PATHS["upload"]] = page
@@ -970,6 +990,11 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 with gr.Column(elem_classes="od-panel", min_width=0):
                     gr.Markdown("## 规则风险信号\n未命中不等于无风险，候选法规不等于法律适用结论。")
                     findings = gr.HTML(pending(), elem_id="review-current-findings", elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0):
+                from src.ui.advisory import render_source_risk_overlay_html
+
+                gr.Markdown("## 规则与大模型语义风险双层协同定位\n按条款并列展示规则命中与语义深审发现，点击按钮可直接标黄定位原文或跳转报告页追问／复核。")
+                dual_layer_panel = gr.HTML(pending(), elem_id="review-dual-layer-signals", elem_classes="od-html")
             with gr.Accordion("本次实际返回边界", open=False):
                 raw = gr.JSON(value={})
 
@@ -1000,8 +1025,17 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         table(["等级", "条款数"], view.risk_rows, kind="risk", risk_column=0,
                               message="暂无可显示的条款级规则信号分布。"), rule)
 
+            def load_dual_layer(request: gr.Request):
+                try:
+                    current = _current(facade, request)
+                except gr.Error:
+                    return render_source_risk_overlay_html(None)
+                return render_source_risk_overlay_html(current)
+
             page.load(load_review, None, [document, state, findings, raw], api_name=False)
             refresh.click(load_review, None, [document, state, findings, raw], api_name=False)
+            page.load(load_dual_layer, None, dual_layer_panel, api_name=False)
+            refresh.click(load_dual_layer, None, dual_layer_panel, api_name=False)
             from src.ui.obligation_candidates import mount_candidates
             mount_candidates(page, facade, _current, _invoke, refresh)
     pages[PAGE_PATHS["review"]] = page
@@ -1175,6 +1209,39 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         draft_result = gr.HTML(render_clause_draft_html({}), elem_id="draft-result", elem_classes="od-html")
                         draft_download = gr.HTML("", elem_id="draft-download", elem_classes="od-html",
                             js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
+                with gr.Tab("谈判沟通函", id="negotiation"):
+                    with gr.Column(elem_classes="od-panel", min_width=0):
+                        from src.agents.negotiation_letter_llm import TONE_LABELS, render_negotiation_letter_html
+
+                        gr.Markdown("## 对外谈判沟通函与分级修改说明\n基于当前合同审查改写与退让底线（`fallback_compromise`），按 P0 红线必改 / P1 可协商平衡 / P2 建议补充三级整理可直接发送给对方的沟通函件，支持导出 Markdown 与 Word。")
+                        with gr.Row(elem_classes="od-grid-3"):
+                            neg_stance = gr.Dropdown(
+                                label="我方谈判立场",
+                                choices=[("中立审校", "neutral"), ("我方为甲方", "party_a"), ("我方为乙方", "party_b")],
+                                value="neutral",
+                                elem_id="neg-stance",
+                            )
+                            neg_tone = gr.Dropdown(
+                                label="沟通函语气",
+                                choices=[(label, key) for key, label in TONE_LABELS.items()],
+                                value="balanced",
+                                elem_id="neg-tone",
+                            )
+                            neg_counterparty = gr.Textbox(
+                                label="对方称呼（可选）",
+                                placeholder="例如：贵司商务与法务团队",
+                                elem_id="neg-counterparty",
+                            )
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            neg_generate_btn = gr.Button("生成对外谈判沟通函（大模型）", variant="primary", size="md", scale=0, elem_id="neg-generate-btn")
+                        neg_result = gr.HTML(render_negotiation_letter_html({}), elem_id="neg-result", elem_classes="od-html")
+                        neg_email_copy = gr.Textbox(
+                            label="完整沟通函邮件草稿（可直接全选复制发送）",
+                            lines=8,
+                            interactive=False,
+                            elem_id="neg-email-copy",
+                        )
+                        neg_download = gr.HTML("", elem_id="neg-download", elem_classes="od-html")
                 with gr.Tab('方向标注', id='direction'):
                     with gr.Column(elem_classes='od-panel'):
                         gr.Markdown('## 候选条文方向标注\n从当前审查的已有候选读取三字段；暂无可靠依据时显示“不确定”，请人工核对。')
@@ -1197,7 +1264,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             def load_report(request: gr.Request):
                 requested_tab = request.query_params.get("tab")
-                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions", "qa", "drafting"} else "signals"
+                selected_tab = requested_tab if requested_tab in {"finding-review", "suggestions", "qa", "drafting", "negotiation"} else "signals"
                 tabs_update = gr.Tabs(selected=selected_tab)
                 try:
                     result = _current(facade, request)
@@ -1325,12 +1392,17 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     current_res = None
                 clauses = ((current_res or {}).get("rule_result") or {}).get("clauses") or []
                 choices = [("整份合同（不限具体条款）", "__all__")]
+                valid_values = {"__all__"}
                 for idx, c in enumerate(clauses):
                     if not isinstance(c, dict):
                         continue
                     snippet = str(c.get("text") or "").strip().replace("\n", " ")[:24]
-                    choices.append((f"第 {idx + 1} 条 · {c.get('category') or '条款'}：{snippet}", str(idx)))
-                return gr.Dropdown(choices=choices, value="__all__"), [], render_contract_qa_html([])
+                    val = str(idx)
+                    choices.append((f"第 {idx + 1} 条 · {c.get('category') or '条款'}：{snippet}", val))
+                    valid_values.add(val)
+                req_clause = str((getattr(request, "query_params", {}) or {}).get("clause") or "").strip()
+                selected_val = req_clause if req_clause in valid_values else "__all__"
+                return gr.Dropdown(choices=choices, value=selected_val), [], render_contract_qa_html([])
 
             def run_qa_turn(selected_review, clause_val, stance_val, question_txt, history, request: gr.Request):
                 clean_q = str(question_txt or "").strip()
@@ -1467,6 +1539,70 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 export_completed_docx_ui,
                 [review_id, rewrite_selector, draft_blank_fills, draft_state],
                 draft_download,
+                api_name=False,
+            )
+
+            def _negotiation_download_links(selected_review: str) -> str:
+                prefix = "/api/review/" + quote(str(selected_review), safe="")
+                return ('<div class="od-actions">'
+                        + protected_link(prefix + "/negotiation-letter.md", "下载谈判函 Markdown")
+                        + protected_link(prefix + "/negotiation-letter.docx", "下载谈判函 Word（.docx）")
+                        + '</div>')
+
+            def load_negotiation_letter_ui(request: gr.Request):
+                try:
+                    current_res = _current(facade, request)
+                except gr.Error:
+                    current_res = None
+                rid = str((current_res or {}).get("review_id") or "")
+                if not rid:
+                    return render_negotiation_letter_html({}), "", ""
+                try:
+                    cached = _invoke(facade, "get_cached_negotiation_letter", request, rid)
+                except gr.Error:
+                    return render_negotiation_letter_html({}), "", ""
+                return (
+                    cached.get("html") or render_negotiation_letter_html(cached),
+                    str(cached.get("full_email_text") or ""),
+                    _negotiation_download_links(rid),
+                )
+
+            def run_generate_negotiation_letter(
+                selected_review,
+                stance_val,
+                tone_val,
+                counterparty_val,
+                selected_rewrites,
+                drafts_list,
+                request: gr.Request,
+            ):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法生成对外谈判沟通函。")
+                picked = [int(x) for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                res = _invoke(
+                    facade,
+                    "generate_negotiation_letter",
+                    request,
+                    selected_review,
+                    stance=stance_val or "neutral",
+                    tone=tone_val or "balanced",
+                    counterparty_name=counterparty_val or "",
+                    selected_rewrite_indices=picked if selected_rewrites is not None else None,
+                    drafted_clauses=drafts_list if isinstance(drafts_list, list) else None,
+                )
+                links = _negotiation_download_links(selected_review) if res.get("status") == "success" else ""
+                return (
+                    res.get("html") or render_negotiation_letter_html(res),
+                    str(res.get("full_email_text") or ""),
+                    links,
+                )
+
+            page.load(load_negotiation_letter_ui, None, [neg_result, neg_email_copy, neg_download], api_name=False)
+            refresh.click(load_negotiation_letter_ui, None, [neg_result, neg_email_copy, neg_download], api_name=False)
+            neg_generate_btn.click(
+                run_generate_negotiation_letter,
+                [review_id, neg_stance, neg_tone, neg_counterparty, rewrite_selector, draft_state],
+                [neg_result, neg_email_copy, neg_download],
                 api_name=False,
             )
     pages[PAGE_PATHS["report"]] = page
@@ -1697,6 +1833,18 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                             with gr.Row(elem_classes="od-compact-actions"):
                                 claim = gr.Button("认领当前匿名记录", variant="primary", interactive=False, size="md", scale=0, elem_id="library-claim")
                         claim_result = gr.HTML(elem_id="library-claim-result", elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0, elem_id="library-ledger-section"):
+                gr.Markdown("## 合同核心商业要素结构化台账\n自动汇总当前身份在库未归档合同的签约双方、合同金额、履行期限、付款节点、质保与争议管辖机构，并支持导出带公式注入防护的 UTF-8 CSV。")
+                with gr.Row(elem_classes="od-form-toolbar"):
+                    ledger_risk = gr.Dropdown(
+                        label="按风险等级筛选",
+                        choices=[("全部等级", ""), ("高风险", "高"), ("中风险", "中"), ("低风险", "低"), ("未判定/模板空白", "未")],
+                        value="",
+                        elem_id="ledger-risk-filter",
+                    )
+                    ledger_refresh = gr.Button("刷新要素台账", size="md", scale=0, elem_id="ledger-refresh-btn")
+                ledger_table = gr.HTML(pending(), elem_id="ledger-table", elem_classes="od-html")
+                ledger_export_links = gr.HTML("", elem_id="ledger-export-links", elem_classes="od-html")
 
             def load_library(request: gr.Request):
                 tab = request.query_params.get("tab")
@@ -1832,6 +1980,31 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                  api_name=False)
             export.click(export_contract, [selected, confirm_export], operation, api_name=False)
             claim.click(claim_records, [claim_confirm, *filters], [claim_result, claim_confirm, *outputs], api_name=False)
+
+            def load_ledger_ui(q="", selected_scenario="", risk_val="", request: gr.Request = None):
+                try:
+                    data = _invoke(
+                        facade,
+                        "library_ledger",
+                        request,
+                        query=q or "",
+                        scenario=selected_scenario or "",
+                        risk_level=risk_val or "",
+                    )
+                except gr.Error as error:
+                    return notice("台账暂不可读：" + error.message), ""
+                qs = urlencode({k: v for k, v in (("query", q or ""), ("scenario", selected_scenario or ""), ("risk_level", risk_val or "")) if v})
+                csv_url = "/api/library/ledger.csv" + (("?" + qs) if qs else "")
+                links = '<div class="od-actions">' + protected_link(csv_url, "导出核心要素台账 CSV（UTF-8）") + '</div>'
+                return data.get("html") or notice("暂无已审查合同核心要素记录。"), links
+
+            gr.on(
+                [page.load, ledger_refresh.click, ledger_risk.change],
+                load_ledger_ui,
+                [query, scenario, ledger_risk],
+                [ledger_table, ledger_export_links],
+                api_name=False,
+            )
     pages[PAGE_PATHS["auth-library"]] = page
 
     with _blocks("合同履约提醒") as page:

@@ -296,13 +296,15 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.post("/api/review")
     def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form(""),
-               scenario: str = Form(""), stance: str = Form("neutral"), orchestration: str = Form("")):
+               scenario: str = Form(""), stance: str = Form("neutral"), orchestration: str = Form(""),
+               rag_calibrate: bool = Form(False)):
         try:
             data = file.file.read(MAX_FILE_BYTES + 1)
             if len(data) > MAX_FILE_BYTES:
                 raise StoreError(413, "file_too_large", "文件超过5 MiB上限。")
             result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None,
-                                         scenario_override=scenario, stance=stance, orchestration=orchestration)
+                                         scenario_override=scenario, stance=stance, orchestration=orchestration,
+                                         rag_calibrate=rag_calibrate)
             meta = facade.persistence_metrics.get(result["review_id"], {})
             # Persistence is mutable operational metadata, outside the immutable review snapshot.
             response = JSONResponse(jsonable_encoder(result))
@@ -769,6 +771,78 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             headers={
                 "Content-Disposition": f'attachment; filename="{name}"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.post("/api/review/{review_id}/negotiation-letter")
+    def create_negotiation_letter(request: Request, review_id: str, payload: dict | None = None):
+        if payload is not None and not isinstance(payload, dict):
+            raise StoreError(422, "invalid_negotiation_input", "请提交有效的 JSON 谈判函参数。")
+        body = payload or {}
+        selected_rewrites = body.get("selected_rewrites")
+        if selected_rewrites is not None and not isinstance(selected_rewrites, list):
+            raise StoreError(422, "invalid_negotiation_input", "selected_rewrites 必须是列表。")
+        drafted_clauses = body.get("drafted_clauses")
+        if drafted_clauses is not None and not isinstance(drafted_clauses, list):
+            raise StoreError(422, "invalid_negotiation_input", "drafted_clauses 必须是列表。")
+        return facade.generate_negotiation_letter(
+            request,
+            review_id,
+            stance=str(body.get("stance") or "neutral").strip() or "neutral",
+            tone=str(body.get("tone") or "balanced").strip() or "balanced",
+            counterparty_name=str(body.get("counterparty_name") or "").strip(),
+            selected_rewrite_indices=selected_rewrites,
+            drafted_clauses=drafted_clauses,
+        )
+
+    @app.get("/api/review/{review_id}/negotiation-letter.md")
+    def download_negotiation_letter_md(request: Request, review_id: str):
+        letter = facade.get_cached_negotiation_letter(request, review_id)
+        from src.agents.negotiation_letter_llm import render_negotiation_letter_markdown
+
+        md_text = render_negotiation_letter_markdown(letter)
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        return Response(
+            md_text,
+            media_type="text/markdown; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="negotiation-{safe_id}.md"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/review/{review_id}/negotiation-letter.docx")
+    def download_negotiation_letter_docx(request: Request, review_id: str):
+        letter = facade.get_cached_negotiation_letter(request, review_id)
+        from src.agents.negotiation_letter_llm import build_negotiation_letter_docx
+
+        docx_bytes = build_negotiation_letter_docx(letter)
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        return Response(
+            docx_bytes,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="negotiation-{safe_id}.docx"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/library/ledger")
+    def get_library_ledger(request: Request, query: str = "", scenario: str = "", risk_level: str = ""):
+        return facade.library_ledger(request, query=query, scenario=scenario, risk_level=risk_level)
+
+    @app.get("/api/library/ledger.csv")
+    def download_library_ledger_csv(request: Request, query: str = "", scenario: str = "", risk_level: str = ""):
+        csv_bytes = facade.export_library_ledger_csv(request, query=query, scenario=scenario, risk_level=risk_level)
+        return Response(
+            csv_bytes,
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="contract-key-terms-ledger.csv"',
                 "X-Content-Type-Options": "nosniff",
                 "Cache-Control": "private, no-store",
             },

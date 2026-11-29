@@ -1,0 +1,365 @@
+{
+  "task": "W85-T11-E2E-Eval",
+  "seeded_laws_count": 420,
+  "indexed_laws_count": 420,
+  "regulations_count": 162,
+  "total_groups": 15,
+  "default_search": {
+    "top1_aligned_count": 5,
+    "top1_mismatch_count": 10,
+    "top1_alignment_precision": 0.3333
+  },
+  "calibrated_search": {
+    "returned_groups": 12,
+    "top1_aligned_count": 12,
+    "top1_mismatch_count": 0,
+    "returned_top1_precision": 1.0,
+    "regulations_hit_groups": 9
+  },
+  "service_switch_check": {
+    "default_rag_policy": "default",
+    "calibrated_rag_policy": "topic_calibrated",
+    "passed": true
+  },
+  "groups": [
+    {
+      "sample_ids": [
+        "C-01"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1978",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": "yuki-regulation:857e085fe6033f89e8aec53e2f7e64ec",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "source": "regulations",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6885
+      }
+    },
+    {
+      "sample_ids": [
+        "C-02"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1958",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "aligned",
+        "alignment_score": 0.775
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1958",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1958,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.775
+      }
+    },
+    {
+      "sample_ids": [
+        "C-03"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1957",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.0771
+      },
+      "calibrated_top1": {
+        "record_id": null,
+        "law_title": null,
+        "source": null,
+        "alignment_status": "filtered_empty",
+        "alignment_score": 0.0
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-000-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1954",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.0563
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1959",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1959,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.5725
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-001-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1953",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6318
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1953",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1953,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.6318
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-002-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1954",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6143
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1954",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1954,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.6143
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-003-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1990",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1985",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1985,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.475
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-004-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1957",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": "yuki-regulation:857e085fe6033f89e8aec53e2f7e64ec",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "source": "regulations",
+        "alignment_status": "aligned",
+        "alignment_score": 0.4961
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-005-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:2000",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1959",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1959,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.57
+      }
+    },
+    {
+      "sample_ids": [
+        "A-caixin-006-00"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1988",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6357
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:1988",
+        "law_title": "中华人民共和国保险法",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 1988,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.6357
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-01",
+        "D-001"
+      ],
+      "default_top1": {
+        "record_id": "china-law:2076",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": "yuki-regulation:82b7a98067876dc643dfa49a3af5cf9c",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "source": "regulations",
+        "alignment_status": "aligned",
+        "alignment_score": 0.6063
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-02",
+        "D-002"
+      ],
+      "default_top1": {
+        "record_id": "china-law:1958",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "aligned",
+        "alignment_score": 0.4875
+      },
+      "calibrated_top1": {
+        "record_id": "yuki-regulation:82b7a98067876dc643dfa49a3af5cf9c",
+        "law_title": "最高人民法院关于适用《中华人民共和国保险法》若干问题的解释（二）",
+        "source": "regulations",
+        "alignment_status": "aligned",
+        "alignment_score": 1.0
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-03",
+        "D-003"
+      ],
+      "default_top1": {
+        "record_id": "china-law:2002",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.1212
+      },
+      "calibrated_top1": {
+        "record_id": "china-law:13074",
+        "law_title": "中华人民共和国民法典",
+        "source": {
+          "dataset": "china-law-mcp",
+          "license": "MIT",
+          "license_url": "https://opensource.org/license/mit",
+          "path": "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db",
+          "record_id": 13074,
+          "split": null,
+          "upstream_url": "https://github.com/thu-lawyer/china-law-mcp"
+        },
+        "alignment_status": "aligned",
+        "alignment_score": 0.5337
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-04",
+        "D-004"
+      ],
+      "default_top1": {
+        "record_id": "china-law:2041",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": null,
+        "law_title": null,
+        "source": null,
+        "alignment_status": "filtered_empty",
+        "alignment_score": 0.0
+      }
+    },
+    {
+      "sample_ids": [
+        "B-RS-06",
+        "D-005"
+      ],
+      "default_top1": {
+        "record_id": "china-law:2006",
+        "law_title": "中华人民共和国保险法",
+        "alignment_status": "topic_mismatch",
+        "alignment_score": 0.05
+      },
+      "calibrated_top1": {
+        "record_id": null,
+        "law_title": null,
+        "source": null,
+        "alignment_status": "filtered_empty",
+        "alignment_score": 0.0
+      }
+    }
+  ]
+}

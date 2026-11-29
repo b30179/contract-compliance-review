@@ -1,0 +1,53 @@
+{
+  "task": "W85-live-acceptance",
+  "official_3306_touched": false,
+  "formal_index_touched": false,
+  "dotenv_modified": false,
+  "checks": {
+    "t11_upload_rag_calibrate": {
+      "passed": true,
+      "ui_checkbox_checked": true,
+      "rag_policy": "topic_calibrated",
+      "review_id": "62fa8a15-1a17-4100-b066-5b28e433a818",
+      "console_errors": [],
+      "page_errors": []
+    },
+    "dual_layer_source_review": {
+      "passed": true,
+      "has_rule_card": true,
+      "has_llm_card": true,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "screenshot": "docs\\reports\\evidence\\W85\\screenshots\\03-review-dual-layer-w85.png"
+    },
+    "negotiation_letter_and_export": {
+      "passed": true,
+      "md_bytes": 5223,
+      "docx_bytes": 38830,
+      "peer_post_status": 404,
+      "peer_md_status": 404,
+      "console_errors": [],
+      "page_errors": [],
+      "overflow": false,
+      "screenshot": "docs\\reports\\evidence\\W85\\screenshots\\05-report-negotiation-w85.png"
+    },
+    "library_ledger_and_dashboard_digest": {
+      "passed": true,
+      "ledger_count": 1,
+      "peer_ledger_count": 0,
+      "csv_bytes": 796,
+      "console_errors": [],
+      "page_errors": [],
+      "library_overflow": false,
+      "dashboard_overflow": false,
+      "screenshots": [
+        "docs\\reports\\evidence\\W85\\screenshots\\08-library-ledger-w85.png",
+        "docs\\reports\\evidence\\W85\\screenshots\\01-dashboard-digest-w85.png"
+      ]
+    }
+  },
+  "all_passed": true,
+  "elapsed_seconds": 83.15,
+  "temp_dir_cleaned": true
+}

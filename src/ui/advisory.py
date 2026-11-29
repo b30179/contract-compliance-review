@@ -223,3 +223,115 @@ def render_original(result, query, *, text_range=None, label='合同原文'):
             content = (escape(original[left:start]) + '<mark data-evidence-target tabindex="-1">'
                        + escape(original[start:end]) + '</mark>' + escape(original[end:right]))
     return '<pre class="document-scroll" tabindex="0" aria-label="' + escape(label, quote=True) + '">' + content + '</pre>'
+
+
+def render_source_risk_overlay_html(result: dict | None) -> str:
+    """在 03-review 原文页展示「规则风险命中 + 大模型语义风险」双层协同视图及跳转链接。"""
+    from urllib.parse import urlencode
+
+    if not isinstance(result, dict) or not result.get("review_id"):
+        return '<div class="od-dual-layer"><p class="source-note">当前尚未加载合同审查记录，请先上传审查或从资料库选择合同。</p></div>'
+
+    rid = str(result["review_id"])
+    rule = result.get("rule_result") or {}
+    original = str(rule.get("text") or "")
+    clauses = (rule.get("extraction_result") or {}).get("clauses") or rule.get("clauses") or []
+    comp_findings = ((rule.get("compliance_result") or {}).get("findings")) or []
+    llm_ma = result.get("llm_multi_agent") if isinstance(result.get("llm_multi_agent"), dict) else {}
+    semantic_findings = [
+        sf for sf in (llm_ma.get("semantic_findings") or [])
+        if isinstance(sf, dict) and not sf.get("guardrail_rejected")
+    ]
+
+    def _clause_locate_url(c_idx: Any, excerpt: str) -> str:
+        if type(c_idx) is int and 0 <= c_idx < len(clauses):
+            clause = clauses[c_idx]
+            cs, ce = clause.get("start_offset"), clause.get("end_offset")
+            ctext = str(clause.get("text") or "")
+            if (type(cs) is int and type(ce) is int and 0 <= cs < ce <= len(original)
+                    and original[cs:ce] == ctext):
+                rel = ctext.find(excerpt) if excerpt else -1
+                es = cs + rel if rel >= 0 else cs
+                ee = es + len(excerpt) if rel >= 0 and excerpt else ce
+                if cs <= es < ee <= ce:
+                    return "/ui/03-review/?" + urlencode({
+                        "review_id": rid,
+                        "clause_index": c_idx,
+                        "evidence_start": es,
+                        "evidence_end": ee,
+                    })
+        return "/ui/03-review/?" + urlencode({"review_id": rid})
+
+    cards: list[str] = []
+    for f in comp_findings:
+        if not isinstance(f, dict) or f.get("risk_level") not in {"高", "中", "低"}:
+            continue
+        c_idx = f.get("clause_index")
+        excerpt = str(f.get("text") or "")
+        rule_ids = "、".join(
+            str(r.get("rule_id") or "")
+            for r in (f.get("matched_rules") or [])
+            if isinstance(r, dict) and r.get("rule_id")
+        )
+        loc_href = _clause_locate_url(c_idx, excerpt)
+        qa_params = {"review_id": rid, "tab": "qa"}
+        if type(c_idx) is int and c_idx >= 0:
+            qa_params["clause"] = str(c_idx)
+        qa_href = "/ui/05-report/?" + urlencode(qa_params)
+        rev_href = "/ui/05-report/?" + urlencode({"review_id": rid, "tab": "finding-review"})
+        clause_title = f"第 {c_idx + 1} 条" if type(c_idx) is int and c_idx >= 0 else "条款"
+        cards.append(
+            '<article class="od-dual-card is-rule">'
+            '<div class="od-dual-card-head">'
+            f'<span class="od-dual-tag is-rule">规则命中 · {escape(str(f.get("risk_level") or ""))}级</span>'
+            f'<strong>{escape(clause_title)} · {escape(str(f.get("clause_type") or "一般条款"))}</strong>'
+            '</div>'
+            + (f'<p class="od-qa-meta">命中规则：{escape(rule_ids)}</p>' if rule_ids else "")
+            + f'<blockquote>{escape(excerpt[:150] + ("…" if len(excerpt) > 150 else ""))}</blockquote>'
+            '<div class="od-actions">'
+            f'<a class="btn btn-secondary" href="{escape(loc_href, quote=True)}">定位原文</a>'
+            f'<a class="btn btn-secondary" href="{escape(qa_href, quote=True)}">追问此条款</a>'
+            f'<a class="btn btn-secondary" href="{escape(rev_href, quote=True)}">前往人工复核</a>'
+            '</div></article>'
+        )
+
+    for sf in semantic_findings:
+        c_idx = sf.get("clause_index")
+        excerpt = str(sf.get("evidence") or "")
+        loc_href = _clause_locate_url(c_idx, excerpt)
+        qa_params = {"review_id": rid, "tab": "qa"}
+        if type(c_idx) is int and c_idx >= 0:
+            qa_params["clause"] = str(c_idx)
+        qa_href = "/ui/05-report/?" + urlencode(qa_params)
+        rev_href = "/ui/05-report/?" + urlencode({"review_id": rid, "tab": "finding-review"})
+        clause_title = f"第 {c_idx + 1} 条" if type(c_idx) is int and c_idx >= 0 else "条款"
+        cards.append(
+            '<article class="od-dual-card is-llm">'
+            '<div class="od-dual-card-head">'
+            f'<span class="od-dual-tag is-llm">大模型语义风险 · {escape(str(sf.get("risk_level") or "中"))}级</span>'
+            f'<strong>{escape(clause_title)} · {escape(str(sf.get("risk_title") or sf.get("category") or "隐蔽风险"))}</strong>'
+            '</div>'
+            + (f'<blockquote>{escape(excerpt[:150] + ("…" if len(excerpt) > 150 else ""))}</blockquote>' if excerpt else "")
+            + f'<p class="od-qa-tip">{escape(str(sf.get("analysis") or "")[:160])}</p>'
+            '<div class="od-actions">'
+            f'<a class="btn btn-secondary" href="{escape(loc_href, quote=True)}">定位原文</a>'
+            f'<a class="btn btn-secondary" href="{escape(qa_href, quote=True)}">追问此条款</a>'
+            f'<a class="btn btn-secondary" href="{escape(rev_href, quote=True)}">前往人工复核</a>'
+            '</div></article>'
+        )
+
+    rag_policy = str(result.get("rag_policy") or "default")
+    policy_badge = "已启用主题门控重排（topic_calibrated）" if rag_policy == "topic_calibrated" else "标准法规检索"
+    if not cards:
+        return (
+            '<div class="od-dual-layer">'
+            f'<p class="source-note">检索策略：{escape(policy_badge)} · 暂未发现风险信号或语义风险；未判定条款仍需人工核对。</p>'
+            '</div>'
+        )
+    return (
+        '<div class="od-dual-layer">'
+        f'<p class="source-note">双层风险协同定位（检索策略：{escape(policy_badge)}）：规则信号 {sum(1 for f in comp_findings if isinstance(f, dict) and f.get("risk_level") in {"高", "中", "低"})} 条 · 大模型语义风险 {len(semantic_findings)} 条。点击按钮可直接标黄定位原文或跳转报告页追问/复核。</p>'
+        f'<div class="od-dual-layer-grid">{"".join(cards)}</div>'
+        '</div>'
+    )
+
