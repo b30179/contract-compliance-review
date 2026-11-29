@@ -188,7 +188,8 @@ class WorkspaceFacade:
         return result
 
     def review_bytes(self, request, data, filename, mode="rule_based", contract_id=None,
-                     scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False):
+                     scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False,
+                     audit_action: str = "review_submit"):
         principal = self.principal(request, allow_fallback=True)
         if contract_id:
             self.repository.get(contract_id, principal)
@@ -200,6 +201,13 @@ class WorkspaceFacade:
                                            rag_calibrate=bool(rag_calibrate),
                                            history_lookup=self._history_lookup(principal, contract_id))
         self._record(result, principal, contract_id or None)
+        self._audit(
+            principal,
+            audit_action,
+            target_id=str(result.get("review_id") or ""),
+            target_name=str(result.get("filename") or filename),
+            detail=f"模式={result.get('mode')}，立场={stance}",
+        )
         return result
 
     def review_pasted_text(
@@ -214,6 +222,7 @@ class WorkspaceFacade:
         stance: str = "neutral",
         orchestration: str = "",
         rag_calibrate: bool = False,
+        audit_action: str = "paste_review",
     ) -> dict[str, Any]:
         content = str(text or "").strip()
         if not content:
@@ -238,6 +247,7 @@ class WorkspaceFacade:
             stance=stance,
             orchestration=orchestration,
             rag_calibrate=bool(rag_calibrate),
+            audit_action=audit_action,
         )
 
     def get_review(self, request, review_id, *, flush_pending=True):
@@ -1242,6 +1252,13 @@ class WorkspaceFacade:
         if pb.get("load_presets"):
             self._custom_rules_store().add_presets(principal)
         updated_rules = self._custom_rules_store().list_rules(principal)
+        self._audit(
+            principal,
+            "playbook_apply",
+            target_id=str(playbook_id),
+            target_name=str(pb.get("name") or playbook_id),
+            detail=f"场景={pb.get('scenario')}，立场={pb.get('stance')}",
+        )
         return {
             "playbook": pb,
             "custom_rules": updated_rules,
@@ -1291,14 +1308,24 @@ class WorkspaceFacade:
                 ]
             except StoreError:
                 obligations = []
-        return build_single_review_archive_zip(
+        signoff_record = self._signoff_store().get(principal, review_id)
+        zip_data = build_single_review_archive_zip(
             payload,
             source_docx_bytes=source_docx,
             finding_reviews=finding_items,
             negotiation_letter=letter,
             obligations=obligations,
             citation_map_path=citation_map_path,
+            signoff=signoff_record,
         )
+        self._audit(
+            principal,
+            "archive_zip_export",
+            target_id=str(review_id),
+            target_name=str(payload.get("filename") or review_id),
+            detail=f"字节={len(zip_data)}，含签核={signoff_record.get('decision') != 'pending'}",
+        )
+        return zip_data
 
     def export_library_risk_bundle_zip(
         self,
@@ -1370,8 +1397,10 @@ class WorkspaceFacade:
     def action_center(self, request) -> dict[str, Any]:
         from src.services.action_center import build_action_center, render_action_center_html
 
+        principal = self.principal(request, allow_fallback=True)
         reviews, obligations, msg = self._scoped_reviews_and_obligations(request)
-        payload = build_action_center(reviews, obligations)
+        signoffs = self._signoff_store().get_all(principal)
+        payload = build_action_center(reviews, obligations, signoffs=signoffs)
         payload["html"] = render_action_center_html(payload)
         if msg:
             payload["message"] = msg
@@ -1440,15 +1469,30 @@ class WorkspaceFacade:
     ) -> tuple[bytes, str, str, dict[str, Any]]:
         from src.services.redaction import build_redacted_docx, redact_contract_text
 
+        principal = self.principal(request, allow_fallback=True)
         payload = self.get_review(request, review_id, flush_pending=False)
         preview = redact_contract_text(payload, categories=categories, custom_text=custom_text)
         fmt = str(export_format or "docx").strip().lower()
         safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
         if fmt == "txt":
             data = str(preview.get("redacted_text") or "").encode("utf-8")
+            self._audit(
+                principal,
+                "redacted_export",
+                target_id=str(review_id),
+                target_name=str(payload.get("filename") or review_id),
+                detail=f"格式=txt，脱敏={preview.get('total_hits', 0)}处",
+            )
             return data, f"redacted-{safe_id}.txt", "text/plain; charset=utf-8", preview
         if fmt == "docx":
             data = build_redacted_docx(preview)
+            self._audit(
+                principal,
+                "redacted_export",
+                target_id=str(review_id),
+                target_name=str(payload.get("filename") or review_id),
+                detail=f"格式=docx，脱敏={preview.get('total_hits', 0)}处",
+            )
             return (
                 data,
                 f"redacted-{safe_id}.docx",
@@ -1456,3 +1500,230 @@ class WorkspaceFacade:
                 preview,
             )
         raise ReviewError(422, "unsupported_redaction_format", "仅支持导出 docx 或 txt 格式脱敏文档。")
+
+    # ---- W89：全库条款检索、合同标签、审批签核、标准范本、操作审计日志 ----
+
+    def _tag_store(self):
+        from src.services.library_search import ContractTagStore
+        return ContractTagStore(root=self.service.root)
+
+    def _signoff_store(self):
+        from src.services.signoff import SignoffStore
+        return SignoffStore(root=self.service.root)
+
+    def _audit_store(self):
+        from src.services.audit_log import AuditLogStore
+        return AuditLogStore(root=self.service.root)
+
+    def _audit(
+        self,
+        principal,
+        action: str,
+        *,
+        target_id: str = "",
+        target_name: str = "",
+        detail: str = "",
+    ) -> None:
+        try:
+            self._audit_store().record(
+                principal,
+                action,
+                target_id=target_id,
+                target_name=target_name,
+                detail=detail,
+            )
+        except Exception:
+            pass
+
+    def search_library_clauses(
+        self,
+        request,
+        *,
+        query: str = "",
+        risk_level: str = "",
+    ) -> dict[str, Any]:
+        from src.services.library_search import render_clause_search_html, search_clauses_across_reviews
+
+        reviews, _, msg = self._scoped_reviews_and_obligations(request)
+        res = search_clauses_across_reviews(reviews, query, risk_level=risk_level)
+        res["html"] = render_clause_search_html(res)
+        if msg:
+            res["message"] = msg
+        return res
+
+    def list_contract_tags(self, request, *, tag: str = "") -> dict[str, Any]:
+        from src.services.library_search import render_contract_tags_html
+
+        principal = self.principal(request, allow_fallback=True)
+        tag_map = self._tag_store().get_all(principal)
+        tag_counts = self._tag_store().list_tag_counts(principal)
+        contracts: list[dict[str, Any]] = []
+        if principal.kind == "user":
+            try:
+                contracts = self.repository.list(principal)
+            except StoreError:
+                contracts = []
+        return {
+            "items": tag_map,
+            "tag_counts": tag_counts,
+            "active_tag": str(tag or "").strip(),
+            "html": render_contract_tags_html(contracts, tag_map, active_tag=tag),
+        }
+
+    def save_contract_tags(
+        self,
+        request,
+        contract_id: str,
+        *,
+        tags: list[str] | str | None = None,
+        note: str = "",
+    ) -> dict[str, Any]:
+        principal = self.principal(request)
+        contract = self.repository.get(contract_id, principal)
+        entry = self._tag_store().set_tags(principal, contract_id, tags, note=note)
+        self._audit(
+            principal,
+            "contract_tags_update",
+            target_id=str(contract_id),
+            target_name=str(contract.get("title") or contract_id),
+            detail="标签=" + "、".join(entry.get("tags") or ["(已清空)"]),
+        )
+        refreshed = self.list_contract_tags(request)
+        return {**entry, "summary_html": refreshed["html"], "tag_counts": refreshed["tag_counts"]}
+
+    def get_signoff(self, request, review_id: str) -> dict[str, Any]:
+        from src.services.signoff import render_signoff_panel_html
+
+        principal = self.principal(request, allow_fallback=True)
+        payload = self.get_review(request, review_id, flush_pending=False)
+        record = self._signoff_store().get(principal, review_id)
+        record["html"] = render_signoff_panel_html(record, filename=str(payload.get("filename") or ""))
+        return record
+
+    def save_signoff(
+        self,
+        request,
+        review_id: str,
+        *,
+        decision: str,
+        conditions: list[str] | str | None = None,
+        comment: str = "",
+        approver: str = "",
+    ) -> dict[str, Any]:
+        from src.services.signoff import render_signoff_panel_html
+
+        principal = self.principal(request, allow_fallback=True)
+        payload = self.get_review(request, review_id, flush_pending=False)
+        record = self._signoff_store().save(
+            principal,
+            review_id,
+            decision=decision,
+            conditions=conditions,
+            comment=comment,
+            approver=approver,
+        )
+        record["html"] = render_signoff_panel_html(record, filename=str(payload.get("filename") or ""))
+        self._audit(
+            principal,
+            "signoff_save",
+            target_id=str(review_id),
+            target_name=str(payload.get("filename") or review_id),
+            detail=f"结论={record['decision_label']}，审批人={record['approver']}",
+        )
+        return record
+
+    def export_signoff_document(
+        self,
+        request,
+        review_id: str,
+        *,
+        export_format: str = "docx",
+    ) -> tuple[bytes, str, str]:
+        from src.services.signoff import build_signoff_docx, render_signoff_document_html
+
+        principal = self.principal(request, allow_fallback=True)
+        payload = self.get_review(request, review_id, flush_pending=False)
+        record = self._signoff_store().get(principal, review_id)
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        fmt = str(export_format or "docx").strip().lower()
+        if fmt == "html":
+            html_str = render_signoff_document_html(record, payload)
+            return html_str.encode("utf-8"), f"signoff-{safe_id}.html", "text/html; charset=utf-8"
+        if fmt == "docx":
+            data = build_signoff_docx(record, payload)
+            return (
+                data,
+                f"signoff-{safe_id}.docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        raise ReviewError(422, "unsupported_signoff_format", "仅支持导出 docx 或 html 格式签核单。")
+
+    def list_contract_templates(self) -> dict[str, Any]:
+        from src.services.contract_templates import list_contract_templates
+
+        items = list_contract_templates()
+        return {"items": items, "count": len(items)}
+
+    def render_contract_template(
+        self,
+        request,
+        template_id: str,
+        *,
+        fields: dict[str, Any] | None = None,
+        output_format: str = "json",
+        mode: str = "auto",
+        stance: str = "neutral",
+        orchestration: str = "",
+        rag_calibrate: bool = False,
+    ) -> dict[str, Any] | tuple[bytes, str, str]:
+        from src.services.contract_templates import build_template_docx, render_contract_template
+
+        principal = self.principal(request, allow_fallback=True)
+        rendered = render_contract_template(template_id, fields=fields)
+        fmt = str(output_format or "json").strip().lower()
+        if fmt == "docx":
+            docx_bytes = build_template_docx(rendered)
+            self._audit(
+                principal,
+                "template_export",
+                target_id=str(template_id),
+                target_name=str(rendered["filename"]),
+                detail=f"范本={rendered['template_name']}",
+            )
+            return (
+                docx_bytes,
+                f"{template_id}.docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        if fmt == "review":
+            review_res = self.review_pasted_text(
+                request,
+                rendered["text"],
+                title=rendered["filename"],
+                mode=mode,
+                scenario_override=rendered["scenario"],
+                stance=stance,
+                orchestration=orchestration,
+                rag_calibrate=bool(rag_calibrate),
+                audit_action="template_review",
+            )
+            return {**rendered, "review_result_payload": review_res, "review_id": review_res["review_id"]}
+        if fmt == "json":
+            return rendered
+        raise ReviewError(422, "unsupported_template_format", "output_format 仅支持 json / docx / review。")
+
+    def list_audit_logs(self, request, *, action: str = "", limit: int = 100) -> dict[str, Any]:
+        from src.services.audit_log import render_audit_log_html
+
+        principal = self.principal(request, allow_fallback=True)
+        items = self._audit_store().list_events(principal, action=action, limit=limit)
+        return {
+            "items": items,
+            "count": len(items),
+            "action": str(action or "").strip(),
+            "html": render_audit_log_html(items, action_filter=action),
+        }
+
+    def export_audit_logs_csv(self, request, *, action: str = "") -> bytes:
+        principal = self.principal(request, allow_fallback=True)
+        return self._audit_store().export_csv(principal, action=action)

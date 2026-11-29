@@ -1131,6 +1131,130 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             },
         )
 
+    @app.get("/api/library/clause-search")
+    def library_clause_search_api(request: Request, q: str = "", risk_level: str = ""):
+        return facade.search_library_clauses(request, query=q, risk_level=risk_level)
+
+    @app.get("/api/library/tags")
+    def list_contracts_tags_api(request: Request, tag: str = ""):
+        return facade.list_contract_tags(request, tag=tag)
+
+    @app.put("/api/contracts/{contract_id}/tags")
+    async def save_contract_tags_api(request: Request, contract_id: str):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        return facade.save_contract_tags(
+            request,
+            contract_id,
+            tags=payload.get("tags"),
+            note=str(payload.get("note") or ""),
+        )
+
+    @app.get("/api/review/{review_id}/signoff")
+    def get_signoff_api(request: Request, review_id: str):
+        return facade.get_signoff(request, review_id)
+
+    @app.post("/api/review/{review_id}/signoff")
+    async def save_signoff_api(request: Request, review_id: str):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        return facade.save_signoff(
+            request,
+            review_id,
+            decision=str(payload.get("decision") or ""),
+            conditions=payload.get("conditions"),
+            comment=str(payload.get("comment") or ""),
+            approver=str(payload.get("approver") or ""),
+        )
+
+    @app.get("/api/review/{review_id}/signoff.docx")
+    def download_signoff_docx_api(request: Request, review_id: str):
+        data, filename, media_type = facade.export_signoff_document(request, review_id, export_format="docx")
+        return Response(
+            data,
+            media_type=media_type,
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/review/{review_id}/signoff.html")
+    def download_signoff_html_api(request: Request, review_id: str):
+        data, filename, media_type = facade.export_signoff_document(request, review_id, export_format="html")
+        return Response(
+            data,
+            media_type=media_type,
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/templates")
+    def list_templates_api():
+        return facade.list_contract_templates()
+
+    @app.post("/api/templates/{template_id}/render")
+    async def render_template_api(request: Request, template_id: str):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        fields = payload.get("fields") if isinstance(payload.get("fields"), dict) else payload
+        output_format = str(payload.get("output_format") or "json")
+        res = facade.render_contract_template(
+            request,
+            template_id,
+            fields=fields,
+            output_format=output_format,
+            mode=str(payload.get("mode") or "auto"),
+            stance=str(payload.get("stance") or "neutral"),
+            orchestration=str(payload.get("orchestration") or ""),
+            rag_calibrate=bool(payload.get("rag_calibrate")),
+        )
+        if output_format.strip().lower() == "docx":
+            data, filename, media_type = res
+            return Response(
+                data,
+                media_type=media_type,
+                headers={
+                    "Content-Disposition": f'attachment; filename="{filename}"',
+                    "X-Content-Type-Options": "nosniff",
+                    "Cache-Control": "private, no-store",
+                },
+            )
+        return res
+
+    @app.get("/api/audit-logs")
+    def list_audit_logs_api(request: Request, action: str = "", limit: int = 100):
+        return facade.list_audit_logs(request, action=action, limit=limit)
+
+    @app.get("/api/audit-logs/export.csv")
+    def export_audit_logs_csv_api(request: Request, action: str = ""):
+        csv_bytes = facade.export_audit_logs_csv(request, action=action)
+        return Response(
+            csv_bytes,
+            media_type="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="compliance-audit-logs.csv"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
     if with_ui:
         from src.ui.workspace import build_workspace
         from src.ui.layout import register_font_assets

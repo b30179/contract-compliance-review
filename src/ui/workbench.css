@@ -2111,3 +2111,55 @@ body:has(#od-shell) { min-width: 0; }
   max-height: 360px;
   overflow-y: auto;
 }
+
+/* W89: Clause Search, Tags, Signoff Decision, Contract Templates, Audit Log */
+#od-page .od-search-mark {
+  background: #fde68a;
+  color: #78350f;
+  padding: 1px 3px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+#od-page .od-clause-snippet {
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 520px;
+  word-break: break-word;
+}
+#od-page .od-compact-links { white-space: nowrap; }
+#od-page .od-tag-chip {
+  display: inline-block;
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 4px;
+}
+#od-page .od-signoff-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 8px;
+}
+#od-page .od-signoff-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+#od-page .od-signoff-badge-approve { background: #dcfce7; color: #166534; }
+#od-page .od-signoff-badge-conditional { background: #fef3c7; color: #92400e; }
+#od-page .od-signoff-badge-reject { background: #fee2e2; color: #991b1b; }
+#od-page .od-signoff-badge-pending { background: #e2e8f0; color: #334155; }
+#od-page .od-signoff-conds, #od-page .od-signoff-history {
+  margin: 6px 0 0 18px;
+  padding: 0;
+  font-size: 13px;
+}
+#od-page .od-signoff-history li { margin-bottom: 4px; }
+#od-page .od-audit-table td { font-size: 12.5px; }

@@ -165,6 +165,7 @@ def build_action_center(
     today: date | None = None,
     due_window_days: int = 30,
     limit_per_group: int = 6,
+    signoffs: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """聚合工作台三类可执行待办队列。"""
     anchor = _today(today)
@@ -216,6 +217,9 @@ def build_action_center(
         created_at = str(rev.get("created_at_utc") or rev.get("created_at") or "")[:19].replace("T", " ")
 
         if level in {"高", "中"} or high_c > 0 or med_c > 0:
+            so = (signoffs or {}).get(rid) or {}
+            so_dec = str(so.get("decision") or "pending")
+            so_label = str(so.get("decision_label") or "待审批")
             risk_items.append(
                 {
                     "review_id": rid,
@@ -223,6 +227,8 @@ def build_action_center(
                     "risk_level": level,
                     "high_count": high_c,
                     "medium_count": med_c,
+                    "signoff_decision": so_dec,
+                    "signoff_label": so_label,
                     "created_at": created_at,
                     "action_url": f"/ui/05-report/?review_id={rid}&tab=finding-review",
                     "action_label": "复核风险点",
@@ -301,9 +307,15 @@ def render_action_center_html(payload: dict[str, Any]) -> str:
         for row in risk_rows:
             lvl = str(row.get("risk_level") or "未判定")
             badge_cls = "od-action-badge-danger" if lvl == "高" else "od-action-badge-warn"
+            so_label = str(row.get("signoff_label") or "")
+            so_badge = (
+                f' <span class="od-action-badge od-action-badge-info">{html.escape(so_label)}</span>'
+                if so_label
+                else ""
+            )
             items.append(
                 '<li class="od-action-item">'
-                f'<div class="od-action-item-main"><span class="od-action-badge {badge_cls}">{html.escape(lvl)}风险</span>'
+                f'<div class="od-action-item-main"><div><span class="od-action-badge {badge_cls}">{html.escape(lvl)}风险</span>{so_badge}</div>'
                 f'<strong>{html.escape(str(row.get("filename") or ""))}</strong>'
                 f'<span class="od-action-meta">高 {int(row.get("high_count") or 0)} / 中 {int(row.get("medium_count") or 0)}'
                 + (f' · {html.escape(str(row.get("created_at") or ""))}' if row.get("created_at") else "")

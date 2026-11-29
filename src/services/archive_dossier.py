@@ -22,6 +22,7 @@ def build_single_review_archive_zip(
     negotiation_letter: dict[str, Any] | None = None,
     obligations: list[dict[str, Any]] | None = None,
     citation_map_path: str | None = None,
+    signoff: dict[str, Any] | None = None,
 ) -> bytes:
     """将单份合同的批注稿、修订二稿、离线报告、人工复核清单、谈判函与履约日历打包为一整套 ZIP。"""
     from scripts.w28_html_report import render_html, safe_load_citation_map
@@ -89,6 +90,13 @@ def build_single_review_archive_zip(
         if obligations:
             zf.writestr("07-合同履约提醒.ics", build_obligations_ics(obligations, include_closed=True))
             included.append("07-合同履约提醒.ics")
+
+        if isinstance(signoff, dict) and signoff.get("decision") and signoff.get("decision") != "pending":
+            from src.services.signoff import build_signoff_docx, render_signoff_document_html
+
+            zf.writestr("08-审批签核决策单.html", render_signoff_document_html(signoff, result).encode("utf-8"))
+            zf.writestr("09-审批签核决策单.docx", build_signoff_docx(signoff, result))
+            included.extend(["08-审批签核决策单.html", "09-审批签核决策单.docx"])
 
         manifest = {
             "review_id": review_id,

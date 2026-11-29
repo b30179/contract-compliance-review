@@ -831,6 +831,35 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                             variant="secondary",
                             elem_id="upload-paste-submit",
                         )
+                    with gr.Accordion("从标准范本快速生成合同并送审（W89）", open=False, elem_id="upload-template-accordion"):
+                        from src.services.contract_templates import list_contract_templates as _list_builtin_tpls
+
+                        tpl_items = _list_builtin_tpls()
+                        tpl_choices = [(f"{t['name']}（{t['scenario']}）", t["id"]) for t in tpl_items]
+                        tpl_select = gr.Dropdown(
+                            label="选择标准合同范本（5 套商事低风险范本）",
+                            choices=tpl_choices,
+                            value=tpl_choices[0][1] if tpl_choices else None,
+                            elem_id="upload-tpl-select",
+                        )
+                        with gr.Row(elem_classes="od-grid-2"):
+                            tpl_party_a = gr.Textbox(label="甲方名称", placeholder="例如：星河智能科技有限公司", elem_id="upload-tpl-party-a")
+                            tpl_party_b = gr.Textbox(label="乙方名称", placeholder="例如：云桥技术服务有限公司", elem_id="upload-tpl-party-b")
+                        with gr.Row(elem_classes="od-grid-2"):
+                            tpl_amount = gr.Textbox(label="合同金额（留空用范本默认）", placeholder="例如：人民币240,000元（含税）", elem_id="upload-tpl-amount")
+                            tpl_duration = gr.Textbox(label="履行/合作期限", placeholder="例如：12 个月", elem_id="upload-tpl-duration")
+                        tpl_forum = gr.Textbox(label="争议解决/管辖机构", placeholder="例如：合同签订地有管辖权的人民法院", elem_id="upload-tpl-forum")
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            tpl_preview_btn = gr.Button("预览范本正文", size="sm", scale=0, elem_id="upload-tpl-preview-btn")
+                            tpl_docx_btn = gr.Button("导出标准 Word（.docx）", size="sm", scale=0, elem_id="upload-tpl-docx-btn")
+                            tpl_review_btn = gr.Button("一键生成并直接送审", variant="primary", size="sm", scale=0, elem_id="upload-tpl-review-btn")
+                        tpl_preview_html = gr.HTML("", elem_id="upload-tpl-preview", elem_classes="od-html")
+                        tpl_download_html = gr.HTML(
+                            "",
+                            elem_id="upload-tpl-download",
+                            elem_classes="od-html",
+                            js_on_load="watch('value', () => element.querySelector('a[download]')?.click());",
+                        )
                     mode = gr.Dropdown(
                         label="审查模式",
                         choices=[("智能模式（规则/RAG + 大模型多 Agent）", "auto"), ("仅离线规则", "rule_based")],
@@ -1126,6 +1155,93 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 api_name=False,
                 concurrency_limit=1,
             )
+
+            def preview_template_ui(tid, pa, pb, amt, dur, forum, request: gr.Request):
+                if not tid:
+                    raise gr.Error("请先选择一个标准合同范本。")
+                res = _invoke(
+                    facade,
+                    "render_contract_template",
+                    request,
+                    tid,
+                    fields={
+                        "party_a": pa or "",
+                        "party_b": pb or "",
+                        "amount": amt or "",
+                        "duration": dur or "",
+                        "dispute_forum": forum or "",
+                    },
+                    output_format="json",
+                )
+                return res.get("html") or ""
+
+            def export_template_docx_ui(tid, pa, pb, amt, dur, forum, request: gr.Request):
+                if not tid:
+                    raise gr.Error("请先选择一个标准合同范本。")
+                docx_bytes, fname, media_type = _invoke(
+                    facade,
+                    "render_contract_template",
+                    request,
+                    tid,
+                    fields={
+                        "party_a": pa or "",
+                        "party_b": pb or "",
+                        "amount": amt or "",
+                        "duration": dur or "",
+                        "dispute_forum": forum or "",
+                    },
+                    output_format="docx",
+                )
+                b64 = base64.b64encode(docx_bytes).decode("ascii")
+                return (
+                    f'<a class="btn" download="{escape(fname)}" '
+                    f'href="data:{escape(media_type)};base64,{b64}">'
+                    f'点击保存标准范本（{escape(fname)}）</a>'
+                )
+
+            def review_template_ui(tid, pa, pb, amt, dur, forum, selected_mode, selected_stance, selected_orchestration, selected_rag_calibrate, request: gr.Request):
+                if not tid:
+                    raise gr.Error("请先选择一个标准合同范本。")
+                res = _invoke(
+                    facade,
+                    "render_contract_template",
+                    request,
+                    tid,
+                    fields={
+                        "party_a": pa or "",
+                        "party_b": pb or "",
+                        "amount": amt or "",
+                        "duration": dur or "",
+                        "dispute_forum": forum or "",
+                    },
+                    output_format="review",
+                    mode=selected_mode,
+                    stance=selected_stance or "neutral",
+                    orchestration=selected_orchestration or "",
+                    rag_calibrate=bool(selected_rag_calibrate),
+                )
+                rendered_pair = _render_upload_result_pair(request, res["review_result_payload"])
+                return rendered_pair[0], rendered_pair[1], res.get("html") or ""
+
+            tpl_preview_btn.click(
+                preview_template_ui,
+                [tpl_select, tpl_party_a, tpl_party_b, tpl_amount, tpl_duration, tpl_forum],
+                tpl_preview_html,
+                api_name=False,
+            )
+            tpl_docx_btn.click(
+                export_template_docx_ui,
+                [tpl_select, tpl_party_a, tpl_party_b, tpl_amount, tpl_duration, tpl_forum],
+                tpl_download_html,
+                api_name=False,
+            )
+            tpl_review_btn.click(
+                review_template_ui,
+                [tpl_select, tpl_party_a, tpl_party_b, tpl_amount, tpl_duration, tpl_forum, mode, stance, orchestration, rag_calibrate],
+                [output, preview, tpl_preview_html],
+                api_name=False,
+                concurrency_limit=1,
+            )
             from src.ui.batch_review import mount_batch_review
             mount_batch_review()
     pages[PAGE_PATHS["upload"]] = page
@@ -1344,6 +1460,49 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     redact_download = gr.HTML(
                         "",
                         elem_id="report-redaction-download",
+                        elem_classes="od-html",
+                        js_on_load="watch('value', () => element.querySelector('a[download]')?.click());",
+                    )
+            with gr.Accordion("合同审批签核决策单（W89 · 签署结论与前置条件）", open=False, elem_id="report-signoff-accordion"):
+                with gr.Column(elem_classes="od-panel", min_width=0):
+                    with gr.Row(elem_classes="od-grid-2"):
+                        signoff_decision = gr.Dropdown(
+                            label="最终审批签核结论",
+                            choices=[
+                                ("待审批", "pending"),
+                                ("建议签署", "approve"),
+                                ("有条件签署", "conditional_approve"),
+                                ("退回修改", "revise"),
+                                ("拒绝签署", "reject"),
+                            ],
+                            value="pending",
+                            elem_id="report-signoff-decision",
+                        )
+                        signoff_approver = gr.Textbox(
+                            label="审批人 / 法务负责人",
+                            placeholder="例如：张法务 / 风控委员会",
+                            elem_id="report-signoff-approver",
+                        )
+                    signoff_conditions = gr.Textbox(
+                        label="签署前置条件（每行一条）",
+                        lines=3,
+                        placeholder="例如：1. 需乙方补充 10% 违约金赔偿上限\n2. 需确认争议由甲方所在地法院管辖",
+                        elem_id="report-signoff-conditions",
+                    )
+                    signoff_comment = gr.Textbox(
+                        label="审批意见备注",
+                        lines=2,
+                        placeholder="填写本次合同合规签核总结意见...",
+                        elem_id="report-signoff-comment",
+                    )
+                    with gr.Row(elem_classes="od-compact-actions"):
+                        signoff_save_btn = gr.Button("保存审批签核结论", variant="primary", size="sm", scale=0, elem_id="report-signoff-save-btn")
+                        signoff_export_docx_btn = gr.Button("导出审批签核单（.docx）", size="sm", scale=0, elem_id="report-signoff-export-docx")
+                    signoff_status = gr.HTML("", elem_id="report-signoff-status", elem_classes="od-html")
+                    signoff_panel_html = gr.HTML("", elem_id="report-signoff-panel", elem_classes="od-html")
+                    signoff_download = gr.HTML(
+                        "",
+                        elem_id="report-signoff-download",
                         elem_classes="od-html",
                         js_on_load="watch('value', () => element.querySelector('a[download]')?.click());",
                     )
@@ -2111,6 +2270,82 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 [redact_status, redact_download],
                 api_name=False,
             )
+
+            def load_signoff_ui(request: gr.Request):
+                try:
+                    current_res = _current(facade, request)
+                except gr.Error:
+                    current_res = None
+                rid = str((current_res or {}).get("review_id") or "")
+                if not rid:
+                    return "pending", "", "", "", notice("尚未读取当前审查记录，加载合同后可填写审批签核决策单。")
+                try:
+                    rec = _invoke(facade, "get_signoff", request, rid)
+                except gr.Error:
+                    return "pending", "", "", "", ""
+                return (
+                    rec.get("decision") or "pending",
+                    rec.get("approver") or "",
+                    "\n".join(rec.get("conditions") or []),
+                    rec.get("comment") or "",
+                    rec.get("html") or "",
+                )
+
+            def save_signoff_ui(selected_review, dec, approver, conds, comment, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法保存审批签核结论。")
+                rec = _invoke(
+                    facade,
+                    "save_signoff",
+                    request,
+                    selected_review,
+                    decision=dec or "pending",
+                    conditions=conds or "",
+                    comment=comment or "",
+                    approver=approver or "",
+                )
+                return (
+                    notice(f"已保存审批签核结论：{escape(str(rec.get('decision_label') or ''))}（审批人：{escape(str(rec.get('approver') or ''))}）。"),
+                    rec.get("html") or "",
+                )
+
+            def export_signoff_docx_ui(selected_review, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法导出审批签核单。")
+                data_bytes, filename, media_type = _invoke(
+                    facade,
+                    "export_signoff_document",
+                    request,
+                    selected_review,
+                    export_format="docx",
+                )
+                b64 = base64.b64encode(data_bytes).decode("ascii")
+                dl = (
+                    f'<a class="btn" download="{escape(filename)}" '
+                    f'href="data:{escape(media_type)};base64,{b64}">'
+                    f'点击保存审批签核决策单（{escape(filename)}）</a>'
+                )
+                return notice(f"已生成审批签核单 {escape(filename)}。"), dl
+
+            page.load(
+                load_signoff_ui,
+                None,
+                [signoff_decision, signoff_approver, signoff_conditions, signoff_comment, signoff_panel_html],
+                queue=False,
+                api_name=False,
+            )
+            signoff_save_btn.click(
+                save_signoff_ui,
+                [review_id, signoff_decision, signoff_approver, signoff_conditions, signoff_comment],
+                [signoff_status, signoff_panel_html],
+                api_name=False,
+            )
+            signoff_export_docx_btn.click(
+                export_signoff_docx_ui,
+                review_id,
+                [signoff_status, signoff_download],
+                api_name=False,
+            )
             def _load_clause_lib_on_page(request: gr.Request):
                 return load_clause_library_ui("", "全部", request)
 
@@ -2463,6 +2698,24 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     brief_generate_btn = gr.Button("生成管理层合规简报（大模型）", variant="primary", size="md", scale=0, elem_id="analytics-brief-generate")
                 brief_result = gr.HTML(notice("点击上方按钮，结合上方统计全量事实自动生成管理层简报。"), elem_id="analytics-brief-result", elem_classes="od-html")
                 brief_download = gr.HTML("", elem_id="analytics-brief-download", elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0, elem_id="analytics-audit-section"):
+                gr.Markdown("## 合规操作审计日志台账（W89）\n按当前身份隔离记录审查提交、策略应用、审批签核、脱敏及归档导出事件，支持筛选与防注入 CSV 导出。")
+                with gr.Row(elem_classes="od-compact-actions"):
+                    from src.services.audit_log import ACTION_LABELS
+
+                    audit_action_filter = gr.Dropdown(
+                        label="筛选操作事件类型",
+                        choices=[("全部事件", ""), *((v, k) for k, v in ACTION_LABELS.items())],
+                        value="",
+                        elem_id="analytics-audit-action",
+                    )
+                    audit_refresh_btn = gr.Button("刷新审计日志", size="sm", scale=0, elem_id="analytics-audit-refresh")
+                    audit_export_link = gr.HTML(
+                        protected_link("/api/audit-logs/export.csv", "导出审计日志 CSV"),
+                        elem_id="analytics-audit-export-link",
+                        elem_classes="od-html",
+                    )
+                audit_log_html = gr.HTML("", elem_id="analytics-audit-html", elem_classes="od-html")
 
             def _render_analytics_charts(data: dict) -> tuple:
                 actual = data.get("charts") or []
@@ -2558,6 +2811,20 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             )
             page.load(load_cached_brief_ui, None, [brief_result, brief_download], queue=False, api_name=False)
             brief_generate_btn.click(generate_brief_ui, None, [brief_result, brief_download], api_name=False)
+
+            def load_analytics_audit_ui(act_filter, request: gr.Request):
+                try:
+                    res = _invoke(facade, "list_audit_logs", request, action=str(act_filter or ""))
+                    return res.get("html") or ""
+                except gr.Error as error:
+                    return notice("审计台账读取受限：" + error.message)
+
+            def _load_audit_default(request: gr.Request):
+                return load_analytics_audit_ui("", request)
+
+            page.load(_load_audit_default, None, audit_log_html, queue=False, api_name=False)
+            audit_refresh_btn.click(load_analytics_audit_ui, audit_action_filter, audit_log_html, api_name=False)
+            audit_action_filter.change(load_analytics_audit_ui, audit_action_filter, audit_log_html, queue=False, api_name=False)
     pages[PAGE_PATHS["analytics"]] = page
 
     with _blocks("合同资料库") as page:
@@ -2642,6 +2909,39 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     evo_contract = gr.Dropdown(label="选择要查看演变的合同", choices=[], value=None, elem_id="evolution-contract-select")
                     evo_refresh = gr.Button("查看风险演变轨迹", size="md", scale=0, elem_id="evolution-refresh-btn")
                 evo_html = gr.HTML(notice("选择上方合同后展示多版本风险演变轨迹。"), elem_id="evolution-timeline-html", elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0, elem_id="library-clause-search-section"):
+                gr.Markdown("## 全库条款级全文检索（W89）\n跨当前身份可访问的全部合同条款检索关键词（如“违约金”“管辖”“保密”“不可抗力”），支持风险等级过滤与直达定位。")
+                with gr.Row(elem_classes="od-form-toolbar"):
+                    clause_query_in = gr.Textbox(
+                        label="检索条款关键词",
+                        placeholder="输入条款关键词，如：违约金、管辖、不可抗力",
+                        scale=2,
+                        elem_id="library-clause-query",
+                    )
+                    clause_risk_in = gr.Dropdown(
+                        label="条款风险等级过滤",
+                        choices=[("全部等级", ""), ("高风险", "高"), ("中风险", "中"), ("低风险", "低"), ("未判定", "未判定")],
+                        value="",
+                        elem_id="library-clause-risk",
+                    )
+                    clause_search_btn = gr.Button("跨合同检索条款", variant="primary", size="md", scale=0, elem_id="library-clause-search-btn")
+                clause_results_html = gr.HTML(
+                    notice("输入关键词或选择风险等级后点击「跨合同检索条款」。"),
+                    elem_id="library-clause-results",
+                    elem_classes="od-html",
+                )
+            with gr.Column(elem_classes="od-panel", min_width=0, elem_id="library-tags-section"):
+                gr.Markdown("## 合同自定义业务标签与备注（W89）\n为已入库合同打上业务标签（逗号或空格分隔）及说明备注，支持按标签快速汇总查找。")
+                with gr.Row(elem_classes="od-form-toolbar"):
+                    tag_contract_dd = gr.Dropdown(label="选择合同", choices=[], value=None, elem_id="library-tag-contract")
+                    tag_input = gr.Textbox(label="业务标签（逗号分隔）", placeholder="例如：重点客户, 待复签, 年度框架", elem_id="library-tag-input")
+                    tag_note_in = gr.Textbox(label="合同备注说明", placeholder="可选备注，例如：已法务初审待商务回传", elem_id="library-tag-note")
+                    tag_save_btn = gr.Button("保存标签备注", variant="primary", size="sm", scale=0, elem_id="library-tag-save-btn")
+                with gr.Row(elem_classes="od-compact-actions"):
+                    tag_filter_in = gr.Textbox(label="按标签名称筛选", placeholder="留空展示全部已打标合同", elem_id="library-tag-filter")
+                    tag_refresh_btn = gr.Button("按标签刷新", size="sm", scale=0, elem_id="library-tag-refresh-btn")
+                tag_status_html = gr.HTML("", elem_id="library-tag-status", elem_classes="od-html")
+                tags_panel_html = gr.HTML("", elem_id="library-tags-html", elem_classes="od-html")
 
             def load_library(request: gr.Request):
                 tab = request.query_params.get("tab")
@@ -2835,6 +3135,49 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             page.load(_load_evolution_contracts, None, [evo_contract, evo_html], queue=False, api_name=False)
             evo_contract.change(_show_contract_evolution, evo_contract, evo_html, queue=False, api_name=False)
             evo_refresh.click(_show_contract_evolution, evo_contract, evo_html, api_name=False)
+
+            def run_clause_search_ui(q_val, r_val, request: gr.Request):
+                res = _invoke(facade, "search_library_clauses", request, query=q_val or "", risk_level=r_val or "")
+                return res.get("html") or ""
+
+            def load_library_tags_ui(filter_tag, request: gr.Request):
+                try:
+                    lib = _invoke(facade, "library", request)
+                    choices = library_choices(lib)
+                except gr.Error:
+                    choices = []
+                res = _invoke(facade, "list_contract_tags", request, tag=filter_tag or "")
+                return gr.Dropdown(choices=choices, value=choices[0][1] if choices else None), res.get("html") or ""
+
+            def _load_library_tags_default(request: gr.Request):
+                return load_library_tags_ui("", request)
+
+            def save_library_tags_ui(cid, tags_str, note_str, filter_tag, request: gr.Request):
+                if not cid:
+                    raise gr.Error("请先选择要标注的合同。")
+                res = _invoke(facade, "save_contract_tags", request, cid, tags=tags_str or "", note=note_str or "")
+                refreshed = _invoke(facade, "list_contract_tags", request, tag=filter_tag or "")
+                saved_tags = "、".join(res.get("tags") or []) or "（已清空）"
+                return notice(f"已更新合同标签：{escape(saved_tags)}。"), refreshed.get("html") or ""
+
+            def refresh_tags_only_ui(filter_tag, request: gr.Request):
+                res = _invoke(facade, "list_contract_tags", request, tag=filter_tag or "")
+                return res.get("html") or ""
+
+            clause_search_btn.click(
+                run_clause_search_ui,
+                [clause_query_in, clause_risk_in],
+                clause_results_html,
+                api_name=False,
+            )
+            page.load(_load_library_tags_default, None, [tag_contract_dd, tags_panel_html], queue=False, api_name=False)
+            tag_save_btn.click(
+                save_library_tags_ui,
+                [tag_contract_dd, tag_input, tag_note_in, tag_filter_in],
+                [tag_status_html, tags_panel_html],
+                api_name=False,
+            )
+            tag_refresh_btn.click(refresh_tags_only_ui, tag_filter_in, tags_panel_html, api_name=False)
     pages[PAGE_PATHS["auth-library"]] = page
 
     with _blocks("合同履约提醒") as page:
