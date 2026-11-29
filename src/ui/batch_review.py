@@ -5,8 +5,21 @@ PACKAGE_HTML = '''<section class="od-panel" aria-label="合同包批量审查">
 <h2>合同包 · 正文、附件与补充协议</h2>
 <p>支持多份文字型 PDF、DOCX 或单个 ZIP 混包；最多20件、合计200页，单件仍限5 MiB／100页。TXT 等其余格式请走单件入口。批量不调用OCR；图片型PDF须单独开启 OCR 审查。</p>
 <label>① 选择合同包 <input data-batch-files type="file" multiple accept=".pdf,.docx,.zip" aria-label="选择多份PDF、DOCX或一个ZIP"></label>
+<div class="od-batch-options" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0 10px;">
+  <label style="display:flex;align-items:center;gap:6px;">审查立场
+    <select data-batch-stance aria-label="合同包批量审查立场">
+      <option value="neutral" selected>中立审校</option>
+      <option value="party_a">我方为甲方</option>
+      <option value="party_b">我方为乙方</option>
+    </select>
+  </label>
+  <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+    <input type="checkbox" data-batch-rag-calibrate> 开启 RAG 主题校准重排（regs + 场景定向）
+  </label>
+</div>
 <div class="od-actions"><button type="button" class="btn btn-secondary" data-batch-inspect>② 读取清单与角色</button>
-<button type="button" class="btn btn-primary" data-batch-start disabled>③ 按表中角色开始离线审查</button></div>
+<button type="button" class="btn btn-primary" data-batch-start disabled>③ 按表中角色开始离线审查</button>
+<button type="button" class="btn btn-primary" data-batch-export-zip hidden>下载合同包交付汇总包（.zip）</button></div>
 <p data-batch-status role="status" aria-live="polite">尚未提交。角色可人工修改；系统推断表示由文件名与页数自动识别，请核对主合同。</p>
 <div class="od-table-wrap" data-batch-manifest></div><div class="od-actions" data-batch-links></div>
 <div class="od-batch-conflict-bar" data-batch-conflict-bar hidden>
@@ -28,6 +41,9 @@ PACKAGE_JS = '''
 const input = element.querySelector('[data-batch-files]');
 const inspect = element.querySelector('[data-batch-inspect]');
 const start = element.querySelector('[data-batch-start]');
+const exportZipBtn = element.querySelector('[data-batch-export-zip]');
+const batchStance = element.querySelector('[data-batch-stance]');
+const batchRagCalibrate = element.querySelector('[data-batch-rag-calibrate]');
 const status = element.querySelector('[data-batch-status]');
 const manifest = element.querySelector('[data-batch-manifest]');
 const links = element.querySelector('[data-batch-links]');
@@ -40,8 +56,11 @@ const reportBox = element.querySelector('[data-batch-report-box]');
 const ROLE_LABELS = { primary: '主合同', attachment: '附件', supplement: '补充协议' };
 let prepared = [];
 let lastCompleted = [];
+let lastBatchOverview = null;
+let lastConflictData = null;
 function reset() {
-  prepared = []; lastCompleted = []; start.disabled = true;
+  prepared = []; lastCompleted = []; lastBatchOverview = null; lastConflictData = null; start.disabled = true;
+  if (exportZipBtn) { exportZipBtn.hidden = true; exportZipBtn.disabled = false; }
   manifest.replaceChildren(); links.replaceChildren(); conflictResult.replaceChildren();
   conflictBar.hidden = true; conflictBtn.disabled = false;
   download.hidden = true; download.removeAttribute('href'); reportBox.hidden = true;
@@ -172,8 +191,12 @@ async function send(inspectOnly) {
     const original = prepared.find(item => item.filename === select.dataset.batchRole);
     if (original && select.value !== original.role) roles[original.filename] = select.value;
   }
-  form.append('roles',JSON.stringify(roles)); inspect.disabled=true; start.disabled=true; input.disabled=true;
-  conflictBar.hidden = true; conflictResult.replaceChildren();
+  form.append('roles',JSON.stringify(roles));
+  form.append('stance', batchStance ? batchStance.value : 'neutral');
+  form.append('rag_calibrate', String(Boolean(batchRagCalibrate && batchRagCalibrate.checked)));
+  inspect.disabled=true; start.disabled=true; input.disabled=true;
+  if (exportZipBtn) exportZipBtn.hidden = true;
+  conflictBar.hidden = true; conflictResult.replaceChildren(); lastConflictData = null;
   status.textContent=inspectOnly ? '正在核实件数、页数和角色；尚未开始审查…' : '正在逐件离线审查；个别失败会保留原因，不调用OCR…';
   try {
     const response = await fetch('/api/review/batch',{method:'POST',body:form,credentials:'same-origin'});
@@ -185,6 +208,7 @@ async function send(inspectOnly) {
     } else {
       showManifest(result.items,false); prepared=[];
       const o=result.overview;
+      lastBatchOverview = o;
       status.textContent=`共${o.file_count}件，成功${o.ok_count}件，失败${o.failed_count}件；主合同：${o.primary || '未指定'}；规则总命中${o.total_hit_count}条次。附件仅解析原文，空值不代表低风险。`;
       links.replaceChildren();
       lastCompleted = result.items.filter(item=>item.status==='ok');
@@ -192,7 +216,11 @@ async function send(inspectOnly) {
         const a=document.createElement('a'); a.className='btn btn-secondary'; a.textContent='打开报告：'+item.filename;
         a.href='/ui/05-report/?review_id='+encodeURIComponent(item.review_id); links.append(a);
       }
-      if (lastCompleted.length >= 2) { conflictBar.hidden = false; }
+      if (lastCompleted.length >= 1 && exportZipBtn) { exportZipBtn.hidden = false; }
+      if (lastCompleted.length >= 2) {
+        if (conflictStance && batchStance) conflictStance.value = batchStance.value;
+        conflictBar.hidden = false;
+      }
       download.href='data:text/markdown;charset=utf-8,'+encodeURIComponent(result.report_markdown); download.hidden=false;
       element.querySelector('[data-batch-report]').textContent=result.report_markdown; reportBox.hidden=false;
     }
@@ -218,6 +246,7 @@ async function runCrossAnalysis() {
     });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.detail?.message || '跨文档冲突深审调用失败。');
+    lastConflictData = data;
     renderConflictResult(data);
   } catch (err) {
     renderConflictResult({ status: 'error', message: err.message || '跨文档冲突深审失败，请稍后重试。' });
@@ -225,8 +254,47 @@ async function runCrossAnalysis() {
     conflictBtn.disabled = false;
   }
 }
+async function exportBatchZip() {
+  if (!lastCompleted.length || !exportZipBtn) return;
+  exportZipBtn.disabled = true;
+  const rolesById = Object.create(null);
+  lastCompleted.forEach(item => { rolesById[item.review_id] = item.role; });
+  try {
+    const resp = await fetch('/api/review/batch/export.zip', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        review_ids: lastCompleted.map(item => item.review_id),
+        roles: rolesById,
+        conflict_analysis: lastConflictData,
+        batch_overview: lastBatchOverview,
+      }),
+    });
+    if (!resp.ok) {
+      let msg = '导出合同包 ZIP 失败。';
+      try { const err = await resp.json(); msg = err.detail?.message || msg; } catch (_e) {}
+      throw new Error(msg);
+    }
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'contract-package-dossier.zip';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    status.textContent = '合同包交付汇总 ZIP 已打包并触发下载。';
+  } catch (err) {
+    status.textContent = err.message || '合同包 ZIP 下载失败，请重试。';
+  } finally {
+    exportZipBtn.disabled = false;
+  }
+}
 inspect.addEventListener('click',()=>send(true)); start.addEventListener('click',()=>send(false));
 conflictBtn.addEventListener('click', runCrossAnalysis);
+if (exportZipBtn) exportZipBtn.addEventListener('click', exportBatchZip);
 element.dataset.batchReady = '1';
 '''
 

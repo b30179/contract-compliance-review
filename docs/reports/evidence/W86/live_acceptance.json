@@ -1,0 +1,37 @@
+{
+  "base_url": "http://127.0.0.1:4424",
+  "checks": {
+    "seed_review_rag_policy": {
+      "passed": true,
+      "rag_policy": "topic_calibrated"
+    },
+    "batch_params_and_zip": {
+      "passed": true,
+      "ui_controls": {
+        "hasStance": true,
+        "hasRag": true,
+        "hasExport": true
+      },
+      "zip_members_count": 6
+    },
+    "collaboration_observability": {
+      "passed": true
+    },
+    "report_redline_and_clause_library": {
+      "passed": true,
+      "redline_accordion_visible": true
+    },
+    "obligation_ics_timeline_batch": {
+      "passed": true,
+      "ics_ok": true,
+      "shift_ok": true,
+      "ics_button_visible": true
+    }
+  },
+  "screenshots": {
+    "collaboration": "docs/reports/evidence/W86/w86_collaboration.png",
+    "report_clause_library": "docs/reports/evidence/W86/w86_report_redline.png",
+    "obligation_timeline": "docs/reports/evidence/W86/w86_obligation_timeline.png"
+  },
+  "all_passed": true
+}

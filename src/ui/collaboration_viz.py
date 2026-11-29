@@ -1192,3 +1192,289 @@ def render_llm_multi_agent_panel(result: dict[str, Any] | None, *, view: str = "
         + disclaimer_html
         + '</section>'
     )
+
+
+_REJECT_REASON_ZH = {
+    "ungrounded_evidence": "原文证据未能连续匹配合同正文",
+    "invalid_clause_index": "条款索引越界或缺失",
+    "empty_evidence": "未提供有效原文摘录",
+}
+
+
+def _collect_rag_observability(result: dict[str, Any]) -> dict[str, Any]:
+    """从合规结果中提炼 RAG 策略与法条命中摘要（纯离线只读）。"""
+    rag_policy = str(result.get("rag_policy") or "default").strip() or "default"
+    rule_res = result.get("rule_result") or {}
+    comp = rule_res.get("compliance_result") or {}
+    findings = [f for f in (comp.get("findings") or []) if isinstance(f, dict)]
+
+    seen_ids: set[str] = set()
+    reg_hits = 0
+    law_hits = 0
+    sample_titles: list[str] = []
+
+    def _collect_law_entry(entry: Any) -> None:
+        nonlocal reg_hits, law_hits
+        if not isinstance(entry, dict):
+            return
+        rid = str(entry.get("record_id") or entry.get("id") or entry.get("law_id") or "").strip()
+        law_name = str(entry.get("law_title") or "").strip()
+        article_num = str(entry.get("article_number") or "").strip()
+        combined_title = f"{law_name} {article_num}".strip() if (law_name or article_num) else ""
+        title = str(entry.get("title") or entry.get("law_name") or combined_title or entry.get("article") or "").strip()
+        source_kind = str(entry.get("kind") or entry.get("source_type") or entry.get("collection") or "").lower()
+        key = rid or title
+        if not key or key in seen_ids:
+            return
+        seen_ids.add(key)
+        if "reg" in source_kind or "条例" in title or "办法" in title or "解释" in title or "规定" in title:
+            reg_hits += 1
+        else:
+            law_hits += 1
+        label = f"{rid} · {title}" if (rid and title) else (title or rid)
+        if label and len(sample_titles) < 5:
+            sample_titles.append(label[:72])
+
+    for f in findings:
+        for field in ("candidates", "retrieved_laws", "law_references", "matched_laws", "law_matches", "evidence_laws"):
+            for item in (f.get(field) or []):
+                _collect_law_entry(item)
+        for mr in (f.get("matched_rules") or []):
+            if isinstance(mr, dict):
+                for item in (mr.get("laws") or mr.get("law_references") or []):
+                    _collect_law_entry(item)
+
+    rag_citations = rule_res.get("rag_results") or rule_res.get("retrieved_laws") or []
+    for item in rag_citations:
+        _collect_law_entry(item)
+
+    return {
+        "rag_policy": rag_policy,
+        "total_unique_laws": len(seen_ids),
+        "law_hits": law_hits,
+        "reg_hits": reg_hits,
+        "sample_titles": sample_titles,
+        "candidate_filter": result.get("candidate_filter") or {},
+    }
+
+
+def render_observability_panel(result: dict[str, Any] | None) -> str:
+    """渲染多 Agent 执行耗时瀑布图、长合同并发分块遥测、RAG 策略与护栏拦截明细面板。"""
+    if not isinstance(result, dict) or not result:
+        return (
+            '<section class="od-panel od-obs-panel is-empty" aria-label="执行可观测性与护栏审计">'
+            '<h2 style="margin:0 0 6px 0;">执行可观测性与护栏审计</h2>'
+            '<p class="source-note" style="margin:0;">完成任意合同审查后，此处将展示分阶段耗时瀑布图、长合同并发分块覆盖度、RAG 重排策略与护栏拦截明细。</p>'
+            '</section>'
+        )
+
+    timing = result.get("timing_breakdown") if isinstance(result.get("timing_breakdown"), dict) else {}
+    rule_sec = timing.get("rule_seconds")
+    llm_sec = timing.get("llm_seconds")
+    other_sec = timing.get("other_seconds")
+    total_sec = timing.get("total_seconds") or result.get("elapsed_seconds")
+    budget_sec = timing.get("llm_budget_seconds")
+
+    collab = result.get("collaboration_summary") if isinstance(result.get("collaboration_summary"), dict) else {}
+    specialists = [s for s in (collab.get("specialists") or []) if isinstance(s, dict)]
+    llm_ma = result.get("llm_multi_agent") if isinstance(result.get("llm_multi_agent"), dict) else {}
+    ma_agents = llm_ma.get("agents") if isinstance(llm_ma.get("agents"), dict) else {}
+    rule_clauses = ((result.get("rule_result") or {}).get("extraction_result") or {}).get("clauses") or []
+    total_clauses = len(rule_clauses)
+
+    # 1. 瀑布图条目汇总（底座各 Stage + 大模型各 Agent）
+    waterfall_rows: list[dict[str, Any]] = []
+    for sp in specialists:
+        stage = str(sp.get("stage") or "")
+        if stage in _LLM_AGENT_STAGES:
+            continue
+        ms_val = sp.get("elapsed_ms")
+        sec_val = (float(ms_val) / 1000.0) if isinstance(ms_val, (int, float)) and not isinstance(ms_val, bool) else 0.0
+        waterfall_rows.append({
+            "label": str(sp.get("role") or stage or "离线专家"),
+            "kind": "离线底座",
+            "status": str(sp.get("status") or "success"),
+            "seconds": sec_val,
+            "meta": f"{ms_val:.1f} ms" if isinstance(ms_val, (int, float)) and not isinstance(ms_val, bool) else "内联执行",
+        })
+
+    for agent_key, default_label in (
+        ("semantic_risk", "语义风险深审 Agent"),
+        ("stance_redline", "立场改写 Agent"),
+        ("critic_judge", "质检辩论仲裁 Agent"),
+    ):
+        info = ma_agents.get(agent_key)
+        if isinstance(info, dict):
+            sec_val = float(info.get("elapsed_seconds") or 0.0)
+            usage_d = info.get("usage") if isinstance(info.get("usage"), dict) else {}
+            tok = usage_d.get("total_tokens")
+            meta_parts = [f"{sec_val:.2f} s"]
+            if isinstance(tok, int):
+                meta_parts.append(f"{tok} tokens")
+            if info.get("chunk_count"):
+                meta_parts.append(f"{info['chunk_count']} 分块")
+            if info.get("error_code"):
+                meta_parts.append(f"错误码:{info['error_code']}")
+            waterfall_rows.append({
+                "label": str(info.get("role") or default_label),
+                "kind": "大模型 Agent",
+                "status": str(info.get("status") or "pending"),
+                "seconds": sec_val,
+                "meta": " · ".join(meta_parts),
+            })
+
+    if isinstance(total_sec, (int, float)) and total_sec > 0 and not any(r["seconds"] > 0 for r in waterfall_rows):
+        waterfall_rows.append({
+            "label": "规则引擎与报告落盘",
+            "kind": "整体管线",
+            "status": str(result.get("status") or "success"),
+            "seconds": float(total_sec),
+            "meta": f"{float(total_sec):.2f} s",
+        })
+
+    max_sec = max((r["seconds"] for r in waterfall_rows), default=1.0) or 1.0
+    wf_html_rows: list[str] = []
+    for r in waterfall_rows:
+        pct = max(4.0, min(100.0, (r["seconds"] / max_sec) * 100.0)) if r["seconds"] > 0 else 4.0
+        bar_cls = "is-llm" if r["kind"] == "大模型 Agent" else "is-rule"
+        if r["status"] in {"failed", "error"}:
+            bar_cls += " is-failed"
+        wf_html_rows.append(
+            '<div class="od-obs-row">'
+            f'<div class="od-obs-label"><span>{_esc(r["label"])}</span>{_status_badge(r["status"])}</div>'
+            f'<div class="od-obs-bar-track"><div class="od-obs-bar {bar_cls}" style="width:{pct:.1f}%"></div></div>'
+            f'<div class="od-obs-val">{_esc(r["meta"])}</div>'
+            '</div>'
+        )
+
+    timing_chips: list[str] = []
+    for label, val in (("规则底座", rule_sec), ("模型调用", llm_sec), ("落盘/其余", other_sec), ("总耗时", total_sec), ("预算上限", budget_sec)):
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            timing_chips.append(f'<span>{label}：<strong>{float(val):.2f} s</strong></span>')
+
+    fallback_reason = str(llm_ma.get("fallback_reason") or result.get("fallback_reason") or "").strip()
+    fallback_banner = (
+        f'<div class="od-obs-fallback"><strong>降级 / 状态说明：</strong>{_esc(fallback_reason)}</div>'
+        if fallback_reason else ""
+    )
+
+    # 2. 长合同分块并发深审 & RAG 策略 KPI 卡
+    sem_info = ma_agents.get("semantic_risk") if isinstance(ma_agents.get("semantic_risk"), dict) else {}
+    chunk_count = sem_info.get("chunk_count") or llm_ma.get("chunk_count")
+    covered_clauses = sem_info.get("covered_clauses") or llm_ma.get("covered_clauses")
+    coverage_info = llm_ma.get("coverage") if isinstance(llm_ma.get("coverage"), dict) else {}
+    if covered_clauses is None:
+        covered_clauses = coverage_info.get("covered_clauses")
+
+    chunk_display = f"{int(chunk_count)} 块并发" if isinstance(chunk_count, int) and chunk_count > 1 else ("1 块（常规合同）" if llm_ma and llm_ma.get("status") != "disabled" else "未启用 LLM")
+    clause_cov_display = (
+        f"{int(covered_clauses)}/{total_clauses}"
+        if isinstance(covered_clauses, int) and total_clauses > 0
+        else (f"0/{total_clauses}（仅离线规则）" if total_clauses > 0 else "—")
+    )
+
+    rag_obs = _collect_rag_observability(result)
+    policy_code = rag_obs["rag_policy"]
+    policy_label = "主题校准重排（regs + 场景定向）" if policy_code == "topic_calibrated" else "默认向量检索（default）"
+    policy_cls = "is-calibrated" if policy_code == "topic_calibrated" else "is-default"
+
+    usage = llm_ma.get("usage") if isinstance(llm_ma.get("usage"), dict) else {}
+    calls_text = (
+        f"{llm_ma.get('attempted_calls', 0)}/{llm_ma.get('successful_calls', 0)}/"
+        f"{llm_ma.get('provider_response_calls', 0)}/{llm_ma.get('external_requests', 0)}"
+        if isinstance(llm_ma, dict) and llm_ma and llm_ma.get("status") != "disabled"
+        else "0/0/0/0"
+    )
+    audit = llm_ma.get("guardrail_audit") if isinstance(llm_ma.get("guardrail_audit"), dict) else {}
+
+    rag_sample_html = (
+        '<ul class="od-obs-law-list">'
+        + "".join(f"<li>{_esc(t)}</li>" for t in rag_obs["sample_titles"])
+        + '</ul>'
+        if rag_obs["sample_titles"]
+        else '<p class="source-note" style="margin:4px 0 0 0;">本次未触发带外部法条引用的条款或未返回独立检索列表。</p>'
+    )
+
+    # 3. 确定性护栏拦截明细表
+    rejected_items = [x for x in (audit.get("rejected_items") or []) if isinstance(x, dict)]
+    stripped_citations = [x for x in (audit.get("stripped_citations") or []) if isinstance(x, dict)]
+
+    if rejected_items:
+        rej_rows_list: list[str] = []
+        for item in rejected_items:
+            raw_cidx = item.get("clause_index")
+            c_label = f"条款 {raw_cidx + 1}" if isinstance(raw_cidx, int) and not isinstance(raw_cidx, bool) else "—"
+            raw_type = str(item.get("item_type") or "")
+            type_label = "语义风险" if raw_type == "semantic_finding" else ("立场改写" if raw_type == "rewrite" else raw_type)
+            reason_label = _REJECT_REASON_ZH.get(str(item.get("reason") or ""), str(item.get("reason") or "未通过护栏"))
+            rej_rows_list.append(
+                "<tr>"
+                f"<td>{_esc(type_label)}</td>"
+                f"<td>{_esc(c_label)}</td>"
+                f"<td>{_esc(item.get('title') or '未命名')}</td>"
+                f"<td>{_esc(str(item.get('evidence') or '')[:90])}</td>"
+                f"<td>{_esc(reason_label)}</td>"
+                "</tr>"
+            )
+        rej_table_html = (
+            '<div class="od-obs-table-wrap"><table class="od-obs-guard-table">'
+            '<thead><tr><th>条目类型</th><th>条款位次</th><th>标题</th><th>原摘录片段</th><th>拦截原因</th></tr></thead>'
+            f'<tbody>{"".join(rej_rows_list)}</tbody></table></div>'
+        )
+    else:
+        rej_table_html = '<p class="source-note">本次未拦截无原文依据条目（或未运行大模型阶段）。</p>'
+
+    if stripped_citations:
+        strip_rows_list: list[str] = []
+        for item in stripped_citations:
+            raw_cidx = item.get("clause_index")
+            c_label = f"条款 {raw_cidx + 1}" if isinstance(raw_cidx, int) and not isinstance(raw_cidx, bool) else "—"
+            strip_rows_list.append(
+                "<tr>"
+                f"<td>{_esc(c_label)}</td>"
+                f"<td><code>{_esc(item.get('record_id') or '')}</code></td>"
+                f"<td>{_esc(item.get('risk_title') or '未命名')}</td>"
+                "</tr>"
+            )
+        strip_table_html = (
+            '<div class="od-obs-table-wrap"><table class="od-obs-guard-table">'
+            '<thead><tr><th>条款位次</th><th>被剥离无效法条 ID</th><th>关联语义风险</th></tr></thead>'
+            f'<tbody>{"".join(strip_rows_list)}</tbody></table></div>'
+        )
+    else:
+        strip_table_html = '<p class="source-note">本次未出现被剥离的无效法条引用。</p>'
+
+    return (
+        '<section class="od-panel od-obs-panel" aria-label="执行可观测性与护栏审计">'
+        '<div class="od-obs-head">'
+        '<div><h2 style="margin:0;">执行可观测性与护栏拦截明细</h2>'
+        '<p class="source-note" style="margin:4px 0 0 0;">透明展示本次审查的分阶段耗时瀑布、长合同并发分块覆盖度、RAG 重排策略与护栏拦截详情。</p></div>'
+        f'<span class="od-obs-policy-badge {policy_cls}">RAG 策略：{_esc(policy_label)}</span>'
+        '</div>'
+        f'{fallback_banner}'
+        '<div class="od-obs-kpi-grid">'
+        f'<div class="od-obs-kpi"><span class="od-obs-kpi-label">长合同并发分块</span><strong>{_esc(chunk_display)}</strong></div>'
+        f'<div class="od-obs-kpi"><span class="od-obs-kpi-label">深审条款覆盖</span><strong>{_esc(clause_cov_display)}</strong></div>'
+        f'<div class="od-obs-kpi"><span class="od-obs-kpi-label">调用统计（尝/成/200/外请）</span><strong>{_esc(calls_text)}</strong></div>'
+        f'<div class="od-obs-kpi"><span class="od-obs-kpi-label">护栏拦截 / 剥离法条 / 柔化</span><strong>{_esc(audit.get("rejected_count", 0))} / {_esc(audit.get("stripped_citations_count", 0))} / {_esc(audit.get("softened_overreaches_count", 0))}</strong></div>'
+        f'<div class="od-obs-kpi"><span class="od-obs-kpi-label">法条库命中（法规/基础法）</span><strong>{_esc(rag_obs["total_unique_laws"])} 条（{_esc(rag_obs["reg_hits"])} / {_esc(rag_obs["law_hits"])}）</strong></div>'
+        f'<div class="od-obs-kpi"><span class="od-obs-kpi-label">Token 合计</span><strong>{_esc(usage.get("total_tokens") if usage.get("total_tokens") is not None else "—")}</strong></div>'
+        '</div>'
+        '<div class="od-obs-section">'
+        '<h3>① 分阶段执行耗时瀑布图</h3>'
+        + (f'<div class="od-obs-timing-bar">{"".join(timing_chips)}</div>' if timing_chips else '')
+        + f'<div class="od-obs-waterfall">{"".join(wf_html_rows)}</div>'
+        '</div>'
+        '<div class="od-obs-section">'
+        '<h3>② RAG 检索命中法条样本（最多前 5 条）</h3>'
+        + rag_sample_html
+        + '</div>'
+        '<div class="od-obs-section">'
+        '<h3>③ 确定性护栏拦截与法条剥离明细</h3>'
+        '<h4>无原文依据拦截条目</h4>'
+        + rej_table_html
+        + '<h4 style="margin-top:10px;">无效或编造法条 ID 剥离记录</h4>'
+        + strip_table_html
+        + '</div>'
+        '</section>'
+    )

@@ -361,7 +361,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.post('/api/review/batch')
     def batch_review(request: Request, files: list[UploadFile] = File(...), roles: str = Form('{}'),
-                     inspect_only: bool = Form(False)):
+                     inspect_only: bool = Form(False), stance: str = Form("neutral"),
+                     rag_calibrate: bool = Form(False)):
         from src.services.batch_review import MAX_BATCH_BYTES, MAX_BATCH_FILES
         try:
             if not 1 <= len(files) <= MAX_BATCH_FILES:
@@ -377,7 +378,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                 if len(data) > cap and cap == MAX_BATCH_BYTES:
                     raise ReviewError(413, 'batch_byte_limit', '上传文件超出字节上限，请拆分后提交。')
                 inputs.append((file.filename or '', data))
-            return facade.review_batch(request, inputs, selected_roles, inspect_only=inspect_only)
+            return facade.review_batch(request, inputs, selected_roles, inspect_only=inspect_only,
+                                       stance=stance, rag_calibrate=rag_calibrate)
         finally:
             for file in files:
                 file.file.close()
@@ -689,12 +691,16 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         drafted_clauses = body.get("drafted_clauses")
         if drafted_clauses is not None and not isinstance(drafted_clauses, list):
             raise StoreError(422, "invalid_completed_export_input", "drafted_clauses 必须是列表。")
+        rewrite_overrides = body.get("rewrite_overrides")
+        if rewrite_overrides is not None and not isinstance(rewrite_overrides, dict):
+            raise StoreError(422, "invalid_completed_export_input", "rewrite_overrides 必须是映射对象。")
         docx_bytes = facade.export_completed_docx(
             request,
             review_id,
             selected_rewrite_indices=selected_rewrites,
             blank_fills=blank_fills,
             drafted_clauses=drafted_clauses,
+            rewrite_overrides=rewrite_overrides,
         )
         safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
         name = f"completed-{safe_id}.docx"
@@ -843,6 +849,128 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             media_type="text/csv; charset=utf-8",
             headers={
                 "Content-Disposition": 'attachment; filename="contract-key-terms-ledger.csv"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.post("/api/review/{review_id}/export-revised.docx")
+    def export_revised_docx_api(request: Request, review_id: str, payload: dict | None = None):
+        if payload is not None and not isinstance(payload, dict):
+            raise StoreError(422, "invalid_revised_export_input", "请提交有效的 JSON 修订导出参数。")
+        body = payload or {}
+        selected_rewrites = body.get("selected_rewrites")
+        if selected_rewrites is not None and not isinstance(selected_rewrites, list):
+            raise StoreError(422, "invalid_revised_export_input", "selected_rewrites 必须是列表。")
+        rewrite_overrides = body.get("rewrite_overrides")
+        if rewrite_overrides is not None and not isinstance(rewrite_overrides, dict):
+            raise StoreError(422, "invalid_revised_export_input", "rewrite_overrides 必须是映射对象。")
+        variant = str(body.get("variant") or "revised").strip().lower()
+        docx_bytes = facade.export_revised_docx_with_overrides(
+            request,
+            review_id,
+            selected_rewrite_indices=selected_rewrites,
+            rewrite_overrides=rewrite_overrides,
+            variant=variant,
+        )
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        dl_name = f"review-{safe_id}-{variant}.docx"
+        return Response(
+            docx_bytes,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={
+                "Content-Disposition": f'attachment; filename="{dl_name}"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.get("/api/clause-library")
+    def list_clause_library_api(request: Request, query: str = "", category: str = ""):
+        return facade.list_clause_library(request, query=query, category=category)
+
+    @app.post("/api/clause-library")
+    async def create_clause_library_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            raise StoreError(422, "invalid_clause_library", "请提交有效的 JSON 标准条款配置。") from None
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_clause_library", "标准条款配置必须为 JSON 对象。")
+        return facade.add_clause_library_item(
+            request,
+            str(payload.get("title") or ""),
+            str(payload.get("content") or ""),
+            category=str(payload.get("category") or "通用条款"),
+            tags=payload.get("tags"),
+            source_note=str(payload.get("source_note") or ""),
+        )
+
+    @app.post("/api/clause-library/presets")
+    def add_clause_library_presets_api(request: Request):
+        return facade.add_clause_library_presets(request)
+
+    @app.get("/api/clause-library/export")
+    def export_clause_library_api(request: Request):
+        return JSONResponse(facade.export_clause_library(request), headers={"Cache-Control": "private, no-store"})
+
+    @app.post("/api/clause-library/import")
+    async def import_clause_library_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            raise StoreError(422, "invalid_clause_library", "请提交有效的 JSON 条款包。") from None
+        return facade.import_clause_library(request, payload)
+
+    @app.delete("/api/clause-library/{clause_id}")
+    def delete_clause_library_api(request: Request, clause_id: str):
+        return facade.delete_clause_library_item(request, clause_id)
+
+    @app.get("/api/obligations/calendar.ics")
+    def download_obligations_ics_api(request: Request, contract_id: str = "", include_closed: bool = False):
+        ics_bytes = facade.export_obligations_ics(
+            request,
+            contract_id=contract_id or None,
+            include_closed=include_closed,
+        )
+        return Response(
+            ics_bytes,
+            media_type="text/calendar; charset=utf-8",
+            headers={
+                "Content-Disposition": 'attachment; filename="contract-obligations.ics"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.post("/api/obligations/batch")
+    def batch_change_obligations_api(request: Request, payload: dict):
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_batch_obligations", "请提交有效的 JSON 批量维护请求。")
+        return facade.batch_change_obligations(
+            request,
+            payload.get("obligation_ids"),
+            action=str(payload.get("action") or ""),
+            shift_days=payload.get("shift_days"),
+            source_note=payload.get("source_note"),
+        )
+
+    @app.post("/api/review/batch/export.zip")
+    def export_batch_dossier_zip_api(request: Request, payload: dict):
+        if not isinstance(payload, dict):
+            raise StoreError(422, "invalid_batch_export", "请提交有效的 JSON 合同包导出参数。")
+        zip_bytes = facade.export_batch_dossier_zip(
+            request,
+            payload.get("review_ids"),
+            roles=payload.get("roles") if isinstance(payload.get("roles"), dict) else None,
+            conflict_analysis=payload.get("conflict_analysis") if isinstance(payload.get("conflict_analysis"), dict) else None,
+            batch_overview=payload.get("batch_overview") if isinstance(payload.get("batch_overview"), dict) else None,
+        )
+        return Response(
+            zip_bytes,
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": 'attachment; filename="contract-package-dossier.zip"',
                 "X-Content-Type-Options": "nosniff",
                 "Cache-Control": "private, no-store",
             },

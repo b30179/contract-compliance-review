@@ -141,12 +141,33 @@ def _filter_rewrites(
     return picked, (len(picked), total)
 
 
+def _normalize_rewrite_overrides(
+    rewrite_overrides: dict[int, str] | dict[str, str] | None,
+) -> dict[int, str]:
+    """规范化用户行内微调的改写映射（非负整数索引 -> 替换正文）。"""
+    normalized: dict[int, str] = {}
+    if not isinstance(rewrite_overrides, dict):
+        return normalized
+    for key, val in rewrite_overrides.items():
+        if isinstance(key, int) and not isinstance(key, bool) and key >= 0:
+            idx = key
+        elif isinstance(key, str) and key.strip().isdigit():
+            idx = int(key.strip())
+        else:
+            continue
+        clean_val = _clean_xml_text(str(val or "")).strip()
+        if clean_val:
+            normalized[idx] = clean_val
+    return normalized
+
+
 def _extract_llm_multi_agent_payload(
     result: dict[str, Any],
     *,
     selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
+    rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """提取已通过规则/RAG 护栏校验的大模型多 Agent 语义风险与立场改写列表。"""
+    """提取已通过规则/RAG 护栏校验的大模型多 Agent 语义风险与立场改写列表（支持用户行内微调覆盖）。"""
     llm_ma = result.get("llm_multi_agent")
     if not isinstance(llm_ma, dict) or not llm_ma:
         return [], []
@@ -163,8 +184,20 @@ def _extract_llm_multi_agent_payload(
             return False
         return True
 
+    overrides = _normalize_rewrite_overrides(rewrite_overrides)
     semantic_findings = [item for item in (llm_ma.get("semantic_findings") or []) if _passed_guardrail(item)]
-    rewrites = [item for item in (llm_ma.get("rewrites") or []) if _passed_guardrail(item)]
+    rewrites: list[dict[str, Any]] = []
+    for raw_item in llm_ma.get("rewrites") or []:
+        if not _passed_guardrail(raw_item):
+            continue
+        idx = len(rewrites)
+        item_copy = dict(raw_item)
+        if idx in overrides:
+            base_text = str(item_copy.get("proposed_clause") or "").strip()
+            item_copy["proposed_clause"] = overrides[idx]
+            if overrides[idx] != base_text:
+                item_copy["_user_edited"] = True
+        rewrites.append(item_copy)
     selected_rewrites, _ = _filter_rewrites(rewrites, selected_rewrite_indices)
     return semantic_findings, selected_rewrites
 
@@ -174,6 +207,7 @@ def _collect_comments(
     finding_reviews: list[dict[str, Any]] | None = None,
     *,
     selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
+    rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """整理总览批注与条款级风险/立场/自定义红线/质检/人工复核批注列表。"""
     displayed = result.get("display_rule_result") or result.get("rule_result") or {}
@@ -198,7 +232,10 @@ def _collect_comments(
             clause_text_by_idx.setdefault(pos, str(clause.get("text") or ""))
 
     critic_flags = [_extract_critic_flag(f, clause_text_by_idx) for f in raw_flags]
-    all_semantic, all_rewrites = _extract_llm_multi_agent_payload(result)
+    all_semantic, all_rewrites = _extract_llm_multi_agent_payload(
+        result,
+        rewrite_overrides=rewrite_overrides,
+    )
     llm_semantic_findings = all_semantic
     llm_rewrites, rw_selection = _filter_rewrites(all_rewrites, selected_rewrite_indices)
 
@@ -437,6 +474,7 @@ def _collect_revision_rows(
     finding_reviews: list[dict[str, Any]] | None = None,
     *,
     selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
+    rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> list[tuple[str, str, str]]:
     """整理谈判修改建议对照表的数据行（条款/维度、风险与立场说明、建议改写与人工复核意见）。"""
     displayed = result.get("display_rule_result") or result.get("rule_result") or {}
@@ -570,6 +608,7 @@ def _collect_revision_rows(
     llm_semantic_findings, llm_rewrites = _extract_llm_multi_agent_payload(
         result,
         selected_rewrite_indices=selected_rewrite_indices,
+        rewrite_overrides=rewrite_overrides,
     )
     for item in llm_semantic_findings:
         c_idx = item.get("clause_index")
@@ -601,7 +640,8 @@ def _collect_revision_rows(
         c_idx = rw.get("clause_index")
         clause_part = f" · 条款 {c_idx + 1}" if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
         target_label = str(rw.get("target_label") or "立场改写条款").strip()
-        col1 = f"立场改写{clause_part}：{target_label}"
+        edited_tag = "（含人工行内微调）" if rw.get("_user_edited") else ""
+        col1 = f"立场改写{clause_part}：{target_label}{edited_tag}"
 
         col2_lines = []
         excerpt = str(rw.get("original_excerpt") or "").strip()
@@ -886,6 +926,7 @@ def build_annotated_docx(
     finding_reviews: list[dict[str, Any]] | None = None,
     include_revision_appendix: bool = True,
     selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
+    rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> bytes:
     """为审查结果构建带原生 Word 批注（Comments）及可选谈判修改对照表的 .docx 字节流。"""
     base_bytes = source_docx_bytes
@@ -902,12 +943,14 @@ def build_annotated_docx(
         result,
         finding_reviews=finding_reviews,
         selected_rewrite_indices=selected_rewrite_indices,
+        rewrite_overrides=rewrite_overrides,
     )
     appendix_rows = (
         _collect_revision_rows(
             result,
             finding_reviews=finding_reviews,
             selected_rewrite_indices=selected_rewrite_indices,
+            rewrite_overrides=rewrite_overrides,
         )
         if include_revision_appendix
         else None
@@ -921,6 +964,7 @@ def build_revised_docx(
     source_docx_bytes: bytes | None = None,
     selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
     include_revision_appendix: bool = True,
+    rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> bytes:
     """按勾选的大模型立场改写直接替换合同对应段落（或文末追加补充条款）并生成修订二稿 .docx。"""
     base_bytes = source_docx_bytes
@@ -954,6 +998,7 @@ def build_revised_docx(
     _, selected_rewrites = _extract_llm_multi_agent_payload(
         result,
         selected_rewrite_indices=selected_rewrite_indices,
+        rewrite_overrides=rewrite_overrides,
     )
 
     applied_rows: list[tuple[str, str, str]] = []
@@ -976,12 +1021,14 @@ def build_revised_docx(
         if p_idx is not None:
             _replace_paragraph_text(paragraphs[p_idx], proposed)
             para_texts[p_idx] = _compact(proposed)
-            action_label = f"条款 {c_idx + 1} · {target_label}\n（动作：替换原文）"
+            edited_mark = " · 含人工行内微调" if rw.get("_user_edited") else ""
+            action_label = f"条款 {c_idx + 1} · {target_label}\n（动作：替换原文{edited_mark}）"
             before_col = excerpt or clause_text or "对应原文条款"
         else:
             supplement_elements.extend(_build_supplement_paragraphs(target_label, proposed))
             prefix = f"条款 {c_idx + 1} · " if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
-            action_label = f"{prefix}{target_label}\n（动作：新增补充）"
+            edited_mark = " · 含人工行内微调" if rw.get("_user_edited") else ""
+            action_label = f"{prefix}{target_label}\n（动作：新增补充{edited_mark}）"
             before_col = excerpt or "原文未定位到对应独立段落，已作为补充条款写入文末。"
 
         after_col = f"已写入正文：{proposed}"
@@ -1024,6 +1071,7 @@ def build_completed_docx(
     selected_rewrite_indices: list[int] | set[int] | tuple[int, ...] | None = None,
     blank_fills: dict[str, str] | None = None,
     drafted_clauses: list[dict[str, Any]] | None = None,
+    rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> bytes:
     """基于修订二稿进一步应用空白占位填补与大模型起草缺失条款，输出完整签约版 .docx。"""
     revised_bytes = build_revised_docx(
@@ -1031,6 +1079,7 @@ def build_completed_docx(
         source_docx_bytes=source_docx_bytes,
         selected_rewrite_indices=selected_rewrite_indices,
         include_revision_appendix=True,
+        rewrite_overrides=rewrite_overrides,
     )
     fills = {
         str(k).strip(): _clean_xml_text(str(v or "").strip())

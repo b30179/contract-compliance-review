@@ -20,6 +20,7 @@ from src.ui.collaboration_viz import (
     render_collaboration_topology,
     render_completeness_and_stance_panel,
     render_llm_multi_agent_panel,
+    render_observability_panel,
 )
 from src.ui.layout import design_shell
 from src.ui.navigation import LIBRARY_PATH, NAVIGATION
@@ -1052,6 +1053,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                   elem_classes="od-html", js_on_load=COLLAB_INTERACTION_JS)
             llm_ma_collab_panel = gr.HTML(render_llm_multi_agent_panel(None, view="collaboration"),
                                           elem_id="workspace-collaboration-llm-multi-agent", elem_classes="od-html")
+            observability_panel = gr.HTML(render_observability_panel(None),
+                                          elem_id="workspace-collaboration-observability", elem_classes="od-html")
             cards, payloads = [], []
             with gr.Row(elem_classes="specialist-grid"):
                 for key, heading in (("extractor", "1 · 条款抽取"), ("compliance", "2 · 合规校验"), ("reporter", "3 · 报告生成")):
@@ -1096,6 +1099,16 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             refresh.click(load_collaboration, None, outputs, api_name=False)
             page.load(load_arbitration, None, [arbitration, llm_ma_collab_panel], api_name=False)
             refresh.click(load_arbitration, None, [arbitration, llm_ma_collab_panel], api_name=False)
+
+            def load_observability(request: gr.Request):
+                try:
+                    current_result = _current(facade, request)
+                except gr.Error:
+                    return render_observability_panel(None)
+                return render_observability_panel(current_result)
+
+            page.load(load_observability, None, observability_panel, api_name=False)
+            refresh.click(load_observability, None, observability_panel, api_name=False)
     pages[PAGE_PATHS["collaboration"]] = page
 
     with _blocks("合规报告") as page:
@@ -1125,6 +1138,32 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                           elem_id="report-export-confirm")
                     export = gr.Button("准备报告下载", size="sm", interactive=False, elem_id="report-export")
                     download = gr.HTML(elem_id="workspace-report-download", elem_classes="od-html")
+                    with gr.Accordion("在线红绿修订预览与行内微调（导出前可编辑）", open=False, elem_id="report-redline-accordion"):
+                        from src.services.clause_library import render_rewrites_redline_preview_html
+
+                        redline_overrides_state = gr.State({})
+                        redline_preview_html = gr.HTML(render_rewrites_redline_preview_html(None), elem_id="report-redline-preview", elem_classes="od-html")
+                        with gr.Row(elem_classes="od-grid-2"):
+                            redline_edit_pick = gr.Dropdown(label="选择要微调或收藏的改写条款", choices=[], value=None, elem_id="report-redline-pick")
+                            redline_save_lib_cat = gr.Dropdown(
+                                label="收藏入库分类",
+                                choices=["保密与数据", "违约与赔偿", "验收与交付", "付款与结算", "知识产权", "争议解决", "解除与终止", "通用条款"],
+                                value="通用条款",
+                                elem_id="report-redline-lib-category",
+                            )
+                        redline_edit_box = gr.Textbox(
+                            label="行内微调拟替换正文（保存后同步刷新红绿预览并进入修订 Word 导出）",
+                            lines=4,
+                            elem_id="report-redline-editor",
+                        )
+                        with gr.Row(elem_classes="od-compact-actions"):
+                            redline_apply_btn = gr.Button("保存行内微调并刷新对比", variant="primary", size="sm", scale=0, elem_id="report-redline-apply")
+                            redline_reset_btn = gr.Button("还原 AI 原建议", size="sm", scale=0, elem_id="report-redline-reset")
+                            redline_export_btn = gr.Button("导出含微调修订二稿（.docx）", size="sm", scale=0, elem_id="report-redline-export")
+                            redline_save_lib_btn = gr.Button("收藏此条至标准条款库", size="sm", scale=0, elem_id="report-redline-save-lib")
+                        redline_status = gr.HTML("", elem_id="report-redline-status", elem_classes="od-html")
+                        redline_download = gr.HTML("", elem_id="report-redline-download", elem_classes="od-html",
+                                                   js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
             with gr.Tabs(elem_classes="od-tabs") as report_tabs:
                 with gr.Tab("规则信号", id="signals"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
@@ -1209,6 +1248,36 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         draft_result = gr.HTML(render_clause_draft_html({}), elem_id="draft-result", elem_classes="od-html")
                         draft_download = gr.HTML("", elem_id="draft-download", elem_classes="od-html",
                             js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
+                        with gr.Column(elem_classes="od-panel", elem_id="clause-library-section"):
+                            from src.services.clause_library import VALID_CLAUSE_CATEGORIES, render_clause_library_html
+
+                            gr.Markdown("## 企业／个人标准条款库\n将高质量示范条款或审定改写条款沉淀入库，在后续合同补全时一键引用插入定稿。")
+                            with gr.Row(elem_classes="od-grid-3"):
+                                clause_lib_search = gr.Textbox(label="关键词检索条款库", placeholder="例如：责任上限 / 保密 / 验收", elem_id="clause-lib-search")
+                                clause_lib_category_filter = gr.Dropdown(
+                                    label="按分类筛选",
+                                    choices=["全部", *VALID_CLAUSE_CATEGORIES],
+                                    value="全部",
+                                    elem_id="clause-lib-category-filter",
+                                )
+                                clause_lib_pick = gr.Dropdown(label="选择要插入或删除的库内条款", choices=[], value=None, elem_id="clause-lib-pick")
+                            with gr.Row(elem_classes="od-compact-actions"):
+                                clause_lib_refresh_btn = gr.Button("刷新／筛选条款库", size="sm", scale=0, elem_id="clause-lib-refresh-btn")
+                                clause_lib_preset_btn = gr.Button("加载企业标准示范条款（4条）", size="sm", scale=0, elem_id="clause-lib-preset-btn")
+                                clause_lib_insert_btn = gr.Button("插入所选条款至本次补全定稿", variant="primary", size="sm", scale=0, elem_id="clause-lib-insert-btn")
+                                clause_lib_del_btn = gr.Button("删除所选条目", size="sm", scale=0, elem_id="clause-lib-del-btn")
+                            clause_lib_status = gr.HTML("", elem_id="clause-lib-status", elem_classes="od-html")
+                            clause_lib_list = gr.HTML(render_clause_library_html([]), elem_id="clause-lib-list", elem_classes="od-html")
+                            with gr.Accordion("新增标准条款 ／ JSON 导入导出", open=False, elem_id="clause-lib-manage-accordion"):
+                                with gr.Row(elem_classes="od-grid-2"):
+                                    clause_lib_title = gr.Textbox(label="条款标题", placeholder="例如：数据合规与模型禁训条款", elem_id="clause-lib-title")
+                                    clause_lib_category = gr.Dropdown(label="条款分类", choices=list(VALID_CLAUSE_CATEGORIES), value="通用条款", elem_id="clause-lib-category")
+                                clause_lib_content = gr.Textbox(label="标准条款正文", lines=4, elem_id="clause-lib-content")
+                                with gr.Row(elem_classes="od-compact-actions"):
+                                    clause_lib_add_btn = gr.Button("新增入库", variant="primary", size="sm", scale=0, elem_id="clause-lib-add-btn")
+                                    clause_lib_export_btn = gr.Button("导出条款库 JSON", size="sm", scale=0, elem_id="clause-lib-export-btn")
+                                clause_lib_export_box = gr.Textbox(label="条款库 JSON（可用于导入或备份）", lines=4, elem_id="clause-lib-import-json")
+                                clause_lib_import_btn = gr.Button("从上方 JSON 批量导入条款", size="sm", scale=0, elem_id="clause-lib-import-btn")
                 with gr.Tab("谈判沟通函", id="negotiation"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
                         from src.agents.negotiation_letter_llm import TONE_LABELS, render_negotiation_letter_html
@@ -1505,7 +1574,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         fills[k_clean] = v_clean
                 return fills
 
-            def export_completed_docx_ui(selected_review, selected_rewrites, blanks_text, drafts_list, request: gr.Request):
+            def export_completed_docx_ui(selected_review, selected_rewrites, blanks_text, drafts_list, overrides_dict, request: gr.Request):
                 if not selected_review:
                     raise gr.Error("尚未读取当前审查记录，无法导出定稿 Word。")
                 fills = _parse_blank_fills_text(blanks_text)
@@ -1518,6 +1587,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     selected_rewrite_indices=picked,
                     blank_fills=fills,
                     drafted_clauses=drafts_list if isinstance(drafts_list, list) else None,
+                    rewrite_overrides=overrides_dict if isinstance(overrides_dict, dict) else None,
                 )
                 b64 = base64.b64encode(docx_bytes).decode("ascii")
                 safe_id = "".join(ch for ch in str(selected_review) if ch.isalnum() or ch in "-_")[:12] or "review"
@@ -1537,8 +1607,311 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             )
             draft_export_btn.click(
                 export_completed_docx_ui,
-                [review_id, rewrite_selector, draft_blank_fills, draft_state],
+                [review_id, rewrite_selector, draft_blank_fills, draft_state, redline_overrides_state],
                 draft_download,
+                api_name=False,
+            )
+
+            def _passed_rewrites(payload: dict | None) -> list[dict]:
+                llm_ma = payload.get("llm_multi_agent") if isinstance(payload, dict) else None
+                if not isinstance(llm_ma, dict) or llm_ma.get("status") == "disabled" or llm_ma.get("enabled") is False:
+                    return []
+                return [
+                    rw for rw in (llm_ma.get("rewrites") or [])
+                    if isinstance(rw, dict)
+                    and rw.get("guardrail_rejected") is not True
+                    and str(rw.get("guardrail_status") or "").strip().lower() != "rejected"
+                ]
+
+            def load_redline_preview(request: gr.Request):
+                from src.services.clause_library import render_rewrites_redline_preview_html
+                try:
+                    current_res = _current(facade, request)
+                except gr.Error:
+                    current_res = None
+                choices, _ = _rewrite_export_choices(current_res)
+                rewrites = _passed_rewrites(current_res)
+                first_val = choices[0][1] if choices else None
+                first_text = str(rewrites[0].get("proposed_clause") or "") if rewrites else ""
+                return (
+                    {},
+                    render_rewrites_redline_preview_html(current_res),
+                    gr.Dropdown(choices=choices, value=first_val),
+                    first_text,
+                    "",
+                    "",
+                )
+
+            def refresh_redline_preview_on_select(selected_review, selected_rewrites, overrides_dict, request: gr.Request):
+                from src.services.clause_library import render_rewrites_redline_preview_html
+                if not selected_review:
+                    return render_rewrites_redline_preview_html(None)
+                try:
+                    payload = _invoke(facade, "get_review", request, selected_review)
+                except gr.Error:
+                    return render_rewrites_redline_preview_html(None)
+                picked = [int(x) for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                return render_rewrites_redline_preview_html(payload, selected_indices=picked, overrides=overrides_dict or {})
+
+            def pick_redline_clause_for_edit(selected_review, pick_idx, overrides_dict, request: gr.Request):
+                if not selected_review or pick_idx is None or not str(pick_idx).strip().isdigit():
+                    return ""
+                idx = int(str(pick_idx).strip())
+                ov = overrides_dict if isinstance(overrides_dict, dict) else {}
+                if str(idx) in ov:
+                    return str(ov[str(idx)])
+                if idx in ov:
+                    return str(ov[idx])
+                try:
+                    payload = _invoke(facade, "get_review", request, selected_review)
+                except gr.Error:
+                    return ""
+                rewrites = _passed_rewrites(payload)
+                if 0 <= idx < len(rewrites):
+                    return str(rewrites[idx].get("proposed_clause") or "")
+                return ""
+
+            def apply_redline_override(selected_review, pick_idx, edited_text, selected_rewrites, overrides_dict, request: gr.Request):
+                from src.services.clause_library import render_rewrites_redline_preview_html
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录。")
+                if pick_idx is None or not str(pick_idx).strip().isdigit():
+                    raise gr.Error("请先在下拉框中选择要微调的改写条款。")
+                clean = str(edited_text or "").strip()
+                if not clean:
+                    raise gr.Error("微调正文不能为空；若需取消微调请点击「还原 AI 原建议」。")
+                updated = {str(k): str(v) for k, v in (overrides_dict or {}).items()}
+                updated[str(pick_idx).strip()] = clean
+                payload = _invoke(facade, "get_review", request, selected_review)
+                picked = [int(x) for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                preview = render_rewrites_redline_preview_html(payload, selected_indices=picked, overrides=updated)
+                return updated, preview, notice(f"已保存第 {int(str(pick_idx).strip()) + 1} 条行内微调，预览与 Word 导出将采纳此正文。"), ""
+
+            def reset_redline_override(selected_review, pick_idx, selected_rewrites, overrides_dict, request: gr.Request):
+                from src.services.clause_library import render_rewrites_redline_preview_html
+                if not selected_review:
+                    return overrides_dict or {}, render_rewrites_redline_preview_html(None), "", "", ""
+                updated = {str(k): str(v) for k, v in (overrides_dict or {}).items()}
+                idx_str = str(pick_idx or "").strip()
+                updated.pop(idx_str, None)
+                payload = _invoke(facade, "get_review", request, selected_review)
+                picked = [int(x) for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                rewrites = _passed_rewrites(payload)
+                orig_text = str(rewrites[int(idx_str)].get("proposed_clause") or "") if idx_str.isdigit() and 0 <= int(idx_str) < len(rewrites) else ""
+                preview = render_rewrites_redline_preview_html(payload, selected_indices=picked, overrides=updated)
+                return updated, preview, orig_text, notice("已还原为 AI 原改写建议。"), ""
+
+            def export_redline_revised_docx_ui(selected_review, selected_rewrites, overrides_dict, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法导出含微调修订二稿。")
+                picked = [int(x) for x in (selected_rewrites or []) if str(x).strip().isdigit()]
+                docx_bytes = _invoke(
+                    facade,
+                    "export_revised_docx_with_overrides",
+                    request,
+                    selected_review,
+                    selected_rewrite_indices=picked,
+                    rewrite_overrides=overrides_dict if isinstance(overrides_dict, dict) else None,
+                    variant="revised",
+                )
+                b64 = base64.b64encode(docx_bytes).decode("ascii")
+                safe_id = "".join(ch for ch in str(selected_review) if ch.isalnum() or ch in "-_")[:12] or "review"
+                return (
+                    f'<a class="btn" download="revised-edited-{escape(safe_id)}.docx" '
+                    f'href="data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,{b64}">'
+                    f'点击保存含微调修订二稿（revised-edited-{escape(safe_id)}.docx）</a>'
+                )
+
+            def _format_clause_lib_outputs(request: gr.Request, query: str = "", cat: str = "全部", status_html: str = ""):
+                from src.services.clause_library import render_clause_library_html
+                res = _invoke(facade, "list_clause_library", request, query=query or "", category=cat or "")
+                items = res.get("items") or []
+                choices = [(f"[{c.get('category', '通用条款')}] {c.get('title', '未命名')}", str(c.get("id") or "")) for c in items if c.get("id")]
+                first = choices[0][1] if choices else None
+                return render_clause_library_html(items), gr.Dropdown(choices=choices, value=first), status_html
+
+            def load_clause_library_ui(query: str = "", cat: str = "全部", request: gr.Request = None):
+                return _format_clause_lib_outputs(request, query=query, cat=cat, status_html="")
+
+            def save_redline_to_library(selected_review, pick_idx, edited_text, cat, search_q, filter_cat, request: gr.Request):
+                if pick_idx is None or not str(pick_idx).strip().isdigit():
+                    raise gr.Error("请先选择要收藏的改写条款。")
+                content = str(edited_text or "").strip()
+                title = f"审定改写条款 #{int(str(pick_idx).strip()) + 1}"
+                if selected_review:
+                    try:
+                        payload = _invoke(facade, "get_review", request, selected_review)
+                        rewrites = _passed_rewrites(payload)
+                        idx = int(str(pick_idx).strip())
+                        if 0 <= idx < len(rewrites):
+                            title = str(rewrites[idx].get("target_label") or title)[:60]
+                            if not content:
+                                content = str(rewrites[idx].get("proposed_clause") or "").strip()
+                    except gr.Error:
+                        pass
+                if not content:
+                    raise gr.Error("条款正文为空，无法收藏入库。")
+                _invoke(
+                    facade,
+                    "add_clause_library_item",
+                    request,
+                    title,
+                    content,
+                    category=cat or "通用条款",
+                    source_note="来自审查页改写收藏",
+                )
+                lib_html, pick_dd, _ = _format_clause_lib_outputs(request, query=search_q, cat=filter_cat)
+                return notice(f"已收藏「{title}」至标准条款库（补全与起草页可直接引用）。"), lib_html, pick_dd
+
+            def add_clause_lib_presets_ui(search_q, filter_cat, request: gr.Request):
+                _invoke(facade, "add_clause_library_presets", request)
+                return _format_clause_lib_outputs(request, query=search_q, cat=filter_cat, status_html=notice("已加载企业标准示范条款包（按标题与正文自动去重）。"))
+
+            def add_clause_lib_item_ui(title, cat, content, search_q, filter_cat, request: gr.Request):
+                _invoke(facade, "add_clause_library_item", request, title, content, category=cat or "通用条款")
+                lib_html, pick_dd, _ = _format_clause_lib_outputs(request, query=search_q, cat=filter_cat)
+                return lib_html, pick_dd, notice("已新增标准条款至条款库。"), "", ""
+
+            def delete_clause_lib_item_ui(cid, search_q, filter_cat, request: gr.Request):
+                if not cid:
+                    raise gr.Error("请先选择要删除的标准条款。")
+                _invoke(facade, "delete_clause_library_item", request, cid)
+                return _format_clause_lib_outputs(request, query=search_q, cat=filter_cat, status_html=notice("已从条款库删除所选条目。"))
+
+            def insert_clause_lib_to_draft(cid, drafts_list, request: gr.Request):
+                if not cid:
+                    raise gr.Error("请先选择要插入的标准条款。")
+                items = _invoke(facade, "list_clause_library", request).get("items") or []
+                picked = next((c for c in items if str(c.get("id") or "") == str(cid)), None)
+                if not picked:
+                    raise gr.Error("未找到所选标准条款，请刷新条款库后重试。")
+                existing = list(drafts_list) if isinstance(drafts_list, list) else []
+                existing.append({
+                    "dimension": str(picked.get("category") or "标准条款库"),
+                    "title": str(picked.get("title") or "标准补全条款"),
+                    "clause_text": str(picked.get("content") or ""),
+                    "rationale": f"引用企业标准条款库（{picked.get('id')}）",
+                    "negotiation_note": str(picked.get("source_note") or "企业标准化范本条款"),
+                })
+                rendered = render_clause_draft_html({
+                    "status": "success",
+                    "provider": "标准条款库",
+                    "model": "人工选用（零模型调用）",
+                    "elapsed_seconds": 0.0,
+                    "summary": f"已纳入 {len(existing)} 条待写入定稿的补全/标准条款（点击「合并填空／改写／补全条款并导出定稿」即可写入 Word）。",
+                    "drafted_clauses": existing,
+                })
+                return existing, rendered, notice(f"已插入「{picked.get('title')}」到本次补全草案清单。")
+
+            def export_clause_lib_json_ui(request: gr.Request):
+                payload = _invoke(facade, "export_clause_library", request)
+                return json.dumps(payload, ensure_ascii=False, indent=2), notice(f"已导出 {payload.get('clause_count', 0)} 条标准条款 JSON。")
+
+            def import_clause_lib_json_ui(raw_json, search_q, filter_cat, request: gr.Request):
+                res = _invoke(facade, "import_clause_library", request, raw_json or "")
+                lib_html, pick_dd, _ = _format_clause_lib_outputs(request, query=search_q, cat=filter_cat)
+                msg = f"导入完成：新增 {res.get('imported', 0)} 条，跳过重复 {res.get('skipped', 0)} 条。"
+                return lib_html, pick_dd, notice(msg)
+
+            page.load(
+                load_redline_preview,
+                None,
+                [redline_overrides_state, redline_preview_html, redline_edit_pick, redline_edit_box, redline_status, redline_download],
+                api_name=False,
+            )
+            refresh.click(
+                load_redline_preview,
+                None,
+                [redline_overrides_state, redline_preview_html, redline_edit_pick, redline_edit_box, redline_status, redline_download],
+                api_name=False,
+            )
+            rewrite_selector.change(
+                refresh_redline_preview_on_select,
+                [review_id, rewrite_selector, redline_overrides_state],
+                redline_preview_html,
+                queue=False,
+                api_name=False,
+            )
+            redline_edit_pick.change(
+                pick_redline_clause_for_edit,
+                [review_id, redline_edit_pick, redline_overrides_state],
+                redline_edit_box,
+                queue=False,
+                api_name=False,
+            )
+            redline_apply_btn.click(
+                apply_redline_override,
+                [review_id, redline_edit_pick, redline_edit_box, rewrite_selector, redline_overrides_state],
+                [redline_overrides_state, redline_preview_html, redline_status, redline_download],
+                api_name=False,
+            )
+            redline_reset_btn.click(
+                reset_redline_override,
+                [review_id, redline_edit_pick, rewrite_selector, redline_overrides_state],
+                [redline_overrides_state, redline_preview_html, redline_edit_box, redline_status, redline_download],
+                api_name=False,
+            )
+            redline_export_btn.click(
+                export_redline_revised_docx_ui,
+                [review_id, rewrite_selector, redline_overrides_state],
+                redline_download,
+                api_name=False,
+            )
+            redline_save_lib_btn.click(
+                save_redline_to_library,
+                [review_id, redline_edit_pick, redline_edit_box, redline_save_lib_cat, clause_lib_search, clause_lib_category_filter],
+                [redline_status, clause_lib_list, clause_lib_pick],
+                api_name=False,
+            )
+            def _load_clause_lib_on_page(request: gr.Request):
+                return load_clause_library_ui("", "全部", request)
+
+            page.load(
+                _load_clause_lib_on_page,
+                None,
+                [clause_lib_list, clause_lib_pick, clause_lib_status],
+                api_name=False,
+            )
+            clause_lib_refresh_btn.click(
+                load_clause_library_ui,
+                [clause_lib_search, clause_lib_category_filter],
+                [clause_lib_list, clause_lib_pick, clause_lib_status],
+                api_name=False,
+            )
+            clause_lib_preset_btn.click(
+                add_clause_lib_presets_ui,
+                [clause_lib_search, clause_lib_category_filter],
+                [clause_lib_list, clause_lib_pick, clause_lib_status],
+                api_name=False,
+            )
+            clause_lib_add_btn.click(
+                add_clause_lib_item_ui,
+                [clause_lib_title, clause_lib_category, clause_lib_content, clause_lib_search, clause_lib_category_filter],
+                [clause_lib_list, clause_lib_pick, clause_lib_status, clause_lib_title, clause_lib_content],
+                api_name=False,
+            )
+            clause_lib_del_btn.click(
+                delete_clause_lib_item_ui,
+                [clause_lib_pick, clause_lib_search, clause_lib_category_filter],
+                [clause_lib_list, clause_lib_pick, clause_lib_status],
+                api_name=False,
+            )
+            clause_lib_insert_btn.click(
+                insert_clause_lib_to_draft,
+                [clause_lib_pick, draft_state],
+                [draft_state, draft_result, clause_lib_status],
+                api_name=False,
+            )
+            clause_lib_export_btn.click(
+                export_clause_lib_json_ui,
+                None,
+                [clause_lib_export_box, clause_lib_status],
+                api_name=False,
+            )
+            clause_lib_import_btn.click(
+                import_clause_lib_json_ui,
+                [clause_lib_export_box, clause_lib_search, clause_lib_category_filter],
+                [clause_lib_list, clause_lib_pick, clause_lib_status],
                 api_name=False,
             )
 
@@ -2019,8 +2392,16 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         with gr.Row(elem_classes="od-compact-actions"):
                             refresh = gr.Button("刷新履约列表", size="sm", scale=0, elem_id="obligation-refresh")
                             trigger = gr.Button("手动检查30／60／90天窗口", size="sm", scale=0, elem_id="obligation-trigger")
+                            ics_link = gr.HTML(
+                                protected_link("/api/obligations/calendar.ics", "导出履约日历（.ics）"),
+                                elem_id="obligation-ics-link",
+                                elem_classes="od-html",
+                            )
                         run_status = gr.HTML(elem_id="obligation-run-status", elem_classes="od-html")
                         listing = gr.HTML(pending(), elem_id="obligation-rows", elem_classes="od-html")
+                    with gr.Column(elem_classes="od-panel"):
+                        gr.Markdown("## 到期时间轴（逾期／30／60／90 天分层）\n直观查看各时间窗口内的到期履约事项，便于排期预警与协同处置。")
+                        timeline_html = gr.HTML(pending(), elem_id="obligation-timeline", elem_classes="od-html")
                     with gr.Column(elem_classes="od-panel"):
                         gr.Markdown("## 站内通知\n调度仅在服务运行期间执行；外部邮件需要单独配置和授权。")
                         notifications = gr.HTML(elem_id="obligation-notifications", elem_classes="od-html")
@@ -2078,6 +2459,22 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         confirmed = gr.Checkbox(label="确认对所选事项生效", value=False, elem_id="obligation-manage-confirm")
                         apply_change = gr.Button("保存履约变更", variant="primary", size="md", elem_id="obligation-manage-save")
                         change_notice = gr.HTML(elem_id="obligation-manage-result", elem_classes="od-html")
+                    with gr.Column(elem_classes="od-panel", elem_id="obligation-batch-panel"):
+                        gr.Markdown("## 批量状态维护（批量完成／批量顺延／批量取消）\n勾选多条待履约事项后可一次标记完成或按天数整体顺延到期日（顺延时须填写真实变更依据）。")
+                        batch_select = gr.CheckboxGroup(label="勾选要批量维护的待履约事项", choices=[], value=[], elem_id="obligation-batch-select")
+                        batch_action = gr.Dropdown(
+                            label="批量操作类型",
+                            value="complete",
+                            choices=[("批量标记完成", "complete"), ("批量顺延到期日（按天数）", "shift_days"), ("批量取消事项", "cancel")],
+                            elem_id="obligation-batch-action",
+                        )
+                        with gr.Group(visible=False) as batch_shift_group:
+                            with gr.Row(elem_classes="od-grid-2"):
+                                batch_shift_days = gr.Number(label="顺延天数（正数延后、负数提前）", value=30, precision=0, elem_id="obligation-batch-shift-days")
+                                batch_note = gr.Textbox(label="批量顺延依据（必填）", lines=2, elem_id="obligation-batch-note")
+                        batch_confirm = gr.Checkbox(label="确认对勾选事项执行批量维护", value=False, elem_id="obligation-batch-confirm")
+                        batch_apply = gr.Button("执行批量履约维护", variant="primary", size="md", scale=0, elem_id="obligation-batch-apply")
+                        batch_result = gr.HTML("", elem_id="obligation-batch-result", elem_classes="od-html")
 
             def load_obligations(request: gr.Request):
                 data = _invoke(facade, "obligations", request)
@@ -2219,6 +2616,77 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             apply_change.click(edit_obligation, [managed, managed_state, action, corrected_due, corrected_note, confirmed],
                                [change_notice, *outputs, managed_summary, corrected_due, corrected_note, confirmed],
                                api_name=False)
+
+            def load_obligation_extras(request: gr.Request):
+                from src.services.obligation_calendar import render_obligation_timeline_html
+                data = _invoke(facade, "obligations", request)
+                items = data.get("items") or []
+                active_choices = [
+                    (f"{item.get('contract_title', '合同')} · {item.get('due_date')} · "
+                     f"{str(item.get('content') or item.get('description') or '')[:55]} · {item['id'][:8]}", item["id"])
+                    for item in items
+                    if item.get("status") == "open" and item.get("id")
+                ]
+                return (
+                    render_obligation_timeline_html(items),
+                    gr.CheckboxGroup(choices=active_choices, value=[]),
+                )
+
+            def run_batch_obligations(selected_ids, selected_action, shift_days_val, shift_note, confirm_flag, request: gr.Request):
+                if not confirm_flag:
+                    raise gr.Error("请先勾选确认对选中事项执行批量维护。")
+                ids_list = [str(x).strip() for x in (selected_ids or []) if str(x).strip()]
+                if not ids_list:
+                    raise gr.Error("请至少勾选一条待履约事项。")
+                days_arg = None
+                if selected_action == "shift_days":
+                    try:
+                        days_arg = int(shift_days_val)
+                    except (TypeError, ValueError):
+                        raise gr.Error("顺延天数须为非零整数。") from None
+                res = _invoke(
+                    facade,
+                    "batch_change_obligations",
+                    request,
+                    ids_list,
+                    action=selected_action or "complete",
+                    shift_days=days_arg,
+                    source_note=shift_note,
+                )
+                *views, _, refreshed_items, edit_records = load_obligations(request)
+                timeline_markup, batch_dd = load_obligation_extras(request)
+                return (
+                    notice(res.get("message") or "批量维护完成。"),
+                    *views,
+                    gr.skip(),
+                    refreshed_items,
+                    edit_records,
+                    timeline_markup,
+                    batch_dd,
+                    False,
+                )
+
+            page.load(load_obligation_extras, None, [timeline_html, batch_select], api_name=False)
+            refresh.click(load_obligation_extras, None, [timeline_html, batch_select], api_name=False)
+            save.click(None, None, None, api_name=False).then(
+                load_obligation_extras, None, [timeline_html, batch_select], api_name=False
+            )
+            apply_change.click(None, None, None, api_name=False).then(
+                load_obligation_extras, None, [timeline_html, batch_select], api_name=False
+            )
+            batch_action.change(
+                lambda val: gr.Group(visible=val == "shift_days"),
+                batch_action,
+                batch_shift_group,
+                queue=False,
+                api_name=False,
+            )
+            batch_apply.click(
+                run_batch_obligations,
+                [batch_select, batch_action, batch_shift_days, batch_note, batch_confirm],
+                [batch_result, *outputs, timeline_html, batch_select, batch_confirm],
+                api_name=False,
+            )
     pages[PAGE_PATHS["obligation"]] = page
     if include_human_review:
         from src.ui.human_review import build_human_review_page

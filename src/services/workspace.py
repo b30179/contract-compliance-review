@@ -241,7 +241,8 @@ class WorkspaceFacade:
         except DirectionError:
             raise ReviewError(422, 'direction_source_unavailable', '当前候选的原文定位不完整，方向标注暂不可用。') from None
 
-    def review_batch(self, request, files, roles=None, *, inspect_only=False):
+    def review_batch(self, request, files, roles=None, *, inspect_only=False,
+                     stance: str = "neutral", rag_calibrate: bool = False):
         from src.services.batch_review import inspect_batch, review_batch
         principal = self.principal(request, allow_fallback=True)
         if inspect_only:
@@ -254,7 +255,8 @@ class WorkspaceFacade:
             return self.persistence_metrics[result['review_id']]
 
         return review_batch(self.service, files, roles, on_result=record,
-                            history_lookup=self._history_lookup(principal))
+                            history_lookup=self._history_lookup(principal),
+                            stance=stance, rag_calibrate=rag_calibrate)
 
     def latest_review(self, request):
         principal = self.principal(request, allow_fallback=True)
@@ -721,6 +723,7 @@ class WorkspaceFacade:
         selected_rewrite_indices=None,
         blank_fills: dict | None = None,
         drafted_clauses: list | None = None,
+        rewrite_overrides: dict | None = None,
     ) -> bytes:
         """导出融合勾选改写 + 空白填补 + 缺失补全条款的完整签约版 Word (.docx)。"""
         payload = self.get_review(request, review_id)
@@ -734,6 +737,44 @@ class WorkspaceFacade:
             selected_rewrite_indices=selected_rewrite_indices,
             blank_fills=blank_fills,
             drafted_clauses=drafted_clauses,
+            rewrite_overrides=rewrite_overrides,
+        )
+
+    def export_revised_docx_with_overrides(
+        self,
+        request,
+        review_id: str,
+        *,
+        selected_rewrite_indices=None,
+        rewrite_overrides: dict | None = None,
+        variant: str = "revised",
+    ) -> bytes:
+        """导出带用户行内微调覆盖的定制批注稿或修订二稿 Word (.docx)。"""
+        clean_variant = str(variant or "revised").strip().lower()
+        if clean_variant not in {"annotated", "revised"}:
+            raise StoreError(422, "invalid_docx_variant", "Word 导出类型仅支持 annotated 或 revised。")
+        payload = self.get_review(request, review_id)
+        from src.services.docx_export import build_annotated_docx, build_revised_docx
+
+        original = self.service.original_input_bytes(review_id, payload.get("input_sha256"))
+        source_docx = original[1] if original and original[0] == ".docx" else None
+        if clean_variant == "annotated":
+            try:
+                human_items = self.finding_reviews(request, review_id).get("items")
+            except StoreError:
+                human_items = None
+            return build_annotated_docx(
+                payload,
+                source_docx_bytes=source_docx,
+                finding_reviews=human_items,
+                selected_rewrite_indices=selected_rewrite_indices,
+                rewrite_overrides=rewrite_overrides,
+            )
+        return build_revised_docx(
+            payload,
+            source_docx_bytes=source_docx,
+            selected_rewrite_indices=selected_rewrite_indices,
+            rewrite_overrides=rewrite_overrides,
         )
 
     def _brief_cache_map(self) -> dict[tuple[str, str], dict]:
@@ -860,6 +901,205 @@ class WorkspaceFacade:
 
         ledger = self.library_ledger(request, query=query, scenario=scenario, risk_level=risk_level)
         return build_library_ledger_csv(ledger["items"])
+
+    def _clause_library_store(self):
+        from src.services.clause_library import ClauseLibraryStore
+        return ClauseLibraryStore(storage_dir=self.service.root / ".runtime/clause-library")
+
+    def list_clause_library(self, request, *, query: str = "", category: str = "") -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            items = self._clause_library_store().list_clauses(principal, query=query, category=category)
+        except ValueError as error:
+            raise StoreError(422, "invalid_clause_library", str(error)) from None
+        return {"items": items, "count": len(items)}
+
+    def add_clause_library_item(
+        self,
+        request,
+        title: str,
+        content: str,
+        *,
+        category: str = "通用条款",
+        tags=None,
+        source_note: str = "",
+    ) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        store = self._clause_library_store()
+        try:
+            item = store.add_clause(principal, title, content, category=category, tags=tags, source_note=source_note)
+        except ValueError as error:
+            raise StoreError(422, "invalid_clause_library", str(error)) from None
+        return {"item": item, "items": store.list_clauses(principal)}
+
+    def delete_clause_library_item(self, request, clause_id: str) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        store = self._clause_library_store()
+        if not store.delete_clause(principal, clause_id):
+            raise StoreError(404, "clause_library_not_found", "未找到当前身份下的该条标准条款。")
+        return {"deleted": True, "items": store.list_clauses(principal)}
+
+    def add_clause_library_presets(self, request) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            items = self._clause_library_store().add_presets(principal)
+        except ValueError as error:
+            raise StoreError(422, "invalid_clause_library", str(error)) from None
+        return {"items": items, "count": len(items)}
+
+    def export_clause_library(self, request) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        return self._clause_library_store().export_payload(principal)
+
+    def import_clause_library(self, request, payload) -> dict:
+        principal = self.principal(request, allow_fallback=True)
+        try:
+            return self._clause_library_store().import_payload(principal, payload)
+        except ValueError as error:
+            raise StoreError(422, "invalid_clause_library", str(error)) from None
+
+    def export_obligations_ics(self, request, *, contract_id: str | None = None, include_closed: bool = False) -> bytes:
+        """导出当前身份名下履约事项的标准 iCalendar (.ics) 日历文件。"""
+        from src.services.obligation_calendar import build_obligations_ics
+
+        principal = self.principal(request)
+        items = self.repository.list_obligations(principal)
+        clean_cid = str(contract_id or "").strip()
+        if clean_cid:
+            items = [row for row in items if str(row.get("contract_id") or "") == clean_cid]
+        return build_obligations_ics(items, include_closed=bool(include_closed))
+
+    def batch_change_obligations(
+        self,
+        request,
+        obligation_ids: list[str],
+        *,
+        action: str,
+        shift_days: int | None = None,
+        source_note: str | None = None,
+    ) -> dict:
+        """批量标记完成、取消或按天数顺延到期日（逐条保留乐观锁与审计日志）。"""
+        from datetime import date, timedelta
+
+        clean_action = str(action or "").strip().lower()
+        if clean_action not in {"complete", "cancel", "shift_days"}:
+            raise StoreError(422, "invalid_obligation_action", "批量操作仅支持 complete、cancel 或 shift_days。")
+        if not isinstance(obligation_ids, list) or not obligation_ids:
+            raise StoreError(422, "invalid_batch_obligations", "请至少勾选一条待履约事项。")
+
+        ordered_ids: list[str] = []
+        seen: set[str] = set()
+        for raw_id in obligation_ids:
+            if not isinstance(raw_id, str) or not raw_id.strip():
+                raise StoreError(422, "invalid_batch_obligations", "履约事项标识存在空值或非法项。")
+            cid = raw_id.strip()
+            if cid not in seen:
+                seen.add(cid)
+                ordered_ids.append(cid)
+        if len(ordered_ids) > 50:
+            raise StoreError(422, "invalid_batch_obligations", "单次批量维护最多支持 50 条履约事项。")
+
+        clean_note = str(source_note or "").strip()
+        delta_days = 0
+        if clean_action == "shift_days":
+            if isinstance(shift_days, bool) or not isinstance(shift_days, int) or shift_days == 0 or not (-365 <= shift_days <= 365):
+                raise StoreError(422, "invalid_shift_days", "顺延天数须为 -365 至 365 之间的非零整数。")
+            if not clean_note or len(clean_note) > 4000:
+                raise StoreError(422, "invalid_obligation", "批量顺延到期日时必须填写变更依据（最多 4,000 字符）。")
+            delta_days = shift_days
+
+        principal = self.principal(request)
+        existing_map = {
+            str(row.get("id") or ""): row
+            for row in self.repository.list_obligations(principal)
+            if isinstance(row, dict) and row.get("id")
+        }
+
+        updated: list[dict] = []
+        skipped: list[dict] = []
+        for oid in ordered_ids:
+            row = existing_map.get(oid)
+            if row is None:
+                skipped.append({"id": oid, "reason": "not_found_or_unauthorized"})
+                continue
+            if str(row.get("status") or "") != "open":
+                skipped.append({"id": oid, "reason": "already_closed"})
+                continue
+            if clean_action == "shift_days":
+                try:
+                    new_due = (date.fromisoformat(str(row.get("due_date") or "")) + timedelta(days=delta_days)).isoformat()
+                except ValueError:
+                    skipped.append({"id": oid, "reason": "invalid_existing_due_date"})
+                    continue
+                res = self.repository.change_obligation(
+                    principal,
+                    oid,
+                    action="reschedule",
+                    expected_revision=int(row["revision"]),
+                    due_date=new_due,
+                    source_note=clean_note,
+                )
+            else:
+                res = self.repository.change_obligation(
+                    principal,
+                    oid,
+                    action=clean_action,
+                    expected_revision=int(row["revision"]),
+                )
+            updated.append(res)
+
+        action_label = {"complete": "批量标记完成", "cancel": "批量取消", "shift_days": f"批量顺延 {delta_days:+d} 天"}[clean_action]
+        return {
+            "action": clean_action,
+            "updated_count": len(updated),
+            "skipped_count": len(skipped),
+            "updated": updated,
+            "skipped": skipped,
+            "message": f"{action_label}已执行：成功更新 {len(updated)} 条，跳过 {len(skipped)} 条。",
+        }
+
+    def export_batch_dossier_zip(
+        self,
+        request,
+        review_ids: list[str],
+        *,
+        roles: dict | None = None,
+        conflict_analysis: dict | None = None,
+        batch_overview: dict | None = None,
+    ) -> bytes:
+        """打包当前身份名下合同包的汇总 Word、要素 CSV 台账与全部单件批注稿。"""
+        from src.services.batch_review import build_batch_dossier_zip
+
+        if not isinstance(review_ids, list) or not review_ids:
+            raise StoreError(422, "invalid_batch_export", "请提供至少 1 个有效的审查标识列表。")
+        ordered_ids: list[str] = []
+        seen: set[str] = set()
+        for raw_id in review_ids:
+            if not isinstance(raw_id, str) or not raw_id.strip():
+                raise StoreError(422, "invalid_batch_export", "review_ids 包含非法空值。")
+            clean_id = raw_id.strip()
+            if clean_id not in seen:
+                seen.add(clean_id)
+                ordered_ids.append(clean_id)
+        if not (1 <= len(ordered_ids) <= 20):
+            raise StoreError(422, "invalid_batch_export", "合同包导出最多支持 20 份有效审查记录。")
+
+        reviews_by_id: dict[str, dict] = {}
+        source_docx_by_id: dict[str, bytes | None] = {}
+        for rid in ordered_ids:
+            payload = self.get_review(request, rid, flush_pending=False)
+            reviews_by_id[rid] = payload
+            orig = self.service.original_input_bytes(rid, payload.get("input_sha256"))
+            source_docx_by_id[rid] = orig[1] if orig and orig[0] == ".docx" else None
+
+        return build_batch_dossier_zip(
+            ordered_ids,
+            reviews_by_id=reviews_by_id,
+            source_docx_by_id=source_docx_by_id,
+            roles_by_id=roles if isinstance(roles, dict) else None,
+            conflict_analysis=conflict_analysis if isinstance(conflict_analysis, dict) else None,
+            batch_overview=batch_overview if isinstance(batch_overview, dict) else None,
+        )
 
     def overview(self, request):
         analytics = self.analytics(request)
