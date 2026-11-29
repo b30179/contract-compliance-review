@@ -1,8 +1,8 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，`c96d386` 包含 W86；本轮 W87（P0 并发队列溢出修复与全 9 页零报错、审查策略包 Playbook 一键套用、单合同多版本风险演变追踪与版本对比收藏联动、单合同归档 ZIP 与全库三表风控汇总包）核验后保留在工作区待主控确认提交（不擅自 push）。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
-> 采集口径：**2026-11-29 实测（W87 `1698 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
+> git：分支 `main`，`1ccbe60` 包含 W87；本轮 W88（粘贴文本直审 `POST /api/review/text`、工作台待办行动中心、统计时段筛选与热点规则/相对方画像、合同脱敏预览与 Word/TXT 导出）核验后保留在工作区待主控确认提交（不擅自 push）。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
+> 采集口径：**2026-11-29 实测（W88 `1703 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
 ---
@@ -58,7 +58,7 @@
 | `src/api/` | FastAPI 应用装配与路由 | `app.py`、`routes.py`、`workspace.py`、`account.py` |
 | `src/ui/` | 原生 Gradio 页面 | 工作台页面（`workspace.py` 挂载入口见 `docs/reports/系统使用验收与开题对照_20261119.md` L26 的 `src/api/workspace.py#L338` 引用） |
 | `src/auth/` | 认证与账户 | `models.py`、`security.py`、`service.py` |
-| `src/services/` | 业务服务 | `review.py`、`llm_engine.py`（多 Agent 大模型运行时）、`direction.py`（方向判断层）、`due_dates.py`（履约到期）、`obligation_calendar.py`（`.ics` 日历导出与到期时间轴）、`human_review.py`（人工复核台账）、`custom_rules.py`（自定义红线规则）、`playbooks.py`（审查策略包）、`clause_library.py`（标准条款库与红绿对照渲染）、`version_evolution.py`（单合同多版本风险演变追踪）、`archive_dossier.py`（单合同归档与全库三表风控 ZIP 打包）、`docx_export.py`（批注、修订二稿与行内微调 Word 导出）、`finding_review_report.py`、`analytics.py`、`llm.py`、`batch_review.py`（合同包审查与 ZIP 汇总交付）、`advisory_policy.py`、`parties.py`、`review_history.py`、`workspace.py`、`index_worker.py` |
+| `src/services/` | 业务服务 | `review.py`、`llm_engine.py`（多 Agent 大模型运行时）、`direction.py`（方向判断层）、`due_dates.py`（履约到期）、`obligation_calendar.py`（`.ics` 日历导出与到期时间轴）、`human_review.py`（人工复核台账）、`custom_rules.py`（自定义红线规则）、`playbooks.py`（审查策略包）、`clause_library.py`（标准条款库与红绿对照渲染）、`version_evolution.py`（单合同多版本风险演变追踪）、`archive_dossier.py`（单合同归档与全库三表风控 ZIP 打包）、`action_center.py`（工作台三栏待办行动中心聚合）、`counterparty_profile.py`（热点规则下钻与相对方风险画像）、`redaction.py`（离线合同敏感信息脱敏预览与 DOCX/TXT 导出）、`docx_export.py`（批注、修订二稿与行内微调 Word 导出）、`finding_review_report.py`、`analytics.py`、`llm.py`、`batch_review.py`（合同包审查与 ZIP 汇总交付）、`advisory_policy.py`、`parties.py`、`review_history.py`、`workspace.py`、`index_worker.py` |
 | `src/rag/` | 候选检索与快照筛选 | 规则链路、依据挂载、本地候选检索（`README.md` L123） |
 | `src/agents/rule_basis.py` | **不重跑规则**，只按已记录的 `rule_id` 反查规则的出处/类别/样本参照（规则依据溯源表） | docstring：「Describe provenance from recorded rule hits without evaluating text again.」 |
 | `src/agents/rule_statute_basis.py` | **不评估规则、不做检索**，只从冻结映射表 `docs/reports/evidence/W36/rule_basis_map.json` 读出与规则 ID 关联的法条线索 | docstring：「Read rule-associated statute clues without evaluating rules or retrieval.」 |

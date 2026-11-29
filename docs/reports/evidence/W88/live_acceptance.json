@@ -1,0 +1,111 @@
+{
+  "base_url": "http://127.0.0.1:8175",
+  "external_requests": 0,
+  "pages": {
+    "01-dashboard": {
+      "url": "/ui/01-dashboard/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "02-upload": {
+      "url": "/ui/02-upload/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "03-review": {
+      "url": "/ui/03-review/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "04-collaboration": {
+      "url": "/ui/04-collaboration/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "05-report": {
+      "url": "/ui/05-report/?review_id=e16d50d0-49cb-433a-aa63-c8ca49a74487",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "06-version-diff": {
+      "url": "/ui/06-version-diff/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "07-analytics": {
+      "url": "/ui/07-analytics/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "08-auth-library": {
+      "url": "/ui/08-auth-library/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "09-obligation": {
+      "url": "/ui/09-obligation/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    },
+    "10-human-review": {
+      "url": "/ui/10-human-review/",
+      "console_errors": [],
+      "page_errors": [],
+      "bad_responses": [],
+      "toast_errors": 0,
+      "busy_error": false,
+      "ok": true
+    }
+  },
+  "w88_checks": {
+    "api_flow": {
+      "passed": true,
+      "review_id": "e16d50d0-49cb-433a-aa63-c8ca49a74487",
+      "action_center_total": 2,
+      "counterparty_count": 1,
+      "redaction_hits": 7,
+      "redacted_docx_bytes": 37098
+    },
+    "ui_dashboard_action_center": true,
+    "ui_upload_paste_review": true,
+    "ui_analytics_insights": true,
+    "ui_report_redaction": true
+  },
+  "all_passed": true
+}

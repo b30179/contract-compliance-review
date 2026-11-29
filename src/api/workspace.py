@@ -294,6 +294,16 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     def claim(request: Request):
         return facade.claim(request)
 
+    def _review_json_response(result: dict) -> JSONResponse:
+        meta = facade.persistence_metrics.get(result["review_id"], {})
+        # Persistence is mutable operational metadata, outside the immutable review snapshot.
+        response = JSONResponse(jsonable_encoder(result))
+        response.headers["X-Persisted"] = str(bool(meta.get("persisted", False))).lower()
+        response.headers["X-Persistence-Status"] = meta.get("status", "unknown")
+        if meta.get("database_seconds") is not None:
+            response.headers["X-Persistence-Seconds"] = str(meta["database_seconds"])
+        return response
+
     @app.post("/api/review")
     def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form(""),
                scenario: str = Form(""), stance: str = Form("neutral"), orchestration: str = Form(""),
@@ -305,16 +315,34 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None,
                                          scenario_override=scenario, stance=stance, orchestration=orchestration,
                                          rag_calibrate=rag_calibrate)
-            meta = facade.persistence_metrics.get(result["review_id"], {})
-            # Persistence is mutable operational metadata, outside the immutable review snapshot.
-            response = JSONResponse(jsonable_encoder(result))
-            response.headers["X-Persisted"] = str(bool(meta.get("persisted", False))).lower()
-            response.headers["X-Persistence-Status"] = meta.get("status", "unknown")
-            if meta.get("database_seconds") is not None:
-                response.headers["X-Persistence-Seconds"] = str(meta["database_seconds"])
-            return response
+            return _review_json_response(result)
         finally:
             file.file.close()
+
+    @app.post("/api/review/text")
+    async def review_text_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        result = facade.review_pasted_text(
+            request,
+            str(payload.get("text") or ""),
+            title=str(payload.get("title") or ""),
+            mode=str(payload.get("mode") or "auto"),
+            contract_id=str(payload.get("contract_id") or "") or None,
+            scenario_override=str(payload.get("scenario") or ""),
+            stance=str(payload.get("stance") or "neutral"),
+            orchestration=str(payload.get("orchestration") or ""),
+            rag_calibrate=bool(payload.get("rag_calibrate")),
+        )
+        return _review_json_response(result)
+
+    @app.get("/api/dashboard/action-center")
+    def dashboard_action_center_api(request: Request):
+        return facade.action_center(request)
 
     @app.get("/api/review/{review_id}")
     def get_review(request: Request, review_id: str, archived: bool = False):
@@ -510,8 +538,17 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                                  "Cache-Control": "private, no-store"})
 
     @app.get("/api/analytics")
-    def analytics(request: Request):
-        return facade.analytics(request)
+    def analytics(request: Request, start_date: str | None = None, end_date: str | None = None):
+        return facade.analytics(request, start_date=start_date, end_date=end_date)
+
+    @app.get("/api/analytics/counterparties")
+    def analytics_counterparties_api(
+        request: Request,
+        query: str = "",
+        start_date: str | None = None,
+        end_date: str | None = None,
+    ):
+        return facade.counterparty_profiles(request, query=query, start_date=start_date, end_date=end_date)
 
     @app.post("/api/analytics/executive-brief")
     def generate_executive_brief_api(request: Request):
@@ -1044,6 +1081,51 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             media_type="application/zip",
             headers={
                 "Content-Disposition": 'attachment; filename="library-risk-bundle.zip"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    @app.post("/api/review/{review_id}/redaction-preview")
+    async def preview_redaction_api(request: Request, review_id: str):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        categories = payload.get("categories")
+        custom_text = payload.get("custom_text")
+        return facade.preview_redaction(
+            request,
+            review_id,
+            categories=categories if isinstance(categories, list) else None,
+            custom_text=str(custom_text) if custom_text is not None else None,
+        )
+
+    @app.post("/api/review/{review_id}/redacted-export")
+    async def export_redacted_contract_api(request: Request, review_id: str):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        fmt = str(payload.get("format") or "docx")
+        categories = payload.get("categories")
+        custom_text = payload.get("custom_text")
+        data, filename, media_type, _ = facade.export_redacted_contract(
+            request,
+            review_id,
+            export_format=fmt,
+            categories=categories if isinstance(categories, list) else None,
+            custom_text=str(custom_text) if custom_text is not None else None,
+        )
+        return Response(
+            data,
+            media_type=media_type,
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
                 "X-Content-Type-Options": "nosniff",
                 "Cache-Control": "private, no-store",
             },

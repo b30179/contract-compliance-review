@@ -202,6 +202,44 @@ class WorkspaceFacade:
         self._record(result, principal, contract_id or None)
         return result
 
+    def review_pasted_text(
+        self,
+        request,
+        text: str,
+        *,
+        title: str = "",
+        mode: str = "auto",
+        contract_id: str | None = None,
+        scenario_override: str = "",
+        stance: str = "neutral",
+        orchestration: str = "",
+        rag_calibrate: bool = False,
+    ) -> dict[str, Any]:
+        content = str(text or "").strip()
+        if not content:
+            raise ReviewError(422, "empty_text", "请先粘贴要审查的合同文本内容。")
+        raw_bytes = content.encode("utf-8")
+        if len(raw_bytes) > MAX_FILE_BYTES:
+            raise ReviewError(413, "file_too_large", "粘贴文本体积超过系统允许上限。")
+        clean_title = Path(str(title or "").strip()).name
+        for bad in ("<", ">", ":", '"', "/", "\\", "|", "?", "*"):
+            clean_title = clean_title.replace(bad, "_")
+        if not clean_title:
+            clean_title = "粘贴文本审查.txt"
+        elif not clean_title.lower().endswith(".txt"):
+            clean_title = f"{clean_title}.txt"
+        return self.review_bytes(
+            request,
+            raw_bytes,
+            clean_title,
+            mode=mode,
+            contract_id=contract_id or None,
+            scenario_override=scenario_override,
+            stance=stance,
+            orchestration=orchestration,
+            rag_calibrate=bool(rag_calibrate),
+        )
+
     def get_review(self, request, review_id, *, flush_pending=True):
         principal = self.principal(request, allow_fallback=True)
         try:
@@ -325,14 +363,52 @@ class WorkspaceFacade:
             return {"items": [], "identity": self.identity(request), "db_status": health,
                     "message": error.message}
 
-    def analytics(self, request):
+    @staticmethod
+    def _parse_iso_date_range(start_date: str | None, end_date: str | None):
+        from datetime import date as _date
+
+        def _one(val: str | None):
+            raw = str(val or "").strip()
+            if not raw:
+                return None
+            try:
+                return _date.fromisoformat(raw[:10])
+            except ValueError as err:
+                raise ReviewError(422, "invalid_date_range", "日期格式须为 YYYY-MM-DD，且开始日期不能晚于结束日期。") from err
+
+        s_d = _one(start_date)
+        e_d = _one(end_date)
+        if s_d and e_d and s_d > e_d:
+            raise ReviewError(422, "invalid_date_range", "日期格式须为 YYYY-MM-DD，且开始日期不能晚于结束日期。")
+        return s_d, e_d
+
+    def analytics(self, request, *, start_date: str | None = None, end_date: str | None = None):
         from src.services.analytics import build_analytics
+        from src.services.counterparty_profile import build_hot_rules_drilldown, render_hot_rules_html
+
+        start_d, end_d = self._parse_iso_date_range(start_date, end_date)
+        start_iso = start_d.isoformat() if start_d else None
+        end_iso = end_d.isoformat() if end_d else None
         health = self.database.health()
         try:
             reviews = self.repository.list_reviews(self.principal(request))
-            return {**build_analytics(reviews), "db_status": health}
+            payload = build_analytics(reviews, start_date=start_d, end_date=end_d)
+            hot_rules = build_hot_rules_drilldown(reviews, start_date=start_iso, end_date=end_iso)
+            return {
+                **payload,
+                "hot_rules": hot_rules,
+                "hot_rules_html": render_hot_rules_html(hot_rules, start_date=start_iso, end_date=end_iso),
+                "db_status": health,
+            }
         except StoreError as error:
-            return {"charts": [], "summary": {}, "db_status": health, "message": error.message}
+            return {
+                "charts": [],
+                "summary": {},
+                "hot_rules": [],
+                "hot_rules_html": render_hot_rules_html([], start_date=start_iso, end_date=end_iso),
+                "db_status": health,
+                "message": error.message,
+            }
 
     def obligations(self, request):
         from datetime import datetime
@@ -1261,3 +1337,122 @@ class WorkspaceFacade:
         return {"identity": self.identity(request), "db_status": self.database.health(), "metrics": metrics,
                 "contracts": library["items"][:5], "message": library["message"],
                 "review_status": self.service.readiness()}
+
+    def _scoped_reviews_and_obligations(self, request) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str | None]:
+        principal = self.principal(request, allow_fallback=True)
+        by_id: dict[str, dict[str, Any]] = {}
+        msg: str | None = None
+        if principal.kind == "user":
+            try:
+                for rev in self.repository.list_reviews(principal):
+                    rid = str(rev.get("review_id") or "")
+                    if rid:
+                        by_id[rid] = rev
+            except StoreError as error:
+                msg = error.message
+        with self._lock:
+            recent_ids = list(self._recent.get(principal, []))
+        for rid in reversed(recent_ids):
+            if rid in by_id:
+                continue
+            try:
+                by_id[rid] = self.get_review(request, rid, flush_pending=False)
+            except (StoreError, ReviewError):
+                continue
+        obligations: list[dict[str, Any]] = []
+        try:
+            obligations = self.repository.list_obligations(principal)
+        except StoreError as error:
+            if msg is None:
+                msg = error.message
+        return list(by_id.values()), obligations, msg
+
+    def action_center(self, request) -> dict[str, Any]:
+        from src.services.action_center import build_action_center, render_action_center_html
+
+        reviews, obligations, msg = self._scoped_reviews_and_obligations(request)
+        payload = build_action_center(reviews, obligations)
+        payload["html"] = render_action_center_html(payload)
+        if msg:
+            payload["message"] = msg
+        return payload
+
+    def counterparty_profiles(
+        self,
+        request,
+        *,
+        query: str = "",
+        start_date: str | None = None,
+        end_date: str | None = None,
+    ) -> dict[str, Any]:
+        from src.services.counterparty_profile import (
+            build_counterparty_profiles,
+            build_hot_rules_drilldown,
+            render_counterparty_profiles_html,
+            render_hot_rules_html,
+        )
+
+        start_d, end_d = self._parse_iso_date_range(start_date, end_date)
+        start_iso = start_d.isoformat() if start_d else None
+        end_iso = end_d.isoformat() if end_d else None
+        health = self.database.health()
+        reviews, obligations, msg = self._scoped_reviews_and_obligations(request)
+        profiles = build_counterparty_profiles(
+            reviews,
+            obligations,
+            query=query,
+            start_date=start_iso,
+            end_date=end_iso,
+        )
+        hot_rules = build_hot_rules_drilldown(reviews, start_date=start_iso, end_date=end_iso)
+        return {
+            **profiles,
+            "html": render_counterparty_profiles_html(profiles),
+            "hot_rules": hot_rules,
+            "hot_rules_html": render_hot_rules_html(hot_rules, start_date=start_iso, end_date=end_iso),
+            "db_status": health,
+            **({"message": msg} if msg else {}),
+        }
+
+    def preview_redaction(
+        self,
+        request,
+        review_id: str,
+        *,
+        categories: list[str] | tuple[str, ...] | None = None,
+        custom_text: str | None = None,
+    ) -> dict[str, Any]:
+        from src.services.redaction import redact_contract_text, render_redaction_preview_html
+
+        payload = self.get_review(request, review_id, flush_pending=False)
+        preview = redact_contract_text(payload, categories=categories, custom_text=custom_text)
+        preview["html"] = render_redaction_preview_html(preview)
+        return preview
+
+    def export_redacted_contract(
+        self,
+        request,
+        review_id: str,
+        *,
+        export_format: str = "docx",
+        categories: list[str] | tuple[str, ...] | None = None,
+        custom_text: str | None = None,
+    ) -> tuple[bytes, str, str, dict[str, Any]]:
+        from src.services.redaction import build_redacted_docx, redact_contract_text
+
+        payload = self.get_review(request, review_id, flush_pending=False)
+        preview = redact_contract_text(payload, categories=categories, custom_text=custom_text)
+        fmt = str(export_format or "docx").strip().lower()
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        if fmt == "txt":
+            data = str(preview.get("redacted_text") or "").encode("utf-8")
+            return data, f"redacted-{safe_id}.txt", "text/plain; charset=utf-8", preview
+        if fmt == "docx":
+            data = build_redacted_docx(preview)
+            return (
+                data,
+                f"redacted-{safe_id}.docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                preview,
+            )
+        raise ReviewError(422, "unsupported_redaction_format", "仅支持导出 docx 或 txt 格式脱敏文档。")

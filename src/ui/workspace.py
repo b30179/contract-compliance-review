@@ -732,6 +732,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 status = gr.HTML(elem_id="dashboard-status", elem_classes="od-html")
                 refresh = gr.Button("刷新仪表板", size="sm", scale=0, elem_id="dashboard-refresh")
             metrics = gr.HTML(pending(), elem_id="dashboard-metrics", elem_classes="od-html")
+            action_center_html = gr.HTML("", elem_id="dashboard-action-center", elem_classes="od-html")
             with gr.Column(elem_classes="od-panel", min_width=0):
                 gr.Markdown("## 最近合同记录")
                 contracts = gr.HTML(pending(), elem_id="dashboard-contracts", elem_classes="od-html")
@@ -764,10 +765,19 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     return notice("暂未读取到核心商业要素摘要。")
                 return ledger.get("compact_html") or notice("暂无已审查合同核心要素。")
 
+            def load_dashboard_action_center(request: gr.Request):
+                try:
+                    ac = _invoke(facade, "action_center", request)
+                except gr.Error:
+                    return notice("暂未读取到待办行动中心。")
+                return ac.get("html") or ""
+
             page.load(load_dashboard, None, [status, metrics, contracts, reminders, source], api_name=False)
             refresh.click(load_dashboard, None, [status, metrics, contracts, reminders, source], api_name=False)
             page.load(load_dashboard_key_terms, None, key_terms_panel, queue=False, api_name=False)
             refresh.click(load_dashboard_key_terms, None, key_terms_panel, api_name=False)
+            page.load(load_dashboard_action_center, None, action_center_html, queue=False, api_name=False)
+            refresh.click(load_dashboard_action_center, None, action_center_html, api_name=False)
     pages[PAGE_PATHS["dashboard"]] = page
 
     with _blocks("上传审查") as page:
@@ -804,6 +814,23 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                 playbook_del_btn = gr.Button("删除所选策略", size="sm", scale=0, elem_id="upload-playbook-delete")
                     upload = gr.File(label="选择合同文件", file_types=[".txt", ".docx", ".pdf"], type="filepath",
                                      height=130, elem_id="workspace-contract-file")
+                    with gr.Accordion("或直接粘贴合同文本立即审查", open=False, elem_id="upload-paste-accordion"):
+                        paste_title = gr.Textbox(
+                            label="临时合同名称（可选）",
+                            placeholder="例如：SaaS采购补充协议草稿",
+                            elem_id="upload-paste-title",
+                        )
+                        paste_text = gr.Textbox(
+                            label="粘贴合同或条款全文",
+                            lines=7,
+                            placeholder="在此直接粘贴合同/条款文本，点击下方按钮立即审查（复用上方模式、立场、编排与自定义红线）...",
+                            elem_id="upload-paste-text",
+                        )
+                        paste_submit = gr.Button(
+                            "立即审查粘贴文本",
+                            variant="secondary",
+                            elem_id="upload-paste-submit",
+                        )
                     mode = gr.Dropdown(
                         label="审查模式",
                         choices=[("智能模式（规则/RAG + 大模型多 Agent）", "auto"), ("仅离线规则", "rule_based")],
@@ -952,15 +979,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 data = _invoke(facade, "library", request)
                 return database_notice(data), gr.Dropdown(choices=library_choices(data), value=None)
 
-            def submit_upload(path, selected_mode, selected_contract, request: gr.Request,
-                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="multi_specialist",
-                              selected_rag_calibrate=False):
-                if not path:
-                    raise gr.Error("请先选择合同文件。")
-                overrides = {"scenario_override": selected_scenario} if selected_scenario not in (None, "auto") else {}
-                result = _invoke(facade, "upload", request, path, mode=selected_mode, contract_id=selected_contract or None,
-                                 stance=selected_stance or "neutral", orchestration=selected_orchestration or "",
-                                 rag_calibrate=bool(selected_rag_calibrate), **overrides)
+            def _render_upload_result_pair(request: gr.Request, result: dict):
                 rule = result.get("rule_result") or {}
                 rid = result["review_id"]
                 scenario_text = "本次审查场景：" + str(rule.get("scenario") or "未确定")
@@ -983,6 +1002,38 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                                                ("collaboration", "查看协作结果")))
                         + review_library_action(facade, request, rid)
                         + notice("审查标识：" + str(rid)) + '</section>', str(rule.get("text", "")))
+
+            def submit_upload(path, selected_mode, selected_contract, request: gr.Request,
+                              selected_scenario="auto", selected_stance="neutral", selected_orchestration="multi_specialist",
+                              selected_rag_calibrate=False):
+                if not path:
+                    raise gr.Error("请先选择合同文件。")
+                overrides = {"scenario_override": selected_scenario} if selected_scenario not in (None, "auto") else {}
+                result = _invoke(facade, "upload", request, path, mode=selected_mode, contract_id=selected_contract or None,
+                                 stance=selected_stance or "neutral", orchestration=selected_orchestration or "",
+                                 rag_calibrate=bool(selected_rag_calibrate), **overrides)
+                return _render_upload_result_pair(request, result)
+
+            def submit_pasted_text(text_val, title_val, selected_mode, selected_contract, request: gr.Request,
+                                   selected_scenario="auto", selected_stance="neutral", selected_orchestration="multi_specialist",
+                                   selected_rag_calibrate=False):
+                if not str(text_val or "").strip():
+                    raise gr.Error("请先在文本框中粘贴合同内容。")
+                overrides = {"scenario_override": selected_scenario} if selected_scenario not in (None, "auto") else {}
+                result = _invoke(
+                    facade,
+                    "review_pasted_text",
+                    request,
+                    text_val,
+                    title=str(title_val or ""),
+                    mode=selected_mode,
+                    contract_id=selected_contract or None,
+                    stance=selected_stance or "neutral",
+                    orchestration=selected_orchestration or "",
+                    rag_calibrate=bool(selected_rag_calibrate),
+                    **overrides,
+                )
+                return _render_upload_result_pair(request, result)
 
             def _playbook_choices(items: list[dict]) -> list[tuple[str, str]]:
                 out: list[tuple[str, str]] = []
@@ -1068,6 +1119,13 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             rule_delete_btn.click(remove_custom_rule_ui, rule_delete_select, [rule_list_html, rule_delete_select], api_name=False)
             start.click(submit_upload, [upload, mode, contract_id, scenario, stance, orchestration, rag_calibrate],
                         [output, preview], api_name=False, concurrency_limit=1)
+            paste_submit.click(
+                submit_pasted_text,
+                [paste_text, paste_title, mode, contract_id, scenario, stance, orchestration, rag_calibrate],
+                [output, preview],
+                api_name=False,
+                concurrency_limit=1,
+            )
             from src.ui.batch_review import mount_batch_review
             mount_batch_review()
     pages[PAGE_PATHS["upload"]] = page
@@ -1261,6 +1319,34 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                         redline_status = gr.HTML("", elem_id="report-redline-status", elem_classes="od-html")
                         redline_download = gr.HTML("", elem_id="report-redline-download", elem_classes="od-html",
                                                    js_on_load="watch('value', () => element.querySelector('a[download]')?.click());")
+            with gr.Accordion("合同脱敏预览与导出（W88 · 甲乙方/银行账号/证件号）", open=False, elem_id="report-redaction-accordion"):
+                with gr.Column(elem_classes="od-panel", min_width=0):
+                    redact_categories = gr.CheckboxGroup(
+                        label="选择脱敏敏感信息类别",
+                        choices=[
+                            ("主体名称（甲方/乙方）", "parties"),
+                            ("电话 / 手机号", "phone"),
+                            ("身份证号", "id_card"),
+                            ("银行账号", "bank_account"),
+                            ("税号 / 统一社会信用代码", "tax_id"),
+                            ("电子邮箱", "email"),
+                            ("合同金额（可选）", "amount"),
+                        ],
+                        value=["parties", "phone", "id_card", "bank_account", "tax_id", "email"],
+                        elem_id="report-redaction-categories",
+                    )
+                    with gr.Row(elem_classes="od-compact-actions"):
+                        redact_preview_btn = gr.Button("生成脱敏对照预览", variant="primary", size="sm", scale=0, elem_id="report-redaction-preview-btn")
+                        redact_export_docx_btn = gr.Button("导出脱敏 Word（.docx）", size="sm", scale=0, elem_id="report-redaction-export-docx")
+                        redact_export_txt_btn = gr.Button("导出脱敏文本（.txt）", size="sm", scale=0, elem_id="report-redaction-export-txt")
+                    redact_status = gr.HTML("", elem_id="report-redaction-status", elem_classes="od-html")
+                    redact_preview_html = gr.HTML("", elem_id="report-redaction-preview", elem_classes="od-html")
+                    redact_download = gr.HTML(
+                        "",
+                        elem_id="report-redaction-download",
+                        elem_classes="od-html",
+                        js_on_load="watch('value', () => element.querySelector('a[download]')?.click());",
+                    )
             with gr.Tabs(elem_classes="od-tabs") as report_tabs:
                 with gr.Tab("规则信号", id="signals"):
                     with gr.Column(elem_classes="od-panel", min_width=0):
@@ -1962,6 +2048,69 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 [redline_status, clause_lib_list, clause_lib_pick],
                 api_name=False,
             )
+
+            def preview_redaction_ui(selected_review, selected_cats, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法生成脱敏预览。")
+                preview = _invoke(
+                    facade,
+                    "preview_redaction",
+                    request,
+                    selected_review,
+                    categories=list(selected_cats or []),
+                )
+                return (
+                    notice(f"脱敏预览已生成：累计替换 {int(preview.get('total_hits') or 0)} 处敏感信息。"),
+                    preview.get("html") or "",
+                    "",
+                )
+
+            def _export_redaction_ui(selected_review, selected_cats, fmt: str, request: gr.Request):
+                if not selected_review:
+                    raise gr.Error("尚未读取当前审查记录，无法导出脱敏文档。")
+                data_bytes, filename, media_type, preview = _invoke(
+                    facade,
+                    "export_redacted_contract",
+                    request,
+                    selected_review,
+                    export_format=fmt,
+                    categories=list(selected_cats or []),
+                )
+                b64 = base64.b64encode(data_bytes).decode("ascii")
+                dl_html = (
+                    f'<a class="btn" download="{escape(filename)}" '
+                    f'href="data:{escape(media_type)};base64,{b64}">'
+                    f'点击保存脱敏版（{escape(filename)}）</a>'
+                )
+                return (
+                    notice(f"已生成脱敏版 {escape(filename)}（累计替换 {int(preview.get('total_hits') or 0)} 处）。"),
+                    dl_html,
+                )
+
+            def export_redacted_docx_ui(selected_review, selected_cats, request: gr.Request):
+                return _export_redaction_ui(selected_review, selected_cats, "docx", request)
+
+            def export_redacted_txt_ui(selected_review, selected_cats, request: gr.Request):
+                return _export_redaction_ui(selected_review, selected_cats, "txt", request)
+
+            redact_preview_btn.click(
+                preview_redaction_ui,
+                [review_id, redact_categories],
+                [redact_status, redact_preview_html, redact_download],
+                api_name=False,
+            )
+            redact_export_docx_btn.click(
+                export_redacted_docx_ui,
+                [review_id, redact_categories],
+                [redact_status, redact_download],
+                api_name=False,
+            )
+            redact_export_txt_btn.click(
+                export_redacted_txt_ui,
+                [review_id, redact_categories],
+                [redact_status, redact_download],
+                api_name=False,
+            )
             def _load_clause_lib_on_page(request: gr.Request):
                 return load_clause_library_ui("", "全部", request)
 
@@ -2269,11 +2418,45 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             with gr.Row(elem_classes="od-toolbar"):
                 status = gr.HTML(elem_id="analytics-status", elem_classes="od-html")
                 refresh = gr.Button("刷新真实统计", size="sm", scale=0, elem_id="analytics-refresh")
+            with gr.Column(elem_classes="od-panel", min_width=0):
+                with gr.Row(elem_classes="od-compact-actions"):
+                    range_preset = gr.Dropdown(
+                        label="快捷时间窗口",
+                        choices=[("全部历史", "all"), ("近 7 天", "7d"), ("近 30 天", "30d"), ("近 90 天", "90d")],
+                        value="all",
+                        scale=1,
+                        elem_id="analytics-range-preset",
+                    )
+                    start_date_in = gr.Textbox(
+                        label="开始日期（YYYY-MM-DD）",
+                        placeholder="留空表示不限",
+                        scale=1,
+                        elem_id="analytics-start-date",
+                    )
+                    end_date_in = gr.Textbox(
+                        label="结束日期（YYYY-MM-DD）",
+                        placeholder="留空表示不限",
+                        scale=1,
+                        elem_id="analytics-end-date",
+                    )
+                    filter_apply_btn = gr.Button("按时段筛选统计", size="sm", scale=0, variant="primary", elem_id="analytics-filter-apply")
             charts = []
             for offset in (0, 2):
                 with gr.Row(elem_classes="od-grid-2"):
                     charts.extend(gr.HTML(pending(), elem_id="analytics-chart-" + str(i + 1), elem_classes="od-html") for i in range(offset, offset + 2))
             charts.append(gr.HTML(pending(), elem_id="analytics-chart-5", elem_classes="od-html"))
+            with gr.Column(elem_classes="od-panel", min_width=0):
+                hot_rules_html = gr.HTML("", elem_id="analytics-hot-rules", elem_classes="od-html")
+            with gr.Column(elem_classes="od-panel", min_width=0):
+                with gr.Row(elem_classes="od-compact-actions"):
+                    cp_search_in = gr.Textbox(
+                        label="相对方主体检索（甲方 / 乙方）",
+                        placeholder="输入公司/机构名称关键字，留空显示全部",
+                        scale=2,
+                        elem_id="analytics-cp-search",
+                    )
+                    cp_refresh_btn = gr.Button("查询相对方画像", size="sm", scale=0, elem_id="analytics-cp-refresh")
+                cp_profiles_html = gr.HTML("", elem_id="analytics-counterparties", elem_classes="od-html")
             with gr.Column(elem_classes="od-panel"):
                 gr.Markdown("## 管理层多合同合规简报（Portfolio Executive Brief）\n基于当前身份可访问的全部审查统计数据（先验事实锚定），一键生成带建议采纳优先级的管理层简报，并支持导出 HTML／Word。")
                 with gr.Row(elem_classes="od-compact-actions"):
@@ -2281,8 +2464,7 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 brief_result = gr.HTML(notice("点击上方按钮，结合上方统计全量事实自动生成管理层简报。"), elem_id="analytics-brief-result", elem_classes="od-html")
                 brief_download = gr.HTML("", elem_id="analytics-brief-download", elem_classes="od-html")
 
-            def load_analytics(request: gr.Request):
-                data = _invoke(facade, "analytics", request)
+            def _render_analytics_charts(data: dict) -> tuple:
                 actual = data.get("charts") or []
                 rendered_charts = []
                 shown_risk_states = False
@@ -2296,6 +2478,50 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                     else:
                         rendered_charts.append(empty("统计暂不可读", data.get("message") or "请刷新后重试。"))
                 return (database_notice(data), *rendered_charts)
+
+            def load_analytics(request: gr.Request):
+                data = _invoke(facade, "analytics", request)
+                return _render_analytics_charts(data)
+
+            def _preset_to_dates(preset: str, start_s: str, end_s: str) -> tuple[str | None, str | None]:
+                from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+                s_val = str(start_s or "").strip() or None
+                e_val = str(end_s or "").strip() or None
+                if preset in ("7d", "30d", "90d") and not s_val and not e_val:
+                    days = int(preset[:-1])
+                    today = _dt.now(_tz(_td(hours=8))).date()
+                    s_val = (today - _td(days=days - 1)).isoformat()
+                    e_val = today.isoformat()
+                elif preset == "all" and not s_val and not e_val:
+                    return None, None
+                return s_val, e_val
+
+            def on_preset_change(preset: str):
+                if preset in ("7d", "30d", "90d"):
+                    s_val, e_val = _preset_to_dates(preset, "", "")
+                    return s_val or "", e_val or ""
+                return "", ""
+
+            def apply_analytics_filter_ui(preset, start_s, end_s, cp_query, request: gr.Request):
+                s_val, e_val = _preset_to_dates(str(preset or "all"), start_s or "", end_s or "")
+                data = _invoke(facade, "analytics", request, start_date=s_val, end_date=e_val)
+                cp_data = _invoke(facade, "counterparty_profiles", request, query=str(cp_query or ""), start_date=s_val, end_date=e_val)
+                hot_html = data.get("hot_rules_html") or cp_data.get("hot_rules_html") or ""
+                return (
+                    *_render_analytics_charts(data),
+                    hot_html,
+                    cp_data.get("html") or "",
+                )
+
+            def load_analytics_insights_ui(request: gr.Request):
+                cp_data = _invoke(facade, "counterparty_profiles", request)
+                return cp_data.get("hot_rules_html") or "", cp_data.get("html") or ""
+
+            def load_counterparties_ui(cp_query, start_s, end_s, request: gr.Request):
+                s_val = str(start_s or "").strip() or None
+                e_val = str(end_s or "").strip() or None
+                cp_data = _invoke(facade, "counterparty_profiles", request, query=str(cp_query or ""), start_date=s_val, end_date=e_val)
+                return cp_data.get("html") or ""
 
             def _brief_download_links() -> str:
                 return ('<div class="od-actions">'
@@ -2316,6 +2542,20 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
 
             page.load(load_analytics, None, [status, *charts], api_name=False)
             refresh.click(load_analytics, None, [status, *charts], api_name=False)
+            page.load(load_analytics_insights_ui, None, [hot_rules_html, cp_profiles_html], queue=False, api_name=False)
+            range_preset.change(on_preset_change, range_preset, [start_date_in, end_date_in], queue=False, api_name=False)
+            filter_apply_btn.click(
+                apply_analytics_filter_ui,
+                [range_preset, start_date_in, end_date_in, cp_search_in],
+                [status, *charts, hot_rules_html, cp_profiles_html],
+                api_name=False,
+            )
+            cp_refresh_btn.click(
+                load_counterparties_ui,
+                [cp_search_in, start_date_in, end_date_in],
+                cp_profiles_html,
+                api_name=False,
+            )
             page.load(load_cached_brief_ui, None, [brief_result, brief_download], queue=False, api_name=False)
             brief_generate_btn.click(generate_brief_ui, None, [brief_result, brief_download], api_name=False)
     pages[PAGE_PATHS["analytics"]] = page
