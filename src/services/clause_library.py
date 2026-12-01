@@ -330,7 +330,7 @@ class ClauseLibraryStore:
             ],
         }
 
-    def import_payload(self, principal: Any, payload: Any) -> dict[str, Any]:
+    def import_payload(self, principal: Any, payload: Any, *, default_source_note: str = "JSON导入") -> dict[str, Any]:
         """导入外部标准条款 JSON（支持数组或 {clauses: [...]}），按 (title, content) 去重。"""
         raw = payload
         if isinstance(raw, str):
@@ -358,27 +358,14 @@ class ClauseLibraryStore:
             skipped = 0
             now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             for row in rows:
-                if not isinstance(row, dict):
-                    raise ValueError("条款元素必须为对象。")
-                title = str(row.get("title") or "").strip()
-                content = str(row.get("content") or "").strip()
-                if not (1 <= len(title) <= MAX_CLAUSE_TITLE_LEN):
-                    raise ValueError(f"条款标题长度需在 1 到 {MAX_CLAUSE_TITLE_LEN} 个字符之间。")
-                if not (1 <= len(content) <= MAX_CLAUSE_CONTENT_LEN):
-                    raise ValueError(f"条款正文长度需在 1 到 {MAX_CLAUSE_CONTENT_LEN} 个字符之间。")
-                cat = str(row.get("category") or "通用条款").strip() or "通用条款"
-                if cat not in VALID_CLAUSE_CATEGORIES:
-                    cat = "通用条款"
+                normalized = normalize_clause_import(row, default_source_note=default_source_note)
+                title, content = normalized["title"], normalized["content"]
                 if (title, content) in existing_keys or len(clauses) >= MAX_CLAUSES_PER_PRINCIPAL:
                     skipped += 1
                     continue
                 clauses.append({
                     "id": f"imp-{uuid.uuid4().hex[:10]}",
-                    "title": title,
-                    "category": cat,
-                    "tags": _normalize_tags(row.get("tags")),
-                    "content": content,
-                    "source_note": str(row.get("source_note") or "JSON导入").strip()[:160],
+                    **normalized,
                     "is_preset": False,
                     "created_at": now_iso,
                 })
@@ -391,6 +378,21 @@ class ClauseLibraryStore:
                 "skipped": skipped,
                 "items": [_copy_clause(c) for c in clauses],
             }
+
+
+def normalize_clause_import(row: Any, *, default_source_note: str = "") -> dict[str, Any]:
+    if not isinstance(row, dict):
+        raise ValueError("条款元素必须为对象。")
+    title = str(row.get("title") or "").strip()
+    content = str(row.get("content") or "").strip()
+    if not (1 <= len(title) <= MAX_CLAUSE_TITLE_LEN):
+        raise ValueError(f"条款标题长度需在 1 到 {MAX_CLAUSE_TITLE_LEN} 个字符之间。")
+    if not (1 <= len(content) <= MAX_CLAUSE_CONTENT_LEN):
+        raise ValueError(f"条款正文长度需在 1 到 {MAX_CLAUSE_CONTENT_LEN} 个字符之间。")
+    category = str(row.get("category") or "通用条款").strip()
+    return {"title": title, "content": content, "tags": _normalize_tags(row.get("tags")),
+            "category": category if category in VALID_CLAUSE_CATEGORIES else "通用条款",
+            "source_note": str(row.get("source_note") or default_source_note).strip()[:160]}
 
 
 def render_inline_redline_diff_html(original: str, revised: str) -> tuple[str, int, int]:
@@ -432,6 +434,7 @@ def render_rewrites_redline_preview_html(
     *,
     selected_indices: list[int] | set[int] | tuple[int, ...] | None = None,
     overrides: dict[int, str] | dict[str, str] | None = None,
+    applications: dict[int, dict[str, str]] | None = None,
 ) -> str:
     """将审查结果中的改写建议渲染为在线红绿修订预览卡片，支持勾选过滤与行内微调覆盖。"""
     if not isinstance(result, dict):
@@ -478,6 +481,9 @@ def render_rewrites_redline_preview_html(
         clause_prefix = f"条款 {c_idx + 1} · " if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
         target_label = str(rw.get("target_label") or f"改写建议 {idx + 1}").strip()
         original_excerpt = str(rw.get("original_excerpt") or "").strip()
+        application = (applications or {}).get(idx)
+        if application and application.get("before"):
+            original_excerpt = application["before"]
         base_proposed = str(rw.get("proposed_clause") or "").strip()
         is_edited = idx in normalized_overrides and normalized_overrides[idx] != base_proposed
         effective_proposed = normalized_overrides.get(idx, base_proposed)
@@ -485,11 +491,8 @@ def render_rewrites_redline_preview_html(
             edited_count += 1
 
         diff_html, del_cnt, ins_cnt = render_inline_redline_diff_html(original_excerpt, effective_proposed)
-        mode_tag = (
-            '<span class="od-redline-tag is-new">新增补充</span>'
-            if not original_excerpt
-            else '<span class="od-redline-tag">原文替换</span>'
-        )
+        mode = application["outcome"] if application else ("新增补充" if not original_excerpt else "原文替换")
+        mode_tag = f'<span class="od-redline-tag">{escape(mode)}</span>'
         edited_tag = '<span class="od-redline-tag is-edited">已人工微调</span>' if is_edited else ""
         compromise = str(rw.get("fallback_compromise") or "").strip()
         cards.append(

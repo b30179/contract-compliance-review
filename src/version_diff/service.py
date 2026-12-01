@@ -194,4 +194,43 @@ def compare_reviews(left: dict, right: dict) -> dict:
         left_label=left.get("filename", "左侧"), right_label=right.get("filename", "右侧"))
     for key, review in (("left", left), ("right", right)):
         result[key].update({name: review.get(name) for name in ("review_id", "created_at_utc", "input_sha256", "db_contract_id")})
+    return record_comparability(result, left, right)
+
+
+def record_comparability(result: dict, left: dict, right: dict) -> dict:
+    """补充可比性提示，历史已保存稿可在读取时补充。"""
+    reasons = []
+    for side, review in (("left", left), ("right", right)):
+        compliance = (review.get("rule_result") or {}).get("compliance_result") or {}
+        result[side].update(mode=review.get("mode"), law_date=(compliance.get("rag") or {}).get("as_of"))
+    old, new = result["left"], result["right"]
+    if not old["mode"] or not new["mode"] or old["mode"] != new["mode"]:
+        reasons.append("审查模式不同或缺少记录")
+    if not old["law_date"] or not new["law_date"] or old["law_date"] != new["law_date"]:
+        reasons.append("法规审查日期不同或缺少记录")
+    result["risk_comparable"] = not reasons
+    result["comparability_warnings"] = reasons
+
+    entries = result.get("clause_diff") or []
+    left_headings = Counter(_heading(row["left_text"]) for row in entries)
+    right_headings = Counter(_heading(row["right_text"]) for row in entries)
+    ambiguous = False
+    for row in entries:
+        left_text, right_text = row["left_text"], row["right_text"]
+        old_heading, new_heading = _heading(left_text), _heading(right_text)
+        repeated = (bool(old_heading) and left_headings[old_heading] > 1
+                    or bool(new_heading) and right_headings[new_heading] > 1)
+        weak_match = False
+        if left_text and right_text and row["change"] == "modified":
+            old_words, new_words = _bigrams(left_text), _bigrams(right_text)
+            weak_match = len(old_words & new_words) / len(old_words | new_words) < 0.25
+        row["alignment_needs_review"] = repeated or weak_match
+        ambiguous |= row["alignment_needs_review"]
+        if row["alignment_needs_review"] or reasons:
+            row["risk_changed"] = None
+            row["risk_change"] = "待核对 · " + ("条款对齐存在歧义" if row["alignment_needs_review"] else "审查依据可比性待确认")
+    if ambiguous:
+        result["comparability_warnings"].append("存在重复条款编号或低相似度的结构匹配")
+    if result["comparability_warnings"]:
+        result["warnings"].append("待核对 · " + "、".join(result["comparability_warnings"]) + "。")
     return result

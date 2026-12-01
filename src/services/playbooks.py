@@ -109,6 +109,29 @@ def _valid_scenarios() -> set[str]:
     return {"auto", *allowed_scenario_labels()}
 
 
+def normalize_playbook_import(row: Any) -> dict[str, Any]:
+    if not isinstance(row, dict):
+        raise ValueError("策略包元素必须为对象。")
+    name = str(row.get("name") or "").strip()
+    if not (1 <= len(name) <= MAX_PLAYBOOK_NAME_LEN):
+        raise ValueError(f"策略包名称长度需在 1 到 {MAX_PLAYBOOK_NAME_LEN} 个字符之间。")
+    scenario = str(row.get("scenario") or "auto").strip() or "auto"
+    stance = str(row.get("stance") or "neutral").strip() or "neutral"
+    orchestration = str(row.get("orchestration") or "multi_specialist").strip() or "multi_specialist"
+    pack = str(row.get("custom_rule_pack") or "").strip()
+    if scenario not in _valid_scenarios():
+        raise ValueError("审查场景无效。")
+    if stance not in VALID_STANCES:
+        raise ValueError("审查立场无效。")
+    if orchestration not in VALID_ORCHESTRATIONS:
+        raise ValueError("编排模式无效。")
+    if pack and pack not in INDUSTRY_CUSTOM_RULE_PACKS:
+        raise ValueError("行业红线包无效。")
+    return {"name": name, "scenario": scenario, "stance": stance, "orchestration": orchestration,
+            "custom_rule_pack": pack, "description": str(row.get("description") or "").strip()[:240],
+            "rag_calibrate": bool(row.get("rag_calibrate")), "load_presets": bool(row.get("load_presets"))}
+
+
 class PlaybookStore:
     """按主体隔离持久化自定义审查策略包（与 4 套内置企业策略统一提供）。"""
 
@@ -181,21 +204,11 @@ class PlaybookStore:
         load_presets: bool = False,
         description: str = "",
     ) -> dict[str, Any]:
-        clean_name = str(name or "").strip()
-        if not (1 <= len(clean_name) <= MAX_PLAYBOOK_NAME_LEN):
-            raise ValueError(f"策略包名称长度需在 1 到 {MAX_PLAYBOOK_NAME_LEN} 个字符之间。")
-        clean_scenario = str(scenario or "auto").strip() or "auto"
-        if clean_scenario not in _valid_scenarios():
-            raise ValueError("不支持的审查场景：" + clean_scenario)
-        clean_stance = str(stance or "neutral").strip() or "neutral"
-        if clean_stance not in VALID_STANCES:
-            raise ValueError("不支持的审查立场：" + clean_stance)
-        clean_orch = str(orchestration or "multi_specialist").strip() or "multi_specialist"
-        if clean_orch not in VALID_ORCHESTRATIONS:
-            raise ValueError("不支持的编排模式：" + clean_orch)
-        clean_pack = str(custom_rule_pack or "").strip()
-        if clean_pack and clean_pack not in INDUSTRY_CUSTOM_RULE_PACKS:
-            raise ValueError("未知行业红线包：" + clean_pack)
+        normalized = normalize_playbook_import({
+            "name": name, "scenario": scenario, "stance": stance, "orchestration": orchestration,
+            "rag_calibrate": rag_calibrate, "custom_rule_pack": custom_rule_pack,
+            "load_presets": load_presets, "description": description,
+        })
 
         with self._lock:
             path = self._scope_file(principal)
@@ -204,14 +217,7 @@ class PlaybookStore:
                 raise ValueError(f"单个身份最多保存 {MAX_CUSTOM_PLAYBOOKS_PER_PRINCIPAL} 套自定义策略包。")
             item = {
                 "id": f"pb-{uuid.uuid4().hex[:12]}",
-                "name": clean_name,
-                "description": str(description or "").strip()[:240],
-                "scenario": clean_scenario,
-                "stance": clean_stance,
-                "orchestration": clean_orch,
-                "rag_calibrate": bool(rag_calibrate),
-                "custom_rule_pack": clean_pack,
-                "load_presets": bool(load_presets),
+                **normalized,
                 "is_builtin": False,
                 "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }

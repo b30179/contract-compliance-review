@@ -1,8 +1,8 @@
 # PROJECT.md · 项目事实页
 
 > 仓库：`D:\ZM\基于多Agent协作的合同合规审查系统`
-> git：分支 `main`，`4297d68` 包含 W88；本轮 W89（全库条款级全文检索与合同自定义标签、合同审批签核决策单与归档联动、5 套标准合同范本生成器与一键送审、合规操作审计日志台账与 CSV 导出）核验后保留在工作区待主控确认提交（不擅自 push）。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
-> 采集口径：**2026-11-29 实测（W89 `1708 passed / 305 subtests / 0 failed`）**。数字随代码变动，改完请同步本页。
+> git：分支 `main`，`c78d40c` 包含 W89；本轮 W90–W97 核验后保留在工作区待主控确认提交（不擅自 push）。W54 协作骨架四份文件自 `0346fcb` 入库根目录。
+> 当前工作区基线为 **2026-12-01 W94–W97 实测 `1730 passed / 305 subtests / 0 failed`**，耗时 932.99 秒。W94–W97 完成履约来源证据与 `.ics` `SEQUENCE`/关闭项 `VALARM` 清理、商业/法规/Word 预览导出一致性、W91–W93 独立审查 6 项修补、独占 MySQL + Edge + 本机 OCR 双路径终验及冻结研究指标评测。[W96 收据](docs/reports/evidence/W96/verification.json) · [W97 收据](docs/reports/evidence/W97/verification.json) · [总报告](docs/reports/W94_W97_report.md)
 > 约定见 [AGENTS.md](AGENTS.md)，待办见 [TASKS.md](TASKS.md)，决策见 [DECISIONS.md](DECISIONS.md)。
 
 ---
@@ -58,7 +58,7 @@
 | `src/api/` | FastAPI 应用装配与路由 | `app.py`、`routes.py`、`workspace.py`、`account.py` |
 | `src/ui/` | 原生 Gradio 页面 | 工作台页面（`workspace.py` 挂载入口见 `docs/reports/系统使用验收与开题对照_20261119.md` L26 的 `src/api/workspace.py#L338` 引用） |
 | `src/auth/` | 认证与账户 | `models.py`、`security.py`、`service.py` |
-| `src/services/` | 业务服务 | `review.py`、`llm_engine.py`（多 Agent 大模型运行时）、`direction.py`（方向判断层）、`due_dates.py`（履约到期）、`obligation_calendar.py`（`.ics` 日历导出与到期时间轴）、`human_review.py`（人工复核台账）、`custom_rules.py`（自定义红线规则）、`playbooks.py`（审查策略包）、`clause_library.py`（标准条款库与红绿对照渲染）、`version_evolution.py`（单合同多版本风险演变追踪）、`archive_dossier.py`（单合同归档与全库三表风控 ZIP 打包）、`action_center.py`（工作台三栏待办行动中心聚合）、`counterparty_profile.py`（热点规则下钻与相对方风险画像）、`redaction.py`（离线合同敏感信息脱敏预览与 DOCX/TXT 导出）、`library_search.py`（全库条款全文检索与合同自定义标签）、`signoff.py`（合同审批签核决策单存储与 HTML/DOCX 导出）、`contract_templates.py`（5 套标准商事范本生成器与一键送审）、`audit_log.py`（合规操作审计日志台账与防注入 CSV 导出）、`docx_export.py`（批注、修订二稿与行内微调 Word 导出）、`finding_review_report.py`、`analytics.py`、`llm.py`、`batch_review.py`（合同包审查与 ZIP 汇总交付）、`advisory_policy.py`、`parties.py`、`review_history.py`、`workspace.py`、`index_worker.py` |
+| `src/services/` | 业务服务 | `review.py`、`llm_engine.py`（多 Agent 大模型运行时）、`direction.py`（方向判断层）、`due_dates.py`（履约到期）、`obligation_calendar.py`（`.ics` 日历导出与到期时间轴）、`human_review.py`（人工复核台账）、`custom_rules.py`（自定义红线规则）、`playbooks.py`（审查策略包）、`clause_library.py`（标准条款库与红绿对照渲染）、`version_evolution.py`（单合同多版本风险演变追踪）、`archive_dossier.py`（单合同归档与全库三表风控 ZIP 打包）、`action_center.py`（工作台三栏待办行动中心聚合）、`counterparty_profile.py`（热点规则下钻与相对方风险画像）、`redaction.py`（离线合同敏感信息脱敏预览与 DOCX/TXT 导出）、`library_search.py`（全库条款全文检索与合同自定义标签）、`signoff.py`（合同审批签核决策单存储与 HTML/DOCX 导出）、`contract_templates.py`（5 套标准商事范本生成器与一键送审）、`audit_log.py`（合规操作审计日志台账与防注入 CSV 导出）、`contract_matrix.py`（2~5 份多合同横向比选矩阵与 CSV 导出）、`amendment_builder.py`（《补充协议/续签确认函》自动带入签核条件与 DOCX 生成）、`statute_lookup.py`（只读本地 `laws.jsonl` 法规条文快查）、`workspace_backup.py`（主体资产配置备份/恢复 ZIP）、`docx_export.py`（批注、修订二稿与行内微调 Word 导出）、`finding_review_report.py`、`analytics.py`、`llm.py`、`batch_review.py`（合同包审查与 ZIP 汇总交付）、`advisory_policy.py`、`parties.py`、`review_history.py`、`workspace.py`、`index_worker.py` |
 | `src/rag/` | 候选检索与快照筛选 | 规则链路、依据挂载、本地候选检索（`README.md` L123） |
 | `src/agents/rule_basis.py` | **不重跑规则**，只按已记录的 `rule_id` 反查规则的出处/类别/样本参照（规则依据溯源表） | docstring：「Describe provenance from recorded rule hits without evaluating text again.」 |
 | `src/agents/rule_statute_basis.py` | **不评估规则、不做检索**，只从冻结映射表 `docs/reports/evidence/W36/rule_basis_map.json` 读出与规则 ID 关联的法条线索 | docstring：「Read rule-associated statute clues without evaluating rules or retrieval.」 |
@@ -71,13 +71,13 @@
 
 ### 3.2 `tests/` —— 单元与集成回归
 
-- **167 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
+- **177 个 `test_*.py`** + `docs/reports/evidence/W34/verification.py`（当前 `tests/` 下）。
 - 统一回归命令（必须用仓库 venv）：
   ```powershell
   .venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
   ```
   出处：仓库根 `README.md` L52；`docs/plans/毕设-W50-Codex-开工指令-2026-11-19.md` L15（并注明「系统 python 缺 grandalf 会假失败」）。
-- 组合回归最新收口为 **1698 passed / 305 subtests / 0 failed**（[W87 报告](docs/reports/W87_report.md)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
+- 组合回归最新收口为 **1730 passed / 305 subtests / 0 failed**（[W94–W97 报告](docs/reports/W94_W97_report.md)、[W97 收据](docs/reports/evidence/W97/verification.json)）。历史上裸跑（仅 `tests/`）在 W53 轮次为 1517 项。裸跑数与组合数**不可混比**（`README.md` L49）。
 
 ### 3.3 `scripts/` —— 复现、采集、评测与隔离验收
 
@@ -197,7 +197,10 @@
 
 | 项 | 数字 | 出处 |
 |---|---|---|
-| **当前工作区基线（W66）** | **1568 passed / 302 subtests / 0 failed**（355.26 s） | `docs/reports/W66_report.md`、`docs/reports/evidence/W66/verification.json` |
+| **当前工作区基线（W94–W97）** | **1730 passed / 305 subtests / 0 failed**（932.99 s） | `docs/reports/W94_W97_report.md`、`docs/reports/evidence/W97/verification.json` |
+| W93（版本锁定/签核与待办衔接） | 1721 passed / 305 subtests / 0 failed（815.62 s） | `docs/reports/evidence/W93/verification.json` |
+| W90（矩阵/补充协议/法规快查/配置备份） | 1713 passed / 305 subtests / 0 failed（754.44 s） | `docs/reports/W90_report.md`、`docs/reports/evidence/W90/verification.json` |
+| W66（账户与认领，历史存档） | 1568 passed / 302 subtests / 0 failed（355.26 s） | `docs/reports/W66_report.md`、`docs/reports/evidence/W66/verification.json` |
 | W65（账户与认领） | 1568 passed / 302 subtests / 0 failed（414.21 s） | `docs/reports/W65_report.md`、`docs/reports/evidence/W65/verification.json` |
 | W62（提醒恢复） | 1565 passed / 302 subtests / 0 failed（570.51 s） | `docs/reports/W62_report.md`、`docs/reports/evidence/W62/pytest.log` |
 | W60（通知追溯与跨日） | 1559 passed / 302 subtests / 0 failed（561.22 s） | `docs/reports/W60_report.md`、`docs/reports/evidence/W60/pytest-final.log` |

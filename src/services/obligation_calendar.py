@@ -101,19 +101,21 @@ def build_obligations_ics(
             "BEGIN:VEVENT",
             f"UID:{uid}",
             f"DTSTAMP:{stamp}",
+            f"SEQUENCE:{max(int(item.get('revision') or 1) - 1, 0)}",
             f"DTSTART;VALUE=DATE:{due.strftime('%Y%m%d')}",
             f"DTEND;VALUE=DATE:{due_next.strftime('%Y%m%d')}",
             f"SUMMARY:{_escape_ical_text(summary)}",
             f"DESCRIPTION:{_escape_ical_text(chr(10).join(detail_lines))}",
             f"STATUS:{ical_status}",
             "TRANSP:TRANSPARENT",
-            "BEGIN:VALARM",
-            "ACTION:DISPLAY",
-            f"DESCRIPTION:{_escape_ical_text('履约到期提醒：' + contract_title + ' · ' + description[:48])}",
-            "TRIGGER:-P7D",
-            "END:VALARM",
-            "END:VEVENT",
         ])
+        if status == "open":
+            lines.extend([
+                "BEGIN:VALARM", "ACTION:DISPLAY",
+                f"DESCRIPTION:{_escape_ical_text('履约到期提醒：' + contract_title + ' · ' + description[:48])}",
+                "TRIGGER:-P7D", "END:VALARM",
+            ])
+        lines.append("END:VEVENT")
 
     lines.append("END:VCALENDAR")
     folded = [_fold_ical_line(line) for line in lines]

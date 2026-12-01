@@ -1,0 +1,65 @@
+{
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "source_mysql": {
+    "pid": 7376,
+    "port": 13103,
+    "version": "9.5.0"
+  },
+  "backup_created": {
+    "sql_bytes": 224000,
+    "file_dirs": [
+      "data/reviews",
+      "data/custom_rules",
+      ".runtime/clause-library",
+      ".runtime/playbooks",
+      ".runtime/contract_tags",
+      ".runtime/signoffs",
+      ".runtime/audit_logs"
+    ],
+    "files": 15,
+    "tables": {
+      "auth_sessions": 1,
+      "auth_tokens": 1,
+      "auth_user_state": 1,
+      "contracts": 2,
+      "finding_reviews": 1,
+      "notifications": 1,
+      "obligation_audits": 1,
+      "obligations": 1,
+      "review_comparisons": 0,
+      "review_findings": 3,
+      "reviews": 3,
+      "schema_migrations": 3,
+      "users": 1
+    }
+  },
+  "target_mysql": {
+    "pid": 2408,
+    "port": 13104,
+    "version": "9.5.0"
+  },
+  "restore_verified": {
+    "review_versions": 2,
+    "pdf_page_sha256": [
+      "97eec0bafca535492b0e63b3105021a5a3c05dc5d1574cdfbe3933640831d376",
+      "3d92ffa7600d29f761f594e0b72835b20ab8eaa4d9369392ced68ca5d32c1a70"
+    ],
+    "human_review": true,
+    "signoff": true,
+    "archived": true,
+    "historical_notifications": 1,
+    "owner_scope": true,
+    "file_digests_match": true,
+    "table_counts_match": true,
+    "audit_entries": 6
+  },
+  "isolated_processes_stopped": true,
+  "isolated_ports_closed": [
+    true,
+    true
+  ],
+  "scratch_removed": true,
+  "exit_code": 0,
+  "command": ".venv/Scripts/python.exe -B docs/reports/evidence/W92/recovery_probe.py"
+}

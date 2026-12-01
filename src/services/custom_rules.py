@@ -458,25 +458,14 @@ class CustomRuleStore:
             skipped = 0
             now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             for row in rows:
-                if not isinstance(row, dict):
-                    raise ValueError("规则列表元素必须为对象。")
-                cname = str(row.get("name") or "").strip()
-                if not (1 <= len(cname) <= MAX_RULE_NAME_LEN):
-                    raise ValueError(f"规则名称长度需在 1 到 {MAX_RULE_NAME_LEN} 个字符之间。")
-                crisk = str(row.get("risk_level") or "中").strip()
-                if crisk not in VALID_RISK_LEVELS:
-                    raise ValueError(f"规则 {cname} 的 risk_level 仅支持 '高'、'中'、'低'。")
-                ckws = _normalize_keywords(row.get("keywords"))
-                cadvice = str(row.get("advice") or "").strip()
+                normalized = normalize_rule_import(row)
+                cname = normalized["name"]
                 if cname in existing_names or len(rules) >= MAX_RULES_PER_PRINCIPAL:
                     skipped += 1
                     continue
                 rules.append({
                     "id": f"import-{uuid.uuid4().hex[:10]}",
-                    "name": cname,
-                    "keywords": ckws,
-                    "risk_level": crisk,
-                    "advice": cadvice,
+                    **normalized,
                     "is_preset": False,
                     "created_at": now_iso,
                 })
@@ -489,6 +478,19 @@ class CustomRuleStore:
                 "skipped": skipped,
                 "items": [_copy_rule(item) for item in rules],
             }
+
+
+def normalize_rule_import(row: Any) -> dict[str, Any]:
+    if not isinstance(row, dict):
+        raise ValueError("规则列表元素必须为对象。")
+    name = str(row.get("name") or "").strip()
+    if not (1 <= len(name) <= MAX_RULE_NAME_LEN):
+        raise ValueError(f"规则名称长度需在 1 到 {MAX_RULE_NAME_LEN} 个字符之间。")
+    risk = str(row.get("risk_level") or "中").strip()
+    if risk not in VALID_RISK_LEVELS:
+        raise ValueError("风险等级仅支持高、中、低。")
+    return {"name": name, "keywords": _normalize_keywords(row.get("keywords")),
+            "risk_level": risk, "advice": str(row.get("advice") or "").strip()}
 
 
 def evaluate_custom_rules(text: str, rules: list[dict[str, Any]] | None) -> dict[str, Any]:

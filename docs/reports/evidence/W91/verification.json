@@ -1,0 +1,146 @@
+{
+  "round": "W91",
+  "owner": "Codex",
+  "verification_date": "2026-12-01",
+  "base_commit": "c78d40c",
+  "scope": "补充协议与续签确认函草案的事实、内审前置条件与单次云审查确认",
+  "implementation_paths": [
+    "src/api/workspace.py",
+    "src/services/amendment_builder.py",
+    "src/services/signoff.py",
+    "src/services/workspace.py",
+    "src/ui/batch_review.py",
+    "src/ui/workspace.py",
+    "tests/test_w80_ui_polish_and_defaults.py",
+    "tests/test_w91_draft_and_cloud_confirmation.py"
+  ],
+  "baseline": {
+    "reference": "docs/reports/W90_report.md",
+    "passed": 1713,
+    "subtests": 305,
+    "failed": 0,
+    "seconds": 754.44,
+    "note": "上一轮报告的同范围基线，W91 未重跑原工作区。"
+  },
+  "combined_pytest": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "environment": "仅 pytest 子进程去掉宿主注入的 GIT_CONFIG_*，不修改仓库或系统设置。",
+    "status": "passed",
+    "exit_code": 0,
+    "passed": 1716,
+    "subtests": 305,
+    "failed": 0,
+    "seconds": 884.47,
+    "summary_line": "1716 passed, 305 subtests passed in 884.47s (0:14:44)"
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "strict_admission": "PASS",
+    "in_scope_misses": 0,
+    "controls_false_positives": 0
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn": 2
+  },
+  "edge": {
+    "command": ".venv\\Scripts\\python.exe -B -",
+    "method": "Playwright 驱动 Edge，访问临时本机端口，使用隔离 SQLite、夹具法规索引与 HTTPX MockTransport（固定 HTTP 503）。点击上传、粘贴、范本送审以及报告草案的预览、下载和送审入口。",
+    "paste_edit_resets_consent": true,
+    "browser": "Edge",
+    "started_offline": true,
+    "cloud_rejected_without_confirmation": true,
+    "cancel_returns_to_local": true,
+    "confirmed_mock_calls": 4,
+    "consent_resets": true,
+    "mock_failure_keeps_rule_findings": true,
+    "draft_empty_fields_visible": true,
+    "docx_uses_entered_facts": true,
+    "draft_review_stays_local": true,
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "failed_upload_consumes_consent": true,
+    "upload_change_resets_consent": true,
+    "upload_rejected_without_confirmation": true,
+    "upload_confirmed_mock_calls": 4,
+    "template_edit_resets_consent": true,
+    "template_rejected_without_confirmation": true,
+    "template_confirmed_mock_calls": 4,
+    "app_stopped": true,
+    "owned_fixture_removed": true
+  },
+  "cleanup": {
+    "owned_browser_fixtures_removed": true,
+    "shared_gradio_synthetic_upload_files_removed": [
+      "w91-isolated.txt",
+      "w91-invalid.pdf"
+    ],
+    "formal_database_writes": 0,
+    "retained_runtime_paths": [
+      {
+        "path": ".runtime/tests/w4-index-h1k8zmcs",
+        "reason": "W4 诊断夹具自动清理遇到 WinError 32，后续递归清理命令被自动策略拒绝（blocked by policy）。"
+      }
+    ]
+  },
+  "limitations": [
+    "云审查故障和授权边界由模拟服务验证，未进行真实模型联调。",
+    "W91 浏览器场景使用 SQLite，正式 MySQL 不在这次验收范围。"
+  ],
+  "focused": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w91_draft_and_cloud_confirmation.py tests/test_w82_qa_batch_conflict_obligation_llm.py::test_w82_ui_mounts_controls_without_breaking_existing_contracts",
+    "exit_code": 0,
+    "passed": 4,
+    "subtests": 0,
+    "failed": 0,
+    "seconds": 65.92
+  },
+  "diagnostic_runs": [
+    {
+      "stage": "清除确认逻辑修正前",
+      "failed": 1,
+      "passed": 1715,
+      "subtests": 305,
+      "seconds": 1171.47,
+      "findings": [
+        "test_http_health_stays_responsive_during_real_cold_worker_build 超过 45 秒，仍在准备索引。"
+      ]
+    },
+    {
+      "stage": "文本修改监听修正前",
+      "failed": 3,
+      "passed": 1713,
+      "subtests": 305,
+      "seconds": 1265.28,
+      "findings": [
+        "test_background_worker_has_distinct_pid_and_bounded_resources 超过 40 秒。",
+        "test_http_health_stays_responsive_during_real_cold_worker_build 超过 45 秒。",
+        "test_w82_ui_mounts_controls_without_breaking_existing_contracts 的页面配置中含不可 JSON 序列化的 State 回调。"
+      ]
+    },
+    {
+      "stage": "改用可序列化确认组件前",
+      "failed": 1,
+      "passed": 1715,
+      "subtests": 305,
+      "seconds": 1200.23,
+      "findings": [
+        "两项 W4 索引测试通过。W82 的页面配置在改用可序列化确认组件后，已通过最终专项复验。"
+      ]
+    },
+    {
+      "stage": "单独复测 W4 冷启动",
+      "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w4_index.py::W4IndexTests::test_http_health_stays_responsive_during_real_cold_worker_build",
+      "failed": 1,
+      "errors": 1,
+      "seconds": 103.97,
+      "findings": [
+        "超过 45 秒时处于 building_index。Windows 文件句柄导致测试夹具清理失败。"
+      ]
+    }
+  ]
+}

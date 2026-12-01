@@ -292,7 +292,8 @@ def test_upload_defaults_progress_and_analytics_dedup():
 
     pages_cloud = build_workspace(_StubFacade(LLMRuntimeConfig(enabled=True, api_key="sk-w80-unit-test")))
     comps_cloud = {c["props"].get("elem_id"): c["props"] for c in pages_cloud[PAGE_PATHS["upload"]].config["components"] if isinstance(c.get("props"), dict)}
-    assert comps_cloud["workspace-review-mode"]["value"] == "auto"
+    assert comps_cloud["workspace-review-mode"]["value"] == "rule_based"
+    assert comps_cloud["workspace-cloud-confirm"]["value"] is False
     assert comps_cloud["workspace-review-orchestration"]["value"] == "multi_specialist"
     assert "workspace-review-submit" in UPLOAD_PROGRESS_JS
 

@@ -96,13 +96,7 @@ def test_inline_redline_diff_and_preview_with_overrides_and_xss():
 
 
 def test_docx_exports_respect_rewrite_overrides():
-    result, _ = _sample_result_for_docx()
-    src_docx = _make_source_docx_bytes(
-        [
-            "第1条 甲方有权随时单方解除合同且不承担任何责任。",
-            "第2条 乙方逾期每日按合同总额的0.5%支付违约金。",
-        ]
-    )
+    result, src_docx = _sample_result_for_docx()
     overrides = {"0": "经提前十五日书面通知并结清已发生费用后方可协商解除合同。"}
 
     rev_bytes = build_revised_docx(

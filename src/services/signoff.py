@@ -73,12 +73,20 @@ class SignoffStore:
         with self._lock:
             existing = self._read(principal).get(rid)
         if existing:
-            return dict(existing)
+            record = dict(existing)
+            if "condition_items" not in record:
+                record["condition_items"] = [
+                    {"text": str(c).strip(), "status": "pending"}
+                    for c in (record.get("conditions") or [])
+                    if str(c or "").strip()
+                ]
+            return record
         return {
             "review_id": rid,
             "decision": "pending",
             "decision_label": SIGNOFF_DECISIONS["pending"],
             "conditions": [],
+            "condition_items": [],
             "comment": "",
             "approver": "",
             "updated_at_utc": "",
@@ -91,7 +99,7 @@ class SignoffStore:
         review_id: str,
         *,
         decision: str,
-        conditions: list[str] | str | None = None,
+        conditions: list[Any] | str | None = None,
         comment: str = "",
         approver: str = "",
     ) -> dict[str, Any]:
@@ -105,20 +113,49 @@ class SignoffStore:
                 "invalid_signoff_decision",
                 "审批结论须为 pending / approve / conditional_approve / revise / reject。",
             )
+        condition_items: list[dict[str, str]] = []
         if isinstance(conditions, str):
-            cond_list = [line.strip() for line in conditions.splitlines() if line.strip()][:20]
+            for line in conditions.splitlines():
+                raw = line.strip()
+                if not raw:
+                    continue
+                if raw.startswith(("[已完成]", "[fulfilled]")):
+                    text_part = raw.split("]", 1)[1].strip()
+                    if text_part:
+                        condition_items.append({"text": text_part, "status": "fulfilled"})
+                elif raw.startswith(("[待办]", "[pending]")):
+                    text_part = raw.split("]", 1)[1].strip()
+                    if text_part:
+                        condition_items.append({"text": text_part, "status": "pending"})
+                else:
+                    condition_items.append({"text": raw, "status": "pending"})
         elif isinstance(conditions, (list, tuple)):
-            cond_list = [str(item or "").strip() for item in conditions if str(item or "").strip()][:20]
-        else:
-            cond_list = []
+            for item in conditions:
+                if isinstance(item, dict):
+                    txt = str(item.get("text") or item.get("condition") or "").strip()
+                    st = str(item.get("status") or "pending").strip().lower()
+                    if txt:
+                        condition_items.append({
+                            "text": txt,
+                            "status": "fulfilled" if st in {"fulfilled", "done", "completed"} else "pending",
+                        })
+                else:
+                    txt = str(item or "").strip()
+                    if txt:
+                        condition_items.append({"text": txt, "status": "pending"})
+        condition_items = condition_items[:20]
+        cond_list = [row["text"] for row in condition_items]
+        if dec == "conditional_approve" and not cond_list:
+            raise ReviewError(422, "signoff_conditions_required", "请选择有条件签署时，填写至少一项签署前置条件。")
         clean_comment = str(comment or "").strip()[:1000]
-        clean_approver = str(approver or "").strip()[:60] or "法务审批人"
+        clean_approver = str(approver or "").strip()[:60]
         now_iso = datetime.now(timezone.utc).isoformat()
 
         entry = {
             "decision": dec,
             "decision_label": SIGNOFF_DECISIONS[dec],
             "conditions": cond_list,
+            "condition_items": condition_items,
             "comment": clean_comment,
             "approver": clean_approver,
             "timestamp_utc": now_iso,
@@ -134,6 +171,7 @@ class SignoffStore:
                 "decision": dec,
                 "decision_label": SIGNOFF_DECISIONS[dec],
                 "conditions": cond_list,
+                "condition_items": condition_items,
                 "comment": clean_comment,
                 "approver": clean_approver,
                 "updated_at_utc": now_iso,
@@ -161,14 +199,25 @@ def render_signoff_panel_html(record: dict[str, Any], *, filename: str = "") -> 
     approver = str(record.get("approver") or "未指定")
     updated = str(record.get("updated_at_utc") or "")[:19].replace("T", " ") or "尚未签核"
     conditions = record.get("conditions") or []
+    cond_items = record.get("condition_items")
+    if isinstance(cond_items, list) and cond_items:
+        cond_list_items = [
+            f'<li><span class="od-signoff-badge {"od-signoff-badge-approve" if row.get("status") == "fulfilled" else "od-signoff-badge-conditional"}">'
+            f'{"已完成" if row.get("status") == "fulfilled" else "待办"}</span> {html.escape(str(row.get("text") or ""))}</li>'
+            for row in cond_items
+            if isinstance(row, dict) and str(row.get("text") or "").strip()
+        ]
+    else:
+        cond_list_items = [
+            f'<li><span class="od-signoff-badge od-signoff-badge-conditional">待办</span> {html.escape(str(c))}</li>'
+            for c in conditions
+        ]
     comment = str(record.get("comment") or "").strip()
     history = list(reversed(record.get("history") or []))
 
     cond_html = (
-        '<ul class="od-signoff-conds">'
-        + "".join(f"<li>{html.escape(str(c))}</li>" for c in conditions)
-        + "</ul>"
-        if conditions
+        '<ul class="od-signoff-conds">' + "".join(cond_list_items) + "</ul>"
+        if cond_list_items
         else '<p class="od-action-meta">暂无额外签署前置条件。</p>'
     )
     hist_html = (
@@ -244,9 +293,19 @@ def build_signoff_docx(record: dict[str, Any], review_payload: dict[str, Any]) -
 
     doc.add_heading("一、签署前置条件", level=2)
     conditions = record.get("conditions") or []
-    if conditions:
+    cond_items = record.get("condition_items")
+    if isinstance(cond_items, list) and cond_items:
+        for row in cond_items:
+            if not isinstance(row, dict):
+                continue
+            txt = str(row.get("text") or "").strip()
+            if not txt:
+                continue
+            tag = "[已完成]" if row.get("status") == "fulfilled" else "[待办]"
+            doc.add_paragraph(f"{tag} {txt}", style="List Bullet")
+    elif conditions:
         for cond in conditions:
-            doc.add_paragraph(str(cond), style="List Bullet")
+            doc.add_paragraph(f"[待办] {cond}", style="List Bullet")
     else:
         doc.add_paragraph("无额外签署前置条件。")
 

@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+from contextlib import ExitStack
 from copy import deepcopy
+from functools import cached_property
 from pathlib import Path
 import threading
 import time
@@ -139,9 +141,23 @@ class WorkspaceFacade:
 
         return lookup
 
-    def _custom_rules_store(self):
+    @cached_property
+    def _config_stores(self):
+        from src.services.clause_library import ClauseLibraryStore
         from src.services.custom_rules import CustomRuleStore
-        return CustomRuleStore(self.service.root)
+        from src.services.library_search import ContractTagStore
+        from src.services.playbooks import PlaybookStore
+
+        root = self.service.root
+        return {
+            "custom_rules": CustomRuleStore(root),
+            "clause_library": ClauseLibraryStore(storage_dir=root / ".runtime/clause-library"),
+            "playbooks": PlaybookStore(storage_dir=root / ".runtime/playbooks"),
+            "contract_tags": ContractTagStore(root=root),
+        }
+
+    def _custom_rules_store(self):
+        return self._config_stores["custom_rules"]
 
     def list_custom_rules(self, request):
         principal = self.principal(request, allow_fallback=True)
@@ -170,9 +186,20 @@ class WorkspaceFacade:
             raise StoreError(404, "custom_rule_not_found", "未找到当前身份下的该条自定义红线。")
         return {"deleted": True, "items": self._custom_rules_store().list_rules(principal)}
 
+    def _revision_origin(self, principal, contract_id, base_review_id):
+        if not base_review_id:
+            return None
+        base = self.repository.get_review(base_review_id, principal)
+        if base["db_contract_id"] != contract_id:
+            raise StoreError(422, "revision_source_mismatch", "所选基准审查须属于要上传修订版的合同。")
+        return {"kind": "revision", "association": "linked", "source_review_id": base["review_id"],
+                "source_contract_id": contract_id}
+
     def upload(self, request, path, mode="rule_based", contract_id=None, on_progress=None,
-               scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False):
+               scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False,
+               base_review_id=None):
         principal = self.principal(request, allow_fallback=True)
+        origin = self._revision_origin(principal, contract_id, base_review_id)
         if contract_id:
             self.repository.get(contract_id, principal)  # Check ownership before running expensive rules.
         custom_rules = self._custom_rules_store().list_rules(principal)
@@ -182,6 +209,8 @@ class WorkspaceFacade:
                                           custom_rules=custom_rules,
                                           rag_calibrate=bool(rag_calibrate),
                                           history_lookup=self._history_lookup(principal, contract_id))
+        if origin:
+            result["version_origin"] = origin
         self._record(result, principal, contract_id or None)
         if on_progress:
             on_progress(self.persistence_metrics[result["review_id"]]["message"])
@@ -189,8 +218,9 @@ class WorkspaceFacade:
 
     def review_bytes(self, request, data, filename, mode="rule_based", contract_id=None,
                      scenario_override="", stance="neutral", orchestration="", rag_calibrate: bool = False,
-                     audit_action: str = "review_submit"):
+                     audit_action: str = "review_submit", base_review_id=None, version_origin=None):
         principal = self.principal(request, allow_fallback=True)
+        origin = version_origin or self._revision_origin(principal, contract_id, base_review_id)
         if contract_id:
             self.repository.get(contract_id, principal)
         custom_rules = self._custom_rules_store().list_rules(principal)
@@ -200,6 +230,8 @@ class WorkspaceFacade:
                                            custom_rules=custom_rules,
                                            rag_calibrate=bool(rag_calibrate),
                                            history_lookup=self._history_lookup(principal, contract_id))
+        if origin:
+            result["version_origin"] = origin
         self._record(result, principal, contract_id or None)
         self._audit(
             principal,
@@ -216,13 +248,15 @@ class WorkspaceFacade:
         text: str,
         *,
         title: str = "",
-        mode: str = "auto",
+        mode: str = "rule_based",
         contract_id: str | None = None,
         scenario_override: str = "",
         stance: str = "neutral",
         orchestration: str = "",
         rag_calibrate: bool = False,
         audit_action: str = "paste_review",
+        base_review_id: str | None = None,
+        version_origin: dict | None = None,
     ) -> dict[str, Any]:
         content = str(text or "").strip()
         if not content:
@@ -248,6 +282,8 @@ class WorkspaceFacade:
             orchestration=orchestration,
             rag_calibrate=bool(rag_calibrate),
             audit_action=audit_action,
+            base_review_id=base_review_id,
+            version_origin=version_origin,
         )
 
     def get_review(self, request, review_id, *, flush_pending=True):
@@ -433,7 +469,7 @@ class WorkspaceFacade:
             items = self.repository.list_obligations(principal)
             today = datetime.now(SHANGHAI).date()
             counts = self.repository.obligation_metrics(principal, today=today)
-            return {"items": items, "notifications": self.repository.list_notifications(principal),
+            return {"items": items, "notifications": self.repository.list_notifications(principal, include_archived=True),
                     "contracts": self.repository.list(principal), "metrics": counts,
                     "expiring_contracts": summarize_obligations(items, today=today)["expiring_contracts"],
                     "identity": self.identity(request), "db_status": health,
@@ -445,9 +481,27 @@ class WorkspaceFacade:
                     "identity": self.identity(request), "db_status": health, "message": error.message,
                     "last_manual_run": last_manual_run, "scheduler": self.reminders.status()}
 
-    def add_obligation(self, request, contract_id, description, due_date, source_note):
-        return self.repository.save_obligation(self.principal(request), contract_id, description,
-                                               due_date, source_note)
+    def add_obligation(self, request, contract_id, description, due_date, source_note, *, source_review_id=None,
+                       source_clause_index=None):
+        from src.services.source_evidence import evidence_at
+
+        principal = self.principal(request)
+        evidence = None
+        if source_review_id:
+            review = self.repository.get_review(source_review_id, principal)
+            if review["db_contract_id"] != contract_id:
+                raise StoreError(422, "obligation_source_mismatch", "履约原文须属于所选合同。")
+            evidence = {"review_id": review["review_id"]}
+            if source_clause_index is not None:
+                rule = review.get("rule_result") or {}
+                clauses = (rule.get("extraction_result") or {}).get("clauses") or rule.get("clauses") or []
+                if type(source_clause_index) is not int or not 0 <= source_clause_index < len(clauses):
+                    raise StoreError(422, "invalid_obligation_evidence", "未找到当前版本的来源条款。")
+                clause = clauses[source_clause_index]
+                evidence = evidence_at(review, clause.get("start_offset"), clause.get("end_offset"))
+                if not evidence or evidence.get("clause_index") != source_clause_index:
+                    raise StoreError(422, "invalid_obligation_evidence", "当前版本缺少可核对的条款位置。")
+        return self.repository.save_obligation(principal, contract_id, description, due_date, source_note, evidence=evidence)
 
     def change_obligation(self, request, obligation_id, *, action, expected_revision, due_date=None, source_note=None):
         return self.repository.change_obligation(self.principal(request), obligation_id,
@@ -474,6 +528,7 @@ class WorkspaceFacade:
 
     def _add_obligation_candidates(self, request, review_id, selections):
         from datetime import date
+        from src.services.source_evidence import evidence_at
         candidates = self.obligation_candidates(request, review_id)
         if not isinstance(selections, list) or len(selections) > candidates['count']:
             raise StoreError(422, 'invalid_candidates', '请提交勾选的候选及确认后的日期。')
@@ -495,11 +550,13 @@ class WorkspaceFacade:
                 raise StoreError(422, 'candidate_too_long', '候选原文过长，请对照原文手工拆分录入。')
             validated[item['id']] = (item, due)
         saved = []
+        original = self.get_review(request, review_id, flush_pending=False) if validated else {}
         for item, due in validated.values():
             saved.append(self.repository.save_obligation(self.principal(request), candidates['contract_id'],
                 item['evidence'], due,
                 f"candidate:{item['id']}；review:{review_id}；原文[{item['evidence_start']},{item['evidence_end']})；人工勾选并确认日期；{item['basis']}",
-                candidate_key=item['id']))
+                candidate_key=item['id'],
+                evidence=evidence_at(original, item['evidence_start'], item['evidence_end'])))
         return {'items': saved, 'count': len(saved), 'created': sum(not row.get('already_saved') for row in saved),
                 'message': '仅保存已勾选且日期已确认的事项；重复候选不覆盖已入库事项，请到履约页编辑。'}
 
@@ -574,7 +631,15 @@ class WorkspaceFacade:
         return "/api/contracts/" + str(contract_id) + "/export?confirmed=true"
 
     def saved_comparison(self, request, left_id=None, right_id=None):
-        return self.repository.get_comparison(self.principal(request, allow_fallback=True), left_id, right_id)
+        from src.version_diff.service import record_comparability
+
+        principal = self.principal(request, allow_fallback=True)
+        saved = self.repository.get_comparison(principal, left_id, right_id)
+        if saved and "risk_comparable" not in saved:
+            left = self.repository.get_review(saved["left"]["review_id"], principal, include_archived=True)
+            right = self.repository.get_review(saved["right"]["review_id"], principal, include_archived=True)
+            return record_comparability(saved, left, right)
+        return saved
 
     def compare(self, request, left_id="", right_id="", left_path=None, right_path=None):
         from src.version_diff.service import ComparisonInputError, compare_files, compare_reviews
@@ -753,11 +818,7 @@ class WorkspaceFacade:
         principal = self.principal(request)
         contract = self.repository.get(contract_id, principal)
         target_rid = str(review_id or "").strip() or contract.get("latest_review_id")
-        if not target_rid:
-            reviews = self.repository.list_reviews(principal, contract_id=contract_id)
-            if reviews:
-                target_rid = str(reviews[0].get("review_id") or "")
-        if not target_rid:
+        if not target_rid or target_rid not in {item["review_id"] for item in contract["reviews"]}:
             raise StoreError(404, "review_not_found", "当前合同暂无可拆解的审查记录。")
         payload = self.get_review(request, target_rid)
         from src.agents.obligation_llm import extract_obligations_llm, render_obligation_llm_html
@@ -765,6 +826,18 @@ class WorkspaceFacade:
 
         cfg = getattr(self.service, "llm_runtime_config", None) or LLMRuntimeConfig.from_environment()
         res = extract_obligations_llm(payload, config=cfg)
+        from src.services.source_evidence import evidence_at
+
+        rule = payload.get("rule_result") or {}
+        original = rule.get("text") or ""
+        for item in res.get("items") or []:
+            excerpt = item.get("source_excerpt") or ""
+            offset = original.find(excerpt) if excerpt else -1
+            if offset >= 0 and original.find(excerpt, offset + 1) < 0:
+                evidence = evidence_at(payload, offset, offset + len(excerpt))
+                item["source_clause_index"] = evidence.get("clause_index")
+            if input_uses_ocr(rule):
+                item["suggested_due_date"] = None
         return {**res, "contract_id": contract_id, "review_id": target_rid, "html": render_obligation_llm_html(res)}
 
     def add_custom_rule_pack(self, request, pack_key: str):
@@ -824,6 +897,15 @@ class WorkspaceFacade:
             blank_fills=blank_fills,
             drafted_clauses=drafted_clauses,
             rewrite_overrides=rewrite_overrides,
+        )
+
+    def preview_docx_rewrites(self, payload, selected_rewrite_indices=None, rewrite_overrides=None):
+        from src.services.docx_export import preview_docx_rewrites
+
+        original = self.service.original_input_bytes(payload.get("review_id"), payload.get("input_sha256"))
+        return preview_docx_rewrites(
+            payload, source_docx_bytes=original[1] if original and original[0] == ".docx" else None,
+            selected_rewrite_indices=selected_rewrite_indices, rewrite_overrides=rewrite_overrides,
         )
 
     def export_revised_docx_with_overrides(
@@ -989,8 +1071,7 @@ class WorkspaceFacade:
         return build_library_ledger_csv(ledger["items"])
 
     def _clause_library_store(self):
-        from src.services.clause_library import ClauseLibraryStore
-        return ClauseLibraryStore(storage_dir=self.service.root / ".runtime/clause-library")
+        return self._config_stores["clause_library"]
 
     def list_clause_library(self, request, *, query: str = "", category: str = "") -> dict:
         principal = self.principal(request, allow_fallback=True)
@@ -1114,24 +1195,19 @@ class WorkspaceFacade:
             if clean_action == "shift_days":
                 try:
                     new_due = (date.fromisoformat(str(row.get("due_date") or "")) + timedelta(days=delta_days)).isoformat()
-                except ValueError:
+                except (ValueError, OverflowError):
                     skipped.append({"id": oid, "reason": "invalid_existing_due_date"})
                     continue
-                res = self.repository.change_obligation(
-                    principal,
-                    oid,
-                    action="reschedule",
-                    expected_revision=int(row["revision"]),
-                    due_date=new_due,
-                    source_note=clean_note,
-                )
+                fields = {"action": "reschedule", "due_date": new_due, "source_note": clean_note}
             else:
+                fields = {"action": clean_action}
+            try:
                 res = self.repository.change_obligation(
-                    principal,
-                    oid,
-                    action=clean_action,
-                    expected_revision=int(row["revision"]),
+                    principal, oid, expected_revision=int(row["revision"]), **fields,
                 )
+            except StoreError as error:
+                skipped.append({"id": oid, "reason": error.code, "message": error.message})
+                continue
             updated.append(res)
 
         action_label = {"complete": "批量标记完成", "cancel": "批量取消", "shift_days": f"批量顺延 {delta_days:+d} 天"}[clean_action]
@@ -1188,8 +1264,7 @@ class WorkspaceFacade:
         )
 
     def _playbook_store(self):
-        from src.services.playbooks import PlaybookStore
-        return PlaybookStore(storage_dir=self.service.root / ".runtime/playbooks")
+        return self._config_stores["playbooks"]
 
     def list_playbooks(self, request) -> dict:
         principal = self.principal(request, allow_fallback=True)
@@ -1400,7 +1475,14 @@ class WorkspaceFacade:
         principal = self.principal(request, allow_fallback=True)
         reviews, obligations, msg = self._scoped_reviews_and_obligations(request)
         signoffs = self._signoff_store().get_all(principal)
-        payload = build_action_center(reviews, obligations, signoffs=signoffs)
+        pending_message = "登录后可查看版本待复核条款。" if principal.kind != "user" else ""
+        try:
+            pending = self.repository.pending_risk_findings(principal)
+        except StoreError as error:
+            pending, pending_message = {}, error.message
+        payload = build_action_center(reviews, obligations, signoffs=signoffs, pending_findings=pending)
+        if pending_message:
+            payload["pending_message"] = pending_message
         payload["html"] = render_action_center_html(payload)
         if msg:
             payload["message"] = msg
@@ -1504,8 +1586,7 @@ class WorkspaceFacade:
     # ---- W89：全库条款检索、合同标签、审批签核、标准范本、操作审计日志 ----
 
     def _tag_store(self):
-        from src.services.library_search import ContractTagStore
-        return ContractTagStore(root=self.service.root)
+        return self._config_stores["contract_tags"]
 
     def _signoff_store(self):
         from src.services.signoff import SignoffStore
@@ -1671,7 +1752,7 @@ class WorkspaceFacade:
         *,
         fields: dict[str, Any] | None = None,
         output_format: str = "json",
-        mode: str = "auto",
+        mode: str = "rule_based",
         stance: str = "neutral",
         orchestration: str = "",
         rag_calibrate: bool = False,
@@ -1727,3 +1808,233 @@ class WorkspaceFacade:
     def export_audit_logs_csv(self, request, *, action: str = "") -> bytes:
         principal = self.principal(request, allow_fallback=True)
         return self._audit_store().export_csv(principal, action=action)
+
+    # ---- W90：多合同横向比选、补充/续签协议、本地法规快查、个人资产一键备份/恢复 ----
+
+    def compare_contracts_matrix(
+        self,
+        request,
+        review_ids: list[str],
+        *,
+        export_format: str = "json",
+    ) -> dict[str, Any] | tuple[bytes, str, str]:
+        from src.services.contract_matrix import (
+            build_contract_matrix,
+            build_contract_matrix_csv,
+            render_contract_matrix_html,
+        )
+
+        principal = self.principal(request, allow_fallback=True)
+        dedup_ids: list[str] = []
+        seen: set[str] = set()
+        for raw_rid in review_ids or []:
+            rid = str(raw_rid or "").strip()
+            if rid and rid not in seen:
+                seen.add(rid)
+                dedup_ids.append(rid)
+
+        reviews = [self.get_review(request, rid, flush_pending=False) for rid in dedup_ids]
+        signoffs = self._signoff_store().get_all(principal)
+        matrix = build_contract_matrix(reviews, signoffs=signoffs)
+        fmt = str(export_format or "json").strip().lower()
+        if fmt == "csv":
+            csv_bytes = build_contract_matrix_csv(matrix)
+            self._audit(
+                principal,
+                "matrix_compare",
+                target_name=f"{matrix['contract_count']}份合同CSV比选",
+                detail=f"差异项={matrix['diff_count']}",
+            )
+            return csv_bytes, "contract-compare-matrix.csv", "text/csv; charset=utf-8"
+        if fmt == "json":
+            matrix["html"] = render_contract_matrix_html(matrix)
+            self._audit(
+                principal,
+                "matrix_compare",
+                target_name=f"{matrix['contract_count']}份合同横向比选",
+                detail=f"差异项={matrix['diff_count']}",
+            )
+            return matrix
+        raise ReviewError(422, "unsupported_matrix_format", "仅支持 json 或 csv 格式导出横向比选矩阵。")
+
+    def generate_amendment(
+        self,
+        request,
+        review_id: str,
+        *,
+        doc_type: str = "supplement",
+        extend_months: int | None = None,
+        effective_date: str = "",
+        custom_clauses: str = "",
+        facts: dict[str, str] | None = None,
+        facts_confirmed: bool = False,
+        output_format: str = "json",
+        mode: str = "rule_based",
+        association: str = "standalone",
+    ) -> dict[str, Any] | tuple[bytes, str, str]:
+        from src.services.amendment_builder import build_amendment_docx, build_amendment_document
+
+        principal = self.principal(request, allow_fallback=True)
+        payload = self.get_review(request, review_id, flush_pending=False)
+        signoff = self._signoff_store().get(principal, review_id)
+        rendered = build_amendment_document(
+            payload,
+            doc_type=doc_type,
+            signoff=signoff,
+            extend_months=extend_months,
+            effective_date=effective_date,
+            custom_clauses=custom_clauses,
+            facts=facts,
+            facts_confirmed=facts_confirmed,
+        )
+        fmt = str(output_format or "json").strip().lower()
+        safe_id = "".join(ch for ch in str(review_id) if ch.isalnum() or ch in "-_")[:16] or "review"
+        if fmt == "docx":
+            data = build_amendment_docx(rendered)
+            self._audit(
+                principal,
+                "amendment_generate",
+                target_id=str(review_id),
+                target_name=rendered["doc_type_label"],
+                detail=f"格式=docx，带入条件={len(rendered['conditions_used'])}条",
+            )
+            return (
+                data,
+                f"{rendered['doc_type']}-{safe_id}.docx",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            )
+        if fmt == "review":
+            if association not in {"linked", "standalone"}:
+                raise ReviewError(422, "invalid_amendment_association", "请选择关联原合同或单独立项。")
+            source_contract = payload.get("db_contract_id")
+            if association == "linked" and not source_contract:
+                raise ReviewError(409, "amendment_source_unavailable", "原审查入库后才可关联原合同。")
+            origin = {"kind": rendered["doc_type"], "association": association,
+                      "source_review_id": payload["review_id"], "source_contract_id": source_contract}
+            rev_res = self.review_pasted_text(
+                request,
+                rendered["text"],
+                title=rendered["filename"],
+                mode=mode,
+                audit_action="amendment_generate",
+                contract_id=source_contract if association == "linked" else None,
+                version_origin=origin,
+            )
+            return {**rendered, "review_result_payload": rev_res, "review_id": rev_res["review_id"]}
+        if fmt == "json":
+            self._audit(
+                principal,
+                "amendment_generate",
+                target_id=str(review_id),
+                target_name=rendered["doc_type_label"],
+                detail=f"预览，带入条件={len(rendered['conditions_used'])}条",
+            )
+            return rendered
+        raise ReviewError(422, "unsupported_amendment_format", "output_format 仅支持 json / docx / review。")
+
+    def search_statutes(
+        self,
+        request,
+        *,
+        query: str = "",
+        law_filter: str = "",
+        limit: int = 20,
+    ) -> dict[str, Any]:
+        from src.services.statute_lookup import render_statute_lookup_html, search_local_statutes
+
+        self.principal(request, allow_fallback=True)
+        res = search_local_statutes(query, root=self.service.root, law_filter=law_filter, limit=limit)
+        res["html"] = render_statute_lookup_html(res)
+        return res
+
+    def export_workspace_config_backup(self, request) -> bytes:
+        from src.services.workspace_backup import export_workspace_config_zip
+
+        principal = self.principal(request, allow_fallback=True)
+        rules_payload = self._custom_rules_store().export_rules_payload(principal)
+        clauses_payload = self._clause_library_store().export_payload(principal)
+        playbooks = self._playbook_store().list_playbooks(principal)
+        tags = self._tag_store().get_all(principal)
+        zip_bytes = export_workspace_config_zip(
+            custom_rules_payload=rules_payload,
+            clause_library_payload=clauses_payload,
+            playbooks=playbooks,
+            contract_tags=tags,
+        )
+        self._audit(
+            principal,
+            "config_backup",
+            target_name="workspace-config-backup.zip",
+            detail=(
+                f"红线={len(rules_payload.get('rules') or [])}，"
+                f"条款={len(clauses_payload.get('clauses') or [])}，"
+                f"标签={len(tags)}"
+            ),
+        )
+        return zip_bytes
+
+    def preview_workspace_config_backup(self, request, zip_bytes: bytes) -> dict[str, Any]:
+        return self._process_config_restore(request, zip_bytes, preview=True)
+
+    def restore_workspace_config_backup(self, request, zip_bytes: bytes, *, preview_token=None) -> dict[str, Any]:
+        return self._process_config_restore(request, zip_bytes, preview=False, preview_token=preview_token)
+
+    def _process_config_restore(self, request, zip_bytes, *, preview, preview_token=None):
+        from src.services.workspace_backup import (
+            apply_config_restore, build_config_restore_plan, config_restore_summary,
+            config_restore_token, parse_workspace_config_zip,
+        )
+
+        principal = self.principal(request)
+        parsed = parse_workspace_config_zip(zip_bytes)
+        stores = self._config_stores
+        with ExitStack() as stack:
+            for store in stores.values():
+                stack.enter_context(store._lock)
+            try:
+                current = {
+                    "custom_rules": self._custom_rules_store().list_rules(principal),
+                    "clause_library": self._clause_library_store().list_clauses(principal),
+                    "playbooks": self._playbook_store().list_playbooks(principal),
+                    "contract_tags": self._tag_store().get_all(principal, strict=True),
+                }
+                owned_contracts = {}
+                if principal.kind == "user" and parsed["contract_tags"]:
+                    for archived_flag in (False, True):
+                        for contract in self.repository.list(principal, archived=archived_flag):
+                            cid = str(contract["id"])
+                            if cid in parsed["contract_tags"] and cid not in owned_contracts:
+                                owned_contracts[cid] = str(contract.get("title") or cid)
+                plan = build_config_restore_plan(parsed, current, owned_contracts)
+            except (ValueError, OSError) as error:
+                raise ReviewError(422, "config_store_unreadable", "当前配置无法读取，请检查配置存储。") from error
+            token = config_restore_token(zip_bytes, principal, current, owned_contracts)
+            if not preview and preview_token is not None and preview_token != token:
+                raise ReviewError(409, "config_preview_changed", "备份或当前配置已变化，请重新预检。")
+            entries = [entry for section in plan.values() for entry in section]
+            if any(entry["status"] == "invalid" for entry in entries):
+                return {**config_restore_summary(plan), "status": "blocked", "can_apply": False, "preview_token": ""}
+            if preview:
+                return {**config_restore_summary(plan), "status": "preview", "preview_token": token,
+                        "can_apply": any(entry["status"] == "new" for entry in entries)}
+
+            status = apply_config_restore(
+                plan, stores, principal,
+                lambda cid, owner: self.repository.get(cid, owner, include_archived=True),
+            )
+            summary = config_restore_summary(plan)
+
+        self._audit(principal, "config_restore", target_name="workspace-config-backup.zip",
+                    detail=f"状态={status}，写入={sum(item['imported'] for item in summary.values())}")
+        return {**summary, "status": status, "can_apply": False, "preview_token": ""}
+
+    def read_config_backup_upload(self, request, path: str) -> bytes:
+        from gradio.utils import get_upload_folder
+
+        self.principal(request)
+        source = Path(path).resolve()
+        upload_dir = Path(get_upload_folder()).resolve()
+        if not source.is_relative_to(upload_dir) or not source.is_relative_to(self.service.root) or not source.is_file():
+            raise ReviewError(422, "invalid_config_backup", "请重新选择配置备份 ZIP 文件。")
+        with source.open("rb") as stream:
+            return stream.read(MAX_FILE_BYTES + 1)

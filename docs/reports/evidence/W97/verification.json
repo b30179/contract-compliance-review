@@ -1,0 +1,91 @@
+{
+  "round": "W97",
+  "date": "2026-12-01",
+  "head_base": "c78d40c",
+  "baseline_before_audit_fixes": {
+    "source": "docs/reports/evidence/W97/pytest.txt",
+    "passed": 1725,
+    "subtests": 305,
+    "failed": 0,
+    "seconds": 819.14
+  },
+  "targeted_audit_fixes_pytest": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w94_w97_audit_fixes.py tests/test_w90_matrix_amendment_statutes_backup.py tests/test_w91_draft_and_cloud_confirmation.py tests/test_w92_config_restore.py tests/test_w93_version_workflow.py tests/test_w94_w95_source_and_documents.py tests/test_w3_service.py tests/test_w4_readiness_ui.py",
+    "passed": 63,
+    "subtests": 32,
+    "failed": 0,
+    "seconds": 97.64
+  },
+  "final_combined_pytest": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "receipt": "docs/reports/evidence/W97/pytest_final.txt",
+    "exit_code": 0,
+    "passed": 1730,
+    "subtests": 305,
+    "failed": 0,
+    "seconds": 932.99
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py --out docs/reports/evidence/W97/rule_gate_final.json",
+    "receipt": "docs/reports/evidence/W97/rule_gate_final.json",
+    "exit_code": 0,
+    "strict_admission": "PASS",
+    "in_scope": "hits=6 misses=0 samples=6",
+    "controls": "FP=0 TN=24 new_controls=18"
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+    "receipt": "docs/reports/evidence/W97/numbers_final.json",
+    "exit_code": 0,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  },
+  "research_metrics": {
+    "t11_w85_replay": {
+      "receipt": "docs/reports/evidence/W97/w85_replay.json",
+      "total_groups": 15,
+      "default_top1_aligned": "5/15 (0.3333)",
+      "calibrated_whole_batch_aligned": "12/15 (0.8000)",
+      "calibrated_returned_only_aligned": "12/12 (1.0000)",
+      "calibrated_filtered_empty": 3,
+      "regulations_hit_groups": 9,
+      "service_switch_passed": true
+    },
+    "t11_independent_frozen_cohorts": {
+      "receipt": "docs/reports/evidence/W97/frozen_evaluation.json",
+      "as_of": "2026-11-01",
+      "default_policy_changed": false,
+      "w28_frozen_gold": {
+        "query_rows": 43,
+        "expected_pairs": 55,
+        "present_index_corpus": 46,
+        "exact_overlap_with_w84_tuning_queries": 5,
+        "default": {"hit_at_1": 4, "hit_at_3": 7, "query_no_return": 0},
+        "calibrated": {"hit_at_1": 4, "hit_at_3": 4, "query_no_return": 26},
+        "rank_worse_on_existing_candidate_pairs": 3
+      },
+      "w30_public_citation_holdout": {
+        "query_rows": 108,
+        "expected_pairs": 108,
+        "present_index_corpus": 75,
+        "exact_overlap_with_w84_tuning_queries": 0,
+        "default": {"hit_at_1": 16, "hit_at_3": 25, "query_no_return": 0},
+        "calibrated": {"hit_at_1": 16, "hit_at_3": 18, "query_no_return": 49},
+        "rank_worse_on_existing_candidate_pairs": 9
+      },
+      "policy_decision": "按 D-11 保留默认 calibrate=False（topic_calibrated 保留为显式可选开关），因独立队列下过滤导致空返回偏高。"
+    },
+    "t03_direction": {
+      "human_accuracy": null,
+      "accuracy_status": "pending_human_labels",
+      "model_judge_reference_receipt": "docs/reports/W83_report.md"
+    },
+    "t04_scenario_routing": {
+      "fixtures": 14,
+      "correct_policy": 13,
+      "unresolved": 1,
+      "independent_accuracy": null
+    }
+  }
+}

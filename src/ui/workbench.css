@@ -2163,3 +2163,47 @@ body:has(#od-shell) { min-width: 0; }
 }
 #od-page .od-signoff-history li { margin-bottom: 4px; }
 #od-page .od-audit-table td { font-size: 12.5px; }
+
+/* W90: Quick Nav, Matrix Compare, Statute Lookup, Backup */
+#od-page .od-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 12.5px;
+  color: #475569;
+}
+#od-page .od-quick-nav a {
+  color: #1d4ed8;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 500;
+}
+#od-page .od-quick-nav a:hover { background: #eff6ff; border-color: #93c5fd; }
+#od-page .od-matrix-diff-row td { background: #fffbeb; }
+#od-page .od-matrix-diff-row th { background: #fef3c7; }
+#od-page .od-statute-list { display: flex; flex-direction: column; gap: 10px; }
+#od-page .od-statute-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+#od-page .od-statute-body { font-size: 13px; line-height: 1.65; color: #1e293b; margin-top: 6px; }
+#od-page .od-statute-cite-btn {
+  font-size: 12px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+}

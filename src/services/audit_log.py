@@ -29,6 +29,10 @@ ACTION_LABELS: dict[str, str] = {
     "contract_tags_update": "更新合同标签备注",
     "template_export": "导出标准合同范本",
     "template_review": "范本生成并直接送审",
+    "matrix_compare": "多合同横向比选",
+    "amendment_generate": "生成补充／续签协议",
+    "config_backup": "导出个人工作区备份",
+    "config_restore": "恢复个人工作区备份",
 }
 
 

@@ -17,10 +17,10 @@ def create_router(service: ReviewService) -> APIRouter:
     @router.get("/api/health")
     def health():
         state = service.readiness()
-        return {**state, "mode": "auto", "mode_label": "自动模式；LLM 未授权或不可用时使用真实离线规则"}
+        return {**state, "mode": "rule_based", "mode_label": "默认本地离线规则；仅在明确选择且授权可用时调用云模型"}
 
     @router.post("/api/review")
-    def review(file: UploadFile = File(...), mode: str = Form("auto")):
+    def review(file: UploadFile = File(...), mode: str = Form("rule_based")):
         try:
             # Do not trust Content-Length, uploaded names or spooled-file length.
             chunks, size = [], 0

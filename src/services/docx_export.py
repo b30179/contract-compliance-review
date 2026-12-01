@@ -1,6 +1,7 @@
 """带原生 Word 批注（OOXML comments）的 .docx 审查稿导出。"""
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime, timezone
 from io import BytesIO
 import re
@@ -192,6 +193,7 @@ def _extract_llm_multi_agent_payload(
             continue
         idx = len(rewrites)
         item_copy = dict(raw_item)
+        item_copy["_rewrite_index"] = idx
         if idx in overrides:
             base_text = str(item_copy.get("proposed_clause") or "").strip()
             item_copy["proposed_clause"] = overrides[idx]
@@ -856,29 +858,79 @@ def _inject_comments_into_docx(
     return out_buf.getvalue()
 
 
-def _find_rewrite_paragraph(
-    paragraphs: list[ET.Element],
-    para_texts: list[str],
-    excerpt: str,
-    clause_text: str,
-) -> int | None:
-    """严格定位需要被替换的原文段落索引；未命中时返回 None，不覆盖无关段落。"""
-    if not paragraphs:
-        return None
-    for candidate in (excerpt, clause_text):
-        needle = _compact(candidate)
-        if not needle:
-            continue
-        short = needle[:48]
-        for idx, ptext in enumerate(para_texts):
-            if needle in ptext or (len(short) >= 8 and short in ptext):
-                return idx
-        probe = needle[:16]
-        if len(probe) >= 6:
-            for idx, ptext in enumerate(para_texts):
-                if probe in ptext:
-                    return idx
-    return None
+def _paragraph_text(paragraph: ET.Element) -> str:
+    return "".join(t.text or "" for t in paragraph.iter(_w("t")))
+
+
+def _plain_body_paragraph(paragraph: ET.Element, body: ET.Element) -> bool:
+    return paragraph in body and all(
+        child.tag == _w("pPr") or (
+            child.tag == _w("r") and all(part.tag in {_w("rPr"), _w("t")} for part in child)
+        ) for child in paragraph
+    )
+
+
+def _rewrite_plan(result, body, selected_rewrites):
+    """以完整条款匹配唯一、可安全替换的正文段落。"""
+    rule = result.get("rule_result") or {}
+    clauses = rule.get("clauses") or (rule.get("extraction_result") or {}).get("clauses") or []
+    by_text: dict[str, list[ET.Element]] = {}
+    for paragraph in body.iter(_w("p")):
+        by_text.setdefault(_compact(_paragraph_text(paragraph)), []).append(paragraph)
+
+    plan = []
+    for rewrite in selected_rewrites:
+        index = rewrite.get("clause_index")
+        excerpt = str(rewrite.get("original_excerpt") or "").strip()
+        clause = clauses[index] if type(index) is int and 0 <= index < len(clauses) else None
+        before = str(clause.get("text") or "").strip() if isinstance(clause, dict) else ""
+        matches = by_text.get(_compact(before), []) if before else []
+        paragraph = None
+        if not str(rewrite.get("proposed_clause") or "").strip():
+            outcome = "未应用 · 建议正文为空"
+        elif index is None and not excerpt:
+            outcome = "新增补充"
+        elif len(matches) > 1:
+            outcome = "未应用 · 完整段落重复"
+        elif not matches or (excerpt and _compact(excerpt) not in _compact(before)):
+            outcome = "未应用 · 无法确认完整段落"
+        elif not _plain_body_paragraph(matches[0], body):
+            outcome = "未应用 · 段落位于表格或含复杂 Word 结构"
+        else:
+            paragraph = matches[0]
+            outcome = "替换正文"
+        plan.append((rewrite, paragraph, outcome, before or excerpt))
+    counts = Counter(paragraph for _, paragraph, _, _ in plan if paragraph is not None)
+    return [
+        (rewrite, None, "未应用 · 同一段落存在多条勾选建议", before)
+        if counts[paragraph] > 1 else (rewrite, paragraph, outcome, before)
+        for rewrite, paragraph, outcome, before in plan
+    ]
+
+
+def _revised_base_bytes(result, source_docx_bytes):
+    if source_docx_bytes is not None:
+        try:
+            with zipfile.ZipFile(BytesIO(source_docx_bytes)) as source:
+                if "word/document.xml" in source.namelist():
+                    return source_docx_bytes
+        except zipfile.BadZipFile:
+            pass
+    return _fallback_docx_bytes(result)
+
+
+def preview_docx_rewrites(result, *, source_docx_bytes=None, selected_rewrite_indices=None, rewrite_overrides=None):
+    _, rewrites = _extract_llm_multi_agent_payload(
+        result, selected_rewrite_indices=selected_rewrite_indices, rewrite_overrides=rewrite_overrides,
+    )
+    if not rewrites:
+        return {}
+    with zipfile.ZipFile(BytesIO(_revised_base_bytes(result, source_docx_bytes))) as source:
+        body = ET.fromstring(source.read("word/document.xml")).find(_w("body"))
+    if body is None:
+        return {row["_rewrite_index"]: {"outcome": "未应用 · 无可定位正文", "before": ""} for row in rewrites}
+    return {row["_rewrite_index"]: {"outcome": outcome, "before": before}
+            for row, _, outcome, before in _rewrite_plan(result, body, rewrites)}
 
 
 def _replace_paragraph_text(p_elem: ET.Element, new_text: str) -> None:
@@ -967,17 +1019,7 @@ def build_revised_docx(
     rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> bytes:
     """按勾选的大模型立场改写直接替换合同对应段落（或文末追加补充条款）并生成修订二稿 .docx。"""
-    base_bytes = source_docx_bytes
-    if base_bytes is not None:
-        try:
-            with zipfile.ZipFile(BytesIO(base_bytes), "r") as zf:
-                if "word/document.xml" not in zf.namelist():
-                    base_bytes = None
-        except Exception:
-            base_bytes = None
-    if base_bytes is None:
-        base_bytes = _fallback_docx_bytes(result)
-
+    base_bytes = _revised_base_bytes(result, source_docx_bytes)
     with zipfile.ZipFile(BytesIO(base_bytes), "r") as zin:
         entries = {name: zin.read(name) for name in zin.namelist()}
 
@@ -985,15 +1027,6 @@ def build_revised_docx(
     body = doc_root.find(_w("body"))
     if body is None:
         return base_bytes
-
-    paragraphs = body.findall(_w("p"))
-    para_texts = [_compact("".join(t.text or "" for t in p.iter(_w("t")))) for p in paragraphs]
-
-    rule = result.get("rule_result") or {}
-    clause_text_by_idx: dict[int, str] = {}
-    for pos, clause in enumerate((rule.get("extraction_result") or {}).get("clauses") or []):
-        if isinstance(clause, dict):
-            clause_text_by_idx[pos] = str(clause.get("text") or "")
 
     _, selected_rewrites = _extract_llm_multi_agent_payload(
         result,
@@ -1004,37 +1037,22 @@ def build_revised_docx(
     applied_rows: list[tuple[str, str, str]] = []
     supplement_elements: list[ET.Element] = []
 
-    for rw in selected_rewrites:
+    for rw, paragraph, outcome, before in _rewrite_plan(result, body, selected_rewrites):
         proposed = str(rw.get("proposed_clause") or "").strip()
-        if not proposed:
-            continue
         c_idx = rw.get("clause_index")
         target_label = str(rw.get("target_label") or "立场改写条款").strip()
-        excerpt = str(rw.get("original_excerpt") or "").strip()
         compromise = str(rw.get("fallback_compromise") or "").strip()
-        clause_text = clause_text_by_idx.get(c_idx, "") if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
-
-        p_idx = None
-        if isinstance(c_idx, int) and not isinstance(c_idx, bool):
-            p_idx = _find_rewrite_paragraph(paragraphs, para_texts, excerpt, clause_text)
-
-        if p_idx is not None:
-            _replace_paragraph_text(paragraphs[p_idx], proposed)
-            para_texts[p_idx] = _compact(proposed)
-            edited_mark = " · 含人工行内微调" if rw.get("_user_edited") else ""
-            action_label = f"条款 {c_idx + 1} · {target_label}\n（动作：替换原文{edited_mark}）"
-            before_col = excerpt or clause_text or "对应原文条款"
-        else:
+        if paragraph is not None:
+            _replace_paragraph_text(paragraph, proposed)
+        elif outcome == "新增补充":
             supplement_elements.extend(_build_supplement_paragraphs(target_label, proposed))
-            prefix = f"条款 {c_idx + 1} · " if isinstance(c_idx, int) and not isinstance(c_idx, bool) else ""
-            edited_mark = " · 含人工行内微调" if rw.get("_user_edited") else ""
-            action_label = f"{prefix}{target_label}\n（动作：新增补充{edited_mark}）"
-            before_col = excerpt or "原文未定位到对应独立段落，已作为补充条款写入文末。"
-
-        after_col = f"已写入正文：{proposed}"
+        prefix = f"条款 {c_idx + 1} · " if type(c_idx) is int else ""
+        edited_mark = " · 含人工行内微调" if rw.get("_user_edited") else ""
+        action_label = f"{prefix}{target_label}\n（{outcome}{edited_mark}）"
+        after_col = f"待人工确认：{proposed or '—'}" if outcome.startswith("未应用") else f"已写入正文：{proposed}"
         if compromise:
             after_col += f"\n退让底线：{compromise}"
-        applied_rows.append((action_label, before_col, after_col))
+        applied_rows.append((action_label, before or "—", after_col))
 
     if supplement_elements:
         _append_before_sect_pr(body, supplement_elements)
@@ -1049,7 +1067,7 @@ def build_revised_docx(
         appendix_elements = _build_revision_appendix_elements(
             applied_rows,
             title="已应用修订对照表",
-            headers=("修订条款与方式", "原条款摘录", "已写入正文与退让底线"),
+            headers=("修订条款与方式", "原条款摘录", "建议正文与退让底线"),
         )
         _append_before_sect_pr(body, appendix_elements)
 
@@ -1098,24 +1116,26 @@ def build_completed_docx(
     if body is None:
         return revised_bytes
 
+    with zipfile.ZipFile(BytesIO(_revised_base_bytes(result, source_docx_bytes))) as source:
+        original_body = ET.fromstring(source.read("word/document.xml")).find(_w("body"))
     paragraphs = body.findall(_w("p"))
     extra_rows: list[tuple[str, str, str]] = []
 
     # 1. 填补正文中的空白占位符
     for key_label, val in fills.items():
         clean_key = _compact(key_label)
-        for p in paragraphs:
-            raw_p_text = "".join(t.text or "" for t in p.iter(_w("t")))
-            if not raw_p_text.strip():
+        matches = [p for p in original_body.iter(_w("p")) if clean_key in _compact(_paragraph_text(p))
+                   and _DOCX_BLANK_SLOT_RE.search(_paragraph_text(p))] if original_body is not None else []
+        if len(matches) == 1 and _plain_body_paragraph(matches[0], original_body):
+            raw = _paragraph_text(matches[0])
+            position = original_body.findall(_w("p")).index(matches[0])
+            target = paragraphs[position]
+            if len(_DOCX_BLANK_SLOT_RE.findall(raw)) == 1 and _paragraph_text(target) == raw:
+                revised = _DOCX_BLANK_SLOT_RE.sub(lambda _: val, raw, count=1)
+                _replace_paragraph_text(target, revised)
+                extra_rows.append((f"空白项填补 · {key_label}", raw, revised))
                 continue
-            if key_label in raw_p_text or (clean_key and clean_key in _compact(raw_p_text)):
-                if _DOCX_BLANK_SLOT_RE.search(raw_p_text):
-                    replaced_text = _DOCX_BLANK_SLOT_RE.sub(val, raw_p_text, count=1)
-                else:
-                    replaced_text = f"{raw_p_text.rstrip('：: ')}：{val}"
-                _replace_paragraph_text(p, replaced_text)
-                extra_rows.append((f"空白项填补 · {key_label}", raw_p_text.strip()[:120], replaced_text.strip()[:180]))
-                break
+        extra_rows.append((f"未应用填补 · {key_label}", "无法确认唯一且未被修订的空白占位符", f"待人工确认：{val}"))
 
     # 2. 追加缺失条款起草补全段落（插在末尾对照表/sectPr 之前）
     draft_elements: list[ET.Element] = []
@@ -1141,7 +1161,7 @@ def build_completed_docx(
         appendix_elements = _build_revision_appendix_elements(
             extra_rows,
             title="空白填补与缺失条款补全清单",
-            headers=("补全项与动作", "原合同状态/占位", "已写入正文内容"),
+            headers=("补全项与处理结果", "原合同状态/占位", "填补建议或正文"),
         )
         _append_before_sect_pr(body, appendix_elements)
 

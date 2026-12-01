@@ -134,6 +134,9 @@ class Repository:
                 selector = selector.where(Contract.id == contract_id)
             else:
                 selector = selector.where(Contract.input_sha256 == sha).order_by(Contract.created_at_utc, Contract.id)
+                origin = result.get("version_origin")
+                if isinstance(origin, dict) and origin.get("association") == "standalone" and origin.get("source_contract_id"):
+                    selector = selector.where(Contract.id != origin["source_contract_id"])
             # Acquire the MySQL contract lock before the first snapshot read.
             # A waiter then calculates its sequence from the last committed version.
             contract = session.scalar(self.scope(selector, principal, include_archived=True)
@@ -360,6 +363,23 @@ class Repository:
             rows = session.execute(self._finding_review_rows().where(ReviewFinding.review_id == review_id))
             return [self._finding_review_dict(finding, reviewed) for finding, reviewed in rows]
 
+    def pending_risk_findings(self, principal):
+        if principal.kind != "user":
+            return {}
+        with self.db.session() as session:
+            if not self.db.review_workflow_ready(session):
+                raise StoreError(503, "review_workflow_migration_required", "待复核状态暂不可读，请核对审查工作流迁移。")
+            statement = self.scope(
+                select(ReviewFinding.review_id, ReviewFinding.id, ReviewFinding.risk_level)
+                .join(Review, Review.id == ReviewFinding.review_id)
+                .join(Contract, Contract.id == Review.contract_id)
+                .outerjoin(FindingReview, FindingReview.finding_id == ReviewFinding.id), principal,
+            ).where(ReviewFinding.risk_level.in_(("高", "中")), FindingReview.finding_id.is_(None))
+            grouped = {}
+            for review_id, finding_id, level in session.execute(statement.order_by(ReviewFinding.clause_index, ReviewFinding.id)):
+                grouped.setdefault(review_id, []).append({"finding_id": finding_id, "risk_level": level})
+            return grouped
+
     def save_finding_review(self, principal, review_id, finding_id, note, *, confirmed=False):
         if confirmed is not True or not isinstance(note, str) or not note.strip() or len(note.strip()) > 4000:
             raise StoreError(422, "invalid_finding_review", "请填写不超过 4000 字的人工意见，并确认已核对条款。")
@@ -394,7 +414,7 @@ class Repository:
                 if payload is None:
                     session.refresh(row, ["result_json"])
                     payload = copy.deepcopy(row.result_json)
-                out.append({**payload, "db_contract_id": row.contract_id})
+                out.append({**payload, "db_contract_id": row.contract_id, "review_sequence": row.review_sequence})
             return out
 
     def archive(self, contract_id, principal):
@@ -493,16 +513,18 @@ class Repository:
                 "owner_kind": contract.owner_kind, "owner_id": contract.owner_id,
                 "created_at_utc": row.created_at_utc, "updated_at_utc": row.updated_at_utc}
 
-    def _audit_obligation(self, session, row, contract, principal, before, now):
+    def _audit_obligation(self, session, row, contract, principal, before, now, *, evidence=None):
         session.flush()
         after = self._obligation_dict(row, contract)
+        if evidence:
+            after["source_evidence"] = evidence
         session.add(ObligationAudit(obligation_id=row.id, revision=row.revision,
             actor_kind=principal.kind, actor_id=principal.id, changed_at_utc=now,
             before_json=before, after_json=copy.deepcopy(after)))
         return after
 
     def save_obligation(self, principal, contract_id, content, due_date, source_note, *,
-                        source_kind="manual", obligation_id=None, status="open", candidate_key=None):
+                        source_kind="manual", obligation_id=None, status="open", candidate_key=None, evidence=None):
         try:
             due = date.fromisoformat(due_date) if isinstance(due_date, str) else due_date
             if not isinstance(due, date):
@@ -556,7 +578,7 @@ class Repository:
                 row.content, row.due_date = content, due
                 row.source_kind, row.source_note = source_kind, source_note
                 row.status, row.revision, row.updated_at_utc = status, row.revision + 1, now
-            return self._audit_obligation(session, row, contract, principal, before, now)
+            return self._audit_obligation(session, row, contract, principal, before, now, evidence=evidence)
 
     def change_obligation(self, principal, obligation_id, *, action, expected_revision, due_date=None, source_note=None):
         """Update an open, owned item with an optimistic revision check and an audit row."""
@@ -619,8 +641,22 @@ class Repository:
     def _list_obligations(self, principal, *, active_only):
         statement = self._obligation_statement(principal, active_only=active_only)
         with self.db.session() as session:
-            return [self._obligation_dict(row, contract) for row, contract in
-                    session.execute(statement.order_by(Obligation.due_date))]
+            items = [self._obligation_dict(row, contract) for row, contract in
+                     session.execute(statement.order_by(Obligation.due_date))]
+            if active_only or not items:
+                return items
+            source_query = self.scope(
+                select(ObligationAudit.obligation_id, ObligationAudit.after_json)
+                .join(Obligation, Obligation.id == ObligationAudit.obligation_id)
+                .join(Contract, Contract.id == Obligation.contract_id)
+                .where(ObligationAudit.revision == 1), principal,
+            )
+            sources = {identifier: snapshot["source_evidence"] for identifier, snapshot in session.execute(source_query)
+                       if isinstance(snapshot, dict) and isinstance(snapshot.get("source_evidence"), dict)}
+            for item in items:
+                if item["id"] in sources:
+                    item["source_evidence"] = sources[item["id"]]
+            return items
 
     def due_obligation_window(self, principal=None, *, today):
         """SQL bounds materialization; total active count preserves reminder metrics."""
@@ -746,11 +782,11 @@ class Repository:
         except ValueError:
             return None
 
-    def list_notifications(self, principal):
+    def list_notifications(self, principal, *, include_archived=False):
         # 按通知的修订号取审计快照，历史日期缺失时保留未知；先排序再按主键取 JSON 快照，避免 MySQL 1038 溢出。
         statement = self.scope(select(Notification, Obligation, Contract)
             .join(Obligation, Notification.obligation_id == Obligation.id)
-            .join(Contract, Obligation.contract_id == Contract.id), principal)
+            .join(Contract, Obligation.contract_id == Contract.id), principal, include_archived=include_archived)
         with self.db.session() as session:
             rows = list(session.execute(statement.order_by(Notification.created_at_utc.desc())))
             items = []
@@ -775,4 +811,6 @@ class Repository:
                     "channel": notice.channel, "status": notice.status, "message": notice.message,
                     "due_date": self._notification_due_date(notice, obligation, snapshot),
                     "created_at_utc": notice.created_at_utc})
+                if contract.archived_at_utc:
+                    items[-1]["contract_archived"] = True
             return items

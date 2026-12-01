@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 import html
 from typing import Any
+from urllib.parse import urlencode
 
 from src.agents.key_terms import MISSING_TERM_LABEL, extract_key_terms
 
@@ -166,6 +167,7 @@ def build_action_center(
     due_window_days: int = 30,
     limit_per_group: int = 6,
     signoffs: dict[str, dict[str, Any]] | None = None,
+    pending_findings: dict[str, list[dict]] | None = None,
 ) -> dict[str, Any]:
     """聚合工作台三类可执行待办队列。"""
     anchor = _today(today)
@@ -186,13 +188,13 @@ def build_action_center(
             {
                 "id": str(row.get("id") or ""),
                 "contract_id": str(row.get("contract_id") or ""),
-                "title": str(row.get("title") or "未命名履约义务").strip(),
+                "title": str(row.get("title") or row.get("description") or row.get("content") or "未命名履约义务").strip(),
                 "due_date": due_dt.isoformat(),
                 "days_delta": delta,
                 "overdue": is_overdue,
                 "urgency_label": urgency,
                 "owner": str(row.get("owner") or "未指定责任人").strip(),
-                "action_url": "/ui/09-obligation/",
+                "action_url": "/ui/09-obligation/?" + urlencode({"obligation_id": row["id"]}) if row.get("id") else "/ui/09-obligation/",
                 "action_label": "前往台账处理",
             }
         )
@@ -204,7 +206,16 @@ def build_action_center(
         reverse=True,
     )
 
+    current_reviews = {}
+    for rev in ordered_reviews:
+        contract_id = rev.get("db_contract_id") or _review_id_of(rev)
+        previous = current_reviews.get(contract_id, {})
+        if not previous or (rev.get("review_sequence") or 0) > (previous.get("review_sequence") or 0):
+            current_reviews[contract_id] = rev
+    current_ids = {_review_id_of(rev) for rev in current_reviews.values()}
+
     risk_items: list[dict[str, Any]] = []
+    pending_items: list[dict[str, Any]] = []
     drafting_items: list[dict[str, Any]] = []
 
     for rev in ordered_reviews:
@@ -216,12 +227,12 @@ def build_action_center(
         high_c, med_c = _risk_counts(rev)
         created_at = str(rev.get("created_at_utc") or rev.get("created_at") or "")[:19].replace("T", " ")
 
-        if level in {"高", "中"} or high_c > 0 or med_c > 0:
+        pending = (pending_findings or {}).get(rid, []) if rid in current_ids else []
+        if level in {"高", "中"} or high_c > 0 or med_c > 0 or pending:
             so = (signoffs or {}).get(rid) or {}
             so_dec = str(so.get("decision") or "pending")
             so_label = str(so.get("decision_label") or "待审批")
-            risk_items.append(
-                {
+            item = {
                     "review_id": rid,
                     "filename": label,
                     "risk_level": level,
@@ -230,11 +241,19 @@ def build_action_center(
                     "signoff_decision": so_dec,
                     "signoff_label": so_label,
                     "created_at": created_at,
-                    "action_url": f"/ui/05-report/?review_id={rid}&tab=finding-review",
-                    "action_label": "复核风险点",
+                    "action_url": "/ui/05-report/?" + urlencode({"review_id": rid, "tab": "finding-review"}),
+                    "action_label": "查看风险记录",
                 }
-            )
+            risk_items.append(item)
+            if pending:
+                high = sum(row["risk_level"] == "高" for row in pending)
+                pending_items.append({**item, "risk_level": "高" if high else "中",
+                                      "high_count": high, "medium_count": len(pending) - high,
+                                      "action_url": item["action_url"] + "&" + urlencode({"finding_id": pending[0]["finding_id"]}),
+                                      "action_label": "打开待复核条款"})
 
+        if rid not in current_ids:
+            continue
         needs_drafting, blank_count, missing_fields = _has_template_blank(rev)
         if needs_drafting:
             reasons: list[str] = []
@@ -250,13 +269,14 @@ def build_action_center(
                     "missing_fields": missing_fields,
                     "reason_text": "；".join(reasons),
                     "created_at": created_at,
-                    "action_url": f"/ui/05-report/?review_id={rid}&tab=drafting",
+                    "action_url": "/ui/05-report/?" + urlencode({"review_id": rid, "tab": "drafting"}),
                     "action_label": "补全草案/导出",
                 }
             )
 
     due_total = len(due_items)
     risk_total = len(risk_items)
+    pending_total = len(pending_items)
     drafting_total = len(drafting_items)
 
     return {
@@ -265,12 +285,14 @@ def build_action_center(
         "totals": {
             "due_obligations": due_total,
             "high_medium_reviews": risk_total,
+            "pending_reviews": pending_total,
             "template_or_missing": drafting_total,
-            "all_actions": due_total + risk_total + drafting_total,
+            "all_actions": due_total + pending_total + drafting_total,
         },
         "groups": {
             "due_obligations": due_items[:limit_per_group],
             "high_medium_reviews": risk_items[:limit_per_group],
+            "pending_reviews": pending_items[:limit_per_group],
             "template_or_missing": drafting_items[:limit_per_group],
         },
     }
@@ -282,6 +304,7 @@ def render_action_center_html(payload: dict[str, Any]) -> str:
     groups = payload.get("groups") or {}
     due_rows = groups.get("due_obligations") or []
     risk_rows = groups.get("high_medium_reviews") or []
+    pending_rows = groups.get("pending_reviews") or []
     draft_rows = groups.get("template_or_missing") or []
 
     def _due_list_html() -> str:
@@ -300,11 +323,11 @@ def render_action_center_html(payload: dict[str, Any]) -> str:
             )
         return '<ul class="od-action-list">' + "".join(items) + "</ul>"
 
-    def _risk_list_html() -> str:
-        if not risk_rows:
-            return '<div class="od-action-empty">暂无高/中风险待复核审查记录。</div>'
+    def _risk_list_html(rows, empty_message) -> str:
+        if not rows:
+            return '<div class="od-action-empty">' + html.escape(empty_message) + '</div>'
         items = []
-        for row in risk_rows:
+        for row in rows:
             lvl = str(row.get("risk_level") or "未判定")
             badge_cls = "od-action-badge-danger" if lvl == "高" else "od-action-badge-warn"
             so_label = str(row.get("signoff_label") or "")
@@ -346,12 +369,15 @@ def render_action_center_html(payload: dict[str, Any]) -> str:
         f'<div><h3>今日待办行动中心</h3><p>基于当前台账实时聚合 · 共 <strong>{int(totals.get("all_actions") or 0)}</strong> 项待跟进事项（统计日期 {html.escape(str(payload.get("as_of") or ""))}）</p></div>'
         '<div class="od-action-pills">'
         f'<span class="od-action-pill">临期/逾期义务：{int(totals.get("due_obligations") or 0)}</span>'
-        f'<span class="od-action-pill">待复核风险：{int(totals.get("high_medium_reviews") or 0)}</span>'
+        f'<span class="od-action-pill">当前待复核：{int(totals.get("pending_reviews") or 0)}</span>'
         f'<span class="od-action-pill">空白/缺项：{int(totals.get("template_or_missing") or 0)}</span>'
         "</div></div>"
         '<div class="od-action-grid">'
         '<section class="od-action-col"><h4>1. 临期 / 逾期履约义务</h4>' + _due_list_html() + "</section>"
-        '<section class="od-action-col"><h4>2. 待复核高 / 中风险审查</h4>' + _risk_list_html() + "</section>"
+        '<section class="od-action-col"><h4>2. 当前版本待复核</h4>'
+        + _risk_list_html(pending_rows, payload.get("pending_message") or "当前版本暂无待复核高、中风险条款。") + "</section>"
         '<section class="od-action-col"><h4>3. 模板空白 / 缺失条款</h4>' + _draft_list_html() + "</section>"
-        "</div></div>"
+        '</div><details class="od-panel"><summary>风险记录（含历史版本） · '
+        + str(int(totals.get("high_medium_reviews") or 0)) + '</summary>'
+        + _risk_list_html(risk_rows, "暂无高、中风险记录。") + "</details></div>"
     )

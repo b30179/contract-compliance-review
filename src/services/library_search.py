@@ -234,20 +234,23 @@ class ContractTagStore:
     def __init__(self, root: str | Path | None = None) -> None:
         base = Path(root) if root is not None else ROOT
         self.base_dir = base / ".runtime" / "contract_tags"
-        self.base_dir.mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
 
     def _path(self, principal: Any) -> Path:
         return self.base_dir / f"{_compute_scope_hash(principal)}.json"
 
-    def _read(self, principal: Any) -> dict[str, dict[str, Any]]:
+    def _read(self, principal: Any, *, strict: bool = False) -> dict[str, dict[str, Any]]:
         path = self._path(principal)
         if not path.is_file():
             return {}
         try:
             raw = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
+            if strict:
+                raise ValueError("当前标签记录无法读取。") from None
             return {}
+        if strict and (not isinstance(raw, dict) or any(not isinstance(meta, dict) for meta in raw.values())):
+            raise ValueError("当前标签记录格式无效。")
         return raw if isinstance(raw, dict) else {}
 
     def _write(self, principal: Any, data: dict[str, dict[str, Any]]) -> None:
@@ -278,9 +281,9 @@ class ContractTagStore:
                 break
         return cleaned
 
-    def get_all(self, principal: Any) -> dict[str, dict[str, Any]]:
+    def get_all(self, principal: Any, *, strict: bool = False) -> dict[str, dict[str, Any]]:
         with self._lock:
-            return dict(self._read(principal))
+            return dict(self._read(principal, strict=strict))
 
     def set_tags(
         self,

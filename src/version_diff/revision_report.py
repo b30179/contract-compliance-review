@@ -293,6 +293,11 @@ def build_revision_impact(
         filled_essential_clauses,
         still_missing_clauses,
     )
+    risk_needs_review = comp.get("risk_comparable") is False
+    if risk_needs_review:
+        summary = "文本差异已生成。两侧审查依据需要核对，风险变化待确认。"
+        resolved_rule_ids, new_rule_ids, remaining_rule_ids = [], [], []
+        risk_score_delta, stance_direct_risk_delta = None, None
 
     return {
         "counts": counts,
@@ -308,6 +313,7 @@ def build_revision_impact(
         "left_risk_score": left_score,
         "right_risk_score": right_score,
         "risk_score_delta": risk_score_delta,
+        "risk_needs_review": risk_needs_review,
         "scenario": right_scen or left_scen or shared_scenario or "通用",
         "filled_essential_clauses": filled_essential_clauses,
         "still_missing_clauses": still_missing_clauses,
@@ -349,7 +355,9 @@ def render_revision_impact_html(impact: dict) -> str:
     right_score = data.get("right_risk_score")
     remaining_rules = data.get("remaining_rule_ids") or []
     delta_val = data.get("risk_score_delta")
-    if left_score is not None and right_score is not None:
+    if data.get("risk_needs_review"):
+        score_text = "待核对"
+    elif left_score is not None and right_score is not None:
         score_text = f"{left_score} → {right_score}（变化：{_format_delta(delta_val)}）"
     elif left_score is not None and right_score is None and not remaining_rules:
         score_text = f"{left_score} → 无红线命中（原红线已消除）"
@@ -364,6 +372,9 @@ def render_revision_impact_html(impact: dict) -> str:
     stance_delta = "暂无双侧立场基准" if raw_stance_delta is None else _format_delta(raw_stance_delta)
     scenario = str(data.get("scenario") or "通用")
     summary = str(data.get("summary") or "暂无二稿成效摘要。")
+    resolved_rules_text = "待核对" if data.get("risk_needs_review") else _format_rule_labels(data.get("resolved_rule_ids"))
+    new_rules_text = "待核对" if data.get("risk_needs_review") else _format_rule_labels(data.get("new_rule_ids"))
+    remaining_rules_text = "待核对" if data.get("risk_needs_review") else _format_rule_labels(data.get("remaining_rule_ids"))
 
     return (
         '<section class="od-revision-impact">'
@@ -379,11 +390,11 @@ def render_revision_impact_html(impact: dict) -> str:
         '</div>'
         '<dl class="od-impact-grid">'
         '<div><dt>已消除红线规则</dt>'
-        f'<dd class="od-good">{_esc(_format_rule_labels(data.get("resolved_rule_ids")))}</dd></div>'
+        f'<dd class="od-good">{_esc(resolved_rules_text)}</dd></div>'
         '<div><dt>新版新增红线规则</dt>'
-        f'<dd class="od-warn">{_esc(_format_rule_labels(data.get("new_rule_ids")))}</dd></div>'
+        f'<dd class="od-warn">{_esc(new_rules_text)}</dd></div>'
         '<div><dt>仍留存红线规则</dt>'
-        f'<dd>{_esc(_format_rule_labels(data.get("remaining_rule_ids")))}</dd></div>'
+        f'<dd>{_esc(remaining_rules_text)}</dd></div>'
         '<div><dt>规则风险最高权值变化</dt>'
         f'<dd>{_esc(score_text)}</dd></div>'
         '<div><dt>已补齐必备条款</dt>'
@@ -416,6 +427,8 @@ def render_diff_html(comparison: dict, impact: dict | None = None) -> str:
         change_label = _CHANGE_LABELS.get(raw_change, raw_change)
         if row.get("formatting_only") and raw_change == "modified":
             change_label = "修改（仅空白/格式差异）"
+        if row.get("alignment_needs_review"):
+            change_label += " · 对齐待核对"
         left_cell = str(row.get("left_text") or "")
         right_cell = str(row.get("right_text") or "")
         risk_cell = str(row.get("risk_change") or "暂无双侧同来源审查依据")
@@ -533,10 +546,23 @@ def build_diff_docx(comparison: dict, impact: dict | None = None) -> bytes:
     doc.add_paragraph(
         _clean_xml_text(f"比较口径：{comp.get('comparison_scope') or 'extracted_text'}")
     )
+    warnings = [str(w).strip() for w in (comp.get("warnings") or []) if str(w).strip()]
+    for w_text in warnings:
+        doc.add_paragraph(_clean_xml_text(f"核对提示：{w_text}"))
 
     doc.add_heading("二稿谈判成效汇总", level=2)
     doc.add_paragraph(_clean_xml_text(resolved_impact.get("summary") or "暂无摘要。"))
 
+    risk_needs_review = bool(resolved_impact.get("risk_needs_review"))
+    score_cell = (
+        "待核对"
+        if risk_needs_review
+        else (
+            f"{resolved_impact.get('left_risk_score') if resolved_impact.get('left_risk_score') is not None else '未判定'} → "
+            f"{resolved_impact.get('right_risk_score') if resolved_impact.get('right_risk_score') is not None else '未判定'} "
+            f"（变化：{_format_delta(resolved_impact.get('risk_score_delta'))}）"
+        )
+    )
     summary_rows = [
         (
             "条款变动统计",
@@ -544,19 +570,14 @@ def build_diff_docx(comparison: dict, impact: dict | None = None) -> bytes:
             f"修改 {int(counts.get('modified', 0) or 0)} / 未变 {int(counts.get('unchanged', 0) or 0)}",
         ),
         ("规则信号来源", "已保存审查记录" if resolved_impact.get("rule_source") == "saved_review" else "即时文本规则预览"),
-        ("已消除红线规则", _format_list(resolved_impact.get("resolved_rule_ids"))),
-        ("新版新增红线规则", _format_list(resolved_impact.get("new_rule_ids"))),
-        ("仍留存红线规则", _format_list(resolved_impact.get("remaining_rule_ids"))),
-        (
-            "规则风险权值变化",
-            f"{resolved_impact.get('left_risk_score') if resolved_impact.get('left_risk_score') is not None else '未判定'} → "
-            f"{resolved_impact.get('right_risk_score') if resolved_impact.get('right_risk_score') is not None else '未判定'} "
-            f"（变化：{_format_delta(resolved_impact.get('risk_score_delta'))}）",
-        ),
+        ("已消除红线规则", "待核对" if risk_needs_review else _format_rule_labels(resolved_impact.get("resolved_rule_ids"))),
+        ("新版新增红线规则", "待核对" if risk_needs_review else _format_rule_labels(resolved_impact.get("new_rule_ids"))),
+        ("仍留存红线规则", "待核对" if risk_needs_review else _format_rule_labels(resolved_impact.get("remaining_rule_ids"))),
+        ("规则风险权值变化", score_cell),
         ("业务场景", str(resolved_impact.get("scenario") or "通用")),
         ("已补齐必备条款", _format_list(resolved_impact.get("filled_essential_clauses"))),
         ("新版仍缺失必备条款", _format_list(resolved_impact.get("still_missing_clauses"))),
-        ("立场直指不利条款差值", _format_delta(resolved_impact.get("stance_direct_risk_delta"))),
+        ("立场直指不利条款差值", "待核对" if risk_needs_review else _format_delta(resolved_impact.get("stance_direct_risk_delta"))),
     ]
     summary_table = doc.add_table(rows=1, cols=2)
     summary_table.style = "Table Grid"
@@ -586,6 +607,8 @@ def build_diff_docx(comparison: dict, impact: dict | None = None) -> bytes:
             change_label = _CHANGE_LABELS.get(raw_change, raw_change)
             if row.get("formatting_only") and raw_change == "modified":
                 change_label = "修改（仅空白/格式差异）"
+            if row.get("alignment_needs_review"):
+                change_label += " · 对齐待核对"
             row_cells = diff_table.add_row().cells
             row_cells[0].text = _clean_xml_text(change_label)
             row_cells[1].text = _clean_xml_text(row.get("left_text") or "")

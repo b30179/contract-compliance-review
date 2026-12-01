@@ -186,8 +186,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.get("/api/health")
     def health():
-        return {**service.readiness(), "database": database.health(), "mode": "auto",
-                "mode_label": "模型未授权或不可用时使用真实离线规则", "scheduler": scheduler.status()}
+        return {**service.readiness(), "database": database.health(), "mode": "rule_based",
+                "mode_label": "默认本地离线规则；仅在明确选择且授权可用时调用云模型", "scheduler": scheduler.status()}
 
     @app.get("/api/workspace/status")
     def workspace_status(request: Request):
@@ -305,16 +305,16 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return response
 
     @app.post("/api/review")
-    def review(request: Request, file: UploadFile = File(...), mode: str = Form("auto"), contract_id: str = Form(""),
+    def review(request: Request, file: UploadFile = File(...), mode: str = Form("rule_based"), contract_id: str = Form(""),
                scenario: str = Form(""), stance: str = Form("neutral"), orchestration: str = Form(""),
-               rag_calibrate: bool = Form(False)):
+               rag_calibrate: bool = Form(False), base_review_id: str = Form("")):
         try:
             data = file.file.read(MAX_FILE_BYTES + 1)
             if len(data) > MAX_FILE_BYTES:
                 raise StoreError(413, "file_too_large", "文件超过5 MiB上限。")
             result = facade.review_bytes(request, data, file.filename or "", mode=mode, contract_id=contract_id or None,
                                          scenario_override=scenario, stance=stance, orchestration=orchestration,
-                                         rag_calibrate=rag_calibrate)
+                                         rag_calibrate=rag_calibrate, base_review_id=base_review_id or None)
             return _review_json_response(result)
         finally:
             file.file.close()
@@ -331,8 +331,9 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             request,
             str(payload.get("text") or ""),
             title=str(payload.get("title") or ""),
-            mode=str(payload.get("mode") or "auto"),
+            mode=str(payload.get("mode") or "rule_based"),
             contract_id=str(payload.get("contract_id") or "") or None,
+            base_review_id=str(payload.get("base_review_id") or "") or None,
             scenario_override=str(payload.get("scenario") or ""),
             stance=str(payload.get("stance") or "neutral"),
             orchestration=str(payload.get("orchestration") or ""),
@@ -645,7 +646,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         if 'selections' in payload:
             return facade.add_obligation_candidates(request, payload.get('review_id', ''), payload['selections'])
         return facade.add_obligation(request, payload.get("contract_id", ""), payload.get("description") or payload.get("content", ""),
-                                     payload.get("due_date", ""), payload.get("source_note", ""))
+                                     payload.get("due_date", ""), payload.get("source_note", ""),
+                                     **{key: payload[key] for key in ("source_review_id", "source_clause_index") if key in payload})
 
     @app.patch("/api/obligations/{obligation_id}")
     def change_obligation(request: Request, obligation_id: str, payload: dict):
@@ -1220,7 +1222,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
             template_id,
             fields=fields,
             output_format=output_format,
-            mode=str(payload.get("mode") or "auto"),
+            mode=str(payload.get("mode") or "rule_based"),
             stance=str(payload.get("stance") or "neutral"),
             orchestration=str(payload.get("orchestration") or ""),
             rag_calibrate=bool(payload.get("rag_calibrate")),
@@ -1254,6 +1256,106 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
                 "Cache-Control": "private, no-store",
             },
         )
+
+    @app.post("/api/contracts/compare-matrix")
+    async def compare_contracts_matrix_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        fmt = str(payload.get("format") or "json")
+        review_ids = payload.get("review_ids") if isinstance(payload.get("review_ids"), list) else []
+        res = facade.compare_contracts_matrix(request, review_ids, export_format=fmt)
+        if fmt.strip().lower() == "csv":
+            data, filename, media_type = res
+            return Response(
+                data,
+                media_type=media_type,
+                headers={
+                    "Content-Disposition": f'attachment; filename="{filename}"',
+                    "X-Content-Type-Options": "nosniff",
+                    "Cache-Control": "private, no-store",
+                },
+            )
+        return res
+
+    @app.post("/api/review/{review_id}/amendment")
+    async def generate_amendment_api(request: Request, review_id: str):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        fmt = str(payload.get("output_format") or "json")
+        res = facade.generate_amendment(
+            request,
+            review_id,
+            doc_type=str(payload.get("doc_type") or "supplement"),
+            extend_months=payload.get("extend_months"),
+            effective_date=str(payload.get("effective_date") or ""),
+            custom_clauses=str(payload.get("custom_clauses") or ""),
+            facts=payload.get("facts"),
+            facts_confirmed=payload.get("facts_confirmed") is True,
+            output_format=fmt,
+            mode=str(payload.get("mode") or "rule_based"),
+            association=str(payload.get("association") or "standalone"),
+        )
+        if fmt.strip().lower() == "docx":
+            data, filename, media_type = res
+            return Response(
+                data,
+                media_type=media_type,
+                headers={
+                    "Content-Disposition": f'attachment; filename="{filename}"',
+                    "X-Content-Type-Options": "nosniff",
+                    "Cache-Control": "private, no-store",
+                },
+            )
+        return res
+
+    @app.get("/api/statutes/search")
+    def search_statutes_api(request: Request, q: str = "", law: str = "", limit: int = 20):
+        return facade.search_statutes(request, query=q, law_filter=law, limit=limit)
+
+    @app.get("/api/workspace/config-backup.zip")
+    def export_workspace_config_backup_api(request: Request):
+        zip_bytes = facade.export_workspace_config_backup(request)
+        return Response(
+            zip_bytes,
+            media_type="application/zip",
+            headers={
+                "Content-Disposition": 'attachment; filename="workspace-config-backup.zip"',
+                "X-Content-Type-Options": "nosniff",
+                "Cache-Control": "private, no-store",
+            },
+        )
+
+    def read_config_backup(file: UploadFile):
+        try:
+            data = file.file.read(MAX_FILE_BYTES + 1)
+        finally:
+            file.file.close()
+        return data
+
+    @app.post("/api/workspace/config-restore/preview")
+    def preview_workspace_config_backup_api(request: Request, file: UploadFile = File(...)):
+        return facade.preview_workspace_config_backup(request, read_config_backup(file))
+
+    @app.post("/api/workspace/config-restore")
+    async def restore_workspace_config_backup_api(request: Request):
+        form = await request.form()
+        file = form.get("file")
+        if not hasattr(file, "file"):
+            raise ReviewError(422, "invalid_config_backup", "请上传配置备份 ZIP 文件。")
+        token_val = form["preview_token"] if "preview_token" in form else None
+        token = str(token_val) if token_val is not None else None
+        result = facade.restore_workspace_config_backup(request, read_config_backup(file), preview_token=token)
+        if result["status"] == "blocked":
+            return JSONResponse(status_code=422, content=result)
+        return result
 
     if with_ui:
         from src.ui.workspace import build_workspace

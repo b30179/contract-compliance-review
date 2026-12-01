@@ -1,0 +1,101 @@
+{
+  "round": "W96",
+  "date": "2026-12-01",
+  "head_base": "c78d40c",
+  "scope": "独占 MySQL 9.5.0、本机无头 Edge 159.0.4402.13 与本机 RapidOCR + PP-StructureV3 Mobile（0 正式库连接、0 外部网络请求）",
+  "evidence_files": {
+    "path_a_browser": "docs/reports/evidence/W96/browser_initial.json",
+    "path_a_recovery": "docs/reports/evidence/W96/recovery.json",
+    "native_ocr": "docs/reports/evidence/W96/native_ocr.json",
+    "path_b_and_stress": "docs/reports/evidence/W96/path_b_and_stress.json"
+  },
+  "path_a": {
+    "guest_rule_review": true,
+    "foreign_report_and_download_denied": true,
+    "guest_claimed": true,
+    "source_highlight_and_manual_obligation_in_edge": true,
+    "reminder_repeat_created": 0,
+    "finding_review_compare_signoff": true,
+    "owner_and_foreign_report_tabs": true,
+    "archive_word_and_notification_history": true,
+    "full_mysql_recovery_verified": true,
+    "recovery_counts": {
+      "review_versions": 2,
+      "human_review": true,
+      "signoff": true,
+      "archived": true,
+      "historical_notifications": 1,
+      "audit_entries": 6
+    }
+  },
+  "native_ocr": {
+    "ocr_ready": true,
+    "process_start_to_base_ready_seconds": 154.047,
+    "process_start_to_full_ready_seconds": 189.985,
+    "pdf_count": 4,
+    "real_scans": [
+      {
+        "filename": "真实公开扫描件_4页_46e64ad896d9d6b6.pdf",
+        "pages": 4,
+        "elapsed_seconds": 81.968,
+        "annotated_docx_valid": true
+      },
+      {
+        "filename": "真实公开扫描件_7页_fb8a011b0142dc26.pdf",
+        "pages": 7,
+        "elapsed_seconds": 147.071,
+        "annotated_docx_valid": true
+      }
+    ],
+    "synthetic_scans": [
+      {
+        "filename": "合成扫描件_2页跨页续表.pdf",
+        "pages": 2,
+        "ocr_table_count": 2,
+        "elapsed_seconds": 44.501,
+        "annotated_docx_valid": true
+      },
+      {
+        "filename": "合成扫描件_单页表格与风险条款.pdf",
+        "pages": 1,
+        "ocr_table_count": 1,
+        "elapsed_seconds": 20.521,
+        "annotated_docx_valid": true
+      }
+    ]
+  },
+  "path_b_and_resilience": {
+    "ocr_disabled_422": true,
+    "mixed_ocr_matrix_needs_review": true,
+    "amendment_confirmed_docx": true,
+    "archived_contract_tag_backup_restore": true,
+    "invalid_token_and_foreign_blocked": true,
+    "concurrent_health_and_report_ok": true,
+    "edge_dark_1024_overflow": 0,
+    "keyboard_tab_focused": true,
+    "browser_page_errors": [],
+    "isolated_db_outage_and_recovery": true
+  },
+  "latency_baseline_seconds": {
+    "mysql_initialize_and_start": 8.781,
+    "small_index_and_web_ready": 12.532,
+    "upload_page_interactive": 2.922,
+    "guest_rule_review": 5.235,
+    "long_text_review": 2.969,
+    "report_ready_1024_dark": 3.89,
+    "archive_and_word": 0.766
+  },
+  "isolation_cleanup": {
+    "formal_db_connections": 0,
+    "external_requests": 0,
+    "provider_response_calls": 0,
+    "isolated_port_closed": true,
+    "web_stopped": true,
+    "scratch_removed": true,
+    "ocr_workers_stopped": true
+  },
+  "known_boundaries": [
+    "公开真实扫描件（4页/7页）OCR 表格数为 0，含真实复杂表格的跨页人工逐格对齐与印章/手写退化标注保留为后续扩展评测项；",
+    "跨机从零安装与交付打包体积收敛（github 方案含存量 data/docs 仍超 500 MB）留待最终交付阶段复核。"
+  ]
+}

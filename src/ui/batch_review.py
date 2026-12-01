@@ -30,7 +30,8 @@ PACKAGE_HTML = '''<section class="od-panel" aria-label="合同包批量审查">
       <option value="party_b">我方为乙方（重点核对加码义务或付款苛刻条件）</option>
     </select>
   </label>
-  <button type="button" class="btn btn-primary" data-batch-conflict-btn>④ 启动大模型跨文档冲突深审</button>
+  <p>此操作会将本合同包已审查文件的正文片段、文件角色和立场发送至已配置的云模型。</p>
+  <button type="button" class="btn btn-primary" data-batch-conflict-btn>④ 发送至云端核对跨文件冲突</button>
 </div>
 <div data-batch-conflict-result></div>
 <a data-batch-download class="btn btn-secondary" hidden download="contract-package.md">下载本合同包合并报告</a>

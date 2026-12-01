@@ -1,0 +1,144 @@
+{
+  "round": "W92",
+  "owner": "Codex",
+  "date": "2026-12-01",
+  "base_commit": "c78d40c",
+  "before": {
+    "reference": "docs/reports/evidence/W91/verification.json",
+    "passed": 1716,
+    "subtests": 305,
+    "failed": 0,
+    "seconds": 884.47
+  },
+  "touched_implementation": [
+    "src/services/custom_rules.py",
+    "src/services/clause_library.py",
+    "src/services/playbooks.py",
+    "src/services/library_search.py",
+    "src/services/workspace_backup.py",
+    "src/services/workspace.py",
+    "src/api/workspace.py",
+    "src/ui/workspace.py",
+    "tests/test_w92_config_restore.py"
+  ],
+  "combined_pytest": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "note": "pytest 子进程去掉宿主注入的 GIT_CONFIG_*。",
+    "status": "passed",
+    "exit_code": 0,
+    "passed": 1718,
+    "subtests": 305,
+    "failed": 0,
+    "seconds": 578.08,
+    "summary_line": "1718 passed, 305 subtests passed in 578.08s (0:09:38)"
+  },
+  "targeted": {
+    "command": ".venv\\Scripts\\python.exe -B -m pytest -q -p no:cacheprovider tests/test_w92_config_restore.py tests/test_w90_matrix_amendment_statutes_backup.py tests/test_w82_qa_batch_conflict_obligation_llm.py::test_w82_ui_mounts_controls_without_breaking_existing_contracts",
+    "exit_code": 0,
+    "passed": 8,
+    "subtests": 0,
+    "failed": 0,
+    "seconds": 36.96,
+    "note": "在 ZIP Unicode 字段校验收尾前运行。最终代码以组合回归为准。"
+  },
+  "edge": {
+    "command": ".venv\\Scripts\\python.exe -B -",
+    "entry": "/ui/08-auth-library/",
+    "method": "Playwright 驱动本机 Edge，使用隔离 SQLite，上传 W90 格式的 ZIP。",
+    "preview_required": true,
+    "preview_does_not_write": true,
+    "apply_write_receipt": true,
+    "replay_only_existing": true,
+    "external_requests": 0,
+    "service_stopped": true,
+    "scratch_removed": true
+  },
+  "full_restore": {
+    "command": ".venv\\Scripts\\python.exe -B docs/reports/evidence/W92/recovery_probe.py",
+    "formal_db_connections": 0,
+    "external_requests": 0,
+    "source_mysql": {
+      "pid": 30304,
+      "port": 4165,
+      "version": "9.5.0"
+    },
+    "backup_created": {
+      "sql_bytes": 224010,
+      "file_dirs": [
+        "data/reviews",
+        "data/custom_rules",
+        ".runtime/clause-library",
+        ".runtime/playbooks",
+        ".runtime/contract_tags",
+        ".runtime/signoffs",
+        ".runtime/audit_logs"
+      ],
+      "files": 15,
+      "tables": {
+        "auth_sessions": 1,
+        "auth_tokens": 1,
+        "auth_user_state": 1,
+        "contracts": 2,
+        "finding_reviews": 1,
+        "notifications": 1,
+        "obligation_audits": 1,
+        "obligations": 1,
+        "review_comparisons": 0,
+        "review_findings": 3,
+        "reviews": 3,
+        "schema_migrations": 3,
+        "users": 1
+      }
+    },
+    "target_mysql": {
+      "pid": 15560,
+      "port": 4166,
+      "version": "9.5.0"
+    },
+    "restore_verified": {
+      "review_versions": 2,
+      "pdf_page_sha256": [
+        "97eec0bafca535492b0e63b3105021a5a3c05dc5d1574cdfbe3933640831d376",
+        "3d92ffa7600d29f761f594e0b72835b20ab8eaa4d9369392ced68ca5d32c1a70"
+      ],
+      "human_review": true,
+      "signoff": true,
+      "archived": true,
+      "historical_notifications": 1,
+      "owner_scope": true,
+      "file_digests_match": true,
+      "table_counts_match": true,
+      "audit_entries": 6
+    },
+    "isolated_processes_stopped": true,
+    "isolated_ports_closed": [
+      true,
+      true
+    ],
+    "scratch_removed": true
+  },
+  "rule_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w22_rule_gate.py",
+    "exit_code": 0,
+    "strict_admission": "PASS"
+  },
+  "number_gate": {
+    "command": ".venv\\Scripts\\python.exe -B scripts/w13_verify_numbers.py --format json",
+    "exit_code": 0,
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  },
+  "backup_scope": {
+    "personal_zip": "保留 W90 格式。范围为自定义红线、标准条款、自建策略、合同标签和备注。工作区页面先预检，再确认仅导入新增项。标签按当前所有权和相同合同标识匹配。",
+    "business_snapshot": "管理员停写后，转储整个业务 schema，并同一批次备份 SQL 之外的合同原件、审查目录、个人配置、签核和审计文件。首先在独立数据库和相应文件根恢复，核对后再安排正式恢复。",
+    "optional_business_log": "已启用建议采纳记录时，另备份 data/eval/w17_llm_adoptions.jsonl。该日志未纳入本轮合成夹具回读。",
+    "secrets_and_ephemeral": "数据库连接、JWT、SMTP 与云模型凭据单独管理。业务快照含账号记录与合同明文，使用受控存储和访问。Gradio 上传缓存、运行期临时文件和可重建法规索引按原始数据重建或按需重新配置。"
+  },
+  "probe_adjustments": [
+    "首轮 MySQL 在项目路径内启动未就绪，改用独占系统临时路径后启动成功。",
+    "按仓库隔离库命名门禁使用 contract_review_e2e_ 前缀。",
+    "Windows asyncio 依赖进程内回环连接，探针允许回环并拒绝正式 3306。专用 SQL 客户端固定连接两个测试端口。"
+  ],
+  "known_scope": "SQL 和业务文件已在本机两个独立 MySQL 实例恢复验证。使用夹具合同和账户。"
+}
