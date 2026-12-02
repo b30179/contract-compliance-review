@@ -7,6 +7,7 @@ from pathlib import Path
 import sqlite3
 import tempfile
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import gradio as gr
 import httpx
@@ -154,7 +155,8 @@ def _mock_transport(db_bytes: bytes, *, commit_sha: str = "abcdef1234567890abcde
                     }
                 ],
             )
-        if "laws.db" in url:
+        if url.endswith("/data/laws.db"):
+            assert commit_sha in url and "/main/" not in url and "@main/" not in url
             return httpx.Response(200, content=db_bytes)
         return httpx.Response(404)
 
@@ -230,10 +232,16 @@ def test_law_sync_service_check_sync_backup_preserve_and_validation():
 
         # 3) 执行同步：保留 CCL-DRR、更新/新增 china-law、生成备份并触发重建回调
         triggered: list[bool] = []
+
+        def publish(staged):
+            staged.replace(app_root / "data/processed/laws.jsonl")
+            triggered.append(True)
+            return {"status": "preparing"}
+
         sync_res = sync_online_laws(
             app_root,
             transport=_mock_transport(db_bytes),
-            on_updated=lambda: triggered.append(True) or {"status": "preparing"},
+            publish_snapshot=publish,
         )
         assert sync_res["status"] == "updated"
         assert sync_res["diff"]["added_articles"] == 1
@@ -258,7 +266,7 @@ def test_law_sync_service_check_sync_backup_preserve_and_validation():
         second = sync_online_laws(
             app_root,
             transport=_mock_transport(db_bytes),
-            on_updated=lambda: triggered.append(True) or {"status": "preparing"},
+            publish_snapshot=publish,
         )
         assert second["status"] == "up_to_date"
         assert triggered == []
@@ -273,13 +281,40 @@ def test_law_sync_service_check_sync_backup_preserve_and_validation():
         assert (app_root / "data/processed/laws.jsonl").read_text(encoding="utf-8") == before_text
 
 
-def test_law_sync_api_permissions_confirmation_and_ui_mounting():
+def test_incomplete_snapshot_is_rejected_without_changing_source(tmp_path):
+    target = _seed_isolated_laws_jsonl(tmp_path)
+    before = target.read_bytes()
+    with patch(__name__ + ".ROOT", tmp_path):
+        incoming = _make_mock_laws_db_bytes([
+            {
+                "id": 2, "law_id": "new-id", "law_name": "隔离测试法规", "article_no": "第一条",
+                "article_text": "隔离测试条文。", "publish_date": "2026-01-01", "effective_date": "2026-01-01",
+                "version_date": "2026-01-01", "status": "现行有效",
+            },
+        ])
+    with pytest.raises(LawSyncValidationError, match="缺少本地已有的 1 条同源记录"):
+        sync_online_laws(tmp_path, transport=_mock_transport(incoming))
+    assert target.read_bytes() == before
+    assert not (tmp_path / ".runtime/law_sync_backups").exists()
+    assert not (tmp_path / ".runtime/law_sync_state.json").exists()
+
+    result = sync_online_laws(tmp_path, transport=_mock_transport(incoming, commit_sha="unknown"))
+    assert result["status"] == "unreachable"
+    assert target.read_bytes() == before
+
+
+def test_law_sync_api_permissions_confirmation_and_ui_mounting(monkeypatch):
     """验证 /api/statutes/sync/* 的游客拦截、二次确认门禁、审计记录，以及 UI 按钮与 queue=False 契约。"""
-    with _isolated_app(with_ui=False) as (anon_client, _service, _db, app, app_root):
-        _seed_isolated_laws_jsonl(app_root)
+    monkeypatch.delenv("CONTRACT_REVIEW_LAW_SYNC_MAINTAINER_IDS", raising=False)
+    with _isolated_app(with_ui=False) as (anon_client, service, _db, app, app_root):
+        target = _seed_isolated_laws_jsonl(app_root)
+        before = target.read_bytes()
+        prior = service.readiness(start_if_needed=False)
+        assert prior["status"] == "ready"
         status_resp = anon_client.get("/api/statutes/sync/status")
         assert status_resp.status_code == 200
         assert status_resp.json()["total_records"] == 2
+        assert status_resp.json()["can_publish"] is False
 
         # 未确认外发 -> 422
         assert anon_client.post("/api/statutes/sync/check", json={}).status_code == 422
@@ -289,12 +324,20 @@ def test_law_sync_api_permissions_confirmation_and_ui_mounting():
         user_client = type(anon_client)(app)
         try:
             _register_and_login(user_client, "w101-lawsync")
+            denied = user_client.post("/api/statutes/sync/run", json={"confirmed_online": True})
+            assert denied.status_code == 403
+            assert denied.json()["detail"]["code"] == "law_sync_maintainer_required"
+            assert target.read_bytes() == before
+            account_id = user_client.get("/api/auth/me").raise_for_status().json()["id"]
+            monkeypatch.setenv("CONTRACT_REVIEW_LAW_SYNC_MAINTAINER_IDS", account_id)
+            assert user_client.get("/api/statutes/sync/status").json()["can_publish"] is True
+            assert anon_client.get("/api/statutes/sync/status").json()["can_publish"] is False
             assert user_client.post("/api/statutes/sync/run", json={}).status_code == 422
 
             db_bytes = _make_mock_laws_db_bytes(
                 [
                     {
-                        "id": 9,
+                        "id": 1,
                         "law_id": "law-new-2026",
                         "law_name": "中华人民共和国测试新法",
                         "article_no": "第一条",
@@ -303,11 +346,15 @@ def test_law_sync_api_permissions_confirmation_and_ui_mounting():
                         "effective_date": "2026-06-01",
                         "version_date": "2026-06-01",
                         "status": "现行有效",
-                    }
+                    },
+                    {
+                        "id": 9, "law_id": "law-second", "law_name": "隔离测试另一部法",
+                        "article_no": "第一条", "article_text": "第二部测试法规的第一条。",
+                        "publish_date": "2026-01-01", "effective_date": "2026-01-01",
+                        "version_date": "2026-01-01", "status": "现行有效",
+                    },
                 ]
             )
-            from unittest.mock import patch
-
             real_httpx_client = httpx.Client
             with patch("httpx.Client") as mock_http_cls:
                 mock_http_cls.side_effect = lambda *a, **kw: real_httpx_client(
@@ -320,15 +367,29 @@ def test_law_sync_api_permissions_confirmation_and_ui_mounting():
                 assert chk.status_code == 200
                 assert chk.json()["status"] == "checked"
 
+                with service._prepare_lock:
+                    busy = user_client.post("/api/statutes/sync/run", json={"confirmed_online": True})
+                    assert busy.status_code == 409
+                    assert target.read_bytes() == before
+
                 run = user_client.post("/api/statutes/sync/run", json={"confirmed_online": True})
                 assert run.status_code == 200
                 body = run.json()
                 assert body["status"] == "updated"
                 assert body["diff"]["added_articles"] == 1
+                assert body["index_rebuild_triggered"] is True
+                assert body["local"]["index_readiness"]["status"] == "preparing"
+                assert "已同步并刷新索引" not in body["html"]
+                service._prepare_thread.join(timeout=120)
+                ready = service.readiness(start_if_needed=False)
+                assert ready["status"] == "ready", ready
+                assert ready["fingerprint"] != prior["fingerprint"]
+                assert ready["indexed_count"] == body["local"]["eligible_today_records"]
 
             audit = user_client.get("/api/audit-logs?action=law_sync").raise_for_status().json()
             assert audit["items"] and audit["items"][0]["action"] == "law_sync"
         finally:
+            service.stop_preparation()
             user_client.close()
 
     # UI 控件与 queue=False 校验
@@ -346,6 +407,8 @@ def test_law_sync_api_permissions_confirmation_and_ui_mounting():
         "library-law-sync-status",
     }.issubset(lib_ids)
     assert "report-statute-sync-link" in rep_ids
+    publish_button = next(c for c in lib_page.config["components"] if c["props"].get("elem_id") == "library-law-sync-run-btn")
+    assert publish_button["props"]["interactive"] is False
 
     # 确认 08-auth-library 所有 page.load 均关闭 SSE queue
     for dep in lib_page.fns.values():

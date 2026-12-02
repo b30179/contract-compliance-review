@@ -17,6 +17,8 @@ LangGraph编排Supervisor与条款提取、合规检查、报告生成Specialist
 
 工作台使用原生 Gradio，并设有人工复核评测页。游客可直接上传合同并读取报告。需要将报告保存到个人资料库时，从报告点“保存到我的资料库”，在[账户页](/account)登录或注册，随后确认认领本浏览器的游客记录。认领后可以回到同一份报告。日常回看从合同资料库的“合同列表”开始，账户维护从右上角“账户管理”进入（`/account/security`）。
 
+系统同时支持可选在线大模型多 Agent 协同（配置 `CONTRACT_REVIEW_AGENT_LLM_ENABLED=1` 与服务商密钥后启用，实测兼容 DeepSeek `deepseek-chat` / `deepseek-flash`，主流程并发三专员与 7 个垂类按需智能体均受规则与原文/RAG 护栏校验；所有次级云功能入口需显式二次确认，未配置密钥或选择离线模式时保持零外呼确定性运行），并在 `08-auth-library` 配备「在线法规更新/同步工具」（默认离线可用，联网增量同步需显式触发）。
+
 W40 使用独占 MySQL 和 Chrome 验证了游客审查、注册、认领、退出、再次登录、续期、跨身份拒绝与离线下载。截图记录当时的界面。 [W40 验收收据](docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json)
 
 ## 官方七功能进度
@@ -53,8 +55,8 @@ if (-not (Test-Path -LiteralPath .env)) { Copy-Item -LiteralPath env.example -De
 .venv\Scripts\python.exe -B scripts/w13_verify_numbers.py --format json
 ```
 
-基线实跑：1380 passed, 268 subtests passed in 199.20s (0:03:19)（`docs/reports/evidence/W40/before/pytest-r3/command.json::pytest`）。最终回归（W40）：1398 passed, 268 subtests passed in 266.16s (0:04:26)。当前（W53 收尾）：1535 passed, 302 subtests passed in 406.58s (0:06:47)（`docs/reports/W53_report.md` L66）。
-历史口径（归档，不作为当前基线）：W40 after 1398、W42 after 1413（见各自 evidence 目录）。数字守门实跑43项：matches=41、mismatches=0、withdrawn=2；total按活动checks与withdrawn相加（`before/numbers/stdout.log`）。这些不是法律效果指标。
+基线实跑：1380 passed, 268 subtests passed in 199.20s (0:03:19)（`docs/reports/evidence/W40/before/pytest-r3/command.json::pytest`）。**当前最终收尾基线（W103 收尾）**：`1744 passed, 305 subtests passed, 0 failed` in `835.76s (0:13:55)`（详见 [W103 报告](docs/reports/W103_report.md) 与 [W103 终验收尾清单](docs/reports/W103_final_release_summary.md)）。
+历史口径（归档，不作为当前基线）：W40 after 1398、W42 after 1413、W53 1535/302（`docs/reports/W53_report.md` L66）、W94–W97 1730/305（`docs/reports/W94_W97_report.md`）、W98–W102（`dd8a0a2`）1743/305。数字守门实跑43项：matches=41、mismatches=0、withdrawn=2；total按活动checks与withdrawn相加（`before/numbers/stdout.log`）。这些不是法律效果指标。
 
 ### 复现首次交付走查
 
@@ -136,4 +138,4 @@ gold与独立公开文书评测的用途是候选检索；CCL-DRR是上游生成
 
 公开合同来源为北京市市场监管局与首都之窗，需保留原机关、许可和来源台账。[CCL-DRR](https://github.com/im1129/CCL-DRR)提供上游生成条款与候选法条，[CUAD](https://github.com/TheAtticusProject/cuad)提供英文合同标注；另有[china-law-mcp](https://github.com/thu-lawyer/china-law-mcp)和[行政诉讼案例索引](https://github.com/thu-lawyer/xingzheng-susongfa-case-index)。获取方式、附条件非商业署名与再分发限制以本地来源台账和上游许可原件为准，不把生成条款、法条或案例行数写成完整合同数。本轮离线读取，没有重新下载或在线认证法律时效。
 
-最后更新：2026-11-18；W42口径、真实建库指标及未验事项见W42报告；W40历史门禁保留在原报告和附录历史表。
+最后更新：2026-12-02；W42 口径与历史门禁保留在原报告及附录历史表；W98–W103 最终收尾实测、在线 `deepseek-flash` 多 Agent 验收与全套交付包清单见 [W103 终验收尾清单](docs/reports/W103_final_release_summary.md)。

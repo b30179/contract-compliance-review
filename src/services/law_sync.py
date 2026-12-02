@@ -1,11 +1,11 @@
-"""在线法规库状态检查与权威上游增量同步服务。
+"""在线法规库状态检查与上游整理库同步服务。
 
 安全与合规约束：
-1. 仅允许访问固定白名单官方权威法规上游（thu-lawyer/china-law-mcp），绝不接受任意用户 URL（防 SSRF）。
+1. 从固定的上游整理库（thu-lawyer/china-law-mcp）读取提交与快照；下载按完整提交指纹固定。
 2. 所有网络下载强制大小上限与 SQLite 魔数/表结构校验，并以只读模式读取临时数据库。
 3. 同步写入前保留原 laws.jsonl 中非 china-law:* 来源条文（如 CCL-DRR、yuki-regulations），
    先备份原文件至 .runtime/law_sync_backups/，再通过同目录临时文件原子 os.replace 替换。
-4. 同步完成后立即失效本地法规快查缓存，并由调用方触发 Chroma 向量索引重建，不改动 src/rag/**。
+4. 有缺失的旧记录 ID 时拒绝发布。工作台在更换源文件时同步切换索引就绪状态。
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ import html
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sqlite3
 import tempfile
@@ -40,8 +41,8 @@ UPSTREAM_COMMIT_ATOM = (
     "https://github.com/thu-lawyer/china-law-mcp/commits/main/data/laws.db.atom"
 )
 UPSTREAM_RAW_DB_URLS: tuple[str, ...] = (
-    "https://cdn.jsdelivr.net/gh/thu-lawyer/china-law-mcp@main/data/laws.db",
-    "https://raw.githubusercontent.com/thu-lawyer/china-law-mcp/main/data/laws.db",
+    "https://raw.githubusercontent.com/thu-lawyer/china-law-mcp/{commit}/data/laws.db",
+    "https://cdn.jsdelivr.net/gh/thu-lawyer/china-law-mcp@{commit}/data/laws.db",
 )
 SQLITE_MAGIC = b"SQLite format 3\x00"
 DEFAULT_MAX_DB_BYTES = 64 * 1024 * 1024  # 64 MiB 安全上限
@@ -199,11 +200,20 @@ def inspect_local_laws_status(
     }
 
 
+def _commit_sha(value: str) -> str:
+    sha = value.strip().lower()
+    if re.fullmatch(r"[0-9a-f]{40}", sha) is None:
+        raise ValueError("上游提交记录缺少有效的完整 SHA。")
+    return sha
+
+
 def _parse_commit_atom(xml_text: str) -> dict[str, Any]:
     """解析 GitHub Commits Atom XML（当 REST API 匿名限流时作免 Token 兜底）。"""
     ns = {"atom": "http://www.w3.org/2005/Atom"}
     root = ET.fromstring(xml_text)
-    entry = root.find("atom:entry", ns) or root.find("entry")
+    entry = root.find("atom:entry", ns)
+    if entry is None:
+        entry = root.find("entry")
     if entry is None:
         raise ValueError("上游 Atom 提交订阅未包含有效 entry。")
 
@@ -214,7 +224,9 @@ def _parse_commit_atom(xml_text: str) -> dict[str, Any]:
         return str(node.text or "").strip() if node is not None and node.text else ""
 
     raw_id = _txt("id")
-    link_el = entry.find("atom:link", ns) or entry.find("link")
+    link_el = entry.find("atom:link", ns)
+    if link_el is None:
+        link_el = entry.find("link")
     href = str(link_el.attrib.get("href") or "") if link_el is not None else ""
     sha_full = ""
     for candidate in (raw_id, href):
@@ -224,8 +236,7 @@ def _parse_commit_atom(xml_text: str) -> dict[str, Any]:
         if "Commit/" in candidate:
             sha_full = candidate.rsplit("Commit/", 1)[-1].strip()
             break
-    if not sha_full:
-        raise ValueError("无法从上游 Atom 提交记录解析 commit SHA。")
+    sha_full = _commit_sha(sha_full)
 
     title_line = " ".join(_txt("title").split())[:120]
     return {
@@ -253,15 +264,16 @@ def _fetch_upstream_commit(
             if not isinstance(rows, list) or not rows or not isinstance(rows[0], dict):
                 raise ValueError("上游提交记录返回为空或结构异常。")
             top = rows[0]
+            sha = _commit_sha(str(top.get("sha") or ""))
             commit_obj = top.get("commit") if isinstance(top.get("commit"), dict) else {}
             committer = commit_obj.get("committer") if isinstance(commit_obj.get("committer"), dict) else {}
             author = commit_obj.get("author") if isinstance(commit_obj.get("author"), dict) else {}
             return {
                 "repo": UPSTREAM_REPO,
-                "commit_sha": str(top.get("sha") or "")[:12],
-                "commit_sha_full": str(top.get("sha") or ""),
+                "commit_sha": sha[:12],
+                "commit_sha_full": sha,
                 "commit_date": str(committer.get("date") or author.get("date") or ""),
-                "commit_message": str(commit_obj.get("message") or "").splitlines()[0][:120],
+                "commit_message": str(commit_obj.get("message") or "").split("\n", 1)[0][:120],
                 "html_url": str(top.get("html_url") or f"https://github.com/{UPSTREAM_REPO}"),
             }
         except Exception as exc:
@@ -285,7 +297,7 @@ def check_online_law_updates(
     transport: httpx.BaseTransport | None = None,
     index_readiness: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """联网检查权威上游（thu-lawyer/china-law-mcp）是否有更新的法律法规库快照（只读，不落盘）。"""
+    """联网检查上游整理库是否有更新的法规库快照（只读，不落盘）。"""
     started = time.perf_counter()
     local = inspect_local_laws_status(root, index_readiness=index_readiness)
     checked_at = _now_iso()
@@ -300,7 +312,7 @@ def check_online_law_updates(
             "has_update": None,
             "upstream": None,
             "local": local,
-            "message": f"暂无法连接权威上游（{UPSTREAM_REPO}）：{type(exc).__name__}。本地法规库保持完好，可稍后重试。",
+            "message": f"暂无法读取上游整理库（{UPSTREAM_REPO}）：{type(exc).__name__}。本地法规库保持完好，可稍后重试。",
         }
 
     last_sha = str((local.get("last_sync") or {}).get("upstream_commit_sha_full") or "").strip()
@@ -311,7 +323,7 @@ def check_online_law_updates(
     else:
         has_update = True
         msg = (
-            f"检测到权威上游最新法规快照（提交 {upstream['commit_sha']}，日期 {upstream['commit_date'] or '未知'}）："
+            f"检测到上游整理库快照（提交 {upstream['commit_sha']}，日期 {upstream['commit_date'] or '未知'}）："
             f"「{upstream['commit_message'] or '更新法规数据'}」。可点击「在线法规更新/同步工具」执行增量更新。"
         )
     return {
@@ -329,15 +341,17 @@ def check_online_law_updates(
 def _download_upstream_sqlite(
     dest_path: Path,
     *,
+    commit: str,
     timeout: float = 60.0,
     transport: httpx.BaseTransport | None = None,
     max_db_bytes: int = DEFAULT_MAX_DB_BYTES,
 ) -> tuple[str, int, str]:
     headers = {"User-Agent": _USER_AGENT}
     errors: list[str] = []
-    for url in UPSTREAM_RAW_DB_URLS:
+    for template in UPSTREAM_RAW_DB_URLS:
+        url = template.format(commit=commit)
         try:
-            with httpx.Client(timeout=timeout, follow_redirects=True, transport=transport, headers=headers) as client:
+            with httpx.Client(timeout=timeout, transport=transport, headers=headers) as client:
                 with client.stream("GET", url) as resp:
                     resp.raise_for_status()
                     digest = hashlib.sha256()
@@ -370,7 +384,7 @@ def _download_upstream_sqlite(
                     dest_path.unlink()
                 except OSError:
                     pass
-    raise ConnectionError("所有官方上游镜像均下载失败：" + "；".join(errors))
+    raise ConnectionError("上游快照下载失败：" + "；".join(errors))
 
 
 def _parse_china_law_sqlite(db_file: Path, *, as_of: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -382,6 +396,8 @@ def _parse_china_law_sqlite(db_file: Path, *, as_of: str) -> tuple[list[dict[str
         tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if not {"laws", "articles"}.issubset(tables):
             raise LawSyncValidationError("上游 SQLite 缺少必需的 laws / articles 数据表。")
+        if conn.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+            raise LawSyncValidationError("上游 SQLite 完整性校验未通过。")
         law_meta = {r["law_id"]: dict(r) for r in conn.execute("SELECT * FROM laws")}
         if not law_meta:
             raise LawSyncValidationError("上游 SQLite laws 表为空，已拒绝替换本地法规库。")
@@ -459,10 +475,10 @@ def sync_online_laws(
     timeout: float = 60.0,
     transport: httpx.BaseTransport | None = None,
     max_db_bytes: int = DEFAULT_MAX_DB_BYTES,
-    on_updated: Callable[[], dict[str, Any] | None] | None = None,
+    publish_snapshot: Callable[[Path], dict[str, Any]] | None = None,
     index_readiness: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """从官方权威上游（thu-lawyer/china-law-mcp）同步最新法律法规至本地 laws.jsonl，并触发索引刷新。"""
+    """将通过校验的上游整理库快照发布为本地法规源。"""
     if not _SYNC_LOCK.acquire(blocking=False):
         raise LawSyncBusyError("已有法规同步任务正在运行，请等待当前同步完成。")
 
@@ -472,23 +488,22 @@ def sync_online_laws(
     today = _today_iso()
     try:
         upstream_commit: dict[str, Any] | None = None
-        try:
-            upstream_commit = _fetch_upstream_commit(timeout=min(timeout, 15.0), transport=transport)
-        except Exception:
-            upstream_commit = None
-
         tmp_parent = base / ".runtime" / "tmp"
         tmp_parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="law-sync-", dir=str(tmp_parent)) as work_dir:
             db_file = Path(work_dir) / "laws.db"
             try:
+                upstream_commit = _fetch_upstream_commit(timeout=min(timeout, 15.0), transport=transport)
                 source_url, downloaded_bytes, db_sha256 = _download_upstream_sqlite(
                     db_file,
+                    commit=upstream_commit["commit_sha_full"],
                     timeout=timeout,
                     transport=transport,
                     max_db_bytes=max_db_bytes,
                 )
-            except ConnectionError as exc:
+            except LawSyncValidationError:
+                raise
+            except (ConnectionError, httpx.HTTPError, ValueError) as exc:
                 local = inspect_local_laws_status(base, index_readiness=index_readiness)
                 return {
                     "status": "unreachable",
@@ -497,7 +512,7 @@ def sync_online_laws(
                     "upstream_source": UPSTREAM_SOURCE_KEY,
                     "upstream": upstream_commit,
                     "local": local,
-                    "message": f"在线同步失败（网络不可达或上游超时）：{exc}。本地法规库与索引未做任何改动。",
+                    "message": f"无法取得指定提交的法规快照（{type(exc).__name__}）。本地法规源和索引保持原状。",
                 }
 
             new_china_rows, parse_stats = _parse_china_law_sqlite(db_file, as_of=today)
@@ -514,6 +529,9 @@ def sync_online_laws(
                     try:
                         obj = json.loads(raw)
                     except ValueError:
+                        preserved_lines.append(raw)
+                        continue
+                    if not isinstance(obj, dict):
                         preserved_lines.append(raw)
                         continue
                     rid = str(obj.get("record_id") or "")
@@ -550,6 +568,10 @@ def sync_online_laws(
             new_china_lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
 
         removed = len(set(old_china_map.keys()) - new_china_ids)
+        if removed:
+            raise LawSyncValidationError(
+                f"候选快照缺少本地已有的 {removed} 条同源记录，已停止发布。请先核对上游完整性与条目变更。"
+            )
         synced_at = _now_iso()
 
         if added == 0 and updated == 0 and removed == 0 and target_path.is_file():
@@ -586,7 +608,7 @@ def sync_online_laws(
                 "backup_path": "",
                 "index_rebuild_triggered": False,
                 "local": local,
-                "message": "已完成核对：本地法律法规库与官方权威上游内容完全一致，无需覆盖写入或重建索引。",
+                "message": "已完成核对：本地同源记录与指定上游提交一致。",
             }
 
         # 原子写入前备份原 laws.jsonl（不破坏既有历史文件）
@@ -595,7 +617,7 @@ def sync_online_laws(
         if target_path.is_file():
             bdir = _backup_dir(base)
             bdir.mkdir(parents=True, exist_ok=True)
-            stamp = datetime.now(_TZ_BJ).strftime("%Y%m%d_%H%M%S")
+            stamp = datetime.now(_TZ_BJ).strftime("%Y%m%d_%H%M%S_%f")
             bpath = bdir / f"laws_{stamp}.jsonl"
             shutil.copy2(target_path, bpath)
             backup_rel = str(bpath.relative_to(base)).replace("\\", "/")
@@ -607,7 +629,11 @@ def sync_online_laws(
                     out.write(line + "\n")
                 for line in new_china_lines:
                     out.write(line + "\n")
-            os.replace(tmp_target, target_path)
+            if publish_snapshot is None:
+                os.replace(tmp_target, target_path)
+                new_index_state = index_readiness
+            else:
+                new_index_state = publish_snapshot(tmp_target)
         finally:
             if tmp_target.exists():
                 try:
@@ -616,7 +642,6 @@ def sync_online_laws(
                     pass
 
         _invalidate_statute_lookup_cache()
-        new_index_state = on_updated() if callable(on_updated) else index_readiness
 
         changed_list = [
             {"law_title": title, "effective_date": eff}
@@ -654,12 +679,13 @@ def sync_online_laws(
             },
             "parse_stats": parse_stats,
             "backup_path": backup_rel,
-            "index_rebuild_triggered": callable(on_updated),
+            "index_rebuild_triggered": publish_snapshot is not None,
             "local": local,
             "message": (
                 f"在线法规同步完成：新增 {added} 条、更新 {updated} 条、移除旧条目 {removed} 条；"
                 f"当前库内共 {local['total_records']} 条（现行有效 {local['current_effective_records']} 条，"
-                f"最新施行日期 {local['latest_effective_date'] or '待核'}），已触发本地法规检索索引刷新。"
+                f"最新施行日期 {local['latest_effective_date'] or '待核'}）。"
+                + ("索引准备完成后可继续审查。" if publish_snapshot is not None else "")
             ),
         }
     finally:
@@ -679,8 +705,8 @@ def render_law_sync_html(payload: dict[str, Any]) -> str:
     status_map = {
         "status": ("本地快照就绪", "is-ready"),
         "checked": ("已完成上游检查", "is-ready"),
-        "updated": ("已同步并刷新索引", "is-ready"),
-        "up_to_date": ("已是最新版本", "is-ready"),
+        "updated": ("法规源已发布", "is-warn"),
+        "up_to_date": ("同源数据已一致", "is-ready"),
         "unreachable": ("上游暂不可达（本地未受损）", "is-warn"),
     }
     badge_label, badge_cls = status_map.get(status, ("状态已更新", "is-ready"))
@@ -713,7 +739,7 @@ def render_law_sync_html(payload: dict[str, Any]) -> str:
     if upstream:
         parts.append(
             '<p class="source-note">'
-            f"官方权威上游：{html.escape(str(upstream.get('repo') or UPSTREAM_REPO))} · "
+            f"上游整理库：{html.escape(str(upstream.get('repo') or UPSTREAM_REPO))} · "
             f"最新提交 <code>{html.escape(str(upstream.get('commit_sha') or ''))}</code> · "
             f"时间 {html.escape(str(upstream.get('commit_date') or '未知'))} · "
             f"{html.escape(str(upstream.get('commit_message') or ''))}"

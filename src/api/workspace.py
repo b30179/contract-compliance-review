@@ -1328,24 +1328,12 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.law_sync_status(request)
 
     @app.post("/api/statutes/sync/check")
-    async def law_sync_check_api(request: Request):
-        try:
-            payload = await request.json()
-        except Exception:
-            payload = {}
-        if not isinstance(payload, dict):
-            payload = {}
-        return facade.check_law_updates(request, confirmed_online=payload.get("confirmed_online") is True)
+    def law_sync_check_api(request: Request, payload: dict | None = None):
+        return facade.check_law_updates(request, confirmed_online=(payload or {}).get("confirmed_online") is True)
 
     @app.post("/api/statutes/sync/run")
-    async def law_sync_run_api(request: Request):
-        try:
-            payload = await request.json()
-        except Exception:
-            payload = {}
-        if not isinstance(payload, dict):
-            payload = {}
-        return facade.sync_online_laws(request, confirmed_online=payload.get("confirmed_online") is True)
+    def law_sync_run_api(request: Request, payload: dict | None = None):
+        return facade.sync_online_laws(request, confirmed_online=(payload or {}).get("confirmed_online") is True)
 
     @app.get("/api/workspace/config-backup.zip")
     def export_workspace_config_backup_api(request: Request):

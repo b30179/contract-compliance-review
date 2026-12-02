@@ -315,6 +315,27 @@ class ReviewService:
             self._prepare_thread = threading.Thread(target=self.prepare_index, name="contract-index-preparation", daemon=True)
             self._prepare_thread.start()
 
+    def publish_law_snapshot(self, staged_source: Path) -> dict:
+        """切换法规源，立即停止接收依赖旧索引的新审查。"""
+        busy = ReviewError(409, "law_index_busy", "正在准备法规索引或审查合同，请完成后重试同步。")
+        if not self._prepare_lock.acquire(blocking=False):
+            raise busy
+        try:
+            if not self._review_lock.acquire(blocking=False):
+                raise busy
+            try:
+                with self._state_lock:
+                    if self._prepare_thread is not None and self._prepare_thread.is_alive():
+                        raise busy
+                    staged_source.replace(self.laws_path)
+                    self._state = {"status": "preparing", "message": "法规源已更新，正在准备新索引。", "as_of": _today()}
+                    self.start_preparation()
+                    return dict(self._state)
+            finally:
+                self._review_lock.release()
+        finally:
+            self._prepare_lock.release()
+
     def stop_preparation(self) -> None:
         """Stop only this service's worker when its owning application shuts down."""
         self._prepare_cancel.set()
@@ -449,7 +470,6 @@ class ReviewService:
                 raise ReviewError(503, "invalid_orchestration", str(error)) from None
         name, suffix = _filename(filename)
         _validate_container(data, suffix)
-        ready = self._ready_or_raise()
         if not self._review_lock.acquire(blocking=False):
             raise ReviewError(429, "review_busy", "当前正在审查另一份合同，请稍后重试。")
         progress: list[str] = []
@@ -464,6 +484,7 @@ class ReviewService:
                     pass
 
         try:
+            ready = self._ready_or_raise()
             identifier = _review_id or str(uuid4())
             folder = self._folder(identifier)
             folder.mkdir(parents=True, exist_ok=False)

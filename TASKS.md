@@ -94,6 +94,10 @@
 
 > W102（Codex 主负责，T-09 软件交付复验，Review）：已封存 W100 Windows 软件包，168 个包内文件和 124 个运行源码指纹通过。实际 ZIP 解压后的 14 项启动回归、空库与索引初始化、两份公开合同审查、归档及重启回查通过。组合回归 `1741 passed / 305 subtests / 0 failed`，规则和数字门禁退出 0。干净 Windows 异机首次安装待验。[W102 报告](docs/reports/W102_report.md) · [实际 ZIP 收据](docs/reports/evidence/W102/zip_acceptance/verification.json)
 
+> W103（Codex 主负责，T-09 法规同步复验，Done · 隔离验收）：维护账号授权、缺条快照拦截、实际索引子进程与离线审查恢复均通过隔离验证。全量组合回归 `1744 passed / 305 subtests / 0 failed`，规则和数字门禁退出 0。真实上游同步待目标环境验证。[W103 报告](docs/reports/W103_report.md) · [审查闭环收据](docs/reports/evidence/W103/isolated_review.json)
+
+> W103 最终收尾归档（Codex 加固 + Antigravity 收口，2026-12-02）：整合 W103 共享法规同步三项安全加固（维护账号授权 403/422、候选快照防缺条降级、发布后真索引子进程 `preparing → ready` 切换，全量回归 `1744 passed / 305 subtests / 0 failed`，耗时 `835.76s`，[W103 报告](docs/reports/W103_report.md)）与 W102 真网 `deepseek-flash` 8/8 多 Agent + 在线法规同步实测（[W102 真网收据](docs/reports/evidence/W102/deepseek_flash_live_acceptance.json)）；完成 `PROJECT.md` / `README.md` / `口径快照.md` / `TASKS.md` 基线对齐，生成 [W103 终验收尾清单](docs/reports/W103_final_release_summary.md)，复跑三大门禁留存 `docs/reports/evidence/W103/`，并在 `D:\ZM\毕设最终交付-20261202` 生成且通过 SHA-256 校验 `software` / `github` / `school` / `defense` 四套正式交付 ZIP 包（严禁 `git push`、未纳入 `.env`）。
+
 ## 2. 状态取值
 
 | 状态 | 含义 |

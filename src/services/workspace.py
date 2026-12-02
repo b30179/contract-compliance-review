@@ -5,6 +5,7 @@ from collections import OrderedDict
 from contextlib import ExitStack
 from copy import deepcopy
 from functools import cached_property
+import os
 from pathlib import Path
 import threading
 import time
@@ -2047,11 +2048,12 @@ class WorkspaceFacade:
     def law_sync_status(self, request) -> dict[str, Any]:
         from src.services.law_sync import inspect_local_laws_status, render_law_sync_html
 
-        self.principal(request, allow_fallback=True)
+        principal = self.principal(request, allow_fallback=True)
         readiness = self.service.readiness(start_if_needed=False)
         data = {
             **inspect_local_laws_status(self.service.root, index_readiness=readiness),
             "status": "status",
+            "can_publish": self._can_publish_law_snapshot(principal),
         }
         return {**data, "html": render_law_sync_html(data)}
 
@@ -2063,7 +2065,7 @@ class WorkspaceFacade:
             raise StoreError(
                 422,
                 "online_sync_confirmation_required",
-                "请先勾选确认本次允许连接官方权威法规上游，再检测法规更新。",
+                "请先勾选确认本次允许连接法规整理库，再检测法规更新。",
             )
         readiness = self.service.readiness(start_if_needed=False)
         res = check_online_law_updates(
@@ -2072,6 +2074,11 @@ class WorkspaceFacade:
             index_readiness=readiness,
         )
         return {**res, "html": render_law_sync_html(res)}
+
+    @staticmethod
+    def _can_publish_law_snapshot(principal: Principal) -> bool:
+        allowed = {item.strip() for item in os.environ.get("CONTRACT_REVIEW_LAW_SYNC_MAINTAINER_IDS", "").split(",")}
+        return principal.kind == "user" and principal.id in allowed
 
     def sync_online_laws(self, request, *, confirmed_online: bool = False, transport=None) -> dict[str, Any]:
         from src.services.law_sync import (
@@ -2082,37 +2089,25 @@ class WorkspaceFacade:
         )
 
         principal = self.principal(request)
-        if principal.kind != "user":
+        if not self._can_publish_law_snapshot(principal):
             raise StoreError(
                 403,
-                "law_sync_login_required",
-                "在线同步法规库需登录正式账号，匿名游客仅可查看本地法规状态。",
+                "law_sync_maintainer_required",
+                "更新共享法规库需要法规维护权限。当前账号可查询状态，请联系部署人员。",
             )
         if confirmed_online is not True:
             raise StoreError(
                 422,
                 "online_sync_confirmation_required",
-                "请先勾选确认本次允许连接官方权威法规上游，再执行在线法规同步。",
+                "请先勾选确认本次允许连接法规整理库，再执行在线法规同步。",
             )
-
-        def _trigger_index_refresh():
-            lock = getattr(self.service, "_state_lock", None)
-            if lock is not None:
-                with lock:
-                    if hasattr(self.service, "_source_stamp"):
-                        self.service._source_stamp = None
-            elif hasattr(self.service, "_source_stamp"):
-                self.service._source_stamp = None
-            if callable(getattr(self.service, "start_preparation", None)):
-                self.service.start_preparation()
-            return self.service.readiness(start_if_needed=False)
 
         readiness = self.service.readiness(start_if_needed=False)
         try:
             res = _sync_online_laws(
                 self.service.root,
                 transport=transport,
-                on_updated=_trigger_index_refresh,
+                publish_snapshot=self.service.publish_law_snapshot,
                 index_readiness=readiness,
             )
         except LawSyncBusyError as error:

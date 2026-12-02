@@ -3395,17 +3395,19 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 gr.Markdown(
                     "## 在线法规更新／同步工具\n"
                     "系统默认在审查与检索时按当日日期自动过滤「现行有效」法条（已废止、未生效及历史版本均自动剔除）。"
-                    "此处可联网检测官方权威上游（`thu-lawyer/china-law-mcp`）最新法规快照并执行增量同步，同步后自动备份原库并触发本地 RAG 索引重建。"
+                    "此处可检查上游法规整理库（`thu-lawyer/china-law-mcp`）。只有具备维护权限的账号可发布快照。"
+                    "发布前自动备份，发布后需等待法规索引就绪才能继续审查。"
                 )
                 law_sync_confirm = gr.Checkbox(
-                    label="确认本次允许连接官方权威法规上游（thu-lawyer/china-law-mcp）检查或同步最新法律法规，并自动刷新本地检索索引",
+                    label="确认本次允许连接法规整理库检查更新或发布快照",
                     value=False,
                     elem_id="library-law-sync-confirm",
                 )
                 with gr.Row(elem_classes="od-compact-actions"):
                     law_sync_refresh_btn = gr.Button("刷新本地法规状态", size="sm", scale=0, elem_id="library-law-sync-refresh-btn")
                     law_sync_check_btn = gr.Button("检测最新法规更新", size="sm", scale=0, elem_id="library-law-sync-check-btn")
-                    law_sync_run_btn = gr.Button("在线法规更新/同步工具", variant="primary", size="md", scale=0, elem_id="library-law-sync-run-btn")
+                    law_sync_run_btn = gr.Button("发布法规更新", variant="primary", size="md", scale=0,
+                                                 interactive=False, elem_id="library-law-sync-run-btn")
                 law_sync_status_html = gr.HTML(pending(), elem_id="library-law-sync-status", elem_classes="od-html")
 
             def load_library(request: gr.Request):
@@ -3682,9 +3684,9 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
             def load_law_sync_status_ui(request: gr.Request):
                 try:
                     res = _invoke(facade, "law_sync_status", request)
-                    return res.get("html") or ""
+                    return (res.get("html") or "", gr.Button(interactive=res.get("can_publish") is True))
                 except gr.Error as error:
-                    return notice("法规库状态读取失败：" + error.message)
+                    return notice("法规库状态读取失败：" + error.message), gr.Button(interactive=False)
 
             def check_law_sync_ui(request: gr.Request, confirmed_online: bool = False):
                 _require_cloud_confirmation(confirmed_online, "联网检测最新法规更新")
@@ -3696,8 +3698,8 @@ def build_workspace(facade, *, include_human_review=False, human_review_store=No
                 res = _invoke(facade, "sync_online_laws", request, confirmed_online=True)
                 return res.get("html") or ""
 
-            page.load(load_law_sync_status_ui, None, law_sync_status_html, queue=False, api_name=False)
-            law_sync_refresh_btn.click(load_law_sync_status_ui, None, law_sync_status_html, api_name=False)
+            page.load(load_law_sync_status_ui, None, [law_sync_status_html, law_sync_run_btn], queue=False, api_name=False)
+            law_sync_refresh_btn.click(load_law_sync_status_ui, None, [law_sync_status_html, law_sync_run_btn], api_name=False)
             _bind_cloud_action(
                 law_sync_check_btn,
                 law_sync_confirm,
