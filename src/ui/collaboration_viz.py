@@ -146,106 +146,127 @@ def _svg_node(stage: str, label: str, rect_attrs: str, text_attrs: str) -> str:
 
 
 def _build_topology_svg(*, has_custom_rules: bool, has_critic: bool) -> str:
-    """根据激活的角色数量动态生成 6~8 角色 DAG 协作拓扑 SVG。"""
-    width = 956 if has_critic else 800
-    height = 154
+    """根据激活的角色数量动态生成无穿模的 6~8 角色 DAG 协作拓扑 SVG。"""
+    width = 976 if has_critic else 814
+    height = 186
 
-    # 校验中段节点布局：存在自定义红线时上下并列，否则合规与RAG检索居中
     if has_custom_rules:
-        compliance_y = 18
-        compliance_mid_y = 36
-        custom_node = (
-            '<line x1="294" y1="27" x2="340" y2="82" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            '<line x1="294" y1="76" x2="340" y2="86" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            + _svg_node(
-                "custom_rules",
-                "自定义红线",
-                'x="344" y="68" width="136" height="36" rx="8" fill="#fdf2f8" stroke="#be185d"',
-                'x="412" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#831843"',
-            )
-            + '<line x1="480" y1="86" x2="522" y2="78" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        compliance_y = 22
+        compliance_mid_y = 41
+        cross_start_y = 32
+        custom_edges = (
+            '<path d="M 294 47 C 324 47, 320 87, 346 87" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+            '<path d="M 294 93 C 320 93, 322 95, 346 95" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+            '<path d="M 484 93 L 536 93" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        )
+        custom_node = _svg_node(
+            "custom_rules",
+            "自定义红线",
+            'x="348" y="75" width="136" height="36" rx="8" fill="#fdf2f8" stroke="#be185d"',
+            'x="416" y="97" text-anchor="middle" font-size="11.5" font-weight="600" fill="#831843"',
         )
     else:
-        compliance_y = 34
-        compliance_mid_y = 54
+        compliance_y = 46
+        compliance_mid_y = 65
+        cross_start_y = 56
+        custom_edges = ""
         custom_node = ""
 
-    # 质检反思与聚合报告节点布局
     if has_critic:
+        tail_edges = (
+            # 顶部专用虚线走廊：完全绕开“立场对等专家”上边界（y=73）
+            f'<path d="M 484 {cross_start_y} C 504 {cross_start_y}, 504 14, 526 14 L 668 14 C 688 14, 686 81, 704 81" '
+            'fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow-dash)"/>'
+            '<path d="M 658 93 L 704 93" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+            '<path d="M 830 93 L 868 93" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        )
         tail_nodes = (
-            '<line x1="646" y1="76" x2="684" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            '<line x1="480" y1="36" x2="684" y2="68" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>'
-            + _svg_node(
+            _svg_node(
                 "critic_auditor",
                 "质检反思仲裁",
-                'x="688" y="56" width="124" height="40" rx="8" fill="#ecfeff" stroke="#0891b2"',
-                'x="750" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#164e63"',
+                'x="706" y="73" width="124" height="40" rx="8" fill="#ecfeff" stroke="#0891b2"',
+                'x="768" y="97" text-anchor="middle" font-size="11.5" font-weight="600" fill="#164e63"',
             )
-            + '<line x1="812" y1="76" x2="846" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
             + _svg_node(
                 "report_generator",
                 "聚合报告",
-                'x="850" y="56" width="92" height="40" rx="8" fill="#f8fafc" stroke="#334155"',
-                'x="896" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a"',
+                'x="870" y="73" width="94" height="40" rx="8" fill="#f8fafc" stroke="#334155"',
+                'x="917" y="97" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a"',
             )
         )
     else:
-        tail_nodes = (
-            '<line x1="646" y1="76" x2="686" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-            + _svg_node(
-                "report_generator",
-                "聚合报告",
-                'x="690" y="56" width="96" height="40" rx="8" fill="#f8fafc" stroke="#334155"',
-                'x="738" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a"',
-            )
+        tail_edges = '<path d="M 658 93 L 704 93" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        tail_nodes = _svg_node(
+            "report_generator",
+            "聚合报告",
+            'x="706" y="73" width="96" height="40" rx="8" fill="#f8fafc" stroke="#334155"',
+            'x="754" y="97" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a"',
         )
 
-    return (
-        f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" role="img" aria-label="多 Agent 协作流程图" '
-        f'style="display:block;max-width:{width}px;margin:0 auto 12px auto;">'
-        '<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
-        '<polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker></defs>'
-        '<rect x="10" y="56" width="104" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/>'
-        '<text x="62" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Supervisor</text>'
-        '<line x1="114" y1="76" x2="162" y2="27" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        '<line x1="114" y1="76" x2="162" y2="76" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        '<line x1="114" y1="76" x2="162" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+    edges_layer = (
+        '<g class="od-svg-edges">'
+        '<path d="M 114 93 C 138 93, 138 41, 164 41" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        '<path d="M 114 93 L 164 93" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        '<path d="M 114 93 C 138 93, 138 145, 164 145" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        f'<path d="M 294 41 C 320 41, 320 {compliance_mid_y - 6}, 346 {compliance_mid_y - 6}" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        f'<path d="M 294 93 C 320 93, 320 {compliance_mid_y + 6}, 346 {compliance_mid_y + 6}" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        f'{custom_edges}'
+        f'<path d="M 484 {compliance_mid_y} C 510 {compliance_mid_y}, 510 83, 536 83" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        # 底部专用走廊：完全绕开“自定义红线”下边界（y=111）
+        '<path d="M 294 145 L 496 145 C 516 145, 514 105, 536 105" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        f'{tail_edges}'
+        '</g>'
+    )
+
+    nodes_layer = (
+        '<g class="od-svg-nodes">'
+        '<rect x="10" y="73" width="104" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/>'
+        '<text x="62" y="97" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">Supervisor</text>'
         + _svg_node(
             "clause_extractor",
             "条款抽取专家",
-            'x="166" y="10" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"',
-            'x="230" y="31" text-anchor="middle" font-size="11.5" fill="#134e4a"',
+            'x="166" y="24" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"',
+            'x="230" y="45" text-anchor="middle" font-size="11.5" fill="#134e4a"',
         )
         + _svg_node(
             "scenario_router",
             "场景路由专家",
-            'x="166" y="59" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"',
-            'x="230" y="80" text-anchor="middle" font-size="11.5" fill="#134e4a"',
+            'x="166" y="76" width="128" height="34" rx="7" fill="#f0fdfa" stroke="#0d9488"',
+            'x="230" y="97" text-anchor="middle" font-size="11.5" fill="#134e4a"',
         )
         + _svg_node(
             "completeness_auditor",
             "完备性缺失专家",
-            'x="166" y="108" width="128" height="34" rx="7" fill="#fffbeb" stroke="#d97706"',
-            'x="230" y="129" text-anchor="middle" font-size="11.5" fill="#78350f"',
+            'x="166" y="128" width="128" height="34" rx="7" fill="#fffbeb" stroke="#d97706"',
+            'x="230" y="149" text-anchor="middle" font-size="11.5" fill="#78350f"',
         )
-        + f'<line x1="294" y1="27" x2="340" y2="{compliance_mid_y - 4}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        f'<line x1="294" y1="76" x2="340" y2="{compliance_mid_y + 4}" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
         + _svg_node(
             "compliance_checker",
             "合规与RAG检索",
-            f'x="344" y="{compliance_y}" width="136" height="38" rx="8" fill="#fef2f2" stroke="#dc2626"',
-            f'x="412" y="{compliance_y + 23}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d"',
+            f'x="348" y="{compliance_y}" width="136" height="38" rx="8" fill="#fef2f2" stroke="#dc2626"',
+            f'x="416" y="{compliance_y + 23}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d"',
         )
-        + f'{custom_node}'
-        f'<line x1="480" y1="{compliance_mid_y}" x2="522" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
-        '<line x1="294" y1="125" x2="522" y2="84" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>'
+        + custom_node
         + _svg_node(
             "stance_auditor",
             "立场对等专家",
-            'x="526" y="56" width="120" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed"',
-            'x="586" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95"',
+            'x="538" y="73" width="120" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed"',
+            'x="598" y="97" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4c1d95"',
         )
-        + f'{tail_nodes}'
+        + tail_nodes
+        + '</g>'
+    )
+
+    return (
+        f'<svg viewBox="0 0 {width} {height}" width="100%" height="{height}" role="img" aria-label="多 Agent 协作流程图" '
+        f'style="display:block;max-width:{width}px;margin:0 auto 12px auto;">'
+        '<defs>'
+        '<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
+        '<polygon points="0 0, 8 3, 0 6" fill="#64748b"/></marker>'
+        '<marker id="arrow-dash" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">'
+        '<polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/></marker>'
+        '</defs>'
+        f'{edges_layer}{nodes_layer}'
         '</svg>'
     )
 

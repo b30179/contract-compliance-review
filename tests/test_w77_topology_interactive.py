@@ -229,3 +229,80 @@ def test_workbench_css_contains_w77_interactive_and_revision_impact_styles():
     media_block = media_match.group(1)
     assert ".od-revision-impact" in media_block
     assert ".od-impact-badges" in media_block
+
+
+def _sample_svg_path_points(d: str) -> list[tuple[float, float]]:
+    """解析并等距采样 SVG 路径（支持 M/L/C 命令），用于检验连线不穿模。"""
+    tokens = re.findall(r"[MLC]|-?\d+(?:\.\d+)?", d)
+    pts: list[tuple[float, float]] = []
+    i = 0
+    cur = (0.0, 0.0)
+    cmd = ""
+    while i < len(tokens):
+        if tokens[i] in {"M", "L", "C"}:
+            cmd = tokens[i]
+            i += 1
+            continue
+        if cmd == "M":
+            cur = (float(tokens[i]), float(tokens[i + 1]))
+            pts.append(cur)
+            i += 2
+        elif cmd == "L":
+            nxt = (float(tokens[i]), float(tokens[i + 1]))
+            for step in range(1, 21):
+                t = step / 20.0
+                pts.append((cur[0] + (nxt[0] - cur[0]) * t, cur[1] + (nxt[1] - cur[1]) * t))
+            cur = nxt
+            i += 2
+        elif cmd == "C":
+            x1, y1, x2, y2, x3, y3 = (float(tokens[i + k]) for k in range(6))
+            x0, y0 = cur
+            for step in range(1, 25):
+                t = step / 24.0
+                mt = 1.0 - t
+                px = mt**3 * x0 + 3 * mt**2 * t * x1 + 3 * mt * t**2 * x2 + t**3 * x3
+                py = mt**3 * y0 + 3 * mt**2 * t * y1 + 3 * mt * t**2 * y2 + t**3 * y3
+                pts.append((px, py))
+            cur = (x3, y3)
+            i += 6
+        else:
+            raise AssertionError(f"未支持的路径指令：{cmd}")
+    return pts
+
+
+def test_topology_svg_edges_layer_and_no_node_overlap():
+    from src.ui.collaboration_viz import _build_topology_svg
+
+    for has_custom in (False, True):
+        for has_critic in (False, True):
+            svg = _build_topology_svg(has_custom_rules=has_custom, has_critic=has_critic)
+            edges_idx = svg.find('<g class="od-svg-edges">')
+            nodes_idx = svg.find('<g class="od-svg-nodes">')
+            assert 0 < edges_idx < nodes_idx
+
+            rects = [
+                tuple(float(v) for v in m)
+                for m in re.findall(
+                    r'<rect[^>]*\bx="([\d.]+)"[^>]*\by="([\d.]+)"[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"',
+                    svg,
+                )
+            ]
+            assert len(rects) >= 6
+            paths = re.findall(r'<path[^>]*\bd="([^"]+)"', svg)
+            assert len(paths) >= 8
+
+            for d in paths:
+                pts = _sample_svg_path_points(d)
+                start_pt, end_pt = pts[0], pts[-1]
+                for px, py in pts:
+                    # 忽略贴近起止端点的 4px 箭头/连接缓冲
+                    if (px - start_pt[0]) ** 2 + (py - start_pt[1]) ** 2 <= 16.0:
+                        continue
+                    if (px - end_pt[0]) ** 2 + (py - end_pt[1]) ** 2 <= 16.0:
+                        continue
+                    for rx, ry, rw, rh in rects:
+                        inside = rx + 0.5 < px < rx + rw - 0.5 and ry + 0.5 < py < ry + rh - 0.5
+                        assert not inside, (
+                            f"SVG 连线穿模：config=({has_custom},{has_critic}) path={d} point=({px:.1f},{py:.1f}) "
+                            f"落入节点 rect=({rx},{ry},{rw},{rh})"
+                        )
