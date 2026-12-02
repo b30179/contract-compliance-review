@@ -378,7 +378,7 @@ def test_w85_http_apis_and_cross_tenant_isolation():
 
         # 未生成谈判函前 GET 应返回 404；跨租户 POST/GET 均应返回 404
         assert owner.get(f"/api/review/{p1['review_id']}/negotiation-letter.md").status_code == 404
-        assert peer.post(f"/api/review/{p1['review_id']}/negotiation-letter", json={}).status_code == 404
+        assert peer.post(f"/api/review/{p1['review_id']}/negotiation-letter", json={"confirmed_cloud": True}).status_code == 404
 
         with patch("src.agents.negotiation_letter_llm.generate_negotiation_letter", return_value={
             "status": "success",
@@ -396,7 +396,7 @@ def test_w85_http_apis_and_cross_tenant_isolation():
             "closing": "谢谢。",
             "full_email_text": "主题：关于采购合同修订沟通",
         }):
-            gen_resp = owner.post(f"/api/review/{p1['review_id']}/negotiation-letter", json={"stance": "party_a", "tone": "balanced"})
+            gen_resp = owner.post(f"/api/review/{p1['review_id']}/negotiation-letter", json={"stance": "party_a", "tone": "balanced", "confirmed_cloud": True})
             assert gen_resp.status_code == 200 and "违约责任" in gen_resp.json()["html"]
 
         md_resp = owner.get(f"/api/review/{p1['review_id']}/negotiation-letter.md")

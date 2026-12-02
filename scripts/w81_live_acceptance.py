@@ -268,14 +268,14 @@ def run_w81_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
 
                 llm_cmp = owner_ctx.request.post(
                     "/api/compare/llm-analysis",
-                    data=json.dumps({"left_id": lid, "right_id": rid, "stance": "party_a"}),
+                    data=json.dumps({"left_id": lid, "right_id": rid, "stance": "party_a", "confirmed_cloud": True}),
                     headers={"Content-Type": "application/json"},
                     timeout=90_000,
                 )
                 llm_cmp_json = llm_cmp.json()
                 peer_llm_cmp = peer_ctx.request.post(
                     "/api/compare/llm-analysis",
-                    data=json.dumps({"left_id": lid, "right_id": rid, "stance": "party_a"}),
+                    data=json.dumps({"left_id": lid, "right_id": rid, "stance": "party_a", "confirmed_cloud": True}),
                     headers={"Content-Type": "application/json"},
                     timeout=30_000,
                 )
@@ -336,6 +336,7 @@ def run_w81_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 p_diff.on("pageerror", lambda e: diff_p_errs.append(str(e)))
                 p_diff.goto(f"/ui/06-version-diff/?left_id={lid}&right_id={rid}", wait_until="domcontentloaded")
                 _wait_for_page_stable(p_diff, ("#diff-llm-analyze", "#diff-result"))
+                p_diff.locator("#diff-llm-cloud-confirm input").check()
                 p_diff.locator("#diff-llm-analyze").click()
                 p_diff.locator("#diff-llm-result .od-rev-llm-panel:not(.is-disabled)").wait_for(state="visible", timeout=90_000)
                 diff_txt = p_diff.locator("#diff-llm-result").inner_text()

@@ -31,6 +31,9 @@ PACKAGE_HTML = '''<section class="od-panel" aria-label="合同包批量审查">
     </select>
   </label>
   <p>此操作会将本合同包已审查文件的正文片段、文件角色和立场发送至已配置的云模型。</p>
+  <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin:6px 0;">
+    <input type="checkbox" data-batch-conflict-confirm> 确认本次将本合同包已审查文件的正文片段、文件角色与立场发送至已配置的云模型
+  </label>
   <button type="button" class="btn btn-primary" data-batch-conflict-btn>④ 发送至云端核对跨文件冲突</button>
 </div>
 <div data-batch-conflict-result></div>
@@ -50,6 +53,7 @@ const manifest = element.querySelector('[data-batch-manifest]');
 const links = element.querySelector('[data-batch-links]');
 const conflictBar = element.querySelector('[data-batch-conflict-bar]');
 const conflictStance = element.querySelector('[data-batch-conflict-stance]');
+const conflictConfirm = element.querySelector('[data-batch-conflict-confirm]');
 const conflictBtn = element.querySelector('[data-batch-conflict-btn]');
 const conflictResult = element.querySelector('[data-batch-conflict-result]');
 const download = element.querySelector('[data-batch-download]');
@@ -64,10 +68,16 @@ function reset() {
   if (exportZipBtn) { exportZipBtn.hidden = true; exportZipBtn.disabled = false; }
   manifest.replaceChildren(); links.replaceChildren(); conflictResult.replaceChildren();
   conflictBar.hidden = true; conflictBtn.disabled = false;
+  if (conflictConfirm) conflictConfirm.checked = false;
   download.hidden = true; download.removeAttribute('href'); reportBox.hidden = true;
   status.textContent = '文件已选择，请先读取清单并核对角色。';
 }
 input.addEventListener('change', reset);
+if (conflictStance) {
+  conflictStance.addEventListener('change', () => {
+    if (conflictConfirm) conflictConfirm.checked = false;
+  });
+}
 function cell(row, value, head = false) {
   const td = document.createElement(head ? 'th' : 'td'); td.textContent = String(value ?? '—'); row.append(td); return td;
 }
@@ -198,6 +208,7 @@ async function send(inspectOnly) {
   inspect.disabled=true; start.disabled=true; input.disabled=true;
   if (exportZipBtn) exportZipBtn.hidden = true;
   conflictBar.hidden = true; conflictResult.replaceChildren(); lastConflictData = null;
+  if (conflictConfirm) conflictConfirm.checked = false;
   status.textContent=inspectOnly ? '正在核实件数、页数和角色；尚未开始审查…' : '正在逐件离线审查；个别失败会保留原因，不调用OCR…';
   try {
     const response = await fetch('/api/review/batch',{method:'POST',body:form,credentials:'same-origin'});
@@ -230,6 +241,11 @@ async function send(inspectOnly) {
 }
 async function runCrossAnalysis() {
   if (lastCompleted.length < 2) return;
+  if (!conflictConfirm || !conflictConfirm.checked) {
+    renderConflictResult({ status: 'error', message: '请先勾选确认本次发送范围，再发送至云端核对跨文件冲突。' });
+    return;
+  }
+  conflictConfirm.checked = false;
   conflictBtn.disabled = true;
   conflictResult.replaceChildren(el('p', 'od-conflict-loading', '正在调用大模型核对主合同、补充协议与附件的关键条款一致性…'));
   const rolesById = Object.create(null);
@@ -243,6 +259,7 @@ async function runCrossAnalysis() {
         review_ids: lastCompleted.map(item => item.review_id),
         roles: rolesById,
         stance: conflictStance ? conflictStance.value : 'neutral',
+        confirmed_cloud: true,
       }),
     });
     const data = await resp.json();

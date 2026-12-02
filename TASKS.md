@@ -84,7 +84,15 @@
 >
 > W94–W97（Codex 起步主实施 + Antigravity 接续独立审查修补与终验收口）：①W94 打通履约来源 `source_evidence` 字符偏移定位回跳与 `.ics` `SEQUENCE`/非 `open` 去闹钟及归档通知只读保留；②W95 补齐矩阵币种/税率/计费周期/OCR 待核、法规快查来源/版本日期/现行优先排序与非现行引用警示、以及 `preview_docx_rewrites()` 与 `.docx` 导出统一计划（不误改重复/表格/多改写/未定位段落）；③补齐 W91–W93 独立审查 6 项缺陷（`/api/health` 与独立路由统一默认 `rule_based`、有条件签署待办/已完成状态追踪、归档合同标签归属与表单空 token 409 拦截、对比 DOCX/HTML `risk_needs_review`/`alignment_needs_review`/`warnings` 一致、上传页清空双下拉退出修订及归档对比回看），新增 `tests/test_w94_w97_audit_fixes.py`；④W96 完成独占 MySQL 9.5.0 + Edge `159.0.4402.13` + 本机 OCR（4 份 14 页全通）及 Path B（OCR 禁用 422、混合矩阵待核、确认补充协议 DOCX、归档标签备份恢复、非法/过期 token、并发读、`1024×768` 暗色零溢出与 Tab 焦点可达、断库降级与重启恢复）；⑤W97 复现 W85 15 组与冻结 W28/W30 独立检索评测（按 D-11 因独立集空返回偏高暂保持默认 `calibrate=False`），`T-03`/`T-04` 真人基准诚实留 `null`；最终全量组合回归 **`1730 passed / 305 subtests / 0 failed`**（`932.99s`），`w22_rule_gate` (`strict_admission PASS`, rc=0) 与 `w13_verify_numbers` (`matches=41 / mismatches=0 / withdrawn=2`, rc=0) 全部通过。[W94–W97 报告](docs/reports/W94_W97_report.md) · [W96 收据](docs/reports/evidence/W96/verification.json) · [W97 收据](docs/reports/evidence/W97/verification.json)
 
+>
+> W99（Codex 主负责，接续 T-09，已交用户验收）：七个云端生成接口逐次验证布尔确认。批量页面在 Edge 实测确认后仅发送一次，变更立场后须重新确认。Word 的唯一原文定位与预览一致，歧义、未定位和补充建议进入文末待核区。组合回归 `1735 passed / 305 subtests / 0 failed`，规则及数字门禁退出 0。[W99 报告](docs/reports/W99_report.md)
+
+>
+> W100（Codex 主负责，接续 T-09，本机独立副本验收通过）：修复快捷启动器无法识别 `rule_based` 的超时问题。空库迁移、23,160 条法规索引从零构建、原生 OCR、两种公开合同的审查复核与归档、重启后 Word 和原页回查均通过。组合回归 `1736 passed / 305 subtests / 0 failed`，规则及数字门禁退出 0。全新依赖安装与异机复验待验。[W100 报告](docs/reports/W100_report.md)
+
 ---
+
+> W102（Codex 主负责，T-09 软件交付复验，Review）：已封存 W100 Windows 软件包，168 个包内文件和 124 个运行源码指纹通过。实际 ZIP 解压后的 14 项启动回归、空库与索引初始化、两份公开合同审查、归档及重启回查通过。组合回归 `1741 passed / 305 subtests / 0 failed`，规则和数字门禁退出 0。干净 Windows 异机首次安装待验。[W102 报告](docs/reports/W102_report.md) · [实际 ZIP 收据](docs/reports/evidence/W102/zip_acceptance/verification.json)
 
 ## 2. 状态取值
 

@@ -292,6 +292,7 @@ def run_w85_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 p_neg.goto(f"/ui/05-report/?review_id={rid}&tab=negotiation", wait_until="domcontentloaded")
                 _wait_for_page_stable(p_neg, ("#neg-stance", "#neg-tone", "#neg-counterparty", "#neg-generate-btn"))
                 p_neg.locator("#neg-counterparty textarea, #neg-counterparty input").first.fill("云桥软件法务与商务团队")
+                p_neg.locator("#neg-cloud-confirm input").check()
                 p_neg.locator("#neg-generate-btn").click()
                 p_neg.locator("#neg-result .od-neg-panel:not(.is-disabled):not(.is-error)").first.wait_for(
                     state="visible", timeout=120_000
@@ -304,7 +305,7 @@ def run_w85_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 docx_dl = owner_ctx.request.get(f"/api/review/{rid}/negotiation-letter.docx", timeout=20_000)
                 peer_post_404 = peer_ctx.request.post(
                     f"/api/review/{rid}/negotiation-letter",
-                    data="{}",
+                    data=json.dumps({"confirmed_cloud": True}),
                     headers={"Content-Type": "application/json"},
                 )
                 peer_md_404 = peer_ctx.request.get(f"/api/review/{rid}/negotiation-letter.md")

@@ -138,9 +138,9 @@ def build_human_review_page(facade, store=None):
             outputs=[left,right,proposal,predicted,reviewer,role,decision,gold,note,confirmed,revision,status,progress]
             queue_inputs = [batch, selection, batches, selected]
             queue_outputs = [selected, batch_progress, download]
-            page.load(load_record,selected,outputs,api_name=False)
-            page.load(update_queue,queue_inputs,queue_outputs,api_name=False)
-            selected.change(load_record,selected,outputs,api_name=False)
+            page.load(load_record,selected,outputs,queue=False,api_name=False)
+            page.load(update_queue,queue_inputs,queue_outputs,queue=False,api_name=False)
+            selected.change(load_record,selected,outputs,queue=False,api_name=False)
             refresh.click(load_record,selected,outputs,api_name=False)
             gr.on([batch.input, selection.input], update_queue, queue_inputs, queue_outputs, api_name=False)
             add_batch.click(import_batch, [batch_file, batches], [batches, batch, import_notice], api_name=False).success(

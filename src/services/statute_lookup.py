@@ -195,9 +195,17 @@ def render_statute_lookup_html(payload: dict[str, Any]) -> str:
     items = payload.get("items") or []
     scanned = int(payload.get("total_scanned") or 0)
     if not q and not lf:
-        return f'<div class="od-action-empty">本地已载入 {scanned} 条只读法规条目；请输入关键词（如“违约金”“格式条款”“不可抗力”）即时检索。</div>'
+        return (
+            '<div class="od-statute-results" data-testid="report-statute-results">'
+            f'<div class="od-action-empty">本地已载入 {scanned} 条只读法规条目；请输入关键词（如“违约金”“格式条款”“不可抗力”）即时检索。</div>'
+            "</div>"
+        )
     if not items:
-        return f'<div class="od-action-empty">在 {scanned} 条本地法规中未匹配到“{html.escape(q or lf)}”。</div>'
+        return (
+            '<div class="od-statute-results" data-testid="report-statute-results">'
+            f'<div class="od-action-empty">在 {scanned} 条本地法规中未匹配到“{html.escape(q or lf)}”。</div>'
+            "</div>"
+        )
 
     cards = []
     for row in items:

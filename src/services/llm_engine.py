@@ -109,6 +109,7 @@ class LLMRuntimeConfig:
     temperature: float = 0.1
     max_calls_per_review: int = 4
     max_retries: int = 1
+    thinking: str = ""
 
     @classmethod
     def from_environment(cls, env: Mapping[str, str] | None = None) -> "LLMRuntimeConfig":
@@ -154,6 +155,8 @@ class LLMRuntimeConfig:
             4,
             minimum=1,
         )
+        raw_thinking = str(source.get("CONTRACT_REVIEW_AGENT_LLM_THINKING") or "").strip().lower()
+        thinking = raw_thinking if raw_thinking in {"disabled", "enabled"} else ""
         return cls(
             enabled=enabled,
             provider=provider,
@@ -165,6 +168,7 @@ class LLMRuntimeConfig:
             temperature=temperature,
             max_calls_per_review=max_calls_per_review,
             max_retries=max_retries,
+            thinking=thinking,
         )
 
 
@@ -342,6 +346,12 @@ class LLMJsonClient:
         }
         if self.config.provider in {"deepseek", "qwen"}:
             request_body["response_format"] = {"type": "json_object"}
+        if self.config.provider == "deepseek":
+            if self.config.thinking in {"disabled", "enabled"}:
+                request_body["thinking"] = {"type": self.config.thinking}
+            elif "flash" in self.config.model.lower():
+                # DeepSeek-V4.1-Flash 默认思考模式会占用 completion_tokens 导致 JSON 截断，结构化输出默认关闭思考
+                request_body["thinking"] = {"type": "disabled"}
 
         headers = {
             "Authorization": f"Bearer {api_key}",

@@ -293,6 +293,7 @@ def run_w84_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                         break
                     time.sleep(0.3)
                 p_dr.locator("#draft-blank-fills textarea").fill("交付地点=上海市浦东新区张江路88号\n合同总价=500000")
+                p_dr.locator("#draft-cloud-confirm input").check()
                 p_dr.locator("#draft-generate-btn").click()
                 p_dr.locator("#draft-result .od-draft-card").first.wait_for(
                     state="visible", timeout=120_000
@@ -304,7 +305,7 @@ def run_w84_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 time.sleep(0.5)
 
                 json_headers = {"Content-Type": "application/json"}
-                peer_draft_404 = peer_ctx.request.post(f"/api/review/{rid}/draft-missing", data="{}", headers=json_headers)
+                peer_draft_404 = peer_ctx.request.post(f"/api/review/{rid}/draft-missing", data=json.dumps({"confirmed_cloud": True}), headers=json_headers)
                 peer_docx_404 = peer_ctx.request.post(f"/api/review/{rid}/export-completed.docx", data="{}", headers=json_headers)
                 api_docx = owner_ctx.request.post(
                     f"/api/review/{rid}/export-completed.docx",
@@ -354,6 +355,7 @@ def run_w84_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 p_ana.on("pageerror", lambda e: ana_p_errs.append(str(e)))
                 p_ana.goto("/ui/07-analytics/", wait_until="domcontentloaded")
                 _wait_for_page_stable(p_ana, ("#analytics-chart-1", "#analytics-brief-generate", "#analytics-brief-result"))
+                p_ana.locator("#analytics-brief-cloud-confirm input").check()
                 p_ana.locator("#analytics-brief-generate").click()
                 p_ana.locator("#analytics-brief-result .od-brief-panel:not(.is-disabled):not(.is-error)").first.wait_for(
                     state="visible", timeout=120_000

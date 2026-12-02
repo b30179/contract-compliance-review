@@ -1,0 +1,297 @@
+{
+  "task": "W102-deepseek-flash-live-e2e",
+  "timestamp_utc": "2026-12-02T06:18:16.500633+00:00",
+  "configured_provider": "deepseek",
+  "configured_model": "deepseek-flash",
+  "formal_db_connections": 0,
+  "dotenv_modified": false,
+  "real_repo_laws_modified": false,
+  "checks": {
+    "01_main_multi_agent_review": {
+      "passed": true,
+      "elapsed_seconds": 22.39,
+      "llm_status": "success",
+      "model": "deepseek-flash",
+      "successful_calls": 3,
+      "external_requests": 3,
+      "provider_response_calls": 3,
+      "usage": {
+        "prompt_tokens": 7956,
+        "completion_tokens": 3289,
+        "total_tokens": 11245
+      },
+      "semantic_findings_count": 5,
+      "rewrites_count": 5,
+      "guardrail_audit": {
+        "total_raw_items": 10,
+        "verified_items": 10,
+        "rejected_count": 0,
+        "stripped_citations_count": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0,
+        "rejected_items": [],
+        "stripped_citations": []
+      },
+      "agent_details": {
+        "llm_semantic_risk": {
+          "status": "success",
+          "model": "deepseek-flash",
+          "elapsed_seconds": 12.745918,
+          "usage": {
+            "prompt_tokens": 2338,
+            "completion_tokens": 993,
+            "total_tokens": 3331
+          }
+        },
+        "llm_stance_redline": {
+          "status": "success",
+          "model": "deepseek-flash",
+          "elapsed_seconds": 8.593262,
+          "usage": {
+            "prompt_tokens": 2486,
+            "completion_tokens": 1186,
+            "total_tokens": 3672
+          }
+        },
+        "llm_critic_judge": {
+          "status": "success",
+          "model": "deepseek-flash",
+          "elapsed_seconds": 8.424109,
+          "usage": {
+            "prompt_tokens": 3132,
+            "completion_tokens": 1110,
+            "total_tokens": 4242
+          }
+        },
+        "rag_evidence_guardrail": {
+          "status": "success",
+          "model": null,
+          "elapsed_seconds": null,
+          "usage": null
+        }
+      },
+      "report_docx_valid": true,
+      "report_docx_comments": 18,
+      "revised_docx_valid": true
+    },
+    "02_contract_qa_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 12.031,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1370,
+        "completion_tokens": 988,
+        "total_tokens": 2358
+      },
+      "answer_chars": 241,
+      "guardrail_audit": {
+        "total_raw_citations": 2,
+        "verified_citations": 2,
+        "rejected_citations": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0
+      }
+    },
+    "03_clause_draft_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 13.312,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 949,
+        "completion_tokens": 1424,
+        "total_tokens": 2373
+      },
+      "drafted_count": 5,
+      "completed_docx_valid": true
+    },
+    "04_negotiation_letter_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 10.36,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 2378,
+        "completion_tokens": 1243,
+        "total_tokens": 3621
+      },
+      "email_chars": 1886,
+      "guardrail_audit": null,
+      "md_ok": true,
+      "docx_ok": true
+    },
+    "05_version_diff_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 15.031,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1379,
+        "completion_tokens": 1423,
+        "total_tokens": 2802
+      },
+      "verdict_chars": 151,
+      "guardrail_audit": {
+        "total_raw_items": 11,
+        "verified_items": 11,
+        "rejected_count": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0
+      }
+    },
+    "06_portfolio_brief_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 7.0,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 679,
+        "completion_tokens": 857,
+        "total_tokens": 1536
+      },
+      "html_ok": true,
+      "docx_ok": true
+    },
+    "07_batch_cross_conflict_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 8.766,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1085,
+        "completion_tokens": 1327,
+        "total_tokens": 2412
+      },
+      "conflicts_count": 4,
+      "guardrail_audit": {
+        "total_raw_conflicts": 5,
+        "verified_conflicts": 4,
+        "rejected_count": 1,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 0.8
+      }
+    },
+    "08_obligation_extract_llm": {
+      "passed": true,
+      "http_status": 200,
+      "elapsed_seconds": 5.625,
+      "status": "success",
+      "model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 803,
+        "completion_tokens": 1077,
+        "total_tokens": 1880
+      },
+      "items_count": 8,
+      "guardrail_audit": {
+        "total_raw_items": 8,
+        "verified_items": 8,
+        "rejected_count": 0,
+        "cleared_invalid_or_ocr_dates": 0,
+        "softened_overreaches_count": 0,
+        "grounding_pass_rate": 1.0,
+        "ocr_date_locked": false
+      }
+    },
+    "09_online_law_sync": {
+      "check_http_status": 200,
+      "check_status": "checked",
+      "check_message": "检测到权威上游最新法规快照（提交 cb6adb1241b6，日期 2026-10-04T03:43:51Z）：「china-law-mcp v0.1.0：中国法律条文 MCP 服务器」。可点击「在线法规更新/同步工具」执行增量更新。",
+      "upstream": {
+        "repo": "thu-lawyer/china-law-mcp",
+        "commit_sha": "cb6adb1241b6",
+        "commit_sha_full": "cb6adb1241b61471cb37cb899b5c97d6f2051a0b",
+        "commit_date": "2026-10-04T03:43:51Z",
+        "commit_message": "china-law-mcp v0.1.0：中国法律条文 MCP 服务器",
+        "html_url": "https://github.com/THUboran/china-law-mcp/commit/cb6adb1241b61471cb37cb899b5c97d6f2051a0b"
+      },
+      "run_status": "updated",
+      "run_diff": {
+        "added_articles": 25976,
+        "updated_articles": 0,
+        "removed_articles": 0,
+        "changed_laws": [
+          {
+            "law_title": "中华人民共和国耕地保护和质量提升法",
+            "effective_date": "2027-01-01"
+          },
+          {
+            "law_title": "中华人民共和国医疗保障法",
+            "effective_date": "2027-01-01"
+          },
+          {
+            "law_title": "中华人民共和国生态环境法典",
+            "effective_date": "2026-08-15"
+          },
+          {
+            "law_title": "中华人民共和国社会救助法",
+            "effective_date": "2026-07-01"
+          },
+          {
+            "law_title": "中华人民共和国民族团结进步促进法",
+            "effective_date": "2026-07-01"
+          },
+          {
+            "law_title": "中华人民共和国危险化学品安全法",
+            "effective_date": "2026-05-01"
+          },
+          {
+            "law_title": "中华人民共和国国家发展规划法",
+            "effective_date": "2026-03-12"
+          },
+          {
+            "law_title": "中华人民共和国原子能法",
+            "effective_date": "2026-01-15"
+          },
+          {
+            "law_title": "全国人民代表大会常务委员会关于修改《中华人民共和国网络安全法》的决定",
+            "effective_date": "2026-01-01"
+          },
+          {
+            "law_title": "全国人民代表大会常务委员会关于修改《中华人民共和国村民委员会组织法》的决定",
+            "effective_date": "2026-01-01"
+          },
+          {
+            "law_title": "中华人民共和国治安管理处罚法",
+            "effective_date": "2026-01-01"
+          },
+          {
+            "law_title": "中华人民共和国增值税法",
+            "effective_date": "2026-01-01"
+          },
+          {
+            "law_title": "中华人民共和国城市居民委员会组织法",
+            "effective_date": "2026-01-01"
+          },
+          {
+            "law_title": "中华人民共和国国家通用语言文字法",
+            "effective_date": "2026-01-01"
+          },
+          {
+            "law_title": "中华人民共和国国家公园法",
+            "effective_date": "2026-01-01"
+          }
+        ]
+      },
+      "run_local_summary": {
+        "total_records": 26196,
+        "distinct_laws": 367,
+        "current_effective_records": 23490,
+        "eligible_today_records": 23160,
+        "latest_effective_date": "2027-01-01"
+      },
+      "elapsed_seconds": 12.14
+    }
+  },
+  "all_passed": true,
+  "scratch_removed": true,
+  "llm_passed_count": 8,
+  "llm_total_count": 8
+}

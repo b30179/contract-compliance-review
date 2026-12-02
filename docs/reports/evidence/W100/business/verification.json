@@ -1,0 +1,269 @@
+{
+  "status": "passed",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "一键启动.cmd",
+    "--timeout",
+    "330"
+  ],
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "snapshot": {
+    "head": "8a80b99fc0e3588571d864f78a22214a17048aa5",
+    "selected_files": 383,
+    "law_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "manifest": "snapshot.json"
+  },
+  "dependencies": {
+    "preparation": "复用本机已安装的依赖到新隔离 venv",
+    "offline_pip_check": true,
+    "stdout": "No broken requirements found."
+  },
+  "public_inputs": {
+    "text_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+    "scan_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e"
+  },
+  "initialize": {
+    "command": [
+      "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+      "--no-defaults",
+      "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+      "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w100-clean-1u_tl19q\\codex-w62-overnight-w100\\mysql-data",
+      "--initialize-insecure",
+      "--console",
+      "--skip-log-bin",
+      "--innodb-flush-log-at-trx-commit=2",
+      "--sync-binlog=0",
+      "--innodb-doublewrite=OFF"
+    ],
+    "exit_code": 0,
+    "seconds": 5.06
+  },
+  "mysql": {
+    "pid": 33480,
+    "port": 6644,
+    "version": "9.5.0",
+    "empty_before_migration": true
+  },
+  "database_prepare": {
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w100-clean-1u_tl19q\\workspace\\.runtime\\venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/prepare_database.py"
+    ],
+    "exit_code": 0,
+    "schema_versions": [
+      1,
+      2,
+      4
+    ]
+  },
+  "missing_ocr": {
+    "exit_code": 1,
+    "clear_message": true
+  },
+  "edge_version": "159.0.4402.13",
+  "first_launch": {
+    "index_progress": [
+      {
+        "elapsed_seconds": 30.48,
+        "status": "preparing",
+        "index_sqlite_bytes": 0,
+        "database": "ready",
+        "worker": {
+          "phase": "loading_native_libraries",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 76.19,
+        "status": "preparing",
+        "index_sqlite_bytes": 71049216,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 121.89,
+        "status": "preparing",
+        "index_sqlite_bytes": 147931136,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 167.45,
+        "status": "preparing",
+        "index_sqlite_bytes": 210767872,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 176.58,
+        "status": "ready",
+        "index_sqlite_bytes": 217575424,
+        "database": "ready",
+        "worker": {
+          "phase": "ready",
+          "status": "ready",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      }
+    ],
+    "ready_seconds": 176.61,
+    "index_count": 23160,
+    "build_mode": "fresh",
+    "dashboard_address_captured": true,
+    "port_closed": true
+  },
+  "ocr": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 14.953000000001339
+    },
+    "init_seconds": {
+      "structure": 26.843000000000757,
+      "rapid": 1.2810000000026776,
+      "table": 14.953000000001339
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 27.07800000000134,
+    "process_start_to_full_ready_seconds": 42.03100000000268,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "flows": {
+    "text": {
+      "review_id": "50cae592-aed0-4d5a-9489-2bf1c7c09052",
+      "contract_id": "e2869ff1-4bb2-441d-9a0c-23047ab15b3b",
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "seconds": 5.86,
+      "findings": 13,
+      "finding_id": 1,
+      "human_review_saved": true,
+      "word": {
+        "http": 200,
+        "bytes": 44545,
+        "body_text_sha256": "d3747b31a76c9ebb0d3fad3b66683f1f08c9ec2ee38d2ecfec2ede829f36a289"
+      },
+      "cloud_unconfigured": "disabled",
+      "archived": true,
+      "history_and_word_after_restart": true
+    },
+    "scan": {
+      "review_id": "2e7ef852-bdda-4b49-815d-5ef70515bc88",
+      "contract_id": "3429505f-d575-48e0-a27e-25d1c05fa315",
+      "input_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+      "seconds": 67.83,
+      "findings": 21,
+      "finding_id": 14,
+      "human_review_saved": true,
+      "word": {
+        "http": 200,
+        "bytes": 41496,
+        "body_text_sha256": "dfe37887d8f44bdbf186561951d2cc883d40f7fb8567f0433cc9872f3b45560f"
+      },
+      "ocr_engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "page2_sha256": "79f92b75d5f3612ff71886563462a1b41baf4666230e86d1a2bb07772125e438",
+      "archived": true,
+      "original_page_and_scope_after_restart": true,
+      "history_and_word_after_restart": true
+    },
+    "page_errors": []
+  },
+  "mysql_restart": {
+    "pid": 39268,
+    "port": 6644,
+    "version": "9.5.0"
+  },
+  "second_launch": {
+    "index_progress": [
+      {
+        "elapsed_seconds": 33.52,
+        "status": "preparing",
+        "index_sqlite_bytes": 217575424,
+        "database": "ready",
+        "worker": {
+          "phase": "loading_native_libraries",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 46.38,
+        "status": "ready",
+        "index_sqlite_bytes": 217575424,
+        "database": "ready",
+        "worker": {
+          "phase": "ready",
+          "status": "ready",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      }
+    ],
+    "ready_seconds": 46.39,
+    "index_count": 23160,
+    "build_mode": "reused",
+    "dashboard_address_captured": true,
+    "port_closed": true
+  },
+  "isolated_database_port_closed": true,
+  "scratch_removed": true
+}

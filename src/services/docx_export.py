@@ -396,13 +396,8 @@ def _collect_comments(
             r_lines.append(f"改写理由：{rationale}")
         r_lines.append(f"【退让底线】{compromise or '暂未提供，请结合商业底线人工确认。'}")
 
-        target = excerpt
-        if not target and isinstance(c_idx, int) and not isinstance(c_idx, bool):
-            target = clause_text_by_idx.get(c_idx, "")
-        if not target:
-            target = target_label
         comments.append({
-            "target_text": target,
+            "rewrite": rw,
             "author": "立场改写Agent（已过原文护栏）",
             "text": "\n".join(r_lines),
         })
@@ -774,6 +769,7 @@ def _inject_comments_into_docx(
     docx_bytes: bytes,
     comments: list[dict[str, Any]],
     *,
+    result: dict[str, Any],
     appendix_rows: list[tuple[str, str, str]] | None = None,
 ) -> bytes:
     """将批注与可选谈判对照表安全注入合法 .docx ZIP 包并补全 OOXML 声明与关系。"""
@@ -794,6 +790,11 @@ def _inject_comments_into_docx(
         _compact("".join(t.text or "" for t in p.iter(_w("t"))))
         for p in paragraphs
     ]
+    # 在批注标记改变 Word 段落结构前，沿用预览与二稿的定位结果。
+    rewrites = [spec["rewrite"] for spec in comments if "rewrite" in spec]
+    placements = {row["_rewrite_index"]: (paragraph, outcome)
+                  for row, paragraph, outcome, _ in _rewrite_plan(result, body, rewrites)} if rewrites else {}
+    pending_rewrites = []
 
     existing_ids: list[int] = []
     comments_root: ET.Element
@@ -812,8 +813,18 @@ def _inject_comments_into_docx(
     for spec in comments:
         cid = str(next_id)
         next_id += 1
-        p_idx = _match_paragraph(paragraphs, para_texts, spec["target_text"])
-        target_p = paragraphs[p_idx]
+        comment_text = spec["text"]
+        if "rewrite" in spec:
+            rewrite = spec["rewrite"]
+            target_p, outcome = placements[rewrite["_rewrite_index"]]
+            if target_p is None:
+                label = rewrite.get("target_label") or "立场改写建议"
+                target_p = ET.Element(_w("p"))
+                _replace_paragraph_text(target_p, f"{label}（{outcome}）")
+                pending_rewrites.append(target_p)
+                comment_text = f"{comment_text}\n定位结果：{outcome}，请人工核对。"
+        else:
+            target_p = paragraphs[_match_paragraph(paragraphs, para_texts, spec["target_text"])]
 
         # Insert commentRangeStart right after w:pPr (if present) or at index 0
         insert_pos = 1 if (len(target_p) > 0 and target_p[0].tag == _w("pPr")) else 0
@@ -834,11 +845,16 @@ def _inject_comments_into_docx(
                 _w("initials"): "CR",
             },
         )
-        for line in _clean_xml_text(spec["text"]).splitlines() or [""]:
+        for line in _clean_xml_text(comment_text).splitlines() or [""]:
             cp = ET.SubElement(c_elem, _w("p"))
             cr = ET.SubElement(cp, _w("r"))
             ct = ET.SubElement(cr, _w("t"), {f"{{{_XML_NS}}}space": "preserve"})
             ct.text = line
+
+    if pending_rewrites:
+        heading = ET.Element(_w("p"))
+        _replace_paragraph_text(heading, "待人工核对的改写建议")
+        _append_before_sect_pr(body, [heading, *pending_rewrites])
 
     if appendix_rows is not None:
         appendix_elements = _build_revision_appendix_elements(appendix_rows)
@@ -981,16 +997,7 @@ def build_annotated_docx(
     rewrite_overrides: dict[int, str] | dict[str, str] | None = None,
 ) -> bytes:
     """为审查结果构建带原生 Word 批注（Comments）及可选谈判修改对照表的 .docx 字节流。"""
-    base_bytes = source_docx_bytes
-    if base_bytes is not None:
-        try:
-            with zipfile.ZipFile(BytesIO(base_bytes), "r") as zf:
-                if "word/document.xml" not in zf.namelist():
-                    base_bytes = None
-        except Exception:
-            base_bytes = None
-    if base_bytes is None:
-        base_bytes = _fallback_docx_bytes(result)
+    base_bytes = _revised_base_bytes(result, source_docx_bytes)
     comments = _collect_comments(
         result,
         finding_reviews=finding_reviews,
@@ -1007,7 +1014,7 @@ def build_annotated_docx(
         if include_revision_appendix
         else None
     )
-    return _inject_comments_into_docx(base_bytes, comments, appendix_rows=appendix_rows)
+    return _inject_comments_into_docx(base_bytes, comments, result=result, appendix_rows=appendix_rows)
 
 
 def build_revised_docx(

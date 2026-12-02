@@ -71,7 +71,7 @@ def project_available(url: str) -> bool:
     try:
         with opener.open(Request(url + "/api/health"), timeout=1) as response:
             health = json.loads(response.read(65536))
-        if not (isinstance(health, dict) and health.get("mode") == "auto"
+        if not (isinstance(health, dict) and health.get("mode") in ("rule_based", "auto")
                 and health.get("status") in {"ready", "preparing", "failed"}
                 and isinstance(health.get("database"), dict)
                 and isinstance(health.get("scheduler"), dict)):

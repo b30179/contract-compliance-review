@@ -1,0 +1,12 @@
+正在准备独立源码和本机依赖的副本。
+空库迁移完成，缺 OCR 模型检查：{'exit_code': 1, 'clear_message': True}
+{"elapsed_seconds": 30.48, "status": "preparing", "index_sqlite_bytes": 0, "database": "ready", "worker": {"phase": "loading_native_libraries", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 76.19, "status": "preparing", "index_sqlite_bytes": 71049216, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 121.89, "status": "preparing", "index_sqlite_bytes": 147931136, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 167.45, "status": "preparing", "index_sqlite_bytes": 210767872, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 176.58, "status": "ready", "index_sqlite_bytes": 217575424, "database": "ready", "worker": {"phase": "ready", "status": "ready", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+text 审查、复核、Word 和归档通过
+scan 审查、复核、Word 和归档通过
+隔离应用与数据库已重启，正在回查归档。
+{"elapsed_seconds": 33.52, "status": "preparing", "index_sqlite_bytes": 217575424, "database": "ready", "worker": {"phase": "loading_native_libraries", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 46.38, "status": "ready", "index_sqlite_bytes": 217575424, "database": "ready", "worker": {"phase": "ready", "status": "ready", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}

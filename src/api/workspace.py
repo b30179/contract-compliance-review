@@ -28,6 +28,12 @@ REMINDER_PARTIAL_RETRY_SECONDS = 60
 REMINDER_PARTIAL_MAX_RETRY_SECONDS = 600
 
 
+def _confirmed_cloud_payload(payload: dict | None) -> dict:
+    if payload is None or payload.get("confirmed_cloud") is not True:
+        raise StoreError(422, "cloud_confirmation_required", "请确认本次发送至云模型的数据范围后再提交。")
+    return payload
+
+
 def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=True, human_review_store=None,
                          citation_map_path=None, direction_service=None):
     from src.api.app import UploadBodyLimit
@@ -552,7 +558,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.counterparty_profiles(request, query=query, start_date=start_date, end_date=end_date)
 
     @app.post("/api/analytics/executive-brief")
-    def generate_executive_brief_api(request: Request):
+    def generate_executive_brief_api(request: Request, payload: dict | None = None):
+        _confirmed_cloud_payload(payload)
         return facade.generate_executive_brief(request)
 
     @app.get("/api/analytics/executive-brief.html")
@@ -680,7 +687,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.compare(request, left_id=left, right_id=right)
 
     @app.post("/api/compare/llm-analysis")
-    def compare_llm_analysis(request: Request, payload: dict):
+    def compare_llm_analysis(request: Request, payload: dict | None = None):
+        payload = _confirmed_cloud_payload(payload)
         left, right = payload.get("left_id"), payload.get("right_id")
         stance = str(payload.get("stance") or "neutral").strip()
         if not isinstance(left, str) or not isinstance(right, str) or not left.strip() or not right.strip():
@@ -688,9 +696,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         return facade.analyze_comparison_llm(request, left_id=left.strip(), right_id=right.strip(), stance=stance)
 
     @app.post("/api/review/{review_id}/qa")
-    def review_qa(request: Request, review_id: str, payload: dict):
-        if not isinstance(payload, dict):
-            raise StoreError(422, "invalid_qa_question", "请提交有效的 JSON 追问请求。")
+    def review_qa(request: Request, review_id: str, payload: dict | None = None):
+        payload = _confirmed_cloud_payload(payload)
         return facade.ask_review_question(
             request,
             review_id,
@@ -702,9 +709,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.post("/api/review/{review_id}/draft-missing")
     def review_draft_missing(request: Request, review_id: str, payload: dict | None = None):
-        if payload is not None and not isinstance(payload, dict):
-            raise StoreError(422, "invalid_draft_input", "请提交有效的 JSON 条款起草请求。")
-        body = payload or {}
+        body = _confirmed_cloud_payload(payload)
         target_labels = body.get("target_labels")
         if target_labels is not None and not isinstance(target_labels, list):
             raise StoreError(422, "invalid_draft_input", "target_labels 必须是条款名称列表。")
@@ -754,9 +759,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
         )
 
     @app.post("/api/review/batch/cross-analysis")
-    def batch_cross_analysis(request: Request, payload: dict):
-        if not isinstance(payload, dict):
-            raise StoreError(422, "invalid_batch_conflict_input", "请提交有效的 JSON 跨文档分析请求。")
+    def batch_cross_analysis(request: Request, payload: dict | None = None):
+        payload = _confirmed_cloud_payload(payload)
         return facade.analyze_batch_conflicts(
             request,
             payload.get("review_ids"),
@@ -766,7 +770,8 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.post("/api/contracts/{contract_id}/obligations-llm")
     def contract_obligations_llm(request: Request, contract_id: str, payload: dict | None = None):
-        review_id = str((payload or {}).get("review_id") or "").strip() if isinstance(payload, dict) else ""
+        payload = _confirmed_cloud_payload(payload)
+        review_id = str(payload.get("review_id") or "").strip()
         return facade.extract_contract_obligations_llm(request, contract_id, review_id=review_id or None)
 
     def _saved_comparison_with_impact(request: Request, left_id: str, right_id: str):
@@ -823,9 +828,7 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
 
     @app.post("/api/review/{review_id}/negotiation-letter")
     def create_negotiation_letter(request: Request, review_id: str, payload: dict | None = None):
-        if payload is not None and not isinstance(payload, dict):
-            raise StoreError(422, "invalid_negotiation_input", "请提交有效的 JSON 谈判函参数。")
-        body = payload or {}
+        body = _confirmed_cloud_payload(payload)
         selected_rewrites = body.get("selected_rewrites")
         if selected_rewrites is not None and not isinstance(selected_rewrites, list):
             raise StoreError(422, "invalid_negotiation_input", "selected_rewrites 必须是列表。")
@@ -1319,6 +1322,30 @@ def create_workspace_app(service=None, *, database=None, with_ui=True, prepare=T
     @app.get("/api/statutes/search")
     def search_statutes_api(request: Request, q: str = "", law: str = "", limit: int = 20):
         return facade.search_statutes(request, query=q, law_filter=law, limit=limit)
+
+    @app.get("/api/statutes/sync/status")
+    def law_sync_status_api(request: Request):
+        return facade.law_sync_status(request)
+
+    @app.post("/api/statutes/sync/check")
+    async def law_sync_check_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        return facade.check_law_updates(request, confirmed_online=payload.get("confirmed_online") is True)
+
+    @app.post("/api/statutes/sync/run")
+    async def law_sync_run_api(request: Request):
+        try:
+            payload = await request.json()
+        except Exception:
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        return facade.sync_online_laws(request, confirmed_online=payload.get("confirmed_online") is True)
 
     @app.get("/api/workspace/config-backup.zip")
     def export_workspace_config_backup_api(request: Request):

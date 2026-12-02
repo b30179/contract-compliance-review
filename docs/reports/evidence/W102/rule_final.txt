@@ -1,0 +1,48 @@
+mode w27 corpus_sha256 2dea97499b47956ab76ebf3244f4d5d0c0a259ef0375b2bccdd82da9ee1b5611
+thresholds {'max_in_scope_misses': 0, 'max_false_positives': 0, 'min_new_controls': 16, 'min_strict_samples': 7}
+RS-01 declared_out_of_scope FN -
+RS-02 declared_out_of_scope FN -
+RS-03 in_scope TP R-ABSOLUTE-EXEMPTION
+RS-04 in_scope TP R-ABSOLUTE-EXEMPTION
+RS-06 corpus_defect FN -
+RS-07 in_scope TP R-ABSOLUTE-EXEMPTION
+RS-09 in_scope TP R-ABSOLUTE-EXEMPTION
+RS-10 corpus_defect FN -
+RS-11 declared_out_of_scope FN -
+RS-12 in_scope TP R-UNILATERAL-DISCRETION
+RS-13 declared_out_of_scope FN -
+RS-14 declared_out_of_scope FN -
+RS-15 declared_out_of_scope FN -
+RS-06R in_scope TP R-ABSOLUTE-EXEMPTION
+CT-01 control TN -
+CT-02 control TN -
+CT-03 control TN -
+CT-04 control TN -
+CT-05 control TN -
+CT-06 control TN -
+W22-I01 control TN -
+W22-I02 control TN -
+W22-I03 control TN -
+W22-I04 control TN -
+W22-I05 control TN -
+W22-I06 control TN -
+W22-I07 control TN -
+W22-C01 control TN -
+W22-C03 control TN -
+W22-C05 control TN -
+W22-C06 control TN -
+W22-C07 control TN -
+W22-C08 control TN -
+W22-C09 control TN -
+W22-C10 control TN -
+W22-I10 control TN -
+W22-I11 control TN -
+CT-W27-01 control TN -
+in_scope hits=6 misses=0 samples=6
+in_scope_legacy hits=5 misses=2 samples=7
+strict hits=6 samples=8 baseline {'hits': 5, 'samples': 7} (兜底，非安全机制)
+corpus_defect (记录, owner=null, status=pending, recall_measured=false) RS-06 RS-10
+out_of_scope_misses (记录) RS-01 RS-02 RS-11 RS-13 RS-14 RS-15
+controls FP=0 TN=24 new_controls=18
+input_violations -
+strict_admission PASS

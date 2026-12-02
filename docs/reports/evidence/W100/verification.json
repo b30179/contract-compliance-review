@@ -1,0 +1,167 @@
+{
+  "status": "failed",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "一键启动.cmd",
+    "--timeout",
+    "330"
+  ],
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "snapshot": {
+    "head": "8a80b99fc0e3588571d864f78a22214a17048aa5",
+    "selected_files": 383,
+    "law_sha256": "2c4dd286ceddace1c79bc3c7660f3b4e4b674cedc719ad333b92cf7e37c465bc",
+    "manifest": "snapshot.json"
+  },
+  "dependencies": {
+    "preparation": "复用本机已安装的依赖到新隔离 venv",
+    "offline_pip_check": true,
+    "stdout": "No broken requirements found."
+  },
+  "public_inputs": {
+    "text_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+    "scan_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e"
+  },
+  "initialize": {
+    "command": [
+      "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+      "--no-defaults",
+      "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+      "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w100-clean-fg0ga_5e\\codex-w62-overnight-w100\\mysql-data",
+      "--initialize-insecure",
+      "--console",
+      "--skip-log-bin",
+      "--innodb-flush-log-at-trx-commit=2",
+      "--sync-binlog=0",
+      "--innodb-doublewrite=OFF"
+    ],
+    "exit_code": 0,
+    "seconds": 5.55
+  },
+  "mysql": {
+    "pid": 32824,
+    "port": 7307,
+    "version": "9.5.0",
+    "empty_before_migration": true
+  },
+  "database_prepare": {
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\codex-w100-clean-fg0ga_5e\\workspace\\.runtime\\venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/prepare_database.py"
+    ],
+    "exit_code": 0,
+    "schema_versions": [
+      1,
+      2,
+      4
+    ]
+  },
+  "missing_ocr": {
+    "exit_code": 1,
+    "clear_message": true
+  },
+  "edge_version": "159.0.4402.13",
+  "first_launch": {
+    "index_progress": [
+      {
+        "elapsed_seconds": 79.24,
+        "status": "preparing",
+        "index_sqlite_bytes": 0,
+        "database": "ready",
+        "worker": {
+          "phase": "loading_native_libraries",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 125.61,
+        "status": "preparing",
+        "index_sqlite_bytes": 2916352,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 171.81,
+        "status": "preparing",
+        "index_sqlite_bytes": 28274688,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 217.53,
+        "status": "preparing",
+        "index_sqlite_bytes": 39677952,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 263.33,
+        "status": "preparing",
+        "index_sqlite_bytes": 54984704,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 308.89,
+        "status": "preparing",
+        "index_sqlite_bytes": 75456512,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      }
+    ],
+    "port_closed": true
+  },
+  "isolated_database_port_closed": true,
+  "error": "TimeoutError: 索引观测未到 ready，末状态 preparing，启动器退出码 1",
+  "scratch_removed": true
+}

@@ -202,11 +202,11 @@ def run_w82_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
 
                 # 1. API 测试：/api/review/{id}/qa + 跨租户 404 + 空问题 422
                 json_headers = {"Content-Type": "application/json"}
-                bad_qa = owner_ctx.request.post(f"/api/review/{rid_sales}/qa", data=json.dumps({"question": "  "}), headers=json_headers, timeout=20_000)
-                peer_qa = peer_ctx.request.post(f"/api/review/{rid_sales}/qa", data=json.dumps({"question": "能否限定责任上限？"}), headers=json_headers, timeout=20_000)
+                bad_qa = owner_ctx.request.post(f"/api/review/{rid_sales}/qa", data=json.dumps({"question": "  ", "confirmed_cloud": True}), headers=json_headers, timeout=20_000)
+                peer_qa = peer_ctx.request.post(f"/api/review/{rid_sales}/qa", data=json.dumps({"question": "能否限定责任上限？", "confirmed_cloud": True}), headers=json_headers, timeout=20_000)
                 ok_qa = owner_ctx.request.post(
                     f"/api/review/{rid_sales}/qa",
-                    data=json.dumps({"question": "第三条免责条款对我方有何不利，如何加最小兜底限制？", "stance": "party_b"}),
+                    data=json.dumps({"question": "第三条免责条款对我方有何不利，如何加最小兜底限制？", "stance": "party_b", "confirmed_cloud": True}),
                     headers=json_headers,
                     timeout=90_000,
                 )
@@ -237,6 +237,7 @@ def run_w82_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 p_qa.goto(f"/ui/05-report/?review_id={rid_sales}&tab=qa", wait_until="domcontentloaded")
                 _wait_for_page_stable(p_qa, ("#qa-preset-1", "#qa-question", "#qa-submit"))
                 p_qa.locator("#qa-preset-1").click()
+                p_qa.locator("#qa-cloud-confirm input").check()
                 p_qa.locator("#qa-submit").click()
                 p_qa.locator("#qa-result .od-qa-turn:not(.is-disabled):not(.is-error)").first.wait_for(state="visible", timeout=90_000)
                 qa_txt = p_qa.locator("#qa-result").inner_text()
@@ -293,6 +294,7 @@ def run_w82_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 p_up.locator("[data-batch-start]").click()
                 p_up.locator("[data-batch-links] a").first.wait_for(state="visible", timeout=40_000)
                 p_up.locator("[data-batch-conflict-btn]").wait_for(state="visible", timeout=15_000)
+                p_up.locator("[data-batch-conflict-confirm]").check()
                 p_up.locator("[data-batch-conflict-btn]").click()
                 p_up.locator("[data-batch-conflict-result] .od-conflict-panel:not(.is-disabled):not(.is-error)").wait_for(
                     state="visible", timeout=90_000
@@ -310,13 +312,13 @@ def run_w82_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 ]
                 peer_cross = peer_ctx.request.post(
                     "/api/review/batch/cross-analysis",
-                    data=json.dumps({"review_ids": batch_rids}),
+                    data=json.dumps({"review_ids": batch_rids, "confirmed_cloud": True}),
                     headers=json_headers,
                     timeout=20_000,
                 )
                 bad_cross = owner_ctx.request.post(
                     "/api/review/batch/cross-analysis",
-                    data=json.dumps({"review_ids": batch_rids[:1]}),
+                    data=json.dumps({"review_ids": batch_rids[:1], "confirmed_cloud": True}),
                     headers=json_headers,
                     timeout=20_000,
                 )
@@ -355,7 +357,7 @@ def run_w82_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
 
                 peer_ob_llm = peer_ctx.request.post(
                     f"/api/contracts/{primary_cid}/obligations-llm",
-                    data=json.dumps({}),
+                    data=json.dumps({"confirmed_cloud": True}),
                     headers=json_headers,
                     timeout=20_000,
                 )
@@ -373,6 +375,7 @@ def run_w82_acceptance(out_path: Path, screenshot_dir: Path) -> dict:
                 p_ob.locator("li[role='option'], ul.options li, div[role='listbox'] [role='option']").filter(
                     has_text="主合同_设备采购协议"
                 ).first.click()
+                p_ob.locator("#obligation-llm-cloud-confirm input").check()
                 p_ob.locator("#obligation-llm-extract").click()
                 p_ob.locator("#obligation-llm-result .od-ob-llm-panel:not(.is-disabled):not(.is-error)").wait_for(
                     state="visible", timeout=90_000

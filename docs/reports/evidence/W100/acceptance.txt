@@ -1,0 +1,22 @@
+正在准备独立源码和本机依赖的副本。
+空库迁移完成，缺 OCR 模型检查：{'exit_code': 1, 'clear_message': True}
+{"elapsed_seconds": 79.24, "status": "preparing", "index_sqlite_bytes": 0, "database": "ready", "worker": {"phase": "loading_native_libraries", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 125.61, "status": "preparing", "index_sqlite_bytes": 2916352, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 171.81, "status": "preparing", "index_sqlite_bytes": 28274688, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 217.53, "status": "preparing", "index_sqlite_bytes": 39677952, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 263.33, "status": "preparing", "index_sqlite_bytes": 54984704, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+{"elapsed_seconds": 308.89, "status": "preparing", "index_sqlite_bytes": 75456512, "database": "ready", "worker": {"phase": "building_index", "status": "preparing", "resource_controls": {"cpu_affinity_mask": 1, "logical_cpu_limit": 1, "priority": "below_normal"}}}
+Traceback (most recent call last):
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W100\clean_acceptance.py", line 345, in main
+    run(scratch, proof)
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W100\clean_acceptance.py", line 308, in run
+    with launch(project, env, "first-launch", proof["first_launch"]) as url:
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W100\clean_acceptance.py", line 126, in launch
+    health = wait_for_index(project, url, child, started, proof)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ZM\基于多Agent协作的合同合规审查系统\docs\reports\evidence\W64\full_startup_probe.py", line 93, in wait_for_index
+    raise TimeoutError(f"索引观测未到 ready，末状态 {signal}，启动器退出码 {child.poll()}")
+TimeoutError: 索引观测未到 ready，末状态 preparing，启动器退出码 1

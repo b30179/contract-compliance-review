@@ -202,7 +202,10 @@ def main(argv: list[str] | None = None) -> int:
     ocr_available = check_ocr()
     if args.check:
         workspace_status = check_workspace(host, port, jwt_status)
-        return int(workspace_status != 0 or not files_present or not ocr_available)
+        rc = int(workspace_status != 0 or not files_present or not ocr_available)
+        if rc != 0 and (ROOT / ".env").is_file() and (db_status == "none" or jwt_status == "missing"):
+            print("[自检] 检测到项目根存在 .env；直接运行 preflight_env.py 不会自动加载 .env，请使用 start.bat --check 或先加载 .env 后再核验。", flush=True)
+        return rc
     print(f"[W4] 监听地址：http://{host}:{port}", flush=True)
     if host not in {"127.0.0.1", "localhost"}:
         print(f"[W4] 注意：正在监听 {host}，局域网或外部可直接访问；"

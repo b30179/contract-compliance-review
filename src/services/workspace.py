@@ -1210,6 +1210,9 @@ class WorkspaceFacade:
                 continue
             updated.append(res)
 
+        if not updated and skipped and all(item.get("reason") == "not_found_or_unauthorized" for item in skipped):
+            raise StoreError(404, "obligations_not_found", "未找到当前身份可维护的履约事项。")
+
         action_label = {"complete": "批量标记完成", "cancel": "批量取消", "shift_days": f"批量顺延 {delta_days:+d} 天"}[clean_action]
         return {
             "action": clean_action,
@@ -1950,7 +1953,9 @@ class WorkspaceFacade:
     def export_workspace_config_backup(self, request) -> bytes:
         from src.services.workspace_backup import export_workspace_config_zip
 
-        principal = self.principal(request, allow_fallback=True)
+        principal = self.principal(request)
+        if principal.kind != "user":
+            raise StoreError(403, "config_backup_login_required", "导出个人配置备份需登录正式账号。")
         rules_payload = self._custom_rules_store().export_rules_payload(principal)
         clauses_payload = self._clause_library_store().export_payload(principal)
         playbooks = self._playbook_store().list_playbooks(principal)
@@ -2038,3 +2043,93 @@ class WorkspaceFacade:
             raise ReviewError(422, "invalid_config_backup", "请重新选择配置备份 ZIP 文件。")
         with source.open("rb") as stream:
             return stream.read(MAX_FILE_BYTES + 1)
+
+    def law_sync_status(self, request) -> dict[str, Any]:
+        from src.services.law_sync import inspect_local_laws_status, render_law_sync_html
+
+        self.principal(request, allow_fallback=True)
+        readiness = self.service.readiness(start_if_needed=False)
+        data = {
+            **inspect_local_laws_status(self.service.root, index_readiness=readiness),
+            "status": "status",
+        }
+        return {**data, "html": render_law_sync_html(data)}
+
+    def check_law_updates(self, request, *, confirmed_online: bool = False, transport=None) -> dict[str, Any]:
+        from src.services.law_sync import check_online_law_updates, render_law_sync_html
+
+        self.principal(request, allow_fallback=True)
+        if confirmed_online is not True:
+            raise StoreError(
+                422,
+                "online_sync_confirmation_required",
+                "请先勾选确认本次允许连接官方权威法规上游，再检测法规更新。",
+            )
+        readiness = self.service.readiness(start_if_needed=False)
+        res = check_online_law_updates(
+            self.service.root,
+            transport=transport,
+            index_readiness=readiness,
+        )
+        return {**res, "html": render_law_sync_html(res)}
+
+    def sync_online_laws(self, request, *, confirmed_online: bool = False, transport=None) -> dict[str, Any]:
+        from src.services.law_sync import (
+            LawSyncBusyError,
+            LawSyncValidationError,
+            render_law_sync_html,
+            sync_online_laws as _sync_online_laws,
+        )
+
+        principal = self.principal(request)
+        if principal.kind != "user":
+            raise StoreError(
+                403,
+                "law_sync_login_required",
+                "在线同步法规库需登录正式账号，匿名游客仅可查看本地法规状态。",
+            )
+        if confirmed_online is not True:
+            raise StoreError(
+                422,
+                "online_sync_confirmation_required",
+                "请先勾选确认本次允许连接官方权威法规上游，再执行在线法规同步。",
+            )
+
+        def _trigger_index_refresh():
+            lock = getattr(self.service, "_state_lock", None)
+            if lock is not None:
+                with lock:
+                    if hasattr(self.service, "_source_stamp"):
+                        self.service._source_stamp = None
+            elif hasattr(self.service, "_source_stamp"):
+                self.service._source_stamp = None
+            if callable(getattr(self.service, "start_preparation", None)):
+                self.service.start_preparation()
+            return self.service.readiness(start_if_needed=False)
+
+        readiness = self.service.readiness(start_if_needed=False)
+        try:
+            res = _sync_online_laws(
+                self.service.root,
+                transport=transport,
+                on_updated=_trigger_index_refresh,
+                index_readiness=readiness,
+            )
+        except LawSyncBusyError as error:
+            raise StoreError(409, "law_sync_busy", str(error)) from None
+        except LawSyncValidationError as error:
+            raise StoreError(422, "law_sync_invalid", str(error)) from None
+
+        if res.get("status") == "updated":
+            diff = res.get("diff") or {}
+            self._audit(
+                principal,
+                "law_sync",
+                target_name="data/processed/laws.jsonl",
+                detail=(
+                    f"新增={int(diff.get('added_articles') or 0)}，"
+                    f"更新={int(diff.get('updated_articles') or 0)}，"
+                    f"移除={int(diff.get('removed_articles') or 0)}"
+                ),
+            )
+        return {**res, "html": render_law_sync_html(res)}

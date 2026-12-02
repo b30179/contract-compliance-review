@@ -33,6 +33,7 @@ ACTION_LABELS: dict[str, str] = {
     "amendment_generate": "生成补充／续签协议",
     "config_backup": "导出个人工作区备份",
     "config_restore": "恢复个人工作区备份",
+    "law_sync": "在线法规库同步",
 }
 
 

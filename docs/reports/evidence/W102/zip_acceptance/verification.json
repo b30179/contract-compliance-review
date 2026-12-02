@@ -1,0 +1,431 @@
+{
+  "status": "passed",
+  "host_scope": "本机实际 ZIP 解压和隔离新库，依赖本地复用",
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "一键启动.cmd",
+    "--timeout",
+    "330"
+  ],
+  "formal_db_connections": 0,
+  "external_requests": 0,
+  "provider_response_calls": 0,
+  "package": {
+    "status": "passed",
+    "target": "software",
+    "files": 168,
+    "zip_sha256": "488d4614452224080a408f0c9a00461a6e40dfcdcc35319bff645a0214142fd7",
+    "bytes": 40337294,
+    "packaged_source_files": 124,
+    "forbidden_paths_absent": true,
+    "version": {
+      "label": "W100 软件验收版",
+      "packaged_on": "2026-12-02",
+      "git_base": "8a80b99fc0e3588571d864f78a22214a17048aa5",
+      "source_snapshot_sha256": "eb7c3bc2fadc89e08a7c4b4e21253fa9191f82d019a3d7b99f87978b516a5099",
+      "frozen_paths_verified": 383,
+      "restored_from_w100": [
+        "src/api/workspace.py",
+        "src/services/audit_log.py",
+        "src/services/workspace.py",
+        "src/ui/workspace.py"
+      ],
+      "additional_documents_and_test": {
+        "README.md": "f8964027e905667b656f058b38bca4d9aed83ed886a9d293634f68910990b9c5",
+        "docs/runtime.md": "96e4093c640b8560c380aad1951ef313868541f3d2d582249adf15a401f743e9",
+        "docs/deployment.md": "1c37cfad19c1d7f456a758a93d69efbf6b8caefd71fdafd13b9f61792299f01a",
+        "docs/ocr_runtime.md": "b740b20f6e3820f89c4e4b45d3f43e7accfa61bd37f3b6edf15b6c75481a5a88",
+        "docs/软件交付说明.md": "4135b08d76de3f1004377c92a10b1d6f4fdea0b91993075deef4f000425576da",
+        "docs/sql/schema.sql": "7b51a645b620648af77d6130e218f2fd7262e74c73654b9282a5c75e568b791a",
+        "data/README.md": "064d3b8b5a71035254d2394cee570b4acb61fcafd1b96874a0f68f016a1b7d0f",
+        "data/raw/_sources.md": "d3a9dc6c93a733d5f06286d3055396badb02882fe6b02e95f33b01f39ccde92d",
+        "tests/test_project_launcher.py": "58904a50bf756fed83d0d75dd4f2030088cf49239c21cc79ef543956f9b1e4f9"
+      }
+    }
+  },
+  "package_launcher_tests": {
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w102-zip-jn1ur9zi\\基于多Agent协作的合同合规审查系统\\.runtime\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_project_launcher.py"
+    ],
+    "exit_code": 0
+  },
+  "dependencies": {
+    "preparation": "复用本机已安装的依赖到新隔离 venv",
+    "offline_pip_check": true,
+    "stdout": "No broken requirements found."
+  },
+  "public_inputs": {
+    "text_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+    "scan_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e"
+  },
+  "initialize": {
+    "command": [
+      "C:\\Program Files\\MySQL\\MySQL Server 9.5\\bin\\mysqld.exe",
+      "--no-defaults",
+      "--basedir=C:\\Program Files\\MySQL\\MySQL Server 9.5",
+      "--datadir=C:\\Users\\MrMW\\AppData\\Local\\Temp\\w102-zip-jn1ur9zi\\codex-w62-overnight-w100\\mysql-data",
+      "--initialize-insecure",
+      "--console",
+      "--skip-log-bin",
+      "--innodb-flush-log-at-trx-commit=2",
+      "--sync-binlog=0",
+      "--innodb-doublewrite=OFF"
+    ],
+    "exit_code": 0,
+    "seconds": 10.12
+  },
+  "mysql": {
+    "pid": 32564,
+    "port": 4667,
+    "version": "9.5.0",
+    "empty_before_migration": true
+  },
+  "database_prepare": {
+    "command": [
+      "C:\\Users\\MrMW\\AppData\\Local\\Temp\\w102-zip-jn1ur9zi\\基于多Agent协作的合同合规审查系统\\.runtime\\venv\\Scripts\\python.exe",
+      "-B",
+      "scripts/prepare_database.py"
+    ],
+    "exit_code": 0,
+    "schema_versions": [
+      1,
+      2,
+      4
+    ]
+  },
+  "missing_ocr": {
+    "exit_code": 1,
+    "clear_message": true
+  },
+  "edge_version": "159.0.4402.36",
+  "first_launch": {
+    "index_progress": [
+      {
+        "elapsed_seconds": 42.67,
+        "status": "preparing",
+        "index_sqlite_bytes": 0,
+        "database": "ready",
+        "worker": {
+          "phase": "loading_native_libraries",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 88.8,
+        "status": "preparing",
+        "index_sqlite_bytes": 28848128,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 134.39,
+        "status": "preparing",
+        "index_sqlite_bytes": 39710720,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 180.05,
+        "status": "preparing",
+        "index_sqlite_bytes": 64774144,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 226.14,
+        "status": "preparing",
+        "index_sqlite_bytes": 80850944,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 271.86,
+        "status": "preparing",
+        "index_sqlite_bytes": 86777856,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 317.47,
+        "status": "preparing",
+        "index_sqlite_bytes": 87007232,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 363.12,
+        "status": "preparing",
+        "index_sqlite_bytes": 98848768,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 408.73,
+        "status": "preparing",
+        "index_sqlite_bytes": 121565184,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 454.28,
+        "status": "preparing",
+        "index_sqlite_bytes": 140861440,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 499.78,
+        "status": "preparing",
+        "index_sqlite_bytes": 167608320,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 545.33,
+        "status": "preparing",
+        "index_sqlite_bytes": 205619200,
+        "database": "ready",
+        "worker": {
+          "phase": "building_index",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 568.11,
+        "status": "ready",
+        "index_sqlite_bytes": 217686016,
+        "database": "ready",
+        "worker": {
+          "phase": "ready",
+          "status": "ready",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      }
+    ],
+    "ready_seconds": 568.14,
+    "index_count": 23160,
+    "build_mode": "fresh",
+    "dashboard_address_captured": true,
+    "port_closed": true
+  },
+  "ocr": {
+    "state": "ready",
+    "message": "结构OCR已就绪；模型重建的版面和表格需人工核对。",
+    "primary": "ready",
+    "fallback": "ready",
+    "primary_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "fallback_reason": "基础OCR离线工作进程就绪；表格状态另列",
+    "table": {
+      "state": "ready",
+      "reason": "全部表格模型已就绪",
+      "init_seconds": 40.64100000000053
+    },
+    "init_seconds": {
+      "structure": 55.3119999999999,
+      "rapid": 2.625,
+      "table": 40.64100000000053
+    },
+    "init_seconds_basis": "structure=基础模型初始化含导入；table=表格后台阶段；完整进程就绪耗时另列，未完成为null",
+    "process_start_to_base_ready_seconds": 55.75,
+    "process_start_to_full_ready_seconds": 96.39100000000053,
+    "startup_budgets": {
+      "base_seconds": 180.0,
+      "table_seconds": 120.0,
+      "base_remaining_budget_seconds": null,
+      "table_remaining_budget_seconds": null,
+      "meaning": "remaining allowed initialization time, not predicted readiness"
+    },
+    "queue_state": "not_queued"
+  },
+  "flows": {
+    "text": {
+      "review_id": "955bf8bf-bf02-4b5d-84c4-d71662216779",
+      "contract_id": "248ca100-6718-4d87-858e-cdfcc310c3f0",
+      "input_sha256": "3befa47cac94e6cdafa7000e5b028e301b92a84cefff6a079b83ba1f8a4fe548",
+      "seconds": 11.22,
+      "findings": 13,
+      "finding_id": 1,
+      "human_review_saved": true,
+      "word": {
+        "http": 200,
+        "bytes": 44545,
+        "body_text_sha256": "d3747b31a76c9ebb0d3fad3b66683f1f08c9ec2ee38d2ecfec2ede829f36a289"
+      },
+      "cloud_unconfigured": "disabled",
+      "archived": true,
+      "history_and_word_after_restart": true
+    },
+    "scan": {
+      "review_id": "bdd3fe58-1ea5-4c8f-8c7b-bd1c7314fab0",
+      "contract_id": "0385cb04-54b8-408c-927c-359289fb9bef",
+      "input_sha256": "bb475d43ca3d7cf60b6be2f40ac62e3988969e46127fd448b4e172d01991e32e",
+      "seconds": 97.98,
+      "findings": 21,
+      "finding_id": 14,
+      "human_review_saved": true,
+      "word": {
+        "http": 200,
+        "bytes": 41497,
+        "body_text_sha256": "dfe37887d8f44bdbf186561951d2cc883d40f7fb8567f0433cc9872f3b45560f"
+      },
+      "ocr_engines": [
+        "pp_structure_v3_mobile"
+      ],
+      "page2_sha256": "79f92b75d5f3612ff71886563462a1b41baf4666230e86d1a2bb07772125e438",
+      "archived": true,
+      "original_page_and_scope_after_restart": true,
+      "history_and_word_after_restart": true
+    },
+    "page_errors": []
+  },
+  "mysql_restart": {
+    "pid": 33716,
+    "port": 4667,
+    "version": "9.5.0"
+  },
+  "second_launch": {
+    "index_progress": [
+      {
+        "elapsed_seconds": 42.64,
+        "status": "preparing",
+        "index_sqlite_bytes": 217686016,
+        "database": "ready",
+        "worker": {
+          "phase": "loading_native_libraries",
+          "status": "preparing",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      },
+      {
+        "elapsed_seconds": 66.97,
+        "status": "ready",
+        "index_sqlite_bytes": 217686016,
+        "database": "ready",
+        "worker": {
+          "phase": "ready",
+          "status": "ready",
+          "resource_controls": {
+            "cpu_affinity_mask": 1,
+            "logical_cpu_limit": 1,
+            "priority": "below_normal"
+          }
+        }
+      }
+    ],
+    "ready_seconds": 66.97,
+    "index_count": 23160,
+    "build_mode": "reused",
+    "dashboard_address_captured": true,
+    "port_closed": true
+  },
+  "isolated_database_port_closed": true,
+  "scratch_removed": true
+}

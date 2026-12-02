@@ -16,7 +16,7 @@ from scripts import launch_project as launcher
 
 
 @contextmanager
-def fixture_server(*, project=True, redirect=False, malformed_health=False):
+def fixture_server(*, project=True, redirect=False, malformed_health=False, mode="auto"):
     hits = []
 
     class Handler(BaseHTTPRequestHandler):
@@ -33,7 +33,7 @@ def fixture_server(*, project=True, redirect=False, malformed_health=False):
             self.send_response(200)
             self.end_headers()
             if self.path == "/api/health":
-                body = {"status": "preparing", "mode": "auto", "database": {}, "scheduler": {}}
+                body = {"status": "preparing", "mode": mode, "database": {}, "scheduler": {}}
                 if not project:
                     body = {"status": "ready"}
                 self.wfile.write(json.dumps(body).encode())
@@ -81,6 +81,11 @@ class ProjectLauncherTests(unittest.TestCase):
         with fixture_server(redirect=True) as (port, hits):
             self.assertFalse(launcher.project_available(launcher.base_url("127.0.0.1", port)))
             self.assertEqual(hits, ["/api/health"])
+
+    def test_default_offline_mode_opens_dashboard_while_index_prepares(self):
+        with fixture_server(mode="rule_based") as (port, hits):
+            self.assertTrue(launcher.project_available(launcher.base_url("127.0.0.1", port)))
+            self.assertEqual(hits, ["/api/health", launcher.DASHBOARD])
 
     def test_malformed_health_is_treated_as_unready(self):
         with fixture_server(malformed_health=True) as (port, hits):

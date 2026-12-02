@@ -271,11 +271,11 @@ def test_http_api_selective_docx_and_compare_llm_with_isolation():
             "guardrail_audit": {"total_raw_items": 0, "verified_items": 0, "rejected_count": 0, "softened_overreaches_count": 0, "grounding_pass_rate": 1.0},
         }
         with patch("src.agents.revision_llm.analyze_revision_business_impact", return_value=mocked_analysis) as mocked_fn:
-            cmp_res = owner.post("/api/compare/llm-analysis", json={"left_id": rid, "right_id": v2["review_id"], "stance": "party_a"})
+            cmp_res = owner.post("/api/compare/llm-analysis", json={"left_id": rid, "right_id": v2["review_id"], "stance": "party_a", "confirmed_cloud": True})
             assert cmp_res.status_code == 200
             assert cmp_res.json()["overall_verdict"] == mocked_analysis["overall_verdict"]
             assert mocked_fn.call_count == 1
-        assert peer.post("/api/compare/llm-analysis", json={"left_id": rid, "right_id": v2["review_id"]}).status_code == 404
+        assert peer.post("/api/compare/llm-analysis", json={"left_id": rid, "right_id": v2["review_id"], "confirmed_cloud": True}).status_code == 404
 
         owner.close()
         peer.close()

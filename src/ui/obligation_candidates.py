@@ -43,6 +43,6 @@ def mount_candidates(page, facade, current, invoke, refresh):
         _, updated, _, _ = load_candidates(request)
         return updated, f"本次新增 {result['created']} 条；已选 {result['count']} 条。" + result['message']
 
-    page.load(load_candidates, None, [review_id, rows, message, save], api_name=False)
+    page.load(load_candidates, None, [review_id, rows, message, save], queue=False, api_name=False)
     refresh.click(load_candidates, None, [review_id, rows, message, save], api_name=False)
     save.click(save_candidates, [review_id, rows], [rows, message], api_name=False)

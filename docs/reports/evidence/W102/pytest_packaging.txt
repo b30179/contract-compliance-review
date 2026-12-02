@@ -1,0 +1,50 @@
+FF.....................                                                  [100%]
+================================== FAILURES ===================================
+________________ test_software_package_allowlist_and_integrity ________________
+
+tmp_path = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/pytest-of-MrMW/pytest-290/test_software_package_allowlis0')
+
+    def test_software_package_allowlist_and_integrity(tmp_path):
+        root = tmp_path / "project"
+        allowed = {*packager.TARGETS["software"]["required_files"], "src/runtime.py", "env.example"}
+        blocked = {".env", "src/.env.testing", "src/private.key", "tests/test_internal.py", ".runtime/private.json",
+                   "docs/plans/round.md", "data/raw/chinese_contracts/sample.pdf", "data/indexes/cache.bin"}
+        write_files(root, allowed | blocked)
+    
+        items, _ = packager.collect("software", root=root)
+>       assert {name for name, _ in items} == allowed
+E       AssertionError: assert set() == {'data/proces...cher.py', ...}
+E         
+E         Extra items in the right set:
+E         'data/processed/laws.jsonl'
+E         'src/runtime.py'
+E         '交付版本.json'
+E         'scripts/bootstrap.py'
+E         'docs/软件交付说明.md'...
+E         
+E         ...Full output truncated (4 lines hidden), use '-vv' to show
+
+tests\test_w102_software_package.py:25: AssertionError
+_______ test_github_package_retains_packager_but_excludes_work_material _______
+
+tmp_path = WindowsPath('D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/tmp/pytest-of-MrMW/pytest-290/test_github_package_retains_pa0')
+
+    def test_github_package_retains_packager_but_excludes_work_material(tmp_path):
+        allowed = {"scripts/package_release.py", "docs/reports/evidence/W34/verification.py"}
+        blocked = {"docs/plans/round.md", "docs/labels/internal.csv", "docs/reports/evidence/W38/internal.json"}
+        write_files(tmp_path, allowed | blocked)
+    
+        items, _ = packager.collect("github", root=tmp_path)
+>       assert {name for name, _ in items} == allowed
+E       AssertionError: assert set() == {'docs/report...e_release.py'}
+E         
+E         Extra items in the right set:
+E         'docs/reports/evidence/W34/verification.py'
+E         'scripts/package_release.py'
+E         Use -v to get more diff
+
+tests\test_w102_software_package.py:46: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_w102_software_package.py::test_software_package_allowlist_and_integrity
+FAILED tests/test_w102_software_package.py::test_github_package_retains_packager_but_excludes_work_material
+2 failed, 21 passed in 181.18s (0:03:01)

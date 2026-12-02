@@ -395,7 +395,7 @@ def test_w84_http_apis_and_cross_tenant_isolation():
         }
         facade.repository.save_review(p1, principal)
 
-        assert peer.post(f"/api/review/{p1['review_id']}/draft-missing", json={}).status_code == 404
+        assert peer.post(f"/api/review/{p1['review_id']}/draft-missing", json={"confirmed_cloud": True}).status_code == 404
         with patch("src.agents.clause_draft_llm.draft_missing_clauses", return_value={
             "status": "success",
             "summary": "已起草验收条款",
@@ -404,7 +404,7 @@ def test_w84_http_apis_and_cross_tenant_isolation():
             "model": "deepseek-chat",
             "elapsed_seconds": 0.4,
         }):
-            dr_resp = owner.post(f"/api/review/{p1['review_id']}/draft-missing", json={"target_labels": ["验收标准"], "stance": "neutral"})
+            dr_resp = owner.post(f"/api/review/{p1['review_id']}/draft-missing", json={"target_labels": ["验收标准"], "stance": "neutral", "confirmed_cloud": True})
             assert dr_resp.status_code == 200 and "第 X 条 验收" in dr_resp.json()["html"]
 
         assert peer.post(f"/api/review/{p1['review_id']}/export-completed.docx", json={}).status_code == 404
@@ -428,7 +428,7 @@ def test_w84_http_apis_and_cross_tenant_isolation():
             "template_upgrade_recommendations": [],
             "governance_priorities": ["补全验收异议期条款"],
         }):
-            gen_resp = owner.post("/api/analytics/executive-brief")
+            gen_resp = owner.post("/api/analytics/executive-brief", json={"confirmed_cloud": True})
             assert gen_resp.status_code == 200 and "补齐验收约定" in gen_resp.json()["html"]
 
         html_dl = owner.get("/api/analytics/executive-brief.html")

@@ -313,22 +313,22 @@ def test_w82_http_apis_and_cross_tenant_isolation(tmp_path):
         c1 = facade.repository.save_review(p1, principal)
         facade.repository.save_review(p2, principal, contract_id=c1["id"])
 
-        assert owner.post(f"/api/review/{p1['review_id']}/qa", json={"question": "   "}).status_code == 422
-        assert peer.post(f"/api/review/{p1['review_id']}/qa", json={"question": "如何修改？"}).status_code == 404
+        assert owner.post(f"/api/review/{p1['review_id']}/qa", json={"question": "   ", "confirmed_cloud": True}).status_code == 422
+        assert peer.post(f"/api/review/{p1['review_id']}/qa", json={"question": "如何修改？", "confirmed_cloud": True}).status_code == 404
 
         with patch("src.agents.contract_qa_llm.ask_contract_question", return_value={"status": "success", "direct_answer": "建议限制赔付上限。"}):
-            qa_resp = owner.post(f"/api/review/{p1['review_id']}/qa", json={"question": "如何限制责任？", "clause_index": 1})
+            qa_resp = owner.post(f"/api/review/{p1['review_id']}/qa", json={"question": "如何限制责任？", "clause_index": 1, "confirmed_cloud": True})
             assert qa_resp.status_code == 200 and qa_resp.json()["direct_answer"] == "建议限制赔付上限。"
 
-        assert owner.post("/api/review/batch/cross-analysis", json={"review_ids": [p1["review_id"]]}).status_code == 422
-        assert peer.post("/api/review/batch/cross-analysis", json={"review_ids": [p1["review_id"], p2["review_id"]]}).status_code == 404
+        assert owner.post("/api/review/batch/cross-analysis", json={"review_ids": [p1["review_id"]], "confirmed_cloud": True}).status_code == 422
+        assert peer.post("/api/review/batch/cross-analysis", json={"review_ids": [p1["review_id"], p2["review_id"]], "confirmed_cloud": True}).status_code == 404
         with patch("src.agents.batch_conflict_llm.analyze_batch_conflicts", return_value={"status": "success", "overall_summary": "价款冲突", "conflicts": [], "consistent_points": [], "priority_actions": [], "guardrail_audit": {"grounding_pass_rate": 1.0, "rejected_count": 0}}):
-            cross_resp = owner.post("/api/review/batch/cross-analysis", json={"review_ids": [p1["review_id"], p2["review_id"]]})
+            cross_resp = owner.post("/api/review/batch/cross-analysis", json={"review_ids": [p1["review_id"], p2["review_id"]], "confirmed_cloud": True})
             assert cross_resp.status_code == 200 and "价款冲突" in cross_resp.json()["html"]
 
-        assert peer.post(f"/api/contracts/{c1['id']}/obligations-llm", json={}).status_code == 404
+        assert peer.post(f"/api/contracts/{c1['id']}/obligations-llm", json={"confirmed_cloud": True}).status_code == 404
         with patch("src.agents.obligation_llm.extract_obligations_llm", return_value={"status": "success", "summary": "提取1项", "items": [], "guardrail_audit": {"grounding_pass_rate": 1.0, "rejected_count": 0}}):
-            ob_resp = owner.post(f"/api/contracts/{c1['id']}/obligations-llm", json={})
+            ob_resp = owner.post(f"/api/contracts/{c1['id']}/obligations-llm", json={"confirmed_cloud": True})
             assert ob_resp.status_code == 200 and "提取1项" in ob_resp.json()["html"]
 
         owner.close()
