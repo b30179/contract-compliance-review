@@ -1,0 +1,200 @@
+{
+  "preview": [
+    {
+      "page": "README.md",
+      "viewport_width": 1024,
+      "loaded_images": 1
+    },
+    {
+      "page": "README.md",
+      "viewport_width": 390,
+      "loaded_images": 1
+    },
+    {
+      "page": "docs/showcase/README.md",
+      "viewport_width": 1024,
+      "loaded_images": 7
+    },
+    {
+      "page": "docs/showcase/README.md",
+      "viewport_width": 390,
+      "loaded_images": 7
+    }
+  ],
+  "images": {
+    "collaboration.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 183418,
+      "sha256": "29fe968de344977baf65597ddcdf3560e2f99f8fde07070dff74538191d3309f"
+    },
+    "comparison.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 143613,
+      "sha256": "15ce00db02fbde5071716fd792fb8b1b18483a7c89dad575d6717b5cde7edd09"
+    },
+    "dashboard.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 157772,
+      "sha256": "97622ef5844f814f9d2a6e71192858ae3c02497c7813e92b6ead61ef65aa6f44"
+    },
+    "library.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 123302,
+      "sha256": "efadab5b788c87f0d1402d2e51c3f3542ff078ef2414b03ae329a368d84112d2"
+    },
+    "report.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 180527,
+      "sha256": "0fd8aabf68bf2e251c938cd4f5e8772fea9b69eb8cf92fded584275f55f595a9"
+    },
+    "review.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 144340,
+      "sha256": "4b4a802be0e721be9cbc41f58ebda5adacefe7e344fb8c6880c1ca0936075efe"
+    },
+    "social-preview.png": {
+      "size": [
+        1280,
+        640
+      ],
+      "bytes": 133530,
+      "sha256": "775439c333f9cc92737edf6b1965331088476f88bda209d273f68ddd26b49507"
+    },
+    "upload.png": {
+      "size": [
+        1440,
+        960
+      ],
+      "bytes": 159683,
+      "sha256": "a41eeeb51e494ac750a09f2eac8fc90d1d336e69710e2c37a05b677e1a361303"
+    }
+  },
+  "total_bytes": 1226185,
+  "round": "W105",
+  "task": "T-14",
+  "owner": "Codex",
+  "base_commit": "d1175ac",
+  "date": "2026-12-07",
+  "changed_files": [
+    "README.md",
+    "TASKS.md",
+    "docs/showcase/README.md",
+    "docs/showcase/collaboration.png",
+    "docs/showcase/comparison.png",
+    "docs/showcase/dashboard.png",
+    "docs/showcase/library.png",
+    "docs/showcase/report.png",
+    "docs/showcase/review.png",
+    "docs/showcase/social-preview.png",
+    "docs/showcase/upload.png",
+    "docs/reports/W105_report.md",
+    "docs/reports/evidence/W105/checks.json",
+    "docs/reports/evidence/W105/pytest.txt"
+  ],
+  "capture": {
+    "demo_fixture": "合成设备采购合同及其修订版",
+    "law_count": 120,
+    "screens": {
+      "dashboard": {
+        "route": "/ui/01-dashboard/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960
+      },
+      "upload": {
+        "route": "/ui/02-upload/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960
+      },
+      "review": {
+        "route": "/ui/03-review/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960
+      },
+      "collaboration": {
+        "route": "/ui/04-collaboration/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960
+      },
+      "report": {
+        "route": "/ui/05-report/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960
+      },
+      "comparison": {
+        "route": "/ui/06-version-diff/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960,
+        "result_validated": true,
+        "displayed_change": "合同变更或解除应由双方书面确认",
+        "screenshot": "comparison-result.png"
+      },
+      "library": {
+        "route": "/ui/08-auth-library/",
+        "page_errors": [],
+        "width": 1440,
+        "height": 960
+      }
+    },
+    "browser_blocked_origins": [],
+    "provider_calls": 0,
+    "formal_db_writes": 0,
+    "server_stopped": true
+  },
+  "capture_note": "初次启动因测试 SQLite 文件不在隔离副本的 .runtime 下被程序拒绝。将测试库放到副本的 .runtime 后完成截图，两个本地服务器均关闭。",
+  "commands": {
+    "pytest": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "rules": ".venv/Scripts/python.exe -B scripts/w22_rule_gate.py --out <隔离临时目录>/rule.json",
+    "numbers": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --format json",
+    "markdown": "本机 markdown-it 解析正文，Playwright 启动 Edge，验证 1024 与 390 像素预览、图片、相对链接和锚点。"
+  },
+  "pytest": {
+    "before": {
+      "passed": 1745,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 526.94,
+      "source": "docs/reports/evidence/W104/pytest.txt"
+    },
+    "after": {
+      "passed": 1745,
+      "subtests": 305,
+      "failed": 0,
+      "seconds": 567.73,
+      "exit_code": 0
+    }
+  },
+  "rule_gate": {
+    "strict_admission": "PASS",
+    "exit_code": 0
+  },
+  "number_gate": {
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  },
+  "github_publish": "pending"
+}
