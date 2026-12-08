@@ -1,0 +1,68 @@
+{
+  "round": "W108",
+  "task": "T-17",
+  "owner": "Codex",
+  "date": "2026-12-08",
+  "base_commit": "141a217",
+  "files": [
+    "README.md",
+    "docs/showcase/development-with-agents.md",
+    "docs/showcase/project-brief.md",
+    "docs/reports/W108_report.md",
+    "docs/reports/evidence/W108/checks.json",
+    "docs/reports/evidence/W108/pytest.txt"
+  ],
+  "claims": {
+    "dsh_bridge_live_result_verified": true,
+    "t07_wall_seconds": 24.99,
+    "w62_dsh_requested": 3,
+    "w62_dsh_received": 2,
+    "w62_antigravity_ocr": "timeout",
+    "w57_notifications_added_after_database_recovery": 1,
+    "w57_duplicate_notifications_added": 0
+  },
+  "evidence": [
+    "TASKS.md",
+    "DECISIONS.md",
+    "docs/reports/W57_report.md",
+    "docs/reports/evidence/W57/mysql-recovery.json",
+    "docs/reports/W62_report.md",
+    "docs/reports/evidence/W62/dsh.json",
+    "docs/reports/W66_report.md",
+    "docs/reports/W94_W97_report.md"
+  ],
+  "commands": {
+    "pytest": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp <隔离副本内新目录> tests/test_w14_ci_local.py tests/test_review_workflow.py tests/test_reminder_startup_recovery.py",
+    "rule": ".venv/Scripts/python.exe -B scripts/w22_rule_gate.py --out <临时目录>/rule.json",
+    "numbers": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --format json"
+  },
+  "markdown": {
+    "checked_pages": 3,
+    "local_links_and_anchors": 85
+  },
+  "focused_pytest": {
+    "before": {
+      "passed": 33,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 35.79,
+      "receipt": "docs/reports/evidence/W107/pytest.txt"
+    },
+    "after": {
+      "passed": 33,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 43.28,
+      "exit_code": 0
+    }
+  },
+  "rule_gate": {
+    "strict_admission": "PASS",
+    "exit_code": 0
+  },
+  "numbers": {
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  }
+}

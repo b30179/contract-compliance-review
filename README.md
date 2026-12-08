@@ -6,7 +6,7 @@
 
 把合同初审、人工复核和后续跟进放在同一个工作台。审查发现可以回查合同原文和候选法条，修订后可以比较版本，确认义务日期后可以登记履约提醒。
 
-[真实界面](docs/showcase/README.md) · [技术架构](docs/showcase/architecture.md) · [项目介绍](docs/showcase/project-brief.md) · [快速启动](#启动与使用) · [开发验证](#开发验证)
+[真实界面](docs/showcase/README.md) · [技术架构](docs/showcase/architecture.md) · [制作过程](#项目开发与-ai-协作) · [项目介绍](docs/showcase/project-brief.md) · [快速启动](#启动与使用) · [开发验证](#开发验证)
 
 ## 用一份合同走完流程
 
@@ -62,6 +62,12 @@
 | **记录归属** | FastAPI 和 Gradio 共用业务服务。MySQL 保存账户与合同业务记录，复核意见关联到发现，履约事项可以保存来源条款。 [业务 API](src/api/workspace.py) |
 
 核心技术栈为 **Python · FastAPI · LangGraph · Gradio · ChromaDB · MySQL**。 [架构图与源码导览](docs/showcase/architecture.md)
+
+## 项目开发与 AI 协作
+
+项目先做数据准备和离线审查主链路，再接入界面、账户和合同资料库，最后逐项补齐异常恢复、证据回查和 Windows 安装验收。由项目负责人确定需求、范围和验收标准。Codex 承担工程实现与集成，通过 MCP 委派 DSH 做只读核查，也通过 CLI 与 Antigravity 协作设计测试、独立审查及接续实施。
+
+每项协作从明确的基线和任务边界开始。主负责人依据回传的证据复现问题，再通过测试和隔离验收决定是否合入。开发协作有自己的任务台账，系统里的 LangGraph Agent 负责运行时的条款抽取、规则校验和报告生成。 [制作历程、调用方式与实测案例](docs/showcase/development-with-agents.md)
 
 ## 启动与使用
 
