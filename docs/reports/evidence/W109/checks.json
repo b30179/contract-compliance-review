@@ -1,0 +1,64 @@
+{
+  "round": "W109",
+  "task": "T-18",
+  "owner": "Codex",
+  "date": "2026-12-08",
+  "base_commit": "913a869",
+  "files": [
+    "README.md",
+    "docs/showcase/project-brief.md",
+    "docs/showcase/engineering-challenges.md",
+    "docs/reports/W109_report.md",
+    "docs/reports/evidence/W109/checks.json",
+    "docs/reports/evidence/W109/pytest.txt"
+  ],
+  "case_evidence": {
+    "law_index_switch": "docs/reports/evidence/W103/isolated_review.json",
+    "database_recovery": "docs/reports/evidence/W57/mysql-recovery.json",
+    "ocr_fallback": "docs/reports/evidence/W62/ocr-fallback.json",
+    "word_anchor": "docs/reports/evidence/W99/targeted.txt",
+    "retrieval_comparison": "docs/reports/W34c_report.md"
+  },
+  "commands": {
+    "focused_pytest": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp <隔离副本内新目录> tests/test_w14_ci_local.py tests/test_review_workflow.py tests/test_reminder_startup_recovery.py",
+    "rule": ".venv/Scripts/python.exe -B scripts/w22_rule_gate.py --out <临时目录>/rule.json",
+    "numbers": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --format json",
+    "whitespace": "git diff --cached --check"
+  },
+  "markdown": {
+    "checked_pages": 4,
+    "local_links_and_anchors": 100,
+    "readme_images": 7
+  },
+  "focused_pytest": {
+    "before": {
+      "passed": 33,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 32.2,
+      "exit_code": 0
+    },
+    "after": {
+      "passed": 33,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 26.52,
+      "exit_code": 0
+    }
+  },
+  "rule_gate": {
+    "before": "PASS",
+    "after": "PASS",
+    "exit_code": 0
+  },
+  "numbers": {
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  },
+  "full_pytest": {
+    "status": "本轮未复跑",
+    "most_recent_showcase_receipt": "docs/reports/evidence/W105/pytest.txt"
+  },
+  "git_index_notes": "本轮发布仅包含 files 列表。T-18 登记留在本机已有工作区台账。"
+}
