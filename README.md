@@ -10,22 +10,58 @@
 
 ## 用一份合同走完流程
 
-1. **提交合同**。上传 TXT、DOCX 或 PDF，也可粘贴正文。图像型扫描件可按本机配置使用 OCR。选定场景和立场后，系统提取条款并运行审查规则。 [上传审查](docs/showcase/upload.png)
-2. **复核与导出**。在报告里查看优先复核条款，定位原文、核对候选法条并记录意见，确认后导出。 [合规报告](docs/showcase/report.png)
-3. **跟进修订**。从资料库打开原合同，上传修订版查看条款差异。已确认的义务日期可登记到履约提醒。 [版本对比](docs/showcase/comparison.png)
+示例采购合同约定乙方享有单方解释权。系统把第三条放入优先复核区，展示命中规则，并提供原文定位入口。复核后，示例修订版改用双方书面确认，原版和修订版可以逐条核对。交付日期经确认后进入履约台账。
 
-截图使用示例采购合同及其修订版。完整导览还包含工作台、多 Agent 协作和合同资料库。 [查看全部截图](docs/showcase/README.md)
-
-## 工程亮点
-
-| 设计 | 实现 |
+| 步骤 | 可以看到什么 |
 |---|---|
-| **可追踪的多 Agent 流程** | LangGraph 编排条款抽取、场景路由、合规校验与报告生成。协作页展示本次节点执行和结果。 [协作流程图](docs/showcase/collaboration.png) |
-| **可追溯的法规检索（RAG）** | 每次审查可回看原文、规则信号和候选法条。ChromaDB 用于本地法规候选检索，审查日期参与快照准入。 [检索实现](src/rag/index.py) |
-| **离线可用的主流程** | 默认执行离线规则审查。配置并确认后可使用云端辅助建议，辅助服务失败时仍可保留规则结果。 [运行说明](docs/runtime.md) |
-| **从报告到合同管理** | FastAPI 与 Gradio 承载审查工作台，MySQL 保存账户与业务记录，支持登录后认领、版本对比与履约事项。 [业务 API](src/api/workspace.py) |
+| **提交合同** | 支持上传 TXT、DOCX、PDF 或粘贴正文。可选场景、审查立场与策略包。图像型扫描件按本机配置使用 OCR。 [上传审查](docs/showcase/upload.png) |
+| **核对证据** | 审查报告显示优先复核条款。对于有分页记录的 PDF，可并排检查合同原页与审查使用的抽取文本。 [合规报告](docs/showcase/report.png) |
+| **登记意见** | 人工意见关联到本次审查和具体发现。复核清单可以回看意见、原文和处理状态。 [人工复核](docs/showcase/review-checklist.png) |
+| **继续跟进** | 同一合同可上传修订版并比较变化。履约事项可关联来源条款，由使用者确认日期后保存。 [版本对比](docs/showcase/comparison-detail.png) · [履约提醒](docs/showcase/obligations.png) |
 
-核心技术栈为 **Python · FastAPI · LangGraph · Gradio · ChromaDB · MySQL**。 [架构与源码入口](docs/showcase/architecture.md)
+## 界面实拍
+
+以下画面使用隔离实例中的示例采购合同、修订版和示例账户。点击图片查看原尺寸。
+
+<table>
+  <tr>
+    <th width="50%">合规报告</th>
+    <th width="50%">多 Agent 协作</th>
+  </tr>
+  <tr>
+    <td><a href="docs/showcase/report.png"><img src="docs/showcase/report.png" alt="优先复核条款、原文定位和报告导出"></a></td>
+    <td><a href="docs/showcase/collaboration.png"><img src="docs/showcase/collaboration.png" alt="多 Agent 工作流及节点执行状态"></a></td>
+  </tr>
+  <tr>
+    <th>PDF 原页对照</th>
+    <th>版本差异</th>
+  </tr>
+  <tr>
+    <td><a href="docs/showcase/pdf-evidence.png"><img src="docs/showcase/pdf-evidence.png" alt="左侧 PDF 原页与右侧抽取文本"></a></td>
+    <td><a href="docs/showcase/comparison-detail.png"><img src="docs/showcase/comparison-detail.png" alt="原版和修订版条款并排对比"></a></td>
+  </tr>
+  <tr>
+    <th>履约提醒</th>
+    <th>审查统计</th>
+  </tr>
+  <tr>
+    <td><a href="docs/showcase/obligations.png"><img src="docs/showcase/obligations.png" alt="有来源依据的示例交付事项和到期窗口"></a></td>
+    <td><a href="docs/showcase/analytics.png"><img src="docs/showcase/analytics.png" alt="审查数量及风险规则相应统计"></a></td>
+  </tr>
+</table>
+
+[查看全部界面与讲解](docs/showcase/README.md)
+
+## 技术架构与工程取舍
+
+| 工程问题 | 实现与证据 |
+|---|---|
+| **流程编排** | LangGraph 分开编排条款抽取、场景路由和完备性检查。合规节点等待必要输入，再由报告节点汇总。本次执行状态可以回看。 [编排源码](src/agents/supervisor.py) |
+| **法规检索** | ChromaDB 保存按来源、有效状态和审查日期筛过的快照。检索用字符 n-gram 哈希向量取候选，再用字符重合筛选。结果保留条号、审查日期与快照指纹。 [检索源码](src/rag/index.py) |
+| **离线审查** | 规则审查可独立运行。云端建议按配置和授权启用，调用失败后保留已有的规则结果。 [运行说明](docs/runtime.md) |
+| **记录归属** | FastAPI 和 Gradio 共用业务服务。MySQL 保存账户与合同业务记录，复核意见关联到发现，履约事项可以保存来源条款。 [业务 API](src/api/workspace.py) |
+
+核心技术栈为 **Python · FastAPI · LangGraph · Gradio · ChromaDB · MySQL**。 [架构图与源码导览](docs/showcase/architecture.md)
 
 ## 启动与使用
 
@@ -35,6 +71,15 @@
 
 ## 开发验证
 
-最近一次本机完整组合回归为 **1745 项通过、305 个子测试通过、0 失败**。截图来自运行中的隔离实例，法规快照切换和账户流程另有验收收据。 [回归与截图验收](docs/reports/W105_report.md) · [法规更新闭环](docs/reports/W103_report.md) · [账户流程验收](docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json)
+| 核对项 | 已验证行为 |
+|---|---|
+| **本机组合回归** | 1745 项通过，305 个子测试通过，0 失败。 [回归记录](docs/reports/W105_report.md) |
+| **账户与记录归属** | 隔离环境验证了游客审查、注册登录、记录认领、跨身份拒绝和报告下载。 [账户流程收据](docs/reports/evidence/W40/ui/e2e_20261117T190935-c3106a31/checks.json) |
+| **法规快照切换** | 索引准备时审查返回 503，新快照就绪后同一合同审查返回 200。 [索引切换验收](docs/reports/W103_report.md) |
+| **断库恢复与提醒去重** | 独占 MySQL 恢复后补检生成一条通知，重复扫描保持一条。 [履约恢复验收](docs/reports/W57_report.md) |
 
 规则信号和候选法条供人工核对。方向判断的人工准确率仍待评测。 [研究指标与复现命令](docs/research-reproduction.md) · [数据来源](data/README.md)
+
+## 面试介绍
+
+可以从一条规则命中的原文出发，讲清楚审查怎么产生、人工怎样复核、修订后怎么验证。介绍稿包含简历表述、口述示例、演示顺序和工程追问。 [项目介绍稿](docs/showcase/project-brief.md)

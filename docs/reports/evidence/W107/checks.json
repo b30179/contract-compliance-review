@@ -1,0 +1,187 @@
+{
+  "round": "W107",
+  "owner": "Codex",
+  "date": "2026-12-08",
+  "base_commit": "6078b66",
+  "paths": [
+    "README.md",
+    "docs/showcase/README.md",
+    "docs/showcase/architecture.md",
+    "docs/showcase/project-brief.md",
+    "docs/showcase/account.png",
+    "docs/showcase/pdf-evidence.png",
+    "docs/showcase/review-checklist.png",
+    "docs/showcase/comparison-detail.png",
+    "docs/showcase/obligations.png",
+    "docs/showcase/analytics.png",
+    "docs/reports/W107_report.md",
+    "docs/reports/evidence/W107/checks.json",
+    "docs/reports/evidence/W107/pytest.txt"
+  ],
+  "sources": [
+    "https://github.com/langgenius/dify",
+    "https://github.com/infiniflow/ragflow",
+    "https://github.com/open-webui/open-webui"
+  ],
+  "visual": {
+    "local_links": 103,
+    "previews": [
+      {
+        "file": "README.md",
+        "viewport": 1024,
+        "theme": "light",
+        "loaded": 7
+      },
+      {
+        "file": "README.md",
+        "viewport": 390,
+        "theme": "light",
+        "loaded": 7
+      },
+      {
+        "file": "README.md",
+        "viewport": 1024,
+        "theme": "dark",
+        "loaded": 7
+      },
+      {
+        "file": "docs/showcase/README.md",
+        "viewport": 1024,
+        "theme": "light",
+        "loaded": 13
+      },
+      {
+        "file": "docs/showcase/README.md",
+        "viewport": 390,
+        "theme": "light",
+        "loaded": 13
+      },
+      {
+        "file": "docs/showcase/README.md",
+        "viewport": 1024,
+        "theme": "dark",
+        "loaded": 13
+      }
+    ],
+    "screenshots": {
+      "account.png": {
+        "bytes": 59898,
+        "sha256": "baac10877dbb3e01d00482ca15749cbf313dbf604b00443ad069789417dc745f"
+      },
+      "pdf-evidence.png": {
+        "bytes": 157884,
+        "sha256": "d31086809b8bf180b114637413cd745f73e8880fe6eba5ca1885892036b46821"
+      },
+      "review-checklist.png": {
+        "bytes": 64122,
+        "sha256": "3fb6e00630db0f07878968f425471374eac59d692a7d23aa973a06b51487a6a3"
+      },
+      "comparison-detail.png": {
+        "bytes": 134788,
+        "sha256": "b50e37b56b2abd6c166526894f32d85816d104c40785670460ec4e84af41c60e"
+      },
+      "obligations.png": {
+        "bytes": 164758,
+        "sha256": "4595dec299fd3608c1c013262c2bee74781a49b0c478e1e3ebe562a73650402d"
+      },
+      "analytics.png": {
+        "bytes": 167111,
+        "sha256": "0a26fffd209234cdd9839ce5993bfb4c0ef900d971d41cba1104a722759e611b"
+      }
+    }
+  },
+  "capture": {
+    "fixture": "合成设备采购合同及修订版",
+    "screens": {
+      "account": {
+        "route": "/account",
+        "size": [
+          1440,
+          960
+        ],
+        "content_checked": true,
+        "page_errors": 0
+      },
+      "pdf-evidence": {
+        "route": "/ui/03-review/",
+        "size": [
+          1440,
+          960
+        ],
+        "content_checked": true,
+        "page_errors": 0
+      },
+      "review-checklist": {
+        "route": "/api/review/{review_id}/findings/report.html",
+        "size": [
+          1440,
+          960
+        ],
+        "content_checked": true,
+        "page_errors": 0
+      },
+      "comparison-detail": {
+        "route": "/ui/06-version-diff/",
+        "size": [
+          1440,
+          960
+        ],
+        "content_checked": true,
+        "page_errors": 0
+      },
+      "obligations": {
+        "route": "/ui/09-obligation/",
+        "size": [
+          1440,
+          960
+        ],
+        "content_checked": true,
+        "page_errors": 0
+      },
+      "analytics": {
+        "route": "/ui/07-analytics/",
+        "size": [
+          1440,
+          960
+        ],
+        "content_checked": true,
+        "page_errors": 0
+      }
+    },
+    "servers_stopped": true,
+    "formal_database_writes": 0,
+    "provider_response_calls": 0,
+    "pdf_text_checked": true,
+    "downloaded_review_opinion_expanded": true
+  },
+  "commands": {
+    "pytest": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider --basetemp <隔离副本内新目录> tests/test_w14_ci_local.py tests/test_review_workflow.py tests/test_reminder_startup_recovery.py",
+    "rule": ".venv/Scripts/python.exe -B scripts/w22_rule_gate.py --out <本轮临时目录>/rule.json",
+    "numbers": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --format json",
+    "preview": "markdown-it 与 Edge 在本机验证 HTML 网格、图片、路径和锚点"
+  },
+  "focused_regression": {
+    "initial": {
+      "passed": 28,
+      "errors": 5,
+      "seconds": 40.42,
+      "reason": "默认测试临时目录在隔离项目之外"
+    },
+    "after": {
+      "passed": 33,
+      "subtests": 0,
+      "failed": 0,
+      "seconds": 35.79,
+      "exit_code": 0
+    }
+  },
+  "rule_gate": {
+    "strict_admission": "PASS",
+    "exit_code": 0
+  },
+  "number_gate": {
+    "matches": 41,
+    "mismatches": 0,
+    "withdrawn_count": 2
+  }
+}
