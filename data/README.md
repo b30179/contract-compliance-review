@@ -10,7 +10,7 @@
 |china-law-mcp|26,196条法条、378法律元数据|MIT仓库整理资料，包含历史/已修改/废止状态，保留原来源限制|
 |行政诉讼案例|635条索引中417篇有全文|整理成果CC BY-NC 4.0，纯元数据另CC0；全文原来源条件另保留|
 
-逐来源URL、真实下载日期、许可URL、本地路径和方法见 [原始来源台账](raw/_sources.md)。未记录的旧下载日期不以文件时间猜测。新合同原件、全文TXT、SHA256、许可和请求日志在 `raw/chinese_contracts/beijing-market-contracts/` 与 `beijing-official-contracts/`；原件只读。
+逐来源 URL、下载日期、许可、本机路径和方法见语料工作区的 `data/raw/_sources.md`。源码仓库保留概要与 [W2 来源说明](../docs/reports/W2_report.md)。未记录的旧下载日期不以文件时间猜测。新合同原件、全文 TXT、SHA256、许可和请求日志在本机 `raw/chinese_contracts/beijing-market-contracts/` 与 `beijing-official-contracts/`，原件只读。
 
 分类以正文人工核对的派生口径为准：采购15、销售8、劳务服务9、租赁3、其他23。大桃购销按真实收购业务派生为采购，原raw type不变；manifest保留修正理由。其他包含工程、供用能源、代销、委托、保管等完整商务协议，其中1份租赁保证金是完整附属协议，不称为租赁主合同。
 

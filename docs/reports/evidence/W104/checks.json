@@ -1,0 +1,404 @@
+{
+  "round": "W104",
+  "task": "T-13",
+  "owner": "Codex",
+  "date": "2026-12-07",
+  "base_commit": "d1175ac227ed0452419691d91807555d3174b5e5",
+  "paths": [
+    ".github/workflows/ci.yml",
+    "README.md",
+    "TASKS.md",
+    "data/README.md",
+    "docs/ci/resource_profile.json",
+    "docs/deployment.md",
+    "docs/reports/W103_final_release_summary.md",
+    "docs/reports/W104_report.md",
+    "docs/reports/W17_completion_20261108.md",
+    "docs/reports/W18_completion.md",
+    "docs/reports/W1_report.md",
+    "docs/reports/W2_report.md",
+    "docs/reports/W31_e2e_README.md",
+    "docs/reports/W31_report.md",
+    "docs/reports/W38_report.md",
+    "docs/reports/W5_experiment_protocol.md",
+    "docs/reports/W64_report.md",
+    "docs/reports/W81_report.md",
+    "docs/reports/W82_report.md",
+    "docs/reports/W84_report.md",
+    "docs/reports/W86_report.md",
+    "docs/reports/evidence/W104/checks.json",
+    "docs/reports/evidence/W104/pytest.txt",
+    "docs/reports/evidence/W104/retrieval_gate.json",
+    "scripts/ci_local.py",
+    "tests/test_data_integrity.py",
+    "tests/test_w3_llm.py",
+    "tests/test_w83_direction_ai_judge.py"
+  ],
+  "github_before": {
+    "run_id": 47666194854,
+    "conclusion": "failure",
+    "stopped_at": "rule_gate",
+    "cloud_result_after": "pending_publication"
+  },
+  "before": {
+    "rule_gate": {
+      "exit_code": 2,
+      "strict_admission": "PASS",
+      "error": "收据与当前逐条实测不符"
+    },
+    "retrieval_gate": {
+      "exit_code": 2,
+      "error": "收据与当前检索代码、gold、别名表、citation_map 或日期不符，须本机复跑"
+    },
+    "ci_local": {
+      "exit_code": 1,
+      "regression_reason": "资源试跑清单已过期，须重新实际探测：tests/test_w31.py::W31Tests::test_service_deepseek_no_time_does_not_read_key_or_call",
+      "active_reference_errors": [
+        {
+          "document": "docs/reports/W103_final_release_summary.md",
+          "line": 79,
+          "reference": "docs/reports/W92_report.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W17_completion_20261108.md",
+          "line": 97,
+          "reference": "src/agents/complause_checker.py",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W18_completion.md",
+          "line": 100,
+          "reference": "src/agents/complause_checker.py",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W1_report.md",
+          "line": 37,
+          "reference": "data/processed/manifest.json",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W1_report.md",
+          "line": 41,
+          "reference": "data/raw/_missing.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W1_report.md",
+          "line": 41,
+          "reference": "data/raw/flk_npc/recovery/recovery_attempts.json",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W2_report.md",
+          "line": 2819,
+          "reference": "data/raw/_sources.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W31_e2e_README.md",
+          "line": 6,
+          "reference": "docs/reports/scripts/accept_w31.cmd",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W31_report.md",
+          "line": 202,
+          "reference": "docs/reports/scripts/accept_w31.cmd",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W38_report.md",
+          "line": 47,
+          "reference": "tests/test_w37_evidence_match.py",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W38_report.md",
+          "line": 71,
+          "reference": "tests/test_w37_evidence_match.py",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W5_experiment_protocol.md",
+          "line": 7,
+          "reference": "data/processed/ccl_split_manifest.json",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W64_report.md",
+          "line": 13,
+          "reference": "data/raw/chinese_contracts/beijing-market-contracts/records/t20221017_2837494.json",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W81_report.md",
+          "line": 72,
+          "reference": "docs/reports/collector_2026-11-28_20261128_000706_171829.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W82_report.md",
+          "line": 65,
+          "reference": "docs/reports/collector_2026-11-28_20261128_000706_171829.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W84_report.md",
+          "line": 11,
+          "reference": "docs/reports/DECISIONS.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W84_report.md",
+          "line": 85,
+          "reference": "docs/reports/collector_2026-11-28_20261128_000706_171829.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "docs/reports/W86_report.md",
+          "line": 64,
+          "reference": "docs/reports/collector_2026-11-28_20261128_000706_171829.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        },
+        {
+          "document": "README.md",
+          "line": 67,
+          "reference": "data/raw/_sources.md",
+          "referenced_lines": [],
+          "file_lines": null,
+          "kind": "missing_file",
+          "classification": "active",
+          "reason": "活动引用须修正"
+        }
+      ]
+    },
+    "no_exclusion_diagnostic": {
+      "passed": 1698,
+      "subtests": 305,
+      "failed": 7,
+      "skipped": 22,
+      "seconds": 417.75,
+      "failed_nodeids": [
+        "tests/test_data_integrity.py::DataIntegrityTests::test_laws_keep_all_versions_without_importing_database_copy",
+        "tests/test_data_integrity.py::DataIntegrityTests::test_original_raw_files_unchanged",
+        "tests/test_w3_llm.py::LLMTests::test_rule_mode_cli_default_is_offline_and_no_keys_in_output",
+        "tests/test_w7_adversarial.py::W7AdversarialTests::test_injected_missing_dependency_is_a_real_worker_startup_failure",
+        "tests/test_w83_direction_ai_judge.py::test_load_statute_texts_covers_both_laws_and_regulations",
+        "tests/test_w8_adversarial.py::W8AdversarialTests::test_background_native_stdout_does_not_corrupt_real_worker_protocol",
+        "tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_performs_only_explicitly_tagged_fallback"
+      ]
+    },
+    "combined_pytest": {
+      "passed": 1745,
+      "subtests": 305,
+      "failed": 0,
+      "summary": "1745 passed, 305 subtests passed in 1316.10s (0:21:56)",
+      "measured_on_base": "2026-12-06"
+    }
+  },
+  "commands": {
+    "ci_workflow_after": [
+      "python -B scripts/w22_rule_gate.py --scope-file docs/reports/evidence/W27/rule_gate_class_20261110/samples.json --ci-receipt docs/reports/evidence/W103/rule_gate.json --out .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/rules/checks.json",
+      "python -B scripts/w28_retrieval_gate.py --ci-receipt docs/reports/evidence/W104/retrieval_gate.json --out .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/retrieval/checks.json",
+      "python -B scripts/ci_local.py --out-dir .runtime/ci/actions-${{ github.run_id }}-${{ github.run_attempt }}/audit"
+    ],
+    "ci_rule_before": ".venv/Scripts/python.exe -B scripts/w22_rule_gate.py --scope-file docs/reports/evidence/W27/rule_gate_class_20261110/samples.json --ci-receipt docs/reports/evidence/W27/rule_gate_class_20261110/checks.json",
+    "ci_retrieval_before": ".venv/Scripts/python.exe -B scripts/w28_retrieval_gate.py --ci-receipt docs/reports/evidence/W31/formal_readonly/retrieval_checks.json",
+    "retrieval_reproduction": ".venv/Scripts/python.exe -B scripts/w28_retrieval_gate.py --laws <冻结laws.jsonl> --cases <冻结cases.jsonl> --index-root <隔离检出内索引副本> --out <新收据>",
+    "ci_local_before": ".venv/Scripts/python.exe -B scripts/ci_local.py --out-dir <新目录>",
+    "no_exclusion_diagnostic": ".venv/Scripts/python.exe -B -m pytest -q -p scripts.w14_ci_probe -p no:cacheprovider tests",
+    "combined_pytest": ".venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider tests docs/reports/evidence/W34/verification.py",
+    "number_gate": ".venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --format json"
+  },
+  "after": {
+    "rule_gate": {
+      "exit_code": 0,
+      "strict_admission": "PASS",
+      "scope_counts": {
+        "in_scope": 6,
+        "declared_out_of_scope": 6,
+        "corpus_defect": 2
+      },
+      "in_scope_recall": {
+        "hits": 6,
+        "misses": 0,
+        "samples": 6
+      },
+      "counts": {
+        "TP": 6,
+        "FN": 8,
+        "FP": 0,
+        "TN": 24
+      },
+      "rule_source_sha256": "64f175fa273eda24819dd1dddf47b4c6099d21abfcba152ccda974e809eedec9",
+      "receipt": "docs/reports/evidence/W103/rule_gate.json"
+    },
+    "retrieval_gate": {
+      "exit_code": 0,
+      "coverage": {
+        "expected_articles_total": 55,
+        "expected_articles_in_corpus": 31,
+        "expected_articles_missing": 24,
+        "coverage_rate": 0.5636363636363636
+      },
+      "recall": {
+        "judged_pairs": 31,
+        "hit_at_1": 4,
+        "hit_at_3": 5,
+        "hit_at_5": 5,
+        "hit_at_10": 5,
+        "recall_at_1": 0.12903225806451613,
+        "recall_at_3": 0.16129032258064516,
+        "recall_at_5": 0.16129032258064516,
+        "recall_at_10": 0.16129032258064516,
+        "mrr": 0.14516129032258066,
+        "production_top_k": 3,
+        "production_hit_at_3": 5,
+        "production_recall_at_3": 0.16129032258064516
+      },
+      "self_hit_at_1": 6,
+      "regressions": [],
+      "receipt": "docs/reports/evidence/W104/retrieval_gate.json"
+    },
+    "ci_local": {
+      "exit_code": 0,
+      "status": "PASS",
+      "seconds": 569.317,
+      "collected": 1727,
+      "summary": "1699 passed, 25 skipped, 3 deselected, 1 warning, 305 subtests passed in 500.27s (0:08:20)",
+      "failures": [],
+      "restored_old_exclusions": 28,
+      "skips_breakdown_including_deselections": {
+        "skipped_requires_model": 0,
+        "skipped_requires_data": 16,
+        "skipped_requires_optional_sdk": 3,
+        "skipped_other": 9
+      },
+      "deselected_optional_sdk": [
+        "tests/test_w7_adversarial.py::W7AdversarialTests::test_injected_missing_dependency_is_a_real_worker_startup_failure",
+        "tests/test_w8_adversarial.py::W8AdversarialTests::test_background_native_stdout_does_not_corrupt_real_worker_protocol",
+        "tests/test_w8_adversarial.py::W8AdversarialTests::test_injected_table_failure_performs_only_explicitly_tagged_fallback"
+      ],
+      "references": {
+        "active_errors": 0,
+        "historical_issues": 52,
+        "checked_references": 5193
+      },
+      "docx": {
+        "status": "NOT_APPLICABLE",
+        "file_count": 0,
+        "files": [],
+        "reason": "docs 目录没有 DOCX，未宣称检查过说明书外部原件",
+        "seconds": 0.315,
+        "exit_code": 0
+      }
+    },
+    "number_gate": {
+      "status": "PASS",
+      "exit_code": 0,
+      "matches": 41,
+      "mismatches": 0,
+      "withdrawn_count": 2
+    },
+    "combined_pytest": {
+      "exit_code": 0,
+      "passed": 1745,
+      "subtests": 305,
+      "failed": 0,
+      "summary": "1745 passed, 305 subtests passed in 526.94s (0:08:46)",
+      "raw_log": "docs/reports/evidence/W104/pytest.txt"
+    },
+    "sequential_output_path_check": {
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "artifacts": 3,
+      "third_check": "ci_local --only numbers；全量四组另已通过"
+    }
+  },
+  "bounds": {
+    "formal_database_writes": 0,
+    "formal_index_writes": 0,
+    "provider_response_calls": 0,
+    "original_index_copy_matching_native_files": 6,
+    "cloud_actions_after": "pending_publication",
+    "fresh_dependency_install": "未复跑，沿用本机原有 venv，保留 GitHub 安装步骤",
+    "docx": "干净源码无 DOCX，组为 NOT_APPLICABLE"
+  }
+}

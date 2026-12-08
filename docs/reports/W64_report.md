@@ -1,5 +1,7 @@
 # W64 完整法规库首启与公开合同验收
 
+<!-- w14-retained-ref: data/raw/chinese_contracts/beijing-market-contracts/records/t20221017_2837494.json -->
+
 2026-11-25 ｜ T-09 主负责人 Codex。验收范围为独占 MySQL 从空库准备、认证迁移、完整法规索引从零构建，以及公开合同从浏览器上传到报告导出。本轮允许改动为验收脚本、报告、收据和台账。
 
 ## 用户开机实读

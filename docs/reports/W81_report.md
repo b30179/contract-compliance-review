@@ -1,5 +1,7 @@
 # W81 收工报告：定制批注/一键修订二稿 Word 导出、版本对比大模型谈判解读与采集器暂停
 
+<!-- w14-retained-ref: docs/reports/collector_2026-11-28_20261128_000706_171829.md -->
+
 > 日期：2026-11-28 ｜ 负责人：Codex ｜ 基准提交：`704ccf0`（分支 `main`）
 > 收据索引：[verification.json](evidence/W81/verification.json) · [live_acceptance.json](evidence/W81/live_acceptance.json)
 

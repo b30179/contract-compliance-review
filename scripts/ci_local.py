@@ -107,7 +107,7 @@ def resource_profile(root, nodes):
 def regression_group(root, output):
     environment = dict(os.environ)
     for key in list(environment):
-        if key.startswith("CONTRACT_REVIEW_"):
+        if key.startswith(("CONTRACT_REVIEW_", "GIT_CONFIG_")):
             environment.pop(key)
     observations = output / "test_observations.jsonl"
     observations.touch(exist_ok=False)

@@ -156,14 +156,17 @@ cmd /d /c .\start.bat          # 或双击根目录「一键启动.cmd」
 
 ## 8. 自检与故障处置
 
-### 8.1 回归与数字守门
+### 8.1 开发回归与 GitHub 自动检查
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m pytest -q tests docs/reports/evidence/W34/verification.py
+.\.venv\Scripts\python.exe -B scripts\w22_rule_gate.py
 .\.venv\Scripts\python.exe -B scripts\w13_verify_numbers.py --format json
 ```
 
-当前基线：1535 passed、302 subtests passed、0 failed；数字守门 matches=41、mismatches=0、withdrawn=2。
+上面是具备本机资源时的完整组合回归。历史交付实测见 [W103 报告](reports/W103_report.md)。
+
+在 Git 干净检出的目录里安装原有测试依赖后，可执行 `python -B scripts/ci_local.py` 复跑 GitHub 的无模型检查。输出 `checks.json` 分列实际通过的测试、缺资源的跳过项、引用错误及说明书表格检查结果。GitHub 另行校验规则与检索收据，具体命令见 [CI 工作流](../.github/workflows/ci.yml)。
 
 必须使用仓库 `.venv` 的解释器：用系统 Python 跑会因为缺少 `grandalf` 而产生与本系统无关的失败（`langchain_core` 的图形绘制依赖）。
 

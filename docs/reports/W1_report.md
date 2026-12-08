@@ -1,5 +1,9 @@
 # W1 执行报告
 
+<!-- w14-retained-ref: data/processed/manifest.json -->
+<!-- w14-retained-ref: data/raw/_missing.md -->
+<!-- w14-retained-ref: data/raw/flk_npc/recovery/recovery_attempts.json -->
+
 执行日期：2026-10-20（Asia/Shanghai）。范围：仅 W1。六项交付均已完成并验证，未实现 W2–W5。
 
 ## 1. 数据预处理

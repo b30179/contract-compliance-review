@@ -97,6 +97,6 @@ checks.json: D:/ZM/基于多Agent协作的合同合规审查系统/.runtime/ci/2
 
 - **全量回归（我独立跑）**：`937 passed / 261 subtests passed / 0 failed in 242.43s`，日志与校验清单在 `docs/reports/evidence/W18/yuki_verify_pytest_20261108/`（pytest.txt＋checks.json）。对照基线 B＝874（HEAD a529a3f），通过数不降、failed 仍为 0。
 - **数字核对**：`scripts/ci_local.py --only numbers` ⇒ PASS（0.430s），43 项 / 41 MATCH / 0 MISMATCH / 2 WITHDRAWN。
-- **硬约束只读核对**：`src/agents/complause_checker.py::RULES` 五条规则、`requirements.txt`、`src/services/llm.py`、`src/persistence/{models,database,schema}.py` 自 3e2bae4 起**全部未改动** ⇒ 未加表、未加列、未改 `schema_migrations`、未启用 LLM、无新增依赖；`src/persistence/repository.py` 仅 `save_obligation(..., candidate_key=None)` 增加幂等入参（uuid5 派生 id，未加列）；本轮提交未包含任何 PDF/图片；未 push。
+- **硬约束只读核对**：`src/agents/compliance_checker.py::RULES` 五条规则、`requirements.txt`、`src/services/llm.py`、`src/persistence/{models,database,schema}.py` 自 3e2bae4 起**全部未改动** ⇒ 未加表、未加列、未改 `schema_migrations`、未启用 LLM、无新增依赖；`src/persistence/repository.py` 仅 `save_obligation(..., candidate_key=None)` 增加幂等入参（uuid5 派生 id，未加列）；本轮提交未包含任何 PDF/图片；未 push。
 - **任务 A 复验（我另做的独立核对）**：三份仓库真实 PDF 的候选抽取全部 `needs_date=100%`——核对后确认是文档与设计使然（买卖模板与租赁模板的日期位在 PDF 文字层里本来就是空的；`_RELATIVE` 要求「…之日起 N 天」锚定写法；`_DATE` 只认阿拉伯数字），到期日本就要人工确认，符合指令书要求；仅记录一个窄口子：中文数字日期（二〇一四年八月）不解析，留作后续小项，不作为缺陷。
 - **未完成项（Codex 如实标注）**：真人完整复核 0 组；全新电脑安装、真实 SMTP 投递、新模型实际效果未验证；建议采纳动作尚未持久化到业务库。

@@ -3,7 +3,7 @@
 在仓库根目录执行一条命令（PowerShell）：
 
 ```powershell
-.\scripts\accept_w31.cmd
+cmd /d /c scripts\accept_w31.cmd
 ```
 
 该命令使用项目现有`.venv\Scripts\python.exe -B`，新建`docs/reports/evidence/W31/e2e_<时间>-<随机值>/`，不会覆盖已有证据。需本机现有MySQL（默认`C:\Program Files\MySQL\MySQL Server 9.5\bin\mysqld.exe`）和Chrome（默认`C:\Program Files\Google\Chrome\Application\chrome.exe`），以及当前venv的PyMySQL、Playwright、FastAPI、uvicorn、Gradio、Chroma、科学计算依赖。实际版本写入每次checks.dependencies。Playwright是既有验收工具，不在产品requirements.txt中；本轮不安装新软件、不下载浏览器或模型，不用Docker、ffmpeg。

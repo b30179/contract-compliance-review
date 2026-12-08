@@ -1,5 +1,7 @@
 # W84 完成报告 · RAG 主题门控重排(T-11)、空白填空与缺失起草导出、行业红线包及管理层简报
 
+<!-- w14-retained-ref: docs/reports/collector_2026-11-28_20261128_000706_171829.md -->
+
 > 轮次：`W84` · 基线提交：`d0e9413` · 日期：2026-11-29 · 主负责人：Codex
 
 ---
@@ -8,7 +10,7 @@
 
 1. **方向 1（`T-11`）RAG 主题门控重排与司法解释补强**
    - 新增 [reranker.py](src/rag/reranker.py)：引入 `GENERIC_LEGAL_BIGRAMS` 去泛化二字词表、`CONCEPT_GROUPS`（19 组核心法律主题概念，含混合 Jaccard+Overlap 一致性打分）及 `MISMATCH_PATTERNS` 高频主题错配拦截规则；增加 `load_regulation_articles()` / `search_regulations()` 检索 `data/raw/regulations/flk_20261110/articles.jsonl`（162 条司法解释原文）。
-   - 修改 [index.py](src/rag/index.py)：新增 `ranking_policy("topic_calibrated")` 与 `LawRetriever.search(..., calibrate: bool = False)` 向后兼容开关（默认关闭以保持既有词法检索与历史单测行为零回归，登记于 [DECISIONS.md](DECISIONS.md) D-11）。
+   - 修改 [index.py](../../src/rag/index.py)：新增 `ranking_policy("topic_calibrated")` 与 `LawRetriever.search(..., calibrate: bool = False)` 向后兼容开关（默认关闭以保持既有词法检索与历史单测行为零回归，登记于 [DECISIONS.md](../../DECISIONS.md) D-11）。
    - 新增 [w84_rag_ablation.py](scripts/w84_rag_ablation.py)：在 W83 15 组去重样本上对照基线候选与 `topic_calibrated` + `regulations` 补强效果。
 
 2. **方向 2（签约实用化闭环）行业红线包、空白填补与缺失条款起草导出定稿 `.docx`**

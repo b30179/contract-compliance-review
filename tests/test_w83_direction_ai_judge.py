@@ -9,7 +9,9 @@ import pytest
 
 from scripts.w83_direction_ai_judge import (
     DEFAULT_BLIND_CSV,
+    DEFAULT_LAWS_JSONL,
     DEFAULT_R2_CSV,
+    DEFAULT_REGULATIONS_JSONL,
     DEFAULT_RULE_CARD,
     _read_csv_rows,
     adjudicate_benchmark,
@@ -71,6 +73,9 @@ def test_validate_judge_decision_enforces_enums_and_exact_substring():
 
 
 def test_load_statute_texts_covers_both_laws_and_regulations():
+    for source in (DEFAULT_LAWS_JSONL, DEFAULT_REGULATIONS_JSONL):
+        with source.open(encoding="utf-8") as stream:
+            assert stream.readline().strip(), source
     blind_rows = _read_csv_rows(DEFAULT_BLIND_CSV)
     statutes = load_statute_texts(blind_rows)
     for rid in (

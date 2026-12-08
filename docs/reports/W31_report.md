@@ -199,7 +199,7 @@ independent：{"持平": 59, "不在库": 42, "升": 7}；下降样本为空。
 
 ```powershell
 cd "D:\ZM\基于多Agent协作的合同合规审查系统"
-.\scripts\accept_w31.cmd
+cmd /d /c scripts\accept_w31.cmd
 ```
 
 当前已在仓库根时只需第二行。脚本自建时间戳+随机标签，不覆盖旧产物；初始化新的独占MySQL并在最后关闭本轮进程。依赖、准备和启动全流程见[重放README](W31_e2e_README.md)。

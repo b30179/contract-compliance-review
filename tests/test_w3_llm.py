@@ -9,6 +9,7 @@ from decimal import Decimal
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -248,7 +249,7 @@ class LLMTests(unittest.TestCase):
         self.assert_no_calls(self.adviser().advise(rule))
 
     def test_rule_mode_cli_default_is_offline_and_no_keys_in_output(self):
-        completed = subprocess.run([str(ROOT / ".venv/Scripts/python.exe"), "-B", "scripts/probe_llm.py"],
+        completed = subprocess.run([sys.executable, "-B", "scripts/probe_llm.py"],
                                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=15)
         self.assertEqual(completed.returncode, 0, completed.stderr)
         result = json.loads(completed.stdout)

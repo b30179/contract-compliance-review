@@ -242,6 +242,8 @@ class DataIntegrityTests(unittest.TestCase):
 
     def test_laws_keep_all_versions_without_importing_database_copy(self):
         db = ROOT / "data/raw/chinese_contracts/china-law-mcp/china-law-mcp-main/data/laws.db"
+        with db.open("rb") as stream:
+            self.assertEqual(stream.read(16), b"SQLite format 3\0")
         with sqlite3.connect(db.as_uri() + "?mode=ro", uri=True) as connection:
             expected = dict(connection.execute("SELECT id, article_text FROM articles"))
         observed = {}
@@ -263,7 +265,6 @@ class DataIntegrityTests(unittest.TestCase):
         baseline = json.loads((ROOT / "docs/reports/evidence/raw_inventory_before.json").read_text(encoding="utf-8"))
         for item in baseline["files"]:
             path = ROOT / item["path"]
-            self.assertTrue(path.is_file(), item["path"])
             with path.open("rb") as stream:
                 actual = hashlib.file_digest(stream, "sha256").hexdigest()
             self.assertEqual(actual, item["sha256"], item["path"])

@@ -1,5 +1,7 @@
 # W82 收工报告：条款交互追问助手、DOCX 混包跨文档冲突深审与履约里程碑拆解
 
+<!-- w14-retained-ref: docs/reports/collector_2026-11-28_20261128_000706_171829.md -->
+
 > 日期：2026-11-28 ｜ 负责人：Codex ｜ 基准提交：`ec5f6d3`（分支 `main`）
 > 收据索引：[verification.json](evidence/W82/verification.json) · [live_acceptance.json](evidence/W82/live_acceptance.json)
 

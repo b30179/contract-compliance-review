@@ -74,9 +74,9 @@
 | 1. OCR 扫描件识别 | 文字层优先 + PP-StructureV3 Mobile + RapidOCR 降级；扫描页原页影像与提取文本对照、页码/位置锚定；离线/无 OCR 模型清晰提示 | `docs/reports/W94_W97_report.md`、`docs/reports/W102_report.md` |
 | 2. 场景识别与策略路由 | 13 类场景标签（`src/agents/scenario.py`）+ 4 套审查策略包（`src/services/playbooks.py`）+ 行业红线一键加载 | `docs/reports/W87_report.md`、`docs/reports/W53_report.md` |
 | 3. 多 Agent 协作与在线大模型 | `deepseek-chat` / `deepseek-flash` 真网 8/8 全通；主流程 3 专员并发 + 7 垂类智能体 + 护栏校验；次级云功能前后端双重二次确认；10 页切换零 SSE 中止报错 | `docs/reports/evidence/W102/deepseek_flash_live_acceptance.json`、`docs/reports/W99_report.md`、`tests/test_w98_sse_cloud_confirm_and_packager.py` |
-| 4. 法规检索与在线同步 | 23,160 条准入法规本地检索 + `src/rag/reranker.py` 主题门控重排可选开关；`08-auth-library` 新增「在线法规更新/同步工具」（GitHub API + Atom 兜底 + jsDelivr 优先 + 维护账号授权 403/422、候选快照完整性与防缺条降级校验、发布后真索引子进程 `preparing → ready` 切换、审计日志） | `src/services/law_sync.py`、`docs/reports/W103_report.md`、`tests/test_w101_law_sync_and_deepseek_flash.py`、`docs/reports/evidence/W102/deepseek_flash_live_acceptance.json` |
+| 4. 法规检索与在线同步 | 23,160 条准入法规本地检索 + `src/rag/reranker.py` 主题门控重排可选开关；`08-auth-library` 新增「在线法规更新/同步工具」（GitHub API + Atom 兜底、GitHub Raw 优先下载、维护账号授权 403/422、候选快照完整性与防缺条降级校验、发布后真索引子进程 `preparing → ready` 切换、审计日志） | `src/services/law_sync.py`、`docs/reports/W103_report.md`、`tests/test_w101_law_sync_and_deepseek_flash.py`、`docs/reports/evidence/W102/deepseek_flash_live_acceptance.json` |
 | 5. 版本对比与导出 | 两版本条款/风险差异对照、2~5 份多合同横向比选矩阵（含币种/税率/周期）、批注 Word / 一键替换修订二稿 Word / 补全定稿 Word / 脱敏对比、Word 预览与导出统一锚点计划 | `src/services/docx_export.py`、`docs/reports/W94_W97_report.md`、`docs/reports/W99_report.md` |
-| 6. 免登录、账户认领与资料库 | 游客直审 + 登录后认领；JWT + Cookie 主体隔离；配置备份/恢复 ZIP 限制登录用户导出；条款级全文检索、自定义标签与签核审批单 | `docs/reports/W92_report.md`、`docs/reports/W94_W97_report.md`、`tests/test_w101_law_sync_and_deepseek_flash.py` |
+| 6. 免登录、账户认领与资料库 | 游客直审 + 登录后认领；JWT + Cookie 主体隔离；配置备份/恢复 ZIP 限制登录用户导出；条款级全文检索、自定义标签与签核审批单 | [W92 恢复收据](evidence/W92/verification.json)、`docs/reports/W94_W97_report.md`、`tests/test_w101_law_sync_and_deepseek_flash.py` |
 | 7. 履约提醒、调度与数据可视化 | 履约到期提取（OCR 合同锁定待核）、`.ics` 日历导出（含 `SEQUENCE` 与关闭项去闹钟）、启动断库恢复与运行中退避补检；工作台行动中心、合规操作审计日志与统计分析 | `docs/reports/W88_report.md`、`docs/reports/W89_report.md`、`docs/reports/W94_W97_report.md` |
 
 ---
