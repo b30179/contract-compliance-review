@@ -2,7 +2,7 @@
 
 [![合同初审与履约管理。右侧是合规报告实拍](docs/showcase/portfolio-cover.png)](docs/showcase/report.png)
 
-**Contract Compliance Review** · 黄垚钧 · 广州华商学院计算机科学与技术本科毕业设计
+**Contract Compliance Review** · b30179 · 广州华商学院计算机科学与技术本科毕业设计
 
 把合同初审、人工复核和后续跟进放在同一个工作台。审查发现可以回查合同原文和候选法条，修订后可以比较版本，确认义务日期后可以登记履约提醒。
 

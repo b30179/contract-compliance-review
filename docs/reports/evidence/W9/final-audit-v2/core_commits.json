@@ -1,14 +1,14 @@
 [
   {
     "commit": "c1f9a18",
-    "title": "c1f9a18 黄垚钧 W9 C1 方案复核报告：八个问题的本机实测依据与实施约束",
+    "title": "c1f9a18 b30179 W9 C1 方案复核报告：八个问题的本机实测依据与实施约束",
     "files": [
       "docs/reports/W9_plan_review.md"
     ]
   },
   {
     "commit": "df0cfac",
-    "title": "df0cfac 黄垚钧 W9 A 桌面纠偏：结构 OCR 图像入口加倾斜估计与不裁剪旋转校正",
+    "title": "df0cfac b30179 W9 A 桌面纠偏：结构 OCR 图像入口加倾斜估计与不裁剪旋转校正",
     "files": [
       "src/data_loader/ocr_deskew.py",
       "src/data_loader/ocr_worker.py",
@@ -17,7 +17,7 @@
   },
   {
     "commit": "4c6ac95",
-    "title": "4c6ac95 黄垚钧 W9 B 表格阅读顺序：按检测几何重建签署区的列块顺序",
+    "title": "4c6ac95 b30179 W9 B 表格阅读顺序：按检测几何重建签署区的列块顺序",
     "files": [
       "src/data_loader/ocr_table_order.py",
       "src/data_loader/ocr_worker.py",
@@ -26,7 +26,7 @@
   },
   {
     "commit": "ccc29a6",
-    "title": "ccc29a6 黄垚钧 W9 C 回填去重改成文本级判定：同区域重复不再注入",
+    "title": "ccc29a6 b30179 W9 C 回填去重改成文本级判定：同区域重复不再注入",
     "files": [
       "src/data_loader/ocr_layout.py",
       "tests/test_w9_backfill_dedup.py"
@@ -34,7 +34,7 @@
   },
   {
     "commit": "4ce6cb5",
-    "title": "4ce6cb5 黄垚钧 W9 D: 表格识别缺OCR组件时优雅降级并注入父级OCR",
+    "title": "4ce6cb5 b30179 W9 D: 表格识别缺OCR组件时优雅降级并注入父级OCR",
     "files": [
       "src/data_loader/documents.py",
       "src/data_loader/ocr_runtime.py",
@@ -45,7 +45,7 @@
   },
   {
     "commit": "427df35",
-    "title": "427df35 黄垚钧 W9 E: 封存14变体原生基准并修复数组容错与坏HTML降级",
+    "title": "427df35 b30179 W9 E: 封存14变体原生基准并修复数组容错与坏HTML降级",
     "files": [
       "docs/reports/W9_round1_report.md",
       "docs/reports/evidence/W9/E_bench_20261101/bench.txt",

@@ -47,10 +47,10 @@
 | 表字段 | 未列或未取证 | 88 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric table_fields` |
 | 归档 Agent 节点 | 未列或未取证 | 6 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric agent_nodes` |
 | 归档状态字段 | 未列或未取证 | 47 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric state_fields` |
-| 说明书第 4 章源码端点总数 | 34 | 35 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-endpoints --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
-| 说明书第 4 章跨日复用秒数 | 17.17 | 17.17 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-reuse-17 --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
-| 说明书第 4 章另一轮复用秒数 | 5.75 | 未列或未取证 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-reuse-5 --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
-| 说明书第 4 章约 9 分 40 秒 | 580 | [426.276283, 721.067674] | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-rebuild --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
+| 说明书第 4 章源码端点总数 | 34 | 35 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-endpoints --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
+| 说明书第 4 章跨日复用秒数 | 17.17 | 17.17 | MATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-reuse-17 --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
+| 说明书第 4 章另一轮复用秒数 | 5.75 | 未列或未取证 | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-reuse-5 --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
+| 说明书第 4 章约 9 分 40 秒 | 580 | [426.276283, 721.067674] | MISMATCH | `.venv/Scripts/python.exe -B scripts/w13_verify_numbers.py --metric chapter4-rebuild --chapter4 "D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx"` |
 
 ## 差异
 
@@ -64,6 +64,6 @@
 - 表字段（docs/reports/W9_答辩数字速查.md）。速查表未列该数值。证据 `docs/reports/evidence/W12/doc_assets_20261105/counts.json`。
 - 归档 Agent 节点（docs/reports/W9_答辩数字速查.md）。速查表未列该数值。证据 `docs/reports/evidence/W12/doc_assets_20261105/counts.json`。
 - 归档状态字段（docs/reports/W9_答辩数字速查.md）。速查表未列该数值。证据 `docs/reports/evidence/W12/doc_assets_20261105/counts.json`。
-- 说明书第 4 章源码端点总数（D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx:325）。数值不同。证据 `docs/reports/evidence/W12/doc_assets_20261105/http_endpoints.csv、docs/reports/evidence/W12/doc_assets_20261105/counts.json`。
-- 说明书第 4 章另一轮复用秒数（D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx:305）。指定归档缺 5.75 秒的同轮原始计时。证据 `docs/reports/evidence/W12/index_build_20261106/crossday_result.json、docs/reports/evidence/W12/index_build_20261106/checks.json`。
-- 说明书第 4 章约 9 分 40 秒（D:/ZM/毕设模板与规范/说明书/毕设-说明书-黄垚钧-基于多Agent协作的合同合规审查系统-2026-11-05.docx:679）。仅有两个不同条件的归档计时。证据 `docs/reports/evidence/W9/final-audit-v2/index_preparation.json、docs/reports/evidence/W4/round3-20261029/api-latency.json`。
+- 说明书第 4 章源码端点总数（D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx:325）。数值不同。证据 `docs/reports/evidence/W12/doc_assets_20261105/http_endpoints.csv、docs/reports/evidence/W12/doc_assets_20261105/counts.json`。
+- 说明书第 4 章另一轮复用秒数（D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx:305）。指定归档缺 5.75 秒的同轮原始计时。证据 `docs/reports/evidence/W12/index_build_20261106/crossday_result.json、docs/reports/evidence/W12/index_build_20261106/checks.json`。
+- 说明书第 4 章约 9 分 40 秒（D:/ZM/毕设模板与规范/说明书/毕设-说明书-b30179-基于多Agent协作的合同合规审查系统-2026-11-05.docx:679）。仅有两个不同条件的归档计时。证据 `docs/reports/evidence/W9/final-audit-v2/index_preparation.json、docs/reports/evidence/W4/round3-20261029/api-latency.json`。

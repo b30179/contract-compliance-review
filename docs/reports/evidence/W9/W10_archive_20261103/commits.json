@@ -2,7 +2,7 @@
   {
     "task": "A",
     "hash": "a87d5741c2c36100663f407a4c51eae6e75d8369",
-    "author": "黄垚钧",
+    "author": "b30179",
     "email": "2394252752@qq.com",
     "title": "W10 A: 规范灰度与纠偏对照并统一标题存在字段",
     "body": "问题现象：灰度与原图编码相同，两旋转控制重合，反向字段名导致误判。\n证据：scripts/w9_degraded_bench.py:67；docs/reports/evidence/W9/W10_A_transform_20261103/transforms.json:1；\ndocs/reports/evidence/W9/W10_A_targeted_20261103/pytest.txt:2。\n改法：PNG保留L；估角控制注入+2.7度并记录实际估计，已知控制仍+2度；\n正向heading_present/normalized_heading_present。历史原件按主人确认保留。\n记录处理函数/模式/角度与不同SHA门槛，不放宽原CER/90秒。\n验收：6 passed, 14 subtests passed in 1.11s；实际模板14个不同SHA。\n原生CER与全量尚待最终E的HEAD实跑，再追加主人已批准的纯证据归档，不声称当前全过。\n"
@@ -10,7 +10,7 @@
   {
     "task": "B",
     "hash": "e5ec3ea2ada1c2d0fb68fc245d1ea142754a3994",
-    "author": "黄垚钧",
+    "author": "b30179",
     "email": "2394252752@qq.com",
     "title": "W10 B: 按检测几何的签署主体区域验证字段次数",
     "body": "问题现象：旧全页出现两次不能证明每主体区域只出现一次。\n证据：src/data_loader/ocr_signature.py:6、src/data_loader/ocr_table_order.py:283；\ntests/test_w10_sig_region.py:1；docs/reports/evidence/W9/W10_B_targeted_20261103/pytest.txt:2。\n改法：发布实际采用的两个主体区域及bbox，逐区域计数/缺次/超次/重复身份；\n每区域每字段1、合计2，无区域则失败，杜绝全页计数兜底。tables四键原样。\n验收：42 passed, 14 subtests passed in 1.55s\n原生14项与全量将在最终E提交复跑后另行归档；不将单元夹具当作扫描质量。\n"
@@ -18,7 +18,7 @@
   {
     "task": "C",
     "hash": "63e7679c7cef49577f5480aef749f5849e2ee3eb",
-    "author": "黄垚钧",
+    "author": "b30179",
     "email": "2394252752@qq.com",
     "title": "W10 C: 核验全部OCR执行目标并记录D02保留理由",
     "body": "问题现象：wrapper成功会掩盖实际executor注入失败；D02子序列守卫不证明次数守恒。\n证据：docs/reports/W10_交叉审核报告.md:30、46；\nsrc/data_loader/ocr_tables.py:37；docs/reports/evidence/W9/W10_C_targeted_20261103/D02_decision_probe.json:1。\n改法：按实际目标逐个核验，wrapper不充数，记录失败目标/类型；\n部分失败不挂入表格流水线；原有设备OCR保留、设备兼容未验不冒称。\nD02按任务允许分支保留：HTML存在已知三份幻觉字段而检测证明两主体各一次，\n盲目次数相等会破坏现有几何恢复；报告明确该守卫的适用范围，B另证五签署字段区域次数。\n验收：37 passed in 14.88s\n新增6例，未修改既有测试。最终全量与原生bench待E的HEAD执行。\n"
@@ -26,7 +26,7 @@
   {
     "task": "D",
     "hash": "802a936114b76c3c2759646cc5f103bdb5bc24f5",
-    "author": "黄垚钧",
+    "author": "b30179",
     "email": "2394252752@qq.com",
     "title": "W10 D: 钉住PyMuPDF并验证干净造件与只读快照复用",
     "body": "问题现象：造件依赖fitz未声明；旧bench会按当日调用prepare_index；语料台账混用429历史和最终接受状态。\n证据：requirements.txt:12、scripts/w10_validation.py:1；\ndocs/reports/evidence/W9/W10_D1_clean_20261103/checks.json:1；\ndocs/reports/evidence/W9/W10_D_validation_20261103/validation_probe.json:1。\n改法：唯一新增PyMuPDF==1.27.2.2进主清单；TEMP独立venv安装完整requirements并实际造件；\n仅将既有验证索引复制到新临时根查询，核对集合与原件SHA、不全量构建；bench绑定HEAD与源码SHA。\n历史五份逐份SHA复核并统一最终状态，现代已签样本0明确保留。\n验收：独立环境安装/pip check/fitz导入/真实造件均exit0；\n25 passed, 18 subtests passed in 1.99s\n真实复用探针有规则结论、原快照未变、副本已清理。14变体按主人批准将在E提交完成后实跑，再追加纯证据归档。\n"
@@ -34,7 +34,7 @@
   {
     "task": "E",
     "hash": "5bfba48f3dc01e18773b313e824ddca0e87ac591",
-    "author": "黄垚钧",
+    "author": "b30179",
     "email": "2394252752@qq.com",
     "title": "W10 E: 对齐交付口径并校准文档源码行号",
     "body": "问题现象：旧索引条数/固定冷建分钟数与速查不同，源码提交后file:line漂移，PyMuPDF说明过时。\n证据：docs/reports/evidence/W9/W10_E_refs_20261103/reference_check.json:1；\ndocs/reports/evidence/W9/W10_E_refs_20261103/semantic_review.json:1；\ndocs/reports/evidence/W9/W10_D_validation_20261103/validation_probe.json:1。\n改法：手册统一以速查明确日期/实测为准，23160是当前验证集合、426.276秒明确历史；\n不再承诺每日秒级；默认OCR预算180/120与基准300/120分清；文档LF字节写入。\n验收：117处本地引用边界无错误、修复6处漂移、另逐条阅读10条实际定义行。\n本提交冻结全部源码/测试/requirements。随后在此HEAD实跑全量及原生14项；\n主人已明确允许再追加一个仅证据和文档引用的归档提交，不先报最终数字。\n"

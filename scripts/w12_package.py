@@ -7,8 +7,8 @@ ROOT=Path(__file__).resolve().parents[1]
 MATERIALS=[
     {'role':'thesis_draft_chapter2','path':'D:/Yuki/projects/毕设-说明书-第2章-绪论-初稿-2026-11-05.md'},
     {'role':'thesis_draft_chapter4','path':'D:/Yuki/projects/毕设-说明书-第4章-系统设计-初稿-2026-11-05.md'},
-    {'role':'opening_docx','path':'D:/ZM/毕设模板与规范/开题/开题报告-黄垚钧-基于多Agent协作的合同合规审查系统.docx'},
-    {'role':'opening_pdf','path':'D:/ZM/毕设模板与规范/开题/开题报告-黄垚钧-基于多Agent协作的合同合规审查系统.pdf'},
+    {'role':'opening_docx','path':'D:/ZM/毕设模板与规范/开题','pattern':'开题报告-*-基于多Agent协作的合同合规审查系统.docx'},
+    {'role':'opening_pdf','path':'D:/ZM/毕设模板与规范/开题','pattern':'开题报告-*-基于多Agent协作的合同合规审查系统.pdf'},
     {'role':'official_topic','path':'D:/ZM/毕设模板与规范/题目-基于多Agent协作的合同合规审查系统.docx'},
 ]
 
@@ -51,6 +51,11 @@ def collect(root,materials):
         items.append(('snapshot/'+name,p,'git-tracked worktree: '+name))
     for m in materials:
         role=m['role'];p=Path(m['path'])
+        if 'pattern' in m:
+            matches = sorted(p.glob(m['pattern']))
+            if len(matches) != 1:
+                raise ValueError(f'Expected one local file for {role}; specify it with --materials')
+            p = matches[0]
         if not re.fullmatch(r'[A-Za-z0-9_-]+',role) or p.is_symlink() or not p.is_file():raise ValueError('Missing/invalid explicitly selected material: '+str(p))
         name='materials/'+role+'/'+p.name
         if not safe_name(name):raise ValueError('Unsafe material archive name')
