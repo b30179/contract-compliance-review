@@ -27,9 +27,9 @@ jobs:
           cache: pip
       - name: Install existing product requirements
         run: python -m pip install -r requirements.txt
-      - name: Install user-approved existing test runner (pytest 9.1.1)
+      - name: Install existing regression test tools
         id: install_test_runner
-        run: python -m pip install pytest==9.1.1
+        run: python -m pip install pytest==9.1.1 playwright==1.58.0
       - name: Verify rule gate evidence and reject unadmitted rule changes
         if: ${{ !cancelled() && steps.install_test_runner.outcome == 'success' }}
         run: >-
