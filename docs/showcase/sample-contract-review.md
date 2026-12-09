@@ -34,6 +34,8 @@
 
 系统展示规则信号和候选法条，供复核人员判断。 [全部界面](README.md) · [技术架构](architecture.md) · [托管回归记录](https://github.com/b30179/contract-compliance-review/actions/workflows/ci.yml)
 
+[查看规则、原文定位与候选依据复测](evaluation-evidence.md)
+
 ## 一次漏检怎么修
 
 早期绝对免责规则漏掉了「保险人不负责赔偿」等表述。调整时要求明确主体直接否定赔偿、责任等对象，同时排除可识别的告知、事故通知和单项给付语境，保留原文偏移供人工核对。
