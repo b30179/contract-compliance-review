@@ -1,0 +1,43 @@
+name: Publish contract review demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/showcase-pages.yml'
+      - 'docs/showcase/contract-demo/**'
+      - 'docs/showcase/report.png'
+      - 'docs/showcase/review-checklist.png'
+      - 'docs/showcase/comparison-detail.png'
+      - 'docs/showcase/obligations.png'
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Stage the public demo and approved screenshots
+        run: |
+          mkdir -p site
+          cp docs/showcase/contract-demo/{index.html,poster.png,contract-review-narrated.mp4} site/
+          cp docs/showcase/{report,review-checklist,comparison-detail,obligations}.png site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment

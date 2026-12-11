@@ -1,6 +1,6 @@
 # 项目开发与 AI 协作
 
-[项目首页](../../README.md) · [产品架构](architecture.md) · [面试介绍](project-brief.md)
+[项目首页](../../README.md) · [产品架构](architecture.md) · [项目概览](project-brief.md)
 
 ## 从开题需求到可以运行的系统
 

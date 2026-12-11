@@ -6,7 +6,7 @@
 
 把合同初审、人工复核和后续跟进放在同一个工作台。审查发现可以回查合同原文和候选法条，修订后可以比较版本，确认义务日期后可以登记履约提醒。
 
-[真实界面](docs/showcase/README.md) · [技术架构](docs/showcase/architecture.md) · [制作过程](#项目开发与-ai-协作) · [开发难点](#开发难点与解决过程) · [项目介绍](docs/showcase/project-brief.md) · [快速启动](#启动与使用) · [开发验证](#开发验证)
+[观看中文完整演示](https://b30179.github.io/contract-compliance-review/) · [真实界面](docs/showcase/README.md) · [技术架构](docs/showcase/architecture.md) · [制作过程](#项目开发与-ai-协作) · [开发难点](#开发难点与解决过程) · [项目介绍](docs/showcase/project-brief.md) · [快速启动](#启动与使用) · [开发验证](#开发验证)
 
 ## 用一份合同走完流程
 
@@ -99,6 +99,6 @@
 
 规则信号和候选法条供人工核对。方向判断的人工准确率仍待评测。 [研究指标与复现命令](docs/research-reproduction.md) · [数据来源](data/README.md)
 
-## 面试介绍
+## 完整视频演示
 
-可以从一条规则命中的原文出发，讲清楚审查怎么产生、人工怎样复核、修订后怎么验证。介绍稿包含简历表述、口述示例、演示顺序和工程追问。 [项目介绍稿](docs/showcase/project-brief.md)
+通过合成设备采购合同，展示多 Agent 协作、报告中的原文定位、人工复核、修订对比与履约跟进。开发部分讲任务分工、法规索引切换和冻结评测，可按章节跳转。 [观看中文旁白与字幕版](https://b30179.github.io/contract-compliance-review/) · [四步案例](docs/showcase/sample-contract-review.md)

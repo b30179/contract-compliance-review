@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多 Agent 合同审查完整演示</title>
+<style>
+:root{color-scheme:light;--bg:#f3f7f6;--paper:#fff;--ink:#172f34;--muted:#50676a;--line:#d5e4e0;--accent:#15635a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:3.5rem 1.2rem}
+header{max-width:780px}
+.kicker{font-weight:750;letter-spacing:.06em;color:var(--accent)}
+h1{font-size:clamp(2rem,1.4rem + 3vw,3.25rem);line-height:1.15;margin:.35rem 0 .8rem}
+h2{font-size:1.2rem;margin:0}
+p{margin:.45rem 0 0;color:var(--muted)}
+a{color:var(--accent);text-underline-offset:.22em}
+.links,.chapters{display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin-top:.85rem}
+.player{margin-top:1.5rem;padding:.65rem;border-radius:.95rem;background:#102c2c;box-shadow:0 12px 35px #112b2520}
+video{display:block;width:100%;aspect-ratio:16/9;background:#102221;border-radius:.55rem}
+.chapters{gap:.4rem;margin-top:.6rem}
+button{cursor:pointer;border:1px solid #628681;border-radius:.55rem;padding:.46rem .68rem;background:#214441;color:#f1fcfa;font-weight:600;font-family:inherit;font-size:.88rem}
+button:hover{background:#335c57}
+button span{color:#a7d9d1;font-variant-numeric:tabular-nums;margin-right:.2rem}
+.note{font-size:.88rem;margin-top:.6rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-top:1.4rem}
+article{padding:.85rem;background:var(--paper);border:1px solid var(--line);border-radius:.7rem}
+img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:.4rem;margin-top:.65rem}
+footer{margin-top:1.4rem}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){main{padding-top:2rem}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">合同合规审查工作台</p>
+    <h1>从合同原文到复核和履约</h1>
+    <p>跟着一份合成设备采购合同，查看多 Agent 怎样协作、风险信号怎样回到原文，以及人工意见怎样进入修订和履约记录。开发部分介绍项目分工、法规索引切换和冻结评测。</p>
+    <nav class="links" aria-label="项目证据">
+      <a href="https://github.com/b30179/contract-compliance-review">GitHub 项目</a>
+      <a href="https://github.com/b30179/contract-compliance-review/blob/main/docs/showcase/sample-contract-review.md">四步案例</a>
+      <a href="https://github.com/b30179/contract-compliance-review/blob/main/docs/showcase/evaluation-evidence.md">复测与分母</a>
+      <a href="https://github.com/b30179/contract-compliance-review/blob/main/docs/showcase/development-with-agents.md">AI 开发协作</a>
+    </nav>
+  </header>
+  <section class="player" aria-label="合同审查完整演示">
+    <video controls playsinline preload="metadata" poster="poster.png" aria-label="带普通话旁白和字幕的合同审查演示">
+      <source src="contract-review-narrated.mp4" type="video/mp4">
+      <a href="contract-review-narrated.mp4">下载 MP4</a>
+    </video>
+    <nav class="chapters" aria-label="录屏章节">
+      <button type="button" data-time="0.0"><span>00:00</span> 项目背景</button>
+      <button type="button" data-time="17.083"><span>00:17</span> 多 Agent 协作</button>
+      <button type="button" data-time="54.25"><span>00:54</span> 四步实拍</button>
+      <button type="button" data-time="86.708"><span>01:26</span> 我做了什么</button>
+      <button type="button" data-time="114.542"><span>01:54</span> 开发难点</button>
+      <button type="button" data-time="140.167"><span>02:20</span> 怎么验证</button>
+    </nav>
+  </section>
+  <p class="note">2 分 49 秒 · 普通话合成旁白 · 同步中文字幕 · 合成合同与隔离验收画面</p>
+  <section class="grid" aria-label="四步案例实拍">
+    <article><h2>报告定位</h2><p>回查规则信号所对应的合同原句。</p><a href="report.png"><img src="report.png" alt="合规报告和定位条款入口"></a></article>
+    <article><h2>人工复核</h2><p>保存复核意见和当时的证据。</p><a href="review-checklist.png"><img src="review-checklist.png" alt="人工复核清单与证据节选"></a></article>
+    <article><h2>修订对比</h2><p>并排检查第三条的逐行变化。</p><a href="comparison-detail.png"><img src="comparison-detail.png" alt="原版与修订版逐行对比"></a></article>
+    <article><h2>履约台账</h2><p>登记人工确认的交付日期和来源。</p><a href="obligations.png"><img src="obligations.png" alt="履约义务及其来源条款"></a></article>
+  </section>
+  <footer class="links">
+    <a href="contract-review-narrated.mp4" download>下载 MP4</a>
+    <a href="https://github.com/b30179/contract-compliance-review/blob/main/docs/reports/W103_report.md">法规切换验收记录</a>
+  </footer>
+</main>
+<script>
+const video = document.querySelector('video');
+for (const button of document.querySelectorAll('[data-time]')) {
+    button.addEventListener('click', () => {
+        video.currentTime = Number(button.dataset.time);
+        video.play().catch(() => video.focus());
+    });
+}
+</script>
+</body>
+</html>

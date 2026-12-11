@@ -1,6 +1,6 @@
 # 开发难点与解决过程
 
-[项目首页](../../README.md) · [架构图](architecture.md) · [项目介绍稿](project-brief.md) · [AI 协作实录](development-with-agents.md)
+[项目首页](../../README.md) · [架构图](architecture.md) · [项目概览](project-brief.md) · [AI 协作实录](development-with-agents.md)
 
 这份记录选了五个开发中的实际问题。每个案例都有故障现象、方案取舍和验收出处，便于沿着代码和测试说清一个决定。
 
@@ -52,7 +52,7 @@
 
 **怎么验证**。W34c 的 66 对固定词法评测中，原 r5 的 Top 3 命中 26 对，两版候选扩库都降到 20 对。排序门禁未通过，候选库没有成为默认索引。这些数字对应当时的版本和评测集。 [W34c 对照结果](../reports/W34c_report.md)
 
-## 面试时可能被追问
+## 设计决策复核
 
 | 问题 | 可以抓住的要点 |
 |---|---|
